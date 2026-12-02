@@ -16,8 +16,8 @@ usuário.
 
 ## As primeiras versões
 
-Feitas no OpenArt (GPT Image 2.5 Sunburst, 10 créditos cada), na pasta
-"Canal-Historia-Roblox". Cópias em `producao/avatar/conceitos/`.
+Feitas no OpenArt (GPT Image 2.5 Sunburst em 2K, 15 créditos cada, 60 no
+total), na pasta "Canal-Historia-Roblox". Cópias em `producao/avatar/conceitos/`.
 
 | Versão | Como é | Arquivos |
 |---|---|---|
@@ -74,14 +74,18 @@ Faceted low-poly 3D render, soft lighting, saturated colors. Kid-friendly, not s
 Os passos 3 a 6 devem sair com fundo transparente (o Seedream 5.5 do OpenArt faz
 PNG transparente), para o avatar poder ser colocado em qualquer cenário.
 
-Estimativa para os passos 3 a 7: cerca de 40 imagens, de 400 a 600 créditos do
-OpenArt. [chute; depende de quantas tentativas cada imagem precisar]
+Preço por imagem no OpenArt (consultado em 02/12/2026): Seedream 5.5 em 1K, 9
+créditos; GPT Image 2.5 Sunburst em 1K, 10 créditos; em 2K, 15 créditos.
+
+Estimativa para os passos 3 a 7: cerca de 40 imagens. Contando uma nova
+tentativa a cada duas imagens [chute], dá de 550 a 900 créditos. O saldo é de
+794 créditos, então convém fazer os testes em 1K e só as peças finais em 2K.
 
 ## Custo de produção (importante para o plano)
 
 - **Imagens:** um vídeo no ritmo do Custki tem cerca de 650 planos. Se cada plano
   fosse uma imagem nova de 10 créditos, seriam cerca de 6.500 créditos por
-  vídeo. O saldo atual do OpenArt é de 854 créditos (plano Starter).
+  vídeo. O saldo do OpenArt em 02/12/2026 é de 794 créditos (plano Starter).
 - **A saída:** montar as cenas com peças que se reaproveitam: o avatar em poses
   e expressões (feito uma vez), cenários feitos uma vez por história e
   movimento de câmera (zoom, pan) na montagem, para tirar vários planos da
@@ -89,8 +93,9 @@ OpenArt. [chute; depende de quantas tentativas cada imagem precisar]
   vídeo vamos medir no B'.
 - **Narração:** a narração do vídeo do Custki tem 35.558 caracteres. Na
   ElevenLabs, os modelos principais gastam cerca de 1 crédito por caractere e
-  os rápidos, metade [a confirmar no teste]. Três vídeos por semana passariam
-  de 400 mil créditos por mês. O plano atual (Creator) tem 131 mil por mês, dos
-  quais 65.491 já foram usados neste ciclo.
+  os rápidos, metade [a confirmar no teste]. Com 3 vídeos por semana (cerca
+  de 13 por mês), seriam de 230 mil (modelos rápidos) a 460 mil créditos por
+  mês (modelos principais). O plano atual (Creator) tem 131 mil por mês, dos
+  quais 65.491 já foram usados neste ciclo, que recomeça por volta de 11/12.
 - **Conclusão:** com 3 vídeos longos por semana, imagens e narração vão pedir
   planos maiores que os de hoje. O B' vai dar o custo real por minuto de vídeo.

@@ -23,11 +23,18 @@ entender a música e os efeitos, é preciso separar a voz do resto do áudio.
 ## O que falta
 
 1. **Separar a voz do resto do áudio.** Dois caminhos:
-   - **Programa gratuito (Demucs), instalado aqui.** Não gasta créditos. O
-     programa é grande (alguns GB) e lento, de 15 minutos a 1 hora por vídeo
-     [chute]. É o caminho recomendado.
-   - **Isolador de voz da ElevenLabs.** Rápido, mas gasta créditos por minuto
-     de áudio, e os créditos da ElevenLabs vão fazer falta na narração.
+   - **Programa gratuito (Demucs), instalado aqui.** Não gasta créditos e
+     separa a voz, a música e os efeitos em faixas diferentes. O programa é
+     grande (alguns GB) e lento, de 15 minutos a 1 hora por vídeo [chute]. A
+     rede do ambiente bloqueia o endereço de onde ele baixa o modelo
+     (`dl.fbaipublicfiles.com`, testado em 02/12/2026): é preciso liberar esse
+     endereço, com a aprovação do usuário. É o caminho recomendado.
+   - **Isolador de voz da ElevenLabs.** Rápido, mas custa cerca de 1.000
+     créditos por minuto de áudio [a confirmar]. Os dois vídeos (47 min)
+     gastariam cerca de 47 mil dos 65 mil créditos que restam no ciclo, e
+     esses créditos vão fazer falta na narração. Além disso, ele devolve só a
+     voz: para ter a música e os efeitos, eu teria que tirar a voz do áudio
+     original por subtração, o que costuma deixar restos [deduzido].
 2. **Medir o que sobrou:** quando a música entra, para e troca; o volume dela
    em relação à voz; o andamento (batidas por minuto); quantos efeitos por
    minuto e em que momentos (piadas, sustos, viradas); o tipo de cada efeito
