@@ -31,6 +31,14 @@ Canal no YouTube de histórias animadas, inventadas e divertidas.
 
 O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
 
+### Onde está cada coisa
+
+- `referencias/analise-canais.md`: análise dos canais de referência, decisões
+  em aberto e a lista de vídeos para analisar. Leia antes de trabalhar em
+  roteiro, estilo ou estratégia.
+- `referencias/dados/`: listas de vídeos de cada canal (visualizações, duração,
+  links).
+
 ## Ambiente
 
 - Serviços conectados: ElevenLabs (narração), OpenArt (imagens e vídeo) e
