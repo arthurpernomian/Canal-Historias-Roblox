@@ -1,7 +1,7 @@
 # C: Custki, "Nesta Cidade, É Proibido Cobrir o Rosto"
 
-Base reconstruída com o método B → C (ver `CLAUDE.md`). É o primeiro C: o
-formato ainda está aberto a ajustes do usuário.
+Base reconstruída com o método B → C (ver `CLAUDE.md`). É o primeiro C. O
+usuário aprovou o formato em 02/12/2026, e ele vale para os próximos.
 
 Arquivos desta pasta:
 
@@ -281,9 +281,14 @@ As cenas (sequências) estão na tabela do item 3.
   travesseiro, nova, tinta). [observado]
 - **Transições:** cortes secos. [deduzido pelos quadros]
 - **Som:** nenhum silêncio no vídeo inteiro. [observado] Volume médio de −14,2
-  LUFS, o padrão do YouTube, quase sem variação. [observado] Provavelmente há
-  música baixa contínua por baixo da voz. [deduzido] Músicas e efeitos sonoros
-  ainda precisam ser ouvidos por uma pessoa.
+  LUFS, o padrão do YouTube, quase sem variação. [observado]
+- **Fundo sonoro:** nas 88 pausas curtas entre palavras que deu para medir,
+  sempre há som por baixo da voz, cerca de 6 dB abaixo dela. [observado] Como a
+  voz quase não deixa pausas, não dá para saber se esse som é música, efeito ou
+  o fim das palavras. [deduzido] Na MSA, o fundo fica cerca de 10 dB abaixo da
+  voz e se comporta como música, e a transcrição marcou "soft piano music".
+  [observado] Para medir música e efeitos é preciso separar a voz do resto do
+  áudio (ver Pendências).
 
 ## 9. Embalagem
 
@@ -414,6 +419,7 @@ O que o Custki mudou:
 ## Pendências
 
 - B' (teste de volta), quando a produção estiver montada.
-- Ouvir músicas e efeitos sonoros.
+- Separar a voz do resto do áudio e medir música e efeitos sonoros (o que
+  falta decidir está em `producao/som.md`).
 - Analisar o segundo vídeo do Custki para separar o que é fórmula do canal e o
   que é só deste vídeo.

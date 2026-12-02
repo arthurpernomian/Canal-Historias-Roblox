@@ -38,11 +38,19 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   roteiro, estilo ou estratégia.
 - `referencias/dados/`: listas de vídeos de cada canal (visualizações, duração,
   links).
+- `referencias/ganchos-custki.md`: os tipos de gancho do Custki, medidos nos
+  títulos dos Shorts e dos vídeos longos, e os ganchos usados dentro do vídeo.
 - `analises/`: uma pasta por vídeo analisado, com o C (`C.md`), a transcrição
   com tempos e a lista de planos. O primeiro C completo é o do Custki
-  (`analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`); o formato ainda
-  espera os ajustes do usuário. A pasta da MSA só tem transcrição e planos,
-  usados na comparação.
+  (`analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`); o usuário aprovou
+  o formato, então ele é o modelo dos próximos. A pasta da MSA só tem
+  transcrição e planos, usados na comparação.
+- `ideias/banco-de-ideias.md`: ideias de vídeo para o usuário aprovar, com o
+  status de cada uma. Atualize o status quando ele responder.
+- `producao/avatar.md`: o avatar do canal (versões, ficha fixa, próximos passos
+  e custos). Imagens em `producao/avatar/conceitos/`.
+- `producao/som.md`: o que já se sabe sobre música e efeitos sonoros e o que
+  falta.
 - `ferramentas/`: os scripts que fazem as medições do método. Como usar:
   `ferramentas/LEIAME.md`.
 
@@ -61,6 +69,8 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   (`heatmap`). Ele mostra o que o público volta para ver; não mostra onde as
   pessoas saem do vídeo.
 - Os vídeos de referência chegam como arquivos enviados pelo usuário.
+- No OpenArt, as imagens do canal ficam no projeto "Personal Project", pasta
+  "Canal-Historia-Roblox" (escolha do usuário em 02/12/2026).
 
 ## Método B → C: engenharia reversa de vídeos
 

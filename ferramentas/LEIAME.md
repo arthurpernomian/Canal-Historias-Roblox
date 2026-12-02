@@ -64,3 +64,10 @@ Na ordem em que são usadas:
 | `marcos.py stt.json "frase" ...` | em que tempo cada frase começa |
 | `quadros.py VIDEO PASTA INICIO FIM PASSO PREFIXO` | painéis com quadros de um trecho |
 | `quadros_lista.py VIDEO PASTA PREFIXO "t1,t2,...;t1,t2,..."` | painéis com quadros em tempos escolhidos (cada grupo vira uma linha) |
+| `fundo_sonoro.py VIDEO stt.json` | som de fundo nas pausas entre palavras: volume e se parece música ou ruído |
+
+## 4. Ganchos de um canal
+
+| Script | O que faz |
+|---|---|
+| `familias.py CANAL-shorts.csv CANAL-videos-longos.csv` | classifica os títulos por tipo de gancho e mostra a mediana de visualizações (as regras usam palavras em inglês, feitas para os títulos do Custki) |
