@@ -38,6 +38,13 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   roteiro, estilo ou estratégia.
 - `referencias/dados/`: listas de vídeos de cada canal (visualizações, duração,
   links).
+- `analises/`: uma pasta por vídeo analisado, com o C (`C.md`), a transcrição
+  com tempos e a lista de planos. O primeiro C completo é o do Custki
+  (`analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`); o formato ainda
+  espera os ajustes do usuário. A pasta da MSA só tem transcrição e planos,
+  usados na comparação.
+- `ferramentas/`: os scripts que fazem as medições do método. Como usar:
+  `ferramentas/LEIAME.md`.
 
 ## Ambiente
 
@@ -50,6 +57,9 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   ficam bloqueados). Dados, comentários e thumbnails funcionam com
   `yt-dlp --js-runtimes node`. Legendas costumam ser bloqueadas por excesso de
   pedidos: não insista, transcreva a partir do arquivo de vídeo.
+- Os dados do `yt-dlp` trazem o gráfico de partes mais repetidas do vídeo
+  (`heatmap`). Ele mostra o que o público volta para ver; não mostra onde as
+  pessoas saem do vídeo.
 - Os vídeos de referência chegam como arquivos enviados pelo usuário.
 
 ## Método B → C: engenharia reversa de vídeos
@@ -107,7 +117,8 @@ Se faltar alguma coisa, diga o que falta antes de começar.
 
 ### Processo
 
-1. Colete: quadros do vídeo, cortes, transcrição, áudio, dados e comentários.
+1. Colete: quadros do vídeo, cortes, transcrição, áudio, dados, comentários e
+   o gráfico de partes mais repetidas.
 2. Monte C no formato acima. Prefira medir a opinar.
 3. Teste de volta (quando a produção estiver montada): produza B',
    compare com o mesmo trecho de B, liste as diferenças e corrija C.

@@ -3,9 +3,9 @@
 Data: 2026-12-02.
 
 Fonte: dados públicos do YouTube (lista de vídeos, visualizações, títulos,
-descrições, capítulos, comentários mais curtidos e thumbnails). Os vídeos em si
-ainda não foram assistidos: roteiro, narração e edição dependem dos arquivos
-(ver "Próximos passos").
+descrições, capítulos, comentários mais curtidos e thumbnails). Roteiro,
+narração e edição dependem dos arquivos dos vídeos: os dois primeiros já foram
+analisados (ver `analises/` e "Próximos passos").
 
 Legenda de confiança: **[observado]** veio direto dos dados; **[deduzido]** é
 interpretação que ainda precisa ser confirmada com os vídeos.
@@ -80,6 +80,10 @@ Canal brasileiro de animação estilo Roblox.
   GUILTY" ("No one has seen my real face", 75 milhões).
 - "NAMORE MEU FILHO POR $10 MILHÕES!" é a mesma cena de "DATE MY SON FOR $10
   MILLION" ("A Billionaire Hired Me To Date His Son", 61 milhões).
+
+Confirmado com os vídeos: o roteiro de "Nesta Cidade, É Proibido Cobrir o
+Rosto" segue o de "No one has seen my real face" cena por cena, com mudanças
+(ver a comparação em `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`).
 
 Os fãs percebem: "Parece referência do canal minha historia em animação
 igualzin" (55 curtidas). O canal "Minha História em Animação" tem histórias no
@@ -174,6 +178,9 @@ em IA").
 
 Ordem de prioridade. Os dois do Custki inteiros: é com eles que sai o primeiro C
 completo. Os outros podem ser os 5 primeiros minutos e o final.
+
+Situação em 02/12/2026: chegaram os itens 1 e 3. O item 1 já tem C; o item 3
+foi transcrito e usado na comparação desse C. Faltam os itens 2, 4 e 5.
 
 1. Custki: "Nesta Cidade, É Proibido Cobrir o Rosto" (1,3 milhão).
    https://www.youtube.com/watch?v=Jbsm3sW9lnw

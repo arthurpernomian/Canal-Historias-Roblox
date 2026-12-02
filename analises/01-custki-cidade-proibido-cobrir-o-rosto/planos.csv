@@ -1,0 +1,647 @@
+plano,inicio,fim,duracao_s,narracao_durante_o_plano
+1,00:00,00:01,1.1,"Nesta cidade, é proibido"
+2,00:01,00:02,1.4,"cobrir o rosto,"
+3,00:02,00:05,2.6,"mas a menina nova nunca mostrava o dela, nunca."
+4,00:05,00:07,2.6,"Sempre andava com o cabelo na frente, como uma cortina."
+5,00:07,00:09,1.3,Então a polícia pegou ela.
+6,00:09,00:10,1.8,"""Mostra o seu rosto"", gritou o policial."
+7,00:10,00:11,1.1,"E ela disse: ""Não""."
+8,00:11,00:12,0.9,Por quê? Porque debaixo
+9,00:12,00:13,0.7,daquele cabelo
+10,00:13,00:15,2.2,estava a menina mais famosa do mundo.
+11,00:15,00:17,1.4,"E se alguém visse o rosto dela,"
+12,00:17,00:19,2.6,o mundo inteiro ia descobrir onde ela estava se escondendo.
+13,00:19,00:21,1.7,"O policial começou a contar: ""Um""."
+14,00:21,00:25,4.3,"E eu não podia fazer nada, porque eu era o fã número um dela, e quem acusou ela fui eu."
+15,00:25,00:26,0.5,"""Dois""."
+16,00:26,00:30,4.0,"Pra você entender como a gente chegou ali, você precisa saber como funciona esta cidade."
+17,00:30,00:32,2.6,"Aqui, isso de não cobrir o rosto não é jeito de falar."
+18,00:32,00:34,1.5,"Tem uma câmera em cada poste,"
+19,00:34,00:35,0.8,"em cada esquina,"
+20,00:35,00:36,1.6,em cada porta de cada loja.
+21,00:36,00:40,3.9,"Se você cobrir o rosto, nem que seja por um segundo, a câmera apita e em menos de um minuto"
+22,00:40,00:43,2.7,"chega o policial Ramos na bicicleta dele, tocando o apito."
+23,00:43,00:44,1.4,Os cachecóis são proibidos.
+24,00:44,00:47,2.6,"No inverno, a cidade inteira anda com o nariz vermelho,"
+25,00:47,00:49,1.7,como um desfile de palhaços tristes.
+26,00:49,00:51,2.9,A única loja que vende cachecol vende de cinco centímetros.
+27,00:51,00:54,2.5,"Cobre o pescoço e só. Bom, metade do pescoço."
+28,00:54,00:56,2.1,"O apicultor da cidade trabalha sem véu,"
+29,00:56,00:58,1.7,por isso o rosto dele parece um mapa.
+30,00:58,01:00,2.3,Cada picada é uma abelha que não concordou com a lei.
+31,01:00,01:02,1.9,Aqui não existe festa surpresa.
+32,01:02,01:05,2.6,Ninguém pode se esconder atrás do sofá com as mãos no rosto.
+33,01:05,01:06,1.7,"Então o aniversariante entra em casa,"
+34,01:06,01:09,2.5,vê vinte pessoas sentadas na sala com cara de nada
+35,01:09,01:12,3.0,"e todo mundo diz: ""Surpresa!"", com muito pouco entusiasmo."
+36,01:12,01:15,2.8,Os bonés têm uma aba de no máximo cinco centímetros.
+37,01:15,01:16,1.7,"Por isso, na foto da escola, todo mundo"
+38,01:16,01:21,4.4,"sai apertando os olhos contra o sol, como se estivesse tentando ler uma coisa bem pequenininha lá longe."
+39,01:21,01:24,3.3,"E aí tem o espirro. Se você espirra no cotovelo, está cobrindo o rosto?"
+40,01:24,01:28,3.8,Ninguém sabe. Tem gente que está há três meses sendo julgada por causa de um espirro.
+41,01:28,01:30,2.0,Tem advogado que só pega caso de espirro.
+42,01:30,01:33,3.0,A regra existe por causa de uma coisa que aconteceu há quarenta anos.
+43,01:33,01:38,5.6,Um ladrão com o rosto coberto entrou em todas as casas da cidade numa noite só. Nunca descobriram quem era.
+44,01:38,01:40,1.8,"E o prefeito disse: ""Nunca mais."
+45,01:40,01:43,3.1,"Nunca mais ninguém nesta cidade vai esconder o rosto""."
+46,01:43,01:48,4.4,"E se você cobrir, te levam pra delegacia, te colocam contra a parede listrada e te dão"
+47,01:48,01:48,0.5,um número. Em
+48,01:48,01:53,4.4,"quarenta anos, só ficharam trezentas e vinte e quatro pessoas, quase todas por espirro."
+49,01:53,01:57,4.0,"A foto de cada fichado fica pregada no mural da praça, e lá ela fica, pra sempre."
+50,01:57,01:59,2.4,"O padeiro tem a dele lá faz vinte anos, porque um"
+51,01:59,02:02,2.6,dia o vento grudou um saco de farinha na cara dele.
+52,02:02,02:04,2.1,Até hoje o povo chama ele de enfarinhado.
+53,02:04,02:07,3.4,"Essa era a minha cidade, e esse era eu, antes de tudo, o do gorro verde."
+54,02:07,02:12,4.8,"Eu tenho que te confessar uma coisa. Eu era o brincalhão da cidade. Não o brincalhão simpático, o outro,"
+55,02:12,02:14,2.0,aquele que a diretora reconhecia pela voz.
+56,02:14,02:17,3.1,"Uma vez, eu enchi a sala dos professores de balões até o teto."
+57,02:17,02:19,2.1,Levaram duas horas pra achar o de matemática.
+58,02:19,02:22,3.2,"Outra vez, eu troquei as badaladas do relógio da praça por um pato."
+59,02:22,02:27,4.4,"Durante uma semana, ao meio-dia em ponto, a cidade inteira ouvia doze quá. Ninguém"
+60,02:27,02:30,3.6,"conseguia provar que tinha sido eu. Bom, todo mundo sabia que tinha sido eu,"
+61,02:30,02:34,3.7,"mas ninguém conseguia provar. E numa cidade cheia de câmeras, isso tem mérito."
+62,02:34,02:36,1.7,E eu tenho que te confessar outra coisa.
+63,02:36,02:39,3.3,O meu quarto era forrado do chão ao teto de pôsteres da Lina.
+64,02:39,02:42,3.3,"Se você não sabe quem é a Lina, é porque você mora numa caverna."
+65,02:42,02:43,0.8,A Lina era a modelo
+66,02:43,02:44,0.9,mais famosa
+67,02:44,02:45,0.9,"do mundo. Revistas,"
+68,02:45,02:46,1.3,"desfiles,"
+69,02:46,02:48,1.9,anúncios em prédios de vinte andares. O
+70,02:48,02:51,2.7,"rosto dela estava em todo lugar, nas caixas de cereal, nos"
+71,02:51,02:52,0.8,"caminhões,"
+72,02:52,02:55,3.3,"no meu travesseiro, literalmente. Eu tinha uma fronha com o rosto dela, mas"
+73,02:55,02:58,3.3,"eu não gostava dela por ser bonita. Bom, também, mas não só por isso. Quando"
+74,02:58,03:04,6.3,"eu era pequenininho, na feira da cidade, eu me perdi. Estava chovendo e eu estava sentado na beira da fonte, chorando, encharcado. E"
+75,03:04,03:10,5.2,"uma menina se agachou do meu lado, secou o meu rosto com a manga e colocou na minha cabeça um gorro verde. Este gorro."
+76,03:10,03:15,5.1,"Ela me disse: ""Com isso ninguém vai te perder. Dá pra ver de longe"". E depois me levou pela mão até onde estava a minha mãe."
+77,03:15,03:23,8.6,"Anos depois, eu vi o rosto dela numa revista e reconheci. Era a Lina. Antes de ficar famosa, ela tinha passado pela minha cidade. E desde aquele dia, eu nunca mais tirei o gorro."
+78,03:23,03:28,4.3,"Essa era a minha vida. Pegadinhas, pôsteres e o gorro. Até o dia em que saiu a notícia."
+79,03:28,03:29,1.7,Eu estava tomando café quando disseram na
+80,03:29,03:35,5.6,"TV: ""Lina desaparece. A modelo mais famosa do mundo cancelou todos os desfiles e ninguém sabe onde ela está""."
+81,03:35,03:44,9.2,"Mostraram os vídeos das últimas semanas. Um num hotel, onde um fã tinha se escondido dentro da mala dela. Quando ela abriu, o cara saiu com o vestido dela na mão, gritando: ""Uma foto, só uma foto""."
+82,03:44,03:54,9.7,"Outro em que um ator famosíssimo, Rodrigo Estreia, tinha se ajoelhado na frente dela num tapete vermelho pra pedir ela em casamento. Eles estavam saindo fazia cinco dias. Cinco. E quando ela disse não, ele"
+83,03:54,03:58,4.3,"se jogou no chão chorando como se tivessem pisado no rabo dele, rolando, de terno."
+84,03:58,04:05,6.6,"E eu, com a colher no meio do caminho, pensei: ""Coitada da Lina, tomara que ela esteja num lugar onde ninguém incomode ela"". E depois eu terminei o cereal, com"
+85,04:05,04:06,1.2,o rosto dela na caixa.
+86,04:06,04:08,2.2,"Naquela mesma semana, chegou a menina nova. Eu"
+87,04:08,04:10,2.2,estava indo pra escola de skate quando ouvi um grito. Tinha
+88,04:10,04:13,2.6,"uma menina parada no meio da rua e na frente dela,"
+89,04:13,04:16,2.9,"o cachorro do açougueiro, aquele do tamanho de um sofá, rosnando."
+90,04:16,04:18,2.0,O cachorro começou a correr na direção dela. E
+91,04:18,04:23,5.6,"nessa hora, eu tentei a minha melhor manobra de skate, aquela que nunca dá certo. E como sempre, não deu certo. O"
+92,04:23,04:28,4.8,"skate saiu voando, passou girando por cima da menina e caiu bem na frente do cachorro. O"
+93,04:28,04:31,3.1,cachorro se assustou tanto que saiu correndo com o rabo entre as pernas.
+94,04:31,04:34,3.0,"A menina se virou pra mim e disse: ""Você salvou a minha vida""."
+95,04:34,04:39,4.3,"E foi aí que eu vi ela direito. Bom, ver, ver mesmo, eu não vi nada. Ela"
+96,04:39,04:42,3.8,"usava uma peruca loira com uma franja tão comprida que chegava até o queixo,"
+97,04:42,04:44,1.8,óculos escuros por cima da franja
+98,04:44,04:49,4.7,e um moletom cinza três números maior com capuz na cabeça. Parecia uma cortina de tênis. Eu
+99,04:49,04:52,3.0,"peguei o meu skate e disse: ""Eu não te salvei, ele escorregou"". E"
+100,04:52,04:55,3.0,"ela insistiu: ""Mesmo assim, você me salvou. Qual é o seu nome?"""
+101,04:55,04:59,4.0,"E eu, porque eu era assim, disse: ""Você não faz o meu tipo, hein? Não se iluda"". Ela"
+102,04:59,05:02,3.2,"ficou parada, eu acho. Com tanto cabelo, era difícil saber. E"
+103,05:02,05:07,4.8,"depois disse, bem baixinho: ""Como é?"" Como se ninguém na vida tivesse dito isso pra ela. E"
+104,05:07,05:10,3.1,"nesse momento, a câmera do poste da esquina começou a apitar. O"
+105,05:10,05:16,5.7,"policial Ramos chegou de bicicleta, tocando o apito e freou tão forte que quase saiu voando por cima do guidão. ""Mocinha,"
+106,05:16,05:19,3.0,"aqui é proibido cobrir o rosto. Tira esse cabelo"". A"
+107,05:19,05:22,2.8,"menina deu um passo pra trás. ""Não posso"", ela disse. E"
+108,05:22,05:23,1.8,"o policial disse: ""Como assim não pode?"""
+109,05:23,05:26,2.9,"E ela disse: ""É o meu penteado. Eu penteio assim, é moda"". O"
+110,05:26,05:33,7.0,"policial tirou o caderninho, olhou ela de cima a baixo e disse: ""Cabelo não é cobrir, tecnicamente, mas os óculos sim, e o capuz também"". E"
+111,05:33,05:35,1.6,escreveu a primeira multa dela.
+112,05:35,05:39,4.2,"Ela tirou os óculos e o capuz. E por baixo continuava tendo cabelo, só cabelo. O"
+113,05:39,05:42,3.4,"policial ficou olhando a franja um tempão, como se fosse um problema de matemática,"
+114,05:42,05:45,2.1,"e no final disse: ""Estou de olho em você"". E"
+115,05:45,05:46,1.1,foi embora pedalando.
+116,05:46,05:48,2.2,Esse foi o primeiro dia. Não foi o último. Na
+117,05:48,05:51,3.5,"escola, a professora apresentou ela. ""Essa é a nossa colega nova, Anil""."
+118,05:51,05:54,3.0,"E lá do fundo alguém disse: ""Anil? Tipo lápis de cor?"""
+119,05:54,05:56,1.2,E a sala inteira riu.
+120,05:56,05:57,1.0,Esse alguém era eu. A
+121,05:57,06:00,3.0,manhã inteira a gente fez perguntas pra ela como se ela fosse uma cor.
+122,06:00,06:02,2.2,"""Anil, você vem antes ou depois do violeta?"
+123,06:02,06:04,2.0,"Ô Anil, dá pra usar você pra pintar o mar? Ô"
+124,06:04,06:06,2.0,"Anil, você gasta se a gente usar muito?"" Ela"
+125,06:06,06:09,2.9,não respondia. Colocou uns fones de ouvido enormes. E
+126,06:09,06:13,4.0,"eu, que era um gênio, tirei os fones dela e disse: ""Que foi, Anil? Acabou a tinta?"" E"
+127,06:13,06:17,4.0,"ela, sem se virar, disse: ""Lápis de cor não responde pra coisa que não sabe pintar."""
+128,06:17,06:19,2.2,"A sala inteira fez: ""Uuuh!"" E"
+129,06:19,06:22,3.3,eu fiquei de boca aberta. Ninguém me respondia assim. Ninguém.
+130,06:22,06:23,1.2,E aí a Paola entrou. A
+131,06:23,06:25,1.7,Paola era a rainha da escola. Bolsa
+132,06:25,06:26,0.8,"de marca, tênis"
+133,06:26,06:27,0.9,"de marca, unhas"
+134,06:27,06:28,0.8,"de marca, tudo"
+135,06:28,06:30,2.4,"de marca. Bom, tudo era imitação, mas de marca."
+136,06:30,06:33,3.2,E ela andava pelo corredor como se o corredor devesse dinheiro pra ela. A
+137,06:33,06:37,3.8,"Paola viu a nova e disse: ""Ai, não. Quem deixou uma cortina entrar na sala?"""
+138,06:37,06:40,2.8,E colocou um chiclete na cadeira dela antes que ela pudesse sentar.
+139,06:40,06:42,2.0,"""Aqui esquisita não senta"", ela disse."
+140,06:42,06:44,2.0,E aqui eu tenho que te contar uma coisa da Paola.
+141,06:44,06:49,5.7,"Anos atrás, antes da Lina ficar famosa, a Paola fez o teste pro comercial que deixou a Lina famosa. As duas foram, escolheram"
+142,06:49,06:50,0.8,a Lina.
+143,06:50,06:53,3.0,A Paola deu um chilique tão grande nesse teste que alguém gravou e o vídeo
+144,06:53,06:55,1.7,tem mais visualizações que o comercial.
+145,06:55,07:01,6.1,"Desde então, a Paola tem um clube, o Clube Anti-Lina. Elas se juntam no recreio pra falar mal dela, tem camisetas e"
+146,07:01,07:04,3.2,"tênis roxos iguais, pra todo mundo saber quem é do clube. Naquela"
+147,07:04,07:10,5.9,"manhã, a Paola disse: ""Vocês souberam que a Lina sumiu? Com certeza se escondeu porque ninguém mais gosta dela."" E"
+148,07:10,07:13,2.9,"eu disse: ""A Lina é a pessoa mais legal do mundo."" E"
+149,07:13,07:17,3.6,"a Paola disse: ""Ai, o do gorro está apaixonado por uma revista."" E"
+150,07:17,07:21,4.5,"lá de trás da franja, eu tive a impressão de ouvir a nova rindo, baixinho, mas rindo. Naquela"
+151,07:21,07:26,4.6,"noite, na cidade, aconteceu uma coisa que não acontecia fazia 40 anos. Alguém"
+152,07:26,07:29,3.0,entrou na padaria e levou todos os pães da vitrine. Na
+153,07:29,07:31,2.1,"manhã seguinte, entrou na loja de brinquedos. E"
+154,07:31,07:34,2.8,"na outra, na casa do prefeito, e levou a cartola dele. E as"
+155,07:34,07:41,7.3,"câmeras gravaram a mesma coisa as três vezes. Uma figura com o rosto coberto, com cabelo loiro, compridíssimo, cobrindo o rosto inteiro. E"
+156,07:41,07:45,3.6,"na cidade inteira, só tinha uma pessoa que cobria o rosto com o cabelo."
+157,07:45,07:47,2.6,"Na manhã seguinte, a cidade inteira olhava pra ela. Na"
+158,07:47,07:49,1.8,"padaria, no ponto de ônibus, na entrada"
+159,07:49,07:50,1.0,da escola. As
+160,07:50,07:53,2.6,pessoas mudavam de calçada quando viam ela chegando. E
+161,07:53,07:55,2.2,eu fiz uma coisa da qual não tenho orgulho.
+162,07:55,07:56,1.1,Eu fui na delegacia.
+163,07:56,08:00,4.3,O policial Ramos estava comendo uma rosquinha com muito cuidado pra não cobrir o rosto com ela. E eu
+164,08:00,08:06,5.4,"disse: ""Policial, a menina nova cobre o rosto com o cabelo. O ladrão cobre o rosto com o cabelo. Só estou dizendo."" O"
+165,08:06,08:09,3.2,"policial largou a rosquinha, pegou o caderninho e escreveu uma palavra"
+166,08:09,08:11,2.4,"só: ""Suspeita"". E sublinhou duas vezes."
+167,08:11,08:14,3.1,Eu não tinha prova nenhuma. Eu só queria ser quem ia resolver o caso.
+168,08:14,08:17,2.9,"E isso, já vou te avisando, foi o maior erro da minha vida."
+169,08:17,08:21,4.1,"Naquela semana, a nova não tinha com quem almoçar. Pegou a bandeja e procurou uma mesa. E"
+170,08:21,08:23,1.4,a única com lugar era a minha.
+171,08:23,08:27,4.5,"Na minha mesa estava o Beto, o meu melhor amigo. O Beto é gente boa, leal, engraçado, mas"
+172,08:27,08:32,4.6,ele tem um problema. Ele não consegue guardar segredo. Nenhum. Nem se você colar com fita. Se
+173,08:32,08:35,3.3,"você conta uma coisa pra ele de manhã, no recreio a escola inteira sabe"
+174,08:35,08:37,1.7,e na janta a sua avó já sabe.
+175,08:37,08:38,1.7,"A nova perguntou: ""Posso sentar?"" E"
+176,08:38,08:46,7.1,"eu disse: ""Claro, mas com uma condição. Você limpa o meu skate. Ontem eu passei por cima de uma coisa que o cachorro do açougueiro deixou e não era uma bola."""
+177,08:46,08:49,3.9,"Ela ficou pensando um segundo. Depois disse: ""Não, obrigada. Prefiro comer no chão."" E"
+178,08:49,08:55,5.2,"sentou no chão, com a bandeja, no meio do refeitório, e comeu tudo, tranquila, como se estivesse num piquenique. O"
+179,08:55,08:57,2.5,refeitório inteiro ficou em silêncio olhando pra ela. O
+180,08:57,09:02,5.3,"Beto falou no meu ouvido: ""Ela é doida."" E eu disse: ""É."" E depois eu disse: ""Pra falar a verdade, isso foi incrível."""
+181,09:02,09:08,5.8,"Desde aquele dia, toda vez que eu via ela, eu dizia: ""E aí, esquisita?"" E ela, sem se virar, respondia: ""E aí, brincalhão?"" Era"
+182,09:08,09:10,1.5,"o nosso jeito de se cumprimentar. Bom,"
+183,09:10,09:13,3.7,era o meu jeito de implicar com ela. E o jeito dela de não deixar barato. Enquanto
+184,09:13,09:16,2.2,"isso, a Paola tinha uma nova missão."
+185,09:16,09:20,4.0,"Todo dia, no recreio, ela subia no banco do pátio e contava fofocas da Lina. Que"
+186,09:20,09:27,7.5,"a Lina tinha bafo de peixe, que tinha caspa e que nas revistas apagavam no computador. Que três namorados terminaram com ela porque ela roncava igual trator. E as"
+187,09:27,09:30,3.1,"do clube diziam: ""Que nojo!"" E anotavam tudo num caderno."
+188,09:30,09:35,4.4,"Um dia, quando a Paola disse que a Lina era a pior pessoa do mundo, alguém respondeu antes de mim."
+189,09:35,09:39,4.2,"Era a nova. Ela disse: ""Se você odeia tanto ela, por que fala dela o dia inteiro?"
+190,09:39,09:40,1.5,Você tem um clube com camiseta.
+191,09:40,09:42,1.2,"Isso não é ódio, Paola."
+192,09:42,09:43,1.8,"Isso é ser fã com passos extras."""
+193,09:43,09:45,1.9,O pátio inteiro ficou em silêncio.
+194,09:45,09:48,2.5,E eu ri tão forte que saiu leite pelo meu nariz.
+195,09:48,09:50,2.5,"A Paola ficou vermelha, vermelha, vermelha. Achei"
+196,09:50,09:52,2.1,"que ela ia puxar o cabelo da nova, mas não."
+197,09:52,09:54,1.2,"Só apertou os dentes, deu"
+198,09:54,09:55,1.5,meia volta e foi embora. E
+199,09:55,09:57,2.4,"essas são as piores, as que vão embora caladas. No"
+200,09:57,10:01,3.5,"outro dia, a Paola disse pra ela no corredor: ""E esse moletom? Tirou do lixo?"""
+201,10:01,10:02,1.4,"E a nova não disse nada, mas"
+202,10:02,10:07,4.5,"no dia seguinte chegou com um casaco de grife, dos de verdade, daqueles que aparecem nas revistas. A"
+203,10:07,10:09,1.7,"Paola disse: ""Óbvio que é falso."" E"
+204,10:09,10:11,2.5,a nova tirou um papelzinho do bolso e colocou na mão dela.
+205,10:11,10:12,0.8,Era o recibo.
+206,10:12,10:17,4.7,"A Paola leu, o queixo dela caiu e pela primeira vez na vida, ela não teve nada pra dizer. Naquela"
+207,10:17,10:25,8.9,"tarde, eu alcancei ela na saída e disse: ""Você tem que me ensinar a fazer isso."" E ela disse: ""Só se você parar de me chamar de Anil."" E eu disse: ""Ufa, isso vai ser difícil, mas eu vou tentar."" E"
+208,10:25,10:28,2.6,"assim, sem eu perceber, a esquisita virou minha amiga. Eu"
+209,10:28,10:57,28.6,"ensinei ela a andar de skate no parque. Ela nunca tinha subido num. Ela me disse que antes não deixavam ela fazer nada em que ela pudesse se ralar. Eu perguntei: ""Quem não deixava?"" E ela disse: ""O meu trabalho."" E eu disse: ""Que trabalho?"" E ela caiu do skate. De propósito, eu acho. Numa dessas, o skate escapou de verdade e ela caiu de costas. Eu peguei ela bem antes de ela bater no chão. Fiquei ali, agachado, com ela nos braços, e pela primeira vez eu vi um pedacinho dos olhos dela entre a franja. Eram verdes. Ou foi o que me pareceu. E eu, porque eu sou assim, disse: ""Nossa, você é pesada, hein?"" Ela"
+210,10:57,11:01,3.9,"levantou num pulo e disse: ""Como é?"" E me deu um tapa no gorro. Eu mereci. Depois,"
+211,11:01,11:07,6.1,"a gente deitou na grama pra ver as nuvens. E ela me perguntou: ""Por que você gosta tanto da Lina? Você nunca viu ela pessoalmente."" E eu"
+212,11:07,11:11,4.3,"contei pra ela da feira, da fonte, da chuva, da menina que secou meu rosto com a manga."
+213,11:11,11:16,4.6,"Mostrei o gorro. Eu disse: ""Com isso, ninguém vai te perder. Dá pra ver de longe."" Foi isso que ela me disse."
+214,11:16,11:21,5.7,"Ela ficou bem quieta, tanto que eu achei que ela tinha dormido. E depois disse, bem baixinho: ""Com certeza ela também lembra."""
+215,11:21,11:25,3.6,"E eu ri. ""A Lina? De mim? A Lina conhece um milhão de pessoas."" E"
+216,11:25,11:28,2.7,"ela disse: ""Talvez, mas só pra um ela deu um gorro."" Naquela"
+217,11:28,11:31,3.0,"hora, eu não entendi por que ela disse isso com tanta certeza. Uma"
+218,11:31,11:34,3.7,"tarde, ela veio na minha casa fazer a lição. Eu abri a porta do meu quarto e ela ficou"
+219,11:34,11:37,3.0,"parada na entrada, olhando os pôsteres, do chão ao teto. A"
+220,11:37,11:38,0.8,"Lina na praia,"
+221,11:38,11:39,0.6,"a Lina em Paris,"
+222,11:39,11:40,1.6,"a Lina tomando sorvete, a"
+223,11:40,11:42,1.4,Lina no meu travesseiro. Ela
+224,11:42,11:45,3.0,"disse: ""Uau, é um pouco demais."" E"
+225,11:45,11:50,5.0,"eu disse: ""Ela não é perfeita? Nenhuma menina do mundo chega perto. É injusto com todas as outras."" E"
+226,11:50,11:54,4.2,"ela disse: ""E se um dia você conhecer ela e ela não for perfeita? E se ela roncar?"" E"
+227,11:54,11:56,2.3,"eu disse: ""Então ela ia roncar perfeito."" E"
+228,11:56,11:59,3.0,"ela cobriu o rosto. Bom, cobriu mais. Acho que ela estava rindo."
+229,11:59,12:02,2.7,"Uns dias depois, aconteceu uma coisa que ninguém esperava."
+230,12:02,12:05,3.1,Um carro preto compridíssimo estacionou na frente da escola e
+231,12:05,12:08,3.3,"desceu o Rodrigo Estrela, o ator, o do chão, o que chora de terno."
+232,12:08,12:10,2.2,Todas as meninas do corredor gritaram. A
+233,12:10,12:14,3.5,"Paola desmaiou. Bom, fingiu que desmaiou, mas esperou alguém olhar. E"
+234,12:14,12:19,4.8,"o Rodrigo Estrela andou pelo corredor de olhos fechados, farejando o ar igual cachorro, e disse: ""A"
+235,12:19,12:24,4.8,"Lina está aqui. O meu coração está dizendo. Eu sinto o perfume dela. Eu sinto. Ela está perto."" A"
+236,12:24,12:27,3.6,"nova saiu correndo pro banheiro, tão rápido que, ao passar pela porta, a franja"
+237,12:27,12:31,3.5,dela enroscou na maçaneta e mexeu. A peruca inteira foi pro lado. Por
+238,12:31,12:35,4.0,"um segundo, de onde eu estava, eu vi uma mecha de cabelo castanho debaixo do loiro. Mas"
+239,12:35,12:38,3.7,"aí ela entrou no banheiro e fechou a porta. E quando saiu, estava tudo no lugar. E eu"
+240,12:38,12:40,1.5,"pensei: ""Devo ter imaginado."" O"
+241,12:40,12:52,12.4,"policial Ramos tirou o Rodrigo Estrela da escola porque o ator estava com uns óculos escuros enormes. ""Cobrir o rosto, senhor. Multa."" E o Rodrigo gritou enquanto levavam ele: ""Lina, eu vou te esperar a vida inteira ou até quinta, que eu tenho umFilme."
+242,12:52,12:57,4.4,Depois veio a peça de teatro da escola. A professora colocou a nova e eu de par. E na
+243,12:57,13:01,4.8,"última cena, a gente tinha que dançar uma valsa, de mãos dadas, na frente de todo mundo. Eu"
+244,13:01,13:04,2.7,"disse: ""Nem morto!"" E fingi que vomitava. Ela"
+245,13:04,13:06,2.3,"disse: ""O que tem de errado em dançar comigo?"" E eu"
+246,13:06,13:08,2.0,"disse: ""Não quero pegar esquisitice."" E"
+247,13:08,13:11,2.1,"a sala inteira começou a gritar: ""Dança,"
+248,13:11,13:12,1.5,"dança, dança!"" Eu"
+249,13:12,13:17,4.8,"inventei de tudo, que o meu pé estava doendo, que o outro pé também, que eu tinha alergia à valsa."
+250,13:17,13:21,4.2,"Até que a professora perdeu a paciência e disse: ""Ou vocês dançam, ou os dois reprovam."""
+251,13:21,13:26,4.6,"Então eu dei a mão pra ela e a gente dançou. E pra falar a verdade, eu não sei explicar o que aconteceu."
+252,13:26,13:28,2.7,"Foi como se alguém tivesse enchido a minha barriga de borboletas,"
+253,13:28,13:36,7.7,"centenas, borboletas dando uma festa. E quando a música acabou, eu soltei a mão dela de uma vez e gritei: ""Esse é oficialmente o pior dia da minha vida!"""
+254,13:36,13:37,1.1,E todo mundo riu. Todo
+255,13:37,13:38,1.0,"mundo, menos ela."
+256,13:38,13:41,3.0,Ela foi embora sem dizer nada e não falou comigo o resto do dia.
+257,13:41,13:43,2.1,"De tarde, eu alcancei ela no caminho pra casa. Perguntei:"
+258,13:43,13:45,2.0,"""Você está brava por causa da valsa?"""
+259,13:45,13:51,5.7,"E ela disse: ""Não estou brava, mas dançar comigo não é nojento, sabia? Tem muita gente que faria fila pra dançar comigo."""
+260,13:51,13:52,1.4,"E eu disse: ""Ah, é? Quem?"""
+261,13:52,13:54,1.9,"E ela disse: ""Você não faz ideia."""
+262,13:54,13:59,4.3,"E eu disse a verdade: ""Se um dia eu dançar com você, quero que seja de verdade, não numa peça."""
+263,13:59,14:01,2.3,"E fui embora andando rápido, antes que ela visse o meu rosto,"
+264,14:01,14:03,1.8,que estava mais vermelho que um tomate.
+265,14:03,14:05,2.7,"No dia seguinte, no corredor, uma menina do clube da Paola esbarrou"
+266,14:05,14:08,2.4,na nova e derrubou um suco de uva nela.
+267,14:08,14:11,3.7,"""Ai, desculpa, desculpa. Eu tenho um moletom reserva no meu armário. Quer emprestado?"""
+268,14:11,14:14,2.3,A nova vestiu o moletom pra feira de ciências
+269,14:14,14:16,2.7,"e no meio da apresentação, ela começou a ficar roxa."
+270,14:16,14:17,0.9,"Primeiro as mãos, depois"
+271,14:17,14:18,0.9,"o pescoço,"
+272,14:18,14:20,1.3,depois a franja inteira.
+273,14:20,14:21,1.7,"O moletom estava cheio de tinta,"
+274,14:21,14:24,2.7,a mesma tinta roxa com que o clube pintava os tênis.
+275,14:24,14:25,1.5,A sala inteira começou a rir.
+276,14:25,14:27,1.6,Ela parecia uma uva gigante.
+277,14:27,14:29,2.0,"E o pior, eu também ri. Ri alto."
+278,14:29,14:30,0.8,Até que eu vi a Paola
+279,14:30,14:32,2.5,e a amiga dela batendo as mãos lá no fundo da sala.
+280,14:32,14:34,1.4,A nova foi pra enfermaria e
+281,14:34,14:38,4.6,"eu fiquei com uma sensação horrível na barriga, como quando você come uma coisa que sabe que estava estragada."
+282,14:38,14:40,2.1,"Naquela noite, eu fui bater na janela dela."
+283,14:40,14:41,0.6,Não me julga.
+284,14:41,14:43,2.1,"Eu tinha um presente, uma caixa de lápis de cor,"
+285,14:43,14:44,0.8,"mas de uma cor só,"
+286,14:44,14:46,1.8,"anil. Cinquenta lápis anil, com"
+287,14:46,14:49,3.6,"um bilhete que dizia: ""Desculpa por rir. Prometo nunca mais te chamar assim."""
+288,14:49,14:51,1.3,"Bom, depois deste presente,"
+289,14:51,14:53,2.0,eu subi na árvore e bati no vidro. Ela
+290,14:53,14:56,2.9,abriu a janela pra ver o que era. O meu pé escorregou e eu caí
+291,14:56,14:59,3.4,"de cabeça dentro do quarto dela, em cima de uma pilha de caixas."
+292,14:59,15:03,4.2,"Ela gritou e pegou um abajur. ""Sou eu, sou eu, o brincalhão."" Ela congelou e"
+293,15:03,15:06,2.4,"depois, bem rápido, pegou uma fronha e enrolou"
+294,15:06,15:07,1.4,"na cabeça, cobrindo tudo."
+295,15:07,15:08,1.5,Parecia um sushi de pijama.
+296,15:08,15:11,2.8,"Eu disse: ""Por que você está com uma fronha na cabeça à meia-noite?"""
+297,15:11,15:16,4.3,"E ela disse: ""Eu não tenho que te explicar nada. Você está invadindo o meu quarto. O que você quer?"""
+298,15:16,15:17,1.0,Eu dei os lápis pra ela.
+299,15:17,15:19,2.1,"Ela olhou a caixa, olhou o bilhete e riu."
+300,15:19,15:23,4.0,"Aquela risada lá de trás da fronha, baixinha, e me disse: ""Você é um bobo."" E"
+301,15:23,15:24,1.0,"eu disse: ""Eu sei."""
+302,15:24,15:27,3.5,E contei que tinha ouvido a Paola e a amiga dela no corredor falando da tinta
+303,15:27,15:29,1.6,e que isso não se faz com ninguém.
+304,15:29,15:31,2.1,"A gente conversou um tempo, sentados no chão,"
+305,15:31,15:32,0.9,"ela com a fronha, eu"
+306,15:32,15:32,0.7,com o meu gorro.
+307,15:32,15:34,2.0,"A TV estava desligada, na nossa frente."
+308,15:34,15:38,3.5,"E numa dessas, ela ajeitou a fronha, escorregou um pouquinho, só um segundo,"
+309,15:38,15:41,2.8,"mas na tela preta da TV, como num espelho, eu vi ela. Cabelo"
+310,15:41,15:43,2.3,"castanho, olhos verdes, aquele rosto,"
+311,15:43,15:46,2.7,"aquele rosto que estava colado no teto do meu quarto,"
+312,15:46,15:47,0.9,"no meu travesseiro,"
+313,15:47,15:48,1.2,na minha caixa de cereal.
+314,15:48,15:49,1.2,A menina nova era a
+315,15:49,15:50,0.6,Lina. Ela
+316,15:50,15:52,2.8,"não percebeu que eu tinha visto e eu não disse nada. Levantei,"
+317,15:52,15:57,4.2,"disse que já estava tarde, que a minha mãe ia me deixar de castigo e saí pela janela e caí"
+318,15:57,15:57,0.8,da árvore. Duas
+319,15:57,15:58,0.8,vezes. Naquela
+320,15:58,16:01,2.7,noite eu não dormi. Fiquei olhando os pôsteres do teto e todas
+321,16:01,16:03,2.1,as Linas do teto me olhavam de volta. E no
+322,16:03,16:06,3.4,"dia seguinte, eu fiz a pior coisa que eu podia fazer. Eu contei pro Beto. Ele"
+323,16:06,16:09,2.9,jurou que não ia contar pra ninguém. Jurou pelo cachorro dele. Na
+324,16:09,16:11,1.4,"hora do recreio, a Paola já"
+325,16:11,16:14,2.9,"sabia. A Paola não disse nada no recreio, nem na saída, e isso"
+326,16:14,16:16,2.4,"me deu mais medo do que se ela tivesse gritado. De tarde,"
+327,16:16,16:19,2.8,"nos alto-falantes da praça, deu pra ouvir a voz dela. ""Atenção,"
+328,16:19,16:20,1.0,cidade! Neste
+329,16:20,16:23,2.7,"sábado, na feira, no palco principal, eu vou mostrar"
+330,16:23,16:25,2.8,"pra vocês o rosto da pessoa que está roubando a gente, o"
+331,16:25,16:27,2.1,"rosto que ninguém viu. Não percam!"" E esse"
+332,16:27,16:29,2.0,sábado era daqui a três dias. Naquela
+333,16:29,16:33,3.5,"mesma noite, alguém entrou na prefeitura e roubou a coroa da feira, a coroa"
+334,16:33,16:35,1.8,dourada que é colocada na rainha da feira
+335,16:35,16:36,1.0,faz cem anos.
+336,16:36,16:40,3.9,"As câmeras gravaram de novo. Cabelo loiro, comprido, cobrindo o rosto inteiro e dessa"
+337,16:40,16:42,2.6,"vez, um moletom cinza, três números maior, igualzinho"
+338,16:42,16:43,1.1,ao da nova. No
+339,16:43,16:46,2.9,"outro dia, no mural da praça, alguém tinha pregado uma folha, uma"
+340,16:46,16:47,1.1,"foto da câmera e embaixo,"
+341,16:47,16:49,2.0,"com letras vermelhas: ""Quem é?"" E a"
+342,16:49,16:51,2.1,cidade inteira já tinha a sua resposta. Mas
+343,16:51,16:53,1.7,eu fiquei olhando a foto e alguma coisa
+344,16:53,16:54,0.9,não batia. A
+345,16:54,16:56,1.5,Paola sabia o segredo. A Paola
+346,16:56,16:58,2.3,odiava a Lina mais que tudo no mundo.
+347,16:58,17:03,4.9,"E de repente, bem quando a Paola descobre, aparece uma ladra vestida igualzinha à Lina disfarçada. Isso"
+348,17:03,17:04,1.1,não era coincidência.
+349,17:04,17:07,2.7,Eu tinha que consertar isso. E eu tentei três vezes. Na primeira
+350,17:07,17:10,3.4,"vez, eu cheguei na delegacia com uma caixa de rosquinhas como desculpa. Enquanto"
+351,17:10,17:12,1.8,"o policial Ramos escolhia a dele, eu"
+352,17:12,17:12,0.7,fui até o computador
+353,17:12,17:13,1.0,pra apagar o vídeo. Achei
+354,17:13,17:14,0.8,o vídeo. E quando
+355,17:14,17:16,1.7,"eu estava quase apertando apagar, senti"
+356,17:16,17:17,1.2,uma mão no meu ombro. O policial
+357,17:17,17:21,4.3,"Ramos, com a rosquinha na outra mão, disse: ""Eu sabia que alguém ia vir atrás desse vídeo. Só"
+358,17:21,17:23,1.1,"não sabia que ia ser você."""
+359,17:23,17:26,3.6,"E além disso, o vídeo tinha uma cópia na prefeitura. Não adiantava nada apagar. A"
+360,17:26,17:30,3.5,única coisa que eu consegui foi o policial achar que eu era cúmplice dela. Ele
+361,17:30,17:33,3.4,me deixou de castigo varrendo a praça todas as noites até a feira. Na
+362,17:33,17:35,2.2,"segunda vez, eu fui falar com ele de dia. Eu"
+363,17:35,17:38,2.7,"disse: ""Policial, eu me enganei. Não foi ela."" E ele"
+364,17:38,17:42,4.5,"me olhou por cima do caderninho e disse: ""Não foi você que veio me dizer que a nova era suspeita?"" Eu"
+365,17:42,17:43,0.8,disse que sim. E
+366,17:43,17:45,1.6,"ele disse: ""E agora, o que mudou?"" E"
+367,17:45,17:46,1.4,"eu não conseguia responder,"
+368,17:46,17:49,2.8,porque o que tinha mudado era que eu sabia quem ela era. E
+369,17:49,17:51,2.4,esse segredo não era meu. Eu fiquei calado. E o
+370,17:51,17:55,3.4,policial escreveu outra palavra do lado de suspeita: urgente. Daquela
+371,17:55,18:00,4.9,"vez, pela primeira vez, eu entendi uma coisa. Acusar alguém leva um segundo. Desacusar"
+372,18:00,18:01,1.3,não existe. Na terceira
+373,18:01,18:03,1.9,"vez, eu fui atrás dela. Encontrei"
+374,18:03,18:05,2.5,"ela no parque, sentada no banco, sozinha,"
+375,18:05,18:07,1.6,com o skate que eu tinha emprestado. Eu
+376,18:07,18:09,1.6,"disse: ""Eu sei quem você é."" Ela"
+377,18:09,18:12,3.6,"não se mexeu. E depois perguntou, bem devagar: ""Desde quando?"" E eu"
+378,18:12,18:13,0.7,"disse: ""Desde"
+379,18:13,18:14,1.2,"a noite dos lápis, a"
+380,18:14,18:15,0.6,"TV, o reflexo."""
+381,18:15,18:15,0.7,Ela
+382,18:15,18:17,1.8,"perguntou: ""Você contou pra alguém?"" E eu"
+383,18:17,18:19,1.9,"podia ter mentido, mas não menti. Eu"
+384,18:19,18:20,1.1,"disse: ""Pro Beto."" Ela"
+385,18:20,18:22,1.3,ficou calada um tempão
+386,18:22,18:24,2.1,"e depois disse: ""Sabe por que eu vim pra cá? Porque"
+387,18:24,18:26,2.3,"no mundo inteiro, as pessoas me olham e veem um pôster,"
+388,18:26,18:28,2.1,"uma revista, uma caixa de cereal. Eu queria"
+389,18:28,18:32,3.9,"que pelo menos uma vez alguém me visse de verdade, sem saber quem eu era."" E"
+390,18:32,18:36,3.7,"ela disse: ""Você era o único, o único que me tratou como qualquer pessoa. Você"
+391,18:36,18:37,1.3,"me chamou de esquisita, disse"
+392,18:37,18:39,2.3,"que eu era pesada, disse que eu não fazia o seu tipo. Foi"
+393,18:39,18:41,1.8,"a melhor coisa que me aconteceu em anos."""
+394,18:41,18:44,2.9,"E depois ela me perguntou o que mais doeu. ""Me fala a verdade. Desde"
+395,18:44,18:46,1.7,"aquela noite, você gosta de mim"
+396,18:46,18:47,1.2,"ou da dos seus pôsteres?"" E eu"
+397,18:47,18:48,1.3,não soube o que responder. E esse
+398,18:48,18:50,2.0,silêncio foi a resposta que ela ouviu. Ela
+399,18:50,18:52,2.3,"levantou, me devolveu o skate e foi embora.embora. Uma"
+400,18:52,18:56,3.1,"hora depois, o policial Ramos deteve ela na porta de casa e"
+401,18:56,18:57,1.5,levou ela pra delegacia. E foi
+402,18:57,18:59,2.2,assim que a gente chegou na parede listrada. Ela
+403,18:59,19:03,3.5,"contra a parede, com a plaquinha de culpada número 325. A câmera"
+404,19:03,19:04,1.2,"com a luz vermelha, o policial"
+405,19:04,19:06,1.8,"gritando: ""Mostra o seu rosto!"""
+406,19:06,19:07,1.0,"E ela: ""Não"". ""Um,"
+407,19:07,19:08,1.0,"dois..."" E aí,"
+408,19:08,19:11,3.2,"eu fiz a única coisa que eu sei fazer bem, uma pegadinha. Lembra"
+409,19:11,19:15,4.2,dos balões da sala dos professores? Nunca descobriram onde eu tinha escondido eles antes de encher. Estavam
+410,19:15,19:17,1.6,"no armário da delegacia, 300"
+411,19:17,19:18,1.1,"balões, com um"
+412,19:18,19:19,1.2,"tanque de ar pronto, porque"
+413,19:19,19:22,2.9,"sinceramente, ninguém procura nada numa delegacia. Eu abri"
+414,19:22,19:23,1.4,a válvula do tanque e em
+415,19:23,19:26,2.8,"10 segundos, a delegacia ficou cheia de balões, do"
+416,19:26,19:27,1.0,chão ao teto. Balões
+417,19:27,19:28,1.0,"vermelhos, azuis,"
+418,19:28,19:29,0.6,amarelos.
+419,19:29,19:29,0.6,O policial
+420,19:29,19:31,2.0,não enxergava nem o próprio caderninho. Dava
+421,19:31,19:35,3.2,"pra ouvir estouros pra todo lado e a voz dele, de algum lugar: ""Eu"
+422,19:35,19:37,2.7,"sei que é você, o do gorro, eu sei que é você!"" E no"
+423,19:37,19:40,3.1,"meio de tanto balão, a câmera da delegacia caiu do tripé e quebrou"
+424,19:40,19:41,0.9,no chão. Quando
+425,19:41,19:45,4.1,"finalmente todos os balões estouraram, o policial estava descabelado, suando,"
+426,19:45,19:47,1.8,com um balão roxo grudado no cap. Respirou
+427,19:47,19:52,4.4,"fundo e disse: ""Muito bem, não tem câmera, mas amanhã na feira tem uma maior, o"
+428,19:52,19:53,1.1,"telão da praça. Lá,"
+429,19:53,19:55,2.7,"a cidade inteira vai ver o seu rosto, ao mesmo tempo."" Ele"
+430,19:55,19:58,2.8,"deixou ela ir pra casa, com um policial vigiando a porta. Na saída,"
+431,19:58,20:01,2.9,"ela passou do meu lado e sem se virar, disse: ""Eu não"
+432,20:01,20:03,1.7,precisava que você me salvasse. Eu precisava
+433,20:03,20:05,2.4,"que você não contasse pra ninguém."" A"
+434,20:05,20:07,1.8,feira era no dia seguinte. Naquela
+435,20:07,20:09,2.4,"noite, era a minha vez de varrer a praça. Era o meu"
+436,20:09,20:10,0.8,castigo. As
+437,20:10,20:11,1.1,"ruas vazias, as barracas"
+438,20:11,20:13,1.5,"da feira montadas pela metade,"
+439,20:13,20:15,1.9,o palco com o telão desligado e
+440,20:15,20:17,2.2,"uma única luz acesa na praça inteira, a relojoaria."
+441,20:17,20:18,0.7,O relojoeiro
+442,20:18,20:20,2.6,"era o senhor mais calado da cidade, seu"
+443,20:20,20:21,0.8,Aurélio. Ninguém
+444,20:21,20:26,4.6,"falava com ele. Eu nunca soube por quê. Todo mundo cumprimentava ele de longe, ou nem isso. E ele consertava"
+445,20:26,20:29,3.3,"relógio sozinho, todas as noites, até bem tarde. Naquela"
+446,20:29,20:32,3.5,"noite, ele saiu na porta com duas canecas de chocolate quente, me deu uma"
+447,20:32,20:34,1.8,"e disse: ""Problemas com uma menina?"" Eu contei"
+448,20:34,20:35,1.2,"tudo pra ele. Bom, tudo"
+449,20:35,20:38,2.9,"menos quem ela era, que eu tinha acusado ela sem provas, que eu"
+450,20:38,20:39,1.2,"contei o segredo dela, que amanhã"
+451,20:39,20:43,3.6,iam obrigar ela a mostrar o rosto na frente da cidade inteira e que
+452,20:43,20:44,0.9,a culpa era minha. O
+453,20:44,20:46,2.1,seu Aurélio deu um gole no chocolate e disse:
+454,20:46,20:48,1.6,"""Quarenta anos atrás, um rapaz"
+455,20:48,20:52,3.9,"cobriu o rosto e entrou em todas as casas desta cidade numa noite só."" Eu"
+456,20:52,20:53,1.7,"disse: ""O ladrão, o da regra!"" E ele"
+457,20:53,20:57,4.2,"disse: ""É, era eu."" Ele me contou que a família dele não tinha o que comer naquele inverno, que ele"
+458,20:57,21:04,6.6,"levou comida, cobertores, coisas que ele achava que ninguém ia sentir falta, e que na semana seguinte, ele ficou com tanta vergonha que devolveu tudo,"
+459,21:04,21:06,2.3,"casa por casa, de noite, sem ninguém ver, mas"
+460,21:06,21:08,1.5,nunca disse que tinha sido ele. E
+461,21:08,21:10,2.3,"disse: ""A cidade nunca soube, mas eu sabia. E quando"
+462,21:10,21:13,3.3,"criaram a regra, eu senti que todas as câmeras estavam olhando pra mim. Eu cobri"
+463,21:13,21:16,2.4,o rosto por 40 anos sem cobrir o rosto. Por isso
+464,21:16,21:18,2.5,"ninguém fala comigo, porque eu parei de falar com todo mundo."" E"
+465,21:18,21:21,2.6,"depois ele me disse uma coisa que eu nunca vou esquecer: ""Eu cobri"
+466,21:21,21:23,2.3,o rosto porque tinha vergonha do que eu fiz. Essa
+467,21:23,21:26,2.7,menina cobre o rosto porque tem medo do que fazem com ela. Não
+468,21:26,21:27,1.4,"é a mesma coisa, rapaz. Um rosto"
+469,21:27,21:29,1.8,não te diz quem uma pessoa é. O que
+470,21:29,21:30,1.2,"ela faz, sim."" E completou:"
+471,21:30,21:33,2.4,"""As câmeras desta cidade veem tudo. O problema"
+472,21:33,21:35,2.1,"é que as pessoas só olham pro rosto."" Eu fiquei"
+473,21:35,21:38,3.1,"com a caneca na mão. As câmeras veem tudo, não só o rosto, tudo."
+474,21:38,21:41,3.1,E eu entendi outra coisa. Ela nunca me pediu pra ser fã dela. Ela
+475,21:41,21:43,1.6,tinha um milhão de fãs. O que ela me
+476,21:43,21:45,2.6,"pediu, sem dizer, foi pra eu ser amigo dela. E em vez"
+477,21:45,21:48,2.4,"disso, eu acusei ela, entreguei ela. E quando"
+478,21:48,21:50,2.7,"ela me perguntou se eu gostava dela, eu fiquei calado. Eu devolvi"
+479,21:50,21:52,1.8,"a caneca pro seu Aurélio, disse obrigado"
+480,21:52,21:54,1.5,e corri pra delegacia. O policial
+481,21:54,21:56,2.7,"Ramos ainda tinha pedacinhos de balão no uniforme, me viu"
+482,21:56,21:58,1.4,"entrando e suspirou: ""E agora?"""
+483,21:58,21:58,0.6,E eu
+484,21:58,22:00,1.8,"disse: ""Policial, o senhor tem razão. Eu acusei"
+485,22:00,22:03,2.5,"ela, sem provas, só porque ela cobriu o rosto. E"
+486,22:03,22:04,1.0,isso foi errado. Eu não
+487,22:04,22:06,2.7,"posso te dizer por que ela cobre, porque o segredo não é meu, mas eu"
+488,22:06,22:08,1.3,posso te pedir uma coisa. Me
+489,22:08,22:10,2.5,"deixa ver o vídeo inteiro, não só o rosto, inteiro."" O policial"
+490,22:10,22:12,1.6,me olhou por um tempão e depois
+491,22:12,22:14,1.8,virou a tela do computador pra mim. A gente
+492,22:14,22:15,1.2,assistiu junto. A figura
+493,22:15,22:16,1.4,"entrando na prefeitura, andando"
+494,22:16,22:25,9.1,"até a vitrine, abrindo a vitrine. E no segundo 42, ela se abaixa pra pegar a coroa. E por um instante, debaixo do moletom gigante, dá pra ver os pés. Tênis roxos, pintados"
+495,22:25,22:29,4.1,"à mão, com a mesma tinta roxa do moletom que pintou a nova na feira de ciências. Os tênis"
+496,22:29,22:31,1.5,do Clube Antilina. E na
+497,22:31,22:35,3.8,"mão que pega a coroa, unhas compridas, brilhantes, de marca. Bom,"
+498,22:35,22:36,1.6,de imitação de marca. O policial
+499,22:36,22:43,6.5,"tirou o cap e coçou a cabeça. Disse: ""Amanhã, na feira, a gente vai ver esse vídeo, inteiro, na frente de todo mundo."" E antes"
+500,22:43,22:45,2.1,"de ir embora, eu fiz mais uma coisa. Fui na"
+501,22:45,22:46,1.6,"casa do Beto, acordei ele e disse:"
+502,22:46,22:51,4.4,"""Beto, pela primeira vez na sua vida, eu vou te pedir pra contar uma coisa pra todo mundo. Que a cidade"
+503,22:51,22:53,1.9,"inteira vá amanhã no palco, que ninguém"
+504,22:53,22:54,1.0,"perca."" O Beto"
+505,22:54,22:56,2.1,nunca tinha ficado tão feliz. No
+506,22:56,22:58,2.0,"sábado, a praça estava lotada. Eu"
+507,22:58,23:00,1.7,nunca tinha visto tanta gente. Todas
+508,23:00,23:01,1.7,"as barracas, os brinquedos, a"
+509,23:01,23:02,1.0,roda gigante e todo
+510,23:02,23:04,1.5,mundo olhando pro palco. A Paola
+511,23:04,23:05,1.3,"subiu com o microfone, com"
+512,23:05,23:11,6.1,"um vestido brilhante, como se fosse apresentadora de um concurso, e disse: ""Pessoal, durante semanas uma pessoa roubou a gente, a que"
+513,23:11,23:14,2.4,"cobre o rosto, a que não deixa ninguém ver ela. Hoje,"
+514,23:14,23:16,2.2,"finalmente, vocês vão saber quem é."" E no"
+515,23:16,23:18,2.7,"telão, ela colocou o vídeo. A figura de cabelo loiro, o moletom"
+516,23:18,23:20,1.6,"cinza, a coroa. E as pessoas"
+517,23:20,23:23,3.2,"começaram a gritar: ""Mostra o rosto, mostra o rosto!"" Dois"
+518,23:23,23:25,2.0,policiais levaram a nova até o palco. Ela ficou
+519,23:25,23:27,2.2,"parada na beirada, com a franja cobrindo tudo e"
+520,23:27,23:29,1.1,as mãos tremendo. A Paola
+521,23:29,23:32,3.5,"andou na direção dela com a mão esticada, pronta pra puxar a peruca, e"
+522,23:32,23:36,3.5,"disse: ""Prontos pra ver o rosto da culpada número 325?"" E eu"
+523,23:36,23:37,1.5,"subi no palco, correndo. Tropecei"
+524,23:37,23:38,1.3,"no segundo degrau, mas subi."
+525,23:38,23:39,0.5,Fiquei
+526,23:39,23:41,2.0,"na frente dela e gritei pra cidade: ""Esperem!"
+527,23:41,23:43,1.9,"O vídeo não acabou!"" O policial"
+528,23:43,23:45,2.4,"Ramos, lá de baixo, apertou um botão. O vídeo"
+529,23:45,23:48,3.1,"continuou. A figura chegou perto da vitrine, se abaixou e o policial"
+530,23:48,23:50,2.1,pausou bem no segundo 42
+531,23:50,23:51,0.8,e deu zoom. No
+532,23:51,23:58,6.4,"telão, do tamanho de uma casa, um par de tênis roxos, pintados à mão, e uma mão com unhas compridas e brilhantes. A praça"
+533,23:58,24:00,2.3,inteira se virou pra olhar os pés da Paola. Tênis
+534,24:00,24:01,1.6,"roxos, pintados à mão. E depois"
+535,24:01,24:04,2.5,"as mãos da Paola, segurando o microfone. Unhas"
+536,24:04,24:06,1.7,"compridas, brilhantes. A Paola"
+537,24:06,24:08,2.4,"disse: ""O clube inteiro tem esses tênis."" E as"
+538,24:08,24:12,3.7,"12 meninas do clube, ao mesmo tempo, esconderam os pés atrás das pernas, igual"
+539,24:12,24:13,0.9,flamingos. E
+540,24:13,24:17,4.5,"aí a amiga da Paola, a do moletom com tinta, deu um passo à frente e disse, chorando: ""Eu não quero"
+541,24:17,24:18,0.9,mais mentir. A peruca
+542,24:18,24:21,2.5,está na mochila da Paola e a coroa também. Ela disse
+543,24:21,24:24,3.2,"pra gente que se alguém perguntasse, era pra dizer que foi a nova."" A Paola"
+544,24:24,24:26,2.7,tinha deixado a mochila de marca na beirada do palco. O policial
+545,24:26,24:28,1.2,abriu ali mesmo e
+546,24:28,24:33,5.4,dentro estava a peruca loira e a coroa da feira e a cartola do prefeito e meio quilo de pão da padaria. A Paola
+547,24:33,24:36,2.8,ficou sem palavras pela segunda vez na vida. E
+548,24:36,24:39,3.4,"o policial disse pra ela, bem tranquilo: ""Mocinha, você vai me acompanhar."" Mas"
+549,24:39,24:44,4.8,"as pessoas continuavam olhando pra nova. Ninguém gritava mais ladra, mas alguns ainda diziam: ""E por que ela"
+550,24:44,24:47,2.8,"cobre? Mostra o rosto, mostra o rosto!"" E eu"
+551,24:47,24:49,2.0,"fiquei de novo na frente dela e disse: ""Ela"
+552,24:49,24:50,1.1,não precisa. A regra
+553,24:50,24:53,2.9,"diz que ninguém pode cobrir o rosto pra fazer...""Fazer uma coisa errada. Ela"
+554,24:53,24:54,1.4,não fez nada de errado. Ela
+555,24:54,24:57,2.6,cobre o rosto porque o mundo inteiro fica olhando pra ela. E
+556,24:57,25:00,2.9,"a gente, em vez de conhecer ela, só pediu pra ela tirar. E eu"
+557,25:00,25:02,2.0,senti uma mão no meu ombro. Era ela. Ficou
+558,25:02,25:04,2.7,"do meu lado e disse baixinho, só pra mim: ""Obrigada,"
+559,25:04,25:07,2.2,"mas dessa vez eu quero fazer isso sozinha."" E ela"
+560,25:07,25:08,1.2,tirou a peruca. O cabelo
+561,25:08,25:10,2.2,castanho caiu sobre os ombros dela. Ela tirou
+562,25:10,25:11,1.1,os óculos. Olhos
+563,25:11,25:12,1.1,verdes. E na
+564,25:12,25:16,3.5,"praça inteira, que estava lotada, não deu pra ouvir nada, nenhum"
+565,25:16,25:17,1.0,barulho. Até os
+566,25:17,25:18,1.6,passarinhos ficaram quietos. E aí
+567,25:18,25:20,1.9,"alguém gritou: ""É a Lina!"" E a praça"
+568,25:20,25:22,1.4,explodiu. Gente
+569,25:22,25:24,2.5,"gritando, chorando, pegando celular. O"
+570,25:24,25:25,0.8,padeiro desmaiou
+571,25:25,25:26,1.4,em cima do próprio pão. O Beto
+572,25:26,25:30,3.7,"chorava como se tivessem contado pra ele a melhor fofoca da história, que,"
+573,25:30,25:32,1.5,"pra falar a verdade, era. A Lina"
+574,25:32,25:34,2.1,"pegou o microfone e disse: ""Sim,"
+575,25:34,25:34,0.8,sou eu. Eu vim pra
+576,25:34,25:38,3.6,esta cidade porque eu queria que alguém me conhecesse sem saber quem eu era. E alguém
+577,25:38,25:41,2.5,"conheceu. Ele me chamou de esquisita, disse que eu"
+578,25:41,25:41,0.9,era pesada e
+579,25:41,25:43,1.3,"me ensinou a andar de skate."""
+580,25:43,25:44,1.6,"E olhou pra mim e disse: ""Esse é o"
+581,25:44,25:47,2.8,"meu rosto. Vocês já viram ele num monte de revistas, mas eu"
+582,25:47,25:49,1.8,"gosto mais de quem eu sou aqui."" E"
+583,25:49,25:52,2.7,"bem nessa hora, alguém subiu no palco pelo lado, de terno,"
+584,25:52,25:53,1.4,"com um anel, Rodrigo"
+585,25:53,25:54,0.9,Estrela. Ele se
+586,25:54,25:57,3.1,"ajoelhou e gritou: ""Lina, eu sabia que ia te encontrar. Casa"
+587,25:57,25:58,0.9,"comigo!"" E a Lina,"
+588,25:58,26:00,2.5,"na frente da cidade inteira, disse: ""Não."""
+589,26:00,26:06,5.2,"E quando alguém te diz não, Rodrigo, é não. Não é talvez, não é continua tentando, é não. A praça"
+590,26:06,26:07,1.4,inteira aplaudiu. O
+591,26:07,26:11,3.7,"Rodrigo Estrela se jogou no chão chorando, rolando, de terno. E o policial"
+592,26:11,26:15,4.5,"Ramos levantou ele pelo braço e disse: ""E ainda por cima está de óculos escuros. Multa."""
+593,26:15,26:16,0.5,Quando
+594,26:16,26:18,2.4,"finalmente tudo se acalmou, eu fui até ela. Eu disse:"
+595,26:18,26:19,1.1,"""Desculpa, não por"
+596,26:19,26:20,1.2,"saber quem você era, por contar"
+597,26:20,26:22,1.3,e por te acusar e por
+598,26:22,26:24,1.9,"ficar calado quando você me perguntou."" Ela cruzou"
+599,26:24,26:25,1.1,"os braços. ""E agora,"
+600,26:25,26:26,1.7,"vai me pedir um autógrafo?"" E eu"
+601,26:26,26:31,4.2,"disse: ""Não, eu vou responder o que você me perguntou no parque. Eu não gosto da dos pôsteres. Eu gosto"
+602,26:31,26:33,1.9,"da que comeu no chão do refeitório, a que me respondeu"
+603,26:33,26:34,1.6,"aquilo do lápis de cor, a esquisita."
+604,26:34,26:36,1.7,"É dessa que eu gosto."" Ela ficou"
+605,26:36,26:38,1.7,calada e depois sorriu. Pela primeira
+606,26:38,26:41,3.0,"vez, eu vi o sorriso inteiro dela, sem franja. E ela"
+607,26:41,26:42,1.9,"disse: ""Então, agora a gente dança? Mas de"
+608,26:42,26:44,1.6,"verdade, não numa peça."" E no"
+609,26:44,26:47,3.1,"meio da praça, com a música da feira, a gente dançou uma valsa, de mãos"
+610,26:47,26:48,0.8,"dadas, na"
+611,26:48,26:49,1.4,frente da cidade inteira. E dessa
+612,26:49,26:52,2.5,"vez, eu não disse que era o pior dia da minha vida, porque"
+613,26:52,26:55,3.4,"foi o melhor. E aqui eu quero te perguntar uma coisa. Se você pudesse escolher, você"
+614,26:55,26:58,2.6,preferiria ser a pessoa mais famosa do mundo ou que ninguém
+615,26:58,26:59,1.6,soubesse quem você é? Me conta
+616,26:59,27:00,0.9,nos comentários.
+617,27:00,27:03,2.7,"Na segunda-feira, a Lina e eu fomos na delegacia, na"
+618,27:03,27:04,1.4,mesma parede listrada. O policial
+619,27:04,27:08,3.4,"Ramos pegou a ficha da culpada número 325, olhou um"
+620,27:08,27:09,1.6,tempo e rasgou no meio. Depois
+621,27:09,27:14,4.4,"pegou um carimbo e, num papel novo, escreveu com letras vermelhas: ""Inocente."" E com a câmera"
+622,27:14,27:17,2.8,"nova, ele tirou uma foto da gente, dos dois, contra a"
+623,27:17,27:18,1.2,parede listrada. Ela sem
+624,27:18,27:19,0.9,"peruca, eu com"
+625,27:19,27:20,0.9,"o meu gorro, sorrindo."
+626,27:20,27:20,0.6,E essa
+627,27:20,27:22,2.0,foto foi pregada no mural da praça. A Paola
+628,27:22,27:26,3.4,"devolveu tudo que levou, pediu desculpa pra Lina na frente da escola e passou"
+629,27:26,27:28,2.8,um mês limpando tinta roxa de todos os armários. A foto
+630,27:28,27:31,3.0,dela ficou no mural com o número 326. O clube
+631,27:31,27:34,2.3,anti-Lina fechou. Agora é um clube de skate. E a cidade
+632,27:34,27:40,5.8,"mudou a regra. Agora ela diz: ""Você pode cobrir o rosto se quiser. O que você não pode cobrir é o que você faz."" E o apicultor"
+633,27:40,27:42,2.2,finalmente comprou um véu. Naquela
+634,27:42,27:48,5.9,"tarde, na praça, o seu Aurélio saiu da relojoaria e pela primeira vez em 40 anos, cumprimentou alguém, o padeiro."
+635,27:48,27:50,2.1,"E o padeiro cumprimentou de volta, com a mão"
+636,27:50,27:51,1.2,cheia de farinha. No fim
+637,27:51,27:54,3.2,"do dia, a Lina ajeitou o meu gorro verde, que tinha ido pro lado, e disse:"
+638,27:54,27:57,2.8,"""Fica melhor em você do que na primeira vez que eu coloquei."" Eu fiquei"
+639,27:57,28:00,2.7,"congelado e disse: ""Você lembrava?"" E ela"
+640,28:00,28:01,1.7,"disse: ""Claro que eu lembrava. Um menininho"
+641,28:01,28:05,3.9,"chorando na fonte, na chuva, na feira de uma cidade pequenininha. Por que"
+642,28:05,28:09,3.4,"você acha que, de todas as cidades do mundo, eu escolhi esta?"" Naquele"
+643,28:09,28:11,2.6,"dia, eu tirei todos os pôsteres do meu quarto, todos"
+644,28:11,28:16,5.2,"menos um, a foto da delegacia. Ela sem peruca, eu com o meu gorro, contra a parede listrada. É a minha"
+645,28:16,28:21,4.8,"foto favorita, porque ali, finalmente, nós dois aparecemos de rosto descoberto. E se inscreve."
+646,28:21,28:23,1.5,
