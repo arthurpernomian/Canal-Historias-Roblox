@@ -282,13 +282,25 @@ As cenas (sequências) estão na tabela do item 3.
 - **Transições:** cortes secos. [deduzido pelos quadros]
 - **Som:** nenhum silêncio no vídeo inteiro. [observado] Volume médio de −14,2
   LUFS, o padrão do YouTube, quase sem variação. [observado]
-- **Fundo sonoro:** nas 88 pausas curtas entre palavras que deu para medir,
-  sempre há som por baixo da voz, cerca de 6 dB abaixo dela. [observado] Como a
-  voz quase não deixa pausas, não dá para saber se esse som é música, efeito ou
-  o fim das palavras. [deduzido] Na MSA, o fundo fica cerca de 10 dB abaixo da
-  voz e se comporta como música, e a transcrição marcou "soft piano music".
-  [observado] Para medir música e efeitos é preciso separar a voz do resto do
-  áudio (ver Pendências).
+- **Música:** medida com a voz separada pelo Demucs (detalhes e a comparação
+  com a MSA em `producao/som.md`).
+  - Toca por baixo da voz em 98% do tempo, cerca de 16 dB abaixo dela.
+    [observado]
+  - Não tem bateria e quase não tem grave: só melodia. [observado]
+  - Cada música é um loop de exatamente 2 minutos. [observado]
+  - Troca nas viradas da história: 14:38, 18:57, 22:04, 22:55, na revelação
+    (24:53 e 25:14) e em 27:00. [observado, com margem de uns 5 s]
+  - Tom maior quase o tempo todo; menor no mentor e da revelação até a
+    resolução. [o tom é observado; o clima é deduzido]
+  - Para de 2 a 6 s em 7 momentos: antes de piadas, em momentos tristes e na
+    revelação. A parada mais longa (6 s, em 25:17) cai quando a narração diz
+    "nenhum barulho". [observado]
+- **Efeitos sonoros:** 2 a 3 por minuto, nos 19 minutos em que deu para medir.
+  São 5 a 6 por minuto nas partes de piada e de 0 a 2 no resto. [observado]
+  - Quase sempre são o som do que a narração acabou de dizer: o apito, o "quá"
+    do pato, o tombo, o grito. [deduzido pelo formato do som]
+  - Há também sons curtos nas revelações. [deduzido]
+  - Não seguem os cortes de cena: não há "whoosh" de transição. [observado]
 
 ## 9. Embalagem
 
@@ -338,13 +350,14 @@ copiar histórias.
 
 - **Observado:** duração, cortes, ritmo da fala, número de vozes, ausência de
   pausas e de silêncio, volume, legendas, cenários, inserções, roteiro
-  completo, comentários, gráfico de partes mais repetidas, título, thumbnail e
-  descrição.
-- **Deduzido:** público, voz de adolescente, música de fundo contínua, cortes
-  sem transição.
-- **Chute:** voz feita por IA; programa 3D usado.
-- **Não dá para saber só pelo vídeo:** quais músicas e efeitos sonoros (precisa
-  ouvir); quanto tempo levou para produzir; se o roteiro foi escrito com IA;
+  completo, comentários, gráfico de partes mais repetidas, título, thumbnail,
+  descrição, e o volume, as trocas, as paradas e o tom da música (com a voz
+  separada).
+- **Deduzido:** público, voz de adolescente, cortes sem transição, o tipo de
+  cada efeito sonoro, o clima da música.
+- **Chute:** voz feita por IA; programa 3D usado; o instrumento da música.
+- **Não dá para saber só pelo vídeo:** o nome das músicas e como elas soam
+  (precisa ouvir); quanto tempo levou para produzir; se o roteiro foi escrito com IA;
   como os personagens são animados; quanto do público veio dos Shorts; em que
   ponto as pessoas saem do vídeo (só o dono do canal vê a retenção).
 - **Furo no roteiro, apontado pelo público:** a menina era mais velha quando o
@@ -419,7 +432,7 @@ O que o Custki mudou:
 ## Pendências
 
 - B' (teste de volta), quando a produção estiver montada.
-- Separar a voz do resto do áudio e medir música e efeitos sonoros (o que
-  falta decidir está em `producao/som.md`).
+- Ouvir a música separada para descrever o clima e os instrumentos (opcional;
+  veja `producao/som.md`).
 - Analisar o segundo vídeo do Custki para separar o que é fórmula do canal e o
   que é só deste vídeo.

@@ -1,60 +1,138 @@
 # Música e efeitos sonoros
 
-Situação em 02/12/2026: a separação com o Demucs está em andamento.
+Situação em 02/12/2026: a voz foi separada da música e dos efeitos com o
+Demucs, e os dois vídeos foram medidos.
 
 Decisões do usuário (02/12/2026): usar o Demucs, com o endereço do modelo
 liberado na rede do ambiente, e não gastar créditos da ElevenLabs com o
 isolador de voz.
 
-## O que já deu para medir
+Legenda: **[observado]** foi medido; **[deduzido]** é interpretação;
+**[chute]** é palpite.
 
-Script: `ferramentas/fundo_sonoro.py`. Ele mede o som nas pausas curtas entre
-as palavras.
+## Como foi medido
+
+- O Demucs (modelo `htdemucs`) separou cada vídeo em 4 faixas: voz, batidas,
+  grave e o resto (melodias e efeitos). Levou 633 s no vídeo do Custki
+  (28 min) e 452 s no da MSA (19 min).
+- Os scripts estão em `ferramentas/` (veja o `LEIAME.md`, seção 4).
+- Os efeitos foram achados comparando cada instante com o mesmo ponto da
+  música 2 minutos antes ou depois. O que só aparece numa das vezes é efeito.
+  Isso só funciona onde a música se repete igual; no Custki, isso vale para 19
+  dos 28 minutos.
+
+## Resultado
 
 | | Custki | MSA |
 |---|---|---|
-| Pausas medidas | 88 em 28 min | 605 em 19 min |
-| Volume da voz | −16,5 dBFS | −19,4 dBFS |
-| Som de fundo nas pausas | −22,9 dBFS (cerca de 6 dB abaixo da voz) | −29,8 dBFS (cerca de 10 dB abaixo da voz) |
-| Pausas com som de fundo | 100% | 99% |
-| Tipo de som | inconclusivo | parece música (a transcrição marcou "soft piano music") |
+| Música por baixo da voz | 98% do tempo | 94% do tempo |
+| Volume da música | cerca de 16 dB abaixo da voz | cerca de 13 dB abaixo da voz |
+| Instrumentos | sem bateria e quase sem grave: só melodia | sem bateria e sem grave na maior parte |
+| Repetição | cada música é um loop de exatamente 2 minutos | nenhuma repetição longa |
+| Pontos de troca na música [medição aproximada] | 52 em 28 min (1,8 por minuto) | 83 em 19 min (4,3 por minuto) |
+| Paradas da música (2 s ou mais) | 7, somando cerca de 20 s | 13, somando cerca de 46 s (fora o fim) |
+| Efeitos sonoros | 2 a 3 por minuto | não medido (sem loop para comparar) |
 
-Conclusão: nos dois vídeos sempre há algo tocando por baixo da voz. No Custki,
-a voz quase não deixa pausas, então não dá para ouvir o fundo sozinho. Para
-entender a música e os efeitos, é preciso separar a voz do resto do áudio.
+Tudo na tabela é [observado], menos onde está marcado.
 
-## O que falta
+[chute] Pelo formato do som, a música do Custki parece piano ou outro
+instrumento de corda tocada nota a nota. Só ouvindo dá para ter certeza.
 
-1. **Separar a voz do resto do áudio.** Dois caminhos:
-   - **Programa gratuito (Demucs), instalado aqui. Escolhido pelo usuário.**
-     Não gasta créditos e separa a voz, a música e os efeitos em faixas
-     diferentes. A instalação ocupa cerca de 6 GB, e ele é lento, de 15
-     minutos a 1 hora por vídeo [chute]. O endereço de onde ele baixa o modelo
-     (`dl.fbaipublicfiles.com`) foi liberado na rede do ambiente em
-     02/12/2026, com a aprovação do usuário. Como usar:
-     `ferramentas/LEIAME.md`.
-   - **Isolador de voz da ElevenLabs. Descartado pelo usuário.** Rápido, mas
-     custa cerca de 1.000 créditos por minuto de áudio [a confirmar]. Os dois
-     vídeos (47 min) gastariam cerca de 47 mil dos 65 mil créditos que restam
-     no ciclo, e esses créditos vão fazer falta na narração. Além disso, ele
-     devolve só a voz: para ter a música e os efeitos, eu teria que tirar a voz
-     do áudio original por subtração, o que costuma deixar restos [deduzido].
-2. **Medir o que sobrou:** quando a música entra, para e troca; o volume dela
-   em relação à voz; o andamento (batidas por minuto); quantos efeitos por
-   minuto e em que momentos (piadas, sustos, viradas); o tipo de cada efeito
-   (pelo formato do som).
-3. **Ajuda do usuário (opcional, uns 5 minutos):** ouvir 2 ou 3 minutos do vídeo
-   do Custki e contar o que ouviu. Por exemplo: "música animada o tempo todo",
-   "um 'boing' nas piadas", "um 'whoosh' quando muda de cena". Isso confirma o
-   que as medições mostrarem.
+## Custki: a música muda junto com a história
 
-O que eu não consigo: ouvir como uma pessoa. Consigo medir volume, ritmo e
-formato do som, mas a sensação ("música fofa", "música de suspense") é dedução,
-e não reconheço qual música exata é.
+As trocas mais fortes caem no começo dos blocos do roteiro do C
+(`analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`). [observado, com
+margem de uns 5 s]
 
-## Para os nossos vídeos
+| Troca de música | O que acontece na história |
+|---|---|
+| 9:57 | No meio de "A amizade", quando a Paola humilha a menina nova |
+| 14:38 | Começa a virada do meio: o narrador vai descobrir o segredo |
+| 18:57 | Começa a volta à cena do começo (a delegacia) |
+| 22:04 | Começa "A prova" (22:07) |
+| 22:55 | Começa o clímax (22:56) |
+| 24:53 e 25:14 | A revelação do rosto (25:16) |
+| 27:00 | Começa o epílogo |
 
-Música e efeitos não podem ser copiados dos canais de referência. Opções com
-licença: gerar efeitos e músicas na ElevenLabs ou no OpenArt (as duas
-plataformas têm essas ferramentas) ou usar a Biblioteca de Áudio do YouTube,
-que é gratuita.
+O tom da música é maior (soa alegre) quase o tempo todo. Fica menor (soa tenso
+ou triste) no mentor (20:30) e da revelação até a resolução (24:53 a 27:00).
+[o tom é observado; o clima é deduzido]
+
+## Custki: onde a música para
+
+| Quando | Duração | O que a narração diz |
+|---|---|---|
+| 2:10 | 2 s | "Eu tenho que te confessar uma coisa. Eu era o brincalhão da cidade." |
+| 2:22 | 2 s | "eu troquei as badaladas do relógio da praça por um pato" (logo antes da piada do "quá") |
+| 10:02 | 2 s | "E esse moletom? Tirou do lixo?" E a nova não disse nada. |
+| 16:37 | 3 s | O novo roubo: "As câmeras gravaram de novo." |
+| 18:37 | 3 s | A menina: "Você era o único que me tratou como qualquer pessoa." |
+| 24:56 | 2 s | O discurso do narrador no clímax |
+| 25:17 | 6 s | "não deu pra ouvir nada, nenhum barulho. Até os passarinhos ficaram quietos. E aí alguém gritou: 'É a Lina!'" |
+
+A parada mais longa é na revelação, que é o trecho mais repetido do vídeo, e
+acontece exatamente quando a narração diz "nenhum barulho". [observado]
+
+As paradas servem para três coisas [deduzido]:
+
+- dar tempo para uma piada;
+- pesar um momento triste;
+- dar impacto à revelação.
+
+## Custki: efeitos sonoros
+
+- **Quantos:** 2 a 3 sons por minuto, nos 19 minutos que deu para medir. Nos
+  minutos de piada (a apresentação do narrador, 2:00 a 4:00), chegam a 5 ou 6
+  por minuto. No resto, de 0 a 2. [observado]
+- **Onde:** no que a narração diz, e não nos cortes de cena. Só 6% dos efeitos
+  mais claros caem a até 0,25 s de um corte, menos do que cairia por acaso
+  (19%). Não há "whoosh" de transição. [observado]
+- **Que tipo:** quase sempre o som da coisa que acabou de ser dita [deduzido
+  pelo formato do som e pela fala no mesmo instante]:
+  - o apito do policial (0:42 e 5:13);
+  - uma buzina triste no "desfile de palhaços tristes" (0:48);
+  - o "quá" do pato (2:26);
+  - o tombo do ator rolando no chão (3:58);
+  - o grito (4:10);
+  - o pé que escorrega e a queda dentro das caixas (14:55).
+- **Acentos:** sons curtos nas revelações [deduzido]: "foi pra enfermaria"
+  (14:34), "a menina nova era a Lina" (15:49) e "senti uma mão no meu ombro"
+  (17:17).
+
+## MSA (para comparação)
+
+- A música muda com muito mais frequência e não se repete em loop.
+  [observado]
+- Ela para mais vezes. A parada mais longa é de 9 s (7:16); em 5:29 e 5:35 há
+  duas paradas de 5 s quase seguidas. [observado]
+- Os efeitos não foram medidos, porque sem loop não há com o que comparar.
+
+## Receita para os nossos vídeos [deduzido das medições do Custki]
+
+1. Música o tempo todo, uns 15 dB abaixo da voz, só com instrumentos de
+   melodia (sem bateria).
+2. Uma música por bloco do roteiro, em loop. Ela troca nas viradas: quando o
+   narrador descobre o segredo, quando a história volta à cena do começo, na
+   prova, no clímax, na revelação e no epílogo.
+3. Música alegre na maior parte. Música tensa ou triste nos pontos altos.
+4. Parar a música por 2 a 6 s antes de piadas, em momentos tristes e na
+   revelação principal. A parada mais longa fica na revelação.
+5. Efeitos: 2 a 3 por minuto, com o som do que a narração diz (apito, tombo,
+   grito). Mais efeitos nas partes de piada, poucos no resto. Um som curto em
+   cada revelação. Nada de efeito em cada corte.
+6. Tudo com licença, sem copiar música ou efeito dos canais de referência.
+   Opções a decidir:
+   - a Biblioteca de Áudio do YouTube (grátis);
+   - gerar no OpenArt (gasta créditos);
+   - gerar na ElevenLabs (gasta créditos, que hoje estão reservados para a
+     narração).
+
+## O que ainda falta
+
+- **O clima e os instrumentos, de ouvido.** Eu meço volume, tom e formato, mas
+  não ouço. O usuário pode ouvir 1 minuto da música separada (sem a voz) e
+  dizer como ela soa. A música separada fica só no scratchpad da sessão, não
+  no repositório.
+- **Os efeitos da MSA.**
+- **O segundo vídeo do Custki:** confirmar se o loop de 2 minutos, as trocas
+  nas viradas e as paradas se repetem.

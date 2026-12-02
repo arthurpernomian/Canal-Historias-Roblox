@@ -72,15 +72,29 @@ Instale uma vez por sessão (ocupa cerca de 6 GB). O modelo é baixado de
 `dl.fbaipublicfiles.com`, que está liberado na rede do ambiente.
 
 ```
-pip install demucs
+pip install demucs librosa
 ffmpeg -v error -i VIDEO -vn -ac 2 -ar 44100 audio.wav
 python3 -I -m demucs -n htdemucs -o PASTA audio.wav
 ```
 
 Sai a pasta `PASTA/htdemucs/audio/` com 4 faixas: `vocals.wav` (voz),
 `drums.wav` (batidas), `bass.wav` (grave) e `other.wav` (o resto: melodias e a
-maior parte dos efeitos). Aqui ele processou cerca de 2,6 segundos de áudio
-por segundo.
+maior parte dos efeitos). Aqui, um vídeo de 28 min levou 633 s.
+
+Depois, as medições, na ordem. `FAIXAS` é a pasta com as 4 faixas.
+
+| Script | O que faz |
+|---|---|
+| `som_niveis.py FAIXAS stt.json SAIDA.npz` | volume da voz e da música, e em quanto do tempo há música |
+| `som_trocas.py FAIXAS SAIDA.npz` | paradas da música, pontos de troca, andamento e tom de cada trecho (usa o `.npz` do `som_niveis.py`) |
+| `som_loop.py FAIXAS INICIO FIM` | procura repetição da música num trecho (no Custki, 120 s) |
+| `som_loop_minutos.py FAIXAS PERIODO` | minuto a minuto, o quanto a música é igual à do ciclo vizinho |
+| `som_efeitos_loop.py FAIXAS PERIODO cortes.csv stt.json SAIDA.json [LIMIAR]` | efeitos sonoros: o que existe num instante e não existe no mesmo ponto do loop (limiar usado: 6 dB) |
+| `som_painel.py FAIXAS PERIODO SAIDA.jpg "t1,t2,..."` | espectrogramas dos efeitos ao lado do mesmo ponto do loop, para conferir olhando |
+
+Conte os efeitos só nos minutos em que o `som_loop_minutos.py` dá 0,9 ou mais.
+Nos outros, a música não se repete igual, e o `som_efeitos_loop.py` confunde
+música nova com efeito.
 
 ## 5. Ganchos de um canal
 
