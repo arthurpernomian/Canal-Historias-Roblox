@@ -47,8 +47,10 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   transcrição e planos, usados na comparação.
 - `ideias/banco-de-ideias.md`: ideias de vídeo para o usuário aprovar, com o
   status de cada uma. Atualize o status quando ele responder.
-- `producao/avatar.md`: o avatar do canal (versões, ficha fixa, próximos passos
-  e custos). Imagens em `producao/avatar/conceitos/`.
+- `producao/avatar.md`: o avatar do canal (versão escolhida, ficha fixa,
+  próximos passos e custos). Imagens em `producao/avatar/conceitos/`; a
+  referência oficial em `producao/avatar/referencia/`. O usuário gera o avatar
+  no ChatGPT, com os prompts de `producao/avatar/prompts-chatgpt.md`.
 - `producao/som.md`: o que já se sabe sobre música e efeitos sonoros e o que
   falta.
 - `ferramentas/`: os scripts que fazem as medições do método. Como usar:
@@ -71,6 +73,11 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
 - Os vídeos de referência chegam como arquivos enviados pelo usuário.
 - No OpenArt, as imagens do canal ficam no projeto "Personal Project", pasta
   "Canal-Historia-Roblox" (escolha do usuário em 02/12/2026).
+- Para separar voz, música e efeitos, use o Demucs (`ferramentas/LEIAME.md`).
+  Ele não vem instalado; o endereço do modelo foi liberado na rede em
+  02/12/2026.
+- Créditos da ElevenLabs: o usuário pediu para não gastá-los com separação de
+  áudio (02/12/2026). Eles ficam para a narração.
 
 ## Método B → C: engenharia reversa de vídeos
 

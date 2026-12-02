@@ -5,6 +5,17 @@ Ideias de vídeo para o nosso canal, montadas com os tipos de gancho do Custki
 premissa do Custki ou da MSA. Quando uma ideia lembra um vídeo deles, isso está
 marcado em "Parecido com", para você decidir sabendo.
 
+## Escolha do usuário (02/12/2026)
+
+- **Aprovadas:** 01, 02, 05, 08, 10, 11, 13, 15, 17, 18, 20, 21, 22 e 23.
+- **Preferidas:** 01, 20, 21, 22, 18 e 23 (na ordem em que o usuário
+  escreveu). Elas entram primeiro na fila de produção e ganham roteiro com o
+  esqueleto do C.
+- As outras ficaram como "não escolhida" e podem voltar depois.
+- Várias aprovadas lembram temas do Custki ou da MSA (01, 10, 15, 18, 20, 21 e
+  22; veja "Parecido com"). No roteiro, a história precisa ser bem diferente da
+  deles.
+
 ## Como aprovar
 
 Responda com os números que você aprova (por exemplo, "aprovo 2, 5, 13"). As
@@ -24,36 +35,36 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 
 | Nº | Título | Status |
 |---|---|---|
-| 01 | Nesta CIDADE, quem tira ZERO vira ZUMBI | em aberto |
-| 02 | Nesta CIDADE, a sua SOMBRA conta os seus SEGREDOS | em aberto |
-| 03 | Nesta CIDADE, quem faz um GOL ganha um SUPERPODER | em aberto |
-| 04 | Nesta CIDADE, os ADULTOS dormem às 8 e as CRIANÇAS mandam | em aberto |
-| 05 | Nesta CIDADE, é PROIBIDO ter MEDO | em aberto |
-| 06 | Nesta CIDADE, quem é MAL-EDUCADO vira SAPO | em aberto |
-| 07 | Nesta CIDADE, as CASAS andam | em aberto |
-| 08 | Nesta CIDADE, cada pessoa tem uma MÚSICA | em aberto |
-| 09 | A MÁQUINA DE CHICLETE que dá SUPERPODERES | em aberto |
-| 10 | Tudo que eu DESENHO ganha VIDA | em aberto |
-| 11 | Acordei como DIRETOR da minha escola | em aberto |
-| 12 | Meu RELÓGIO volta 10 SEGUNDOS | em aberto |
-| 13 | Sou um ZUMBI na vida real | em aberto |
-| 14 | Sou um VAMPIRO na vida real (sua ideia) | em aberto |
-| 15 | Minha NAMORADA do ROBLOX é uma ZUMBI (sua ideia) | em aberto |
-| 16 | Acordei com 80 ANOS | em aberto |
-| 17 | Descobri que tinha 3 NAMORADAS (sua ideia) | em aberto |
-| 18 | A GAMER famosa é a menina nova | em aberto |
-| 19 | Minha PROFESSORA é uma SUPER-HEROÍNA | em aberto |
-| 20 | A menina de trás é uma ESPIÃ | em aberto |
-| 21 | GUARDA-COSTAS da filha do PREFEITO | em aberto |
-| 22 | Preso no PARQUE com o meu RIVAL | em aberto |
-| 23 | O ZELADOR é um NINJA | em aberto |
-| 24 | O ARMÁRIO sem número | em aberto |
-| 25 | O BONÉ que mostra pensamentos | em aberto |
-| 26 | A FASE SECRETA do videogame do AVÔ | em aberto |
-| 27 | O TIME MAIS FRACO do mundo | em aberto |
-| 28 | O PIOR aluno da ESCOLA DE SUPER-HERÓIS | em aberto |
-| 29 | O ÚNICO sem CELULAR | em aberto |
-| 30 | A BATERIA da minha crush em 1% | em aberto |
+| 01 | Nesta CIDADE, quem tira ZERO vira ZUMBI | aprovada, preferida ⭐ |
+| 02 | Nesta CIDADE, a sua SOMBRA conta os seus SEGREDOS | aprovada |
+| 03 | Nesta CIDADE, quem faz um GOL ganha um SUPERPODER | não escolhida |
+| 04 | Nesta CIDADE, os ADULTOS dormem às 8 e as CRIANÇAS mandam | não escolhida |
+| 05 | Nesta CIDADE, é PROIBIDO ter MEDO | aprovada |
+| 06 | Nesta CIDADE, quem é MAL-EDUCADO vira SAPO | não escolhida |
+| 07 | Nesta CIDADE, as CASAS andam | não escolhida |
+| 08 | Nesta CIDADE, cada pessoa tem uma MÚSICA | aprovada |
+| 09 | A MÁQUINA DE CHICLETE que dá SUPERPODERES | não escolhida |
+| 10 | Tudo que eu DESENHO ganha VIDA | aprovada |
+| 11 | Acordei como DIRETOR da minha escola | aprovada |
+| 12 | Meu RELÓGIO volta 10 SEGUNDOS | não escolhida |
+| 13 | Sou um ZUMBI na vida real | aprovada |
+| 14 | Sou um VAMPIRO na vida real (sua ideia) | não escolhida |
+| 15 | Minha NAMORADA do ROBLOX é uma ZUMBI (sua ideia) | aprovada |
+| 16 | Acordei com 80 ANOS | não escolhida |
+| 17 | Descobri que tinha 3 NAMORADAS (sua ideia) | aprovada |
+| 18 | A GAMER famosa é a menina nova | aprovada, preferida ⭐ |
+| 19 | Minha PROFESSORA é uma SUPER-HEROÍNA | não escolhida |
+| 20 | A menina de trás é uma ESPIÃ | aprovada, preferida ⭐ |
+| 21 | GUARDA-COSTAS da filha do PREFEITO | aprovada, preferida ⭐ |
+| 22 | Preso no PARQUE com o meu RIVAL | aprovada, preferida ⭐ |
+| 23 | O ZELADOR é um NINJA | aprovada, preferida ⭐ |
+| 24 | O ARMÁRIO sem número | não escolhida |
+| 25 | O BONÉ que mostra pensamentos | não escolhida |
+| 26 | A FASE SECRETA do videogame do AVÔ | não escolhida |
+| 27 | O TIME MAIS FRACO do mundo | não escolhida |
+| 28 | O PIOR aluno da ESCOLA DE SUPER-HERÓIS | não escolhida |
+| 29 | O ÚNICO sem CELULAR | não escolhida |
+| 30 | A BATERIA da minha crush em 1% | não escolhida |
 
 ## Regra do mundo
 

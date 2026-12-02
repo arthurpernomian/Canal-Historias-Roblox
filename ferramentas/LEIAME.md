@@ -66,7 +66,23 @@ Na ordem em que são usadas:
 | `quadros_lista.py VIDEO PASTA PREFIXO "t1,t2,...;t1,t2,..."` | painéis com quadros em tempos escolhidos (cada grupo vira uma linha) |
 | `fundo_sonoro.py VIDEO stt.json` | som de fundo nas pausas entre palavras: volume e se parece música ou ruído |
 
-## 4. Ganchos de um canal
+## 4. Separar voz, música e efeitos (Demucs)
+
+Instale uma vez por sessão (ocupa cerca de 6 GB). O modelo é baixado de
+`dl.fbaipublicfiles.com`, que está liberado na rede do ambiente.
+
+```
+pip install demucs
+ffmpeg -v error -i VIDEO -vn -ac 2 -ar 44100 audio.wav
+python3 -I -m demucs -n htdemucs -o PASTA audio.wav
+```
+
+Sai a pasta `PASTA/htdemucs/audio/` com 4 faixas: `vocals.wav` (voz),
+`drums.wav` (batidas), `bass.wav` (grave) e `other.wav` (o resto: melodias e a
+maior parte dos efeitos). Aqui ele processou cerca de 2,6 segundos de áudio
+por segundo.
+
+## 5. Ganchos de um canal
 
 | Script | O que faz |
 |---|---|

@@ -1,7 +1,9 @@
 # Avatar do canal
 
-Situação em 02/12/2026: primeiras versões prontas, esperando a escolha do
-usuário.
+Situação em 02/12/2026: o usuário escolheu a versão A, com curativo num dos
+olhos do capuz. Ele vai gerar o avatar no ChatGPT com os prompts de
+`producao/avatar/prompts-chatgpt.md` e a referência
+`producao/avatar/referencia/avatar-referencia.png`.
 
 ## O pedido
 
@@ -14,26 +16,28 @@ usuário.
   As versões foram criadas do zero, por descrição, para o avatar ser nosso e
   não uma edição da arte de outra pessoa.
 
-## As primeiras versões
+## As versões
 
-Feitas no OpenArt (GPT Image 2.5 Sunburst em 2K, 15 créditos cada, 60 no
-total), na pasta "Canal-Historia-Roblox". Cópias em `producao/avatar/conceitos/`.
+Feitas no OpenArt (GPT Image 2.5 Sunburst, em 2K), na pasta
+"Canal-Historia-Roblox". Cópias em `producao/avatar/conceitos/`.
 
-| Versão | Como é | Arquivos |
-|---|---|---|
-| A | O capuz é a cabeça do zumbi: olhos diferentes em cima, pontos de costura, um remendo e dentes tortos em volta do rosto | `A1-capuz-zumbi.jpg`, `A2-capuz-zumbi.jpg` |
-| B | Capuz liso e um zumbi estampado no peito | `B1-estampa-zumbi.jpg`, `B2-estampa-zumbi.jpg` |
+| Versão | Como é | Arquivos | Custo |
+|---|---|---|---|
+| A | O capuz é a cabeça do zumbi: olhos diferentes em cima, pontos de costura, um remendo e dentes tortos em volta do rosto | `A1-capuz-zumbi.jpg`, `A2-capuz-zumbi.jpg` | 15 créditos cada |
+| B | Capuz liso e um zumbi estampado no peito | `B1-estampa-zumbi.jpg`, `B2-estampa-zumbi.jpg` | 15 créditos cada |
+| A com curativo | A A2 editada: o olho grande ganhou pálpebra caída e pupila olhando para o lado; o olho menor ficou coberto por um curativo em X | `A2-curativo-1.jpg` (oficial), `A2-curativo-2.jpg` | 38 créditos as duas |
 
-Recomendação: **versão A**. O capuz de zumbi cria uma silhueta que se reconhece
-numa thumbnail pequena, como o gorro verde do Custki. A versão B parece um
-moletom estampado comum. Ajuste sugerido para a versão A: deixar os olhos do
-capuz com mais cara de zumbi (um deles com curativo, por exemplo), porque na A1
-eles lembram um sapo.
+**Escolha do usuário:** versão A (ele gostou da A1 e da A2), com o curativo. A
+referência oficial é a `A2-curativo-1`, guardada em PNG em `referencia/`. A A2
+foi a base porque mostra o capuz inteiro, de frente.
+
+Por que a A: o capuz de zumbi cria uma silhueta que se reconhece numa
+thumbnail pequena. Sem o curativo, os olhos do capuz lembravam um sapo.
 
 Cuidado: o verde também é a cor do gorro do Custki. O nosso verde-limão com
 fundo roxo já se diferencia, mas o tom precisa ser sempre o mesmo.
 
-## Ficha fixa (rascunho)
+## Ficha fixa
 
 A mesma descrição entra em todos os prompts, para o avatar sair sempre igual.
 Cores medidas na versão A2.
@@ -41,51 +45,61 @@ Cores medidas na versão A2.
 - **Nunca muda:** cabeça de cubo com rosto 2D simples (olhos pretos ovais,
   sobrancelhas grossas pretas, sorriso grande); pele morena clara (cerca de
   #DF9550); cabelo preto espetado (#181512); moletom verde-limão (cerca de
-  #A5D22B) com punhos verde-escuros e cordões pretos; o capuz de zumbi (se a
-  versão A for a escolhida).
+  #A5D22B) com punhos verde-escuros, bolso canguru e cordões pretos; o capuz de
+  zumbi, com o olho grande de pálpebra caída, o olho menor coberto por um
+  curativo bege em X, costuras, um remendo e dentes tortos em volta do rosto.
+- **Personalidade:** extrovertido, jovem e bem-humorado (escolha do usuário).
+- **Idade:** uns 11 anos [escolha minha, a partir de "jovem"].
+- **Calça e tênis:** calça jogger cinza-escura e tênis brancos com cadarço e
+  sola verde-limão [escolha minha; a referência só mostra da cintura para
+  cima].
 - **Pode mudar:** expressão, pose, objetos de cada história.
-- **Falta definir:** calça e tênis (aparecem quando fizermos o corpo inteiro).
+- **Falta:** o nome.
 
-Descrição em inglês para os prompts (ajustar depois da escolha):
+Descrição em inglês, para usar no OpenArt:
 
 ```
-Original Roblox-style blocky avatar boy, about 11 years old. Cube-shaped head with a
-simple flat 2D cartoon face: black oval eyes, thick black eyebrows, big friendly grin.
-Warm tan skin. Spiky messy black low-poly hair. Bright lime-green hoodie with dark green
-cuffs and black drawstrings; the hood is a cute cartoon zombie head with two mismatched
-eyes on top, stitch marks, a small patch and crooked white teeth framing the face.
-Faceted low-poly 3D render, soft lighting, saturated colors. Kid-friendly, not scary.
+Original Roblox-style blocky avatar boy, about 11 years old, outgoing and funny.
+Cube-shaped head with a simple flat 2D cartoon face: black oval eyes, thick black
+eyebrows, big friendly grin. Warm tan skin. Spiky messy black low-poly hair.
+Bright lime-green hoodie with dark green cuffs, kangaroo pocket and black
+drawstrings. The hood is always up and is a cute cartoon zombie head: one big
+round eye on top with a heavy droopy eyelid and a pupil looking to the side, a
+smaller eye covered by a beige X-shaped bandage, dark green stitch marks, a small
+torn patch and crooked white teeth framing the face. Dark gray jogger pants,
+white sneakers with lime-green laces and soles. Faceted low-poly 3D render, soft
+lighting, saturated colors. Kid-friendly, not scary.
 ```
+
+O prompt em português, para o ChatGPT, está em
+`producao/avatar/prompts-chatgpt.md`.
 
 ## O que falta para o avatar ficar pronto
 
-| Passo | O que é | Quem faz |
-|---|---|---|
-| 1 | Escolher a versão (A ou B) e os ajustes | Usuário |
-| 2 | Nome, idade e personalidade em 3 palavras (o narrador do Custki é "o brincalhão") | Usuário (eu posso sugerir) |
-| 3 | Corpo inteiro: frente, perfil, costas e três quartos | Eu, no OpenArt |
-| 4 | 12 expressões: feliz, rindo, assustado, envergonhado, bravo, triste, chorando, surpreso, apaixonado, piscando, pensativo, confiante | Eu |
-| 5 | 10 poses: andando, correndo, sentado, apontando, braços cruzados, pulando, de skate, mão no queixo, caído, acenando | Eu |
-| 6 | Versão para thumbnail, com expressão exagerada (o Custki usa um rosto mais caprichado nas thumbs) | Eu |
-| 7 | Teste de consistência: o avatar em 10 cenas diferentes, para ver se ele continua igual | Eu |
-| 8 | A voz do avatar: 3 opções de voz jovem e animada em português na ElevenLabs | Eu crio, o usuário escolhe |
-| 9 | B': 30 a 60 s com o avatar, a voz e a edição medida no C | Eu |
+| Passo | O que é | Quem faz | Situação |
+|---|---|---|---|
+| 1 | Escolher a versão e os ajustes | Usuário | Feito: versão A, com curativo |
+| 2 | Nome, idade e personalidade | Usuário | Personalidade definida; idade sugerida (11 anos); falta o nome |
+| 3 | Corpo inteiro: frente, três quartos, perfil e costas | Usuário, no ChatGPT | Prompt pronto |
+| 4 | 12 expressões | Usuário, no ChatGPT | Prompt pronto |
+| 5 | 10 poses | Usuário, no ChatGPT | Prompt pronto |
+| 6 | Versão para thumbnail | Usuário, no ChatGPT | Prompt pronto |
+| 7 | Conferir se o personagem ficou igual em todas as imagens e testar em cenas | Eu, com as imagens que o usuário mandar | Esperando as imagens |
+| 8 | A voz do avatar: 3 opções de voz jovem e animada em português | Eu crio, o usuário escolhe | Perguntar antes de gastar créditos da ElevenLabs |
+| 9 | B': 30 a 60 s com o avatar, a voz e a edição medida no C | Eu | Depois dos passos 3 a 8 |
 
-Os passos 3 a 6 devem sair com fundo transparente (o Seedream 5.5 do OpenArt faz
-PNG transparente), para o avatar poder ser colocado em qualquer cenário.
+As imagens dos passos 3 a 6 devem sair com fundo transparente, para o avatar
+poder ser colocado em qualquer cenário.
 
 Preço por imagem no OpenArt (consultado em 02/12/2026): Seedream 5.5 em 1K, 9
-créditos; GPT Image 2.5 Sunburst em 1K, 10 créditos; em 2K, 15 créditos.
-
-Estimativa para os passos 3 a 7: cerca de 40 imagens. Contando uma nova
-tentativa a cada duas imagens [chute], dá de 550 a 900 créditos. O saldo é de
-794 créditos, então convém fazer os testes em 1K e só as peças finais em 2K.
+créditos; GPT Image 2.5 Sunburst em 1K, 10 créditos; em 2K, 15 créditos. Com o
+avatar feito no ChatGPT, essas imagens não gastam créditos do OpenArt.
 
 ## Custo de produção (importante para o plano)
 
 - **Imagens:** um vídeo no ritmo do Custki tem cerca de 650 planos. Se cada plano
   fosse uma imagem nova de 10 créditos, seriam cerca de 6.500 créditos por
-  vídeo. O saldo do OpenArt em 02/12/2026 é de 794 créditos (plano Starter).
+  vídeo. O saldo do OpenArt em 02/12/2026 é de 756 créditos (plano Starter).
 - **A saída:** montar as cenas com peças que se reaproveitam: o avatar em poses
   e expressões (feito uma vez), cenários feitos uma vez por história e
   movimento de câmera (zoom, pan) na montagem, para tirar vários planos da
