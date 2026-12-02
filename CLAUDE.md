@@ -7,6 +7,17 @@ ficar salvos no repositório, e mudanças no método entram aqui.
 
 Responda em português do Brasil, em linguagem simples.
 
+## Comece por aqui
+
+Tudo o que já foi decidido no projeto está num lugar só: `DECISOES.md`. Leia
+esse arquivo antes de qualquer trabalho. Quando o usuário decidir algo novo,
+anote lá no mesmo dia, com a data, e envie para o repositório (commit e push)
+antes de terminar. Arquivos que o usuário manda pelo chat (imagens, áudios)
+também vão para o repositório, porque a máquina da sessão é apagada quando ela
+acaba.
+
+@DECISOES.md
+
 ## O projeto
 
 Canal no YouTube de histórias animadas, inventadas e divertidas.
@@ -19,8 +30,9 @@ Canal no YouTube de histórias animadas, inventadas e divertidas.
   - "O dia em que descobri que tinha 3 namoradas!"
   - "Sou um vampiro na vida real, mas ninguém pode saber!"
   - "Minha namorada do Roblox é uma zumbi??!"
-- Estilo visual: estilo Roblox. O avatar do canal ainda vai ser criado, e o
-  usuário vai mandar vídeos de referência do estilo.
+- Estilo visual: estilo Roblox. O avatar do canal já existe
+  (`producao/avatar.md`); os vídeos de referência chegam pelo Google Drive do
+  usuário (link no `DECISOES.md`).
 - Canal: ainda não foi criado.
 
 ### Canais de referência
@@ -33,6 +45,8 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
 
 ### Onde está cada coisa
 
+- `DECISOES.md`: tudo o que já foi decidido, num lugar só, e o que falta
+  decidir. Leia primeiro.
 - `referencias/analise-canais.md`: análise dos canais de referência, decisões
   em aberto e a lista de vídeos para analisar. Leia antes de trabalhar em
   roteiro, estilo ou estratégia.
@@ -51,9 +65,12 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   base da história (o A' do método), que o usuário aprova; depois, a narração
   completa vai para o `roteiro.md` da mesma pasta.
 - `producao/avatar.md`: o avatar do canal (versão escolhida, ficha fixa,
-  próximos passos e custos). Imagens em `producao/avatar/conceitos/`; a
-  referência oficial em `producao/avatar/referencia/`. O usuário gera o avatar
-  no ChatGPT, com os prompts de `producao/avatar/prompts-chatgpt.md`.
+  próximos passos e custos). As imagens oficiais, feitas pelo usuário no
+  ChatGPT, estão em `producao/avatar/oficial/`; as peças limpas para a
+  montagem saem do script `ferramentas/avatar_pecas.py`. Os primeiros
+  conceitos (OpenArt) estão em `producao/avatar/conceitos/` e
+  `producao/avatar/referencia/`. Os prompts do ChatGPT estão em
+  `producao/avatar/prompts-chatgpt.md`.
 - `producao/som.md`: o que já se sabe sobre música e efeitos sonoros e o que
   falta.
 - `ferramentas/`: os scripts que fazem as medições do método. Como usar:

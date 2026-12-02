@@ -101,3 +101,20 @@ música nova com efeito.
 | Script | O que faz |
 |---|---|
 | `familias.py CANAL-shorts.csv CANAL-videos-longos.csv` | classifica os títulos por tipo de gancho e mostra a mediana de visualizações (as regras usam palavras em inglês, feitas para os títulos do Custki) |
+
+## 6. Peças do avatar
+
+O `avatar_pecas.py` prepara as imagens oficiais do avatar
+(`producao/avatar/oficial/`) para a montagem:
+
+- apaga a névoa quase invisível e os pontinhos soltos em volta do personagem;
+- deixa o corpo 100% opaco;
+- pinta os pixels transparentes com a cor da borda mais próxima, para não
+  aparecer contorno colorido quando a imagem é aumentada ou diminuída;
+- corta as 3 folhas de expressões em 12 arquivos (`expressao-feliz.png` etc.).
+
+```
+python3 -I ferramentas/avatar_pecas.py producao/avatar/oficial PASTA_SAIDA
+```
+
+Salve a saída no scratchpad: ela sai de novo a qualquer momento, em uns 25 s.

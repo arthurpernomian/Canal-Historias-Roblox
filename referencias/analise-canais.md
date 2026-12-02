@@ -162,6 +162,9 @@ em IA").
 
 ## Decisões em aberto
 
+A lista atualizada do que falta decidir fica no `DECISOES.md` (seção 9). Esta
+é a análise de quando cada assunto apareceu.
+
 1. **Conteúdo para crianças.** Se o público principal é criança, o YouTube
    exige marcar os vídeos como "conteúdo para crianças". Isso desliga os
    comentários e as notificações, e os anúncios deixam de ser personalizados

@@ -1,9 +1,10 @@
 # Avatar do canal
 
-Situação em 02/12/2026: o usuário escolheu a versão A, com curativo num dos
-olhos do capuz. Ele vai gerar o avatar no ChatGPT com os prompts de
-`producao/avatar/prompts-chatgpt.md` e a referência
-`producao/avatar/referencia/avatar-referencia.png`.
+Situação em 02/12/2026: o usuário gerou o avatar no ChatGPT (versão A, com
+curativo num dos olhos do capuz) e mandou 14 imagens: a folha de 4 vistas, 12
+expressões e 10 poses. Elas estão em `producao/avatar/oficial/` e agora são a
+referência oficial. Conferi todas: o personagem saiu igual (veja "As imagens
+oficiais"). Falta o nome, a versão para thumbnail e a versão zumbi.
 
 ## O pedido
 
@@ -37,10 +38,51 @@ thumbnail pequena. Sem o curativo, os olhos do capuz lembravam um sapo.
 Cuidado: o verde também é a cor do gorro do Custki. O nosso verde-limão com
 fundo roxo já se diferencia, mas o tom precisa ser sempre o mesmo.
 
+## As imagens oficiais (ChatGPT)
+
+Feitas pelo usuário no ChatGPT com os prompts de `prompts-chatgpt.md`,
+recebidas em 02/12/2026. Ficam em `producao/avatar/oficial/`, do jeito que
+chegaram.
+
+| Arquivo | O que tem |
+|---|---|
+| `folha-4-vistas.png` | De frente, três quartos, perfil e costas, com fundo cinza |
+| `expressoes-feliz-rindo-assustado-envergonhado.png` | 4 expressões, da cintura para cima |
+| `expressoes-bravo-triste-chorando-surpreso.png` | 4 expressões |
+| `expressoes-apaixonado-piscando-pensativo-confiante.png` | 4 expressões |
+| `pose-01-andando.png` a `pose-10-acenando.png` | As 10 poses, na ordem do prompt: andando, correndo, sentado, apontando, braços cruzados, pulando, skate, pensando, caído e acenando |
+
+### Conferência (02/12/2026)
+
+- **O personagem é o mesmo nas 14 imagens:** capuz (olho grande de pálpebra
+  caída olhando para o lado, curativo em X no olho menor, costuras, remendo
+  rasgado, dentes tortos), rosto, cabelo, moletom, punhos, bolso, cordões,
+  calça e tênis. [observado]
+- **Os lados batem.** O olho grande e o remendo ficam do lado direito do
+  personagem; o curativo, do lado esquerdo, e aparece por trás na vista de
+  costas. [observado]
+- **Cores** (mediana das partes iluminadas): moletom de #9EC61B a #AFD21D
+  (ficha: #A5D22B); pele de #D4864C a #EC9A54 (ficha: #DF9550). A diferença
+  vem da luz de cada imagem. [observado]
+- **Diferença da ficha:** o cadarço saiu branco em todas as imagens (a ficha
+  pedia verde-limão). A ficha agora segue as imagens. [minha escolha]
+- **Fundo transparente:** nas 13 imagens com fundo transparente, o corpo não
+  fica 100% opaco (alfa de 251 a 254), e há uma névoa quase invisível em volta
+  (alfa de 1 a 12, de 1% a 3,5% da imagem), com pontinhos soltos. Em tamanho
+  normal ela não aparece, menos na pose 5 (braços cruzados): lá a névoa cobre
+  11% da imagem e vira um brilho em fundo escuro ou roxo. [observado]
+- **A correção:** o script `ferramentas/avatar_pecas.py` apaga a névoa e os
+  pontinhos, deixa o corpo opaco e corta as folhas de expressões em 12
+  arquivos. Conferi em fundo escuro, claro e roxo: o brilho da pose 5 sumiu.
+  Sobra só uma borda clara bem fina no alto do capuz, que se vê de perto em
+  fundo roxo. [observado]
+- **Não chegou:** a versão para thumbnail (prompt 5).
+
 ## Ficha fixa
 
 A mesma descrição entra em todos os prompts, para o avatar sair sempre igual.
-Cores medidas na versão A2.
+Cores medidas na versão A2. A referência visual agora é a folha de 4 vistas
+do ChatGPT (`oficial/folha-4-vistas.png`).
 
 - **Nunca muda:** cabeça de cubo com rosto 2D simples (olhos pretos ovais,
   sobrancelhas grossas pretas, sorriso grande); pele morena clara (cerca de
@@ -50,9 +92,10 @@ Cores medidas na versão A2.
   curativo bege em X, costuras, um remendo e dentes tortos em volta do rosto.
 - **Personalidade:** extrovertido, jovem e bem-humorado (escolha do usuário).
 - **Idade:** uns 11 anos [escolha minha, a partir de "jovem"].
-- **Calça e tênis:** calça jogger cinza-escura e tênis brancos com cadarço e
-  sola verde-limão [escolha minha; a referência só mostra da cintura para
-  cima].
+- **Calça e tênis:** calça jogger cinza-escura e tênis brancos com cadarço
+  branco e sola verde-limão [escolha minha; a referência só mostra da cintura
+  para cima. O cadarço era verde-limão e passou a branco em 02/12/2026, para
+  seguir as imagens do ChatGPT].
 - **Pode mudar:** expressão, pose, objetos de cada história.
 - **Falta:** o nome.
 
@@ -67,7 +110,7 @@ drawstrings. The hood is always up and is a cute cartoon zombie head: one big
 round eye on top with a heavy droopy eyelid and a pupil looking to the side, a
 smaller eye covered by a beige X-shaped bandage, dark green stitch marks, a small
 torn patch and crooked white teeth framing the face. Dark gray jogger pants,
-white sneakers with lime-green laces and soles. Faceted low-poly 3D render, soft
+white sneakers with white laces and lime-green soles. Faceted low-poly 3D render, soft
 lighting, saturated colors. Kid-friendly, not scary.
 ```
 
@@ -80,16 +123,18 @@ O prompt em português, para o ChatGPT, está em
 |---|---|---|---|
 | 1 | Escolher a versão e os ajustes | Usuário | Feito: versão A, com curativo |
 | 2 | Nome, idade e personalidade | Usuário | Personalidade definida; idade sugerida (11 anos); falta o nome |
-| 3 | Corpo inteiro: frente, três quartos, perfil e costas | Usuário, no ChatGPT | Prompt pronto |
-| 4 | 12 expressões | Usuário, no ChatGPT | Prompt pronto |
-| 5 | 10 poses | Usuário, no ChatGPT | Prompt pronto |
-| 6 | Versão para thumbnail | Usuário, no ChatGPT | Prompt pronto |
-| 7 | Conferir se o personagem ficou igual em todas as imagens e testar em cenas | Eu, com as imagens que o usuário mandar | Esperando as imagens |
+| 3 | Corpo inteiro: frente, três quartos, perfil e costas | Usuário, no ChatGPT | Feito em 02/12/2026 |
+| 4 | 12 expressões | Usuário, no ChatGPT | Feito em 02/12/2026 |
+| 5 | 10 poses | Usuário, no ChatGPT | Feito em 02/12/2026 |
+| 6 | Versão para thumbnail | Usuário, no ChatGPT | Falta (o prompt 5 está pronto) |
+| 7 | Conferir se o personagem ficou igual em todas as imagens e testar em cenas | Eu, com as imagens que o usuário mandar | Conferido em 02/12/2026; o teste numa cena de verdade fica para o B' |
 | 8 | A voz do avatar: 3 opções de voz jovem e animada em português | Eu crio, o usuário escolhe | Perguntar antes de gastar créditos da ElevenLabs |
-| 9 | B': 30 a 60 s com o avatar, a voz e a edição medida no C | Eu | Depois dos passos 3 a 8 |
+| 9 | B': 30 a 60 s com o avatar, a voz e a edição medida no C | Eu | Depois dos passos 6 e 8 |
+| 10 | Versão zumbi (no vídeo 01, o narrador vira zumbi) | Eu escrevo o prompt, o usuário gera no ChatGPT | Falta |
 
-As imagens dos passos 3 a 6 devem sair com fundo transparente, para o avatar
-poder ser colocado em qualquer cenário.
+As imagens dos passos 4 a 6 devem sair com fundo transparente, para o avatar
+poder ser colocado em qualquer cenário. A folha de 4 vistas (passo 3) tem
+fundo cinza, como o prompt pediu.
 
 Preço por imagem no OpenArt (consultado em 02/12/2026): Seedream 5.5 em 1K, 9
 créditos; GPT Image 2.5 Sunburst em 1K, 10 créditos; em 2K, 15 créditos. Com o

@@ -1,11 +1,14 @@
 # Prompts do avatar para o ChatGPT
 
 O usuário escolheu a versão A em 02/12/2026, com curativo no olho do capuz,
-e vai gerar o avatar no ChatGPT.
+e gerou o avatar no ChatGPT no mesmo dia. Os pedidos 1 a 4 estão feitos, e as
+imagens estão em `producao/avatar/oficial/`. Falta o pedido 5 (thumbnail).
 
-- **Referência visual:** `producao/avatar/referencia/avatar-referencia.png`.
-  É a versão A2 com o curativo (as duas tentativas estão em `conceitos/`,
-  `A2-curativo-1.jpg` e `A2-curativo-2.jpg`; a oficial é a 1).
+- **Referência visual:** nos próximos pedidos, anexe a folha de 4 vistas feita
+  no ChatGPT, `producao/avatar/oficial/folha-4-vistas.png`. A primeira
+  referência foi `producao/avatar/referencia/avatar-referencia.png`, a versão
+  A2 com o curativo (as duas tentativas estão em `conceitos/`,
+  `A2-curativo-1.jpg` e `A2-curativo-2.jpg`; a oficial foi a 1).
 - **Personalidade:** extrovertido, jovem e bem-humorado (escolha do usuário).
 - **Idade:** uns 11 anos (escolha minha, a partir de "jovem"; pode mudar).
 - **Calça e tênis:** escolha minha, porque a referência só mostra da cintura
@@ -44,7 +47,7 @@ Como ele é (não mude nada disso):
 - Cabelo preto (#181512) espetado e bagunçado, em blocos, saindo pelo capuz.
 - Moletom verde-limão (#A5D22B) com punhos verde-escuros, bolso canguru e cordões pretos.
 - O capuz fica sempre levantado e é a cabeça de um zumbi fofo de desenho: no alto, um olho grande e redondo com a pálpebra caída e a pupila olhando para o lado, e um olho menor coberto por um curativo bege em X; costuras verde-escuras; um remendo rasgado na lateral; dentes brancos tortos em volta da abertura do rosto.
-- Calça jogger cinza-escura e tênis brancos com cadarço e sola verde-limão.
+- Calça jogger cinza-escura e tênis brancos com cadarço branco e sola verde-limão.
 - Corpo de blocos com proporções de avatar do Roblox: tronco retangular, braços e pernas retos.
 - Luz suave de estúdio com luz de contorno, cores vivas e saturadas.
 - Divertido e para crianças, nada assustador. Sem texto, sem logotipo, sem marca-d'água.
