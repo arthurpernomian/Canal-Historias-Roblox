@@ -82,7 +82,9 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   status de cada uma. Atualize o status quando ele responder.
 - `roteiros/`: uma pasta por vídeo do canal. Primeiro vem a `historia.md`, a
   base da história (o A' do método), que o usuário aprova; depois, a narração
-  completa vai para o `roteiro.md` da mesma pasta.
+  completa vai para o `roteiro.md` da mesma pasta. O `plano.md` da pasta diz
+  como a narração é escrita e conferida (formato da tabela e medidas, feitas
+  com `ferramentas/roteiro_medir.py`).
 - `producao/avatar.md`: o avatar do canal (versão escolhida, ficha fixa,
   próximos passos e custos). As imagens oficiais, feitas pelo usuário no
   ChatGPT, estão em `producao/avatar/oficial/`; as peças limpas para a

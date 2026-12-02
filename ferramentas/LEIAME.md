@@ -118,3 +118,28 @@ python3 -I ferramentas/avatar_pecas.py producao/avatar/oficial PASTA_SAIDA
 ```
 
 Salve a saída no scratchpad: ela sai de novo a qualquer momento, em uns 25 s.
+
+## 7. Medir um roteiro nosso
+
+O `roteiro_medir.py` mede os roteiros do canal (`roteiros/*/roteiro.md`) com as
+mesmas medidas do C: o começo estimado de cada linha e de cada bloco, palavras,
+falas entre aspas, palavras por frase, linhas (cortes) e efeitos por minuto. O
+formato do roteiro está em `roteiros/01-zero-vira-zumbi/plano.md`.
+
+```
+python3 -I ferramentas/roteiro_medir.py roteiros/PASTA/roteiro.md --preencher
+python3 -I ferramentas/roteiro_medir.py roteiros/PASTA/roteiro.md --onde "outdoor" "Rimaldo" \
+  --comparar analises/01-custki-cidade-proibido-cobrir-o-rosto/transcricao.txt
+```
+
+- `--preencher` escreve na coluna Tempo o começo estimado de cada linha.
+- `--ppm` muda o ritmo usado na conta (padrão: 230 palavras por minuto; o
+  Custki fala 237). Quando a voz do canal for medida no B', use o ritmo dela.
+- `--onde` diz em que tempo um termo aparece (na narração ou na imagem), para
+  conferir o plantar e pagar.
+- `--comparar` procura sequências de 6 palavras iguais às de uma transcrição,
+  para garantir que nada foi copiado.
+- Os avisos mostram algarismos e sinais na narração (a voz lê o que está
+  escrito; escreva por extenso) e falas com aspas sem par.
+
+Testes: `python3 -I -m pytest -q ferramentas/test_roteiro_medir.py`.
