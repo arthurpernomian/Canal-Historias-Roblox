@@ -13,7 +13,8 @@ imagens estão em `producao/avatar/oficial/`. Falta o pedido 5 (thumbnail).
 - **Idade:** uns 11 anos (escolha minha, a partir de "jovem"; pode mudar).
 - **Calça e tênis:** escolha minha, porque a referência só mostra da cintura
   para cima. Para trocar, mude essa linha no prompt.
-- **Nome:** ainda não foi escolhido.
+- **Nome:** Kromo (escolha do usuário em 02/12/2026). Os prompts não precisam
+  do nome: ele não aparece escrito nas imagens.
 
 ## Como usar
 

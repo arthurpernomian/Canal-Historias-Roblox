@@ -1,9 +1,11 @@
 # Roteiro 01: "Nesta CIDADE, quem tira ZERO vira ZUMBI 🧟"
 
-Situação em 02/12/2026: **proposta revisada, esperando a aprovação do usuário.**
-Um revisor leu a primeira versão e achou 5 pontos. O usuário respondeu 2
-(história solta; a Duda é a crush dele, de leve), e eu resolvi os outros 3.
-Veja "Revisão de 02/12/2026", perto do fim.
+Situação em 02/12/2026: **aprovada pelo usuário** ("Está aprovado o roteiro").
+No mesmo dia, ele deu o nome do narrador: **Kromo**. Com a aprovação, o que
+está marcado [proposta] vale como aprovado e só muda se o usuário pedir.
+Antes, um revisor tinha lido a primeira versão e achado 5 pontos; o usuário
+respondeu 2 (história solta; a Duda é a crush dele, de leve), e eu resolvi os
+outros 3. Veja "Revisão de 02/12/2026", perto do fim.
 
 Este arquivo é a base da história (o A' do método, ver `CLAUDE.md`): o esqueleto
 do C do Custki (`analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`, item 4)
@@ -11,9 +13,10 @@ com uma história nossa. Do Custki vêm só as funções de cada etapa: abrir no
 momento mais tenso, plantar e pagar, três tentativas que falham. A história, os
 personagens, as falas e as piadas são novos.
 
-Depois da aprovação, a narração completa vai para `roteiro.md`, nesta pasta, com
-o que a narração diz, o que aparece e o som de cada trecho. Por enquanto há só
-uma amostra do gancho, no fim deste arquivo.
+A narração completa fica em `roteiro.md`, nesta pasta, com o que a narração
+diz, o que aparece e o som de cada trecho. Como ela é escrita e conferida está
+em `plano.md`. A amostra do gancho, no fim deste arquivo, foi a primeira versão
+do tom.
 
 Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
 **[proposta]** escolha minha, que pode ser trocada.
@@ -28,15 +31,14 @@ Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
   minutos (mediana de 30). Com 25 cabe o esqueleto inteiro.
 - **Narração:** cerca de 5.500 palavras, ou 29 mil caracteres [proposta, pelo
   ritmo medido no C].
-- **Narrador:** o avatar do canal. O nome ainda não foi escolhido; no texto ele
-  aparece como [NOME].
+- **Narrador:** o avatar do canal, o **Kromo** [aprovado].
 - **Formato:** história solta [aprovado]. A origem do moletom, a Duda e o Kauã
   valem só para este vídeo; os próximos vídeos começam do zero.
 
 ## A história
 
 Nesta cidade, quem tira zero vira zumbi: verde, lento e louco por brócolis, até
-passar na prova seguinte. [NOME], o pior aluno e o menino mais engraçado da
+passar na prova seguinte. Kromo, o pior aluno e o menino mais engraçado da
 escola, acha um gabarito na mochila e vende cópias em segredo para a escola
 inteira, assinando como "o Fornecedor". O gabarito era falso. 112 alunos tiram
 zero e viram zumbis, ele também, e zumbi não entra na festa de sábado. A única
@@ -71,7 +73,7 @@ As perguntas que seguram o público:
 
 ## Personagens [proposta]
 
-**[NOME], o narrador.** 11 anos, 6º ano. O pior aluno da sala (média 1,5) e o
+**Kromo, o narrador.** 11 anos, 6º ano. O pior aluno da sala (média 1,5) e o
 mais engraçado da escola. Imita a voz de qualquer pessoa e inventa músicas. Usa
 o moletom de zumbi desde o 1º ano e não lembra por quê. Defeito: faz piada de
 tudo, até do que machuca, e acha que não consegue aprender. A partir dos 7
@@ -614,14 +616,11 @@ pontos.
 
 ## Decisões
 
-Do usuário:
+Do usuário, todas respondidas em 02/12/2026: história solta; a Duda é a crush
+dele, de leve; a história está aprovada; o narrador se chama Kromo.
 
-1. Aprovar a história ou pedir mudanças.
-2. O nome do avatar (no texto está [NOME]).
-
-Já respondidas em 02/12/2026: história solta; a Duda é a crush dele, de leve.
-
-Minhas, que podem ser trocadas: tudo marcado [proposta], principalmente a
+Minhas, aprovadas junto com a história (mudam só se o usuário pedir): tudo
+marcado [proposta], principalmente a
 duração (25 min), o vilão (adulto, dono de cursinho), a pista do "CONCERTEZA", a
 venda secreta ("o Fornecedor"), as provas impressas no cursinho, o mentor (o
 porteiro que rima), o tema, os nomes dos personagens e o fim com a Duda de

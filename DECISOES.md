@@ -122,6 +122,7 @@ Detalhes em `producao/avatar.md`.
 
 - O canal tem um avatar próprio ("o avatar principal vamos montar o nosso").
   [usuário]
+- **O nome dele é Kromo.** [usuário]
 - Estilo Roblox, moletom verde com um zumbi. [usuário]
 - Versão A: o capuz é a cabeça de um zumbi, com curativo em X no olho menor.
   [usuário]
@@ -132,10 +133,9 @@ Detalhes em `producao/avatar.md`.
   12 expressões e 10 poses), em `producao/avatar/oficial/`. O personagem saiu
   igual em todas. [observado] Para a montagem, as peças limpas saem do script
   `ferramentas/avatar_pecas.py`.
-- O avatar é o narrador e o protagonista de todas as histórias. [proposta; o
-  roteiro 01 já usa o avatar assim]
-- Falta: o nome, a versão para thumbnail e a versão zumbi (o vídeo 01 precisa
-  dela).
+- O avatar é o narrador e o protagonista de todas as histórias. [proposta; no
+  vídeo 01 já é assim, e a história foi aprovada]
+- Falta: a versão para thumbnail e a versão zumbi (o vídeo 01 precisa dela).
 
 ## 7. Som
 
@@ -163,22 +163,22 @@ Detalhes em `producao/som.md`.
 - **A Duda é a crush do narrador, de leve** [usuário]: ele percebe no meio da
   história que gosta dela; um quase-momento é cortado por uma piada; sem beijo.
 - **Base da história** (o A' do método):
-  `roteiros/01-zero-vira-zumbi/historia.md` [proposta, esperando aprovação].
-  Escolhas minhas que estão nela: 25 min; Duda, a menina estudiosa; Kauã, o
-  melhor amigo; o vilão Professor Vitório, dono de um cursinho, que escreve
-  "concerteza" e tem as provas porque a escola imprime tudo na gráfica dele; a
-  venda secreta do gabarito, assinada "o Fornecedor"; o porteiro Seu Rimaldo,
-  que fala rimando e é o mentor; o tema "Zero é só onde a conta começa".
-  Revisada em 02/12/2026 depois da leitura de um revisor.
-- Depois da aprovação, a narração completa vai para `roteiro.md`, na mesma
-  pasta.
+  `roteiros/01-zero-vira-zumbi/historia.md` [usuário aprovou: "Está aprovado
+  o roteiro"]. O narrador é o Kromo. As escolhas minhas que estão nela foram
+  aprovadas junto: 25 min; Duda, a menina estudiosa; Kauã, o melhor amigo; o
+  vilão Professor Vitório, dono de um cursinho, que escreve "concerteza" e tem
+  as provas porque a escola imprime tudo na gráfica dele; a venda secreta do
+  gabarito, assinada "o Fornecedor"; o porteiro Seu Rimaldo, que fala rimando
+  e é o mentor; o tema "Zero é só onde a conta começa".
+- **Narração completa:** `roteiros/01-zero-vira-zumbi/roteiro.md`, escrita em 5
+  partes. O usuário vê a parte 1 antes de eu escrever as outras. Como escrevo
+  e confiro: `roteiros/01-zero-vira-zumbi/plano.md`. [minha escolha]
 
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
-| Aprovar a história do vídeo 01 | usuário | `roteiros/01-zero-vira-zumbi/historia.md` |
-| Nome do avatar | usuário | `producao/avatar.md` |
+| Aprovar o tom e o formato da narração do vídeo 01 (parte 1) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
 | Nome do canal | usuário | — |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
@@ -211,3 +211,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 02/12/2026: toda sessão, ao salvar, também envia o trabalho para a branch
   principal. Dois formatos, histórias soltas e séries, começando pelas soltas.
   No vídeo 01, a Duda é a crush do narrador, de leve.
+- 02/12/2026: história do vídeo 01 aprovada. O avatar se chama Kromo.

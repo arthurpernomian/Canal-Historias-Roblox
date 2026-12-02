@@ -4,7 +4,8 @@ Situação em 02/12/2026: o usuário gerou o avatar no ChatGPT (versão A, com
 curativo num dos olhos do capuz) e mandou 14 imagens: a folha de 4 vistas, 12
 expressões e 10 poses. Elas estão em `producao/avatar/oficial/` e agora são a
 referência oficial. Conferi todas: o personagem saiu igual (veja "As imagens
-oficiais"). Falta o nome, a versão para thumbnail e a versão zumbi.
+oficiais"). O nome dele é **Kromo** (escolha do usuário em 02/12/2026). Falta a
+versão para thumbnail e a versão zumbi.
 
 ## O pedido
 
@@ -97,7 +98,7 @@ do ChatGPT (`oficial/folha-4-vistas.png`).
   para cima. O cadarço era verde-limão e passou a branco em 02/12/2026, para
   seguir as imagens do ChatGPT].
 - **Pode mudar:** expressão, pose, objetos de cada história.
-- **Falta:** o nome.
+- **Nome:** Kromo (escolha do usuário em 02/12/2026).
 
 Descrição em inglês, para usar no OpenArt:
 
@@ -122,7 +123,7 @@ O prompt em português, para o ChatGPT, está em
 | Passo | O que é | Quem faz | Situação |
 |---|---|---|---|
 | 1 | Escolher a versão e os ajustes | Usuário | Feito: versão A, com curativo |
-| 2 | Nome, idade e personalidade | Usuário | Personalidade definida; idade sugerida (11 anos); falta o nome |
+| 2 | Nome, idade e personalidade | Usuário | Feito: o nome é Kromo (02/12/2026); personalidade definida; idade sugerida (11 anos) |
 | 3 | Corpo inteiro: frente, três quartos, perfil e costas | Usuário, no ChatGPT | Feito em 02/12/2026 |
 | 4 | 12 expressões | Usuário, no ChatGPT | Feito em 02/12/2026 |
 | 5 | 10 poses | Usuário, no ChatGPT | Feito em 02/12/2026 |
