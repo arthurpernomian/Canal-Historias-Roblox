@@ -45,9 +45,11 @@ def palavras_entre_aspas(texto):
 
 
 def frases(texto):
-    if not palavras(texto):
-        return 0
-    return max(1, len(re.findall(r'[.!?…]+(?=[\s”"]|$)', texto.strip())))
+    # Reticências são pausa de suspense, não fim de frase. Texto depois do último ponto conta como uma frase.
+    t = re.sub(r'\.{2,}|…', ' ', texto).strip()
+    fins = list(re.finditer(r'[.!?]+(?=[\s”"]|$)', t))
+    resto = t[fins[-1].end():] if fins else t
+    return len(fins) + (1 if palavras(resto) else 0)
 
 
 def _itens(som):
@@ -131,13 +133,16 @@ def resumo(linhas, ppm):
     blocos = {}
     for linha, t in zip(linhas, tempos(linhas, ppm)):
         b = blocos.setdefault((linha['parte'], linha['bloco']), dict(
-            inicio=t, dur=0.0, pal=0, aspas=0, frases=0, efeitos=0, linhas=0))
+            inicio=t, dur=0.0, pal=0, aspas=0, frases=0, efeitos=0, linhas=0, texto=[]))
         b['dur'] += duracao(linha, ppm)
         b['pal'] += palavras(linha['narracao'])
         b['aspas'] += palavras_entre_aspas(linha['narracao'])
-        b['frases'] += frases(linha['narracao'])
         b['efeitos'] += efeitos(linha['som'])
         b['linhas'] += 1
+        b['texto'].append(linha['narracao'])
+    for b in blocos.values():
+        # Uma frase pode começar numa linha e terminar na seguinte (o corte cai no meio dela).
+        b['frases'] = frases(' '.join(b.pop('texto')))
     return blocos
 
 

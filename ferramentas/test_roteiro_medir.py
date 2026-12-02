@@ -1,7 +1,7 @@
 # Testes do roteiro_medir.py. Rode com: python3 -I -m pytest -q ferramentas/test_roteiro_medir.py
 from roteiro_medir import (avisos, efeitos, frases, ler_linhas, onde, palavras,
-                           palavras_entre_aspas, pausa, preencher, tempos,
-                           trechos_iguais)
+                           palavras_entre_aspas, pausa, preencher, resumo,
+                           tempos, trechos_iguais)
 
 EXEMPLO = """## Parte 1 · 0:00–4:30
 
@@ -33,6 +33,26 @@ def test_frases():
     assert frases("Dez. Nove! Oito? E…") == 4
     assert frases("sem ponto no fim") == 1
     assert frases("") == 0
+
+
+def test_frases_reticencias_nao_terminam_a_frase():
+    assert frases("E ela não fazia ideia... ...fui eu.") == 1
+    assert frases("“Uuuh... isso… é... ouro.”") == 1
+
+
+def test_resumo_conta_frases_no_bloco_inteiro():
+    texto = """### Bloco
+
+| Tempo | Narração | Imagem | Som |
+|---|---|---|---|
+|  | E naquela sexta, todos estavam assim, | A quadra | |
+|  | eu inclusive. | Close | efeito: gemido |
+"""
+    bloco = resumo(ler_linhas(texto), 60)[("", "Bloco")]
+    assert bloco["frases"] == 1
+    assert bloco["pal"] == 8
+    assert bloco["efeitos"] == 1
+    assert bloco["linhas"] == 2
 
 
 def test_efeitos_e_pausa():

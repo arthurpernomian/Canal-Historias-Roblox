@@ -31,7 +31,10 @@ começo ao fim; no fim, um revisor lê tudo com olhos novos (tarefa 7).
 - **Público:** crianças, a maioria meninos. Sem palavrão. Maldade de personagem
   sempre tem consequência na história.
 - **Frases curtas:** de 8 a 13 palavras por frase, em média (Custki: 11).
-  [do C]
+  [do C] Frases de até 4 palavras: no máximo 1 a cada 8 (Custki: 1 a cada 10).
+  A graça da piada vem do corte da imagem, não de um ponto final: a frase pode
+  continuar na linha seguinte, e reticências de suspense não terminam a frase.
+  [medido na parte 1]
 - **Falas entre aspas (“ ”):** na parte 1, que apresenta o mundo, de 5% a 30%
   das palavras (Custki nos primeiros 4:30: 6%); da parte 2 em diante, de 45% a
   60% (Custki depois de 4:30: 55%). [medido no C]
@@ -147,7 +150,7 @@ tabela:
   os avisos. As transcrições do `--comparar` perdem as marcas `[mm:ss]` antes da
   comparação.
 
-- [ ] **Passo 1: escrever os testes, que falham**
+- [x] **Passo 1: escrever os testes, que falham**
 
 ```python
 EXEMPLO = """## Parte 1 · 0:00–4:30
@@ -180,20 +183,20 @@ EXEMPLO = """## Parte 1 · 0:00–4:30
 # onde(ler_linhas(EXEMPLO), "DIRETORA", 60) == [7]
 ```
 
-- [ ] **Passo 2: rodar e ver falhar**
+- [x] **Passo 2: rodar e ver falhar**
 
 `python3 -I -m pytest -q ferramentas/test_roteiro_medir.py` → falha ao
 importar `roteiro_medir`.
 
-- [ ] **Passo 3: escrever `ferramentas/roteiro_medir.py`** com as funções e a
+- [x] **Passo 3: escrever `ferramentas/roteiro_medir.py`** com as funções e a
 linha de comando acima. A troca da coluna Tempo mexe só na primeira célula da
 linha (expressão regular `^\|[^|]*\|`), para nada mais mudar.
 
-- [ ] **Passo 4: rodar e ver passar**
+- [x] **Passo 4: rodar e ver passar**
 
 `python3 -I -m pytest -q ferramentas/test_roteiro_medir.py` → todos passam.
 
-- [ ] **Passo 5: seção 7 no `ferramentas/LEIAME.md`, commit e push**
+- [x] **Passo 5: seção 7 no `ferramentas/LEIAME.md`, commit e push**
 
 ### Tarefa 2: Parte 1 (0:00–4:30): gancho, o mundo, o Kromo, o gatilho e o erro
 
@@ -217,9 +220,9 @@ Rimaldo (1:45), o alto-falante (2:10), o Funk do Recreio (2:20), o bigode
 (2:30), o moletom (2:40), a Duda que nunca ri (2:50), a festa (3:10), o terno
 dourado (3:15), a pomba (3:25), o jornal furado (3:45) e o Fornecedor (4:00).
 
-- [ ] **Passo 1: escrever a parte 1.** O gancho parte da amostra no fim da
+- [x] **Passo 1: escrever a parte 1.** O gancho parte da amostra no fim da
   história, agora com o Kromo.
-- [ ] **Passo 2: preencher os tempos e medir**
+- [x] **Passo 2: preencher os tempos e medir**
   `python3 -I ferramentas/roteiro_medir.py roteiros/01-zero-vira-zumbi/roteiro.md --preencher`
   e depois o mesmo comando sem `--preencher`, com `--onde` para os plantados e
   `--comparar analises/01-custki-cidade-proibido-cobrir-o-rosto/transcricao.txt`.
@@ -227,9 +230,9 @@ dourado (3:15), a pomba (3:25), o jornal furado (3:45) e o Fornecedor (4:00).
   frase; de 5% a 30% entre aspas; efeitos de 2 a 6 por minuto em cada bloco;
   nenhum aviso; nenhum trecho igual ao do Custki; cada plantado a até 20 s do
   tempo da tabela.
-- [ ] **Passo 3: conferir lendo.** Uma piada a cada 20 s, no máximo; toda fala
+- [x] **Passo 3: conferir lendo.** Uma piada a cada 20 s, no máximo; toda fala
   com dono.
-- [ ] **Passo 4: commit e push** (branch da sessão e principal).
+- [x] **Passo 4: commit e push** (branch da sessão e principal).
 - [ ] **Passo 5: mostrar ao usuário** e perguntar se o tom e o formato estão
   bons. **Parar aqui até ele responder.** Os ajustes que ele pedir viram regras
   no topo deste plano antes da parte 2.
