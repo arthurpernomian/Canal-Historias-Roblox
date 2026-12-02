@@ -47,6 +47,9 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   transcrição e planos, usados na comparação.
 - `ideias/banco-de-ideias.md`: ideias de vídeo para o usuário aprovar, com o
   status de cada uma. Atualize o status quando ele responder.
+- `roteiros/`: uma pasta por vídeo do canal. Primeiro vem a `historia.md`, a
+  base da história (o A' do método), que o usuário aprova; depois, a narração
+  completa vai para o `roteiro.md` da mesma pasta.
 - `producao/avatar.md`: o avatar do canal (versão escolhida, ficha fixa,
   próximos passos e custos). Imagens em `producao/avatar/conceitos/`; a
   referência oficial em `producao/avatar/referencia/`. O usuário gera o avatar

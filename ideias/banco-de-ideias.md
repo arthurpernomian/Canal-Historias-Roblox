@@ -35,7 +35,7 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 
 | Nº | Título | Status |
 |---|---|---|
-| 01 | Nesta CIDADE, quem tira ZERO vira ZUMBI | aprovada, preferida ⭐ |
+| 01 | Nesta CIDADE, quem tira ZERO vira ZUMBI | aprovada, preferida ⭐, história proposta |
 | 02 | Nesta CIDADE, a sua SOMBRA conta os seus SEGREDOS | aprovada |
 | 03 | Nesta CIDADE, quem faz um GOL ganha um SUPERPODER | não escolhida |
 | 04 | Nesta CIDADE, os ADULTOS dormem às 8 e as CRIANÇAS mandam | não escolhida |
@@ -79,6 +79,9 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 - **Short:** "NÃO TIRE ZERO AQUI 😭"
 - **Parecido com:** o Short do Custki "NÃO SEJA UM ZUMBI" (11 mi) também usa
   zumbi; a nossa regra é outra.
+- **Roteiro:** a base da história está em
+  `roteiros/01-zero-vira-zumbi/historia.md` (proposta de 02/12/2026, esperando
+  aprovação).
 
 ### 02. Nesta CIDADE, a sua SOMBRA conta os seus SEGREDOS 😱
 
