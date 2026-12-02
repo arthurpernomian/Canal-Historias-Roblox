@@ -1,6 +1,9 @@
 # Roteiro 01: "Nesta CIDADE, quem tira ZERO vira ZUMBI 🧟"
 
-Situação em 02/12/2026: **proposta, esperando a aprovação do usuário.**
+Situação em 02/12/2026: **proposta revisada, esperando a aprovação do usuário.**
+Um revisor leu a primeira versão e achou 5 pontos. O usuário respondeu 2
+(história solta; a Duda é a crush dele, de leve), e eu resolvi os outros 3.
+Veja "Revisão de 02/12/2026", perto do fim.
 
 Este arquivo é a base da história (o A' do método, ver `CLAUDE.md`): o esqueleto
 do C do Custki (`analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`, item 4)
@@ -27,17 +30,20 @@ Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
   ritmo medido no C].
 - **Narrador:** o avatar do canal. O nome ainda não foi escolhido; no texto ele
   aparece como [NOME].
+- **Formato:** história solta [aprovado]. A origem do moletom, a Duda e o Kauã
+  valem só para este vídeo; os próximos vídeos começam do zero.
 
 ## A história
 
 Nesta cidade, quem tira zero vira zumbi: verde, lento e louco por brócolis, até
 passar na prova seguinte. [NOME], o pior aluno e o menino mais engraçado da
-escola, acha um gabarito na mochila e vende cópias para a escola inteira. O
-gabarito era falso. 112 alunos tiram zero e viram zumbis, ele também, e zumbi
-não entra na festa de sábado. A única pessoa que pode ensinar matemática a ele é
-a Duda, a melhor aluna, que nunca riu de uma piada dele. Enquanto os dois
-estudam, ele descobre quem plantou o gabarito, mas não tem como provar. E a
-Duda ainda não sabe que quem espalhou foi ele.
+escola, acha um gabarito na mochila e vende cópias em segredo para a escola
+inteira, assinando como "o Fornecedor". O gabarito era falso. 112 alunos tiram
+zero e viram zumbis, ele também, e zumbi não entra na festa de sábado. A única
+pessoa que pode ensinar matemática a ele é a Duda, a melhor aluna, que nunca riu
+de uma piada dele. Enquanto os dois estudam, ele começa a gostar dela e descobre
+quem plantou o gabarito, mas não tem como provar. E a Duda ainda não sabe que o
+Fornecedor é ele.
 
 As perguntas que seguram o público:
 
@@ -47,6 +53,8 @@ As perguntas que seguram o público:
 3. Quando a Duda vai descobrir que quem espalhou foi ele? [proposta]
 4. Por que a Duda nunca ri das piadas dele? [proposta] É o "segredo que se vê"
    do esqueleto: a risada dela só aparece inteira no fim.
+5. Ele gosta da Duda. Ela vai gostar dele depois de descobrir tudo? [aprovado:
+   crush leve, sem beijo]
 
 ## As regras do mundo [proposta, a partir da premissa aprovada]
 
@@ -71,10 +79,12 @@ minutos, aparece em versão zumbi, com o mesmo moletom.
 
 **Duda.** A melhor aluna; nunca tirou menos que 10. Tem um caderno de cada cor e
 uma caneta vermelha para corrigir os erros dos outros, até nas placas da rua. Dá
-reforço de graça no recreio. Nunca ri das piadas dele e não fala com ele. O
-segredo: no 1º ano, ela esqueceu de escrever o nome na prova, tirou zero e virou
-zumbi, e foi ele quem inventou o apelido "Dudumbi". Ele não lembra. Visual:
-óculos redondos, coque com um lápis espetado, caneta vermelha no bolso.
+reforço de graça no recreio. Não olha cola nem de longe. Nunca ri das piadas
+dele e não fala com ele. O segredo: no 1º ano, ela esqueceu de escrever o nome
+na prova, tirou zero e virou zumbi, e foi ele quem inventou o apelido "Dudumbi".
+Ele não lembra. No meio da história, ele percebe que gosta dela: é a crush dele,
+de leve, sem beijo [aprovado]. Visual: óculos redondos, coque com um lápis
+espetado, caneta vermelha no bolso.
 
 **Kauã.** O melhor amigo dele, zumbi há dois meses e muito feliz assim. Tão lento
 e quieto que uma pomba fez ninho na cabeça dele. É o personagem cômico que
@@ -83,9 +93,10 @@ volta, e o defeito dele (ninguém repara nele) vira ajuda no fim.
 **Professor Vitório.** Dono do Cursinho Nota Dez. A cara dele está em todo
 outdoor, fazendo joinha: "Virou zumbi? Com o Cursinho Nota Dez você volta
 CONCERTEZA!" O motivo antigo: desde que a Duda começou o reforço grátis, há dois
-anos, ninguém na cidade tirava zero, e o cursinho ficou vazio. A marca que vira
-pista: escreve "com certeza" junto, em tudo. Visual: terno dourado, cabelo de
-gel, sorriso enorme.
+anos, ninguém na cidade tirava zero, e o cursinho ficou vazio. Como ele tem a
+prova antes: as provas da escola são impressas de graça na gráfica do cursinho,
+o "patrocínio" dele. A marca que vira pista: escreve "com certeza" junto, em
+tudo. Visual: terno dourado, cabelo de gel, sorriso enorme.
 
 **Diretora Socorro.** Sim, o nome dela é Socorro. Visual: coque alto, óculos na
 ponta do nariz, megafone.
@@ -114,13 +125,13 @@ Tempos para 25 minutos: os do esqueleto do C, encurtados na mesma proporção.
 | Tempo | Etapa do esqueleto | Em uma frase |
 |---|---|---|
 | 0:00 | Gancho do futuro | Sexta-feira: 112 zumbis, a contagem até o zero, e quem espalhou o gabarito foi o narrador |
-| 0:35 | O mundo em piadas | Dez consequências da regra, a origem (o meteoro) e quatro coisas plantadas |
+| 0:35 | O mundo em piadas | Dez piadas sobre a regra, com a origem (o meteoro) e quatro coisas plantadas |
 | 1:55 | O narrador com defeito | O pior aluno e o mais engraçado; as façanhas; o moletom; a Duda que nunca ri |
 | 3:10 | Gatilho de fora | O envelope na mochila; entra o Kauã |
-| 3:35 | O erro | Ele vende cópias do gabarito por uma coxinha cada |
-| 4:30 | Encontro e vilão | A Duda recusa a cópia e corrige o outdoor do Vitório |
+| 3:35 | O erro | Ele vende cópias do gabarito em segredo, como "o Fornecedor", por uma coxinha cada |
+| 4:30 | Encontro e vilão | A Duda avisa a sala, recusa o gabarito sem olhar e corrige o outdoor do Vitório |
 | 6:35 | A prova e o zumbiamento | 112 zeros, 112 zumbis, ele também; três dias até a festa |
-| 7:20 | Aproximação | Oito cenas: o acordo (matemática em troca de piada), as aulas, o quase-riso |
+| 7:20 | Aproximação | Oito cenas: o acordo (matemática em troca de piada), as aulas, o quase-riso; ele percebe que gosta dela |
 | 12:55 | Virada do meio | O Vitório fala "mochila", e o narrador entende quem plantou o gabarito |
 | 13:55 | Tudo piora | A armação do Vitório e a assembleia marcada |
 | 14:55 | Três tentativas | Invadir o cursinho, contar à diretora, contar à Duda: tudo falha |
@@ -206,17 +217,30 @@ Plantados aqui: o outdoor, o Seu Rimaldo, o meteoro e o recorde dos 100 metros.
 ### 3:35–4:30 · O erro
 
 - "E aí eu tomei a decisão mais burra da minha vida."
-- Cópias na papelaria, e cada uma vendida por uma coxinha. No fim do dia: 47
-  coxinhas e o título de menino mais popular da escola.
-- Ele não conta a ninguém de onde veio o gabarito. Só o Kauã sabe, "e o Kauã
-  demora tanto pra falar que nunca conta nada pra ninguém".
+- Ele tira cópias da folha de respostas na papelaria; o envelope fica no fundo
+  da mochila. Do outro lado da rua, um homem lê jornal com dois furinhos na
+  altura dos olhos. "Achei normal." (Pista para o espectador: é o Vitório,
+  espionando.)
+- A venda é secreta. Quem deixa uma coxinha na porta do armário 23 acha o
+  gabarito dentro do próprio armário uma hora depois, assinado "o Fornecedor".
+  "O Kauã vigiava o corredor. Ou seja: ninguém vigiava."
+- No fim do dia: 47 coxinhas, e cada cópia passou de mão em mão até a escola
+  inteira ter o gabarito. "Eu era o cara mais famoso da escola. Só que ninguém
+  sabia que era eu."
+- Só o Kauã sabe quem é o Fornecedor, "e o Kauã demora tanto pra falar que
+  nunca conta nada pra ninguém".
 
 ### 4:30–6:35 · Encontro e vilão
 
-- Na frente de todos, ele oferece uma cópia à Duda, de graça. Ela: "Eu não
-  preciso disso. E você também não ia precisar, se abrisse um livro." Ele
-  responde com uma piada maldosa ("Relaxa, Dona Caneta Vermelha, rir não tira
-  ponto"); todo mundo ri, ela não. Aqui ele é antipático, como pede o esqueleto.
+- No corredor, todo mundo só fala do Fornecedor. A Duda avisa a sala inteira:
+  "Quem usar esse gabarito vai se arrepender." Ninguém ouve. Ela avisa o
+  professor, que ri: "Gabarito? Impossível. As provas vêm lacradas da gráfica do
+  Cursinho Nota Dez." (Pista: é assim que o Vitório tem a prova antes.)
+- Para se exibir, ele provoca: "E aí, Duda, não vai querer o gabarito do
+  Fornecedor?" Ela nem olha para o papel: "Eu não preciso disso. E você também
+  não ia precisar, se abrisse um livro." Ele responde com uma piada maldosa
+  ("Relaxa, Dona Caneta Vermelha, rir não tira ponto"); todo mundo ri, ela não.
+  Aqui ele é antipático, como pede o esqueleto.
 - Depois da aula, a Duda, numa escada, corrige o outdoor com a caneta vermelha:
   "COM CERTEZA". Freada: o carro dourado do Professor Vitório. "Menina, isso é
   vandalismo!" "Vandalismo é escrever 'com certeza' junto."
@@ -234,7 +258,9 @@ Plantados aqui: o outdoor, o Seu Rimaldo, o meteoro e o recorde dos 100 metros.
   alunos ficam verdes de uma vez: "o maior zumbiamento da história da cidade".
 - "Eu, que me vestia de zumbi a vida inteira, virei zumbi de verdade. Zumbi
   fantasiado de zumbi."
-- A Duda tirou 10. A diretora: "Como 112 alunos erraram as mesmas questões?"
+- A Duda tirou 10. A diretora: "Como 112 alunos erraram as mesmas questões?" A
+  Duda: "Tinha um gabarito rodando. Eu avisei." "De quem?" Silêncio. Ninguém
+  dedura o Fornecedor: dedurar é confessar que colou.
 - O prazo: recuperação no sábado de manhã, festa no sábado à noite. "Eu tinha
   três dias pra aprender um semestre inteiro de matemática. Eu, que levei três
   anos pra aprender a tabuada do 2."
@@ -263,8 +289,10 @@ Plantados aqui: o outdoor, o Seu Rimaldo, o meteoro e o recorde dos 100 metros.
    sabia quanto é sete vezes oito, mas já sabia que 'com certeza' é separado."
    É a pista que resolve o mistério.
 7. **Quase.** Ele conta a melhor piada que já inventou. Ela esconde a boca atrás
-   do caderno. "Eu juro que vi o canto da boca dela subir." Aí o estômago de
-   zumbi dele ronca, "UUUUUH", tão alto que a bibliotecária expulsa os dois.
+   do caderno. "Eu juro que vi o canto da boca dela subir." E ele percebe uma
+   coisa: "Eu gostava dela. Logo dela. Logo agora, que eu era verde." Aí o
+   estômago de zumbi dele ronca, "UUUUUH", tão alto que a bibliotecária expulsa
+   os dois. É o momento quase romântico do esqueleto, cortado por uma piada.
 8. **A maldade.** No pátio, alunos que continuam gente zoam uma zumbizinha do 1º
    ano. Por reflexo, ele imita o gemido dela, e todos riem. A Duda fica branca e
    vai embora sem olhar para ele; ele não entende por quê. À tarde, ele volta,
@@ -287,31 +315,36 @@ Plantados aqui: o outdoor, o Seu Rimaldo, o meteoro e o recorde dos 100 metros.
   festa (faixa: "PATROCÍNIO: CURSINHO NOTA DEZ. CONCERTEZA").
 - A armação: na frente da diretora, o Vitório conta que viu "um menino de
   moletom de zumbi" tirando cópias na papelaria. Só um aluno da escola usa
-  moletom de zumbi. Todos olham para ele.
-- O prazo: a diretora marca a assembleia de sexta. Quem espalhou o gabarito tem
-  até a contagem chegar no zero.
+  moletom de zumbi. Todos olham para ele. O narrador entende: o homem do jornal
+  furado. A Duda defende: "Ele? Ele nem sabe onde fica a papelaria."
+- Sem prova, a diretora marca a assembleia de sexta: o Fornecedor tem até a
+  contagem chegar no zero para se entregar.
 
 ### 14:55–16:40 · Três tentativas
 
 1. **Ação.** Quinta à noite, ele e o Kauã invadem o cursinho atrás de provas. É
    a invasão mais lenta da história: 40 minutos para atravessar o
-   estacionamento. Acham a impressora soltando o gabarito falso da prova da
-   semana seguinte. O vigia é um senhor de andador: a perseguição mais lenta do
+   estacionamento. Acham a gráfica: a impressora soltando a prova de verdade da
+   semana seguinte, com o carimbo da escola, e, do lado, envelopes novos com
+   "GABARITO. 100% CERTO. CONCERTEZA.", prontos para a próxima mochila. O vigia
+   é um senhor de andador: a perseguição mais lenta do
    mundo. Ele foge sem nada e acha que o Kauã vem atrás: "Ele sempre está atrás
    de mim. Ele é lento."
 2. **Conversa.** Sexta cedo, ele conta tudo à diretora. "Ele falou 'mochila'!"
    "E como VOCÊ sabe que o gabarito estava numa mochila?" Ele engole seco.
 3. **Verdade.** No portão, ele tenta contar à Duda. Ela está feliz pela primeira
    vez: no ensaio, contou a piada do jeito que ele ensinou, e duas pessoas
-   riram. Ele não tem coragem. "Que bom, Duda."
+   riram. Ele não tem coragem. "Ela estava feliz. E eu gostava dela feliz." "Que
+   bom, Duda."
 
 ### 16:40–18:00 · Volta ao gancho
 
 - A assembleia, igual ao começo. "Oito... sete..." O Vitório sorri no palco.
 - Ele tenta uma piada para escapar. Ninguém ri. "Pela primeira vez na vida, uma
   piada não ia me salvar."
-- "Três... dois... um..." "FUI EU!" A contagem não chega no zero. 112 zumbis
-  viram a cabeça, devagar. A Duda deixa cair as canetas coloridas.
+- "Três... dois... um..." "FUI EU! Eu sou o Fornecedor!" A contagem não chega
+  no zero. 112 zumbis viram a cabeça, devagar. A Duda, que tinha defendido ele
+  na quinta, deixa cair as canetas coloridas.
 - Ninguém acredita que ele achou o gabarito na mochila. Suspenso, e aluno
   suspenso não faz recuperação: vai continuar zumbi, sem festa e sem show.
 - No portão, a Duda: "Você não mudou nada desde o primeiro ano." "Primeiro
@@ -345,9 +378,9 @@ Plantados aqui: o outdoor, o Seu Rimaldo, o meteoro e o recorde dos 100 metros.
   "COM CERTEZA. Separado." Só uma pessoa na cidade escreve assim, em letra
   gigante, em todo outdoor.
 - Sábado de manhã, enquanto os outros fazem a recuperação, ele acha o Kauã
-  dentro do cursinho, parado desde quinta, com a pomba na cabeça e uma pilha de
-  gabaritos falsos da semana seguinte, todos com "CONCERTEZA". "Ninguém tinha
-  reparado nele. Nem ele."
+  dentro do cursinho, parado desde quinta, com a pomba na cabeça, a prova da
+  semana seguinte com o carimbo da escola e uma pilha de envelopes, todos com
+  "CONCERTEZA". "Ninguém tinha reparado nele. Nem ele."
 
 ### 20:25–23:00 · Clímax público
 
@@ -360,15 +393,17 @@ Plantados aqui: o outdoor, o Seu Rimaldo, o meteoro e o recorde dos 100 metros.
 - O DJ não quer dar o microfone; ele imita a voz da diretora e ganha o
   microfone. "Esperem!"
 - No telão, o "CONCERTEZA" do envelope ao lado do outdoor. O Kauã despeja a
-  pilha no palco, devagar.
+  pilha no palco, devagar: os envelopes e a prova da semana que vem, que só
+  existia na gráfica do cursinho.
 - "Isso não prova nada! Qualquer um escreve concerteza!" "Então escreve 'com
   certeza' aqui pra gente, professor." O público grita "ES-CRE-VE!". Ele
   escreve, todo orgulhoso: CONCERTEZA.
 - A Duda sobe ao palco e corrige com a caneta vermelha. A festa explode.
 - O Vitório foge; o Seu Rimaldo abre o portão; os zumbis entram; engarrafamento
   de zumbi. O Kauã para bem no portão, e ninguém passa pelo Kauã. Encurralado, o
-  Vitório confessa: queria encher o cursinho e escolheu a mochila do narrador
-  "porque você é o que mais fala da escola. E por causa do bigode!"
+  Vitório confessa: imprimia as provas da escola, então era só fazer um gabarito
+  errado; queria encher o cursinho e escolheu a mochila do narrador "porque você
+  é o que mais fala da escola. E por causa do bigode!"
 - A diretora cancela a suspensão. Mas a regra é a regra: zumbi só volta a ser
   gente passando numa prova. Ele pede 10 minutos para ensinar os zumbis do jeito
   dele: o funk, com a festa inteira dançando devagar. O show de talentos que ele
@@ -383,7 +418,7 @@ Plantados aqui: o outdoor, o Seu Rimaldo, o meteoro e o recorde dos 100 metros.
 - Atrás do palco, ele pede desculpas pelo "Dudumbi" e conta por que usa o
   moletom: "Pra rirem de mim no seu lugar. Só que você não voltou pra ver."
 - Show de talentos. A Duda chama o número dele: "Oi, zumbi." "Eu não sou mais
-  zumbi." "Pra mim, é."
+  zumbi." "Pra mim, é." E ela fica da cor da caneta dela.
 - A primeira piada dele é sobre ele mesmo: "A pior parte de virar zumbi não foi
   ficar verde. Foi a minha mãe descobrir que eu como brócolis."
 - A Duda ri pela primeira vez em cinco anos: uma risada escandalosa. Ela cobre a
@@ -405,6 +440,8 @@ zumbi por uma semana ou comer brócolis todo dia por um mês?"
   é o Vitório.
 - O outdoor do cursinho virou: "REFORÇO DO ZUMBI. DE GRAÇA. COM CERTEZA." A Duda
   conferiu.
+- A escola voltou a imprimir as provas na impressora da secretaria, que só
+  imprime torto.
 - O Vitório zumbi bateu o recorde dos 100 metros zumbi: duas horas.
 - A nova regra: nenhuma festa fecha o portão para zumbi.
 - O Kauã passou na prova e, na segunda, pediu para fazer de novo, para tirar
@@ -414,9 +451,9 @@ zumbi por uma semana ou comer brócolis todo dia por um mês?"
   junto.
 - A mãe serve brócolis. "Mãe, eu sou gente de novo."
 - A última virada: na segunda, a Duda chega à escola com um moletom de zumbi
-  roxo, costurado pela avó dele. "Pra ninguém rir de zumbi sozinho." E o
-  narrador fecha: "Zero é só onde a conta começa. E a minha tinha acabado de
-  começar."
+  roxo, costurado pela avó dele. "Pra ninguém rir de zumbi sozinho." Ele fica
+  mais vermelho que a caneta dela. E o narrador fecha: "Zero é só onde a conta
+  começa. E a minha tinha acabado de começar."
 
 ### 24:55 · Fim
 
@@ -424,28 +461,32 @@ zumbi por uma semana ou comer brócolis todo dia por um mês?"
 
 ## Plantar e pagar
 
-O esqueleto pede pelo menos 10. Aqui são 18.
+O esqueleto pede pelo menos 10. Aqui são 22.
 
 | Plantado | Volta |
 |---|---|
-| O outdoor "CONCERTEZA" (0:35) e o bilhete do envelope (3:10) | A Duda corrige o outdoor (4:30) e o bilhete (aproximação); ele percebe (19:30); o vilão escreve no palco (21:30); o outdoor novo (epílogo) |
-| O Seu Rimaldo rimando (1:40) | Mentor (18:00); abre o portão (20:30); "bom dia" sem rimar (epílogo) |
-| O meteoro em forma de zero (1:20) | O Seu Rimaldo estava lá (18:00); brilha quando todos voltam a ser gente (22:50) |
+| O outdoor "CONCERTEZA" (1:35) e o envelope (3:10) | A Duda corrige o outdoor (4:30) e o bilhete (aproximação); ele percebe (19:30); o vilão escreve no palco (21:30); o outdoor novo (epílogo) |
+| O Seu Rimaldo rimando (1:45) | Mentor (18:00); abre o portão (20:30); "bom dia" sem rimar (epílogo) |
+| O meteoro em forma de zero (1:25) | O Seu Rimaldo estava lá (18:00); brilha quando todos voltam a ser gente (22:50) |
 | A imitação da diretora no alto-falante (2:10) | Ganha o microfone na festa (20:50) |
-| O "Funk do Recreio" (2:20) | O "Funk do Sete Vezes Oito" (19:30); a festa inteira canta (22:00) |
+| O "Funk do Recreio" (2:20) | O "Funk do Sete Vezes Oito" (19:30); a festa inteira canta (22:10) |
 | O bigode no outdoor (2:30) | "O moleque do bigode!" (6:00); a confissão do vilão (22:00) |
 | O moletom, "não lembro por quê" (2:40) | O Seu Rimaldo lembra (18:40); ele conta à Duda (23:00); a Duda de moletom de zumbi (24:40) |
 | A Duda nunca ri (2:50) | Quase ri (10:40); ri no show (23:30) |
 | O homem de terno dourado na padaria (3:15) | O Vitório de terno dourado (5:00) |
 | O Kauã lento, com a pomba (3:25) | Esquecido no cursinho (15:30); volta com a pilha (20:10); trava o portão (22:00) |
 | "Zumbi não entra na festa" (3:10) | Os zumbis do lado de fora da grade (20:30); a regra nova (epílogo) |
-| O recorde dos 100 metros zumbi (0:55) | O Vitório zumbi: duas horas (epílogo) |
+| O recorde dos 100 metros zumbi (0:50) | O Vitório zumbi: duas horas (epílogo) |
 | A piada sem graça da Duda (8:50) | "Duas pessoas riram" (16:20); a escola inteira ri (epílogo) |
 | "Oi, zumbi." "Oi, caneta." (9:00) | "Eu não sou mais zumbi." "Pra mim, é." (23:15) |
 | A mãe e o brócolis (7:30) | A piada do show (23:30); "Mãe, eu sou gente de novo" (epílogo) |
 | A zumbizinha do 1º ano (12:00) | A primeira aluna do Reforço do Zumbi (epílogo) |
 | A contagem até o zero (0:00) | "FUI EU" antes do zero (17:00); a contagem de cada pergunta no telão (22:30) |
 | O cursinho de 999 reais (7:50) | O Reforço do Zumbi, de graça (epílogo) |
+| O homem do jornal furado na frente da papelaria (3:45) | O Vitório diz que viu o menino na papelaria, e o narrador entende (14:05) |
+| O Fornecedor, que ninguém sabe quem é (4:00) | "FUI EU! Eu sou o Fornecedor!" (17:00) |
+| O aviso da Duda: "Quem usar esse gabarito vai se arrepender" (4:35) | 112 zumbis (7:00); "Eu avisei" (7:05) |
+| "As provas vêm lacradas da gráfica do Cursinho Nota Dez" (4:40) | A prova da semana seguinte na impressora do cursinho (15:30); a confissão (22:00); a impressora torta da secretaria (epílogo) |
 
 ## Música e efeitos [do C, aplicado a esta história]
 
@@ -499,7 +540,8 @@ Para escrever o roteiro completo:
   levam gemidos ("uuuh"); as do Seu Rimaldo, rima.
 - Ritmo de 220 a 237 palavras por minuto, sem pausas longas (a testar no B').
 - Uma imagem por frase, cerca de 23 cortes por minuto, legenda palavra a
-  palavra, com as palavras-chave em vermelho (ZERO, ZUMBI, CONCERTEZA, FUI EU).
+  palavra, com as palavras-chave em vermelho (ZERO, ZUMBI, CONCERTEZA,
+  FORNECEDOR, FUI EU).
 - Uma piada a cada 10 a 20 segundos, inclusive nas cenas sérias.
 
 ## O que muda em relação ao esqueleto [proposta]
@@ -511,6 +553,9 @@ Para escrever o roteiro completo:
   que não funciona e confessa: é o momento em que ele muda.
 - A volta ao gancho cai em 16:40 de 25 minutos (67% do vídeo), a mesma proporção
   do Custki (18:57 de 28:23).
+- O momento quase romântico do esqueleto é o quase-riso na biblioteca: ele
+  percebe que gosta da Duda, e o ronco de zumbi corta. Romance leve, sem beijo
+  [aprovado].
 
 ## Diferente do Custki e da MSA
 
@@ -519,7 +564,7 @@ Para escrever o roteiro completo:
 | Regra do mundo | Proibido cobrir o rosto | Quem tira zero vira zumbi |
 | O que o espectador sabe antes | A menina nova é a mais famosa do mundo | Quem espalhou o gabarito foi o narrador |
 | O segredo que se vê | O rosto escondido pela peruca | A risada da Duda, presa há cinco anos |
-| O erro | Acusar a menina para a polícia | Vender o gabarito para a escola inteira |
+| O erro | Acusar a menina para a polícia | Vender o gabarito em segredo para a escola inteira |
 | O vilão | Uma colega rival, com tênis roxos | Um adulto, dono de cursinho, com um erro de português |
 | A prova | Um vídeo, no segundo 42 | O "CONCERTEZA" e uma armadilha: fazer o vilão escrever |
 | O mentor | O relojoeiro, que foi o ladrão de 40 anos atrás | O porteiro, que foi o primeiro zumbi e aprendeu rimando |
@@ -554,6 +599,19 @@ Cuidados:
 - São muitos personagens e cenários. O custo real por vídeo vai sair do B' (ver
   `producao/avatar.md`).
 
+## Revisão de 02/12/2026
+
+Um revisor leu a primeira versão como quem vai escrever o roteiro e achou 5
+pontos.
+
+| Ponto | Como ficou |
+|---|---|
+| A venda do gabarito era às claras ou em segredo? O texto dizia as duas coisas: a Duda via a oferta, mas no gancho "não fazia ideia". | Em segredo, como "o Fornecedor": coxinha no armário 23 e cópia de mão em mão (por isso 47 coxinhas viram 112 zumbis). Ninguém dedura, porque dedurar é confessar que colou. Só o Kauã sabe. [proposta] |
+| Por que a Duda não faz nada sobre o gabarito? | Ela faz: avisa a sala e o professor, e conta à diretora que tinha um gabarito rodando. Não sabe de quem é e nem olha a cola, por isso não vê o "CONCERTEZA", que está só no envelope, guardado na mochila dele. [proposta] |
+| Como o Vitório tem a prova de verdade? | A escola imprime as provas de graça na gráfica do cursinho, o "patrocínio" dele. Pista no começo (a fala do professor), prova na invasão (a impressora), frase na confissão e piada no epílogo. [proposta] |
+| A história vira a origem oficial do avatar? | Não: é uma história solta. A origem do moletom, a Duda e o Kauã valem só para este vídeo. [aprovado] |
+| A Duda é crush ou amiga? | Crush leve, sem beijo: ele percebe que gosta dela no quase-riso da biblioteca. [aprovado] |
+
 ## Decisões
 
 Do usuário:
@@ -561,10 +619,13 @@ Do usuário:
 1. Aprovar a história ou pedir mudanças.
 2. O nome do avatar (no texto está [NOME]).
 
+Já respondidas em 02/12/2026: história solta; a Duda é a crush dele, de leve.
+
 Minhas, que podem ser trocadas: tudo marcado [proposta], principalmente a
-duração (25 min), o vilão (adulto, dono de cursinho), a pista do "CONCERTEZA", o
-mentor (o porteiro que rima), o tema, os nomes dos personagens e o fim com a
-Duda de moletom de zumbi.
+duração (25 min), o vilão (adulto, dono de cursinho), a pista do "CONCERTEZA", a
+venda secreta ("o Fornecedor"), as provas impressas no cursinho, o mentor (o
+porteiro que rima), o tema, os nomes dos personagens e o fim com a Duda de
+moletom de zumbi.
 
 ## Amostra do tom: o gancho (0:00–0:35)
 

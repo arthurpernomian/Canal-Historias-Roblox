@@ -31,6 +31,9 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   02/12/2026, e o endereço antigo continua levando para ele. [observado]
 - **Branch principal:** `claude/cloud-environment-setup-sj2adr`. É a única
   branch do repositório, então uma sessão nova começa por ela. [observado]
+  Toda sessão, ao salvar, também envia o trabalho para ela, para a sessão
+  seguinte começar com tudo. [usuário] Como fazer: `CLAUDE.md`, "Como salvar
+  o trabalho".
 - **Ambiente da nuvem:** "Canal-Hist-rias-Stickerman" (o ambiente ficou com o
   nome antigo). Ao abrir uma sessão nova, escolha esse ambiente. É nele que
   estão a rede liberada (OpenArt, YouTube, Google Drive, bancos de mídia livre
@@ -45,6 +48,9 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   [usuário]
 - Vídeos longos, 3 por semana. [usuário]
 - Estilo visual: Roblox. [usuário]
+- **Dois formatos:** histórias soltas (cada vídeo começa do zero; só o avatar e
+  o jeito dele se repetem) e séries (os mesmos personagens em vários vídeos).
+  Começamos pelas histórias soltas. [usuário]
 - O canal ainda não foi criado. O nome do canal não foi escolhido.
 - Exemplos de título dados pelo usuário: "O dia em que descobri que tinha 3
   namoradas!", "Sou um vampiro na vida real, mas ninguém pode saber!" e "Minha
@@ -152,12 +158,18 @@ Detalhes em `producao/som.md`.
 - **Pergunta** [usuário aprovou]: ele volta a ser gente antes da festa? E por
   que tanta gente começou a tirar zero de repente?
 - **Short** [usuário aprovou]: "NÃO TIRE ZERO AQUI 😭".
+- **História solta** [usuário]: a origem do moletom, a Duda e o Kauã valem só
+  para este vídeo.
+- **A Duda é a crush do narrador, de leve** [usuário]: ele percebe no meio da
+  história que gosta dela; um quase-momento é cortado por uma piada; sem beijo.
 - **Base da história** (o A' do método):
   `roteiros/01-zero-vira-zumbi/historia.md` [proposta, esperando aprovação].
   Escolhas minhas que estão nela: 25 min; Duda, a menina estudiosa; Kauã, o
   melhor amigo; o vilão Professor Vitório, dono de um cursinho, que escreve
-  "concerteza"; o porteiro Seu Rimaldo, que fala rimando e é o mentor; o tema
-  "Zero é só onde a conta começa".
+  "concerteza" e tem as provas porque a escola imprime tudo na gráfica dele; a
+  venda secreta do gabarito, assinada "o Fornecedor"; o porteiro Seu Rimaldo,
+  que fala rimando e é o mentor; o tema "Zero é só onde a conta começa".
+  Revisada em 02/12/2026 depois da leitura de um revisor.
 - Depois da aprovação, a narração completa vai para `roteiro.md`, na mesma
   pasta.
 
@@ -173,7 +185,7 @@ Detalhes em `producao/som.md`.
 | Voz do narrador: 3 opções na ElevenLabs (gasta créditos) | usuário escolhe | `producao/avatar.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
 | Versão zumbi e versão para thumbnail do avatar | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
-| Cada sessão nova juntar o trabalho na branch principal | usuário | seção 1 |
+| Quando começar as séries, e com quais personagens | usuário | — |
 
 ## 10. Registro
 
@@ -196,3 +208,6 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 02/12/2026: repositório com nome novo, `Canal-Historias-Roblox`.
 - 02/12/2026: este arquivo criado, a pedido do usuário, para nada se perder
   entre sessões.
+- 02/12/2026: toda sessão, ao salvar, também envia o trabalho para a branch
+  principal. Dois formatos, histórias soltas e séries, começando pelas soltas.
+  No vídeo 01, a Duda é a crush do narrador, de leve.

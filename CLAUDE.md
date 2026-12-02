@@ -18,6 +18,25 @@ acaba.
 
 @DECISOES.md
 
+## Como salvar o trabalho
+
+As sessões não lembram umas das outras, e cada uma trabalha numa branch
+própria. Para a sessão seguinte começar com tudo:
+
+1. Faça commit e push na branch da sessão, como sempre.
+2. Envie o mesmo trabalho também para a branch principal,
+   `claude/cloud-environment-setup-sj2adr`. O usuário autorizou isso para
+   todas as sessões em 02/12/2026.
+
+   ```
+   git fetch origin claude/cloud-environment-setup-sj2adr
+   git merge --no-edit FETCH_HEAD
+   git push origin HEAD:claude/cloud-environment-setup-sj2adr
+   ```
+
+   Nunca reescreva a história da principal (nada de `--force`). Se o merge der
+   conflito, pare e pergunte ao usuário.
+
 ## O projeto
 
 Canal no YouTube de histórias animadas, inventadas e divertidas.
