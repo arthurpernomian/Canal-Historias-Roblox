@@ -37,7 +37,9 @@ vídeo), o estilo não muda e o movimento sobe [deduzido].
 - Peças para a montagem: `python3 -I ferramentas/avatar_pecas.py
   producao/avatar/oficial PASTA` (fora do repositório). Saem 12 expressões
   (`expressao-NOME`), 10 poses de corpo inteiro (`pose-NN-NOME`) e a folha de
-  4 vistas.
+  4 vistas. As versões leves, para a biblioteca visual e as pranchas, ficam
+  em `cerebro/assets/kromo/` (`python3 -I ferramentas/cerebro_assets.py
+  kromo`).
 - Versão zumbi: falta (pedido 6 de `producao/avatar/prompts-chatgpt.md`).
   Enquanto não chega, `"zumbi": true` pinta a pele das peças de verde
   (#96C47A, perto do #98BF8C das cenas).
@@ -51,7 +53,8 @@ Duda, a diretora Socorro, a professora da prova e os alunos zumbis.
 
 ## 3. Expressões
 
-As 12 do Kromo e quando usar [proposta]:
+A biblioteca tem 26 expressões do Kromo, a mesma conta do tutorial. As 12
+prontas e quando usar [proposta]:
 
 | Peça | Quando |
 |---|---|
@@ -67,6 +70,16 @@ As 12 do Kromo e quando usar [proposta]:
 | triste | perda, castigo |
 | chorando | o fundo do poço |
 | bravo | injustiça, vilão |
+
+As outras 14 (chocado, gritando de medo, apavorado, aliviado, com nojo,
+desconfiado, confuso, maravilhado, sorriso amarelo, emburrado, determinado,
+sonolento, metido e tramando) trazem as caras que os temas novos pedem
+(terror, curiosidade, mistério, ação). Estão na `biblioteca.json` (parte
+`expressoes`), com o quando usar de cada uma, e faltam gerar: pedidos A1 a A4
+de `cerebro/chatgpt/pedidos.md`. Enquanto não chegam, use a pronta mais
+parecida: assustado no lugar de apavorado ou gritando, surpreso no lugar de
+chocado ou maravilhado, pensativo no lugar de confuso ou desconfiado [minha
+escolha].
 
 Regras [medido no Custki]:
 
@@ -92,10 +105,15 @@ Regras [medido no Custki]:
 |---|---|---|
 | Custki "Cidade" | 0,43 | 0,64 |
 | Custki "Casar" | 0,50 | 0,52 |
+| MSA "Real face" | 0,31 | 0,56 |
+| MSA "Secret star" | 0,41 | 0,48 |
+| Tenkai "Tigre" | 0,73 | 0,51 |
 | Nossas imagens do teste do gancho | 0,27 | 0,54 |
 
-- As nossas imagens saíram mais apagadas que as do Custki. Alvo: saturação de
-  0,40 ou mais [proposta].
+- As nossas imagens saíram mais apagadas que as das referências. Alvo:
+  saturação de 0,40 ou mais [proposta; `cerebro/regras.md`]. A noite e o
+  terror também são coloridos (azul, roxo, verde), nunca pretos e cinzentos.
+- As cores de destaque de cada tema estão na tabela de `cerebro/temas.md`.
 - Nas imagens do teste: `"cor": {"saturacao": 1.6}` no `montagem.json` (sobe
   para cerca de 0,40). Nas novas: "cores vivas e saturadas" no prompt.
 - Para medir: `python3 -I ferramentas/medir_cores.py PASTA_DAS_IMAGENS`.

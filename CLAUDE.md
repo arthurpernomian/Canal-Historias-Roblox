@@ -18,6 +18,12 @@ acaba.
 
 @DECISOES.md
 
+**Ideia nova de vídeo, de qualquer tema (escola, terror, curiosidade...):**
+siga o cérebro do canal (`cerebro/LEIAME.md`), com a skill
+`cerebro-do-canal`. Ele guarda o estilo que nunca muda, o que cada tema pode
+mudar, os modelos de prompt e a biblioteca. **Montar cenas, mexer no
+movimento ou estudar um vídeo de referência novo:** skill `recriar-animacao`.
+
 ## Como salvar o trabalho
 
 As sessões não lembram umas das outras, e cada uma trabalha numa branch
@@ -66,6 +72,14 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
 
 - `DECISOES.md`: tudo o que já foi decidido, num lugar só, e o que falta
   decidir. Leia primeiro.
+- `cerebro/`: o cérebro do canal, para todo vídeo sair no mesmo estilo:
+  `regras.md` (o que nunca muda), `temas.md` (o que muda com o tema),
+  `prompt.md` (o pedido de vídeo novo e os modelos de prompt de imagem),
+  `biblioteca/` (o índice `biblioteca.json`, a biblioteca visual, as pranchas,
+  o movimento e o estilo medidos), `assets/` e `chatgpt/` (o pacote para o
+  projeto do ChatGPT). Mapa e comandos: `cerebro/LEIAME.md`.
+- `referencias/tutorial-animacao-labs.md`: o tutorial de animação que o
+  usuário mandou seguir (03/12/2026) e como cada passo virou parte do projeto.
 - `referencias/analise-canais.md`: análise dos canais de referência, decisões
   em aberto e a lista de vídeos para analisar. Leia antes de trabalhar em
   roteiro, estilo ou estratégia.
@@ -77,7 +91,8 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   com tempos e a lista de planos. O primeiro C completo é o do Custki
   (`analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`); o usuário aprovou
   o formato, então ele é o modelo dos próximos. A pasta da MSA só tem
-  transcrição e planos, usados na comparação.
+  transcrição e planos, usados na comparação. Em `analises/<pasta>/movimento/`
+  ficam as medidas quadro a quadro do movimento e das cores de cada vídeo.
 - `ideias/banco-de-ideias.md`: ideias de vídeo para o usuário aprovar, com o
   status de cada uma. Atualize o status quando ele responder.
 - `roteiros/`: uma pasta por vídeo do canal. Primeiro vem a `historia.md`, a
@@ -85,7 +100,8 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   completa vai para o `roteiro.md` da mesma pasta. O `plano.md` da pasta diz
   como a narração é escrita e conferida (formato da tabela e medidas, feitas
   com `ferramentas/roteiro_medir.py`). Os prompts das imagens do vídeo ficam
-  no `imagens.md` da mesma pasta.
+  no `imagens.md` da mesma pasta, feitos com os modelos de `cerebro/prompt.md`
+  (o `ferramentas/test_cerebro.py` confere).
 - `producao/avatar.md`: o avatar do canal (versão escolhida, ficha fixa,
   próximos passos e custos). As imagens oficiais, feitas pelo usuário no
   ChatGPT, estão em `producao/avatar/oficial/`; as peças limpas para a
@@ -110,9 +126,9 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
 
 - Serviços conectados: ElevenLabs (narração), OpenArt (imagens e vídeo) e
   OpenAI. Montagem: Python (moviepy, pydub) e ffmpeg.
-- Imagens: escreva o prompt completo e mande ao usuário, que gera as imagens.
-  Não gere imagens pela ElevenLabs e evite o OpenArt (pedido do usuário em
-  03/12/2026).
+- Imagens: escreva o prompt completo e mande ao usuário, que gera as imagens
+  no ChatGPT (`cerebro/chatgpt/LEIAME.md`). Não gere imagens pela ElevenLabs e
+  evite o OpenArt (pedido do usuário em 03/12/2026).
 - As chaves da ElevenLabs e da OpenAI são colocadas nas requisições
   automaticamente. Se um script exigir a variável da chave, use um valor
   qualquer, como `proxy-injected`.
