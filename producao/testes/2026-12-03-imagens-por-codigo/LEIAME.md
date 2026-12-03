@@ -99,3 +99,5 @@ cenários [minha leitura do pedido].
 O que sobra: o usuário gera as imagens no ChatGPT, com os prompts de
 `roteiros/01-zero-vira-zumbi/imagens.md`, ou eu gero pela API da OpenAI, se o
 usuário puser saldo.
+
+O usuário escolheu o ChatGPT: "Vou gerar pelo chat gpt" [usuário, 03/12/2026].
