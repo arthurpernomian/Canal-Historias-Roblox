@@ -1,0 +1,15 @@
+{
+ "voz": "Kromo - narrador (voz 3)",
+ "voice_id": "UrwlBwt9ZeZjLAezplhj",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.45,
+  "use_speaker_boost": true
+ },
+ "seed": 11,
+ "previous_text": "“OITO!” Calma! Pra isso fazer sentido, eu preciso voltar pra segunda-feira.",
+ "text": "Primeiro, deixa eu te explicar como funciona a minha cidade. Aqui, dia de BOLETIM é o dia mais PERIGOSO do ano. As mães vão buscar os filhos com um saco de BRÓCOLIS... por via das dúvidas.",
+ "next_text": "O corredor da escola tem faixa, que nem estrada: na esquerda, quem tem pressa, e na direita, quem tirou zero."
+}

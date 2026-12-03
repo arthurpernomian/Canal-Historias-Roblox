@@ -15,6 +15,12 @@ estão no teste do gancho (`producao/testes/2026-12-03-gancho-chatgpt/`), onde
 está a conferência de cada uma. Os prompts das outras partes entram aqui
 quando o roteiro delas estiver aprovado.
 
+**O primeiro minuto (03/12/2026).** O usuário pediu "Crie o primeiro minuto de
+vídeo para eu ver". O minuto vai do gancho até "por via das dúvidas", as 4
+primeiras linhas do bloco seguinte ("O mundo em piadas"). Para elas faltam 3
+imagens: as cenas 11, 12 e 13, no fim deste arquivo. Até o usuário gerar,
+o teste usa imagens provisórias (`producao/testes/2026-12-03-primeiro-minuto/`).
+
 **Começo novo (03/12/2026).** O usuário pediu: "Troque o começo. A foto de um
 zero é muito ruim. Faça uma perspectiva em primeira pessoa recebendo uma prova
 com 0. Logo ela sai correndo desesperada, gritando e vai se transformando em
@@ -49,7 +55,8 @@ O que eu acrescento na edição (não precisa estar na imagem): a legenda, o
 zero vermelho na prova (escrito aos poucos, como a caneta escreve), a corrida
 e a transformação da aluna, o gabarito com o carimbo FALSO e os números 10, 9
 e 8 no telão, o nome da festa e o X vermelho por cima, os ponteiros do relógio correndo, o tom de
-foto antiga da lembrança, o efeito de rebobinar e o título SEGUNDA-FEIRA.
+foto antiga da lembrança, o efeito de rebobinar, o título SEGUNDA-FEIRA e o
+clarão do relâmpago da cena 12.
 
 ## Como os personagens e o meteoro são
 
@@ -102,6 +109,9 @@ agora tem 17 linhas).
 | 9 | A lembrança: a Duda ensinando | 12 | `imagens/cena-09.png` |
 | 10 | A rua na segunda-feira | 17 | `imagens/cena-10.png` |
 | Kromo zumbi | corpo inteiro e 8 expressões (pedido 6 do avatar) | 5, 14 e 15 | em `producao/avatar/oficial/`: `pose-zumbi-andando.png` e as 2 folhas `expressoes-zumbi-*.png` |
+| 11 | A cidade vista de cima (primeiro minuto) | linha 1 de "O mundo em piadas" | falta gerar: `imagens/cena-11.png` |
+| 12 | A escola debaixo da nuvem preta (primeiro minuto) | linha 2 de "O mundo em piadas" | falta gerar: `imagens/cena-12.png` |
+| 13 | As mães com o saco de brócolis (primeiro minuto) | linhas 3 e 4 de "O mundo em piadas" (a 4 é a mãe da frente, de perto) | falta gerar: `imagens/cena-13.png` |
 | ~~1~~ | ~~O meteoro em forma de zero~~ | saiu do gancho em 03/12/2026 | o usuário não gostou |
 | ~~4~~ | ~~O zumbi e o brócolis~~ | trocada pela 4B, com a aluna | — |
 
@@ -349,6 +359,55 @@ Linha 17: "Calma: pra isso fazer sentido, eu preciso voltar pra segunda-feira."
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
 
 Uma rua alegre de uma cidade pequena numa manhã de segunda-feira: casas coloridas com telhado de telha, uma padaria pequena com toldo listrado, um ponto de ônibus, árvores redondas, algumas crianças de mochila andando para a escola ao longe e, no fim da rua, o prédio da escola. Céu com nuvens fofas. Sem placas nem letreiros. O meio da rua, na frente, fica livre.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+## Cena 11. A cidade vista de cima (primeiro minuto)
+
+Linha 1 de "O mundo em piadas": "Primeiro, deixa eu te explicar como funciona a
+minha cidade." Anexe a imagem da cena 10. Esta imagem pode voltar mais adiante,
+pintada de verde na edição, em "senão a cidade inteira virava zumbi numa
+terça-feira qualquer".
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo das casas e do prédio da escola. Uma cidade pequena e alegre vista do alto, em diagonal, como de um drone: casinhas coloridas com telhado de telha, ruas curvas, árvores redondas, uma praça e, no meio de tudo, a escola, o mesmo prédio da imagem anexada, com a quadra de esportes ao ar livre do lado. No meio da quadra, cravado no chão, um meteoro de pedra verde em forma de zero, um anel oval grosso, em pé, com um buraco no meio, brilhando de leve. Gente bem pequena andando pelas ruas. Céu com nuvens fofas no alto da imagem.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+## Cena 12. A escola debaixo da nuvem preta (primeiro minuto)
+
+Linha 2 de "O mundo em piadas": "Aqui, dia de boletim é o dia mais perigoso do
+ano." Anexe a imagem da cena 10. Na edição, o clarão do relâmpago e o trovão
+entram na palavra "perigoso".
+
+O roteiro pedia também um calendário com "BOLETIM" circulado. Ele saiu, porque
+teria letras e números, e nenhuma imagem gerada leva texto: a nuvem preta só
+em cima da escola conta a mesma piada, e o BOLETIM aparece em vermelho na
+legenda. [minha escolha]
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do prédio da escola. A fachada da mesma escola vista de frente, da calçada, na altura dos olhos de uma criança, num dia de sol. Bem em cima do telhado da escola, e só ali, uma nuvem de tempestade pequena, redonda e escura, cinza-chumbo com reflexos roxos, soltando um raio amarelo em zigue-zague; em volta dela, o céu continua azul e com sol. A calçada e o portão estão vazios, sem nenhuma pessoa. Engraçado, como um exagero de desenho animado.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+## Cena 13. As mães com o saco de brócolis (primeiro minuto)
+
+Linhas 3 e 4 de "O mundo em piadas": "As mães vão buscar os filhos com um saco
+de brócolis, por via das dúvidas." Anexe a imagem da cena 10. Uma imagem serve
+para as duas linhas: na 3, a fila inteira; na 4, a câmera chega perto da mãe
+da frente.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do prédio da escola. O portão da escola na hora da saída, visto da calçada, na altura dos olhos. Na frente do portão, uma fila de mães esperando, uma atrás da outra, da esquerda para a direita; cada uma segura um saco de rede cheio de brócolis fresco, verde-vivo. As mães têm cabeça e corpo de blocos e rosto 2D simples de desenho, cabelos e roupas do dia a dia de cores variadas. A mãe da frente, no terço direito da imagem e mais perto da câmera, vista da cintura para cima, olha de lado, desconfiada, com os olhos apertados, abraçando o saco de brócolis com força. Engraçado.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```

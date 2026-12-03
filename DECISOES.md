@@ -39,7 +39,13 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   estão a rede liberada (OpenArt, YouTube, Google Drive, bancos de mídia livre
   e o modelo do Demucs) e as chaves da ElevenLabs e da OpenAI. Ele instala
   sozinho as fontes e o Python (moviepy, pydub, yt-dlp, openai, elevenlabs).
-  [observado]
+  [observado] Desde 03/12/2026, instala também as bibliotecas de áudio e
+  imagem das ferramentas: a praat-parselmouth, do tratamento da voz ("Pode
+  colocar em ambiente de nuvem") [usuário], e mais 4 que as ferramentas usam
+  e que antes eram instaladas à mão em cada sessão: soundfile e scipy (a
+  montagem dos vídeos), librosa (medir a voz) e opencv (medir o movimento)
+  [o usuário aprovou no cartão do ambiente]. O script rodou sem erro nesta
+  sessão; numa sessão nova, ainda não foi visto [observado].
 
 ## 2. O canal
 
@@ -123,7 +129,7 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 
 | Ferramenta | Para quê | O que foi decidido |
 |---|---|---|
-| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026; 73.834 usados em 03/12/2026, no fim do dia, depois do teste do narrador expressivo. Custo, conferido no histórico da conta: 0,44 crédito por caractere do texto, nos modelos v3 e v2, e uns 11 créditos por segundo de gravação no Voice Changer [observado]. Com 3 vídeos de 25 min por semana (uns 13 por mês), o plano não dá para todos: a voz 3 lendo o texto gasta uns 12,5 mil créditos por vídeo, e o Voice Changer, uns 16 mil [conta]. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
+| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026; 73.917 usados em 03/12/2026, no fim do dia, depois da narração do primeiro minuto. Custo, conferido no histórico da conta: 0,44 crédito por caractere do texto, nos modelos v3 e v2, e uns 11 créditos por segundo de gravação no Voice Changer; o texto de antes e o de depois, que ajudam a voz a continuar a gravação anterior, não são cobrados [observado]. Com 3 vídeos de 25 min por semana (uns 13 por mês), o plano não dá para todos: a voz 3 lendo o texto gasta uns 12,5 mil créditos por vídeo, e o Voice Changer, uns 16 mil [conta]. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
 | OpenArt | imagens e vídeo | Evitar [usuário, 03/12/2026]. Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 03/12/2026: 562 créditos (plano Starter), depois do vídeo teste do gancho. |
 | ChatGPT | avatar e todas as imagens | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário], e as imagens dos vídeos, com os prompts de `roteiros/<vídeo>/imagens.md` [usuário, 03/12/2026], confirmado depois do teste das imagens por código ("Vou gerar pelo chat gpt"). Para o estilo sair igual, um projeto no ChatGPT com as instruções e as 4 imagens de referência do cérebro: `cerebro/chatgpt/LEIAME.md` [proposta]. A 4ª, com os lugares e as pessoas do fundo, entrou a pedido do usuário, para o ChatGPT não fugir do estilo [usuário, 03/12/2026]. |
 | Demucs | separar voz, música e efeitos | Endereço do modelo liberado na rede [usuário]. |
@@ -252,7 +258,8 @@ Detalhes em `producao/som.md`.
   meteoro continua na história, mais adiante. Faltam dois efeitos sonoros:
   o grito e a caneta riscando.
 - **Imagens do vídeo 01:** os prompts estão em
-  `roteiros/01-zero-vira-zumbi/imagens.md` (por enquanto, só os do gancho).
+  `roteiros/01-zero-vira-zumbi/imagens.md` (os do gancho e, desde o primeiro
+  minuto, os das cenas 11, 12 e 13).
   Eles seguem a história aprovada; onde as imagens do teste eram diferentes
   (a diretora, a pele dos zumbis), vale a história. Em 03/12/2026, foram
   refeitos com o cérebro: a linha do tema `escola` e o bloco de estilo
@@ -325,10 +332,13 @@ Detalhes em `producao/som.md`.
   [calculado]. Por
   isso, duas versões: a D, na velocidade de fala do Custki (7 sílabas por
   segundo, 180 palavras por minuto), e a E, na velocidade em que a voz veio
-  (6,3 sílabas por segundo, 165 palavras por minuto). Minha escolha: a D
-  [minha escolha; quem decide é o ouvido do usuário]. O gancho ficou com
-  46,2 s na D e 50,4 s na E. Não gastou créditos: é a mesma gravação da C.
-  Tudo em `producao/testes/2026-12-03-voz-tratada/`, com a audição
+  (6,3 sílabas por segundo, 165 palavras por minuto). Minha escolha era a D,
+  mas **o usuário escolheu a E** ("Opção E") [usuário, 03/12/2026]: a voz
+  fica na velocidade em que veio. A pausa de 0,35 s entre os períodos e o
+  começo dos períodos mais alto ficam como estão na E (o usuário escolheu sem
+  comentar os dois). O gancho ficou com 46,2 s na D e 50,4 s na E. Não gastou
+  créditos: é a mesma gravação da C. Tudo em
+  `producao/testes/2026-12-03-voz-tratada/`, com a audição
   (`audicao-voz-tratada.mp4`) e o gancho nas duas versões.
 - **O usuário quer narrar o vídeo 01** ("Quero fazer a narração desse vídeo
   também. Crie um guia para me ajudar.") [usuário, 03/12/2026]. O guia de
@@ -357,18 +367,32 @@ Detalhes em `producao/som.md`.
   já usa essa receita e mediu como o Custki: soco de 2,9% (ele tem 3,0%) e
   deriva de 1,94% por segundo (ele tem 2,19%). Detalhes em
   `cerebro/biblioteca/movimento.md`, parte 3.
+- **O primeiro minuto do vídeo 01** ("Crie o primeiro minuto de vídeo para eu
+  ver") [usuário, 03/12/2026]: `producao/testes/2026-12-03-primeiro-minuto/`,
+  62,6 s, com o gancho inteiro e as 4 primeiras linhas do bloco "O mundo em
+  piadas", até "por via das dúvidas". A voz é a E. As 4 linhas novas foram
+  gravadas à parte, com os mesmos ajustes e o fim do gancho como texto de
+  antes, e emendam sem mudar a velocidade nem o tom (6,3 sílabas por segundo
+  nas duas partes) [medido]; custaram 83 créditos. As 3 imagens dessas linhas
+  ainda não existem (cenas 11, 12 e 13, com os prompts em `imagens.md`); no
+  lugar delas, imagens do gancho, marcadas como provisórias. O trovão da linha
+  "o dia mais perigoso do ano" é feito por código e cai na pausa logo depois
+  da frase, com o clarão do relâmpago e o susto do Kromo [minha escolha]: em
+  cima da fala, o estalo cobria as palavras [medido]. O minuto tem 20 cortes
+  por minuto, abaixo dos 25 a 34 da regra (parte 9). [medido]
 
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
 | Aprovar a parte 1 da narração do vídeo 01 (o humor já agradou) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
-| O tamanho do gancho do vídeo 01: com a voz mais devagar e as pausas entre os períodos, ele foi de 37 s para 46,2 s (voz D) ou 50,4 s (voz E); o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
+| O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
+| Os cortes do vídeo 01: com a voz E, o primeiro minuto tem 20 cortes por minuto, e a regra pede de 25 a 34 (proposta: as 6 linhas que passam de 4 s viram dois cortes cada, meia frase em cada um, com outro enquadramento ou outra expressão; dá uns 26) | usuário | `producao/testes/2026-12-03-primeiro-minuto/LEIAME.md` |
+| As 3 imagens do primeiro minuto: a cidade vista de cima (cena 11), a escola debaixo da nuvem preta (cena 12) e as mães com o saco de brócolis (cena 13) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
-| A receita da voz: 7 sílabas por segundo (D) ou 6,3 (E), o começo dos períodos no alto, 0,35 s de pausa entre os períodos, o volume igualado sem compressor, as frases caindo no fim e o destaque pelo tom; com o nosso texto, umas 180 palavras por minuto (proposta: sim) | usuário | `producao/voz.md` e `cerebro/regras.md`, parte 4 |
-| Qual versão do narrador fica: a D (a C tratada, na velocidade do Custki) ou a E (a C tratada, na velocidade em que veio); minha escolha: D. A expressividade das frases da C já agradou. Também: se a pausa de 0,35 s entre os períodos está boa | usuário, ouvindo `audicao-voz-tratada.mp4` | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
+| Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz final dos vídeos: a voz do usuário, a voz do usuário trocada para a voz 3 (Voice Changer) ou a voz 3 lendo o texto. Com 3 vídeos de 25 min por semana, o plano de hoje não dá para os dois últimos em todos os vídeos (dá para uns 8 e uns 10 por mês) | usuário | `producao/voz/guia-de-narracao.md`, parte 5 |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste) | usuário | `cerebro/LEIAME.md` |
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
@@ -476,3 +500,10 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   esticador; as 237 palavras por minuto do Custki não cabem com pausas
   maiores no nosso texto. Esperando o usuário escolher entre a D e a E.
   Gasto: nenhum crédito.
+- 03/12/2026: o usuário escolheu a voz E ("Opção E") e deixou pôr a
+  praat-parselmouth no ambiente da nuvem ("Pode colocar em ambiente de
+  nuvem"); o script do ambiente passou a instalar também a soundfile, a scipy,
+  a librosa e a opencv. A pedido do usuário, o primeiro minuto do vídeo 01 foi
+  montado com a voz E, o trovão e o clarão do relâmpago; faltam as 3 imagens
+  das linhas novas, e o minuto ficou com menos cortes que a regra pede.
+  Gasto: 83 créditos da ElevenLabs.

@@ -48,7 +48,7 @@ Legenda em vermelho: ZERO, ZUMBI, FALSO, FESTA, DEZ, NOVE, FUI EU, OITO.
 | Tempo | Narração | Imagem | Som |
 |---|---|---|---|
 | 0:34 | Primeiro, deixa eu te explicar como funciona a minha cidade. | A cidade vista de cima: casinhas coloridas e a escola no meio, com o meteoro na quadra | |
-| 0:37 | Aqui, dia de boletim é o dia mais perigoso do ano. | Um calendário com “BOLETIM” circulado de vermelho; nuvens pretas em cima da escola | efeito: trovão |
+| 0:37 | Aqui, dia de boletim é o dia mais perigoso do ano. | A escola com uma nuvem preta de tempestade só em cima dela, soltando um raio; em volta, o céu continua com sol | efeito: trovão |
 | 0:40 | As mães vão buscar os filhos com um saco de brócolis, | Uma fila de mães no portão, cada uma com um saco de brócolis | |
 | 0:43 | por via das dúvidas. | Close de uma mãe desconfiada, apertando o saco | |
 | 0:44 | O corredor da escola tem faixa, que nem estrada: | O corredor com duas faixas pintadas no chão | |

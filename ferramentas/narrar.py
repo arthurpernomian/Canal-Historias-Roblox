@@ -9,6 +9,8 @@
 #   {"voz": "nome, para quem lê", "voice_id": "...", "model_id": "eleven_v3",
 #    "language_code": "pt", "voice_settings": {"stability": 0.5}, "seed": 7,
 #    "text": "[excited] Nesta cidade, ..."}
+# Opcional: "previous_text" e "next_text", o texto que vem antes e depois desta gravação (a voz
+# não lê; serve para a entonação continuar a da gravação de antes, quando o vídeo junta duas).
 # No eleven_v3, o texto aceita marcas de emoção entre colchetes ([excited], [whispers],
 # [shouts], [laughs], [mischievously]...), que a voz não lê; MAIÚSCULAS dão ênfase e
 # reticências dão peso e pausa. O eleven_multilingual_v2 lê as marcas em voz alta: não use
@@ -40,7 +42,8 @@ def main():
     if not a.confirmar:
         print('nada gerado (use --confirmar para gerar)')
         return
-    corpo = {k: ped[k] for k in ('text', 'model_id', 'language_code', 'voice_settings', 'seed') if k in ped}
+    corpo = {k: ped[k] for k in ('text', 'model_id', 'language_code', 'voice_settings', 'seed',
+                                 'previous_text', 'next_text') if k in ped}
     r = requests.post(API.format(ped['voice_id']), json=corpo, headers={'xi-api-key': 'proxy-injected'},
                       timeout=600)
     if r.status_code != 200:

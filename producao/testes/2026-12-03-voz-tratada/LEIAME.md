@@ -215,5 +215,7 @@ existia.
 
 ## O que o usuário achou
 
-Esperando: a D ou a E; se a pausa entre os períodos está boa; se o começo dos
-períodos ficou expressivo como o usuário queria.
+**Ficou a E** ("Opção E") [usuário, 03/12/2026], a voz na velocidade em que
+veio. O usuário escolheu sem comentar a pausa entre os períodos nem o começo
+dos períodos: os dois ficam como estão na E. A E já narra o primeiro minuto do
+vídeo 01 (`producao/testes/2026-12-03-primeiro-minuto/`).

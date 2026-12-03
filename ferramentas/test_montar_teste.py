@@ -143,3 +143,123 @@ def test_fator_do_ritmo_nao_conta_as_pausas_longas():
     assert fator_do_ritmo(pal, {'silabas_por_segundo': 7.0}) == pytest.approx(1.0)
     # pelo jeito antigo (palavras por minuto), a pausa conta
     assert fator_do_ritmo(pal, {'ppm': 230}) != pytest.approx(1.0)
+
+
+# ---------- o trecho que pega dois blocos do roteiro (o primeiro minuto) ----------
+
+def _gravacao(pasta, nome, palavras, dur):
+    """Uma gravação de mentira: um tom de `dur` segundos e o alinhamento por letra, no formato da
+    ElevenLabs, com as palavras (texto, início, fim)."""
+    import json
+    import soundfile as sf
+    from montar_teste import SR
+    t = np.arange(int(dur * SR)) / SR
+    sf.write(os.path.join(pasta, nome + '.wav'), 0.3 * np.sin(2 * np.pi * 200 * t), SR)
+    car, ini, fim = [], [], []
+    for k, (w, a, b) in enumerate(palavras):
+        if k:
+            car.append(' ')
+            ini.append(a)
+            fim.append(a)
+        passo = (b - a) / len(w)
+        for j, c in enumerate(w):
+            car.append(c)
+            ini.append(a + j * passo)
+            fim.append(a + (j + 1) * passo)
+    with open(os.path.join(pasta, nome + '.json'), 'w', encoding='utf-8') as f:
+        json.dump({'characters': car, 'character_start_times_seconds': ini,
+                   'character_end_times_seconds': fim}, f)
+
+
+def test_duas_gravacoes_viram_uma_com_os_tempos_seguidos(tmp_path):
+    from montar_teste import SR, ler_gravacoes
+    _gravacao(tmp_path, 'a', [('Nesta', 0.1, 0.5), ('cidade.', 0.6, 1.1)], 1.5)
+    _gravacao(tmp_path, 'b', [('Primeiro,', 0.05, 0.6)], 1.0)
+    y, pal = ler_gravacoes(str(tmp_path), {'audio': ['a.wav', 'b.wav'],
+                                           'alinhamento': ['a.json', 'b.json'], 'entre_gravacoes': 0.5})
+    assert len(y) == int(1.5 * SR) + int(0.5 * SR) + int(1.0 * SR)
+    assert [p['texto'] for p in pal] == ['Nesta', 'cidade.', 'Primeiro,']
+    # os tempos da primeira gravação não mudam
+    so_a = ler_gravacoes(str(tmp_path), {'audio': 'a.wav', 'alinhamento': 'a.json'})[1]
+    assert [(p['ini'], p['fim']) for p in pal[:2]] == [(p['ini'], p['fim']) for p in so_a]
+    # a segunda gravação começa depois da primeira inteira e do silêncio entre as duas
+    assert pal[2]['ini'] == pytest.approx(1.5 + 0.5 + 0.05, abs=1e-3)
+    assert np.all(y[int(1.5 * SR) + 10:int(2.0 * SR) - 10] == 0)
+
+
+def test_uma_gravacao_so_continua_como_antes(tmp_path):
+    from montar_teste import ler_gravacoes
+    _gravacao(tmp_path, 'a', [('Nesta', 0.1, 0.5)], 1.0)
+    y, pal = ler_gravacoes(str(tmp_path), {'audio': 'a.wav', 'alinhamento': 'a.json'})
+    assert [p['texto'] for p in pal] == ['Nesta'] and pal[0]['ini'] == pytest.approx(0.1)
+
+
+ROTEIRO_DE_DOIS_BLOCOS = """## Parte 1
+
+### 0:00 · Gancho
+
+| Tempo | Narração | Imagem | Som |
+|---|---|---|---|
+| 0:00 | Um. | a | |
+| 0:01 | Dois. | b | |
+
+### 0:05 · Mundo
+
+| Tempo | Narração | Imagem | Som |
+|---|---|---|---|
+| 0:05 | Três. | c | |
+| 0:06 | Quatro. | d | |
+"""
+
+
+def test_linhas_de_dois_blocos_seguidos():
+    from montar_teste import linhas_dos_trechos
+    m = {'trechos': [{'bloco': '0:00 · Gancho', 'linhas': 2}, {'bloco': '0:05 · Mundo', 'linhas': 1}]}
+    assert [x['narracao'] for x in linhas_dos_trechos(ROTEIRO_DE_DOIS_BLOCOS, m)] == ['Um.', 'Dois.', 'Três.']
+    # o jeito antigo, com um bloco só
+    antigo = {'bloco': '0:05 · Mundo', 'linhas': 2}
+    assert [x['narracao'] for x in linhas_dos_trechos(ROTEIRO_DE_DOIS_BLOCOS, antigo)] == ['Três.', 'Quatro.']
+    # pedir mais linhas do que o bloco tem é erro, com o nome do bloco
+    with pytest.raises(SystemExit, match='Mundo'):
+        linhas_dos_trechos(ROTEIRO_DE_DOIS_BLOCOS, {'trechos': [{'bloco': '0:05 · Mundo', 'linhas': 3}]})
+
+
+def test_trovao_tem_estalo_e_ronco_grave_que_passa_do_fim_da_linha():
+    from montar_teste import EFEITOS, SR
+    e = EFEITOS['trovão'](0.5, np.random.default_rng(1))
+    assert len(e) >= int(2.0 * SR)
+    janela = int(0.1 * SR)
+    rms = [np.sqrt(np.mean(e[i:i + janela] ** 2)) for i in range(0, len(e) - janela, janela)]
+    assert int(np.argmax(rms)) <= 1                      # o mais forte é o estalo, logo no começo
+    assert rms[-1] < 0.2 * max(rms)                       # e vai sumindo
+    ronco = e[int(0.4 * SR):]
+    espectro = np.abs(np.fft.rfft(ronco)) ** 2
+    freqs = np.fft.rfftfreq(len(ronco), 1 / SR)
+    assert espectro[freqs < 300].sum() / espectro.sum() > 0.8   # o ronco é grave
+    # o estalo (a faixa da fala, 1 a 4 kHz) some em 0,3 s: não cobre a frase seguinte
+    from scipy import signal
+    agudo = signal.sosfiltfilt(signal.butter(4, [1000, 4000], btype='bandpass', fs=SR, output='sos'), e)
+    comeco = np.sqrt(np.mean(agudo[:int(0.1 * SR)] ** 2))
+    depois = np.sqrt(np.mean(agudo[int(0.3 * SR):int(0.6 * SR)] ** 2))
+    assert depois < 0.05 * comeco
+
+
+def test_instante_da_palavra_no_comeco_ou_no_fim_da_expressao():
+    from montar_teste import instante_da_palavra
+    pal = [dict(texto=t, ini=a, fim=b) for t, a, b in
+           [('o', 0.0, 0.1), ('dia', 0.15, 0.4), ('do', 0.5, 0.6), ('ano.', 0.65, 0.9), ('As', 1.5, 1.6)]]
+    assert instante_da_palavra(pal, 'do ano', 0, 4) == 0.5
+    assert instante_da_palavra(pal, 'do ano', 0, 4, no_fim=True) == 0.9   # na pausa depois da frase
+    assert instante_da_palavra(pal, 'dia', 0, 4, no_fim=True) == 0.4
+    assert instante_da_palavra(pal, 'As', 0, 4) is None                    # a palavra é da linha seguinte
+
+
+def test_relampago_clareia_a_imagem_so_nos_clarões():
+    from montar_teste import H, W, relampago
+    img = Image.new('RGB', (W, H), (40, 60, 90))
+    claro = relampago(img, 0.02, {})
+    assert np.asarray(claro).mean() > np.asarray(img).mean() + 40
+    assert np.asarray(relampago(img, 0.10, {})).mean() == pytest.approx(np.asarray(img).mean())
+    assert np.asarray(relampago(img, 0.5, {})).mean() == pytest.approx(np.asarray(img).mean())
+    # os clarões podem ser outros
+    assert np.asarray(relampago(img, 0.5, {'claroes': [[0.45, 0.55]]})).mean() > np.asarray(img).mean() + 40

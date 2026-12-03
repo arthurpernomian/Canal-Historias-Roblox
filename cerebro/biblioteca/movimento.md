@@ -186,7 +186,13 @@ Todos aparecem no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
   `"centro"`, `"centro_fim"`, `"tremor"`.
 - Inserções: `tela` (telão com número ou gabarito), `carimbo`, `xis`, `nota`
   (zero vermelho escrito à mão), `relogio`, `titulo`, `ranking`, efeito
-  `lembranca`, `rebobinar`.
+  `lembranca`, `rebobinar`, `clarao` (o clarão do relâmpago).
+- Quando entra: as inserções, as ações e as trocas entram numa palavra da
+  narração (`"quando": "perigoso"`, com `"atraso"` em segundos) ou quando ela
+  termina (`"no_fim": true`); os efeitos sonoros da coluna Som, com
+  `"efeitos_em"` no plano. Um estalo, como o do trovão, vai na pausa depois da
+  frase (`"no_fim"`): em cima da fala, ele cobre as palavras (medido no
+  primeiro minuto do vídeo 01).
 
 ## 6. O que ainda não dá para fazer
 

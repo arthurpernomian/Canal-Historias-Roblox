@@ -128,7 +128,9 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
 ## Ambiente
 
 - Serviços conectados: ElevenLabs (narração), OpenArt (imagens e vídeo) e
-  OpenAI. Montagem: Python (moviepy, pydub) e ffmpeg.
+  OpenAI. Montagem: Python (moviepy, pydub) e ffmpeg. O ambiente também
+  instala as bibliotecas das ferramentas: praat-parselmouth (tratar a voz),
+  soundfile, scipy, librosa e opencv (desde 03/12/2026).
 - Imagens: escreva o prompt completo e mande ao usuário, que gera as imagens
   no ChatGPT (`cerebro/chatgpt/LEIAME.md`). Não gere imagens pela ElevenLabs e
   evite o OpenArt (pedido do usuário em 03/12/2026).

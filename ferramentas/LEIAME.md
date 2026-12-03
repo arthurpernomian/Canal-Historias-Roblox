@@ -230,8 +230,14 @@ duas versões do mesmo teste; a prévia vai para `PASTA/previa-NOME/`).
 - Legenda de uma palavra por vez; as palavras-chave ficam em vermelho.
 - "Música para N s" na coluna Som: a música some do fim da linha até N s
   depois. Efeitos com som pronto, feitos pelo script: `chiado de alto-falante`,
-  `gemido de zumbi`, `rangido longo` e `rebobinar` (os outros aparecem como
-  aviso). O volume de cada um, em relação à voz, fica em `NIVEL_DOS_EFEITOS`.
+  `gemido de zumbi`, `rangido longo`, `rebobinar` e `trovão` (os outros
+  aparecem como aviso). O volume de cada um, em relação à voz, fica em
+  `NIVEL_DOS_EFEITOS`. O efeito entra no começo do corte, ou numa palavra da
+  linha: `"efeitos_em": {"trovão": "perigoso"}` no corte; com
+  `{"trovão": {"quando": "do ano", "no_fim": true}}`, entra quando a palavra
+  termina, na pausa depois da frase. Um estalo forte vai sempre na pausa: em
+  cima da fala, ele cobre as palavras (medido no primeiro minuto do vídeo 01,
+  `producao/testes/2026-12-03-primeiro-minuto/`).
 - Volume final de −14 LUFS. No fim, o script mostra as medidas para comparar
   com o C: palavras e cortes por minuto, música abaixo da voz e volume.
 - `--previa` salva, em segundos, quadros de cada corte em `PASTA/previa/`:
@@ -246,7 +252,11 @@ Os exemplos mais completos são `producao/testes/2026-12-03-movimento/montagem-v
 e `producao/testes/2026-12-03-gancho-chatgpt/montagem.json` (com as imagens do
 ChatGPT, a aluna recortada correndo e virando zumbi e o relógio da própria
 imagem).
-As linhas contam a partir de 1, na ordem do bloco do roteiro. O que cada
+As linhas contam a partir de 1, na ordem do bloco do roteiro. Um trecho que
+pega mais de um bloco usa `"trechos": [{"bloco": "0:00 · Gancho do futuro",
+"linhas": 17}, {"bloco": "0:35 · O mundo em piadas", "linhas": 4}]` no lugar de
+`"bloco"` e `"linhas"`; as linhas continuam contando do 1, seguidas, de um
+bloco para o outro (exemplo: `producao/testes/2026-12-03-primeiro-minuto/`). O que cada
 movimento faz, com o nome dele no json, está em `cerebro/biblioteca/movimento.md`
 (parte 5) e no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
 
@@ -269,7 +279,11 @@ transparente. Os nomes das peças estão no `FOLHAS` do `avatar_pecas.py`.
 **Narração** (`narracao`):
 
 - `audio` e `alinhamento`: a voz e o tempo de cada letra, como o `narrar.py`
-  salva (`narracao-bruta.mp3` e `alinhamento.json`).
+  salva (`narracao-bruta.mp3` e `alinhamento.json`). Com uma gravação por
+  bloco, os dois viram listas, na mesma ordem; as gravações são emendadas com
+  `"entre_gravacoes"` segundos de silêncio (0,5, se não disser), e o
+  tratamento e as pausas passam pelo trecho inteiro, como se fosse uma
+  gravação só.
 - `max_pausa`: a pausa mais longa entre palavras, em segundos.
 - O ritmo: `"silabas_por_segundo": 7.0` (a velocidade medida no Custki, sem
   contar as pausas de 0,25 s ou mais) ou, no lugar dele, `ppm` (palavras por
@@ -318,8 +332,9 @@ passa pelo `tratar_voz.py`, nesta ordem:
    além das vizinhas.
 5. `"passa_altas_hz": 70`, que tira o ronco de baixo.
 
-Precisa do `praat-parselmouth` (`pip install praat-parselmouth`; o ambiente
-da nuvem ainda não instala). Os testes: `ferramentas/test_tratar_voz.py`.
+Precisa do `praat-parselmouth`, que o ambiente da nuvem instala desde
+03/12/2026 (numa máquina sem ele: `pip install praat-parselmouth`). Os testes:
+`ferramentas/test_tratar_voz.py`.
 
 **Vozes com filtro:** `"megafone": [linhas]` e `"alto-falante": [linhas]`.
 Só as palavras entre aspas dessas linhas ganham o som; o resto continua com a
@@ -346,8 +361,10 @@ segundos de imagem e música depois da última palavra.
   cara de fita, por `duracao` segundos, mostrando `de` segundos de trás para
   frente.
 - `camadas`: o que vai por cima do fundo. Qualquer camada aceita `quando`
-  (uma palavra ou frase da linha, ou segundos: a camada aparece nesse ponto) e
-  `atraso` (segundos a mais).
+  (uma palavra ou frase da linha, ou segundos: a camada aparece nesse ponto),
+  `no_fim: true` (com uma palavra: quando ela termina, e não quando começa) e
+  `atraso` (segundos a mais). As `acoes` e as `trocas` das peças aceitam os
+  mesmos três.
 
 **Tipos de camada:**
 
@@ -361,6 +378,7 @@ segundos de imagem e música depois da última palavra.
 | `relogio` | um relógio de parede | `cx`, `cy`, `raio`, `hora`, `minuto`; `ate` [h, m] e `duracao` fazem os ponteiros correrem; `aro`, `fundo` |
 | `titulo` | um título em cima da tela | `texto`, `y`, `tamanho`; `cor`, `contorno` (a cor da borda; preta, se não disser) e `sombra: false` (sem a sombra preta), para um texto impresso no cenário, como o nome da festa na faixa |
 | `ranking` | o ranking da sala (teste de 20 s) | ver `producao/testes/2026-12-03-teste-20s/montagem.json` |
+| `clarao` | o clarão do relâmpago: a imagem inteira clareia por instantes (a legenda fica por cima) | `quando`, `no_fim`, `atraso`; `claroes` (padrão `[[0, 0.06], [0.13, 0.2]]`: dois clarões, em segundos desde o começo) e `forca` (padrão 0,55). Mais de 3 clarões por segundo pode fazer mal a quem tem sensibilidade à luz: não passe disso |
 
 Testes: `python3 -I -m pytest -q ferramentas/test_montagem.py ferramentas/test_movimento.py
 ferramentas/test_montar_teste.py`.
@@ -396,9 +414,15 @@ python3 -I ferramentas/voz_pronta.py PASTA_DO_TESTE PASTA SAIDA.wav [--json mont
   letra. No eleven_v3, o texto aceita marcas de emoção; o
   eleven_multilingual_v2 leria as marcas em voz alta, e o script recusa.
   Custo medido em 03/12/2026: 0,44 crédito por caractere, nos dois modelos.
+  Para uma gravação continuar outra (um bloco novo do mesmo vídeo), o pedido
+  aceita `"previous_text"` (o fim do texto de antes) e `"next_text"` (o
+  começo do de depois): a voz acerta a entonação por eles, mas não os lê, e
+  eles não são cobrados (exemplo:
+  `producao/testes/2026-12-03-primeiro-minuto/narracao-mundo/pedido.json`).
 - O `voz_pronta.py` passa essa voz pela mesma preparação do teste (pausas,
   ritmo e compressor, ou o tratamento, do `narracao` do json) e salva só a
-  voz, com o tempo de cada palavra (`SAIDA.json`), para ouvir, medir com o
+  voz (com `-` no lugar da PASTA, usa a narração do próprio json, que pode ter
+  várias gravações), com o tempo de cada palavra (`SAIDA.json`), para ouvir, medir com o
   `medir_voz.py` e comparar com o `audicao_vozes.py` antes de montar o vídeo.
   No tratamento, o `tratar_voz.py` também tem `agudos_db` (a energia acima de
   7 kHz em relação à fala; sobe com chiado e distorção) e `crista_db` (o pico

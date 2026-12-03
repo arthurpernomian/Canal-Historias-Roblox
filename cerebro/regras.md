@@ -76,19 +76,21 @@ Os números e o jeito de fazer estão em `cerebro/biblioteca/movimento.md`.
   (`producao/voz/guia-de-narracao.md`). [usuário, 03/12/2026]
 - **Como a voz fala** [o usuário pediu em 03/12/2026 o começo dos períodos
   mais expressivo, um pouco mais de pausa entre os períodos, a velocidade do
-  Custki e a voz sem pressa nem distorção; os números são proposta minha, até
-  o usuário escolher entre a D e a E do teste da voz tratada]: 7 sílabas por
-  segundo de fala, sem contar as pausas, como o Custki (a versão D; a E fica
-  na velocidade em que a voz veio, 6,3); o começo de cada período no alto
-  (as 2 primeiras palavras sobem até 3,5 semitons acima do tom do período);
-  0,35 s de pausa entre um período e o seguinte, mais as de suspense; com as
-  nossas palavras e essas pausas, dá umas 180 palavras por minuto (o Custki
-  chega a 237 porque quase não para e usa palavras mais curtas); o volume
+  Custki e a voz sem pressa nem distorção; depois, ouvindo as duas versões do
+  teste da voz tratada, escolheu a E ("Opção E", 03/12/2026); os números são
+  os da E]: a voz na velocidade em que veio, sem acelerar nem frear (uns 6,3
+  sílabas por segundo de fala, sem contar as pausas; o Custki fala 7); o
+  começo de cada período no alto (as 2 primeiras palavras sobem até 3,5
+  semitons acima do tom do período); 0,35 s de pausa entre um período e o
+  seguinte, mais as de suspense; com as nossas palavras e essas pausas, dá
+  umas 165 palavras por minuto (o Custki chega a 237 porque fala mais rápido,
+  quase não para e usa palavras mais curtas); o volume
   parelho, igualado palavra por palavra, sem compressor (o compressor
   distorcia a voz); as frases caindo no fim; o destaque subindo o tom, e não
   o volume; nas falas dos personagens, a voz muda pouco (uns 4 semitons), sem
-  gritar. Na montagem: o `"tratamento"` do `narracao`
-  (`ferramentas/LEIAME.md`, parte 8). Os números:
+  gritar. Na montagem: o `"tratamento"` do `narracao`, sem
+  `"silabas_por_segundo"` (`ferramentas/LEIAME.md`, parte 8); o modelo é o
+  `montagem-e.json` do teste da voz tratada. Os números:
   `producao/testes/2026-12-03-voz-tratada/LEIAME.md`.
 - **Música o tempo todo**, uns 15 dB abaixo da voz e sem bateria; uma música
   por bloco, trocando nas viradas; paradas de 2 a 6 s antes de piadas, de

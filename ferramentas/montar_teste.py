@@ -10,10 +10,17 @@
 # - legenda de uma palavra por vez, com as palavras-chave em vermelho;
 # - música por baixo da voz, com as paradas da coluna Som ("música para N s": a música
 #   some do fim da linha até N s depois); com várias músicas ("musicas" no json), a coluna
-#   Som troca de música ("música: cidade"); os efeitos da coluna Som que têm som pronto;
+#   Som troca de música ("música: cidade"); os efeitos da coluna Som que têm som pronto (no
+#   começo do plano, ou numa palavra da linha: "efeitos_em": {"trovão": "perigoso"} no plano;
+#   com {"trovão": {"quando": "do ano", "no_fim": true}}, na pausa depois da palavra);
+# - um trecho que pega mais de um bloco do roteiro ("trechos": [{"bloco": ..., "linhas": N}, ...]),
+#   com uma gravação por bloco ("audio" e "alinhamento" do "narracao" em listas, emendadas com
+#   "entre_gravacoes" s de silêncio entre elas);
 # - fala de megafone ou de alto-falante só no trecho entre aspas das linhas pedidas;
-# - camadas que aparecem numa palavra da narração ("quando"), relógio que anda, número no
-#   telão, X vermelho, carimbo, Kromo zumbi, lembrança e rebobinar;
+# - camadas que aparecem numa palavra da narração ("quando"; com "no_fim": true, quando a palavra
+#   termina; vale também para as ações das peças), relógio que anda, número no
+#   telão, X vermelho, carimbo, Kromo zumbi, lembrança, rebobinar e o clarão do relâmpago
+#   ("clarao");
 # - movimento das peças com curvas de animação (movimento.py): chaves, entrada, pulo, susto,
 #   andar, virar, sair, respirar, balançar de zumbi, pulinhos na fala e troca de expressão no
 #   meio do plano; desfoque de movimento nas peças rápidas; zoom e pan da câmera com curva;
@@ -150,6 +157,33 @@ def fator_do_ritmo(pal, cfg):
     return min(max(fala / (len(pal) * 60 / cfg['ppm']), 0.85), 1.25)
 
 
+def ler_gravacoes(pasta, cfg):
+    """A voz e as palavras da narração (cfg['audio'] e cfg['alinhamento']). Com listas, são várias
+    gravações, uma depois da outra (um trecho que pega dois blocos do roteiro, por exemplo): elas
+    são emendadas com cfg['entre_gravacoes'] segundos de silêncio (0,5), e os tempos das palavras
+    de cada uma andam junto. A pausa que se ouve ali sai depois, como as outras."""
+    audios, alinhamentos = cfg['audio'], cfg['alinhamento']
+    audios = [audios] if isinstance(audios, str) else audios
+    alinhamentos = [alinhamentos] if isinstance(alinhamentos, str) else alinhamentos
+    if len(audios) != len(alinhamentos):
+        raise SystemExit('narracao: o número de áudios e o de alinhamentos têm de ser iguais')
+    entre = np.zeros(int(round(cfg.get('entre_gravacoes', 0.5) * SR)))
+    vozes, pal, t = [], [], 0.0
+    for k, (arq, alin) in enumerate(zip(audios, alinhamentos)):
+        if k:
+            vozes.append(entre)
+            t += len(entre) / SR
+        y = ler_audio(os.path.join(pasta, arq))
+        with open(os.path.join(pasta, alin), encoding='utf-8') as f:
+            palavras = palavras_do_alinhamento(sem_marcas(json.load(f)))
+        for p in palavras:
+            p['ini'], p['fim'] = p['ini'] + t, p['fim'] + t
+        vozes.append(y)
+        pal += palavras
+        t += len(y) / SR
+    return np.concatenate(vozes), pal
+
+
 def preparar_narracao(pasta, cfg, narracoes, tmp, avisos=None):
     """cfg['pausas'] = {"14": 0.5}: antes da linha 14 (contando do 1), a pausa fica com
     0,5 s, nem mais nem menos (para o suspense). A pausa entra no ponto mais quieto entre as
@@ -160,9 +194,7 @@ def preparar_narracao(pasta, cfg, narracoes, tmp, avisos=None):
     cfg['compressor'] = true: deixa o volume da voz parelho (comprimir_voz).
     cfg['tratamento']: o caminho novo, sem compressor nem esticador (preparar_tratada)."""
     avisos = [] if avisos is None else avisos
-    y = ler_audio(os.path.join(pasta, cfg['audio']))
-    with open(os.path.join(pasta, cfg['alinhamento']), encoding='utf-8') as f:
-        pal = palavras_do_alinhamento(sem_marcas(json.load(f)))
+    y, pal = ler_gravacoes(pasta, cfg)
     inicios = primeira_palavra_das_linhas(narracoes, [p['texto'] for p in pal])
     pausas = {inicios[int(k) - 1]: float(v) for k, v in cfg.get('pausas', {}).items()}
     if cfg.get('tratamento'):
@@ -407,11 +439,39 @@ def tique_taque(dur, intervalo=0.5):
     return saida / (np.abs(saida).max() + 1e-12) * 0.5
 
 
+def efeito_trovao(dur, rng):
+    """Trovão de desenho, em 2,4 s: três estalos seguidos ("crá-crá-crá", 300 a 6000 Hz, que
+    somem em 0,3 s), um baque grave e um ronco que rola e vai sumindo (60 a 500 Hz, passa do
+    fim da linha, por baixo da seguinte). O estalo é mais fraco que o ronco, para assustar de
+    brincadeira. Ponha na pausa depois da frase ("efeitos_em" com "no_fim"): em cima de uma
+    palavra, o estalo cobre a palavra."""
+    n = int(2.4 * SR)
+    t = np.arange(n) / SR
+    ruido = rng.standard_normal(n)
+    estalo = sum(ruido * np.where(t >= t0, np.exp(-(t - t0) / 0.035), 0) * 0.75 ** k
+                 for k, t0 in enumerate((0.0, 0.035, 0.08)))
+    estalo = signal.sosfilt(signal.butter(2, [300, 6000], btype='bandpass', fs=SR, output='sos'), estalo)
+    baque = signal.sosfilt(signal.butter(4, 300, btype='lowpass', fs=SR, output='sos'),
+                           rng.standard_normal(n)) * np.exp(-t / 0.18)
+    marrom = np.cumsum(rng.standard_normal(n))
+    marrom = signal.sosfilt(signal.butter(4, [60, 500], btype='bandpass', fs=SR, output='sos'), marrom)
+    rola = 0.65 + 0.35 * np.sin(2 * np.pi * 1.4 * t + 0.6) * np.sin(2 * np.pi * 0.55 * t + 1.3)
+    ronco = marrom * np.clip(t / 0.12, 0, 1) * np.exp(-t / 0.9) * rola
+
+    def pico1(x):
+        return x / (np.abs(x).max() + 1e-12)
+    e = 0.5 * pico1(estalo) + 0.5 * pico1(baque) + pico1(ronco)
+    e *= np.clip((t[-1] - t) / 0.08, 0, 1)
+    return e / (np.abs(e).max() + 1e-12) * 0.5
+
+
 EFEITOS = {'chiado de alto-falante': efeito_chiado_de_alto_falante,
            'gemido de zumbi': efeito_gemido_de_zumbi,
-           'rangido longo': efeito_rangido_longo}
+           'rangido longo': efeito_rangido_longo,
+           'trovão': efeito_trovao}
 # volume de cada efeito em relação à voz (dB); o chiado mantém o volume do primeiro teste
-NIVEL_DOS_EFEITOS = {'gemido de zumbi': -9, 'rangido longo': -12, 'tique-taque': -21, 'rebobinar': -9}
+NIVEL_DOS_EFEITOS = {'gemido de zumbi': -9, 'rangido longo': -12, 'tique-taque': -21, 'rebobinar': -9,
+                     'trovão': -6}
 
 
 def efeito_rebobinar(mistura, a, dur, de=4.0):
@@ -448,6 +508,16 @@ def carregar_musica(pasta, cfg, n):
     if len(mus) < n:
         mus = np.tile(mus, (n // len(mus) + 1, 1))
     return mus[:n]
+
+
+def instante_da_palavra(pal, q, desde, ate, no_fim=False):
+    """O instante de um "quando" com palavra: o começo da palavra ou expressão `q` na linha (as
+    palavras de `desde` até antes de `ate`), ou, com `no_fim`, o fim da última palavra dela,
+    para o efeito cair na pausa depois da frase. None se a linha não tem `q`."""
+    i = primeira_palavra_com([p['texto'] for p in pal], q, desde=desde, ate=ate)
+    if i is None:
+        return None
+    return pal[i + len(q.split()) - 1]['fim'] if no_fim else pal[i]['ini']
 
 
 def montar_som(pasta, m, linhas, voz, pal, inicios, tempos, total):
@@ -493,6 +563,16 @@ def montar_som(pasta, m, linhas, voz, pal, inicios, tempos, total):
                     avisos.append(f'efeito sem som pronto: {nome}')
                     continue
                 a = tempos[i][0]
+                # "efeitos_em": {"trovão": "perigoso"} no plano: o efeito entra nessa palavra da
+                # linha; {"trovão": {"quando": "do ano", "no_fim": true}}: quando ela termina
+                em = m['planos'][i].get('efeitos_em', {}).get(nome)
+                if em:
+                    em = {'quando': em} if isinstance(em, str) else em
+                    a = instante_da_palavra(pal, em['quando'], inicios[i], (inicios + [len(pal)])[i + 1],
+                                            em.get('no_fim', False))
+                    if a is None:
+                        raise SystemExit(f'plano {i + 1}: não achei "{em["quando"]}" na linha (efeitos_em)')
+                    a += em.get('atraso', 0.0)
                 e = EFEITOS[nome](fim_da_linha[i] + 0.2 - a, rng)
                 if nome in NIVEL_DOS_EFEITOS:
                     e = pos(e, nome)
@@ -989,7 +1069,18 @@ def efeito_lembranca(img):
     return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
 
 
-ANIMADAS = {'xis', 'carimbo', 'nota'}
+def relampago(img, tl, c):
+    """O clarão do relâmpago (camada "clarao"): a imagem fica quase branca nos instantes de
+    c['claroes'] (segundos desde o começo da camada; o padrão são dois clarões rápidos), com
+    c['forca'] de branco (0,55). Fora dos clarões, a imagem fica como está."""
+    for a, b in c.get('claroes', [[0.0, 0.06], [0.13, 0.2]]):
+        if a <= tl < b:
+            branco = Image.new(img.mode, img.size, (255,) * len(img.getbands()))
+            return Image.blend(img, branco, c.get('forca', 0.55))
+    return img
+
+
+ANIMADAS = {'xis', 'carimbo', 'nota', 'clarao'}
 
 
 def eh_animada(c):
@@ -1021,6 +1112,8 @@ def desenhar_camada(tela, fundo, pecas, c, tl=1.0, batidas=()):
         desenhar_xis(tela, c, tl)
     elif c['tipo'] == 'nota':
         desenhar_nota(tela, c, tl)
+    elif c['tipo'] == 'clarao':
+        tela.paste(relampago(tela, tl, c))
     else:
         raise ValueError(f"camada desconhecida: {c['tipo']}")
 
@@ -1144,10 +1237,10 @@ def inicios_das_camadas(m, stills, tempos, pal, inicios):
         for c in st['animadas']:
             q = c.get('quando', 0.0)
             if isinstance(q, str):
-                i = primeira_palavra_com([p['texto'] for p in pal], q, desde=limites[k], ate=limites[k + 1])
-                if i is None:
+                t = instante_da_palavra(pal, q, limites[k], limites[k + 1], c.get('no_fim', False))
+                if t is None:
                     raise SystemExit(f'plano {k + 1}: não achei "{q}" na linha')
-                lista.append(pal[i]['ini'] + c.get('atraso', 0.0))
+                lista.append(t + c.get('atraso', 0.0))
             else:
                 lista.append(tempos[k][0] + float(q) + c.get('atraso', 0.0))
         saida.append(lista)
@@ -1156,11 +1249,11 @@ def inicios_das_camadas(m, stills, tempos, pal, inicios):
 
 def resolver_acoes(stills, tempos, pal, inicios, inicios_camadas):
     """As ações das peças ("acoes": [{"tipo": "pulinho", "quando": "Duda"}]) ganham "em": os
-    segundos desde o começo da camada. "quando" é uma palavra ou frase da linha, ou segundos
-    desde o começo do plano; "atraso" soma segundos. Depois, confere se as curvas e as ações
+    segundos desde o começo da camada. "quando" é uma palavra ou frase da linha (com
+    "no_fim": true, o fim dela), ou segundos desde o começo do plano; "atraso" soma segundos.
+    Depois, confere se as curvas e as ações
     existem, para o erro aparecer antes de montar o vídeo."""
     limites = inicios + [len(pal)]
-    textos = [p['texto'] for p in pal]
     for k, st in enumerate(stills):
         for j, c in enumerate(st['animadas']):
             if c['tipo'] != 'peca' or not tem_movimento(c):
@@ -1174,10 +1267,9 @@ def resolver_acoes(stills, tempos, pal, inicios, inicios_camadas):
                         novas.append(dict(a, em=a.get('em', 0.0)))
                         continue
                     if isinstance(q, str):
-                        i = primeira_palavra_com(textos, q, desde=limites[k], ate=limites[k + 1])
-                        if i is None:
+                        t = instante_da_palavra(pal, q, limites[k], limites[k + 1], a.get('no_fim', False))
+                        if t is None:
                             raise SystemExit(f'plano {k + 1}: não achei "{q}" na linha')
-                        t = pal[i]['ini']
                     else:
                         t = tempos[k][0] + float(q)
                     novas.append(dict(a, em=t + a.get('atraso', 0.0) - inicios_camadas[k][j]))
@@ -1212,6 +1304,20 @@ def pastas_das_pecas(m):
     return [os.path.join(RAIZ, 'producao', 'avatar', 'oficial')] + [os.path.join(RAIZ, f) for f in m.get('folhas', [])]
 
 
+def linhas_dos_trechos(texto, m):
+    """As linhas do roteiro que o teste monta, na ordem: as `linhas` primeiras de cada bloco de
+    m['trechos'] ([{"bloco": "0:00 · Gancho do futuro", "linhas": 17}, ...]), para um trecho que
+    pega mais de um bloco, ou as de m['bloco'] (o jeito de um bloco só)."""
+    trechos = m.get('trechos') or [{'bloco': m['bloco'], 'linhas': m['linhas']}]
+    todas, saida = ler_linhas(texto), []
+    for t in trechos:
+        do_bloco = [x for x in todas if x['bloco'] == t['bloco']]
+        if len(do_bloco) < t['linhas']:
+            raise SystemExit(f"o bloco \"{t['bloco']}\" tem {len(do_bloco)} linhas, e o teste pede {t['linhas']}")
+        saida += do_bloco[:t['linhas']]
+    return saida
+
+
 def main():
     p = argparse.ArgumentParser(description="Monta um vídeo de teste (B') de um trecho do roteiro.")
     p.add_argument('pasta')
@@ -1223,7 +1329,7 @@ def main():
     with open(os.path.join(pasta, a.json), encoding='utf-8') as f:
         m = json.load(f)
     with open(os.path.join(RAIZ, m['roteiro']), encoding='utf-8') as f:
-        linhas = [x for x in ler_linhas(f.read()) if x['bloco'] == m['bloco']][:m['linhas']]
+        linhas = linhas_dos_trechos(f.read(), m)
     if len(linhas) != len(m['planos']):
         raise SystemExit(f"o trecho tem {len(linhas)} linhas e a montagem, {len(m['planos'])} planos")
 

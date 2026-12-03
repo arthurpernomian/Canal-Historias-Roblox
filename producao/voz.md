@@ -21,8 +21,11 @@ estão na parte "Expressividade", abaixo; o guia de narração está em
 3 a 7 sílabas por segundo [minha escolha; esperando o ouvido do usuário].
 Depois, o usuário achou a C rápida e um pouco distorcida e pediu mais
 expressividade no começo dos períodos e um pouco mais de pausa entre eles:
-veio a voz tratada, nas versões D e E (parte "Expressividade"), esperando a
-escolha do usuário.
+veio a voz tratada, nas versões D e E (parte "Expressividade"). **O usuário
+escolheu a E** ("Opção E") [usuário, 03/12/2026]: a voz na velocidade em que
+veio, 6,3 sílabas por segundo e 165 palavras por minuto, com o começo dos
+períodos mais alto, 0,35 s de pausa entre eles e o volume igualado. É a voz do
+primeiro minuto do vídeo 01 (`producao/testes/2026-12-03-primeiro-minuto/`).
 
 **Antes disso:** a voz 3 saiu mais devagar que a Criada 1, e a montagem
 acelerava a narração até 230 palavras por minuto, perto das 237 do Custki. A
@@ -174,7 +177,8 @@ minuto). As 237 palavras por minuto do Custki não cabem com pausas maiores e
 as nossas palavras, que são mais longas: a voz teria de falar pelo menos 9,2 sílabas por
 segundo. [medido e calculado] Tudo em
 `producao/testes/2026-12-03-voz-tratada/LEIAME.md`, com a audição
-(`audicao-voz-tratada.mp4`) e o gancho nas duas versões.
+(`audicao-voz-tratada.mp4`) e o gancho nas duas versões. Ficou a E [usuário,
+03/12/2026: "Opção E"].
 
 **Dá para mexer na expressividade?** Sim, por 5 caminhos:
 

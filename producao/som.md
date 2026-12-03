@@ -142,8 +142,14 @@ decide.
 - **Parada antes da revelação:** a música para por 2 s e fica só um
   tique-taque, na pausa antes do "fui eu".
 - **Efeitos feitos pelo script** (`ferramentas/montar_teste.py`): chiado de
-  alto-falante, gemido de zumbi, rangido longo, tique-taque e rebobinar. A voz
-  de megafone e a de alto-falante também são filtros do script.
+  alto-falante, gemido de zumbi, rangido longo, tique-taque, rebobinar e,
+  desde o primeiro minuto do vídeo 01, o trovão. A voz de megafone e a de
+  alto-falante também são filtros do script.
+- **O trovão vai na pausa depois da frase**, junto com o clarão do relâmpago:
+  em cima da fala, o estalo cobria a palavra (+18,5 dB na faixa da fala, de 1
+  a 4 kHz, em "do"). Na pausa, ele não cobre nenhuma palavra e o estalo fica
+  abaixo das palavras mais fortes da voz, para assustar de brincadeira.
+  [medido; o lugar é minha escolha]
 - Detalhes e medidas: o LEIAME de cada pasta em `producao/testes/`.
 
 ## O que ainda falta
