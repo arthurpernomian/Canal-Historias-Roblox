@@ -5,8 +5,12 @@ e mande para mim. Não gere imagens pelo eleven labs e evite usar a open art".
 Então: eu escrevo os prompts, o usuário gera as imagens e manda de volta no chat,
 e eu monto o vídeo com elas.
 
-Situação: **prompts do gancho (0:00 a 0:37) prontos.** Os das outras partes
-entram aqui quando o roteiro delas estiver aprovado.
+Situação: **as imagens do gancho (0:00 a 0:37) foram geradas pelo usuário no
+ChatGPT em 03/12/2026, menos a cena 1A.** Elas estão em
+`roteiros/01-zero-vira-zumbi/imagens/`, cada uma com o nome da cena, e já
+estão no teste do gancho (`producao/testes/2026-12-03-gancho-chatgpt/`), onde
+está a conferência de cada uma. Os prompts das outras partes entram aqui
+quando o roteiro delas estiver aprovado.
 
 **Começo novo (03/12/2026).** O usuário pediu: "Troque o começo. A foto de um
 zero é muito ruim. Faça uma perspectiva em primeira pessoa recebendo uma prova
@@ -18,10 +22,10 @@ brócolis) saíram do gancho; no lugar delas entram as cenas **1A, 1B e 4B** e a
 correr, tremer e virar zumbi por cima do cenário vazio (o jeito da
 `cerebro/biblioteca/estilo.md`).
 
-O vídeo teste do gancho (`producao/testes/2026-12-03-gancho/`) usou 8 imagens
-feitas no OpenArt antes desse pedido. Os prompts abaixo servem para refazer
-essas cenas e para as que faltaram (as cenas 7 e 9 e o Kromo zumbi). No teste,
-eu improvisei essas três a partir do que já existia.
+O primeiro vídeo teste do gancho (`producao/testes/2026-12-03-gancho/`) usou 8
+imagens feitas no OpenArt antes desse pedido, e eu improvisei as que faltaram
+(as cenas 7 e 9 e o Kromo zumbi). Com os prompts abaixo, o usuário refez tudo
+no ChatGPT.
 
 ## Como usar
 
@@ -80,23 +84,23 @@ O que está marcado [história] vem da história aprovada (`historia.md`). O res
 Os números das linhas são os de depois da divisão da primeira linha (o gancho
 agora tem 17 linhas).
 
-| Cena | Imagem | Linhas do gancho | No teste |
+| Cena | Imagem | Linhas do gancho | Gerada no ChatGPT (03/12/2026) |
 |---|---|---|---|
-| 1A | A prova com zero, em primeira pessoa (nova) | 1 | falta gerar |
-| 1B | O corredor vazio (nova) | 2 (a aluna corre por cima) | falta gerar |
-| Folha da aluna | A aluna em 4 desenhos, com fundo transparente (nova) | 2 e 3 | falta gerar |
-| 4B | O refeitório vazio, com o brócolis (nova) | 3 (a aluna zumbi anda por cima) | falta gerar |
-| 2 | A quadra dos zumbis e a diretora | 4 e 5 (desfocada, atrás do Kromo) | feita |
-| 3 | A diretora e o telão | 6, 10, 13 e 16 | feita |
-| 5 | A faixa da festa | 7 | feita |
-| 6 | A multidão virando a cabeça | 8, 14 e 15 (desfocada, atrás do Kromo) | feita |
-| 7 | O zumbi atrasado e o relógio | 9 | faltou: usei a cena 2 com um relógio desenhado |
-| 8 | A Duda e o Kromo zumbi | 11 | feita só a Duda; o Kromo zumbi foi pintado de verde por cima |
-| 9 | A lembrança: a Duda ensinando | 12 | faltou: usei a cena 8 de perto |
-| 10 | A rua na segunda-feira | 17 | feita |
-| Kromo zumbi | corpo inteiro e 8 expressões (pedido 6 do avatar) | 5, 14 e 15 | faltou: pintei a pele das expressões oficiais de verde |
+| 1A | A prova com zero, em primeira pessoa (nova) | 1 | **falta gerar** |
+| 1B | O corredor vazio (nova) | 2 (a aluna corre por cima) | `imagens/cena-1b.png` |
+| Folha da aluna | A aluna em 4 desenhos, com fundo transparente (nova) | 2 e 3 | `imagens/folha-aluna.png` |
+| 4B | O refeitório vazio, com o brócolis (nova) | 3 (a aluna zumbi anda por cima) | `imagens/cena-4b.png` |
+| 2 | A quadra dos zumbis e a diretora | 4 e 5 (desfocada, atrás do Kromo) | `imagens/cena-02.png` |
+| 3 | A diretora e o telão | 6, 10, 13 e 16 | `imagens/cena-03.png`; a diretora saiu sem o coque e com os óculos nos olhos (o usuário decide se aceita ou refaz) |
+| 5 | A faixa da festa | 7 | `imagens/cena-05.png` |
+| 6 | A multidão virando a cabeça | 8, 14 e 15 (desfocada, atrás do Kromo) | `imagens/cena-06.png` |
+| 7 | O zumbi atrasado e o relógio | 9 | `imagens/cena-07.png`; o zumbi atrasado saiu de frente (refazer é opcional) |
+| 8 | A Duda e o Kromo zumbi | 11 | `imagens/cena-08.png` |
+| 9 | A lembrança: a Duda ensinando | 12 | `imagens/cena-09.png` |
+| 10 | A rua na segunda-feira | 17 | `imagens/cena-10.png` |
+| Kromo zumbi | corpo inteiro e 8 expressões (pedido 6 do avatar) | 5, 14 e 15 | em `producao/avatar/oficial/`: `pose-zumbi-andando.png` e as 2 folhas `expressoes-zumbi-*.png` |
 | ~~1~~ | ~~O meteoro em forma de zero~~ | saiu do gancho em 03/12/2026 | o usuário não gostou |
-| ~~4~~ | ~~O zumbi e o brócolis~~ | trocada pela 4B, com a aluna | feita |
+| ~~4~~ | ~~O zumbi e o brócolis~~ | trocada pela 4B, com a aluna | — |
 
 ## O estilo (já está dentro de cada prompt)
 
@@ -227,6 +231,13 @@ Use a imagem anexada como referência da diretora, do palco e do telão. Plano m
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
 
+**Como saiu (03/12/2026):** a diretora saiu com o cabelo grisalho todo
+cacheado, sem o coque, e com óculos vermelhos nos olhos; nas cenas 2 e 6, de
+longe, ela tem o coque. Se o usuário quiser corrigir, na mesma conversa:
+"Refaça igual, mas com o cabelo grisalho preso num coque alto e óculos pequenos
+na ponta do nariz". O telão saiu cinza 55, mais claro que o das imagens
+antigas: na montagem, a inserção `tela` usa `"limiar": 65`.
+
 ## Cena 4 (antiga, trocada pela 4B). O zumbi e o brócolis
 
 Era a linha 2: "verde, lento e louco por brócolis." Trocada pela cena 4B em
@@ -278,6 +289,11 @@ A mesma quadra e os mesmos alunos zumbis da imagem anexada. Na frente, a multid�
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
+
+**Como saiu (03/12/2026):** o relógio saiu certo, sem números, mas o zumbi
+atrasado saiu de frente, como os outros. Refazer é opcional, na mesma
+conversa: "Refaça igual, mas com o aluno zumbi do meio de costas para a câmera
+e a cabeça virada só até a metade".
 
 ## Cena 8. A Duda e o Kromo zumbi
 

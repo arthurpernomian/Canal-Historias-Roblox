@@ -2,8 +2,11 @@
 
 O usuário escolheu a versão A em 02/12/2026, com curativo no olho do capuz,
 e gerou o avatar no ChatGPT no mesmo dia. Os pedidos 1 a 4 estão feitos, e as
-imagens estão em `producao/avatar/oficial/`. Faltam o pedido 5 (thumbnail) e o
-pedido 6 (a versão zumbi, que o vídeo 01 precisa; acrescentado em 03/12/2026).
+imagens estão em `producao/avatar/oficial/`. O pedido 6 (a versão zumbi, que o
+vídeo 01 precisa) foi feito em 03/12/2026: `pose-zumbi-andando.png`,
+`expressoes-zumbi-envergonhado-pensativo-assustado-feliz.png` e
+`expressoes-zumbi-bobo-surpreso-triste-bravo.png`. Falta o pedido 5
+(thumbnail).
 
 - **Referência visual:** nos próximos pedidos, anexe a folha de 4 vistas feita
   no ChatGPT, `producao/avatar/oficial/folha-4-vistas.png`. A primeira

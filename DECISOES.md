@@ -175,13 +175,18 @@ Detalhes em `producao/avatar.md`.
   12 expressões e 10 poses), em `producao/avatar/oficial/`. O personagem saiu
   igual em todas. [observado] Para a montagem, as peças limpas saem do script
   `ferramentas/avatar_pecas.py`.
+- **Versão zumbi** (pedido 6): feita pelo usuário no ChatGPT em 03/12/2026, 3
+  imagens (o corpo inteiro andando e 8 expressões), também em
+  `producao/avatar/oficial/`. É o mesmo Kromo, com a pele verde-acinzentada
+  igual à dos alunos zumbis das cenas: um verde-sálvia um pouco mais amarelado
+  que o #98BF8C. [observado]
 - O avatar é o narrador e o protagonista de todas as histórias. [proposta; no
   vídeo 01 já é assim, e a história foi aprovada]
-- Falta: a versão para thumbnail (pedido 5), a versão zumbi (pedido 6, escrito
-  em 03/12/2026; o vídeo 01 precisa dela) e as 14 expressões novas que os
-  temas pedem (pedidos A1 a A4 de `cerebro/chatgpt/pedidos.md`) [proposta]. Pela história aprovada, o Kromo
-  zumbi tem pele verde-acinzentada, diferente do verde-limão do moletom, e
-  olhos caídos. A cor exata da pele (#98BF8C) é escolha minha.
+- Falta: a versão para thumbnail (pedido 5) e as 14 expressões novas que os
+  temas pedem (pedidos A1 a A4 de `cerebro/chatgpt/pedidos.md`) [proposta].
+  Pela história aprovada, o Kromo zumbi tem pele verde-acinzentada, diferente
+  do verde-limão do moletom, e olhos caídos. A cor pedida no prompt (#98BF8C)
+  é escolha minha.
 - A voz do Kromo: a voz 3 [usuário, 03/12/2026]. Detalhes em `producao/voz.md`.
 
 ## 7. Som
@@ -250,7 +255,20 @@ Detalhes em `producao/som.md`.
   (a diretora, a pele dos zumbis), vale a história. Em 03/12/2026, foram
   refeitos com o cérebro: a linha do tema `escola` e o bloco de estilo
   inteiro; a faixa da festa sai sem texto (o nome entra na edição) [minha
-  escolha].
+  escolha]. No mesmo dia, o usuário gerou no ChatGPT todas as imagens do
+  gancho, menos a cena 1A, e o Kromo zumbi. Estão em
+  `roteiros/01-zero-vira-zumbi/imagens/`, com o nome da cena. Nenhuma tem
+  texto, e todas estão no estilo; 4 dos 10 cenários saíram com as cores um
+  pouco fracas (saturação de 0,35 a 0,39), e a edição corrige. Dois desvios: a
+  diretora da cena 3 saiu sem o coque e com os óculos nos olhos, e o zumbi
+  atrasado da cena 7 saiu de frente. [observado e medido]
+- **Vídeo teste do gancho com as imagens do ChatGPT** (03/12/2026):
+  `producao/testes/2026-12-03-gancho-chatgpt/`, 36,6 s, com a voz 3 e a câmera
+  aprovada. A aluna recortada corre pelo corredor vazio e vira zumbi no
+  caminho. Mediu como o Custki "Cidade": soco de 2,9% (ele tem 3,0%), deriva
+  de 1,94% por segundo (2,19%) e saturação média de 0,44 (0,43). O primeiro
+  teste, com as imagens do OpenArt, tinha medido 0,27. O plano 1 é
+  provisório até chegar a cena 1A. [medido]
 - **Teste de movimento** (o B' dos passos 6 e 7 do tutorial):
   `producao/testes/2026-12-03-movimento/`, o gancho com a voz 3, as curvas de
   animação e o desfoque de movimento, em três versões. O que ele mostrou está
@@ -281,9 +299,11 @@ Detalhes em `producao/som.md`.
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste) | usuário | `cerebro/LEIAME.md` |
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
-| Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos | usuário | `cerebro/biblioteca/estilo.md`, parte 1 |
-| Gerar as imagens do gancho do vídeo 01, a começar pelas do começo novo (1A, 1B, a folha da aluna e 4B) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
-| Versão zumbi e versão para thumbnail do avatar (pedidos 6 e 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
+| Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada | usuário | `cerebro/biblioteca/estilo.md`, parte 1 |
+| Gerar a cena 1A do vídeo 01 (a prova com zero em primeira pessoa), a única do gancho que falta | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
+| A diretora: aceitar o visual da cena 3 (cabelo cacheado sem coque, óculos nos olhos) ou refazer a cena 3 com o coque e os óculos na ponta do nariz, como a história manda (proposta: refazer). Refazer a cena 7, com o zumbi atrasado de costas, é opcional | usuário | `producao/testes/2026-12-03-gancho-chatgpt/LEIAME.md` |
+| Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim, quando o usuário aprovar as cenas) | usuário | `cerebro/biblioteca/LEIAME.md` |
+| Versão para thumbnail do avatar (pedido 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
 | As 14 expressões novas do Kromo, para os temas novos (pedidos A1 a A4) | usuário gera no ChatGPT | `cerebro/chatgpt/pedidos.md` |
 | Quando começar as séries, e com quais personagens | usuário | — |
 
@@ -355,3 +375,10 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   canal. As outras ficaram de fora (texto, céu cinzento, rosto realista, a
   diretora sem o coque, a sala escura, o meteoro). As instruções do ChatGPT
   ganharam a lista do que já deu errado.
+- 03/12/2026: chegaram as 14 imagens que o usuário gerou no ChatGPT: as do
+  gancho do vídeo 01, menos a cena 1A, e a versão zumbi do Kromo. Conferidas
+  e salvas no repositório; o gancho foi montado de novo com elas
+  (`producao/testes/2026-12-03-gancho-chatgpt/`), e a biblioteca do canal
+  ganhou o Kromo zumbi, a aluna, a Duda, a diretora e os cenários novos.
+  Esperando o usuário: a cena 1A, a decisão sobre a diretora da cena 3 e, se
+  quiser, a cena 7.

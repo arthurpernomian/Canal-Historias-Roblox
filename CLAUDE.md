@@ -101,7 +101,10 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   como a narração é escrita e conferida (formato da tabela e medidas, feitas
   com `ferramentas/roteiro_medir.py`). Os prompts das imagens do vídeo ficam
   no `imagens.md` da mesma pasta, feitos com os modelos de `cerebro/prompt.md`
-  (o `ferramentas/test_cerebro.py` confere).
+  (o `ferramentas/test_cerebro.py` confere). As imagens que o usuário gera no
+  ChatGPT vão para a pasta `imagens/` do vídeo, com o nome da cena
+  (`cena-02.png`, `folha-aluna.png`); as do Kromo vão para
+  `producao/avatar/oficial/`.
 - `producao/avatar.md`: o avatar do canal (versão escolhida, ficha fixa,
   próximos passos e custos). As imagens oficiais, feitas pelo usuário no
   ChatGPT, estão em `producao/avatar/oficial/`; as peças limpas para a

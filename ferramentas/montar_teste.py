@@ -16,7 +16,9 @@
 #   andar, virar, sair, respirar, balançar de zumbi, pulinhos na fala e troca de expressão no
 #   meio do plano; desfoque de movimento nas peças rápidas; zoom e pan da câmera com curva;
 # - câmera da receita medida ("camera" no json): soco no corte e deriva lenta de zoom e pan;
-# - cores do cenário mais vivas ("cor": {"saturacao": 1.6});
+# - cores do cenário mais vivas ("cor": {"saturacao": 1.6}; cada plano pode ter a sua);
+# - peças de outros personagens: "folhas" no json, com as pastas das folhas 2x2 com fundo
+#   transparente (os nomes das peças estão no FOLHAS do avatar_pecas.py);
 # - volume final de -14 LUFS.
 # --previa salva só um quadro do meio de cada plano em PASTA/previa/, para conferir rápido.
 # Sem --pecas, as peças do Kromo são geradas com ferramentas/avatar_pecas.py.
@@ -624,17 +626,21 @@ def desenhar_ranking(tela, c):
 
 
 def desenhar_titulo(tela, c, tl=1.0):
+    """Texto grande na tela. Padrão: amarelo, com contorno preto e sombra, como a legenda.
+    "cor" e "contorno" trocam as cores; "sombra": false tira a sombra (para um texto impresso
+    na imagem, como o nome da festa na faixa)."""
     if tl < 0:
         return
     f = fonte(c.get('tamanho', 0.09) * TELA[1] * (_pulo(tl) if c.get('pulo', 'quando' in c) else 1))
     x, y = c.get('x', 0.5) * TELA[0], c.get('y', 0.12) * TELA[1]
     borda = max(4, round(f.size * 0.1))
-    sombra = Image.new('RGBA', TELA, (0, 0, 0, 0))
-    ImageDraw.Draw(sombra).text((x + borda, y + borda), c['texto'], font=f, fill=(0, 0, 0, 160),
-                                anchor='mm', stroke_width=borda, stroke_fill=(0, 0, 0, 160))
-    tela.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(6)))
+    if c.get('sombra', True):
+        sombra = Image.new('RGBA', TELA, (0, 0, 0, 0))
+        ImageDraw.Draw(sombra).text((x + borda, y + borda), c['texto'], font=f, fill=(0, 0, 0, 160),
+                                    anchor='mm', stroke_width=borda, stroke_fill=(0, 0, 0, 160))
+        tela.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(6)))
     ImageDraw.Draw(tela).text((x, y), c['texto'], font=f, fill=tuple(c.get('cor', (255, 214, 0))),
-                              anchor='mm', stroke_width=borda, stroke_fill='black')
+                              anchor='mm', stroke_width=borda, stroke_fill=tuple(c.get('contorno', (0, 0, 0))))
 
 
 def desenhar_relogio(tela, c, tl=1.0):
@@ -701,7 +707,8 @@ def mascara_do_telao(fundo, caixa, limiar=50):
 
 def desenhar_tela(tela, c, tl=1.0, fundo=None):
     """O que aparece no telão: um número grande ou uma folha de gabarito. "centro" põe o
-    conteúdo no meio da parte que aparece; "mascara_escura" pinta só sobre o telão escuro."""
+    conteúdo no meio da parte que aparece; "mascara_escura" pinta só sobre o telão escuro (o que for
+    mais escuro que "limiar", de 0 a 255; o padrão é 50, e o telão da cena 3 do vídeo 01 pede 65)."""
     x0, y0, x1, y1 = _caixa(c)
     w, h = x1 - x0, y1 - y0
     cx, cy = c.get('centro', ((x0 + x1) / 2 / TELA[0], (y0 + y1) / 2 / TELA[1]))
@@ -734,7 +741,7 @@ def desenhar_tela(tela, c, tl=1.0, fundo=None):
         img.alpha_composite(folha, (round(mx - fw / 2), round(my - fh / 2)))
     if c.get('mascara_escura') and fundo is not None:
         if '_mascara' not in c:
-            c['_mascara'] = mascara_do_telao(fundo, (x0, y0, x1, y1))
+            c['_mascara'] = mascara_do_telao(fundo, (x0, y0, x1, y1), c.get('limiar', 50))
         if c['_mascara'] is not None:
             img.putalpha(c['_mascara'])
     tela.alpha_composite(img, (x0, y0))
@@ -1040,10 +1047,17 @@ def batidas_dos_planos(linhas, pal, inicios):
 
 # ---------- tudo junto ----------
 
+def pastas_das_pecas(m):
+    """De onde saem as peças recortadas: as imagens oficiais do avatar e as pastas de "folhas" do
+    montagem.json (caminhos a partir da raiz do repositório), com as folhas de outros personagens,
+    como a da aluna do vídeo 01. Os nomes das peças estão no FOLHAS do avatar_pecas.py."""
+    return [os.path.join(RAIZ, 'producao', 'avatar', 'oficial')] + [os.path.join(RAIZ, f) for f in m.get('folhas', [])]
+
+
 def main():
     p = argparse.ArgumentParser(description="Monta um vídeo de teste (B') de um trecho do roteiro.")
     p.add_argument('pasta')
-    p.add_argument('--pecas', help='pasta com as peças do Kromo (saída do avatar_pecas.py)')
+    p.add_argument('--pecas', help='pasta com as peças (saída do avatar_pecas.py)')
     p.add_argument('--previa', action='store_true', help='só um quadro de cada plano, em PASTA/previa/')
     p.add_argument('--json', default='montagem.json', help='o arquivo da montagem, dentro da PASTA')
     a = p.parse_args()
@@ -1060,7 +1074,7 @@ def main():
         if not pecas:
             pecas = os.path.join(tmp, 'pecas')
             subprocess.run([sys.executable, '-I', os.path.join(AQUI, 'avatar_pecas.py'),
-                            os.path.join(RAIZ, 'producao/avatar/oficial'), pecas], check=True)
+                            *pastas_das_pecas(m), pecas], check=True)
 
         voz, pal, inicios, fator = preparar_narracao(pasta, m['narracao'],
                                                      [x['narracao'] for x in linhas], tmp)

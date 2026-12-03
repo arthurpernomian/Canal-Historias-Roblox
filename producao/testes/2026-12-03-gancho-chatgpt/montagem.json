@@ -1,0 +1,539 @@
+{
+  "roteiro": "roteiros/01-zero-vira-zumbi/roteiro.md",
+  "bloco": "0:00 · Gancho do futuro",
+  "linhas": 17,
+  "saida": "gancho-chatgpt.mp4",
+  "folhas": [
+    "roteiros/01-zero-vira-zumbi/imagens"
+  ],
+  "camera": {
+    "zoom_base": 1.06,
+    "deriva_zoom": 0.02,
+    "deriva_pan": 0.006,
+    "soco": 0.025,
+    "soco_duracao": 0.2
+  },
+  "cor": {
+    "saturacao": 1.0
+  },
+  "narracao": {
+    "audio": "../2026-12-03-movimento/narracao/narracao-bruta.mp3",
+    "alinhamento": "../2026-12-03-movimento/narracao/alinhamento.json",
+    "voz": "Kromo - narrador (voz 3), feita no Voice Design da ElevenLabs e escolhida pelo usuário em 03/12/2026; modelo eleven_v3, com marcas de emoção",
+    "max_pausa": 0.12,
+    "ppm": 230,
+    "pausas": {
+      "3": 0.45,
+      "11": 0.3,
+      "14": 0.3,
+      "15": 0.5,
+      "16": 0.45,
+      "17": 0.35
+    }
+  },
+  "legenda": {
+    "chaves": [
+      "ZERO",
+      "ZUMBI",
+      "FALSO",
+      "FESTA",
+      "DEZ",
+      "NOVE",
+      "FUI EU",
+      "OITO"
+    ],
+    "tamanho": 0.105,
+    "altura": 0.82
+  },
+  "megafone": [
+    6,
+    7,
+    10,
+    13,
+    16
+  ],
+  "musicas": {
+    "tensa": {
+      "arquivo": "../2026-12-03-movimento/musica-tensa.mp3",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Snow%20Queen.mp3",
+      "credito": "\"The Snow Queen\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)",
+      "comeco": 0,
+      "tique_taque": true
+    },
+    "cidade": {
+      "arquivo": "../2026-12-03-movimento/musica-cidade.mp3",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+      "credito": "\"Monkeys Spinning Monkeys\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)",
+      "comeco": 0
+    }
+  },
+  "musica_geral": {
+    "abaixo_da_voz_db": 15,
+    "passa_altas_hz": 180
+  },
+  "final": 1.5,
+  "planos": [
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-1b.png",
+      "desfoque": 30,
+      "escurecer": 0.55,
+      "centro": [
+        0.5,
+        0.5
+      ],
+      "camadas": [
+        {
+          "tipo": "titulo",
+          "texto": "FALTA A CENA 1A",
+          "y": 0.2,
+          "tamanho": 0.07
+        },
+        {
+          "tipo": "nota",
+          "x": 0.5,
+          "y": 0.52,
+          "tamanho": 0.42,
+          "duracao": 0.35,
+          "angulo": -8,
+          "quando": "zero"
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-1b.png",
+      "centro": [
+        0.5,
+        0.5
+      ],
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "aluna-gritando",
+          "x": 0.5,
+          "base": 0.672,
+          "altura": 0.2,
+          "sombra": true,
+          "chaves": [
+            {
+              "t": 0,
+              "altura": 0.2,
+              "base": 0.672
+            },
+            {
+              "t": 1.0,
+              "altura": 1.1,
+              "base": 1.446,
+              "curva": "Ease In"
+            }
+          ],
+          "balanca": {
+            "graus": 5,
+            "periodo": 0.3
+          },
+          "acoes": [
+            {
+              "tipo": "treme",
+              "em": 0,
+              "duracao": 1.0,
+              "forca": 0.008
+            }
+          ],
+          "trocas": [
+            {
+              "em": 0.22,
+              "peca": "aluna-virando-zumbi",
+              "funde": 0.15
+            },
+            {
+              "em": 0.5,
+              "peca": "aluna-zumbi",
+              "funde": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-4b.png",
+      "saturacao": 1.3,
+      "centro": [
+        0.5,
+        0.5
+      ],
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "aluna-zumbi-andando",
+          "x": 0.12,
+          "base": 0.9,
+          "altura": 0.56,
+          "sombra": true,
+          "balanca": {
+            "graus": 2.5,
+            "periodo": 1.4
+          },
+          "acoes": [
+            {
+              "tipo": "anda",
+              "em": 0,
+              "ate": 0.38,
+              "duracao": 1.8,
+              "curva": "linear",
+              "passos": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+      "saturacao": 1.24,
+      "centro": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+      "saturacao": 1.24,
+      "desfoque": 14,
+      "escurecer": 0.15,
+      "centro": [
+        0.5,
+        0.45
+      ],
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "expressao-zumbi-envergonhado",
+          "x": 0.5,
+          "base": 1.06,
+          "altura": 0.95,
+          "entra": {
+            "de": "baixo",
+            "duracao": 0.3
+          },
+          "respira": true,
+          "fala": true
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+      "saturacao": 1.21,
+      "centro": [
+        0.5,
+        0.42
+      ],
+      "camadas": [
+        {
+          "tipo": "tela",
+          "gabarito": true,
+          "caixa": [
+            0.361,
+            0.082,
+            0.901,
+            0.59
+          ],
+          "centro": [
+            0.65,
+            0.33
+          ],
+          "mascara_escura": true,
+          "limiar": 65
+        },
+        {
+          "tipo": "carimbo",
+          "texto": "FALSO",
+          "x": 0.65,
+          "y": 0.35,
+          "tamanho": 0.12,
+          "angulo": 14,
+          "quando": "falso"
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+      "centro": [
+        0.5,
+        0.5
+      ],
+      "camadas": [
+        {
+          "tipo": "titulo",
+          "texto": "FESTA DE",
+          "y": 0.43,
+          "tamanho": 0.12,
+          "cor": [
+            36,
+            99,
+            214
+          ],
+          "contorno": [
+            255,
+            255,
+            255
+          ],
+          "sombra": false
+        },
+        {
+          "tipo": "titulo",
+          "texto": "SÁBADO",
+          "y": 0.6,
+          "tamanho": 0.16,
+          "cor": [
+            36,
+            99,
+            214
+          ],
+          "contorno": [
+            255,
+            255,
+            255
+          ],
+          "sombra": false
+        },
+        {
+          "tipo": "xis",
+          "x": 0.5,
+          "y": 0.52,
+          "tamanho": 0.62,
+          "quando": "não tem"
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+      "saturacao": 1.08,
+      "centro": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-07.png",
+      "zoom": [
+        1.5,
+        1.55
+      ],
+      "centro": [
+        0.505,
+        0.36
+      ],
+      "camadas": [
+        {
+          "tipo": "relogio",
+          "cx": 0.5048,
+          "cy": 0.1817,
+          "raio": 0.083,
+          "hora": 9,
+          "minuto": 0,
+          "ate": [
+            10,
+            15
+          ],
+          "duracao": 0.45,
+          "fundo": [
+            244,
+            232,
+            233
+          ],
+          "tinta": [
+            24,
+            23,
+            23
+          ],
+          "quando": "recreio"
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+      "saturacao": 1.21,
+      "zoom": [
+        1.0,
+        1.03
+      ],
+      "centro": [
+        0.6,
+        0.36
+      ],
+      "camadas": [
+        {
+          "tipo": "tela",
+          "numero": "10",
+          "caixa": [
+            0.361,
+            0.082,
+            0.901,
+            0.59
+          ],
+          "centro": [
+            0.65,
+            0.33
+          ],
+          "mascara_escura": true,
+          "limiar": 65,
+          "pulo": true
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-08.png",
+      "centro": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-09.png",
+      "efeito": "lembranca",
+      "centro": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+      "saturacao": 1.21,
+      "zoom": [
+        1.12,
+        1.15
+      ],
+      "centro": [
+        0.6,
+        0.36
+      ],
+      "camadas": [
+        {
+          "tipo": "tela",
+          "numero": "9",
+          "caixa": [
+            0.361,
+            0.082,
+            0.901,
+            0.59
+          ],
+          "centro": [
+            0.65,
+            0.33
+          ],
+          "mascara_escura": true,
+          "limiar": 65,
+          "pulo": true
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+      "saturacao": 1.08,
+      "desfoque": 18,
+      "escurecer": 0.35,
+      "zoom": [
+        1.0,
+        1.25
+      ],
+      "centro": [
+        0.5,
+        0.4
+      ],
+      "curva_zoom": "Ease In",
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "expressao-zumbi-pensativo",
+          "x": 0.5,
+          "base": 1.08,
+          "altura": 0.95,
+          "respira": true,
+          "fala": {
+            "forca": 0.015
+          }
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+      "saturacao": 1.08,
+      "desfoque": 18,
+      "escurecer": 0.45,
+      "zoom": [
+        1.12,
+        1.16
+      ],
+      "centro": [
+        0.5,
+        0.42
+      ],
+      "tremor": 0.25,
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "expressao-zumbi-assustado",
+          "x": 0.5,
+          "base": 1.1,
+          "altura": 1.12,
+          "acoes": [
+            {
+              "tipo": "susto",
+              "em": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+      "saturacao": 1.21,
+      "zoom": [
+        1.25,
+        1.28
+      ],
+      "centro": [
+        0.6,
+        0.36
+      ],
+      "camadas": [
+        {
+          "tipo": "tela",
+          "numero": "8",
+          "caixa": [
+            0.361,
+            0.082,
+            0.901,
+            0.59
+          ],
+          "centro": [
+            0.65,
+            0.33
+          ],
+          "mascara_escura": true,
+          "limiar": 65,
+          "pulo": true
+        }
+      ]
+    },
+    {
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-10.png",
+      "rebobinar": {
+        "duracao": 1.0,
+        "de": 6.0
+      },
+      "centro": [
+        0.5,
+        0.5
+      ],
+      "camadas": [
+        {
+          "tipo": "titulo",
+          "texto": "SEGUNDA-FEIRA",
+          "y": 0.13,
+          "tamanho": 0.085,
+          "quando": "segunda-feira",
+          "atraso": 0.7
+        }
+      ]
+    }
+  ]
+}

@@ -4,8 +4,9 @@ Situação em 02/12/2026: o usuário gerou o avatar no ChatGPT (versão A, com
 curativo num dos olhos do capuz) e mandou 14 imagens: a folha de 4 vistas, 12
 expressões e 10 poses. Elas estão em `producao/avatar/oficial/` e agora são a
 referência oficial. Conferi todas: o personagem saiu igual (veja "As imagens
-oficiais"). O nome dele é **Kromo** (escolha do usuário em 02/12/2026). Falta a
-versão para thumbnail e a versão zumbi.
+oficiais"). O nome dele é **Kromo** (escolha do usuário em 02/12/2026). A
+versão zumbi chegou em 03/12/2026 (3 imagens, também em
+`producao/avatar/oficial/`). Falta a versão para thumbnail.
 
 ## O pedido
 
@@ -131,7 +132,7 @@ O prompt em português, para o ChatGPT, está em
 | 7 | Conferir se o personagem ficou igual em todas as imagens e testar em cenas | Eu, com as imagens que o usuário mandar | Conferido em 02/12/2026; o teste numa cena de verdade fica para o B' |
 | 8 | A voz do avatar: voz humana, expressiva e jovem (pedido do usuário em 03/12/2026) | Eu crio, o usuário escolhe | Feito: o usuário escolheu a voz 3 (Criada 3) na audição de 11 vozes, em 03/12/2026. Detalhes em `producao/voz.md` |
 | 9 | B': 30 a 60 s com o avatar, a voz e a edição medida no C | Eu | Dois testes feitos em 03/12/2026, com voz provisória: 20 s (`producao/testes/2026-12-03-teste-20s/`) e o gancho do vídeo 01, 37 s (`producao/testes/2026-12-03-gancho/`) |
-| 10 | Versão zumbi (no vídeo 01, o narrador vira zumbi) | Eu escrevo o prompt, o usuário gera no ChatGPT | Prompt escrito em 03/12/2026 (pedido 6 de `producao/avatar/prompts-chatgpt.md`); falta gerar |
+| 10 | Versão zumbi (no vídeo 01, o narrador vira zumbi) | Eu escrevo o prompt, o usuário gera no ChatGPT | Feito em 03/12/2026 (pedido 6 de `producao/avatar/prompts-chatgpt.md`): o corpo inteiro (`pose-zumbi-andando.png`) e 8 expressões em 2 folhas (`expressoes-zumbi-*.png`). Conferi: o mesmo Kromo, com a pele verde-acinzentada igual à dos alunos zumbis e fundo transparente. Já está no teste do gancho (`producao/testes/2026-12-03-gancho-chatgpt/`) |
 
 As imagens dos passos 4 a 6 devem sair com fundo transparente, para o avatar
 poder ser colocado em qualquer cenário. A folha de 4 vistas (passo 3) tem

@@ -1336,7 +1336,7 @@ function montarPersonagens() {
   const l = $('#lista-personagens');
   for (const p of B.personagens) {
     const url = p.id === 'kromo' ? D.pecas['pose-10-acenando'] : urlDe(p.arquivo);
-    const ehPeca = p.id === 'kromo';
+    const ehPeca = p.id === 'kromo' || /^cerebro\/assets\/(kromo|personagens)\//.test(p.arquivo || '');
     l.append(cartao(p.id, [p.id, p.nome, p.papel || '', p.video || '', p.descricao || '', NOMES_STATUS[p.status], p.pedido || ''].join(' '),
       url ? h('div', { class: ehPeca ? 'img-peca' : 'img-cena' }, h('img', { src: url, alt: p.nome, loading: 'lazy' }))
           : h('div', { class: 'img-cena vazia' }, 'falta gerar'),
@@ -1344,6 +1344,7 @@ function montarPersonagens() {
       h('p', { class: 'quando' }, [p.papel, p.video ? 'vídeo ' + p.video : ''].filter(Boolean).join(' · ')),
       p.descricao ? codigo(p.descricao, 'Copiar a descrição') : null,
       p.pedido ? h('p', { class: 'nota', html: 'Pedido: ' + fmt(p.pedido) }) : null,
+      p.nota ? h('p', { class: 'nota' }, p.nota) : null,
       p.descricao && p.id !== 'kromo' ? h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario',
         onclick: () => abrirPrompt('folha-personagem', null, { 'DESCRIÇÃO FIXA DO PERSONAGEM': p.descricao }) }, 'Usar no Montar prompt')) : null));
   }

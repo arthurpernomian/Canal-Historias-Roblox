@@ -1,10 +1,13 @@
 # Testes do montar_teste.py que não precisam de narração nem de vídeo.
 # Rode com: python3 -I -m pytest -q ferramentas/test_montar_teste.py
+import os
+
 import numpy as np
 import pytest
 from PIL import Image
 
-from montar_teste import TELA, colar_peca_fundindo, desenhar_nota, montar_plano
+from montar_teste import (RAIZ, TELA, colar_peca_fundindo, desenhar_nota, desenhar_tela, desenhar_titulo,
+                          montar_plano, pastas_das_pecas)
 
 
 def _saturacao(img):
@@ -47,3 +50,46 @@ def test_fusao_de_duas_pecas_no_meio_fica_misturada(tmp_path):
     colar_peca_fundindo(tela, None, str(tmp_path), c, [pose], [('a', 0.5), ('b', 0.5)])
     r, g, b, _ = tela.getpixel((TELA[0] // 2, round(0.65 * TELA[1])))
     assert abs(r - 128) < 6 and g < 6 and abs(b - 128) < 6
+
+
+def _telao(cinza):
+    """Um cenário claro com um telão cinza-escuro no meio (como o da cena 3, que é cinza 55) e
+    uma sombra mais escura num canto dele (lá, só um pedacinho passa de 50)."""
+    fundo = Image.new('RGBA', TELA, (120, 170, 230, 255))
+    fundo.paste((cinza, cinza, cinza, 255), (TELA[0] // 4, TELA[1] // 4, 3 * TELA[0] // 4, 3 * TELA[1] // 4))
+    fundo.paste((40, 40, 40, 255), (TELA[0] // 4, TELA[1] // 4, TELA[0] // 4 + 60, TELA[1] // 4 + 60))
+    return fundo
+
+
+def _tem_numero(tela):
+    meio = tela.crop((TELA[0] * 3 // 8, TELA[1] * 3 // 8, TELA[0] * 5 // 8, TELA[1] * 5 // 8))
+    return _vermelhos(meio) + int((np.asarray(meio.convert('L')) > 240).sum()) > 1000
+
+
+def test_numero_no_telao_mais_claro_aparece_com_o_limiar_certo():
+    fundo = _telao(55)
+    c = {'tipo': 'tela', 'numero': '10', 'caixa': [0.25, 0.25, 0.75, 0.75], 'mascara_escura': True}
+    sem_limiar = fundo.copy()
+    desenhar_tela(sem_limiar, dict(c), 1.0, fundo)
+    com_limiar = fundo.copy()
+    desenhar_tela(com_limiar, dict(c, limiar=65), 1.0, fundo)
+    assert not _tem_numero(sem_limiar)
+    assert _tem_numero(com_limiar)
+
+
+def test_titulo_sem_contorno_nem_sombra_nao_tem_preto():
+    c = {'tipo': 'titulo', 'texto': 'FESTA', 'x': 0.5, 'y': 0.5, 'tamanho': 0.2, 'cor': [30, 100, 220]}
+    com = Image.new('RGBA', TELA, (250, 240, 180, 255))
+    desenhar_titulo(com, c)
+    sem = Image.new('RGBA', TELA, (250, 240, 180, 255))
+    desenhar_titulo(sem, dict(c, contorno=[255, 255, 255], sombra=False))
+    pretos = lambda img: int((np.asarray(img.convert('L')) < 40).sum())
+    assert pretos(com) > 1000
+    assert pretos(sem) == 0
+
+
+def test_pecas_de_outras_pastas_entram_na_lista():
+    assert pastas_das_pecas({}) == [os.path.join(RAIZ, 'producao', 'avatar', 'oficial')]
+    assert pastas_das_pecas({'folhas': ['roteiros/01-zero-vira-zumbi/imagens']}) == [
+        os.path.join(RAIZ, 'producao', 'avatar', 'oficial'),
+        os.path.join(RAIZ, 'roteiros/01-zero-vira-zumbi/imagens')]

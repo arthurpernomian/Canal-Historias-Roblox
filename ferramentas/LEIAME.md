@@ -124,17 +124,26 @@ música nova com efeito.
 ## 6. Peças do avatar
 
 O `avatar_pecas.py` prepara as imagens oficiais do avatar
-(`producao/avatar/oficial/`) para a montagem:
+(`producao/avatar/oficial/`) e as folhas dos personagens das cenas para a
+montagem:
 
 - apaga a névoa quase invisível e os pontinhos soltos em volta do personagem;
 - deixa o corpo 100% opaco;
 - pinta os pixels transparentes com a cor da borda mais próxima, para não
   aparecer contorno colorido quando a imagem é aumentada ou diminuída;
-- corta as 3 folhas de expressões em 12 arquivos (`expressao-feliz.png` etc.).
+- corta as folhas 2x2 em 4 arquivos cada, com os nomes da lista `FOLHAS`: as
+  3 folhas de expressões do Kromo (`expressao-feliz.png` etc.), as 2 do Kromo
+  zumbi (`expressao-zumbi-feliz.png` etc.) e a folha da aluna do vídeo 01
+  (`aluna-gritando.png`, `aluna-virando-zumbi.png`, `aluna-zumbi.png` e
+  `aluna-zumbi-andando.png`).
 
 ```
 python3 -I ferramentas/avatar_pecas.py producao/avatar/oficial PASTA_SAIDA
+python3 -I ferramentas/avatar_pecas.py producao/avatar/oficial roteiros/01-zero-vira-zumbi/imagens PASTA_SAIDA
 ```
+
+Com várias pastas de entrada, as peças de todas vão para a mesma saída. Uma
+folha nova só é cortada se o nome do arquivo estiver no `FOLHAS`.
 
 Salve a saída no scratchpad: ela sai de novo a qualquer momento, em uns 25 s.
 
@@ -192,11 +201,15 @@ duas versões do mesmo teste; a prévia vai para `PASTA/previa-NOME/`).
 - `--previa` salva, em segundos, quadros de cada corte em `PASTA/previa/`:
   `plano-NNa.jpg` (aos 60% do corte), `plano-NNb.jpg` (no fim) e
   `plano-NNr.jpg` (no meio do rebobinar, quando tem).
-- Sem `--pecas`, as peças do Kromo são geradas com o `avatar_pecas.py`.
+- Sem `--pecas`, as peças são geradas com o `avatar_pecas.py`: as do Kromo
+  (`producao/avatar/oficial/`) e as das pastas da lista `"folhas"` do json.
 
 ### Opções do `montagem.json`
 
-O exemplo mais completo é `producao/testes/2026-12-03-movimento/montagem-v2.json`.
+Os exemplos mais completos são `producao/testes/2026-12-03-movimento/montagem-v2.json`
+e `producao/testes/2026-12-03-gancho-chatgpt/montagem.json` (com as imagens do
+ChatGPT, a aluna recortada correndo e virando zumbi e o relógio da própria
+imagem).
 As linhas contam a partir de 1, na ordem do bloco do roteiro. O que cada
 movimento faz, com o nome dele no json, está em `cerebro/biblioteca/movimento.md`
 (parte 5) e no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
@@ -209,7 +222,13 @@ movimento faz, com o nome dele no json, está em `cerebro/biblioteca/movimento.m
   corte (cada corte pode ter o seu `"soco"`; 0 desliga). O zoom nunca fica
   abaixo de 1.
 - `"cor": {"saturacao": 1.6}`: deixa o cenário mais vivo (cada corte pode ter
-  a sua `"saturacao"`).
+  a sua `"saturacao"`). Use quando a imagem medir menos de 0,40 de saturação
+  (`medir_cores.py PASTA_DE_IMAGENS`); a nota de cada cenário na biblioteca
+  diz o fator que leva ele a uns 0,42.
+
+**Peças de outros personagens:** `"folhas": ["roteiros/01-zero-vira-zumbi/imagens"]`
+são as pastas com as folhas 2x2 dos personagens das cenas, com fundo
+transparente. Os nomes das peças estão no `FOLHAS` do `avatar_pecas.py`.
 
 **Narração** (`narracao`):
 
@@ -251,13 +270,13 @@ segundos de imagem e música depois da última palavra.
 
 | Tipo | O que faz | Campos |
 |---|---|---|
-| `peca` | uma peça (do Kromo ou de outro personagem recortado), com sombra no chão | `peca`, `x`, `base`, `altura`; `zumbi: true` pinta a pele do rosto de verde; `espelhar: true` vira a peça. Movimento: `entra`, `acoes`, `respira`, `balanca`, `fala`, `chaves`, `trocas` (com `funde` para transformação) e `obturador` (`cerebro/biblioteca/movimento.md`, parte 5) |
-| `tela` | um número ou o gabarito dentro do telão | `caixa` [x0, y0, x1, y1], `centro`, `numero` ou `gabarito: true`; `mascara_escura: true` desenha só na parte escura do telão, sem cobrir quem está na frente; `pulo: true` faz o número entrar com um pulo |
+| `peca` | uma peça (do Kromo ou de outro personagem recortado), com sombra no chão | `peca`, `x`, `base`, `altura`; `zumbi: true` pinta a pele do rosto de verde (o tapa-buraco de antes; o Kromo zumbi tem peças próprias, `expressao-zumbi-*` e `pose-zumbi-andando`); `espelhar: true` vira a peça. Movimento: `entra`, `acoes`, `respira`, `balanca`, `fala`, `chaves`, `trocas` (com `funde` para transformação) e `obturador` (`cerebro/biblioteca/movimento.md`, parte 5) |
+| `tela` | um número ou o gabarito dentro do telão | `caixa` [x0, y0, x1, y1], `centro`, `numero` ou `gabarito: true`; `mascara_escura: true` desenha só na parte escura do telão, sem cobrir quem está na frente, e `limiar` (padrão 50) diz o que conta como escuro: um telão mais claro pede mais (o da cena 3 do vídeo 01 pede 65); `pulo: true` faz o número entrar com um pulo |
 | `carimbo` | um texto carimbado, torto | `texto`, `x`, `y`, `tamanho`, `angulo` |
 | `xis` | um X vermelho, desenhado em dois riscos | `x`, `y`, `tamanho` |
 | `nota` | um zero vermelho escrito à mão, aos poucos | `x`, `y`, `tamanho`, `duracao`, `angulo`, `grossura`; `circulo: true` faz uma volta em torno |
 | `relogio` | um relógio de parede | `cx`, `cy`, `raio`, `hora`, `minuto`; `ate` [h, m] e `duracao` fazem os ponteiros correrem; `aro`, `fundo` |
-| `titulo` | um título em cima da tela | `texto`, `y`, `tamanho` |
+| `titulo` | um título em cima da tela | `texto`, `y`, `tamanho`; `cor`, `contorno` (a cor da borda; preta, se não disser) e `sombra: false` (sem a sombra preta), para um texto impresso no cenário, como o nome da festa na faixa |
 | `ranking` | o ranking da sala (teste de 20 s) | ver `producao/testes/2026-12-03-teste-20s/montagem.json` |
 
 Testes: `python3 -I -m pytest -q ferramentas/test_montagem.py ferramentas/test_movimento.py
@@ -286,16 +305,19 @@ fonte, refaça o que sai dela e rode o teste:
 ```
 python3 -I ferramentas/cerebro_assets.py kromo                       # o Kromo mudou
 python3 -I ferramentas/cerebro_assets.py cenario IMAGEM --nome NOME  # cenário novo
+python3 -I ferramentas/cerebro_assets.py personagem FOLHA --nome NOME # folha de um personagem novo
 python3 -I ferramentas/pranchas.py
 python3 -I ferramentas/referencia_cenarios.py                      # a imagem 04 do ChatGPT
 python3 -I ferramentas/biblioteca_visual.py
-python3 -I -m pytest -q ferramentas/test_cerebro.py
+python3 -I -m pytest -q ferramentas/test_cerebro.py ferramentas/test_cerebro_assets.py
 ```
 
 - `cerebro_assets.py`: as imagens leves de `cerebro/assets/`. `kromo` recorta
   cada expressão e cada pose do Kromo (as peças saem de
   `producao/avatar/oficial/` com o `avatar_pecas.py`) e salva em WebP, com
-  480 px de altura; `cenario` põe um cenário em 1280 × 720.
+  480 px de altura; `cenario` põe um cenário em 1280 × 720; `personagem` limpa
+  a folha de um personagem como as peças (sem a névoa em volta) e salva em
+  WebP, com 480 px de altura.
 - `pranchas.py`: as 8 pranchas de `cerebro/biblioteca/pranchas/`, imagens com
   o id de cada item embaixo, para a IA olhar a biblioteca (ela não abre a
   página nem assiste vídeo). As tiras dos movimentos saem do motor de

@@ -36,20 +36,25 @@ vídeo), o estilo não muda e o movimento sobe [deduzido].
   no ChatGPT): `producao/avatar/oficial/`.
 - Peças para a montagem: `python3 -I ferramentas/avatar_pecas.py
   producao/avatar/oficial PASTA` (fora do repositório). Saem 12 expressões
-  (`expressao-NOME`), 10 poses de corpo inteiro (`pose-NN-NOME`) e a folha de
-  4 vistas. As versões leves, para a biblioteca visual e as pranchas, ficam
+  (`expressao-NOME`), 10 poses de corpo inteiro (`pose-NN-NOME`), a folha de
+  4 vistas e a versão zumbi (8 expressões `expressao-zumbi-NOME` e a pose
+  `pose-zumbi-andando`). As versões leves, para a biblioteca visual e as pranchas, ficam
   em `cerebro/assets/kromo/` (`python3 -I ferramentas/cerebro_assets.py
   kromo`).
-- Versão zumbi: falta (pedido 6 de `producao/avatar/prompts-chatgpt.md`).
-  Enquanto não chega, `"zumbi": true` pinta a pele das peças de verde
-  (#96C47A, perto do #98BF8C das cenas).
+- Versão zumbi: feita pelo usuário no ChatGPT em 03/12/2026 (pedido 6 de
+  `producao/avatar/prompts-chatgpt.md`), com a mesma pele dos alunos zumbis
+  das cenas. O `"zumbi": true`, que pintava a pele das peças de verde, era o
+  tapa-buraco de antes e não é mais preciso.
 
 ### Personagens de cada vídeo
 
 Ficam no `imagens.md` do vídeo (`roteiros/<vídeo>/imagens.md`), na parte "Como
 os personagens são". Todo personagem que se mexe ganha uma **folha** com fundo
 transparente (modelo na parte 6). No vídeo 01: a aluna do zero (abertura), a
-Duda, a diretora Socorro, a professora da prova e os alunos zumbis.
+Duda, a diretora Socorro, a professora da prova e os alunos zumbis. A folha da
+aluna fica em `roteiros/01-zero-vira-zumbi/imagens/folha-aluna.png`; as peças
+dela saem com o `avatar_pecas.py`, e o `montagem.json` acha a folha pela lista
+`"folhas"`.
 
 ## 3. Expressões
 
@@ -80,6 +85,11 @@ de `cerebro/chatgpt/pedidos.md`. Enquanto não chegam, use a pronta mais
 parecida: assustado no lugar de apavorado ou gritando, surpreso no lugar de
 chocado ou maravilhado, pensativo no lugar de confuso ou desconfiado [minha
 escolha].
+
+O Kromo zumbi tem mais 8, prontas desde 03/12/2026 (`expressao-zumbi-NOME`):
+envergonhado, pensativo, assustado, feliz, bobo (de boca aberta, com um fio de
+baba), surpreso, triste e bravo. O quando usar é o mesmo das normais; o bobo
+serve para a lerdeza de zumbi e a aula difícil [proposta].
 
 Regras [medido no Custki]:
 

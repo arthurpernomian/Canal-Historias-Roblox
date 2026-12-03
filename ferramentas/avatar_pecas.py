@@ -1,7 +1,10 @@
-"""Prepara as peças do avatar para a montagem.
+"""Prepara as peças recortadas para a montagem: o avatar e os personagens das cenas.
 
 Uso:
     python3 -I ferramentas/avatar_pecas.py producao/avatar/oficial PASTA_SAIDA
+    python3 -I ferramentas/avatar_pecas.py PASTA [PASTA ...] PASTA_SAIDA
+        (várias pastas de entrada: as peças de todas vão para a mesma saída; por exemplo,
+        producao/avatar/oficial e roteiros/01-zero-vira-zumbi/imagens, com a folha da aluna)
 
 O que faz, em cada imagem com fundo transparente:
 - apaga a névoa quase invisível e os pontinhos soltos em volta do personagem
@@ -9,9 +12,10 @@ O que faz, em cada imagem com fundo transparente:
 - deixa o corpo 100% opaco (o ChatGPT entrega com alfa de 251 a 254);
 - pinta os pixels transparentes com a cor da borda mais próxima, para não
   aparecer contorno colorido quando a imagem é aumentada ou diminuída;
-- corta as folhas de expressões (grade 2x2) em 4 arquivos, um por expressão.
+- corta as folhas 2x2 (as de expressões e a folha da aluna do vídeo 01) em 4 arquivos,
+  com os nomes da lista FOLHAS.
 
-A folha de 4 vistas (fundo cinza) é copiada sem mudança.
+As imagens sem transparência (a folha de 4 vistas, os cenários) são copiadas sem mudança.
 Salve a saída fora do repositório (no scratchpad): ela sai de novo a qualquer
 momento com este script.
 """
@@ -23,15 +27,24 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
-# Ordem de leitura de cada folha: em cima à esquerda, em cima à direita,
-# embaixo à esquerda, embaixo à direita.
+# O nome de cada peça de uma folha 2x2 (é o que vai em "peca" no montagem.json), na ordem de
+# leitura: em cima à esquerda, em cima à direita, embaixo à esquerda, embaixo à direita.
 FOLHAS = {
     "expressoes-apaixonado-piscando-pensativo-confiante.png":
-        ["apaixonado", "piscando", "pensativo", "confiante"],
+        ["expressao-apaixonado", "expressao-piscando", "expressao-pensativo", "expressao-confiante"],
     "expressoes-bravo-triste-chorando-surpreso.png":
-        ["bravo", "triste", "chorando", "surpreso"],
+        ["expressao-bravo", "expressao-triste", "expressao-chorando", "expressao-surpreso"],
     "expressoes-feliz-rindo-assustado-envergonhado.png":
-        ["feliz", "rindo", "assustado", "envergonhado"],
+        ["expressao-feliz", "expressao-rindo", "expressao-assustado", "expressao-envergonhado"],
+    # o Kromo zumbi (pedido 6 do avatar, feito no ChatGPT em 03/12/2026)
+    "expressoes-zumbi-bobo-surpreso-triste-bravo.png":
+        ["expressao-zumbi-bobo", "expressao-zumbi-surpreso", "expressao-zumbi-triste", "expressao-zumbi-bravo"],
+    "expressoes-zumbi-envergonhado-pensativo-assustado-feliz.png":
+        ["expressao-zumbi-envergonhado", "expressao-zumbi-pensativo", "expressao-zumbi-assustado",
+         "expressao-zumbi-feliz"],
+    # a aluna do zero, do vídeo 01 (roteiros/01-zero-vira-zumbi/imagens/folha-aluna.png)
+    "folha-aluna.png":
+        ["aluna-gritando", "aluna-virando-zumbi", "aluna-zumbi", "aluna-zumbi-andando"],
 }
 BORDA = 3    # px de borda suave mantidos em volta do personagem
 MARGEM = 20  # px de folga em volta de cada expressão cortada
@@ -65,8 +78,13 @@ def salvar(rgba, caminho):
     print("ok", caminho)
 
 
-def main(entrada, saida):
+def main(entradas, saida):
     os.makedirs(saida, exist_ok=True)
+    for entrada in entradas:
+        processar_pasta(entrada, saida)
+
+
+def processar_pasta(entrada, saida):
     for nome in sorted(os.listdir(entrada)):
         if not nome.endswith(".png"):
             continue
@@ -82,23 +100,23 @@ def main(entrada, saida):
             sys.exit(f"{nome}: não achei o personagem")
         if nome in FOLHAS:
             if len(partes) != 4:
-                sys.exit(f"{nome}: esperava 4 expressões, achei {len(partes)}")
+                sys.exit(f"{nome}: esperava 4 desenhos, achei {len(partes)}")
             centros = [ndi.center_of_mass(p) for p in partes]
             meio = rgba.shape[0] / 2
             ordem = sorted(range(4), key=lambda i: (centros[i][0] > meio, centros[i][1]))
-            for expressao, i in zip(FOLHAS[nome], ordem):
+            for peca, i in zip(FOLHAS[nome], ordem):
                 manter = ndi.binary_dilation(partes[i], iterations=BORDA)
                 limpa = limpar(rgba, manter)
                 ys, xs = np.nonzero(manter)
                 y0, y1 = max(ys.min() - MARGEM, 0), min(ys.max() + MARGEM + 1, rgba.shape[0])
                 x0, x1 = max(xs.min() - MARGEM, 0), min(xs.max() + MARGEM + 1, rgba.shape[1])
-                salvar(limpa[y0:y1, x0:x1], os.path.join(saida, f"expressao-{expressao}.png"))
+                salvar(limpa[y0:y1, x0:x1], os.path.join(saida, f"{peca}.png"))
         else:
             manter = ndi.binary_dilation(np.any(partes, axis=0), iterations=BORDA)
             salvar(limpar(rgba, manter), os.path.join(saida, nome))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) < 3:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1:-1], sys.argv[-1])

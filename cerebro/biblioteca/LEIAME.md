@@ -26,7 +26,7 @@ para montar e medir, a skill `recriar-animacao`.
 
 | Arquivo | O quê |
 |---|---|
-| `biblioteca.json` | O índice: cada item com um id que não muda (o que vai no `montagem.json` e nos pedidos) e o status: "pronto" (a imagem existe), "provisorio" (existe, mas foi feita antes das regras) ou "falta" (com o pedido para o ChatGPT) |
+| `biblioteca.json` | O índice: cada item com um id que não muda (o que vai no `montagem.json` e nos pedidos) e o status: "pronto" (a imagem existe), "provisorio" (existe, mas precisa ser refeita ou aprovada; a nota diz por quê) ou "falta" (com o pedido para o ChatGPT) |
 | `biblioteca-visual.html` | A biblioteca visual. Abre no navegador (a página procura as imagens em `cerebro/assets/` e aqui do lado). Abas: começar, temas, montar prompt, montar personagem, montar cena (com a prévia animada e o plano em JSON), Kromo, personagens, cenários, objetos e materiais, movimentos, planos-tipo, curvas e cores |
 | `pranchas/` | A biblioteca em 8 imagens, com o id de cada item embaixo, para a IA olhar |
 | `movimento.md` | As referências medidas, o que se repete e o que muda, a receita da câmera e dos personagens, as curvas e quando usar cada uma, o que o motor faz e o que ainda não faz |
@@ -56,6 +56,10 @@ python3 -I -m pytest -q ferramentas/test_cerebro.py
 - **Chegou um cenário novo:**
   `python3 -I ferramentas/cerebro_assets.py cenario IMAGEM --nome NOME` e um
   item novo em `biblioteca.json`, parte `cenarios`.
+- **Chegou a folha de um personagem de um vídeo** (com fundo transparente):
+  acrescente a folha no `FOLHAS` do `ferramentas/avatar_pecas.py`, rode
+  `python3 -I ferramentas/cerebro_assets.py personagem IMAGEM --nome NOME` e
+  ponha o caminho no "arquivo" do personagem na `biblioteca.json`.
 - **O usuário aprovou lugares ou pessoas novos, gerados no ChatGPT:** troque
   as imagens de `ferramentas/referencia_cenarios.py` (listas `EM_CIMA` e
   `EMBAIXO`), rode o script e peça ao usuário para subir a
