@@ -132,3 +132,7 @@ Um vídeo, uma cena ou um prompt só sai se todas as respostas forem "sim":
    (`ferramentas/medir_movimento.py`)?
 7. Nada copiado das referências (história, falas, personagens, arte, música,
    voz)?
+8. A narração não tem som fora do texto, como um "hum" ou um "ãh" grave
+   antes de uma palavra (`ferramentas/sons_fora_do_texto.py`, e conferir no
+   ouvido o que ele achar)? [minha escolha, 03/12/2026: o usuário ouviu um no
+   gancho do vídeo 01]

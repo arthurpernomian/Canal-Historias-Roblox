@@ -204,6 +204,16 @@ O que não dá para controlar: a entonação exata de cada palavra numa voz da
 ElevenLabs. O texto e os ajustes só puxam para um lado; cada geração sai um
 pouco diferente.
 
+**Sons fora do texto** (03/12/2026): às vezes a voz 3 faz um som que não está
+no texto, quase sempre depois de uma pausa: um respiro forte e um "hum" ou um
+"ãh" grave antes da palavra seguinte. No gancho do vídeo 01 foram três, antes
+de "e louco", de "E naquela" e de "bem devagar", e o usuário ouviu o primeiro
+("parece que tem algo antes do 'e' que não deveria estar ali"). [medido] O
+conserto não gasta créditos: o `"silenciar"` do `montagem.json` deixa o
+trecho em silêncio, sem mudar o tempo das palavras. Antes de montar uma
+gravação nova, passe nela o `ferramentas/sons_fora_do_texto.py`, que lista os
+vãos suspeitos para conferir (`ferramentas/LEIAME.md`, parte 9).
+
 **Os três caminhos para a voz final do vídeo** (detalhes no guia de
 narração): a voz do usuário (não gasta créditos), a atuação do usuário com a
 voz 3 (uns 650 créditos por minuto de gravação) ou a voz 3 lendo o texto (uns

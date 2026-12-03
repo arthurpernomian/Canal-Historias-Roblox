@@ -6,7 +6,9 @@
 #   pausas são encurtadas e o ritmo vai para as sílabas por segundo pedidas (ou para as
 #   palavras por minuto); as pausas de suspense entram no ponto mais quieto, sem estalo;
 #   compressor opcional, para o volume da voz ficar parelho como nos vídeos de referência;
-# - um corte por linha do roteiro, com o cenário, as peças do Kromo e as inserções;
+#   trechos da gravação zerados ("silenciar" no "narracao"), para tirar um som fora do texto;
+# - um corte por linha do roteiro, com o cenário, as peças do Kromo e as inserções, ou dois,
+#   na linha que tem "divide" (o segundo corte entra numa palavra da linha);
 # - legenda de uma palavra por vez, com as palavras-chave em vermelho;
 # - música por baixo da voz, com as paradas da coluna Som ("música para N s": a música
 #   some do fim da linha até N s depois); com várias músicas ("musicas" no json), a coluna
@@ -157,16 +159,42 @@ def fator_do_ritmo(pal, cfg):
     return min(max(fala / (len(pal) * 60 / cfg['ppm']), 0.85), 1.25)
 
 
+def silenciar_trechos(y, trechos, fade=0.012):
+    """Zera os trechos (de, até), em segundos, sem mudar o tamanho do áudio nem o tempo das
+    palavras: tira um som que a voz fez e que não está no texto (um "hum" ou um "ãh" grave antes
+    de uma palavra, um respiro forte). A voz some e volta em `fade` segundos, dentro do trecho,
+    sem estalo."""
+    y = np.array(y, dtype=float, copy=True)
+    nf = int(round(fade * SR))
+    for a, b in trechos:
+        i0, i1 = max(int(round(a * SR)), 0), min(int(round(b * SR)), len(y))
+        if i1 <= i0:
+            continue
+        f = min(nf, (i1 - i0) // 2)
+        g = np.zeros(i1 - i0)
+        if f:
+            g[:f] = np.linspace(1, 0, f + 1)[1:]
+            g[-f:] = np.linspace(0, 1, f + 1)[:-1]
+        y[i0:i1] *= g
+    return y
+
+
 def ler_gravacoes(pasta, cfg):
     """A voz e as palavras da narração (cfg['audio'] e cfg['alinhamento']). Com listas, são várias
     gravações, uma depois da outra (um trecho que pega dois blocos do roteiro, por exemplo): elas
     são emendadas com cfg['entre_gravacoes'] segundos de silêncio (0,5), e os tempos das palavras
-    de cada uma andam junto. A pausa que se ouve ali sai depois, como as outras."""
+    de cada uma andam junto. A pausa que se ouve ali sai depois, como as outras.
+    cfg['silenciar'] = [{"gravacao": 1, "de": 3.905, "ate": 4.2, "o_que": "..."}]: zera esses
+    trechos da gravação (contando do 1; sem "gravacao", a primeira), nos tempos da gravação como
+    veio, antes do tratamento (silenciar_trechos)."""
     audios, alinhamentos = cfg['audio'], cfg['alinhamento']
     audios = [audios] if isinstance(audios, str) else audios
     alinhamentos = [alinhamentos] if isinstance(alinhamentos, str) else alinhamentos
     if len(audios) != len(alinhamentos):
         raise SystemExit('narracao: o número de áudios e o de alinhamentos têm de ser iguais')
+    for s in cfg.get('silenciar', []):
+        if not 1 <= s.get('gravacao', 1) <= len(audios) or not s['de'] < s['ate']:
+            raise SystemExit(f'narracao: o trecho de "silenciar" {s} não existe nas gravações')
     entre = np.zeros(int(round(cfg.get('entre_gravacoes', 0.5) * SR)))
     vozes, pal, t = [], [], 0.0
     for k, (arq, alin) in enumerate(zip(audios, alinhamentos)):
@@ -174,6 +202,8 @@ def ler_gravacoes(pasta, cfg):
             vozes.append(entre)
             t += len(entre) / SR
         y = ler_audio(os.path.join(pasta, arq))
+        y = silenciar_trechos(y, [(s['de'], s['ate']) for s in cfg.get('silenciar', [])
+                                  if s.get('gravacao', 1) == k + 1])
         with open(os.path.join(pasta, alin), encoding='utf-8') as f:
             palavras = palavras_do_alinhamento(sem_marcas(json.load(f)))
         for p in palavras:
@@ -1295,6 +1325,45 @@ def batidas_dos_planos(linhas, pal, inicios):
     return saida
 
 
+# O que só acontece no começo da linha e não se repete no segundo corte dela.
+SO_NO_COMECO_DA_LINHA = ('rebobinar', 'tremor')
+
+
+def dividir_planos(planos_, pal, inicios):
+    """Os cortes do vídeo: um por linha do roteiro ou, quando o plano tem "divide", dois:
+    "divide": {"em": "a única", "antes": {...}, "depois": {...}}. O segundo corte entra na
+    palavra (ou expressão) "em" da própria linha, depois da primeira palavra; "antes" e "depois"
+    trocam o que muda em cada metade ("zoom", "centro", "camadas", "fundo"...), e o resto vem do
+    plano. O segundo corte não repete o "rebobinar" nem o "tremor" do começo da linha. Só o vídeo
+    muda: o som continua por linha (montar_som). Devolve (planos, primeira palavra de cada um,
+    linha de cada um)."""
+    limites = inicios + [len(pal)]
+    textos = [p['texto'] for p in pal]
+    saida, ini, linha = [], [], []
+    for k, pl in enumerate(planos_):
+        base = {c: v for c, v in pl.items() if c != 'divide'}
+        d = pl.get('divide')
+        if not d:
+            saida.append(pl if 'divide' not in pl else base)
+            ini.append(inicios[k])
+            linha.append(k)
+            continue
+        i = primeira_palavra_com(textos, d['em'], desde=limites[k] + 1, ate=limites[k + 1])
+        if i is None:
+            raise SystemExit(f'plano {k + 1}: não achei "{d["em"]}" na linha, depois da primeira palavra (divide)')
+        segunda = {c: v for c, v in base.items() if c not in SO_NO_COMECO_DA_LINHA}
+        saida += [{**base, **d.get('antes', {})}, {**segunda, **d.get('depois', {})}]
+        ini += [inicios[k], i]
+        linha += [k, k]
+    return saida, ini, linha
+
+
+def batidas_dos_cortes(batidas_das_linhas, linha_do_corte, tempos):
+    """Os pulinhos da fala de cada corte: os da linha dele que caem dentro do corte."""
+    return [[b for b in batidas_das_linhas[linha_do_corte[k]] if a <= b < fim]
+            for k, (a, fim) in enumerate(tempos)]
+
+
 # ---------- tudo junto ----------
 
 def pastas_das_pecas(m):
@@ -1346,21 +1415,25 @@ def main():
         for av in avisos_da_voz:
             print('aviso:', av)
         total = pal[-1]['fim'] + m.get('final', 1.2)
-        tempos = planos([pal[i]['ini'] for i in inicios], total, qps=QPS)
+        tempos = planos([pal[i]['ini'] for i in inicios], total, qps=QPS)  # um por linha: o som
+        # os cortes do vídeo: um por linha, ou dois na linha com "divide"
+        cortes, inicios_v, linha_v = dividir_planos(m['planos'], pal, inicios)
+        mv = dict(m, planos=cortes)
+        tempos_v = planos([pal[i]['ini'] for i in inicios_v], total, qps=QPS)
         janelas = janelas_da_legenda(pal)
         faixas, y0 = faixas_da_legenda(pal, m.get('legenda', {}))
-        stills = [montar_plano(pasta, pecas, pl, m.get('cor')) for pl in m['planos']]
-        inicios_camadas = inicios_das_camadas(m, stills, tempos, pal, inicios)
-        resolver_acoes(stills, tempos, pal, inicios, inicios_camadas)
-        video = Video(m, tempos, stills, pecas, inicios_camadas, janelas, faixas, y0,
-                      batidas_dos_planos(linhas, pal, inicios))
+        stills = [montar_plano(pasta, pecas, pl, m.get('cor')) for pl in cortes]
+        inicios_camadas = inicios_das_camadas(mv, stills, tempos_v, pal, inicios_v)
+        resolver_acoes(stills, tempos_v, pal, inicios_v, inicios_camadas)
+        video = Video(mv, tempos_v, stills, pecas, inicios_camadas, janelas, faixas, y0,
+                      batidas_dos_cortes(batidas_dos_planos(linhas, pal, inicios), linha_v, tempos_v))
 
         if a.previa:
             nome_previa = 'previa' if a.json == 'montagem.json' else 'previa-' + os.path.splitext(a.json)[0]
             os.makedirs(os.path.join(pasta, nome_previa), exist_ok=True)
-            for k, (ini, fim) in enumerate(tempos):
-                extra = [('r', ini + 0.5 * m['planos'][k]['rebobinar'].get('duracao', 1.0))] \
-                    if 'rebobinar' in m['planos'][k] else []
+            for k, (ini, fim) in enumerate(tempos_v):
+                extra = [('r', ini + 0.5 * cortes[k]['rebobinar'].get('duracao', 1.0))] \
+                    if 'rebobinar' in cortes[k] else []
                 for nome, t in [('a', ini + 0.6 * (fim - ini)), ('b', fim - 0.04)] + extra:
                     video.quadro(t).save(os.path.join(pasta, nome_previa, f'plano-{k + 1:02d}{nome}.jpg'),
                                          quality=85)
@@ -1388,13 +1461,15 @@ def main():
     print(f'vídeo: {saida}')
     print(f'duração {total:.1f} s | {len(pal)} palavras em {fala:.1f} s = {len(pal) / fala * 60:.0f} '
           f'palavras por minuto (ritmo da voz x{fator:.3f})')
-    print(f'{len(tempos)} planos = {len(tempos) / total * 60:.0f} cortes por minuto | '
-          f'plano mais curto {min(b - a for a, b in tempos):.1f} s, mais longo {max(b - a for a, b in tempos):.1f} s')
+    print(f'{len(tempos_v)} planos = {len(tempos_v) / total * 60:.0f} cortes por minuto | '
+          f'plano mais curto {min(b - a for a, b in tempos_v):.1f} s, mais longo {max(b - a for a, b in tempos_v):.1f} s')
     print(f'música {medido:.1f} dB abaixo da voz | paradas da música: '
           + (', '.join(f'{x:.1f}–{y:.1f} s' for x, y in paradas) or 'nenhuma'))
     print(f'volume final: {lufs(saida):.1f} LUFS')
-    for k, (ini, fim) in enumerate(tempos):
-        print(f'  plano {k + 1}: {ini:5.2f}–{fim:5.2f} s  {linhas[k]["narracao"][:60]}')
+    limites_v = inicios_v + [len(pal)]
+    for k, (ini, fim) in enumerate(tempos_v):
+        texto = ' '.join(p['texto'] for p in pal[limites_v[k]:limites_v[k + 1]])
+        print(f'  plano {k + 1} (linha {linha_v[k] + 1}): {ini:5.2f}–{fim:5.2f} s  {texto[:60]}')
     for av in avisos:
         print('aviso:', av)
 

@@ -194,6 +194,33 @@ def test_uma_gravacao_so_continua_como_antes(tmp_path):
     assert [p['texto'] for p in pal] == ['Nesta'] and pal[0]['ini'] == pytest.approx(0.1)
 
 
+def test_silenciar_zera_o_trecho_sem_estalo_e_sem_mudar_o_tamanho():
+    from montar_teste import SR, silenciar_trechos
+    y = np.ones(SR)
+    z = silenciar_trechos(y, [(0.2, 0.5)], fade=0.01)
+    assert len(z) == len(y) and np.all(y == 1)  # o original não muda
+    assert np.all(z[int(0.21 * SR) + 1:int(0.49 * SR) - 1] == 0)
+    assert np.all(z[:int(0.2 * SR)] == 1) and np.all(z[int(0.5 * SR) + 1:] == 1)
+    # a voz some e volta aos poucos, dentro do trecho: nenhum degrau
+    assert np.abs(np.diff(z)).max() < 0.01
+
+
+def test_silenciar_vale_so_para_a_gravacao_pedida(tmp_path):
+    from montar_teste import SR, ler_gravacoes
+    _gravacao(tmp_path, 'a', [('Nesta', 0.1, 0.5)], 1.5)
+    _gravacao(tmp_path, 'b', [('Primeiro,', 0.05, 0.6)], 1.0)
+    cfg = {'audio': ['a.wav', 'b.wav'], 'alinhamento': ['a.json', 'b.json'], 'entre_gravacoes': 0.5}
+    y0, pal0 = ler_gravacoes(str(tmp_path), cfg)
+    y, pal = ler_gravacoes(str(tmp_path), dict(cfg, silenciar=[{'gravacao': 2, 'de': 0.2, 'ate': 0.4}]))
+    assert len(y) == len(y0) and pal == pal0  # os tempos das palavras não mudam
+    comeco_b = int(2.0 * SR)
+    assert np.all(y[comeco_b + int(0.22 * SR):comeco_b + int(0.38 * SR)] == 0)
+    assert np.array_equal(y[:comeco_b], y0[:comeco_b])  # a primeira gravação fica igual
+    # sem "gravacao", vale a primeira
+    y1, _ = ler_gravacoes(str(tmp_path), dict(cfg, silenciar=[{'de': 0.2, 'ate': 0.4}]))
+    assert np.all(y1[int(0.22 * SR):int(0.38 * SR)] == 0) and np.array_equal(y1[comeco_b:], y0[comeco_b:])
+
+
 ROTEIRO_DE_DOIS_BLOCOS = """## Parte 1
 
 ### 0:00 · Gancho
@@ -263,3 +290,43 @@ def test_relampago_clareia_a_imagem_so_nos_clarões():
     assert np.asarray(relampago(img, 0.5, {})).mean() == pytest.approx(np.asarray(img).mean())
     # os clarões podem ser outros
     assert np.asarray(relampago(img, 0.5, {'claroes': [[0.45, 0.55]]})).mean() > np.asarray(img).mean() + 40
+
+
+# ---------- uma linha do roteiro em dois cortes ("divide") ----------
+
+def _palavras_seguidas(frase):
+    return [dict(texto=t, ini=float(k), fim=k + 0.5) for k, t in enumerate(frase.split())]
+
+
+def test_dividir_um_plano_em_dois_cortes_na_palavra():
+    from montar_teste import dividir_planos
+    pal = _palavras_seguidas('A diretora pegou o megafone: “Alguém espalhou um gabarito. Outra linha.')
+    planos = [{'fundo': 'a.png', 'centro': [0.5, 0.42], 'rebobinar': {'duracao': 1.0}, 'tremor': 0.3,
+               'camadas': [{'tipo': 'carimbo', 'quando': 'gabarito'}],
+               'divide': {'em': 'Alguém', 'antes': {'zoom': [1.3, 1.35], 'camadas': []},
+                          'depois': {'centro': [0.6, 0.3]}}},
+              {'fundo': 'b.png'}]
+    pv, iv, lv = dividir_planos(planos, pal, [0, 9])
+    assert iv == [0, 5, 9] and lv == [0, 0, 1]
+    assert pv[0] == {'fundo': 'a.png', 'centro': [0.5, 0.42], 'rebobinar': {'duracao': 1.0}, 'tremor': 0.3,
+                     'zoom': [1.3, 1.35], 'camadas': []}
+    # a segunda metade fica com o resto do plano, sem o rebobinar nem o tremor do começo da linha
+    assert pv[1] == {'fundo': 'a.png', 'centro': [0.6, 0.3], 'camadas': [{'tipo': 'carimbo', 'quando': 'gabarito'}]}
+    assert pv[2] == {'fundo': 'b.png'}
+    assert 'divide' in planos[0]  # o plano do json não muda
+
+
+def test_dividir_pede_uma_palavra_da_propria_linha_depois_da_primeira():
+    from montar_teste import dividir_planos
+    pal = _palavras_seguidas('A diretora pegou o megafone: “Alguém espalhou um gabarito. Outra linha.')
+    for em in ('Outra', 'A', 'banana'):
+        with pytest.raises(SystemExit):
+            dividir_planos([{'fundo': 'a.png', 'divide': {'em': em}}, {'fundo': 'b.png'}], pal, [0, 9])
+    sem_divisao = [{'fundo': 'a.png'}, {'fundo': 'b.png'}]
+    assert dividir_planos(sem_divisao, pal, [0, 9]) == (sem_divisao, [0, 9], [0, 1])
+
+
+def test_pulinhos_da_fala_ficam_no_corte_em_que_a_palavra_cai():
+    from montar_teste import batidas_dos_cortes
+    assert batidas_dos_cortes([[0.1, 0.5, 1.2, 1.6], [2.1]], [0, 0, 1],
+                              [(0.0, 1.0), (1.0, 2.0), (2.0, 3.0)]) == [[0.1, 0.5], [1.2, 1.6], [2.1]]

@@ -1,4 +1,4 @@
-voz-do-minuto.wav: de 0.0 a 61.07 s, 170 palavras
+voz-do-minuto.wav: de 0.0 a 61.03 s, 170 palavras
   palavras por minuto                              167.0
   sílabas por segundo, sem as pausas               6.31
   pausas (0,25 s ou mais) por minuto               21.6
@@ -17,12 +17,12 @@ voz-do-minuto.wav: de 0.0 a 61.07 s, 170 palavras
   palavras esticadas por minuto                    12.8
   variação do ritmo entre frases (%)               11.0
   sílabas por palavra (do texto)                   1.92
-  final da frase em relação a ela (semitons)       -5.2
+  final da frase em relação a ela (semitons)       -5.4
   frases que sobem no fim (%)                      12.0
   falas entre aspas (% das palavras)               15.0
   troca de voz em cada fala (semitons)             3.9
   falas com a voz trocada, 3 semitons ou mais (%)  60.0
-  tom das falas em relação à narração (semitons)   -1.6
+  tom das falas em relação à narração (semitons)   -1.5
   volume das falas em relação à narração (dB)      -0.0
   períodos (da maiúscula até o ponto)              19
   começo do período: tom acima do período (semitons) 3.0

@@ -34,6 +34,26 @@
       "narracao-mundo/alinhamento.json"
     ],
     "entre_gravacoes": 0.5,
+    "silenciar": [
+      {
+        "gravacao": 1,
+        "de": 3.905,
+        "ate": 4.2,
+        "o_que": "antes de \"e LOUCO\": um respiro forte e um \"hum-ãh\" grave (uns 125 Hz; a voz fica em uns 171), que não estão no texto; o usuário ouviu e pediu para tirar (03/12/2026)"
+      },
+      {
+        "gravacao": 1,
+        "de": 5.552,
+        "ate": 5.835,
+        "o_que": "antes de \"E naquela\": um \"hum-é\" (de 110 a 190 Hz), que não está no texto"
+      },
+      {
+        "gravacao": 1,
+        "de": 22.305,
+        "ate": 22.583,
+        "o_que": "antes de \"bem devagar\": um \"hum\" grave (uns 110 Hz), que não está no texto"
+      }
+    ],
     "voz": "Kromo - narrador (voz 3), versão E da voz tratada (escolha do usuário em 03/12/2026): o gancho é a take C do teste do narrador expressivo; as 4 linhas seguintes são uma gravação nova, com os mesmos ajustes (eleven_multilingual_v2, estilo 0,45, semente 11) e o fim do gancho como texto de antes; tratamento sem compressor, na velocidade em que a voz veio",
     "max_pausa": 0.2,
     "pausa_reticencias": 0.35,

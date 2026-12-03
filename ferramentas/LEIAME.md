@@ -302,6 +302,14 @@ transparente. Os nomes das peças estão no `FOLHAS` do `avatar_pecas.py`.
   ou tirar a pausa.
 - Marcas de emoção do eleven_v3 no pedido, como `[excited]` ou `[whispers]`:
   o script tira elas antes de conferir o texto e de fazer a legenda.
+- `"silenciar": [{"gravacao": 1, "de": 3.905, "ate": 4.2, "o_que": "..."}]`:
+  zera esses trechos da gravação (contando do 1; sem `gravacao`, a primeira),
+  nos tempos da gravação como veio, antes do tratamento. O tamanho do áudio e
+  o tempo das palavras não mudam, e a voz some e volta em 12 milésimos, sem
+  estalo. Serve para tirar um som que a voz fez e que não está no texto, como
+  o "hum" ou o "ãh" grave que a voz 3 pôs antes de algumas palavras do gancho
+  do vídeo 01. Quem acha esses sons é o `sons_fora_do_texto.py` (seção 9).
+  `o_que` é só uma nota. Exemplo: `producao/testes/2026-12-03-primeiro-minuto/montagem.json`.
 
 **O tratamento da voz** (`"tratamento"` no `narracao`; o caminho novo, de
 03/12/2026; exemplo: `producao/testes/2026-12-03-voz-tratada/montagem.json`).
@@ -357,6 +365,18 @@ segundos de imagem e música depois da última palavra.
   um close do Kromo.
 - `"efeito": "lembranca"`: tom de foto antiga, com as bordas escuras.
 - `tremor`: segundos de tremor no começo do corte.
+- `"divide": {"em": "a única", "antes": {...}, "depois": {...}}`: a linha vira
+  dois cortes. O segundo entra na palavra (ou expressão) `em` da própria
+  linha, que não pode ser a primeira; `antes` e `depois` trocam o que muda em
+  cada metade (`zoom`, `centro`, `camadas`, `fundo`, `efeito`...), e o resto
+  vem do plano. Para desligar algo do plano numa metade, use 0 ou `null`
+  (`"desfoque": 0`, `"curva_zoom": null`) ou uma lista vazia (`"camadas": []`).
+  O segundo corte não repete o `rebobinar` nem o `tremor`, e cada corte ganha
+  o seu soco. Uma camada com `quando` tem de estar na metade em que a palavra
+  cai. O som não muda: a música, os efeitos e as paradas continuam por linha.
+  `o_que` é só uma nota. Serve para a linha longa (mais de 4 s numa imagem
+  só) não derrubar os cortes por minuto. Exemplo:
+  `producao/testes/2026-12-03-primeiro-minuto/montagem-cortes.json`.
 - `"rebobinar": {"duracao", "de"}`: o corte começa com o vídeo voltando, com
   cara de fita, por `duracao` segundos, mostrando `de` segundos de trás para
   frente.
@@ -382,6 +402,11 @@ segundos de imagem e música depois da última palavra.
 
 Testes: `python3 -I -m pytest -q ferramentas/test_montagem.py ferramentas/test_movimento.py
 ferramentas/test_montar_teste.py`.
+
+Duas versões na mesma pasta: `--json NOME` monta a partir de `PASTA/NOME`, e o
+`"saida"` do json dá o nome do vídeo (exemplo: o `montagem.json` e o
+`montagem-cortes.json` do primeiro minuto do vídeo 01). Ao fim, o script lista
+cada corte com a linha de onde ele saiu.
 
 ## 9. Audição de vozes
 
@@ -428,6 +453,27 @@ python3 -I ferramentas/voz_pronta.py PASTA_DO_TESTE PASTA SAIDA.wav [--json mont
   7 kHz em relação à fala; sobe com chiado e distorção) e `crista_db` (o pico
   em relação ao volume médio; cai quando a voz é muito comprimida), para
   conferir se a voz não piorou.
+
+### Sons fora do texto (`sons_fora_do_texto.py`)
+
+```
+python3 -I ferramentas/sons_fora_do_texto.py PASTA_DA_NARRACAO [--gravacao N] [--detalhe]
+```
+
+Depois de gerar uma narração, e antes de montar: lista os vãos entre as
+palavras com voz grave que não é palavra (o tom abaixo de 0,8 do normal, por
+50 ms ou mais). É o "hum" ou o "ãh" que a voz 3 às vezes põe antes de uma
+palavra, depois de uma pausa; no gancho do vídeo 01 foram três, e o usuário
+ouviu um (03/12/2026). Para cada achado, o script mostra o vão quadro a quadro
+e um trecho no formato do `"silenciar"`. **Confira antes de silenciar:** o
+começo de uma palavra que o alinhamento marcou errado também aparece. Na
+gravação do gancho, dos 5 achados, 3 eram sons fora do texto e 2 eram
+palavras: o "E" de "E naquela", que o alinhamento pôs antes da hora, e o "e"
+esticado de "cento e doze". O `--detalhe` mostra o tom, o volume e os
+formantes: o "e" de ligação é um "i" (F2 perto de 2200 Hz); o "hum" tem F1
+baixo (uns 250 Hz) e F2 de 1100 a 1400; o "ãh", F1 perto de 550. O trecho
+certo começa onde o volume da palavra de antes cai e termina onde a palavra
+seguinte começa de verdade. Testes: `ferramentas/test_sons_fora_do_texto.py`.
 
 ## 9b. O guia de narração
 

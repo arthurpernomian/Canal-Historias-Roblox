@@ -382,7 +382,8 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeç
 
 Linha 2 de "O mundo em piadas": "Aqui, dia de boletim é o dia mais perigoso do
 ano." Anexe a imagem da cena 10. Na edição, o clarão do relâmpago e o trovão
-entram na palavra "perigoso".
+entram na pausa logo depois de "do ano" (em cima da fala, o estalo cobria as
+palavras).
 
 O roteiro pedia também um calendário com "BOLETIM" circulado. Ele saiu, porque
 teria letras e números, e nenhuma imagem gerada leva texto: a nuvem preta só

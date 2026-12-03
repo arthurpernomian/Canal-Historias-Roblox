@@ -1,4 +1,4 @@
-voz-do-minuto.wav: de 49.85 a 61.07 s, 36 palavras
+voz-do-minuto.wav: de 49.81 a 61.03 s, 36 palavras
   palavras por minuto                              193.0
   sílabas por segundo, sem as pausas               6.32
   pausas (0,25 s ou mais) por minuto               16.0

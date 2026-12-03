@@ -5,8 +5,15 @@ O usuário pediu "Crie o primeiro minuto de vídeo para eu ver" e escolheu a voz
 primeiras linhas do bloco seguinte, até a primeira piada sobre a cidade. É só
 um teste: nunca publicar.
 
-- **Vídeo:** `primeiro-minuto.mp4` (62,6 s, 1920×1080, 30 quadros por
-  segundo).
+- **Vídeos:** duas versões, para comparar (pedido do usuário em 03/12/2026:
+  "Gere desse jeito para eu avaliar e comparar as duas versões"). As duas
+  têm 62,5 s, 1920×1080 e 30 quadros por segundo, com a mesma voz, a mesma
+  música e as mesmas imagens; só muda o número de cortes.
+  - `primeiro-minuto.mp4`: a versão de antes, com um corte por linha do
+    roteiro (21 cortes, 20 por minuto).
+  - `primeiro-minuto-cortes.mp4`: as 6 linhas que passavam de 4 s numa
+    imagem só viram dois cortes cada (27 cortes, 26 por minuto). Detalhes
+    em "A versão com mais cortes", abaixo.
 - **Trecho:** as 17 linhas do bloco "0:00 · Gancho do futuro" e as 4 primeiras
   do bloco "0:35 · O mundo em piadas" (`roteiros/01-zero-vira-zumbi/roteiro.md`),
   de "Nesta cidade, quem tira zero vira zumbi" até "As mães vão buscar os
@@ -26,16 +33,23 @@ um teste: nunca publicar.
 
 - `montagem.json`: o plano da montagem, corte por corte. Os dois blocos do
   roteiro entram pelo `"trechos"`, e as duas gravações, pelas listas `"audio"`
-  e `"alinhamento"` do `"narracao"`.
+  e `"alinhamento"` do `"narracao"`. O `"silenciar"` tira os sons fora do
+  texto (abaixo).
+- `montagem-cortes.json`: a mesma montagem, com o `"divide"` nas linhas 6, 7,
+  11, 12, 14 e 17. Cada `"divide"` tem uma nota (`"o_que"`) dizendo o que
+  aparece em cada metade.
 - `narracao-mundo/`: a gravação das 4 linhas novas (`pedido.json`,
   `narracao-bruta.mp3` e `alinhamento.json`).
 - `medidas/`: a voz do minuto medida com o `medir_voz.py`, inteira
   (`voz-do-minuto.txt`) e só a parte nova (`voz-trecho-novo.txt`), com o tempo
   de cada palavra (`voz-do-minuto.json`).
-- `cores.txt` e `movimento/`: as medidas do vídeo, feitas com o
-  `medir_cores.py` e o `medir_movimento.py`.
+- `cores.txt` e `movimento/`: as medidas do vídeo de antes, feitas com o
+  `medir_cores.py` e o `medir_movimento.py`; `cores-cortes.txt` e
+  `movimento-cortes/`, as da versão com mais cortes.
 - Para montar de novo:
-  `python3 -I ferramentas/montar_teste.py producao/testes/2026-12-03-primeiro-minuto`.
+  `python3 -I ferramentas/montar_teste.py producao/testes/2026-12-03-primeiro-minuto`
+  e, para a versão com mais cortes, o mesmo comando com
+  `--json montagem-cortes.json`.
   As imagens vêm de `roteiros/01-zero-vira-zumbi/imagens/` e as peças do
   Kromo, de `producao/avatar/oficial/`; as músicas são baixadas sozinhas e
   não ficam no repositório.
@@ -67,6 +81,74 @@ não os lê, e eles não são cobrados. [observado]
   gancho, 9,1). Se soar exagerado, dá para baixar só nessa parte, sem gastar
   créditos. [medido]
 
+## O som antes do "e" (tirado)
+
+O usuário ouviu: "No início do vídeo, na parte da fala 'e louco por
+brócolis', parece que tem algo antes do 'e' que não deveria estar ali.
+Retire" (03/12/2026).
+
+- **O que era:** entre "lento..." e "e", a voz fez um respiro forte e um
+  "hum-ãh" grave, de uns 0,3 s, com o tom em uns 125 Hz (a voz fica em uns
+  171). Já veio assim na gravação (a take C do teste do narrador
+  expressivo), sem custo nenhum. No vídeo de antes, esse "ãh" soava mais
+  forte que o próprio "e". [medido]
+- **Mais dois iguais:** procurando o mesmo defeito no resto do minuto,
+  apareceram mais dois sons fora do texto no gancho: um "hum-é" antes do
+  "E naquela sexta-feira" e um "hum" grave, de uns 0,25 s, antes do "bem
+  devagar". As 4 linhas novas não têm nenhum. [medido]
+- **O conserto:** os três trechos ficam em silêncio, antes do tratamento,
+  pelo `"silenciar"` do `"narracao"` (nos tempos da gravação: de 3,905 a
+  4,2 s, de 5,552 a 5,835 s e de 22,305 a 22,583 s). A voz some e volta em
+  12 milésimos, sem estalo. As palavras ficaram inteiras: o "e" continua com
+  o som de "i", subindo de 134 para 230 Hz, e o "E" e o "bem" começam onde a
+  palavra começa de verdade. No som do vídeo pronto, nos três vãos, só sobra
+  a música. [medido nos dois vídeos]
+- **O tempo:** o vão antes do "bem" ficou 0,04 s mais curto (o silêncio
+  passou do máximo das reticências, 0,35 s, e foi encurtado). Daí em diante,
+  tudo vem 0,04 s mais cedo, e o minuto ficou com 62,5 s. [medido]
+- **Para as próximas narrações:** o `ferramentas/sons_fora_do_texto.py` acha
+  esses sons numa gravação, antes de montar (`ferramentas/LEIAME.md`, seção
+  9). Na gravação do gancho, ele lista 5 vãos: os 3 de cima e 2 que são
+  palavras (o "E" de "E naquela", que o alinhamento pôs antes da hora, e o
+  "e" esticado de "cento e doze"). Por isso, a lista é para conferir, e não
+  para silenciar direto. [medido]
+
+## A versão com mais cortes
+
+A proposta era esta: "essas 6 linhas viram dois cortes cada, meia frase em
+cada um, com outro enquadramento da mesma imagem ou outra expressão do Kromo".
+O usuário pediu: "Gere desse jeito". Todas as imagens já estavam no vídeo.
+Onde cortar cada linha e o que vai em cada metade é escolha minha. [minha
+escolha]
+
+| Linha | 1º corte | 2º corte (começa em) |
+|---|---|---|
+| 6. A diretora pegou o megafone: "Alguém espalhou um gabarito falso nesta escola." | a diretora com o megafone mais de perto, com o telão ainda apagado (1,6 s) | "Alguém": o plano aberto de antes, com o gabarito no telão e o carimbo FALSO (3,0 s) |
+| 7. "Ou essa pessoa se entrega até eu chegar no zero, ou não tem festa pra ninguém." | o Kromo zumbi surpreso (a expressão "surpreso", que o minuto ainda não usava), na frente da diretora desfocada (2,4 s) | "ou não tem": a festa no plano aberto, com o X (1,7 s) |
+| 11. Do meu lado estava a Duda, a única da minha sala que ainda era gente. | a Duda de perto (1,5 s) | "a única": o plano aberto, com os zumbis em volta (2,7 s) |
+| 12. Era ela que estava me ensinando matemática a semana inteira, com muita paciência e pouco resultado. | a aula, no plano aberto da lembrança (3,0 s) | "com muita": o Kromo babando, de perto, para a piada do "pouco resultado" (3,0 s) |
+| 14. E ela não fazia ideia de que quem espalhou aquele gabarito pra escola inteira... | a Duda sorrindo, de perto, na lembrança da aula (2,4 s) | "aquele gabarito": o Kromo zumbi pensativo, com a câmera entrando, como antes, só que em 2,3 s (2,3 s) |
+| 17. Calma: pra isso fazer sentido, eu preciso voltar pra segunda-feira. | o rebobinar e a rua no plano aberto (2,2 s) | "eu preciso": a escola mais de perto, com o título SEGUNDA-FEIRA (2,7 s) |
+
+- **O que muda no tempo de cada corte:** na versão de antes, 6 cortes passam
+  de 4 s (o mais longo, a linha 12, tem 6,0 s), e a mediana é de 3,1 s. Na
+  versão com mais cortes, o mais longo tem 3,8 s (a linha 4, "E naquela
+  sexta-feira..."), e a mediana é de 2,4 s; a do Custki "Cidade" é de 2,3 s.
+  [medido]
+- **O que não muda:** a voz, a música, os efeitos, as paradas da música e a
+  legenda são os mesmos, e cada corte novo ganha o soco da receita.
+  [observado nos quadros]
+- **Os enquadramentos de perto** usam zoom de 1,5 a 1,9 nas imagens do
+  ChatGPT, que têm 1672 pixels de largura. A imagem fica um pouco mais suave
+  que no plano aberto. Vale o usuário olhar se incomoda. [observado]
+- **O pan anda um pouco mais rápido nos cortes de perto:** a deriva do pan é
+  medida na largura da imagem, e não na do quadro; com zoom de 1,5, o mesmo
+  andar parece 1,5 vez mais rápido. A mediana subiu de 0,74% para 0,84% da
+  largura por segundo; a do Custki é de 0,61%. A diferença é pequena (num
+  corte de 2,5 s, a câmera anda 2% da largura). Se o usuário quiser, a
+  câmera passa a andar o mesmo tanto em qualquer zoom (uma linha no
+  `movimento.py`). [medido; o conserto é proposta]
+
 ## As imagens que ainda faltam (provisórias)
 
 As 4 linhas novas pedem 3 imagens que ainda não existem. Os prompts estão em
@@ -85,7 +167,8 @@ provisório tem uma nota `"provisorio"` no `montagem.json`:
 `cena-13.png` em `roteiros/01-zero-vira-zumbi/imagens/`; no `montagem.json`,
 trocar o `"fundo"` dos planos 18 a 21 (o 21 usa a cena 13 com zoom na mãe da
 frente, no terço da direita); tirar o Kromo dos planos 18, 20 e 21, se a cena
-já contar a piada sozinha; e montar de novo. O clarão do relâmpago e o
+já contar a piada sozinha; fazer o mesmo no `montagem-cortes.json`, onde esses
+planos viram os cortes 24 a 27 do vídeo; e montar de novo. O clarão do relâmpago e o
 trovão do plano 19 ficam como estão.
 
 ## O trovão e o relâmpago
@@ -107,7 +190,8 @@ linha seguinte.
   na pausa: na faixa grave (de 100 a 400 Hz), fica 13 dB acima da música das
   outras pausas. [medido no som do vídeo]
 - **O relâmpago:** junto com o estalo, a imagem clareia duas vezes, cada vez
-  por 2 quadros (56,23 e 56,37 s), e o Kromo pula de susto. A legenda continua
+  por 2 quadros (56,23 e 56,37 s, na primeira montagem; com o som consertado,
+  tudo veio 0,04 s mais cedo), e o Kromo pula de susto. A legenda continua
   legível nos clarões. São 2 clarões, dentro do limite de 3 por segundo das
   regras contra crises de quem tem sensibilidade à luz. [observado nos
   quadros]
@@ -127,30 +211,32 @@ linha seguinte.
 ## As medidas
 
 Medido em 03/12/2026 com as ferramentas do método, do mesmo jeito que as
-referências [medido]:
+referências, depois do conserto do som [medido]:
 
-| Medida | Custki "Cidade" | Regra do canal | O primeiro minuto |
-|---|---|---|---|
-| Palavras por minuto | 237 | umas 165 (a voz E) | 167 |
-| Sílabas por segundo, sem as pausas | 7,0 | uns 6,3 | 6,3 |
-| Cortes por minuto (planos da montagem) | de 25 a 34 | de 25 a 34 | **20** (21 planos) |
-| Tempo de cada plano | mediana de 2,3 s | — | de 0,9 a 6,0 s (mediana de 3,1 s) |
-| Soco no corte (mediana) | 3,0% | 3% | 2,9% |
-| Deriva do zoom (mediana por segundo) | 2,19% | 2% | 1,92% |
-| Deriva do pan (mediana por segundo) | 0,61% | 0,6% | 0,74% |
-| Tempo com a câmera andando | 100% | sempre | 99% |
-| Saturação média | 0,43 | 0,40 ou mais | 0,47 (quartis 0,45 a 0,49) |
-| Brilho médio | 0,64 | — | 0,61 |
-| Volume da voz: quanto muda entre as palavras | 3,2 dB | parelho | 3,2 dB |
-| Música abaixo da voz | cerca de 16 dB | uns 15 dB | 16,1 dB |
-| Volume | −14,2 LUFS | — | −14,0 LUFS |
+| Medida | Custki "Cidade" | Regra do canal | Versão de antes | Versão com mais cortes |
+|---|---|---|---|---|
+| Palavras por minuto | 237 | umas 165 (a voz E) | 167 | 167 |
+| Sílabas por segundo, sem as pausas | 7,0 | uns 6,3 | 6,3 | 6,3 |
+| Cortes por minuto (planos da montagem) | de 25 a 34 | de 25 a 34 | **20** (21 planos) | **26** (27 planos) |
+| Tempo de cada plano | mediana de 2,3 s | — | de 0,9 a 6,0 s (mediana de 3,1 s) | de 0,9 a 3,8 s (mediana de 2,4 s) |
+| Planos com mais de 4 s | — | — | 6 | nenhum |
+| Soco no corte (mediana) | 3,0% | 3% | 2,9% | 2,9% |
+| Deriva do zoom (mediana por segundo) | 2,19% | 2% | 1,92% | 1,93% |
+| Deriva do pan (mediana por segundo) | 0,61% | 0,6% | 0,74% | 0,84% |
+| Tempo com a câmera andando | 100% | sempre | 99% | 98% |
+| Saturação média | 0,43 | 0,40 ou mais | 0,47 (quartis 0,45 a 0,49) | 0,47 (quartis 0,43 a 0,53) |
+| Brilho médio | 0,64 | — | 0,61 | 0,58 |
+| Volume da voz: quanto muda entre as palavras | 3,2 dB | parelho | 3,2 dB | 3,2 dB |
+| Música abaixo da voz | cerca de 16 dB | uns 15 dB | 16,1 dB | 16,1 dB |
+| Volume | −14,2 LUFS | — | −14,0 LUFS | −14,0 LUFS |
 
 O gancho sozinho, com a voz E, também tinha 20 cortes por minuto
-(`../2026-12-03-voz-tratada/LEIAME.md`). A medição do movimento conta 28
-planos aqui (26,9 cortes por minuto), porque conta como corte o tremor do "fui
-eu", 3 quadros do rebobinar e o começo e o fim de cada clarão do relâmpago, e
-junta o corte do rebobinar com o plano de antes. Os cortes de verdade são os
-21 planos da montagem.
+(`../2026-12-03-voz-tratada/LEIAME.md`). A medição do movimento conta mais
+planos que a montagem: 28 na versão de antes (26,9 por minuto) e 35 na com
+mais cortes (33,6 por minuto). Ela conta como corte o tremor do "fui eu", 3
+quadros do rebobinar e o começo e o fim de cada clarão do relâmpago, e junta
+o corte do rebobinar com o plano de antes. Os cortes de verdade são os planos
+da montagem: 21 e 27.
 
 ## O que o teste mostrou
 
@@ -161,20 +247,25 @@ junta o corte do rebobinar com o plano de antes. Os cortes de verdade são os
    montagem do trovão: nas duas primeiras, o estalo cobria as palavras. A
    regra entrou na biblioteca (`cerebro/biblioteca/movimento.md`, parte 5) e em
    `producao/som.md`. [medido]
-3. **O minuto tem menos cortes que a regra pede: 20 por minuto, e a regra
-   pede de 25 a 34.** A voz E fala mais devagar e para entre os períodos, e
-   as linhas ficaram longas: 6 delas passam de 4 s (as linhas 6, 7, 11, 12, 14
-   e 17; a 12 tem 6 s). Como cada linha do roteiro vira um plano, sobra pouco
-   corte. Proposta: essas 6 linhas viram dois cortes cada, meia frase em cada
-   um, com outro enquadramento da mesma imagem ou outra expressão do Kromo. Dá
-   27 planos, uns 26 cortes por minuto, sem imagem nova. Espera o usuário.
-   [proposta]
+3. **A versão de antes tem menos cortes que a regra pede: 20 por minuto, e
+   a regra pede de 25 a 34.** A voz E fala mais devagar e para entre os
+   períodos, e as linhas ficaram longas: 6 delas passam de 4 s (as linhas 6,
+   7, 11, 12, 14 e 17; a 12 tem 6 s). Como cada linha do roteiro vira um
+   plano, sobra pouco corte. Na versão com mais cortes, essas 6 linhas viram
+   dois cortes cada, com outro enquadramento de uma imagem que o vídeo já
+   tem ou outra expressão do Kromo. Ela fica com 26 cortes por minuto e a
+   mediana de 2,4 s por corte, como no Custki, sem imagem nova. Espera o
+   usuário comparar as duas. [medido]
 4. **O gancho continua longo:** ocupa os primeiros 49,8 s do minuto (o do
    Custki tem uns 30). A proposta de antes continua de pé: tirar as linhas 8 e
    11 e encurtar algumas pausas de suspense (`../2026-12-03-gancho/LEIAME.md`).
    [medido]
 5. **Ainda faltam dois sons:** o grito da aluna e a caneta riscando o zero. O
    `montar_teste.py` avisa a cada montagem. [observado]
-6. **As cores e a câmera estão no padrão do canal:** saturação de 0,47, soco
-   de 2,9% e deriva de 1,92% por segundo, como no gancho que o usuário viu.
-   [medido]
+6. **As cores e a câmera estão no padrão do canal, nas duas versões:**
+   saturação de 0,47, soco de 2,9% e deriva do zoom de 1,92 e 1,93% por
+   segundo, como no gancho que o usuário viu. [medido]
+7. **A voz 3 pode fazer sons que não estão no texto**, como o "hum" ou o
+   "ãh" grave antes de uma palavra, depois de uma pausa. Foram três no
+   gancho, e o usuário ouviu um. Antes de montar uma gravação nova, passe o
+   `sons_fora_do_texto.py` nela e confira o que ele achar. [medido]
