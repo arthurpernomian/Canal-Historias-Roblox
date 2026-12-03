@@ -159,7 +159,7 @@ A menina: uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desen
 
 1. Em cima, à esquerda: correndo de frente para a câmera, desesperada, gritando com a boca bem aberta, olhos arregalados com lágrimas voando, os dois braços para o alto e as marias-chiquinhas voando. Pele normal.
 2. Em cima, à direita: a mesma pose e o mesmo ângulo, no meio da transformação em zumbi: manchas verde-acinzentadas (#98BF8C) subindo pelas mãos, pelos braços e por metade do rosto, um olho já caído de sono, ainda gritando.
-3. Embaixo, à esquerda: a mesma pose e o mesmo ângulo, já zumbi: pele toda verde-acinzentada clara (#98BF8C), olhos caídos de sono, boca aberta num gemido, braços esticados para a frente. A roupa e o cabelo continuam iguais, só um pouco amassados.
+3. Embaixo, à esquerda: a mesma pose e o mesmo ângulo, ainda com os dois braços para o alto, já zumbi: pele toda verde-acinzentada clara (#98BF8C), olhos caídos de sono e boca aberta num gemido. A roupa e o cabelo continuam iguais, só um pouco amassados.
 4. Embaixo, à direita: a mesma menina zumbi, de corpo inteiro, vista de lado e virada para a direita, andando bem devagar com os dois braços esticados para a frente e a boca aberta.
 
 Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
