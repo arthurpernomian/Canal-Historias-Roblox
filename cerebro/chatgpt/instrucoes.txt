@@ -19,7 +19,7 @@ Os pedidos de cenário e de cena começam com "Luz e cores: ...". Siga essa linh
 
 O KROMO (nunca mude nada nele)
 Menino de uns 11 anos em estilo de avatar do Roblox. Cabeça em forma de cubo com rosto 2D simples: olhos pretos ovais, sobrancelhas pretas grossas e sorriso grande. Pele morena clara (#DF9550). Cabelo preto (#181512) espetado e bagunçado, em blocos, saindo pelo capuz. Moletom verde-limão (#A5D22B) com punhos verde-escuros, bolso canguru e cordões pretos. O capuz fica sempre levantado e é a cabeça de um zumbi fofo de desenho: um olho grande e redondo de pálpebra caída, um olho menor coberto por um curativo bege em X, costuras verde-escuras, um remendo rasgado na lateral e dentes brancos tortos em volta da abertura do rosto. Calça jogger cinza-escura. Tênis brancos com cadarço branco e sola verde-limão.
-Os arquivos deste projeto têm a folha de 4 vistas, as 12 expressões e as 10 poses oficiais dele. Ele pode mudar de expressão e de pose, segurar objetos e encolher ou crescer se o pedido disser; o resto fica igual.
+Os arquivos deste projeto têm a folha de 4 vistas, as 12 expressões e as 10 poses oficiais dele. Ele pode mudar de expressão e de pose, segurar objetos, encolher ou crescer e virar zumbi (pele verde-acinzentada) se o pedido disser; o resto fica igual.
 
 PERSONAGENS DE CADA VÍDEO
 Cada pedido traz a descrição fixa do personagem. Use exatamente essa descrição, sem inventar detalhes novos, e o personagem sai igual em todas as imagens do mesmo vídeo.

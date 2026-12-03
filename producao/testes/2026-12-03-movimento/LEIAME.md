@@ -76,12 +76,7 @@ as inserções que aparecem de uma vez (o telão, o clarão).
    com menos inserções, deve ficar mais perto do Custki: conferir quando o
    primeiro bloco inteiro for montado.
 
-## O que falta o usuário ver
+## O que o usuário achou
 
-Assistir à v3 (e, se quiser, comparar com a v2) e dizer:
-
-- se o soco em todo corte dá ritmo ou cansa (no Custki "Cidade" é assim; no
-  "Casar", do mesmo canal, quase não tem soco);
-- se a aproximação lenta deixa a imagem viva sem enjoar.
-
-Enquanto o usuário não aprovar, a receita é [proposta].
+03/12/2026: viu a v3 e, sobre o soco em todo corte, respondeu "Dá ritmo". A
+receita da câmera da v3 vale para os vídeos do canal [usuário].

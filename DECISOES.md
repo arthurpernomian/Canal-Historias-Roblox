@@ -257,7 +257,8 @@ Detalhes em `producao/som.md`.
   do valor certo; a v2 do teste seguiu esses números e saiu com a câmera mais
   parada que a v1. A ferramenta nova erra cerca de 1% num vídeo de calibração,
   e as 5 referências foram medidas de novo. [observado]
-- **Receita da câmera corrigida** [proposta, 03/12/2026]: aproxima 2% e anda
+- **Receita da câmera corrigida** [usuário, 03/12/2026: viu a v3 do teste e
+  disse que o soco em todo corte "Dá ritmo"]: aproxima 2% e anda
   0,6% da largura por segundo, com um soco de 2,5% em todo corte, como no
   Custki "Cidade" (no lugar de 0,6%, 1% e soco só nos acentos). A v3 do teste
   já usa essa receita e mediu como o Custki: soco de 2,9% (ele tem 3,0%) e
@@ -276,7 +277,6 @@ Detalhes em `producao/som.md`.
 | A voz 3 fala devagar: deixar em umas 230 palavras por minuto (o Custki fala 237) ou em 215 (proposta: 230) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste) | usuário | `cerebro/LEIAME.md` |
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
-| Ver o teste de movimento v3 e dizer se o movimento ficou bom: o soco em todo corte dá ritmo ou cansa? (a receita corrigida da câmera espera essa resposta) | usuário | `producao/testes/2026-12-03-movimento/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos | usuário | `cerebro/biblioteca/estilo.md`, parte 1 |
 | Gerar as imagens do gancho do vídeo 01, a começar pelas do começo novo (1A, 1B, a folha da aluna e 4B) | usuário gera | `roteiros/01-zero-vira-zumbi/imagens.md` |
@@ -328,5 +328,8 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 03/12/2026: o teste do cérebro com as ideias de terror e de curiosidade
   passou (6 de 6 prompts no padrão); entrou o tema de apoio `noite`
   [proposta]. A medição da câmera foi corrigida e as 5 referências, medidas de
-  novo; a receita da câmera foi refeita [proposta] e testada na v3 do teste de
+  novo; a receita da câmera foi refeita e testada na v3 do teste de
   movimento, que mediu como o Custki.
+- 03/12/2026: o usuário viu a v3 e aprovou o soco em todo corte ("Dá
+  ritmo"): a receita da câmera vale para os vídeos. Pediu os prompts das
+  imagens para gerar no ChatGPT.

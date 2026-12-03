@@ -95,15 +95,16 @@ personagens que se mexem pouco). A MSA mostra o teto: mais movimento segura
 mais, mas pede animação de verdade. O nosso caminho para subir o movimento é o
 personagem recortado por cima do cenário vazio (`cerebro/biblioteca/estilo.md`).
 
-## 3. A receita do canal [proposta]
+## 3. A receita do canal (a câmera [validado]; o resto, [proposta])
 
 Montada com os números do Custki "Cidade", refeita em 03/12/2026 depois da
-correção da medição. Vira **[validado]** quando o usuário aprovar o teste de
-movimento (versão 3, `producao/testes/2026-12-03-movimento/`). A versão 2 do
-teste ainda usava a receita antiga, tirada das medidas erradas.
+correção da medição. A versão 2 do teste de movimento ainda usava a receita
+antiga, tirada das medidas erradas.
 
-**Câmera** (a parte `"camera"` do `montagem.json`, que vale para todos os
-planos):
+**Câmera** [validado]: o usuário viu a versão 3 do teste
+(`producao/testes/2026-12-03-movimento/`) e disse que o soco em todo corte
+"Dá ritmo" (03/12/2026). É a parte `"camera"` do `montagem.json`, que vale
+para todos os planos:
 
 ```json
 "camera": {"zoom_base": 1.06, "deriva_zoom": 0.02, "deriva_pan": 0.006, "soco": 0.025, "soco_duracao": 0.2}
@@ -118,12 +119,12 @@ planos):
   como em 98% dos cortes do "Cidade". Na medição, ele dá 3%, porque a deriva
   soma uns 0,4% nos mesmos 0,2 s: o teste v3 mediu 2,9%, e o "Cidade", 3,0%
   [medido]. Um plano pode ter o seu: `"soco": 0.04` no susto, `"soco": 0` para
-  tirar. O "Casar" quase não tem soco: se o usuário achar que cansa, ele sai da
-  receita e fica só nas batidas fortes.
+  tirar.
 - Aproximação dramática só em momento de tensão, com `"zoom": [1.06, 1.3]` e
   `"curva_zoom": "ease in"`.
 
-**Personagens:** a proporção do Custki, por plano:
+**Personagens** [proposta, até um vídeo inteiro ser aprovado]: a proporção
+do Custki, por plano:
 
 | Quanto | O que fazer | No `montagem.json` |
 |---|---|---|

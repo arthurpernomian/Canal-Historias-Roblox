@@ -58,8 +58,8 @@ Os números e o jeito de fazer estão em `cerebro/biblioteca/movimento.md`.
   Custki]
 - **A câmera nunca para:** deriva lenta em todo plano (aproxima 2% e anda
   0,6% da largura por segundo) e um soco de zoom em todo corte (`"soco":
-  0.025`, que na tela mede 3%, como no Custki "Cidade"). [proposta, medido no
-  Custki; refeito em 03/12/2026, depois que a medição foi corrigida]
+  0.025`, que na tela mede 3%, como no Custki "Cidade"). [medido no Custki;
+  aprovado pelo usuário vendo o teste v3, em 03/12/2026: "Dá ritmo"]
 - **Expressão nova a cada corte**; troca seca na palavra-chave; fusão só em
   transformação. [medido no Custki]
 - **Curva em tudo o que se mexe** e desfoque de movimento ligado (obturador
