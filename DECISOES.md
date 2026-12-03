@@ -70,6 +70,20 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   3 referências: https://drive.google.com/drive/folders/1D7QxYUUJIXXsNH1fe2TsE5Mcr_7ITZ_B
   [usuário]. Os 5 vídeos de referência foram medidos quadro a quadro
   (`cerebro/biblioteca/movimento.md`). [observado]
+- **Como o Custki faz os vídeos** (pergunta do usuário em 03/12/2026: "Os
+  vídeos do cutski são gerados nesse mesmo processo ou são feitos por
+  código?"): nem por IA nem por código. As imagens são feitas no próprio
+  Roblox, em 3D, quase certamente no Roblox Studio, com avatares e cenários
+  de verdade, e a edição (legenda, soco, música) vem de um editor de vídeo
+  comum [deduzido, com as provas nos quadros]. A edição dele e a nossa medem
+  quase igual: cortes por minuto, soco, deriva, cores e volume [medido]. A
+  grande diferença é de onde vem cada imagem: ele filma um cenário 3D e quase
+  nunca repete um enquadramento (605 em 666 planos no "Cidade"); nós geramos
+  uma imagem por ângulo, e o primeiro minuto tirou 27 cortes de 14 imagens.
+  Nesse ritmo, um vídeo de 25 min pediria umas 350 imagens [calculado]. A
+  outra é o movimento de verdade: os personagens dele se mexem em 17% a 18%
+  dos planos; os nossos, em 7% [medido]. A comparação inteira e as propostas
+  de melhoria: `referencias/custki-e-nossa-producao.md`.
 
 ## 3. Como trabalhamos
 
@@ -124,6 +138,11 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   fim, inteiro; nenhuma imagem gerada leva texto (letras e números entram na
   edição). O `ferramentas/test_cerebro.py` confere. [minha escolha, no
   cérebro]
+- **A pele das pessoas:** tons de pele de gente de verdade, do bege-rosado ao
+  marrom-escuro, variados numa multidão; o verde é só dos zumbis, e o amarelo
+  do Roblox clássico não entra. Entrou nas regras do cérebro, nas instruções
+  do ChatGPT e na tabela "Quando o ChatGPT erra", depois de as mães da cena
+  13 virem amarelas. [proposta, 03/12/2026]
 
 ## 4. Ferramentas e créditos
 
@@ -274,7 +293,18 @@ Detalhes em `producao/som.md`.
   atrasado está com a cabeça virada só até a metade. [observado e medido] A
   cena 5 veio com balões na grade, no lugar da faixa, e **ficam os balões**
   ("Ficam os balões") [usuário, 03/12/2026]; a faixa ficou guardada em
-  `imagens/cena-05-faixa.png`.
+  `imagens/cena-05-faixa.png`. Na terceira leva, o usuário mandou as cenas
+  11, 12 e 13, as do primeiro minuto ("Elas estão adequadas com a identidade
+  visual?"). As três estão no estilo: nenhuma tem texto, a saturação vai de
+  0,47 a 0,53, e a escola, o relógio e o meteoro são os mesmos nas cenas 11
+  e 12 [medido e observado]. Na cena 13, as mães vieram com a pele amarela
+  do Roblox clássico, e as crianças do fundo estão entrando na escola, e não
+  saindo; proponho refazê-la no mesmo chat, com o pedido de conserto do
+  `imagens.md` e a imagem da Duda anexada [proposta]. O portão da escola não
+  é igual nas cenas 12 e 13, mas num corte rápido não se nota [minha
+  leitura]. O primeiro minuto foi montado de novo com as três, no lugar das
+  provisórias: a câmera continua na receita, e o brilho foi de 0,58 para
+  0,62 (o Custki tem 0,64) [medido].
 - **Vídeo teste do gancho com as imagens do ChatGPT** (03/12/2026):
   `producao/testes/2026-12-03-gancho-chatgpt/`, 36,6 s, com a voz 3 e a câmera
   aprovada. A aluna recortada corre pelo corredor vazio e vira zumbi no
@@ -420,17 +450,18 @@ Detalhes em `producao/som.md`.
 |---|---|---|
 | Aprovar a parte 1 da narração do vídeo 01 (o humor já agradou) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
-| As 3 imagens do primeiro minuto: a cidade vista de cima (cena 11), a escola debaixo da nuvem preta (cena 12) e as mães com o saco de brócolis (cena 13) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
+| Refazer a cena 13 (proposta: sim): as mães com tons de pele de gente de verdade, e não amarela, e as crianças saindo da escola. O pedido de conserto está pronto, para mandar no mesmo chat com a imagem da Duda (cena 8) anexada | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md`, cena 13 |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz final dos vídeos: a voz do usuário, a voz do usuário trocada para a voz 3 (Voice Changer) ou a voz 3 lendo o texto. Com 3 vídeos de 25 min por semana, o plano de hoje não dá para os dois últimos em todos os vídeos (dá para uns 8 e uns 10 por mês) | usuário | `producao/voz/guia-de-narracao.md`, parte 5 |
-| Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste) | usuário | `cerebro/LEIAME.md` |
+| Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
-| Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada | usuário | `cerebro/biblioteca/estilo.md`, parte 1 |
-| Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim, quando o usuário aprovar as cenas) | usuário | `cerebro/biblioteca/LEIAME.md` |
+| Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada. A comparação com o Custki mostra que é o mais urgente: no ritmo do primeiro minuto (uns 2 cortes por imagem), um vídeo de 25 min pediria umas 350 imagens; o alvo é uns 8 cortes por imagem, umas 80 imagens por vídeo | usuário | `cerebro/biblioteca/estilo.md`, parte 1, e `referencias/custki-e-nossa-producao.md`, parte 4 |
+| As outras propostas da comparação com o Custki: ângulos variados nos prompts (de longe, de frente, de cima ou de baixo, o objeto de perto), a câmera com profundidade (o Kromo e o fundo andando em velocidades diferentes, que pede um vídeo teste), mais ação, a legenda em minúsculas e um pouco mais baixa, inserções novas na edição (celular, TV "URGENTE", câmera de segurança, confete) e o ritmo de cortes ao longo do vídeo. Minha recomendação: começar pelos ângulos e pela câmera com profundidade, junto com o item de cima, e continuar sem o Roblox Studio | usuário | `referencias/custki-e-nossa-producao.md`, parte 4 |
+| Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim, quando o usuário aprovar as cenas; as cenas 11 e 12 também, e a 13 depois de refeita) | usuário | `cerebro/biblioteca/LEIAME.md` |
 | Versão para thumbnail do avatar (pedido 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
 | As 14 expressões novas do Kromo, para os temas novos (pedidos A1 a A4) | usuário gera no ChatGPT | `cerebro/chatgpt/pedidos.md` |
 | Quando começar as séries, e com quais personagens | usuário | — |
@@ -552,3 +583,12 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   eu tinha proposto para esse caso, o pan da câmera passou a ser medido na
   tela, em qualquer zoom, e o minuto foi montado de novo. A página da
   biblioteca visual foi publicada de novo. Gasto: nenhum crédito.
+- 03/12/2026: chegaram as cenas 11, 12 e 13 do ChatGPT, conferidas (estão no
+  estilo) e postas no primeiro minuto, no lugar das provisórias. A cena 13
+  veio com a pele das mães amarela e as crianças entrando na escola: o pedido
+  de conserto está no `imagens.md`, e a regra da pele das pessoas entrou no
+  cérebro [proposta]. A pedido do usuário, a análise de como o Custki faz os
+  vídeos (no Roblox, em 3D) e do que a nossa produção tem de parecido e de
+  diferente, com as propostas de melhoria
+  (`referencias/custki-e-nossa-producao.md`) e a ferramenta nova
+  `contar_enquadramentos.py`. Gasto: nenhum crédito.

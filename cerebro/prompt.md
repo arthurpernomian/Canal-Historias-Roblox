@@ -201,6 +201,7 @@ O mesmo personagem de corpo inteiro, [POSE]. Fundo transparente, formato quadrad
 | O fundo veio branco | "Refaça igual, com o fundo transparente" |
 | Recusou por causa da palavra "Roblox" | Troque "no visual do Roblox" por "no visual de um jogo de blocos" |
 | Ficou escuro ou apagado demais | "Refaça com cores mais vivas e saturadas, mantendo a luz do tema" |
+| As pessoas vieram com a pele amarela (o amarelo do Roblox clássico) | "Refaça igual, mudando só a pele das pessoas: tons de pele de gente de verdade, do bege-rosado ao marrom-escuro, variados, e nenhuma pele amarela" |
 | No terror, ficou assustador demais | "Refaça mais fofo e engraçado, como num desenho para crianças" |
 | Nas folhas de transformação, a pose mudou | "Deixe os desenhos 2 e 3 exatamente na pose do 1, mudando só [o que transforma]" |
 

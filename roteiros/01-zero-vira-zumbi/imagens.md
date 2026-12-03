@@ -109,9 +109,9 @@ agora tem 17 linhas).
 | 9 | A lembrança: a Duda ensinando | 12 | `imagens/cena-09.png` |
 | 10 | A rua na segunda-feira | 17 | `imagens/cena-10.png` |
 | Kromo zumbi | corpo inteiro e 8 expressões (pedido 6 do avatar) | 5, 14 e 15 | em `producao/avatar/oficial/`: `pose-zumbi-andando.png` e as 2 folhas `expressoes-zumbi-*.png` |
-| 11 | A cidade vista de cima (primeiro minuto) | linha 1 de "O mundo em piadas" | falta gerar: `imagens/cena-11.png` |
-| 12 | A escola debaixo da nuvem preta (primeiro minuto) | linha 2 de "O mundo em piadas" | falta gerar: `imagens/cena-12.png` |
-| 13 | As mães com o saco de brócolis (primeiro minuto) | linhas 3 e 4 de "O mundo em piadas" (a 4 é a mãe da frente, de perto) | falta gerar: `imagens/cena-13.png` |
+| 11 | A cidade vista de cima (primeiro minuto) | linha 1 de "O mundo em piadas" | `imagens/cena-11.png` (terceira leva) |
+| 12 | A escola debaixo da nuvem preta (primeiro minuto) | linha 2 de "O mundo em piadas" | `imagens/cena-12.png` (terceira leva) |
+| 13 | As mães com o saco de brócolis (primeiro minuto) | linhas 3 e 4 de "O mundo em piadas" (a 4 é a mãe da frente, de perto) | `imagens/cena-13.png` (terceira leva): as mães vieram com a pele amarela; a proposta é refazer (veja a cena 13, mais abaixo) |
 | ~~1~~ | ~~O meteoro em forma de zero~~ | saiu do gancho em 03/12/2026 | o usuário não gostou |
 | ~~4~~ | ~~O zumbi e o brócolis~~ | trocada pela 4B, com a aluna | — |
 
@@ -378,6 +378,11 @@ Use a imagem anexada só como referência do estilo das casas e do prédio da es
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
 
+**Como saiu (03/12/2026):** no estilo, sem texto, saturação de 0,53. A escola
+é a mesma das outras cenas (amarela, telhado azul, relógio no meio), com a
+quadra e o meteoro do lado, como no prompt. Na montagem, a câmera chega devagar
+na escola (zoom de 1,06 a 1,16).
+
 ## Cena 12. A escola debaixo da nuvem preta (primeiro minuto)
 
 Linha 2 de "O mundo em piadas": "Aqui, dia de boletim é o dia mais perigoso do
@@ -398,6 +403,14 @@ Use a imagem anexada só como referência do prédio da escola. A fachada da mes
 Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
 
+**Como saiu (03/12/2026):** no estilo, sem texto, saturação de 0,47. A nuvem
+ficou só em cima da escola, com o céu azul e o sol em volta, como no prompt; o
+meteoro aparece atrás da grade, à direita, coerente com a cidade. O portão é de
+tela, e o da cena 13 é de grades azuis com pilares de pedra; como os dois
+planos são de ângulos diferentes, não vale refazer. Na montagem, o Kromo
+assustado fica no canto esquerdo, longe do relógio, da nuvem e do meteoro, e
+leva o susto no trovão.
+
 ## Cena 13. As mães com o saco de brócolis (primeiro minuto)
 
 Linhas 3 e 4 de "O mundo em piadas": "As mães vão buscar os filhos com um saco
@@ -408,7 +421,28 @@ da frente.
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
 
-Use a imagem anexada só como referência do prédio da escola. O portão da escola na hora da saída, visto da calçada, na altura dos olhos. Na frente do portão, uma fila de mães esperando, uma atrás da outra, da esquerda para a direita; cada uma segura um saco de rede cheio de brócolis fresco, verde-vivo. As mães têm cabeça e corpo de blocos e rosto 2D simples de desenho, cabelos e roupas do dia a dia de cores variadas. A mãe da frente, no terço direito da imagem e mais perto da câmera, vista da cintura para cima, olha de lado, desconfiada, com os olhos apertados, abraçando o saco de brócolis com força. Engraçado.
+Use a imagem anexada só como referência do prédio da escola. O portão da escola na hora da saída, visto da calçada, na altura dos olhos. Na frente do portão, uma fila de mães esperando, uma atrás da outra, da esquerda para a direita; cada uma segura um saco de rede cheio de brócolis fresco, verde-vivo. As mães têm cabeça e corpo de blocos e rosto 2D simples de desenho, tons de pele de gente de verdade, variados, do bege-rosado ao marrom-escuro (nenhuma com pele amarela), e cabelos e roupas do dia a dia de cores variadas. No fundo, as crianças saem pela porta da escola, de mochila, e vêm andando na direção do portão. A mãe da frente, no terço direito da imagem e mais perto da câmera, vista da cintura para cima, olha de lado, desconfiada, com os olhos apertados, abraçando o saco de brócolis com força. Engraçado.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
+
+**Como saiu (03/12/2026):** no estilo, sem texto, saturação de 0,50, e a mãe
+da frente saiu como o prompt pedia: desconfiada, no terço direito, abraçando o
+saco. Duas coisas destoam:
+
+- **A pele das mães** veio amarela, o amarelo do Roblox clássico. As outras
+  pessoas do vídeo têm a pele bege-rosada ou morena clara [medido: matiz de 37°
+  a 47° nas mães; de 24° a 30° na Duda, na diretora, na professora, na aluna e
+  no Kromo].
+- **As crianças do fundo** entram na escola, de costas, e a frase diz que as
+  mães vão buscar os filhos.
+
+O prompt acima já foi corrigido, com a pele e as crianças saindo. Para
+refazer na mesma conversa do ChatGPT, anexe a imagem da cena 8 (a Duda) e mande:
+
+```
+Refaça igual, mudando só duas coisas. 1) A pele das mães: tons de pele de gente de verdade, variados, do bege-rosado ao marrom-escuro, e nenhuma pele amarela; a mãe da frente com a pele bege-rosada, igual à da menina da imagem anexada. 2) No fundo, as crianças saem pela porta da escola, de mochila, e vêm andando na direção do portão, de frente para a câmera. Mantenha todo o resto: a fila, os sacos de brócolis, a mãe da frente desconfiada no terço direito, a escola e as cores.
+```
+
+Na montagem, a linha 3 mostra a fila inteira, com a câmera andando para a
+direita, e a linha 4 chega perto da mãe da frente (zoom de 2,0 a 2,1).

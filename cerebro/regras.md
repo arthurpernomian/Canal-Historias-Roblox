@@ -49,6 +49,11 @@ vendo um vídeo. Mudar uma regra é decisão do usuário: anote a data aqui e em
   objeto (lanterna, lupa) e mudar de expressão, mas o capuz e a roupa ficam,
   a não ser que a história peça (uma fantasia, uma transformação).
   [usuário: o avatar; minha escolha: a regra da roupa]
+- **A pele das pessoas:** tons de pele de gente de verdade, do bege-rosado ao
+  marrom-escuro, variados numa multidão. O verde é só dos zumbis: num vídeo de
+  zumbi, a cor da pele conta quem virou. O amarelo do Roblox clássico não
+  entra. As pessoas do vídeo 01 têm a pele bege-rosada ou morena clara, e as
+  mães da cena 13 vieram amarelas, destoando delas. [proposta, 03/12/2026]
 
 ## 3. O movimento e a edição
 
@@ -128,7 +133,8 @@ Um vídeo, uma cena ou um prompt só sai se todas as respostas forem "sim":
 
 1. Todo prompt de imagem tem o bloco de estilo inteiro, sem mudar uma palavra?
 2. A linha do tema é a da tabela de `temas.md`?
-3. O Kromo é o de sempre (roupa, capuz, curativo)?
+3. O Kromo é o de sempre (roupa, capuz, curativo)? As outras pessoas têm tons
+   de pele de gente de verdade, e só os zumbis são verdes?
 4. Uma criança de 8 anos pode ver tudo, e cada bloco tem humor?
 5. Saturação média de 0,40 ou mais (`ferramentas/medir_cores.py`)?
 6. De 25 a 34 cortes por minuto, a câmera andando e soco em todo corte

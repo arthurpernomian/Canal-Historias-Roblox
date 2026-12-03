@@ -157,31 +157,52 @@ minha. [usuário escolheu a versão; os cortes são minha escolha]
   montado de novo. Agora a mediana é de 0,60%: os cortes de perto, que
   andavam de 0,8% a 1,1% por segundo, andam uns 0,6%. [medido]
 - **Ao ler o `movimento/resumo.txt`:** a medição só chama de "zoom+pan" o
-  plano que anda mais que uns 0,65% por segundo para o lado. Por isso, 12
+  plano que anda mais que uns 0,65% por segundo para o lado. Por isso, 14
   planos aparecem como "zoom", mas todos andam uns 0,6% por segundo
   (`movimento/planos.csv`, coluna `pan_total`). [medido]
 
-## As imagens que ainda faltam (provisórias)
+## As imagens das 4 linhas novas
 
-As 4 linhas novas pedem 3 imagens que ainda não existem. Os prompts estão em
-`roteiros/01-zero-vira-zumbi/imagens.md` (cenas 11, 12 e 13), para o usuário
-gerar no ChatGPT. Enquanto isso, entram imagens do gancho, e cada plano
-provisório tem uma nota `"provisorio"` no `montagem.json` (no vídeo, os
-planos 18 a 21 são os cortes 24 a 27):
+As 4 linhas novas pediam 3 imagens que ainda não existiam (cenas 11, 12 e 13,
+com os prompts em `roteiros/01-zero-vira-zumbi/imagens.md`). Até elas
+chegarem, o minuto usava imagens do gancho no lugar. O usuário gerou as três
+no ChatGPT e mandou em 03/12/2026 ("Elas estão adequadas com a identidade
+visual?"). Estão em `roteiros/01-zero-vira-zumbi/imagens/`, e o minuto foi
+montado de novo com elas (no vídeo, os planos 18 a 21 são os cortes 24 a 27):
 
-| Plano | Linha | A imagem certa | O que está no lugar |
+| Plano | Tempo | Linha | Como a imagem entra |
 |---|---|---|---|
-| 18 | Primeiro, deixa eu te explicar como funciona a minha cidade. | cena 11: a cidade vista de cima, com o meteoro na quadra | o Kromo apontando para quem assiste, na rua da cena 10 |
-| 19 | Aqui, dia de boletim é o dia mais perigoso do ano. | cena 12: a escola debaixo de uma nuvem preta, soltando um raio, com sol em volta | o Kromo assustado, na rua da cena 10 escurecida e desfocada |
-| 20 | As mães vão buscar os filhos com um saco de brócolis... | cena 13: a fila de mães no portão, cada uma com um saco de brócolis | o prato de brócolis do refeitório (cena 4B) |
-| 21 | por via das dúvidas. | cena 13 de perto: a mãe desconfiada, apertando o saco | o Kromo piscando para quem assiste, no refeitório desfocado |
+| 18 | 49,8 a 53,2 s | Primeiro, deixa eu te explicar como funciona a minha cidade. | a cena 11, a cidade vista de cima; a câmera chega devagar na escola, que é o lugar do plano seguinte |
+| 19 | 53,2 a 56,8 s | Aqui, dia de boletim é o dia mais perigoso do ano. | a cena 12, a escola debaixo da nuvem preta, com o Kromo assustado no canto esquerdo, longe do relógio, da nuvem e do meteoro; no trovão, ele pula de susto e a imagem clareia duas vezes, como antes |
+| 20 | 56,8 a 59,9 s | As mães vão buscar os filhos com um saco de brócolis... | a cena 13 inteira, a fila das mães; a câmera anda para a direita, na direção da mãe da frente |
+| 21 | 59,9 a 62,5 s | por via das dúvidas. | a cena 13 de perto (zoom de 2,0 a 2,1), a mãe da frente, desconfiada, no terço da direita |
 
-**Quando as imagens chegarem:** salvar como `cena-11.png`, `cena-12.png` e
-`cena-13.png` em `roteiros/01-zero-vira-zumbi/imagens/`; no `montagem.json`,
-trocar o `"fundo"` dos planos 18 a 21 (o 21 usa a cena 13 com zoom na mãe da
-frente, no terço da direita); tirar o Kromo dos planos 18, 20 e 21, se a cena
-já contar a piada sozinha; e montar de novo. O clarão do relâmpago e o
-trovão do plano 19 ficam como estão.
+Os planos 18, 20 e 21 ficaram sem o Kromo: a imagem conta a piada sozinha.
+No 18 e no 20, a câmera anda do ponto marcado no `montagem.json` (`"centro"`
+e `"centro_fim"`), e não pela deriva da receita, para chegar aonde o plano
+seguinte começa; na tela, o 20 anda os mesmos 0,6% por segundo da receita
+[minha escolha]. A câmera do minuto continua na receita (soco de 2,9% e
+deriva do zoom de 1,93% por segundo), e o brilho médio subiu de 0,58 para
+0,62, mais perto dos 0,64 do Custki "Cidade" [medido].
+
+**As três estão no estilo do canal:** nenhuma tem texto, a saturação vai de
+0,47 a 0,53 (a regra pede 0,40 ou mais), e a escola, o relógio e o meteoro
+são os mesmos nas cenas 11 e 12. [medido e observado] Dois pontos:
+
+- **A cena 13 tem dois problemas.** As mães vieram com a pele amarela do
+  Roblox clássico (tom de 37 a 47°; as pessoas das outras cenas ficam entre
+  24 e 30°), o que destoa do vídeo e, num vídeo de zumbi, confunde quem virou
+  zumbi e quem não. E as crianças do fundo estão entrando na escola, e não
+  saindo. Proposta: refazer a cena no mesmo chat do ChatGPT, com o pedido de
+  conserto que está no `imagens.md` (cena 13) e a imagem da Duda (cena 8)
+  anexada, para a pele da mãe da frente. A regra da pele entrou no cérebro
+  (`cerebro/regras.md`, parte 2). [medido; proposta]
+- **O portão da escola** não é igual nas cenas 12 e 13. Num corte rápido não
+  se nota, e não vale refazer só por isso [minha leitura].
+
+As 3 cenas ainda não entraram na biblioteca do cérebro (a referência 04 do
+ChatGPT e o `biblioteca.json`): entram quando o usuário aprovar, e a 13 depois
+de refeita.
 
 ## O trovão e o relâmpago
 
@@ -237,8 +258,8 @@ do conserto do pan [medido]:
 | Deriva do zoom (mediana por segundo) | 2,19% | 2% | 1,92% | 1,93% |
 | Deriva do pan (mediana por segundo) | 0,61% | 0,6% | 0,74% | 0,60% (0,84% antes do conserto do pan) |
 | Tempo com a câmera andando | 100% | sempre | 99% | 98% |
-| Saturação média | 0,43 | 0,40 ou mais | 0,47 (quartis 0,45 a 0,49) | 0,47 (quartis 0,43 a 0,53) |
-| Brilho médio | 0,64 | — | 0,61 | 0,58 |
+| Saturação média | 0,43 | 0,40 ou mais | 0,47 (quartis 0,45 a 0,49) | 0,47 (quartis 0,43 a 0,52) |
+| Brilho médio | 0,64 | — | 0,61 | 0,62 (0,58 com as imagens provisórias) |
 | Volume da voz: quanto muda entre as palavras | 3,2 dB | parelho | 3,2 dB | 3,2 dB |
 | Música abaixo da voz | cerca de 16 dB | uns 15 dB | 16,1 dB | 16,1 dB |
 | Volume | −14,2 LUFS | — | −14,0 LUFS | −14,0 LUFS |
@@ -283,3 +304,8 @@ da montagem: 21 e 27.
    "ãh" grave antes de uma palavra, depois de uma pausa. Foram três no
    gancho, e o usuário ouviu um. Antes de montar uma gravação nova, passe o
    `sons_fora_do_texto.py` nela e confira o que ele achar. [medido]
+8. **As cenas 11, 12 e 13 do ChatGPT entraram sem mudar a receita:** a
+   câmera e as cores continuam no padrão, e o brilho ficou mais perto do
+   Custki. A cena 13 veio com a pele das mães amarela e as crianças entrando
+   na escola; a proposta é refazê-la ("As imagens das 4 linhas novas",
+   acima). [medido]

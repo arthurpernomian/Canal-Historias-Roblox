@@ -223,7 +223,10 @@ Plantar → pagar neste vídeo: [observado]
   feira com bandeirinhas e telão. [observado]
 - **Luz e cor:** luz suave, cores bem saturadas, céu azul, fundo desfocado nos
   closes. [observado] Parece renderizado num programa 3D, como o Roblox Studio
-  ou o Blender com avatares do Roblox. [chute]
+  ou o Blender com avatares do Roblox. [chute] Em 03/12/2026, olhando os
+  quadros dos 2 vídeos dele, ficou mais firme: é feito no próprio Roblox, em
+  3D, quase certamente no Roblox Studio, e não por IA nem por código
+  [deduzido; as provas em `referencias/custki-e-nossa-producao.md`, parte 1].
 - **Personagens:** [observado]
   - Narrador: avatar branco, camisa branca, gravata vermelha e gorro verde (a
     marca do canal).

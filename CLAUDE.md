@@ -87,6 +87,9 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   links).
 - `referencias/ganchos-custki.md`: os tipos de gancho do Custki, medidos nos
   títulos dos Shorts e dos vídeos longos, e os ganchos usados dentro do vídeo.
+- `referencias/custki-e-nossa-producao.md`: como o Custki faz os vídeos (no
+  Roblox, em 3D), o que a nossa produção tem de parecido e de diferente,
+  medido, e as propostas de melhoria.
 - `analises/`: uma pasta por vídeo analisado, com o C (`C.md`), a transcrição
   com tempos e a lista de planos. O primeiro C completo é o do Custki
   (`analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`); o usuário aprovou
