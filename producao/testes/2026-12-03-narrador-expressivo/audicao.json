@@ -1,0 +1,34 @@
+{
+  "rotulo": "VERSÃO",
+  "frase": "O gancho do vídeo 01 com a voz 3 do Kromo",
+  "vozes": [
+    {
+      "arquivo": "ouvir/0-atual.mp3",
+      "titulo": "HOJE",
+      "nome": "A narração do vídeo de hoje",
+      "origem": "modelo v3; acelerada para 230 palavras por minuto; volume solto",
+      "frase": "8,4 sílabas por segundo (o Custki fala 7,0) | volume entre as palavras: 13,7 dB (Custki: 3 a 5) | 27% das frases sobem no fim (Custki: 0 a 4%)"
+    },
+    {
+      "arquivo": "ouvir/a-v3-natural.mp3",
+      "titulo": "NOVA A",
+      "nome": "Modelo v3, natural",
+      "origem": "texto com ênfases; 7 sílabas por segundo; volume parelho",
+      "frase": "7,0 sílabas por segundo | volume: 5,0 dB | 25% das frases sobem no fim | tom: faixa 15,9 semitons (Custki: 17,0)"
+    },
+    {
+      "arquivo": "ouvir/b-v3-criativa.mp3",
+      "titulo": "NOVA B",
+      "nome": "Modelo v3, criativo",
+      "origem": "o mesmo texto, com a voz mais solta; 7 sílabas por segundo; volume parelho",
+      "frase": "7,0 sílabas por segundo | volume: 4,0 dB | 15% das frases sobem no fim | tom: faixa 14,3 semitons"
+    },
+    {
+      "arquivo": "ouvir/c-v2-contador.mp3",
+      "titulo": "NOVA C",
+      "nome": "Modelo v2, contador de histórias",
+      "origem": "o mesmo texto, sem marcas de emoção; 7 sílabas por segundo; volume parelho",
+      "frase": "7,0 sílabas por segundo | volume: 3,6 dB | as frases caem no fim (−3,1 semitons; Custki −4,6) | tom: faixa 16,5 semitons (Custki: 17,0)"
+    }
+  ]
+}

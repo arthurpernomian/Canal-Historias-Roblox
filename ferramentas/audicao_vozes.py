@@ -6,7 +6,10 @@
 #
 # LISTA.json: {"frase": "texto lido nas amostras (aparece pequeno na tela)",
 #              "vozes": [{"arquivo": "caminho/amostra.mp3", "nome": "Matheus",
-#                         "origem": "brasileira, da biblioteca da ElevenLabs"}, ...]}
+#                         "origem": "brasileira, da biblioteca da ElevenLabs"}, ...],
+#              "rotulo": "VERSÃO"}   (opcional; o padrão é "VOZ", que aparece como "VOZ 1")
+# Cada voz pode ter a sua "frase" (o texto pequeno da tela) e o seu "titulo" (o texto grande,
+# no lugar de "VOZ 1"). O nome diminui sozinho se não couber na tela.
 # Os caminhos dos arquivos são relativos à pasta do LISTA.json.
 import json
 import os
@@ -43,11 +46,15 @@ def quebrar(texto, f, largura, d):
     return linhas + ([atual] if atual else [])
 
 
-def cartao(i, total, voz, frase):
+def cartao(i, total, voz, frase, rotulo='VOZ'):
     img = Image.new('RGB', (W, H), (16, 20, 36))
     d = ImageDraw.Draw(img)
-    d.text((W / 2, H * 0.28), f'VOZ {i}', font=fonte(FONTE, 170), fill=(255, 214, 0), anchor='mm')
-    d.text((W / 2, H * 0.45), voz['nome'], font=fonte(FONTE, 110), fill='white', anchor='mm')
+    titulo = voz.get('titulo', f'{rotulo} {i}')
+    d.text((W / 2, H * 0.28), titulo, font=fonte(FONTE, 170), fill=(255, 214, 0), anchor='mm')
+    tam = 110
+    while tam > 50 and d.textlength(voz['nome'], font=fonte(FONTE, tam)) > W * 0.92:
+        tam -= 4
+    d.text((W / 2, H * 0.45), voz['nome'], font=fonte(FONTE, tam), fill='white', anchor='mm')
     d.text((W / 2, H * 0.56), voz['origem'], font=fonte(FONTE_TEXTO, 48), fill=(170, 178, 200), anchor='mm')
     f = fonte(FONTE_TEXTO, 38)
     y = H * 0.72
@@ -79,7 +86,7 @@ def main():
             trecho = np.concatenate([pausa, y, pausa])
             partes.append(trecho)
             img = os.path.join(tmp, f'cartao-{i}.png')
-            cartao(i, len(vozes), voz, lista.get('frase', '')).save(img)
+            cartao(i, len(vozes), voz, lista.get('frase', ''), lista.get('rotulo', 'VOZ')).save(img)
             concat.append(f"file '{img}'\nduration {len(trecho) / SR:.3f}\n")
         concat.append(f"file '{img}'\n")
         with open(os.path.join(tmp, 'lista.txt'), 'w') as f:

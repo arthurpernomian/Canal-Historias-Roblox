@@ -11,11 +11,19 @@ audição em 03/12/2026). Ela foi salva na conta como "Kromo - narrador (voz 3)"
 código `UrwlBwt9ZeZjLAezplhj`, e já narra o teste de movimento
 (`producao/testes/2026-12-03-movimento/`). [usuário]
 
-**Ponto para ouvir:** a voz 3 fala mais devagar que a Criada 1. No gancho, a
-narração saiu com 46,3 s e foi acelerada 17% (x1,17) pelo script para chegar a
-230 palavras por minuto, perto das 237 do Custki [medido]. Se a aceleração
-soar artificial, dá para baixar a meta para uns 215 palavras por minuto ou
-pedir mais rapidez no próprio texto [proposta].
+**Situação em 03/12/2026, no fim do dia:** o usuário pediu um narrador mais
+expressivo ("Deixe o narrador mais expressivo. Coloquei um áudio meu com a
+expressividade que gosto", "Analise a narração do custki. Preciso da
+expressividade que aquele modelo possui") e disse que quer narrar o vídeo 01
+("Quero fazer a narração desse vídeo também"). A análise e as 3 versões novas
+estão na parte "Expressividade", abaixo; o guia para ele narrar está em
+`producao/voz/guia-de-narracao.md`. No gancho, entrou a versão C, com a voz
+3 a 7 sílabas por segundo [minha escolha; esperando o ouvido do usuário].
+
+**Antes disso:** a voz 3 saiu mais devagar que a Criada 1, e a montagem
+acelerava a narração até 230 palavras por minuto, perto das 237 do Custki. A
+medição de 03/12/2026 mostrou que isso deixava a voz rápida demais: 8,4
+sílabas por segundo, contra 7,0 do Custki (parte "Expressividade").
 
 ## O que mudou desde o teste de 20 s
 
@@ -113,12 +121,83 @@ escolha é pelo ouvido do usuário.
 
 As três gastam créditos da ElevenLabs. Pergunto antes de gastar.
 
+## Expressividade (03/12/2026)
+
+Tudo medido com o `ferramentas/medir_voz.py`. O relatório completo, com a
+tabela, é o `producao/testes/2026-12-03-narrador-expressivo/LEIAME.md`.
+
+**O que faz a narração do Custki soar expressiva** [medido]: ele fala 7
+sílabas por segundo, quase sem pausas (menos de 1 por minuto) e com palavras
+curtas; o volume quase não muda de uma palavra para a outra (3 dB); as frases
+caem no fim (só 4% sobem); os destaques são de tom, nunca de volume, nas
+palavras de exagero e de negação; estica umas 9 palavras por minuto; nas
+falas dos personagens, muda a voz só uns 4 semitons. A nossa voz já variava o
+tom quase tanto quanto ele: o que faltava era o ritmo (estava rápida demais),
+o volume parelho e o fim das frases (27% subiam, como pergunta).
+
+**A gravação do usuário** (`voz/referencia-usuario/expressividade-01.m4a`, 6,7
+s, "Nessa cidade, quem tira zero vira zumbi, lento e louco por brócolis"):
+5,4 sílabas por segundo, com pausas longas de propósito; estica muito as
+palavras-chave ("lento", "louco", "brócolis"), e a frase cai no fim (−2,4
+semitons). [medido]
+
+**As 3 versões novas do gancho** (o mesmo texto, com MAIÚSCULAS nas
+palavras-chave e reticências onde a frase pede peso):
+
+| Versão | Modelo e ajustes | Como ficou |
+|---|---|---|
+| A, natural | eleven_v3, estabilidade 0,5, com marcas de emoção | muda bem de emoção, mas 25% das frases ainda sobem no fim |
+| B, criativa | eleven_v3, estabilidade 0, com as mesmas marcas | parecida com a A; 15% sobem no fim |
+| C, contador de histórias | eleven_multilingual_v2, estabilidade 0,35, semelhança 0,8, estilo 0,45, sem marcas | a mais parecida com o Custki: as frases caem no fim (−3,1 semitons), volume parelho; voz mais aguda (180 Hz), sem sussurro nem grito |
+
+As 3 passam pela mesma preparação da montagem: 7 sílabas por segundo e o
+compressor de voz. A audição está em
+`producao/testes/2026-12-03-narrador-expressivo/audicao-narrador.mp4`. No
+gancho, entrou a C [minha escolha]; o usuário decide pelo ouvido.
+
+**Dá para mexer na expressividade?** Sim, por 5 caminhos:
+
+1. **O texto:** reticências dão peso e pausa; exclamação dá energia;
+   MAIÚSCULAS destacam a palavra; frases curtas soam mais rápidas. No modelo
+   v3, as marcas de emoção entre colchetes ([excited], [whispers], [shouts],
+   [mischievously], [nervous laugh]), que a voz não lê.
+2. **O modelo e os ajustes:** no v3, a estabilidade (0 solta mais; 0,5 é
+   natural; perto de 1, fica parelha demais); no v2, o estilo (de 0 a 1,
+   exagera o jeito da voz) e a estabilidade.
+3. **A montagem:** o ritmo (sílabas por segundo), as pausas (onde e quanto),
+   o compressor e os efeitos na voz, como o megafone da diretora.
+4. **Gerar de novo só a frase ruim:** custa só os caracteres dela.
+5. **A atuação de uma pessoa:** o usuário grava, e a voz final é a dele, ou a
+   dele com o timbre da voz 3 (Voice Changer). Testado com a gravação do
+   usuário: `voz/referencia-usuario/expressividade-01-na-voz-3.mp3`. A voz
+   ficou a do Kromo (159 Hz; a gravação tem 200 Hz), e o jeito de falar do
+   usuário continuou: o tempo de cada palavra, as palavras esticadas e o fim
+   da frase caindo (−2,6 semitons). [medido]
+
+O que não dá para controlar: a entonação exata de cada palavra numa voz da
+ElevenLabs. O texto e os ajustes só puxam para um lado; cada geração sai um
+pouco diferente.
+
+**Os três caminhos para a voz final do vídeo** (detalhes no guia de
+narração): a voz do usuário (não gasta créditos), a atuação do usuário com a
+voz 3 (uns 650 créditos por minuto de gravação) ou a voz 3 lendo o texto (uns
+12,5 mil créditos por vídeo de 25 min). Nos dois últimos, 3 vídeos por semana
+passam do plano de hoje, de 131 mil créditos por mês. [deduzido das medidas
+de custo abaixo] Escolha do usuário.
+
 ## Custos (03/12/2026)
 
 - Esta rodada (as 3 vozes criadas, as 11 amostras e a narração do gancho):
   uns 4.300 créditos da ElevenLabs. Usado no ciclo: 71.573 de 131.000; o ciclo
   recomeça por volta de 11/12.
 - A narração do gancho com a voz 3 (teste de movimento): 857 caracteres.
+- O teste do narrador expressivo (as 3 versões do gancho e a gravação do
+  usuário passada para a voz 3): 1.205 créditos, conferidos no histórico da
+  conta. A versão A e a B custaram 394 cada (896 caracteres), a C 344 (781) e
+  o Voice Changer 73 (6,7 s de gravação). Ou seja: 0,44 crédito por caractere
+  nos dois modelos, e uns 11 por segundo de gravação no Voice Changer
+  [observado]. No ciclo, 73.834 de 131.000 usados; o ciclo recomeça em
+  11/12/2026.
 - Vagas de voz na conta: 3 em uso, a Cicero, a Criada 1 e a "Kromo - narrador
   (voz 3)". A Cicero e a Criada 1 não vão mais ser usadas; dá para tirar as
   duas da conta se o usuário quiser.

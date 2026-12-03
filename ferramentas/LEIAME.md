@@ -61,6 +61,7 @@ Na ordem em que são usadas:
 | `frases_planos.py stt.json cortes.csv transcricao.txt planos.csv` | transcrição frase a frase e lista de planos com a fala de cada um |
 | `medidas.py planos.csv stt.json transcricao.txt DURACAO_SEG` | cortes e palavras por minuto a cada 2 min, pausas, palavras por frase e falas entre aspas |
 | `tom_voz.py SAIDA/audio.mp3 stt.json` | tom médio da voz de cada falante |
+| `medir_voz.py AUDIO PALAVRAS.json [--de S] [--ate S] [--janela S] [--json SAIDA.json]` | a expressividade de uma voz: sílabas por segundo, pausas, faixa e arco do tom, volume entre as palavras, destaques, palavras esticadas, fim das frases e troca de voz nas falas (detalhes abaixo) |
 | `marcos.py stt.json "frase" ...` | em que tempo cada frase começa |
 | `quadros.py VIDEO PASTA INICIO FIM PASSO PREFIXO` | painéis com quadros de um trecho |
 | `quadros_lista.py VIDEO PASTA PREFIXO "t1,t2,...;t1,t2,..."` | painéis com quadros em tempos escolhidos (cada grupo vira uma linha) |
@@ -84,6 +85,28 @@ Testes: `python3 -I -m pytest -q ferramentas/test_medir_movimento.py`. Um deles 
 com zoom e pan de tamanho conhecido e confere se a medida acerta. Até 03/12/2026, a ferramenta
 media a câmera lenta com uns 25% do valor certo (somava, quadro a quadro, movimentos de menos
 de 1 pixel, e o texto parado da legenda puxava a medida para zero); as medidas foram refeitas.
+
+### A expressividade de uma voz (`medir_voz.py`)
+
+Mede como uma voz fala, palavra por palavra. Serve para a voz de uma
+referência (a voz separada da música pelo Demucs, com a transcrição do
+`transcrever.py`), para uma narração nossa (com o `alinhamento.json` da
+ElevenLabs ou o `.json` do `voz_pronta.py`) e para uma gravação do usuário.
+
+```
+python3 -I ferramentas/medir_voz.py AUDIO PALAVRAS.json [--de S] [--ate S] [--janela S] [--exemplos N] [--json SAIDA.json]
+```
+
+- `PALAVRAS.json`: a transcrição (`{"words": [...]}`) ou o alinhamento da
+  ElevenLabs (o tempo de cada letra).
+- `--de` e `--ate` medem só um trecho; `--janela 120` mede também em janelas de
+  2 minutos, para ver se a voz muda ao longo do vídeo; `--exemplos` lista as
+  palavras mais destacadas.
+- O que cada medida quer dizer está na tabela de
+  `producao/testes/2026-12-03-narrador-expressivo/LEIAME.md`, parte 2. As do
+  Custki estão em `analises/01-custki-cidade-proibido-cobrir-o-rosto/voz/`.
+- O tom é medido com o pyin do librosa; ele pode errar em sussurro e grito, e
+  as sílabas são contadas pelos grupos de vogais (erra pouco em ditongos).
 
 ## 4. Separar voz, música e efeitos (Demucs)
 
@@ -187,9 +210,11 @@ python3 -I ferramentas/montar_teste.py producao/testes/PASTA [--json NOME] [--pe
 `--json` usa outro arquivo da pasta no lugar do `montagem.json` (para guardar
 duas versões do mesmo teste; a prévia vai para `PASTA/previa-NOME/`).
 
-- A narração vem da ElevenLabs com o tempo de cada letra (`/with-timestamps`).
-  O script confere se a voz leu exatamente o roteiro, encurta as pausas e
-  ajusta o ritmo para as palavras por minuto pedidas.
+- A narração vem da ElevenLabs com o tempo de cada letra (`/with-timestamps`),
+  gerada com o `narrar.py` (abaixo). O script confere se a voz leu exatamente o
+  roteiro, encurta as pausas, abre as pausas pedidas no ponto mais quieto
+  entre as palavras, ajusta o ritmo (em sílabas por segundo ou em palavras por
+  minuto) e, se pedido, passa a voz pelo compressor.
 - Um corte por linha do roteiro, um pouco antes da primeira palavra dela.
 - Legenda de uma palavra por vez; as palavras-chave ficam em vermelho.
 - "Música para N s" na coluna Som: a música some do fim da linha até N s
@@ -232,9 +257,24 @@ transparente. Os nomes das peças estão no `FOLHAS` do `avatar_pecas.py`.
 
 **Narração** (`narracao`):
 
-- `max_pausa`: a pausa mais longa entre palavras, em segundos; `ppm`: o ritmo.
+- `audio` e `alinhamento`: a voz e o tempo de cada letra, como o `narrar.py`
+  salva (`narracao-bruta.mp3` e `alinhamento.json`).
+- `max_pausa`: a pausa mais longa entre palavras, em segundos.
+- O ritmo: `"silabas_por_segundo": 7.0` (a velocidade medida no Custki, sem
+  contar as pausas de 0,25 s ou mais) ou, no lugar dele, `ppm` (palavras por
+  minuto, o jeito antigo). A voz é acelerada até 25% ou freada até 15%, sem
+  mudar o tom.
+- `"compressor": {"limiar_db": -30, "razao": 4}` (ou `true`, com esses
+  valores): deixa o volume da voz parelho, como o dos vídeos do YouTube; na
+  voz 3, ele leva a diferença entre as palavras de uns 14 dB para uns 4.
+  Também aceita `ataque_ms` e `soltura_ms`.
 - `pausas`: `{"linha": segundos}` fixa a pausa antes daquela linha (para uma
-  revelação ou um número da contagem não passar rápido demais).
+  revelação ou um número da contagem não passar rápido demais). A pausa entra
+  no ponto mais quieto entre as duas palavras, com a voz sumindo e voltando em
+  20 milésimos. Se ali não há silêncio (a voz emendou as palavras), o script
+  avisa: a palavra de antes pode soar cortada. Foi o que cortou o "zero" do
+  gancho; o certo, nesse caso, é pedir a pausa no próprio texto (reticências)
+  ou tirar a pausa.
 - Marcas de emoção do eleven_v3 no pedido, como `[excited]` ou `[whispers]`:
   o script tira elas antes de conferir o texto e de fazer a legenda.
 
@@ -293,7 +333,47 @@ python3 -I ferramentas/audicao_vozes.py producao/voz/audicao.json producao/voz/a
 ```
 
 O formato da lista está no começo do script. A audição atual e a tabela das
-vozes estão em `producao/voz.md`.
+vozes estão em `producao/voz.md`. Para comparar versões de uma mesma voz, a
+lista aceita `"rotulo"` (o texto grande do cartão, como "VERSÃO", no lugar de
+"VOZ"), e cada amostra aceita o seu `"titulo"` (como "NOVA A") e a sua
+`"frase"` (o texto pequeno, por exemplo com as medidas). O nome diminui
+sozinho se não couber. Exemplo:
+`producao/testes/2026-12-03-narrador-expressivo/audicao.json`.
+
+### Gerar uma narração e preparar como no vídeo
+
+```
+python3 -I ferramentas/narrar.py PASTA               # mostra o tamanho do pedido; não gasta
+python3 -I ferramentas/narrar.py PASTA --confirmar   # gera (gasta créditos da ElevenLabs)
+python3 -I ferramentas/voz_pronta.py PASTA_DO_TESTE PASTA SAIDA.wav [--json montagem.json]
+```
+
+- O `narrar.py` lê o `PASTA/pedido.json` (voz, modelo, ajustes, semente e
+  texto; o formato está no começo do script) e salva a voz e o tempo de cada
+  letra. No eleven_v3, o texto aceita marcas de emoção; o
+  eleven_multilingual_v2 leria as marcas em voz alta, e o script recusa.
+  Custo medido em 03/12/2026: 0,44 crédito por caractere, nos dois modelos.
+- O `voz_pronta.py` passa essa voz pela mesma preparação do teste (pausas,
+  ritmo e compressor do `narracao` do json) e salva só a voz, com o tempo de
+  cada palavra (`SAIDA.json`), para ouvir, medir com o `medir_voz.py` e
+  comparar com o `audicao_vozes.py` antes de montar o vídeo.
+
+## 9b. O guia de narração
+
+Quando o usuário narra, o guia (`producao/voz/guia-de-narracao.md` e a
+página `producao/voz/guia-de-narracao.html`) mostra o texto de uma parte do
+roteiro, bloco por bloco, com a meta de tempo, as palavras para destacar e a
+dica de voz de cada personagem.
+
+```
+python3 -I ferramentas/guia_narracao.py roteiros/01-zero-vira-zumbi/narracao-dicas.json
+```
+
+O script reescreve só o trecho entre `<!-- texto:inicio -->` e
+`<!-- texto:fim -->` dos dois arquivos. As notas de cada bloco e as dicas das
+falas ficam no json (o formato está no começo do script). Depois, publique a
+página de novo no mesmo link (está no `.md`). Testes:
+`python3 -I -m pytest -q ferramentas/test_guia_narracao.py`.
 
 ## 10. O cérebro e a biblioteca visual
 

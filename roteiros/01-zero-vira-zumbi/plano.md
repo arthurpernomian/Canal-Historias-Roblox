@@ -39,7 +39,12 @@ começo ao fim; no fim, um revisor lê tudo com olhos novos (tarefa 7).
   das palavras (Custki nos primeiros 4:30: 6%); da parte 2 em diante, de 45% a
   60% (Custki depois de 4:30: 55%). [medido no C]
 - **Piada:** uma a cada 10 a 20 s, também nas cenas sérias. [do C]
-- **Ritmo para estimar o tempo:** 230 palavras por minuto (Custki: 237). A voz
+- **Ritmo para estimar o tempo:** 230 palavras por minuto (Custki: 237). Desde
+  03/12/2026, a voz vai a 7 sílabas por segundo, a velocidade medida no Custki
+  [proposta]; na parte 1, isso dá quase o mesmo tempo de fala (4:33, contra
+  4:35 a 230 palavras por minuto), porque as palavras do texto têm, em média,
+  1,81 sílaba. O gancho tem palavras mais longas (1,98) e ficou com 38 s de
+  fala. A voz
   de verdade será medida no B'; se ela for mais lenta, o vídeo fica mais longo,
   e o texto não muda. Total: 25 min, com 1 min de folga para mais ou para
   menos, cerca de 5.750 palavras.

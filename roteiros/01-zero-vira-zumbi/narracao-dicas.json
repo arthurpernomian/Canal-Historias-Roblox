@@ -1,0 +1,30 @@
+{
+  "roteiro": "roteiros/01-zero-vira-zumbi/roteiro.md",
+  "parte": "Parte 1",
+  "md": "producao/voz/guia-de-narracao.md",
+  "html": "producao/voz/guia-de-narracao.html",
+  "notas": [
+    "Tenso e rápido, como quem conta uma emergência. Três mudanças: o \"eu inclusive\" sai sem graça; o \"...fui eu\" sai baixinho, quase uma confissão; o \"Calma:\" quebra a tensão e volta leve.",
+    "Leve, como quem conta uma coisa engraçada para um amigo. Cada piada termina caindo, com certeza, sem rir antes da hora.",
+    "Orgulhoso e sem vergonha nenhuma de ser o pior aluno. Na Duda, o \"nunca, nunca\" é esticado.",
+    "Começa tranquilo, na padaria, e vai ficando curioso: o envelope é o mistério.",
+    "Confissão no começo (\"a maior besteira da minha vida\"), depois empolgação com o plano. O \"Achei normal.\" sai seco."
+  ],
+  "falas": [
+    ["gabarito falso nesta escola", "Diretora: firme e um pouco mais grave, sem gritar. O som de megafone entra na edição."],
+    ["Ou essa pessoa se entrega", "Diretora, firme."],
+    ["“Dez.”", "Diretora contando: curto e seco."],
+    ["“Nove.”", "Diretora: mais tensa que no \"Dez\"."],
+    ["“Oito.”", "Diretora: a mais tensa das três."],
+    ["Atenção: zumbis atravessando", "Lendo a placa: voz de aviso, certinha."],
+    ["Virou zumbi? Com o Cursinho", "Propaganda do Vitório: sorriso largo, voz de comercial."],
+    ["Chegou atrasado de novo", "Seu Rimaldo: voz de senhor, calma, marcando a rima no fim."],
+    ["Atenção, alunos", "O Kromo imitando a diretora: pode exagerar, é uma imitação."],
+    ["Tocou o sinal", "Cantado, no ritmo de funk. A batida entra na edição."],
+    ["Amanhã tem a prova", "Diretora Socorro, firme."],
+    ["E zumbi não entra na festa", "Diretora: a frase cai com tudo no fim."],
+    ["Gabarito da prova de amanhã", "Lendo o bilhete, desconfiado."],
+    ["isso... é... ouro", "Kauã zumbi: bem lento e arrastado, cada palavra separada. É o único lugar com pausas longas."],
+    ["o Fornecedor", "\"o Fornecedor\" com voz de trailer de filme."]
+  ]
+}

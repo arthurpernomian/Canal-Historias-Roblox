@@ -1,0 +1,33 @@
+{
+ "audio": "gravacao.wav",
+ "total": {
+  "de": 0.34,
+  "ate": 6.1,
+  "palavras": 12,
+  "palavras_por_minuto": 125.0,
+  "silabas_por_segundo": 5.4,
+  "pausas_por_minuto": 20.8,
+  "pausa_mediana_s": 0.75,
+  "pausa_maior_s": 1.02,
+  "tom_mediano_hz": 200.0,
+  "faixa_do_tom_st": 12.8,
+  "desvio_do_tom_st": 3.9,
+  "pulo_entre_palavras_st": 2.6,
+  "arco_da_frase_st": 9.2,
+  "faixa_de_volume_db": 6.1,
+  "enfases_por_minuto": 0.0,
+  "enfases_de_tom_por_minuto": 0.0,
+  "enfases_de_volume_por_minuto": 0.0,
+  "enfases_em_ligacao_pct": NaN,
+  "variacao_do_ritmo_pct": NaN,
+  "silabas_por_palavra": 1.92,
+  "alongamentos_por_minuto": 28.2,
+  "final_da_frase_st": -2.4,
+  "frases_que_sobem_no_fim_pct": 0.0,
+  "falas_pct_das_palavras": 0.0,
+  "troca_de_voz_nas_falas_st": NaN,
+  "falas_com_voz_trocada_pct": NaN,
+  "falas_tom_st": NaN,
+  "falas_volume_db": NaN
+ }
+}

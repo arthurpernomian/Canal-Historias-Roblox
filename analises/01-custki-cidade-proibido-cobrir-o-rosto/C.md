@@ -191,6 +191,26 @@ Plantar → pagar neste vídeo: [observado]
   ver mesmo, eu não vi nada"). [observado]
 - **Volume constante:** a variação de volume do vídeo é de só 2,2 LU (muito
   pouca). [observado] Energia e ênfases precisam ser ouvidas por uma pessoa.
+- **A expressividade, medida** (03/12/2026, com o `ferramentas/medir_voz.py`
+  na voz separada da música; tudo em `voz/`) [observado]:
+  - 7,0 sílabas por segundo de fala, e 1,76 sílaba por palavra: ele chega a
+    237 palavras por minuto porque quase não para (0,6 pausa por minuto; a
+    maior tem 0,36 s) e usa palavras curtas;
+  - o volume quase não muda de uma palavra para a outra (3,2 dB), o que indica
+    um compressor na edição [deduzido];
+  - o tom varia bastante (faixa de 17 semitons; tom mediano de 171 Hz por esta
+    medida, 176 Hz pela de antes), e as frases caem no fim (−4,6 semitons; só
+    4% sobem);
+  - os destaques são todos de tom (29 por minuto), nenhum de volume, e caem
+    nas palavras de exagero e de negação: "não", "nunca", "todo", "tudo",
+    "inteiro", "única", "muito", "duas" e "você";
+  - estica umas 9 palavras por minuto e, nas falas dos personagens, muda a voz
+    só uns 4 semitons;
+  - é igual do começo ao fim: de 229 a 251 palavras por minuto em cada janela
+    de 2 minutos.
+
+  A comparação com a nossa voz e o que mudou por causa dela estão em
+  `producao/testes/2026-12-03-narrador-expressivo/LEIAME.md`.
 
 ## 6. Visual
 

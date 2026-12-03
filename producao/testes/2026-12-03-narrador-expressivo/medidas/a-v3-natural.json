@@ -1,0 +1,33 @@
+{
+ "audio": "a-v3-natural.mp3",
+ "total": {
+  "de": 0.1,
+  "ate": 42.45,
+  "palavras": 134,
+  "palavras_por_minuto": 190.0,
+  "silabas_por_segundo": 7.0,
+  "pausas_por_minuto": 14.2,
+  "pausa_mediana_s": 0.44,
+  "pausa_maior_s": 0.71,
+  "tom_mediano_hz": 158.0,
+  "faixa_do_tom_st": 15.9,
+  "desvio_do_tom_st": 4.8,
+  "pulo_entre_palavras_st": 2.8,
+  "arco_da_frase_st": 9.3,
+  "faixa_de_volume_db": 5.0,
+  "enfases_por_minuto": 25.4,
+  "enfases_de_tom_por_minuto": 25.4,
+  "enfases_de_volume_por_minuto": 0.0,
+  "enfases_em_ligacao_pct": 0.0,
+  "variacao_do_ritmo_pct": 10.0,
+  "silabas_por_palavra": 1.98,
+  "alongamentos_por_minuto": 11.1,
+  "final_da_frase_st": -0.2,
+  "frases_que_sobem_no_fim_pct": 25.0,
+  "falas_pct_das_palavras": 19.0,
+  "troca_de_voz_nas_falas_st": 6.1,
+  "falas_com_voz_trocada_pct": 75.0,
+  "falas_tom_st": 5.3,
+  "falas_volume_db": 0.7
+ }
+}

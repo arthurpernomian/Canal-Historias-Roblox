@@ -71,8 +71,17 @@ Os números e o jeito de fazer estão em `cerebro/biblioteca/movimento.md`.
 ## 4. A voz e o som
 
 - **A voz do narrador é a voz 3** da ElevenLabs ("Kromo - narrador (voz 3)"),
-  em todo vídeo [usuário, 03/12/2026]. Ritmo de umas 230 palavras por minuto
-  (o Custki fala 237) [medido]; 215 se soar acelerado [proposta].
+  em todo vídeo [usuário, 03/12/2026]. O usuário quer narrar o vídeo 01 também;
+  se a voz final for a dele, ou a dele trocada para a voz 3, isto muda
+  (`producao/voz/guia-de-narracao.md`). [usuário, 03/12/2026]
+- **Como a voz fala** [proposta, medido no Custki em 03/12/2026; o usuário
+  ainda não ouviu]: 7 sílabas por segundo de fala, sem contar as pausas (com
+  as nossas palavras, dá umas 195 palavras por minuto); quase nenhuma pausa,
+  menos as de suspense, que a montagem põe; o volume parelho, com o
+  compressor; as frases caindo no fim; o destaque subindo o tom, e não o
+  volume; nas falas dos personagens, a voz muda pouco (uns 4 semitons), sem
+  gritar. Na montagem: `"silabas_por_segundo": 7.0` e `"compressor"`. Os
+  números: `producao/testes/2026-12-03-narrador-expressivo/LEIAME.md`.
 - **Música o tempo todo**, uns 15 dB abaixo da voz e sem bateria; uma música
   por bloco, trocando nas viradas; paradas de 2 a 6 s antes de piadas, de
   momentos tristes e da revelação. [proposta, medido no Custki]

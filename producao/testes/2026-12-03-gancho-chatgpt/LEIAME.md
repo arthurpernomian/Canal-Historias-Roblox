@@ -5,16 +5,21 @@ O usuário gerou no ChatGPT as imagens do gancho, com os prompts de
 duas levas no chat em 03/12/2026. A primeira tinha 14 imagens. A segunda veio
 num zip com 12: a cena 1A, que faltava, as cenas 3 e 7 refeitas e a cena 5 com
 balões no lugar da faixa. Este teste põe essas imagens no gancho, com a câmera
-aprovada. É só um teste: nunca publicar.
+aprovada. Depois, a pedido do usuário ("O som do zero saiu cortado, arrume" e
+"Deixe o narrador mais expressivo"), o gancho ganhou a narração nova do teste
+`../2026-12-03-narrador-expressivo/`. É só um teste: nunca publicar.
 
-- **Vídeo:** `gancho-chatgpt.mp4` (36,6 s, 1920×1080, 30 quadros por segundo),
-  montado de novo com a segunda leva.
+- **Vídeo:** `gancho-chatgpt.mp4` (42,7 s, 1920×1080, 30 quadros por segundo),
+  montado de novo com a segunda leva e com a narração nova.
 - **Trecho:** as 17 linhas do bloco "0:00 · Gancho do futuro"
   (`roteiros/01-zero-vira-zumbi/roteiro.md`), de "Nesta cidade, quem tira
   zero" até "eu preciso voltar pra segunda-feira".
-- **Voz:** a voz 3, com a mesma narração do teste de movimento
-  (`../2026-12-03-movimento/narracao/`). Nenhum crédito da ElevenLabs foi
-  gasto.
+- **Voz:** a voz 3, na versão C do teste do narrador
+  (`../2026-12-03-narrador-expressivo/t3-v2-contador/`, modelo
+  eleven_multilingual_v2), preparada a 7 sílabas por segundo e com o volume
+  parelho. Os créditos foram gastos naquele teste (344). As duas primeiras
+  montagens usaram a narração do teste de movimento
+  (`../2026-12-03-movimento/narracao/`).
 - **Música:** as mesmas do teste de movimento, provisórias (Kevin MacLeod,
   incompetech.com, licença CC BY 4.0).
 - **Câmera:** a receita aprovada em 03/12/2026 ("Dá ritmo"): aproxima 2% e anda
@@ -72,7 +77,7 @@ solta no chat é a mesma da festa com balões. [observado e medido em
 |---|---|---|---|
 | Cena 1A, a prova em primeira pessoa | `cena-1a.png` | 0,42 | ok: as mãos da aluna, com as mangas amarelas, seguram a prova; o quadrado da nota está vazio, e a folha só tem rabiscos, sem letras; a professora como a descrição manda (cabelo castanho curto, óculos vermelhos, blusa verde-água e caneta vermelha). Ela saiu nítida, e não desfocada; não atrapalha |
 | Cena 3 refeita, a diretora e o telão | `cena-03.png` | 0,38 | ok: agora a diretora tem o coque alto, preso com contas douradas, e os óculos pequenos na ponta do nariz, como a história manda; o resto da imagem ficou igual; cores x1,15 (0,42) |
-| Cena 5 nova, a festa | `cena-05.png` | 0,50 | balões presos na grade, a quadra vazia e a escola ao fundo, sem a faixa. O prompt pedia a faixa; os balões vieram no lugar dela (o nome do zip termina em "baloes"), e entraram no vídeo. A faixa da primeira leva ficou guardada em `cena-05-faixa.png` |
+| Cena 5 nova, a festa | `cena-05.png` | 0,50 | balões presos na grade, a quadra vazia e a escola ao fundo, sem a faixa. O prompt pedia a faixa; os balões vieram no lugar dela (o nome do zip termina em "baloes"), e entraram no vídeo. O usuário confirmou: "Ficam os balões". A faixa da primeira leva ficou guardada em `cena-05-faixa.png` |
 | Cena 7 refeita, o relógio | `cena-07.png` | 0,45 | ok: o zumbi do meio, de costas, com a cabeça virada só até a metade; o relógio no mesmo lugar, sem números |
 
 ### Os problemas da primeira leva, e como ficaram
@@ -131,33 +136,50 @@ solta no chat é a mesma da festa com balões. [observado e medido em
   - cena 7: a câmera abre um pouco mais (zoom de 1,35 a 1,40, com o centro um
     pouco mais baixo), para o zumbi atrasado aparecer inteiro embaixo do
     relógio. Medi de novo: o relógio da imagem refeita ficou no mesmo lugar.
+- Com a narração nova (versão C do teste do narrador):
+  - **o "zero" cortado:** a pausa de 0,5 s depois do "zero" caía dentro do "o"
+    de "zero", porque a voz antiga emendava "zero vira" sem silêncio, e cortava
+    o som. A pausa saiu: a frase agora vem de um fôlego só. A caneta começa a
+    escrever no "quem", termina 0,3 s antes do corte, e o "zero" falado cai com
+    o zero pronto na tela. [conferido nos quadros] O diagnóstico inteiro está
+    no LEIAME do teste do narrador, parte 1;
+  - o `montar_teste.py` abre as pausas no ponto mais quieto entre as palavras,
+    com entrada e saída suaves, e avisa quando não há silêncio;
+  - a voz vai a 7 sílabas por segundo (`"silabas_por_segundo"`, no lugar das
+    230 palavras por minuto) e passa por um compressor (`"compressor"`), como
+    o Custki;
+  - as pausas ficaram nas linhas 3, 11, 14, 15, 16 e 17, como antes.
 
 ## As medidas
 
 Medido em 03/12/2026 com as ferramentas do método, do mesmo jeito que as
 referências [medido]:
 
-| Medida | Custki "Cidade" | v3 do teste de movimento (imagens antigas) | Primeira leva (sem a 1A) | Segunda leva (agora) |
-|---|---|---|---|---|
-| Palavras por minuto | 237 | 230 | 230 | 230 |
-| Cortes por minuto (planos da montagem) | de 25 a 34 | 27,9 | 27,9 (17 planos) | 27,9 (17 planos) |
-| Tempo de cada plano | mediana de 2,3 s | — | de 0,5 a 4,5 s (mediana de 2,1 s) | de 0,5 a 4,4 s (mediana de 2,1 s) |
-| Tempo com a câmera andando | 100% | 100% | 100% | 100% |
-| Planos com soco de mais de 1% | 98% | 100% | 100% | 100% |
-| Soco (mediana) | 3,0% | 2,9% | 2,9% | 2,9% |
-| Deriva do zoom (mediana por segundo) | 2,19% | 1,94% | 1,94% | 1,94% |
-| Deriva do pan (mediana por segundo) | 0,61% | 0,85% | 0,75% | 0,74% |
-| Personagens parados | 51% | 29% | 35% | 35% |
-| Troca seca de pose ou expressão | 11% | 35% | 24% | 24% |
-| Se mexendo boa parte do plano | 17% | 18% | 24% | 24% |
-| Pequenos movimentos | 21% | 18% | 18% | 18% |
-| Saturação média | 0,43 | — | 0,44 (quartis 0,41 a 0,47) | 0,46 (quartis 0,43 a 0,49) |
-| Brilho médio | 0,64 | — | 0,58 | 0,61 |
-| Música abaixo da voz | cerca de 16 dB | — | 16,7 dB | 16,7 dB |
-| Volume | −14,2 LUFS | — | −14,0 LUFS | −14,0 LUFS |
+| Medida | Custki "Cidade" | v3 do teste de movimento (imagens antigas) | Primeira leva (sem a 1A) | Segunda leva | Narração nova (agora) |
+|---|---|---|---|---|---|
+| Palavras por minuto | 237 | 230 | 230 | 230 | 195 |
+| Sílabas por segundo, sem as pausas | 7,0 | 8,4 | 8,4 | 8,4 | 7,0 |
+| Cortes por minuto (planos da montagem) | de 25 a 34 | 27,9 | 27,9 (17 planos) | 27,9 (17 planos) | 23,9 (17 planos) |
+| Tempo de cada plano | mediana de 2,3 s | — | de 0,5 a 4,5 s (mediana de 2,1 s) | de 0,5 a 4,4 s (mediana de 2,1 s) | de 0,7 a 5,0 s (mediana de 2,8 s) |
+| Tempo com a câmera andando | 100% | 100% | 100% | 100% | 100% |
+| Planos com soco de mais de 1% | 98% | 100% | 100% | 100% | 100% |
+| Soco (mediana) | 3,0% | 2,9% | 2,9% | 2,9% | 2,9% |
+| Deriva do zoom (mediana por segundo) | 2,19% | 1,94% | 1,94% | 1,94% | 1,93% |
+| Deriva do pan (mediana por segundo) | 0,61% | 0,85% | 0,75% | 0,74% | 0,67% |
+| Personagens parados | 51% | 29% | 35% | 35% | 33% |
+| Troca seca de pose ou expressão | 11% | 35% | 24% | 24% | 33% |
+| Se mexendo boa parte do plano | 17% | 18% | 24% | 24% | 17% |
+| Pequenos movimentos | 21% | 18% | 18% | 18% | 17% |
+| Saturação média | 0,43 | — | 0,44 (quartis 0,41 a 0,47) | 0,46 (quartis 0,43 a 0,49) | 0,47 (quartis 0,45 a 0,49) |
+| Brilho médio | 0,64 | — | 0,58 | 0,61 | 0,59 |
+| Volume da voz: quanto muda entre as palavras | 3,2 dB | 13,7 dB | 13,7 dB | 13,7 dB | 3,6 dB |
+| Música abaixo da voz | cerca de 16 dB | — | 16,7 dB | 16,7 dB | 16,7 dB |
+| Volume | −14,2 LUFS | — | −14,0 LUFS | −14,0 LUFS | −14,0 LUFS |
 
-A medição conta 22 planos (36,1 cortes por minuto), porque conta como corte o
-tremor do "fui eu" e os quadros do rebobinar.
+A medição conta mais planos que a montagem (22 na segunda leva, 36,1 cortes
+por minuto; 20 com a narração nova, 28,1 por minuto), porque conta como corte o
+tremor do "fui eu" e os quadros do rebobinar. As medidas da narração nova
+estão em `cores.txt` e `movimento/`; as da segunda leva foram substituídas.
 
 ## O que o teste mostrou
 
@@ -183,17 +205,36 @@ tremor do "fui eu" e os quadros do rebobinar.
 5. **Personagens:** "parados" ficou em 35% e "troca seca" em 24% (o Custki
    tem 51% e 11%), iguais aos da primeira leva. "Se mexendo" ficou em 24% (o
    Custki tem 17%), por causa da corrida e da caminhada da aluna. [medido; a
-   causa é dedução]
+   causa é dedução] Com a narração nova, os planos ficaram mais longos e as
+   contas mudaram um pouco (33%, 33% e 17%), sem nenhuma imagem nova.
+   [medido]
+6. **Com a narração nova, o "zero" saiu inteiro**, e a voz ficou com a
+   velocidade e o volume do Custki (7 sílabas por segundo; 3,6 dB entre as
+   palavras). [medido] Mas o gancho cresceu de 36,6 s para 42,7 s, e os cortes
+   caíram para 23,9 por minuto, um pouco abaixo do Custki (de 25 a 34). Para
+   voltar ao ritmo dele: menos palavras, palavras mais curtas ou menos pausas
+   na narração, ou cortar ao meio os planos mais longos (o 12, o 14 e o 17
+   passam de 4 s). [medido; o que fazer é proposta]
 
 ## O que falta
 
 - Os efeitos sonoros do grito da aluna e da caneta riscando o zero. O
   `montar_teste.py` avisa: "efeito sem som pronto". Dependem de onde vêm os
   efeitos (`producao/som.md`).
-- O que o usuário achou do vídeo.
+- A versão da narração que fica (a C está no vídeo; as outras estão no teste
+  do narrador) e o tamanho do gancho (42,7 s agora).
+- O que o usuário achou do vídeo com a narração nova.
 
 ## O que o usuário achou
 
 Depois do primeiro relatório, o usuário mandou a segunda leva: a cena 1A, as
-cenas 3 e 7 refeitas como eu tinha proposto e a cena 5 com balões. Não
-escreveu nada. Sobre o vídeo: esperando a resposta.
+cenas 3 e 7 refeitas como eu tinha proposto e a cena 5 com balões, sem escrever
+nada.
+
+Depois da segunda montagem (03/12/2026), mandou uma gravação da própria voz e
+escreveu: "O som do zero saiu cortado, arrume", "Deixe o narrador mais
+expressivo. Coloquei um áudio meu com a expressividade que gosto", "Ficam os
+balões" e "Quero fazer a narração desse vídeo também". O zero foi consertado e
+a narração trocada nesta terceira montagem; o guia para ele narrar está em
+`producao/voz/guia-de-narracao.md`. Sobre o vídeo novo: esperando a
+resposta.

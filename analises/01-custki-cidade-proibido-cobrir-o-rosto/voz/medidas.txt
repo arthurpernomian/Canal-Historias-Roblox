@@ -1,0 +1,68 @@
+vocals.wav: de 0.1 a 1702.09 s, 6736 palavras
+  palavras por minuto                              237.0
+  sílabas por segundo, sem as pausas               6.99
+  pausas (0,25 s ou mais) por minuto               0.6
+  pausa mediana (s)                                0.29
+  maior pausa (s)                                  0.36
+  tom mediano (Hz)                                 171.0
+  faixa do tom (semitons)                          17.0
+  desvio do tom (semitons)                         5.2
+  pulo de tom entre palavras (semitons)            3.6
+  sobe e desce dentro da frase (semitons)          10.7
+  faixa de volume entre palavras (dB)              3.2
+  ênfases por minuto                               28.9
+    de tom (3 semitons acima da frase)             28.9
+    de volume (4 dB acima da frase)                0.0
+    em palavras de ligação (%)                     14.0
+  palavras esticadas por minuto                    9.4
+  variação do ritmo entre frases (%)               13.0
+  sílabas por palavra (do texto)                   1.76
+  final da frase em relação a ela (semitons)       -4.6
+  frases que sobem no fim (%)                      4.0
+  falas entre aspas (% das palavras)               50.0
+  troca de voz em cada fala (semitons)             4.1
+  falas com a voz trocada, 3 semitons ou mais (%)  50.0
+  tom das falas em relação à narração (semitons)   -1.7
+  volume das falas em relação à narração (dB)      -0.1
+  janelas: de | palavras_por_minuto | pausas_por_minuto | faixa_do_tom_st | pulo_entre_palavras_st | arco_da_frase_st | faixa_de_volume_db | enfases_por_minuto | alongamentos_por_minuto | falas_tom_st
+   0.1 | 232.0 | 0.0 | 17.5 | 4.0 | 12.3 | 3.3 | 34.0 | 7.0 | -3.2
+   120.18 | 236.0 | 0.5 | 17.3 | 3.7 | 12.0 | 2.8 | 36.0 | 6.0 | 3.1
+   240.36 | 236.0 | 1.0 | 17.4 | 4.1 | 11.5 | 2.7 | 28.7 | 11.6 | 0.9
+   360.2 | 229.0 | 1.0 | 17.4 | 3.8 | 12.1 | 2.5 | 35.2 | 7.0 | 2.0
+   480.12 | 242.0 | 0.0 | 17.5 | 3.9 | 11.1 | 3.5 | 33.6 | 10.5 | 1.4
+   600.02 | 251.0 | 0.5 | 17.6 | 3.8 | 11.3 | 2.5 | 31.5 | 16.0 | -0.0
+   720.44 | 233.0 | 0.0 | 17.4 | 3.8 | 10.5 | 3.5 | 26.1 | 11.5 | -0.4
+   840.21 | 244.0 | 0.5 | 17.2 | 3.6 | 10.8 | 3.6 | 25.1 | 13.1 | -6.6
+   960.03 | 240.0 | 0.0 | 17.3 | 3.2 | 9.7 | 3.4 | 25.4 | 9.0 | -2.7
+   1080.71 | 234.0 | 1.0 | 17.5 | 3.1 | 8.9 | 3.0 | 24.3 | 12.6 | 0.0
+   1200.11 | 249.0 | 0.0 | 17.4 | 3.1 | 10.2 | 4.1 | 28.5 | 6.5 | 0.7
+   1320.05 | 233.0 | 1.0 | 17.2 | 3.2 | 9.6 | 3.1 | 26.1 | 13.1 | -0.2
+   1440.15 | 232.0 | 0.5 | 17.8 | 3.7 | 10.5 | 2.8 | 26.6 | 8.5 | -2.3
+   1560.37 | 238.0 | 2.0 | 17.5 | 3.5 | 10.0 | 3.4 | 24.8 | 6.1 | 0.6
+   1680.15 | 213.0 | 2.7 | 13.3 | 2.7 | 9.4 | 2.1 | 27.7 | 5.5 | -7.2
+  palavras mais enfatizadas (tempo, tom e volume em relação à frase, duração):
+    149.22 todo             +19.8 st  +0.2 dB 0.18 s
+    159.74 não              +19.2 st  -0.3 dB 0.14 s
+    175.48 não              +15.5 st  -0.7 dB 0.08 s
+   1579.61 por              +13.5 st  +1.9 dB 0.10 s
+   1447.21 inteiro          +14.7 st  -0.1 dB 0.30 s
+    409.24 duas             +14.0 st  +0.9 dB 0.22 s
+    137.92 duas             +13.5 st  +1.4 dB 0.30 s
+     82.38 você             +14.9 st  -0.9 dB 0.18 s
+    824.49 está             +14.3 st  +0.0 dB 0.16 s
+     83.56 está             +14.1 st  +0.0 dB 0.14 s
+    100.72 Nunca            +11.9 st  +2.6 dB 0.26 s
+   1603.67 numa             +14.4 st  -0.7 dB 0.14 s
+    387.94 tudo             +12.4 st  +1.9 dB 0.22 s
+   1153.07 Nunca            +13.6 st  -0.1 dB 0.18 s
+   1545.43 Vocês            +13.1 st  -0.0 dB 0.18 s
+    130.54 Não              +13.4 st  -0.8 dB 0.10 s
+   1589.65 não              +11.5 st  +1.6 dB 0.10 s
+   1046.65 única            +12.3 st  +0.4 dB 0.30 s
+    159.52 você             +12.2 st  -0.0 dB 0.18 s
+    463.00 uma              +12.2 st  -0.1 dB 0.14 s
+    424.66 Naquela          +11.8 st  +0.5 dB 0.32 s
+    478.48 muito            +11.4 st  +0.9 dB 0.26 s
+    364.24 Anil,            +11.9 st  +0.1 dB 0.26 s
+    664.16 que              +11.9 st  +0.0 dB 0.08 s
+    125.62 era              +11.5 st  +0.4 dB 0.14 s

@@ -1,0 +1,102 @@
+{
+ "language_code": "por",
+ "text": "Nessa cidade, quem tira zero vira zumbi, lento e louco por brócolis.",
+ "words": [
+  {
+   "text": "Nessa",
+   "start": 0.34,
+   "end": 0.6,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.001636088266968727
+  },
+  {
+   "text": "cidade,",
+   "start": 0.68,
+   "end": 1.14,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.00034336038100134047
+  },
+  {
+   "text": "quem",
+   "start": 1.26,
+   "end": 1.38,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -1.5616295058862306e-05
+  },
+  {
+   "text": "tira",
+   "start": 1.42,
+   "end": 1.62,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.0009709649602882564
+  },
+  {
+   "text": "zero",
+   "start": 1.68,
+   "end": 1.88,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.0009434539824724197
+  },
+  {
+   "text": "vira",
+   "start": 1.92,
+   "end": 2.1,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.0017398973454874067
+  },
+  {
+   "text": "zumbi,",
+   "start": 2.14,
+   "end": 2.52,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.0655044014838495
+  },
+  {
+   "text": "lento",
+   "start": 3.54,
+   "end": 3.94,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.0003401654539629817
+  },
+  {
+   "text": "e",
+   "start": 4.42,
+   "end": 4.5,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.00016223068814724684
+  },
+  {
+   "text": "louco",
+   "start": 4.64,
+   "end": 5.16,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.21897345501929522
+  },
+  {
+   "text": "por",
+   "start": 5.24,
+   "end": 5.36,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -1.4185804502631072e-05
+  },
+  {
+   "text": "brócolis.",
+   "start": 5.42,
+   "end": 6.1,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.00039651508051166375
+  }
+ ]
+}

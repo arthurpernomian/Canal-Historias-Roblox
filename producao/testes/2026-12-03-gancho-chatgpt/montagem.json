@@ -17,13 +17,16 @@
     "saturacao": 1.0
   },
   "narracao": {
-    "audio": "../2026-12-03-movimento/narracao/narracao-bruta.mp3",
-    "alinhamento": "../2026-12-03-movimento/narracao/alinhamento.json",
-    "voz": "Kromo - narrador (voz 3), feita no Voice Design da ElevenLabs e escolhida pelo usuário em 03/12/2026; modelo eleven_v3, com marcas de emoção",
+    "audio": "../2026-12-03-narrador-expressivo/t3-v2-contador/narracao-bruta.mp3",
+    "alinhamento": "../2026-12-03-narrador-expressivo/t3-v2-contador/alinhamento.json",
+    "voz": "Kromo - narrador (voz 3), feita no Voice Design da ElevenLabs e escolhida pelo usuário em 03/12/2026; take C do teste do narrador expressivo (modelo eleven_multilingual_v2, estilo 0,45), a mais parecida com o Custki nas medidas",
     "max_pausa": 0.12,
-    "ppm": 230,
+    "silabas_por_segundo": 7.0,
+    "compressor": {
+      "limiar_db": -30,
+      "razao": 4
+    },
     "pausas": {
-      "2": 0.5,
       "3": 0.45,
       "11": 0.3,
       "14": 0.3,
@@ -89,7 +92,7 @@
           "grossura": 0.1,
           "duracao": 0.35,
           "angulo": -6,
-          "quando": "zero"
+          "quando": "quem"
         }
       ]
     },

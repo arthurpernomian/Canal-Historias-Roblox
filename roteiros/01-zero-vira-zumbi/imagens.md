@@ -8,7 +8,8 @@ e eu monto o vídeo com elas.
 Situação: **as imagens do gancho (0:00 a 0:37) foram todas geradas pelo
 usuário no ChatGPT em 03/12/2026.** Vieram em duas levas: na primeira, todas
 menos a cena 1A; na segunda (um zip com 12 imagens), a cena 1A, as cenas 3 e 7
-refeitas e a cena 5 com balões no lugar da faixa. Elas estão em
+refeitas e a cena 5 com balões no lugar da faixa ("Ficam os balões", o
+usuário confirmou em 03/12/2026). Elas estão em
 `roteiros/01-zero-vira-zumbi/imagens/`, cada uma com o nome da cena, e já
 estão no teste do gancho (`producao/testes/2026-12-03-gancho-chatgpt/`), onde
 está a conferência de cada uma. Os prompts das outras partes entram aqui
@@ -94,7 +95,7 @@ agora tem 17 linhas).
 | 4B | O refeitório vazio, com o brócolis (nova) | 3 (a aluna zumbi anda por cima) | `imagens/cena-4b.png` |
 | 2 | A quadra dos zumbis e a diretora | 4 e 5 (desfocada, atrás do Kromo) | `imagens/cena-02.png` |
 | 3 | A diretora e o telão | 6, 10, 13 e 16 | `imagens/cena-03.png`, refeita na segunda leva: agora com o coque alto e os óculos na ponta do nariz |
-| 5 | A festa (era a faixa) | 7 | `imagens/cena-05.png`: na segunda leva veio com balões na grade, sem a faixa; a faixa da primeira leva ficou em `imagens/cena-05-faixa.png` |
+| 5 | A festa (era a faixa) | 7 | `imagens/cena-05.png`: na segunda leva veio com balões na grade, sem a faixa, e o usuário escolheu ficar com ela ("Ficam os balões", 03/12/2026); a faixa da primeira leva ficou guardada em `imagens/cena-05-faixa.png` |
 | 6 | A multidão virando a cabeça | 8, 14 e 15 (desfocada, atrás do Kromo) | `imagens/cena-06.png` |
 | 7 | O zumbi atrasado e o relógio | 9 | `imagens/cena-07.png`, refeita na segunda leva: o zumbi do meio, de costas, com a cabeça virada só até a metade |
 | 8 | A Duda e o Kromo zumbi | 11 | `imagens/cena-08.png` |

@@ -93,3 +93,53 @@ def test_pecas_de_outras_pastas_entram_na_lista():
     assert pastas_das_pecas({'folhas': ['roteiros/01-zero-vira-zumbi/imagens']}) == [
         os.path.join(RAIZ, 'producao', 'avatar', 'oficial'),
         os.path.join(RAIZ, 'roteiros/01-zero-vira-zumbi/imagens')]
+
+
+def test_ponto_mais_quieto_acha_o_silencio_entre_as_palavras():
+    from montar_teste import SR, ponto_mais_quieto
+    t = np.arange(int(0.6 * SR)) / SR
+    y = 0.5 * np.sin(2 * np.pi * 220 * t)
+    y[int(0.40 * SR):int(0.43 * SR)] = 0.0
+    k = ponto_mais_quieto(y, 0.2, 0.55)
+    assert int(0.40 * SR) <= k <= int(0.43 * SR)
+
+
+def test_abrir_pausa_poe_silencio_com_a_voz_sumindo_aos_poucos():
+    from montar_teste import SR, abrir_pausa
+    y = np.ones(SR)
+    k = SR // 2
+    z = abrir_pausa(y, k, 0.25)
+    assert len(z) == len(y) + int(0.25 * SR)
+    assert np.all(z[k:k + int(0.25 * SR)] == 0)
+    assert z[k - 1] < 0.01 and z[k - int(0.02 * SR) - 1] == 1.0
+    assert z[k + int(0.25 * SR)] < 0.01 and z[-1] == 1.0
+
+
+def _palavras(texto, ini, passo, gap_depois=None):
+    pal, t = [], ini
+    for i, w in enumerate(texto.split()):
+        pal.append({'texto': w, 'ini': t, 'fim': t + passo})
+        t += passo + (gap_depois[1] if gap_depois and i == gap_depois[0] else 0.0)
+    return pal
+
+
+def test_fator_do_ritmo_acelera_a_voz_lenta_e_freia_a_rapida():
+    from montar_teste import fator_do_ritmo
+    # 10 palavras de 2 sílabas em 4 s: 5 sílabas por segundo; a meta 7 acelera (7 / 5 = 1,4, limitado a 1,25)
+    lenta = _palavras(' '.join(['casa'] * 10), 0.0, 0.4)
+    assert fator_do_ritmo(lenta, {'silabas_por_segundo': 7.0}) == pytest.approx(1.25)
+    # 7 sílabas por segundo: não mexe
+    certa = _palavras(' '.join(['casa'] * 7), 0.0, 2 / 7)
+    assert fator_do_ritmo(certa, {'silabas_por_segundo': 7.0}) == pytest.approx(1.0)
+    # 7,7 sílabas por segundo: freia um pouco (7 / 7,7)
+    rapida = _palavras(' '.join(['casa'] * 7), 0.0, 2 / 7.7)
+    assert fator_do_ritmo(rapida, {'silabas_por_segundo': 7.0}) == pytest.approx(7 / 7.7)
+
+
+def test_fator_do_ritmo_nao_conta_as_pausas_longas():
+    from montar_teste import fator_do_ritmo
+    # 7 sílabas por segundo falando, com uma pausa de 1 s no meio: continua 1,0
+    pal = _palavras(' '.join(['casa'] * 7), 0.0, 2 / 7, gap_depois=(3, 1.0))
+    assert fator_do_ritmo(pal, {'silabas_por_segundo': 7.0}) == pytest.approx(1.0)
+    # pelo jeito antigo (palavras por minuto), a pausa conta
+    assert fator_do_ritmo(pal, {'ppm': 230}) != pytest.approx(1.0)

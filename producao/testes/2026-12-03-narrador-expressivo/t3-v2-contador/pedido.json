@@ -1,0 +1,13 @@
+{
+ "voz": "Kromo - narrador (voz 3)",
+ "voice_id": "UrwlBwt9ZeZjLAezplhj",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.45,
+  "use_speaker_boost": true
+ },
+ "seed": 11,
+ "text": "Nesta cidade, quem tira ZERO vira ZUMBI. Verde... lento... e LOUCO por brócolis. E naquela sexta-feira, CENTO E DOZE alunos da minha escola estavam assim. Eu inclusive. A diretora pegou o megafone: “Alguém espalhou um gabarito FALSO nesta escola!” “Ou essa pessoa se entrega até eu chegar no zero, ou não tem festa pra NINGUÉM!” Cento e doze zumbis viraram a cabeça... bem devagar. E teve um que só terminou de virar no RECREIO. “DEZ!” Do meu lado estava a Duda, a única da minha sala que ainda era GENTE. Era ela que estava me ensinando matemática a semana inteira, com muita paciência... e POUCO resultado. “NOVE!” E ela não fazia ideia de que quem espalhou aquele gabarito pra escola inteira... fui EU. “OITO!” Calma! Pra isso fazer sentido, eu preciso voltar pra segunda-feira."
+}

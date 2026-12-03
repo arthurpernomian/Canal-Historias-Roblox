@@ -2,8 +2,10 @@
 #
 # Monta um vídeo de teste (B') de um trecho do roteiro, seguindo PASTA/montagem.json (ou
 # PASTA/NOME, com --json, para guardar duas versões na mesma pasta):
-# - narração da ElevenLabs com tempos por palavra; as pausas são encurtadas e o ritmo
-#   vai para as palavras por minuto pedidas;
+# - narração da ElevenLabs com tempos por palavra (gerada com ferramentas/narrar.py); as
+#   pausas são encurtadas e o ritmo vai para as sílabas por segundo pedidas (ou para as
+#   palavras por minuto); as pausas de suspense entram no ponto mais quieto, sem estalo;
+#   compressor opcional, para o volume da voz ficar parelho como nos vídeos de referência;
 # - um corte por linha do roteiro, com o cenário, as peças do Kromo e as inserções;
 # - legenda de uma palavra por vez, com as palavras-chave em vermelho;
 # - música por baixo da voz, com as paradas da coluna Som ("música para N s": a música
@@ -47,6 +49,7 @@ from montagem import (envelope_da_musica, faixas_de_musica, hora_no_instante,  #
 from movimento import (CURVAS, batidas_da_fala, bezier, camera_no_instante,  # noqa: E402
                        distancia_entre_poses, pecas_no_instante, pose, tem_movimento)
 from roteiro_medir import ler_linhas  # noqa: E402
+from medir_voz import silabas  # noqa: E402
 
 W, H, QPS, SR = 1920, 1080, 30, 48000
 TELA = (2304, 1296)  # cada plano é montado 20% maior que o vídeo, para o zoom não perder nitidez
@@ -55,6 +58,9 @@ VERMELHO = (235, 35, 40)
 # Desfoque de movimento: quanto do tempo de um quadro o "obturador" fica aberto (0 desliga).
 # 0,32 é o valor que o tutorial usou (Blender, EEVEE). Cada peça pode mudar com "obturador".
 OBTURADOR = 0.32
+# Silêncio entre duas palavras que conta como pausa ao medir o ritmo em sílabas por segundo
+# (o mesmo do medir_voz.py).
+PAUSA_QUE_CONTA = 0.25
 
 
 # ---------- som ----------
@@ -87,9 +93,72 @@ def mudar_ritmo(y, fator, tmp):
     return sf.read(b)[0]
 
 
-def preparar_narracao(pasta, cfg, narracoes, tmp):
+def ponto_mais_quieto(y, a, b, janela=0.01):
+    """A amostra mais quieta entre os instantes a e b (em segundos): onde cortar a voz."""
+    i0, i1, n = max(int(a * SR), 0), min(int(b * SR), len(y)), int(janela * SR)
+    if i1 - i0 <= n:
+        return (i0 + i1) // 2
+    energia = np.convolve(y[i0:i1] ** 2, np.ones(n), 'valid')
+    return i0 + int(np.argmin(energia)) + n // 2
+
+
+def abrir_pausa(y, k, duracao, fade=0.02):
+    """Põe `duracao` segundos de silêncio na amostra k, com a voz sumindo e voltando em `fade`
+    segundos dos dois lados (sem estalo)."""
+    nf = int(fade * SR)
+    antes, depois = y[:k].copy(), y[k:].copy()
+    if len(antes) > nf:
+        antes[-nf:] *= np.linspace(1, 0, nf)
+    if len(depois) > nf:
+        depois[:nf] *= np.linspace(0, 1, nf)
+    return np.concatenate([antes, np.zeros(int(duracao * SR)), depois])
+
+
+def nivel_db(y, k, janela=0.03):
+    """Volume (dB em relação ao pico do áudio) em volta da amostra k."""
+    n = int(janela * SR)
+    seg = y[max(k - n, 0):k + n]
+    return 20 * np.log10(np.sqrt((seg ** 2).mean()) / (np.abs(y).max() + 1e-12) + 1e-12)
+
+
+def comprimir_voz(y, cfg, tmp):
+    """Compressor de voz, como nos vídeos do YouTube: as palavras fracas sobem e as fortes
+    descem, e a voz fica com o volume parelho. cfg = true ou {"limiar_db", "razao",
+    "ataque_ms", "soltura_ms"}."""
+    c = {'limiar_db': -30.0, 'razao': 4.0, 'ataque_ms': 4.0, 'soltura_ms': 70.0}
+    if isinstance(cfg, dict):
+        c.update(cfg)
+    a, b = os.path.join(tmp, 'comp-a.wav'), os.path.join(tmp, 'comp-b.wav')
+    pico = np.abs(y).max() or 1.0
+    sf.write(a, y / pico * 0.9, SR, subtype='FLOAT')
+    filtro = (f"acompressor=threshold={c['limiar_db']}dB:ratio={c['razao']}:attack={c['ataque_ms']}"
+              f":release={c['soltura_ms']}:knee=4,alimiter=limit=0.95:level=false")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a, '-af', filtro, b], check=True)
+    return sf.read(b)[0]
+
+
+def fator_do_ritmo(pal, cfg):
+    """Quanto acelerar a voz (acima de 1, acelera; abaixo, freia), entre 0,85 e 1,25: até
+    cfg['silabas_por_segundo'] de fala, sem contar as pausas de PAUSA_QUE_CONTA ou mais, ou até
+    cfg['ppm'] palavras por minuto."""
+    fala = pal[-1]['fim'] - pal[0]['ini']
+    if cfg.get('silabas_por_segundo'):
+        lacunas = [b['ini'] - a['fim'] for a, b in zip(pal, pal[1:])]
+        falando = fala - sum(g for g in lacunas if g >= PAUSA_QUE_CONTA)
+        ritmo = sum(silabas(p['texto']) for p in pal) / falando
+        return min(max(cfg['silabas_por_segundo'] / ritmo, 0.85), 1.25)
+    return min(max(fala / (len(pal) * 60 / cfg['ppm']), 0.85), 1.25)
+
+
+def preparar_narracao(pasta, cfg, narracoes, tmp, avisos=None):
     """cfg['pausas'] = {"14": 0.5}: antes da linha 14 (contando do 1), a pausa fica com
-    0,5 s, nem mais nem menos (para o suspense)."""
+    0,5 s, nem mais nem menos (para o suspense). A pausa entra no ponto mais quieto entre as
+    duas palavras, com a voz sumindo e voltando aos poucos; se ali não há silêncio (a voz
+    emendou as palavras), vai um aviso: a palavra de antes pode soar cortada.
+    cfg['silabas_por_segundo'] = 7.0: o ritmo vai para 7 sílabas por segundo de fala (sem
+    contar as pausas), no lugar das palavras por minuto (cfg['ppm']).
+    cfg['compressor'] = true: deixa o volume da voz parelho (comprimir_voz)."""
+    avisos = [] if avisos is None else avisos
     y = ler_audio(os.path.join(pasta, cfg['audio']))
     with open(os.path.join(pasta, cfg['alinhamento']), encoding='utf-8') as f:
         pal = palavras_do_alinhamento(sem_marcas(json.load(f)))
@@ -104,14 +173,19 @@ def preparar_narracao(pasta, cfg, narracoes, tmp):
     for i, alvo in sorted(pausas.items(), reverse=True):
         falta = alvo - (pal[i]['ini'] - pal[i - 1]['fim'])
         if falta > 0.005:
-            meio = (pal[i - 1]['fim'] + pal[i]['ini']) / 2
-            k = int(meio * SR)
-            y = np.concatenate([y[:k], np.zeros(int(falta * SR)), y[k:]])
+            k = ponto_mais_quieto(y, pal[i - 1]['fim'] - 0.02, pal[i]['ini'] + 0.02)
+            if nivel_db(y, k) > -30:
+                linha = inicios.index(i) + 1
+                avisos.append(f'a pausa antes da linha {linha} ("{pal[i]["texto"]}") cai no meio da fala: '
+                              f'a voz emendou "{pal[i - 1]["texto"]} {pal[i]["texto"]}" e a palavra de antes '
+                              'pode soar cortada; peça a pausa no texto da narração')
+            y = abrir_pausa(y, k, falta)
             for p in pal[i:]:
                 p['ini'], p['fim'] = p['ini'] + falta, p['fim'] + falta
-    fala = pal[-1]['fim'] - pal[0]['ini']
-    fator = min(max(fala / (len(pal) * 60 / cfg['ppm']), 0.85), 1.25)
+    fator = fator_do_ritmo(pal, cfg)
     y = mudar_ritmo(y, fator, tmp)
+    if cfg.get('compressor'):
+        y = comprimir_voz(y, cfg['compressor'], tmp)
     zero = max(pal[0]['ini'] / fator - 0.1, 0.0)
     y = y[int(zero * SR):]
     for p in pal:
@@ -1076,8 +1150,11 @@ def main():
             subprocess.run([sys.executable, '-I', os.path.join(AQUI, 'avatar_pecas.py'),
                             *pastas_das_pecas(m), pecas], check=True)
 
+        avisos_da_voz = []
         voz, pal, inicios, fator = preparar_narracao(pasta, m['narracao'],
-                                                     [x['narracao'] for x in linhas], tmp)
+                                                     [x['narracao'] for x in linhas], tmp, avisos_da_voz)
+        for av in avisos_da_voz:
+            print('aviso:', av)
         total = pal[-1]['fim'] + m.get('final', 1.2)
         tempos = planos([pal[i]['ini'] for i in inicios], total, qps=QPS)
         janelas = janelas_da_legenda(pal)

@@ -123,7 +123,7 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 
 | Ferramenta | Para quê | O que foi decidido |
 |---|---|---|
-| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026; 72.366 usados em 03/12/2026, no fim do dia. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
+| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026; 73.834 usados em 03/12/2026, no fim do dia, depois do teste do narrador expressivo. Custo, conferido no histórico da conta: 0,44 crédito por caractere do texto, nos modelos v3 e v2, e uns 11 créditos por segundo de gravação no Voice Changer [observado]. Com 3 vídeos de 25 min por semana (uns 13 por mês), o plano não dá para todos: a voz 3 lendo o texto gasta uns 12,5 mil créditos por vídeo, e o Voice Changer, uns 16 mil [conta]. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
 | OpenArt | imagens e vídeo | Evitar [usuário, 03/12/2026]. Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 03/12/2026: 562 créditos (plano Starter), depois do vídeo teste do gancho. |
 | ChatGPT | avatar e todas as imagens | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário], e as imagens dos vídeos, com os prompts de `roteiros/<vídeo>/imagens.md` [usuário, 03/12/2026], confirmado depois do teste das imagens por código ("Vou gerar pelo chat gpt"). Para o estilo sair igual, um projeto no ChatGPT com as instruções e as 4 imagens de referência do cérebro: `cerebro/chatgpt/LEIAME.md` [proposta]. A 4ª, com os lugares e as pessoas do fundo, entrou a pedido do usuário, para o ChatGPT não fugir do estilo [usuário, 03/12/2026]. |
 | Demucs | separar voz, música e efeitos | Endereço do modelo liberado na rede [usuário]. |
@@ -188,6 +188,8 @@ Detalhes em `producao/avatar.md`.
   do verde-limão do moletom, e olhos caídos. A cor pedida no prompt (#98BF8C)
   é escolha minha.
 - A voz do Kromo: a voz 3 [usuário, 03/12/2026]. Detalhes em `producao/voz.md`.
+  O usuário também quer narrar (parte 8); como fica a voz final ainda está
+  em aberto (parte 9).
 
 ## 7. Som
 
@@ -263,9 +265,9 @@ Detalhes em `producao/som.md`.
   leva vieram a cena 1A e as cenas 3 e 7 refeitas, como eu tinha proposto:
   agora a diretora tem o coque alto e os óculos na ponta do nariz, e o zumbi
   atrasado está com a cabeça virada só até a metade. [observado e medido] A
-  cena 5 veio com balões na grade, no lugar da faixa, e entrou no vídeo; a
-  faixa ficou guardada em `imagens/cena-05-faixa.png`. [observado; pôr os
-  balões no vídeo foi leitura minha do que o usuário mandou, sem texto]
+  cena 5 veio com balões na grade, no lugar da faixa, e **ficam os balões**
+  ("Ficam os balões") [usuário, 03/12/2026]; a faixa ficou guardada em
+  `imagens/cena-05-faixa.png`.
 - **Vídeo teste do gancho com as imagens do ChatGPT** (03/12/2026):
   `producao/testes/2026-12-03-gancho-chatgpt/`, 36,6 s, com a voz 3 e a câmera
   aprovada. A aluna recortada corre pelo corredor vazio e vira zumbi no
@@ -277,6 +279,42 @@ Detalhes em `producao/som.md`.
   inteiro na tela por 0,3 s, antes da corrida. No vídeo da primeira leva, o
   corte vinha com o zero pela metade. [observado nos quadros; a pausa é
   escolha minha]
+  Depois, o gancho foi montado de novo com a narração nova (a versão C, logo
+  abaixo), sem a pausa depois do "zero": agora tem 42,7 s e 24 cortes por
+  minuto (o Custki tem de 25 a 34), com a mesma câmera. [medido]
+- **O "zero" cortado foi consertado** ("O som do zero saiu cortado, arrume")
+  [usuário, 03/12/2026]. A pausa depois do "zero" caía dentro da vogal,
+  porque a voz emendava "zero" com "vira". Agora a frase sai de um fôlego
+  só, a caneta começa a escrever no "quem", e o `ferramentas/montar_teste.py`
+  abre toda pausa no ponto mais quieto entre as palavras, com entrada e
+  saída suaves, em todos os vídeos. [observado e medido]
+- **O narrador mais expressivo** ("Deixe o narrador mais expressivo" e
+  "Analise a narração do custki. Preciso da expressividade que aquele modelo
+  possui") [usuário, 03/12/2026]. A narração do Custki foi medida no vídeo
+  todo; dele, só os números. O que faz ela soar expressiva: 7 sílabas por
+  segundo, quase sem pausas, volume parelho, frases que caem no fim (só 4%
+  sobem), destaque pelo tom e não pelo grito, e pouca troca de voz nos
+  personagens (uns 4 semitons). A nossa variava o tom quase igual, mas
+  estava rápida demais (8,4 sílabas por segundo), com o volume desigual e
+  27% das frases subindo no fim. [medido] A receita nova da voz: ritmo de
+  7 sílabas por segundo e compressor no volume, no `montagem.json`
+  [proposta]. Das 3 versões novas, a C (modelo eleven_multilingual_v2, sem
+  as marcas de emoção) foi para o gancho: é a mais parecida com o Custki
+  nos números, mas ficou um pouco mais aguda e não sussurra nem grita
+  [minha escolha; quem decide é o ouvido do usuário]. Tudo em
+  `producao/testes/2026-12-03-narrador-expressivo/`, com a audição das 4
+  versões (`audicao-narrador.mp4`).
+- **O usuário quer narrar o vídeo 01** ("Quero fazer a narração desse vídeo
+  também. Crie um guia para me ajudar.") [usuário, 03/12/2026]. O guia de
+  narração: `producao/voz/guia-de-narracao.md` e a página para o celular,
+  com um cronômetro por bloco: https://claude.ai/artifact/LNaiRthGeSJYWbAkPFiZed
+  (privada; o usuário muda isso no menu Compartilhar da página). O texto do
+  guia sai do `roteiro.md` pelo `ferramentas/guia_narracao.py`. A gravação
+  que o usuário mandou, passada para a voz 3 pelo Voice Changer, manteve o
+  jeito de falar da gravação (o tempo de cada palavra, as palavras
+  esticadas, a frase caindo no fim) com o timbre da voz 3 [medido].
+  Proposta: gravar primeiro só o gancho e ouvir o mesmo trecho nos 3
+  caminhos da voz final (parte 9) [proposta].
 - **Teste de movimento** (o B' dos passos 6 e 7 do tutorial):
   `producao/testes/2026-12-03-movimento/`, o gancho com a voz 3, as curvas de
   animação e o desfoque de movimento, em três versões. O que ele mostrou está
@@ -299,11 +337,13 @@ Detalhes em `producao/som.md`.
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
 | Aprovar a parte 1 da narração do vídeo 01 (o humor já agradou) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
-| Deixar o gancho do vídeo 01 com 37 s ou encurtar para uns 30 s, como o do Custki (proposta: tirar as linhas 8 e 11) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` |
+| O tamanho do gancho do vídeo 01: com a voz nova, mais devagar, ele foi de 37 s para 42,7 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das 6 pausas) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-narrador-expressivo/LEIAME.md`, parte 5 |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
-| A voz 3 fala devagar: deixar em umas 230 palavras por minuto (o Custki fala 237) ou em 215 (proposta: 230) | usuário | `producao/voz.md` |
+| A receita da voz, medida no Custki: 7 sílabas por segundo (no nosso texto, umas 195 palavras por minuto), quase sem pausas, compressor no volume, frases caindo no fim e destaque pelo tom (proposta: sim) | usuário | `producao/voz.md` e `cerebro/regras.md`, parte 4 |
+| Qual versão do narrador fica: a de antes, a A, a B ou a C (minha escolha: C, que já está no gancho) | usuário, ouvindo `audicao-narrador.mp4` | `producao/testes/2026-12-03-narrador-expressivo/LEIAME.md` |
+| A voz final dos vídeos: a voz do usuário, a voz do usuário trocada para a voz 3 (Voice Changer) ou a voz 3 lendo o texto. Com 3 vídeos de 25 min por semana, o plano de hoje não dá para os dois últimos em todos os vídeos (dá para uns 8 e uns 10 por mês) | usuário | `producao/voz/guia-de-narracao.md`, parte 5 |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste) | usuário | `cerebro/LEIAME.md` |
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
@@ -394,3 +434,11 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   faixa. O gancho foi montado de novo com elas e medido, com uma pausa
   depois do "zero" para o zero ficar na tela; a biblioteca ganhou a prova em
   primeira pessoa, a professora e a festa com balões.
+- 03/12/2026: o "zero" cortado foi consertado. A narração do Custki foi
+  medida (só os números), e a voz ganhou uma receita nova, parecida com a
+  dele [proposta]: 7 sílabas por segundo, compressor, frases caindo no fim.
+  Das 3 versões novas do narrador, a C foi para o gancho [minha escolha], que
+  ficou com 42,7 s. Ficam os balões na cena 5 [usuário]. O usuário quer
+  narrar o vídeo 01 [usuário]: o guia de narração foi feito, em arquivo e
+  como página. A gravação do usuário passada para a voz 3 manteve o jeito de
+  falar da gravação. Gasto: 1.205 créditos da ElevenLabs.
