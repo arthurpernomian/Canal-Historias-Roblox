@@ -84,7 +84,8 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   base da história (o A' do método), que o usuário aprova; depois, a narração
   completa vai para o `roteiro.md` da mesma pasta. O `plano.md` da pasta diz
   como a narração é escrita e conferida (formato da tabela e medidas, feitas
-  com `ferramentas/roteiro_medir.py`).
+  com `ferramentas/roteiro_medir.py`). Os prompts das imagens do vídeo ficam
+  no `imagens.md` da mesma pasta.
 - `producao/avatar.md`: o avatar do canal (versão escolhida, ficha fixa,
   próximos passos e custos). As imagens oficiais, feitas pelo usuário no
   ChatGPT, estão em `producao/avatar/oficial/`; as peças limpas para a
@@ -94,6 +95,9 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   `producao/avatar/prompts-chatgpt.md`.
 - `producao/som.md`: o que já se sabe sobre música e efeitos sonoros e o que
   falta.
+- `producao/voz.md`: a voz do narrador: o que o usuário pediu, as vozes
+  testadas, com medidas e códigos, as outras formas de criar uma voz e os
+  custos. A audição e as amostras ficam em `producao/voz/`.
 - `producao/testes/`: os vídeos de teste (B'), um por pasta, com o
   `montagem.json` e um LEIAME com as medidas e o que o teste mostrou. Quem
   monta é o `ferramentas/montar_teste.py`.
@@ -106,6 +110,9 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
 
 - Serviços conectados: ElevenLabs (narração), OpenArt (imagens e vídeo) e
   OpenAI. Montagem: Python (moviepy, pydub) e ffmpeg.
+- Imagens: escreva o prompt completo e mande ao usuário, que gera as imagens.
+  Não gere imagens pela ElevenLabs e evite o OpenArt (pedido do usuário em
+  03/12/2026).
 - As chaves da ElevenLabs e da OpenAI são colocadas nas requisições
   automaticamente. Se um script exigir a variável da chave, use um valor
   qualquer, como `proxy-injected`.

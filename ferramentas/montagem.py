@@ -36,6 +36,23 @@ def palavras_do_alinhamento(alinhamento):
     return saida
 
 
+def sem_marcas(alinhamento):
+    """Tira do alinhamento as marcas de emoção do modelo eleven_v3, como "[whispers]", e o
+    espaço logo depois de cada uma. Os tempos das outras letras não mudam."""
+    car = alinhamento['characters']
+    manter, i = [], 0
+    while i < len(car):
+        if car[i] == '[' and ']' in car[i:]:
+            i += car[i:].index(']') + 1
+            if i < len(car) and car[i] == ' ':
+                i += 1
+            continue
+        manter.append(i)
+        i += 1
+    return {k: [alinhamento[k][j] for j in manter]
+            for k in ('characters', 'character_start_times_seconds', 'character_end_times_seconds')}
+
+
 def silencios(y, sr, limiar_db=-38.0, minimo=0.1, janela=0.04, passo=0.01):
     """Trechos (início, fim) em segundos em que o volume fica abaixo do limiar,
     medido em dB em relação à janela mais forte do áudio."""
@@ -62,13 +79,19 @@ def silencios(y, sr, limiar_db=-38.0, minimo=0.1, janela=0.04, passo=0.01):
     return saida
 
 
-def trechos_mantidos(silencios_, duracao, max_pausa):
+def trechos_mantidos(silencios_, duracao, max_pausa, excecoes=()):
     """Partes do áudio que ficam quando cada silêncio maior que max_pausa é encurtado
-    para max_pausa. Tira o meio do silêncio e deixa metade de cada lado."""
+    para max_pausa. Tira o meio do silêncio e deixa metade de cada lado.
+    `excecoes`: pares (instante, pausa); o silêncio que contém o instante pode ficar com
+    até `pausa` segundos (uma pausa de suspense, por exemplo)."""
     trechos, t = [], 0.0
     for a, b in silencios_:
-        if b - a > max_pausa:
-            metade = max_pausa / 2
+        limite = max_pausa
+        for instante, pausa in excecoes:
+            if a <= instante <= b:
+                limite = pausa
+        if b - a > limite:
+            metade = limite / 2
             trechos.append((t, a + metade))
             t = b - metade
     trechos.append((t, duracao))
@@ -105,6 +128,32 @@ def marcar_chaves(textos, chaves):
                 for j in range(i, i + n):
                     marca[j] = True
     return marca
+
+
+def palavras_entre_aspas(narracao):
+    """Trechos (primeira, última palavra) da linha que estão entre aspas, contando as palavras
+    como primeira_palavra_das_linhas conta (só as que têm letra ou algarismo)."""
+    tokens = [t for t in narracao.split() if _tem_letra(t)]
+    trechos, ini = [], None
+    for i, t in enumerate(tokens):
+        if ini is None and (t[0] in '“"' or t.startswith('—“')):
+            ini = i
+        if ini is not None and (t.rstrip('.,;:!?…')[-1:] in '”"' and (i > ini or t.count('"') != 1)):
+            trechos.append((ini, i))
+            ini = None
+    return trechos
+
+
+def primeira_palavra_com(textos, alvo, desde=0, ate=None):
+    """Índice da primeira palavra (a partir de `desde`, antes de `ate`) onde começa a
+    expressão `alvo`, comparando como na legenda. None se não achar."""
+    partes = [texto_da_legenda(p) for p in alvo.split()]
+    norm = [texto_da_legenda(t) for t in textos]
+    fim = len(norm) if ate is None else ate
+    for i in range(desde, fim - len(partes) + 1):
+        if norm[i:i + len(partes)] == partes:
+            return i
+    return None
 
 
 def janelas_da_legenda(palavras_, folga=0.4):
@@ -162,3 +211,24 @@ def envelope_da_musica(n, sr, paradas, desce=0.04, sobe=0.15, fim_some=1.0):
     if fim_some > 0:
         g = np.minimum(g, np.clip((n / sr - t) / fim_some, 0, 1))
     return g
+
+
+def hora_no_instante(de, ate, u):
+    """Minutos desde a meia-noite num relógio que anda de `de` até `ate` (hora, minuto),
+    com u de 0 a 1; acelera no começo e freia no fim."""
+    u = min(max(u, 0.0), 1.0)
+    suave = u * u * (3 - 2 * u)
+    a, b = de[0] * 60 + de[1], ate[0] * 60 + ate[1]
+    return a + (b - a) * suave
+
+
+def faixas_de_musica(trocas, fim):
+    """(nome, início, fim) de cada música, a partir das trocas (instante, nome) em ordem."""
+    return [(nome, t, trocas[i + 1][0] if i + 1 < len(trocas) else fim)
+            for i, (t, nome) in enumerate(trocas)]
+
+
+def tempo_rebobinado(t, a, dur, de):
+    """No efeito de rebobinar, que começa em `a` e dura `dur` segundos, o instante do vídeo
+    que aparece no instante t: anda para trás `de` segundos, um pouco antes de `a`."""
+    return max(a - 1e-3 - (t - a) / dur * de, 0.0)

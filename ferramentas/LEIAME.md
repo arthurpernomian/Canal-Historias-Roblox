@@ -162,11 +162,79 @@ python3 -I ferramentas/montar_teste.py producao/testes/PASTA [--pecas PASTA_DAS_
 - Um corte por linha do roteiro, um pouco antes da primeira palavra dela.
 - Legenda de uma palavra por vez; as palavras-chave ficam em vermelho.
 - "Música para N s" na coluna Som: a música some do fim da linha até N s
-  depois. Efeitos com som pronto: `chiado de alto-falante` (os outros aparecem
-  como aviso).
+  depois. Efeitos com som pronto, feitos pelo script: `chiado de alto-falante`,
+  `gemido de zumbi`, `rangido longo` e `rebobinar` (os outros aparecem como
+  aviso). O volume de cada um, em relação à voz, fica em `NIVEL_DOS_EFEITOS`.
 - Volume final de −14 LUFS. No fim, o script mostra as medidas para comparar
   com o C: palavras e cortes por minuto, música abaixo da voz e volume.
-- `--previa` salva só um quadro de cada corte em `PASTA/previa/`, em segundos.
+- `--previa` salva, em segundos, quadros de cada corte em `PASTA/previa/`:
+  `plano-NNa.jpg` (aos 60% do corte), `plano-NNb.jpg` (no fim) e
+  `plano-NNr.jpg` (no meio do rebobinar, quando tem).
 - Sem `--pecas`, as peças do Kromo são geradas com o `avatar_pecas.py`.
 
+### Opções do `montagem.json`
+
+O exemplo mais completo é `producao/testes/2026-12-03-gancho/montagem.json`.
+As linhas contam a partir de 1, na ordem do bloco do roteiro.
+
+**Narração** (`narracao`):
+
+- `max_pausa`: a pausa mais longa entre palavras, em segundos; `ppm`: o ritmo.
+- `pausas`: `{"linha": segundos}` fixa a pausa antes daquela linha (para uma
+  revelação ou um número da contagem não passar rápido demais).
+- Marcas de emoção do eleven_v3 no pedido, como `[excited]` ou `[whispers]`:
+  o script tira elas antes de conferir o texto e de fazer a legenda.
+
+**Vozes com filtro:** `"megafone": [linhas]` e `"alto-falante": [linhas]`.
+Só as palavras entre aspas dessas linhas ganham o som; o resto continua com a
+voz normal. O antigo `"voz_alto_falante"` (linhas contando de 0, linha
+inteira) ainda funciona.
+
+**Música:** uma só, com `"musica"`, ou várias, com `"musicas"`:
+`{"nome": {"arquivo", "url", "credito", "comeco", "tique_taque"}}`, mais
+`"musica_geral": {"abaixo_da_voz_db", "passa_altas_hz"}`. O item
+"música: NOME" na coluna Som troca a música a partir daquela linha (se a linha
+também tem "efeito: rebobinar", a música nova entra depois do rebobinar).
+`"tique_taque": true` põe um tique-taque por cima daquela música. `"final"`:
+segundos de imagem e música depois da última palavra.
+
+**Cada corte** (`planos`):
+
+- `fundo`, `zoom` [começo, fim] e `centro` [x, y], em frações da imagem.
+- `desfoque` (raio em pixels) e `escurecer` (de 0 a 1): para o fundo atrás de
+  um close do Kromo.
+- `"efeito": "lembranca"`: tom de foto antiga, com as bordas escuras.
+- `tremor`: segundos de tremor no começo do corte.
+- `"rebobinar": {"duracao", "de"}`: o corte começa com o vídeo voltando, com
+  cara de fita, por `duracao` segundos, mostrando `de` segundos de trás para
+  frente.
+- `camadas`: o que vai por cima do fundo. Qualquer camada aceita `quando`
+  (uma palavra ou frase da linha, ou segundos: a camada aparece nesse ponto) e
+  `atraso` (segundos a mais).
+
+**Tipos de camada:**
+
+| Tipo | O que faz | Campos |
+|---|---|---|
+| `peca` | uma peça do Kromo, com sombra no chão | `peca`, `x`, `base`, `altura`; `zumbi: true` pinta a pele do rosto de verde; `espelhar: true` vira a peça |
+| `tela` | um número ou o gabarito dentro do telão | `caixa` [x0, y0, x1, y1], `centro`, `numero` ou `gabarito: true`; `mascara_escura: true` desenha só na parte escura do telão, sem cobrir quem está na frente; `pulo: true` faz o número entrar com um pulo |
+| `carimbo` | um texto carimbado, torto | `texto`, `x`, `y`, `tamanho`, `angulo` |
+| `xis` | um X vermelho, desenhado em dois riscos | `x`, `y`, `tamanho` |
+| `relogio` | um relógio de parede | `cx`, `cy`, `raio`, `hora`, `minuto`; `ate` [h, m] e `duracao` fazem os ponteiros correrem; `aro`, `fundo` |
+| `titulo` | um título em cima da tela | `texto`, `y`, `tamanho` |
+| `ranking` | o ranking da sala (teste de 20 s) | ver `producao/testes/2026-12-03-teste-20s/montagem.json` |
+
 Testes: `python3 -I -m pytest -q ferramentas/test_montagem.py`.
+
+## 9. Audição de vozes
+
+O `audicao_vozes.py` monta um vídeo para comparar vozes: para cada voz, um
+cartão com o número, o nome e de onde ela vem, e a amostra tocando. As amostras
+ficam todas no mesmo volume (−16 LUFS), para a comparação ser justa.
+
+```
+python3 -I ferramentas/audicao_vozes.py producao/voz/audicao.json producao/voz/audicao-vozes.mp4
+```
+
+O formato da lista está no começo do script. A audição atual e a tabela das
+vozes estão em `producao/voz.md`.

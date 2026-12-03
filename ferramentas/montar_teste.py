@@ -6,7 +6,11 @@
 # - um corte por linha do roteiro, com o cenário, as peças do Kromo e as inserções;
 # - legenda de uma palavra por vez, com as palavras-chave em vermelho;
 # - música por baixo da voz, com as paradas da coluna Som ("música para N s": a música
-#   some do fim da linha até N s depois), e os efeitos da coluna Som que têm som pronto;
+#   some do fim da linha até N s depois); com várias músicas ("musicas" no json), a coluna
+#   Som troca de música ("música: cidade"); os efeitos da coluna Som que têm som pronto;
+# - fala de megafone ou de alto-falante só no trecho entre aspas das linhas pedidas;
+# - camadas que aparecem numa palavra da narração ("quando"), relógio que anda, número no
+#   telão, X vermelho, carimbo, Kromo zumbi, lembrança e rebobinar;
 # - volume final de -14 LUFS.
 # --previa salva só um quadro do meio de cada plano em PASTA/previa/, para conferir rápido.
 # Sem --pecas, as peças do Kromo são geradas com ferramentas/avatar_pecas.py.
@@ -27,10 +31,11 @@ from scipy import signal
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
-from montagem import (envelope_da_musica, janela_do_zoom, janelas_da_legenda,  # noqa: E402
-                      mapear, marcar_chaves, palavras_do_alinhamento, planos,
-                      primeira_palavra_das_linhas, silencios, texto_da_legenda,
-                      trechos_mantidos)
+from montagem import (envelope_da_musica, faixas_de_musica, hora_no_instante,  # noqa: E402
+                      janela_do_zoom, janelas_da_legenda, mapear, marcar_chaves,
+                      palavras_do_alinhamento, palavras_entre_aspas, planos,
+                      primeira_palavra_com, primeira_palavra_das_linhas, sem_marcas, silencios,
+                      tempo_rebobinado, texto_da_legenda, trechos_mantidos)
 from roteiro_medir import ler_linhas  # noqa: E402
 
 W, H, QPS, SR = 1920, 1080, 30, 48000
@@ -70,15 +75,27 @@ def mudar_ritmo(y, fator, tmp):
 
 
 def preparar_narracao(pasta, cfg, narracoes, tmp):
+    """cfg['pausas'] = {"14": 0.5}: antes da linha 14 (contando do 1), a pausa fica com
+    0,5 s, nem mais nem menos (para o suspense)."""
     y = ler_audio(os.path.join(pasta, cfg['audio']))
     with open(os.path.join(pasta, cfg['alinhamento']), encoding='utf-8') as f:
-        pal = palavras_do_alinhamento(json.load(f))
+        pal = palavras_do_alinhamento(sem_marcas(json.load(f)))
     inicios = primeira_palavra_das_linhas(narracoes, [p['texto'] for p in pal])
+    pausas = {inicios[int(k) - 1]: float(v) for k, v in cfg.get('pausas', {}).items()}
+    excecoes = [((pal[i - 1]['fim'] + pal[i]['ini']) / 2, v) for i, v in pausas.items()]
     trechos = trechos_mantidos(silencios(y, SR, cfg.get('limiar_db', -38.0)), len(y) / SR,
-                               cfg['max_pausa'])
+                               cfg['max_pausa'], excecoes)
     y = juntar(y, trechos)
     for p in pal:
         p['ini'], p['fim'] = mapear(p['ini'], trechos), mapear(p['fim'], trechos)
+    for i, alvo in sorted(pausas.items(), reverse=True):
+        falta = alvo - (pal[i]['ini'] - pal[i - 1]['fim'])
+        if falta > 0.005:
+            meio = (pal[i - 1]['fim'] + pal[i]['ini']) / 2
+            k = int(meio * SR)
+            y = np.concatenate([y[:k], np.zeros(int(falta * SR)), y[k:]])
+            for p in pal[i:]:
+                p['ini'], p['fim'] = p['ini'] + falta, p['fim'] + falta
     fala = pal[-1]['fim'] - pal[0]['ini']
     fator = min(max(fala / (len(pal) * 60 / cfg['ppm']), 0.85), 1.25)
     y = mudar_ritmo(y, fator, tmp)
@@ -99,17 +116,26 @@ def rms_db_na_fala(y, pal, janela=4096):
     return 20 * np.log10(np.median(r[fala]) + 1e-12)
 
 
-def voz_no_alto_falante(voz, a, b, cauda=0.35):
-    """Troca a voz entre a e b (segundos) pela mesma voz saindo de um alto-falante de
-    corredor: faixa de telefone, um pouco de distorção e eco."""
+FILTROS_DE_VOZ = {
+    # alto-falante de corredor: faixa de telefone, um pouco de distorção e eco
+    'alto-falante': {'faixa': (450, 3400), 'distorcao': 2.5, 'ecos': ((0.08, 0.35), (0.16, 0.2), (0.26, 0.1))},
+    # megafone na quadra: faixa mais estreita, mais distorção, eco do pátio
+    'megafone': {'faixa': (550, 3000), 'distorcao': 4.0, 'ecos': ((0.11, 0.3), (0.23, 0.12))},
+}
+
+
+def voz_no_alto_falante(voz, a, b, cauda=0.35, tipo='alto-falante'):
+    """Troca a voz entre a e b (segundos) pela mesma voz saindo de um alto-falante ou de um
+    megafone (FILTROS_DE_VOZ)."""
+    f = FILTROS_DE_VOZ[tipo]
     ia, ib = int(a * SR), int(b * SR)
     ic = min(int((b + cauda) * SR), len(voz))
     seco = np.zeros(ic - ia)
     seco[:ib - ia] = voz[ia:ib]
-    z = signal.sosfilt(signal.butter(4, [450, 3400], btype='bandpass', fs=SR, output='sos'), seco)
-    z = np.tanh(2.5 * z / (np.abs(z).max() + 1e-12))
+    z = signal.sosfilt(signal.butter(4, list(f['faixa']), btype='bandpass', fs=SR, output='sos'), seco)
+    z = np.tanh(f['distorcao'] * z / (np.abs(z).max() + 1e-12))
     eco = z.copy()
-    for atraso, ganho in ((0.08, 0.35), (0.16, 0.2), (0.26, 0.1)):
+    for atraso, ganho in f['ecos']:
         d = int(atraso * SR)
         eco[d:] += ganho * z[:-d]
     eco *= np.sqrt(np.mean(voz[ia:ib] ** 2)) / (np.sqrt(np.mean(eco[:ib - ia] ** 2)) + 1e-12)
@@ -147,11 +173,110 @@ def efeito_chiado_de_alto_falante(dur, rng):
     return chiado
 
 
-EFEITOS = {'chiado de alto-falante': efeito_chiado_de_alto_falante}
+def _ressonador(x, freq, largura):
+    """Filtro de uma ressonância (frequência e largura de banda em Hz)."""
+    r = math.exp(-math.pi * largura / SR)
+    th = 2 * math.pi * freq / SR
+    return signal.lfilter([1 - r], [1, -2 * r * math.cos(th), r * r], x)
+
+
+def efeito_gemido_de_zumbi(dur, rng):
+    """Um "uuuuhh" grave e arrastado: pulsos de voz que descem de tom, passando por
+    ressonâncias de vogal que vão de U para Ó, com um pouco de rouquidão e de ar."""
+    d = 1.5
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    f0 = 118 - 30 * (t / d) + 3 * np.sin(2 * np.pi * 5.2 * t) + rng.normal(0, 1.2, n).cumsum() / 400
+    fase = 2 * np.pi * np.cumsum(f0) / SR
+    fonte = (np.sin(fase) + 0.55 * np.sin(2 * fase) + 0.35 * np.sin(3 * fase) + 0.22 * np.sin(4 * fase)
+             + 0.15 * np.sin(5 * fase) + 0.1 * np.sin(6 * fase) + 0.3 * np.sin(fase / 2))
+    fonte += 0.25 * signal.sosfilt(signal.butter(2, 2500, fs=SR, output='sos'), rng.standard_normal(n))
+    meio = n // 2
+    saida = np.zeros(n)
+    for (fa, fb, larg, ganho) in ((330, 520, 90, 1.0), (780, 950, 110, 0.6), (2400, 2500, 160, 0.15)):
+        parte1 = _ressonador(fonte[:meio], fa, larg)
+        parte2 = _ressonador(fonte[meio:], fb, larg)
+        saida += ganho * np.concatenate([parte1, parte2])
+    env = np.minimum(t / 0.25, 1) * np.minimum((d - t) / 0.5, 1)
+    saida = saida * np.clip(env, 0, 1)
+    return saida / (np.abs(saida).max() + 1e-12) * 0.5
+
+
+def efeito_rangido_longo(dur, rng):
+    """Rangido de porta (ou de pescoço de zumbi): estalinhos em série, ora devagar, ora
+    rápido, cada um fazendo vibrar a madeira."""
+    d = max(min(dur, 3.0), 1.2)
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    taxa = 14 + 40 * np.sin(np.pi * t / d) ** 2 + 6 * np.sin(2 * np.pi * 1.3 * t)
+    fase = np.cumsum(taxa) / SR
+    pulsos = np.zeros(n)
+    marcas = np.nonzero(np.diff(np.floor(fase)) > 0)[0]
+    pulsos[marcas] = rng.uniform(0.5, 1.0, len(marcas))
+    saida = np.zeros(n)
+    for freq, larg, ganho in ((620, 60, 1.0), (1250, 90, 0.7), (2300, 140, 0.45), (3900, 220, 0.2)):
+        saida += ganho * _ressonador(pulsos, freq * rng.uniform(0.97, 1.03), larg)
+    env = np.minimum(t / 0.08, 1) * np.minimum((d - t) / 0.2, 1)
+    saida *= np.clip(env, 0, 1)
+    return saida / (np.abs(saida).max() + 1e-12) * 0.5
+
+
+def tique_taque(dur, intervalo=0.5):
+    """Tique-taque de relógio: um estalo agudo e um mais grave, alternados."""
+    n = int(dur * SR)
+    saida = np.zeros(n)
+    k = np.arange(int(0.03 * SR)) / SR
+    rng = np.random.default_rng(3)
+    for j, inicio in enumerate(np.arange(0, dur, intervalo)):
+        ruido = rng.standard_normal(len(k)) * np.exp(-k / 0.004)
+        faixa = (2500, 6000) if j % 2 == 0 else (1200, 3200)
+        e = signal.sosfilt(signal.butter(2, list(faixa), btype='bandpass', fs=SR, output='sos'), ruido)
+        i = int(inicio * SR)
+        saida[i:i + len(e)] += e[:n - i]
+    return saida / (np.abs(saida).max() + 1e-12) * 0.5
+
+
+EFEITOS = {'chiado de alto-falante': efeito_chiado_de_alto_falante,
+           'gemido de zumbi': efeito_gemido_de_zumbi,
+           'rangido longo': efeito_rangido_longo}
+# volume de cada efeito em relação à voz (dB); o chiado mantém o volume do primeiro teste
+NIVEL_DOS_EFEITOS = {'gemido de zumbi': -9, 'rangido longo': -12, 'tique-taque': -21, 'rebobinar': -9}
+
+
+def efeito_rebobinar(mistura, a, dur, de=4.0):
+    """Som de fita rebobinando: os `de` segundos antes de `a`, de trás para frente e
+    acelerados para caber em `dur` segundos (fica agudo), com um chiado de motor."""
+    ia = int(a * SR)
+    trecho = mistura[max(ia - int(de * SR), 0):ia][::-1]
+    n = int(dur * SR)
+    idx = np.linspace(0, len(trecho) - 1, n).astype(int)
+    rapido = trecho[idx]
+    rapido = signal.sosfilt(signal.butter(2, [250, 7000], btype='bandpass', fs=SR, output='sos'), rapido, axis=0)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(5)
+    motor = signal.sosfilt(signal.butter(2, [1800, 5000], btype='bandpass', fs=SR, output='sos'),
+                           rng.standard_normal(n)) * (0.6 + 0.4 * np.sin(2 * np.pi * 13 * t))
+    rapido = rapido / (np.abs(rapido).max() + 1e-12) + 0.35 * (motor / (np.abs(motor).max() + 1e-12))[:, None]
+    env = np.clip(np.minimum(t / 0.05, (dur - t) / 0.15), 0, 1)
+    return rapido * env[:, None]
 
 
 def itens_do_som(som):
     return [x.strip() for x in som.split(';') if x.strip()]
+
+
+def nivel_rms(x):
+    return np.sqrt(np.mean(np.asarray(x) ** 2)) + 1e-12
+
+
+def carregar_musica(pasta, cfg, n):
+    arq = os.path.join(pasta, cfg['arquivo'])
+    if not os.path.exists(arq):
+        subprocess.run(['curl', '-s', '--fail', '-o', arq, cfg['url']], check=True)
+    mus = ler_audio(arq, canais=2)[int(cfg.get('comeco', 0) * SR):]
+    if len(mus) < n:
+        mus = np.tile(mus, (n // len(mus) + 1, 1))
+    return mus[:n]
 
 
 def montar_som(pasta, m, linhas, voz, pal, inicios, tempos, total):
@@ -160,39 +285,79 @@ def montar_som(pasta, m, linhas, voz, pal, inicios, tempos, total):
     fim_da_linha = [pal[(inicios + [len(pal)])[i + 1] - 1]['fim'] for i in range(len(linhas))]
     for i in m.get('voz_alto_falante', []):
         voz = voz_no_alto_falante(voz, pal[inicios[i]]['ini'] - 0.03, fim_da_linha[i] + 0.03)
+    for tipo in ('megafone', 'alto-falante'):
+        for linha in m.get(tipo, []):
+            i = linha - 1
+            trechos = palavras_entre_aspas(linhas[i]['narracao']) or [(0, (inicios + [len(pal)])[i + 1] - inicios[i] - 1)]
+            for p0, p1 in trechos:
+                voz = voz_no_alto_falante(voz, pal[inicios[i] + p0]['ini'] - 0.03,
+                                          pal[inicios[i] + p1]['fim'] + 0.03, tipo=tipo)
+    nivel_voz = 10 ** (rms_db_na_fala(voz, pal) / 20)
 
-    efeitos, paradas, avisos, rng = np.zeros(n), [], [], np.random.default_rng(7)
+    def pos(e, nome):
+        return e / nivel_rms(e[np.abs(e) > 0.02 * np.abs(e).max()]) * nivel_voz * 10 ** (NIVEL_DOS_EFEITOS[nome] / 20)
+
+    musicas = m.get('musicas') or {'principal': m['musica']}
+    trocas, efeitos, paradas, avisos, rng = [], np.zeros(n), [], [], np.random.default_rng(7)
+    rebobinar = []
     for i, linha in enumerate(linhas):
         for item in itens_do_som(linha['som']):
             par = re.match(r'música para (\d+(?:[.,]\d+)?)\s*s', item)
             if par:
                 paradas.append((fim_da_linha[i], fim_da_linha[i] + float(par.group(1).replace(',', '.'))))
+            elif item.startswith('música:'):
+                nome = next((k for k in musicas if k in item), None)
+                if nome is None:
+                    avisos.append(f'música sem arquivo: {item}')
+                    continue
+                atraso = m['planos'][i].get('rebobinar', {}).get('duracao', 0) if any(
+                    'rebobinar' in x for x in itens_do_som(linha['som'])) else 0
+                trocas.append((0.0 if i == 0 else tempos[i][0] + atraso, nome))
             elif item.startswith('efeito:'):
                 nome = item.split(':', 1)[1].strip()
+                if nome == 'rebobinar':
+                    rebobinar.append((tempos[i][0], m['planos'][i].get('rebobinar', {}).get('duracao', 1.0)))
+                    continue
                 if nome not in EFEITOS:
                     avisos.append(f'efeito sem som pronto: {nome}')
                     continue
                 a = tempos[i][0]
                 e = EFEITOS[nome](fim_da_linha[i] + 0.2 - a, rng)
+                if nome in NIVEL_DOS_EFEITOS:
+                    e = pos(e, nome)
                 ia = int(a * SR)
                 efeitos[ia:ia + len(e)] += e[:n - ia]
+    if not trocas:
+        trocas = [(0.0, next(iter(musicas)))]
 
-    cfg = m['musica']
-    arq = os.path.join(pasta, cfg['arquivo'])
-    if not os.path.exists(arq):
-        subprocess.run(['curl', '-s', '--fail', '-o', arq, cfg['url']], check=True)
-    mus = ler_audio(arq, canais=2)
-    ini = int(cfg.get('comeco', 0) * SR)
-    mus = mus[ini:]
-    if len(mus) < n:
-        mus = np.tile(mus, (n // len(mus) + 1, 1))
-    mus = signal.sosfilt(signal.butter(2, cfg.get('passa_altas_hz', 180), btype='highpass', fs=SR,
-                                       output='sos'), mus[:n], axis=0)
-    ganho = rms_db_na_fala(voz, pal) - cfg['abaixo_da_voz_db'] - rms_db_na_fala(mus.mean(axis=1), pal)
-    mus *= 10 ** (ganho / 20)
+    geral = m.get('musica_geral', m.get('musica', {}))
+    mus = np.zeros((n, 2))
+    for nome, a, b in faixas_de_musica(sorted(trocas), total):
+        cfg = {**geral, **musicas[nome]}
+        ia, ib = int(a * SR), int(b * SR)
+        faixa = carregar_musica(pasta, cfg, ib - ia)
+        faixa = signal.sosfilt(signal.butter(2, cfg.get('passa_altas_hz', 180), btype='highpass', fs=SR,
+                                             output='sos'), faixa, axis=0)
+        ganho = 20 * np.log10(nivel_voz) - cfg.get('abaixo_da_voz_db', 15) - 20 * np.log10(nivel_rms(faixa.mean(axis=1)))
+        faixa *= 10 ** (ganho / 20)
+        env = np.ones(len(faixa))
+        nf_in, nf_out = int((0.3 if a > 0 else 0.0) * SR), int(0.05 * SR)
+        if nf_in:
+            env[:nf_in] = np.linspace(0, 1, nf_in)
+        if b < total:
+            env[-nf_out:] = np.minimum(env[-nf_out:], np.linspace(1, 0, nf_out))
+        mus[ia:ib] += faixa * env[:, None]
+        if cfg.get('tique_taque'):
+            tt = pos(tique_taque(b - a), 'tique-taque')
+            efeitos[ia:ia + len(tt)] += tt[:n - ia]
     mus *= envelope_da_musica(n, SR, paradas, fim_some=m.get('final', 1.2))[:, None]
     medido = rms_db_na_fala(voz, pal) - rms_db_na_fala(mus.mean(axis=1), pal)
     mistura = mus + (voz + efeitos)[:, None]
+    for a, dur in rebobinar:
+        e = efeito_rebobinar(mistura, a, dur)
+        e = e / nivel_rms(e) * nivel_voz * 10 ** (NIVEL_DOS_EFEITOS['rebobinar'] / 20)
+        ia = int(a * SR)
+        mistura[ia:ia + len(e)] += e[:n - ia]
     return mistura, paradas, avisos, medido
 
 
@@ -240,6 +405,26 @@ def montar_cartao(fundo, c):
     return base
 
 
+PELE_ZUMBI = np.array([150, 196, 122])  # verde-claro acinzentado, como os zumbis dos cenários
+
+
+def zumbificar(peca, faixa=(0.27, 0.64)):
+    """Kromo zumbi (provisório, até existir a versão oficial): pinta de verde a pele do rosto.
+    Só mexe na faixa do rosto do busto, para não pintar o curativo do capuz, que também é
+    cor de pele."""
+    a = np.asarray(peca).astype(float)
+    hsv = np.asarray(peca.convert('RGB').convert('HSV')).astype(float)
+    h = a.shape[0]
+    ys = np.arange(h)[:, None] / h
+    pele = ((hsv[..., 0] >= 5) & (hsv[..., 0] <= 33) & (hsv[..., 1] >= 50) & (hsv[..., 2] >= 50)
+            & (ys >= faixa[0]) & (ys <= faixa[1]))
+    peso = np.asarray(Image.fromarray((pele * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))) / 255.0
+    luz = hsv[..., 2:3] / 229.0
+    verde = np.clip(PELE_ZUMBI * luz, 0, 255)
+    a[..., :3] = a[..., :3] * (1 - peso[..., None]) + verde * peso[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
 def colar_peca(tela, fundo, pecas, c):
     peca = Image.open(os.path.join(pecas, c['peca'] + '.png')).convert('RGBA')
     alfa = np.asarray(peca)[:, :, 3]
@@ -247,6 +432,10 @@ def colar_peca(tela, fundo, pecas, c):
     peca = peca.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
     alt = c['altura'] * TELA[1]
     peca = peca.resize((round(peca.width * alt / peca.height), round(alt)), Image.LANCZOS)
+    if c.get('zumbi'):
+        peca = zumbificar(peca)
+    if c.get('espelhar'):
+        peca = peca.transpose(Image.FLIP_LEFT_RIGHT)
     if 'tom' in c:
         a = np.asarray(peca).astype(float)
         a[:, :, :3] *= np.array(c['tom'])
@@ -291,9 +480,11 @@ def desenhar_ranking(tela, c):
     tela.alpha_composite(painel, (round(c['x'] * TELA[0]), round(c['y'] * Ht)))
 
 
-def desenhar_titulo(tela, c):
-    f = fonte(c.get('tamanho', 0.09) * TELA[1])
-    x, y = TELA[0] / 2, c.get('y', 0.12) * TELA[1]
+def desenhar_titulo(tela, c, tl=1.0):
+    if tl < 0:
+        return
+    f = fonte(c.get('tamanho', 0.09) * TELA[1] * (_pulo(tl) if c.get('pulo', 'quando' in c) else 1))
+    x, y = c.get('x', 0.5) * TELA[0], c.get('y', 0.12) * TELA[1]
     borda = max(4, round(f.size * 0.1))
     sombra = Image.new('RGBA', TELA, (0, 0, 0, 0))
     ImageDraw.Draw(sombra).text((x + borda, y + borda), c['texto'], font=f, fill=(0, 0, 0, 160),
@@ -303,14 +494,18 @@ def desenhar_titulo(tela, c):
                               anchor='mm', stroke_width=borda, stroke_fill='black')
 
 
-def desenhar_relogio(tela, c):
-    """Pinta por cima do mostrador de um relógio da imagem, com os ponteiros na hora pedida."""
-    k = 4
+def desenhar_relogio(tela, c, tl=1.0):
+    """Pinta por cima do mostrador de um relógio da imagem, com os ponteiros na hora pedida.
+    Com "ate", os ponteiros correm até essa hora em "duracao" segundos (a partir de "quando").
+    Com "aro", desenha o relógio inteiro, com borda (para quando a imagem não tem relógio)."""
+    k = 2
     r = c['raio'] * TELA[1] * k
-    lado = int(2 * r) + 8
+    lado = int(2 * r * (1.25 if c.get('aro') else 1)) + 8
     o = lado / 2
     img = Image.new('RGBA', (lado, lado), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    if c.get('aro'):
+        d.ellipse((o - r * 1.18, o - r * 1.18, o + r * 1.18, o + r * 1.18), fill=(40, 44, 52, 255))
     d.ellipse((o - r, o - r, o + r, o + r), fill=tuple(c.get('fundo', (214, 217, 228))) + (255,))
     tinta = tuple(c.get('tinta', (30, 34, 40))) + (255,)
 
@@ -322,31 +517,181 @@ def desenhar_relogio(tela, c):
 
     for i in range(12):
         traco(i * 30, 0.70, 0.86, 0.07)
-    hora, minuto = c['hora'] % 12, c['minuto']
+    if 'ate' in c:
+        total = hora_no_instante((c['hora'], c['minuto']), tuple(c['ate']), tl / c.get('duracao', 0.5))
+    else:
+        total = c['hora'] * 60 + c['minuto']
+    hora, minuto = (total // 60) % 12, total % 60
     traco((hora + minuto / 60) * 30, -0.12, 0.50, 0.11)
     traco(minuto * 6, -0.12, 0.76, 0.075)
     d.ellipse((o - r * 0.1, o - r * 0.1, o + r * 0.1, o + r * 0.1), fill=tinta)
     # um pouco desfocado, como o resto da imagem
-    img = img.resize((lado // k, lado // k), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.7))
+    img = img.resize((lado // k, lado // k), Image.BILINEAR).filter(ImageFilter.GaussianBlur(0.7))
     tela.alpha_composite(img, (round(c['cx'] * TELA[0] - img.width / 2),
                                round(c['cy'] * TELA[1] - img.height / 2)))
 
 
+def _caixa(c):
+    x0, y0, x1, y1 = c['caixa']
+    return round(x0 * TELA[0]), round(y0 * TELA[1]), round(x1 * TELA[0]), round(y1 * TELA[1])
+
+
+def _pulo(tl, de=1.3, dur=0.15):
+    """Escala de um "pulo" na tela: começa maior e assenta em 1."""
+    return 1 + (de - 1) * max(0.0, 1 - tl / dur)
+
+
+def mascara_do_telao(fundo, caixa, limiar=50):
+    """Onde o telão aparece de verdade dentro da caixa: a maior área escura. Assim o que
+    passa no telão fica atrás de quem está na frente dele (a diretora, o megafone)."""
+    from scipy import ndimage
+    x0, y0, x1, y1 = caixa
+    cinza = np.asarray(fundo.convert('L').crop(caixa)).astype(int)
+    rotulos, n = ndimage.label(cinza < limiar)
+    if n == 0:
+        return None
+    maior = 1 + int(np.argmax(ndimage.sum(cinza < limiar, rotulos, range(1, n + 1))))
+    m = ndimage.binary_closing(rotulos == maior, iterations=3)
+    return Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
+
+
+def desenhar_tela(tela, c, tl=1.0, fundo=None):
+    """O que aparece no telão: um número grande ou uma folha de gabarito. "centro" põe o
+    conteúdo no meio da parte que aparece; "mascara_escura" pinta só sobre o telão escuro."""
+    x0, y0, x1, y1 = _caixa(c)
+    w, h = x1 - x0, y1 - y0
+    cx, cy = c.get('centro', ((x0 + x1) / 2 / TELA[0], (y0 + y1) / 2 / TELA[1]))
+    mx, my = cx * TELA[0] - x0, cy * TELA[1] - y0
+    img = Image.new('RGBA', (w, h), tuple(c.get('fundo', (18, 20, 26))) + (255,))
+    d = ImageDraw.Draw(img)
+    if 'numero' in c:
+        f = fonte(h * c.get('altura_do_numero', 0.78) * _pulo(tl))
+        brilho = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(brilho).text((mx, my), c['numero'], font=f, fill=VERMELHO + (255,), anchor='mm')
+        img.alpha_composite(brilho.filter(ImageFilter.GaussianBlur(h * 0.05)))
+        img.alpha_composite(brilho.filter(ImageFilter.GaussianBlur(h * 0.015)))
+        d.text((mx, my), c['numero'], font=f, fill='white', anchor='mm')
+    elif c.get('gabarito'):
+        fw, fh = round(h * 0.82 * 0.75), round(h * 0.82)
+        folha = Image.new('RGBA', (fw, fh), (250, 250, 246, 255))
+        fd = ImageDraw.Draw(folha)
+        fd.text((fw / 2, fh * 0.09), 'GABARITO', font=fonte(fh * 0.075), fill=(30, 34, 40), anchor='mm')
+        r = fh * 0.028
+        letras = 'ABCD'
+        rng = np.random.default_rng(11)
+        for i in range(10):
+            y = fh * (0.2 + i * 0.075)
+            fd.text((fw * 0.16, y), f'{i + 1}', font=fonte(fh * 0.04), fill=(60, 64, 70), anchor='mm')
+            marcada = rng.integers(0, 4)
+            for j, letra in enumerate(letras):
+                x = fw * (0.32 + j * 0.16)
+                fd.ellipse((x - r, y - r, x + r, y + r), outline=(60, 64, 70), width=max(2, round(r * 0.18)),
+                           fill=(30, 34, 40) if j == marcada else None)
+        img.alpha_composite(folha, (round(mx - fw / 2), round(my - fh / 2)))
+    if c.get('mascara_escura') and fundo is not None:
+        if '_mascara' not in c:
+            c['_mascara'] = mascara_do_telao(fundo, (x0, y0, x1, y1))
+        if c['_mascara'] is not None:
+            img.putalpha(c['_mascara'])
+    tela.alpha_composite(img, (x0, y0))
+
+
+def desenhar_carimbo(tela, c, tl=1.0):
+    """Carimbo vermelho torto, que bate na tela."""
+    f = fonte(c.get('tamanho', 0.12) * TELA[1] * _pulo(tl, 1.6, 0.12))
+    texto = c['texto']
+    l, t, r, b = f.getbbox(texto)
+    pad = f.size * 0.25
+    img = Image.new('RGBA', (round(r - l + 2 * pad), round(b - t + 2 * pad)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((4, 4, img.width - 5, img.height - 5), radius=round(pad * 0.6),
+                        outline=VERMELHO + (255,), width=max(4, round(f.size * 0.09)))
+    d.text((img.width / 2, img.height / 2), texto, font=f, fill=VERMELHO + (255,), anchor='mm')
+    img = img.rotate(c.get('angulo', 12), resample=Image.BICUBIC, expand=True)
+    tela.alpha_composite(img, (round(c['x'] * TELA[0] - img.width / 2), round(c['y'] * TELA[1] - img.height / 2)))
+
+
+def desenhar_xis(tela, c, tl=1.0):
+    """X vermelho riscado em dois traços, com contorno branco."""
+    lado = c.get('tamanho', 0.6) * TELA[1]
+    cx, cy = c['x'] * TELA[0], c['y'] * TELA[1]
+    larg = round(lado * 0.13)
+    img = Image.new('RGBA', TELA, (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    tracos = [((cx - lado / 2, cy - lado / 2), (cx + lado / 2, cy + lado / 2)),
+              ((cx + lado / 2, cy - lado / 2), (cx - lado / 2, cy + lado / 2))]
+    for j, ((ax, ay), (bx, by)) in enumerate(tracos):
+        u = min(max((tl - j * 0.12) / 0.12, 0.0), 1.0)
+        if u <= 0:
+            continue
+        ponta = (ax + (bx - ax) * u, ay + (by - ay) * u)
+        d.line(((ax, ay), ponta), fill=(255, 255, 255, 255), width=larg + round(lado * 0.05))
+    for j, ((ax, ay), (bx, by)) in enumerate(tracos):
+        u = min(max((tl - j * 0.12) / 0.12, 0.0), 1.0)
+        if u <= 0:
+            continue
+        ponta = (ax + (bx - ax) * u, ay + (by - ay) * u)
+        d.line(((ax, ay), ponta), fill=VERMELHO + (255,), width=larg)
+    tela.alpha_composite(img)
+
+
+_VINHETA = {}
+
+
+def efeito_lembranca(img):
+    """Cara de lembrança: quase sem cor, tom de foto antiga e bordas escuras."""
+    rgb = np.asarray(img.convert('RGB')).astype(np.float32)
+    cinza = rgb.mean(axis=2, keepdims=True)
+    rgb = 0.3 * rgb + 0.7 * cinza * np.array([1.12, 0.97, 0.78], np.float32)
+    h, w = rgb.shape[:2]
+    if (h, w) not in _VINHETA:
+        yy, xx = np.mgrid[0:h, 0:w]
+        dist = ((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2
+        _VINHETA[(h, w)] = np.clip(1.12 - 0.5 * dist, 0.3, 1).astype(np.float32)[..., None]
+    rgb *= _VINHETA[(h, w)]
+    return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
+
+
+ANIMADAS = {'xis', 'carimbo'}
+
+
+def eh_animada(c):
+    return c['tipo'] in ANIMADAS or 'quando' in c or (c['tipo'] == 'relogio' and 'ate' in c) or c.get('pulo')
+
+
+def desenhar_camada(tela, fundo, pecas, c, tl=1.0):
+    if c['tipo'] == 'peca':
+        colar_peca(tela, fundo, pecas, c)
+    elif c['tipo'] == 'ranking':
+        desenhar_ranking(tela, c)
+    elif c['tipo'] == 'titulo':
+        desenhar_titulo(tela, c, tl)
+    elif c['tipo'] == 'relogio':
+        desenhar_relogio(tela, c, tl)
+    elif c['tipo'] == 'tela':
+        desenhar_tela(tela, c, tl, fundo)
+    elif c['tipo'] == 'carimbo':
+        desenhar_carimbo(tela, c, tl)
+    elif c['tipo'] == 'xis':
+        desenhar_xis(tela, c, tl)
+    else:
+        raise ValueError(f"camada desconhecida: {c['tipo']}")
+
+
 def montar_plano(pasta, pecas, pl):
+    """A parte parada do plano (cenário e camadas fixas). As camadas animadas são desenhadas
+    a cada quadro, por cima disto."""
     fundo = carregar_fundo(pasta, pl['fundo'])
+    if pl.get('desfoque'):
+        fundo = fundo.filter(ImageFilter.GaussianBlur(pl['desfoque']))
+    if pl.get('escurecer'):
+        fundo = Image.eval(fundo.convert('RGB'), lambda v: int(v * (1 - pl['escurecer']))).convert('RGBA')
     tela = montar_cartao(fundo, pl['cartao']) if 'cartao' in pl else fundo.copy()
     for c in pl.get('camadas', []):
-        if c['tipo'] == 'peca':
-            colar_peca(tela, fundo, pecas, c)
-        elif c['tipo'] == 'ranking':
-            desenhar_ranking(tela, c)
-        elif c['tipo'] == 'titulo':
-            desenhar_titulo(tela, c)
-        elif c['tipo'] == 'relogio':
-            desenhar_relogio(tela, c)
-        else:
-            raise ValueError(f"camada desconhecida: {c['tipo']}")
-    return tela.convert('RGB')
+        if not eh_animada(c):
+            desenhar_camada(tela, fundo, pecas, c)
+    return {'parada': tela.convert('RGB'), 'fundo': fundo,
+            'animadas': [c for c in pl.get('camadas', []) if eh_animada(c)]}
 
 
 def faixas_da_legenda(pal, cfg):
@@ -366,19 +711,97 @@ def faixas_da_legenda(pal, cfg):
     return faixas, y0
 
 
-def quadro(t, stills, m, tempos, janelas, faixas, y0):
-    k = next(i for i, (a, b) in enumerate(tempos) if t < b or i == len(tempos) - 1)
-    pl, (a, b) = m['planos'][k], tempos[k]
-    z0, z1 = pl.get('zoom', (1.0, 1.0))
-    cx, cy = pl.get('centro', (0.5, 0.5))
-    u = min(max((t - a) / (b - a), 0.0), 1.0)
-    img = stills[k].resize((W, H), Image.BICUBIC,
-                           box=janela_do_zoom(TELA[0], TELA[1], z0 + (z1 - z0) * u, cx, cy))
-    for (ini, fim), faixa in zip(janelas, faixas):
-        if ini <= t < fim:
-            img.paste(faixa, (0, y0), faixa)
-            break
-    return img
+def vhs(img, semente):
+    """Cara de fita rebobinando: cores separadas, linhas, faixas tremidas e o símbolo ◀◀."""
+    a = np.asarray(img).astype(np.int16)
+    rng = np.random.default_rng(semente)
+    sa = a.copy()
+    sa[:, :, 0] = np.roll(a[:, :, 0], 9, axis=1)
+    sa[:, :, 2] = np.roll(a[:, :, 2], -9, axis=1)
+    for _ in range(5):
+        y = rng.integers(0, a.shape[0] - 40)
+        alt = rng.integers(8, 40)
+        sa[y:y + alt] = np.roll(sa[y:y + alt], rng.integers(-60, 60), axis=1)
+    sa[::3] = (sa[::3] * 0.78).astype(np.int16)
+    sa = sa * 0.9 + rng.normal(0, 10, sa.shape)
+    out = Image.fromarray(np.clip(sa, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(out)
+    x, y, lado = W * 0.05, H * 0.08, H * 0.07
+    for k in range(2):
+        x0 = x + k * lado * 0.85
+        d.polygon([(x0, y + lado / 2), (x0 + lado * 0.85, y), (x0 + lado * 0.85, y + lado)], fill='white',
+                  outline='black')
+    return out
+
+
+class Video:
+    """Desenha o quadro de cada instante: plano, zoom, camadas animadas, rebobinar e legenda."""
+
+    def __init__(self, m, tempos, stills, pecas, inicios_camadas, janelas, faixas, y0):
+        self.m, self.tempos, self.stills, self.pecas = m, tempos, stills, pecas
+        self.inicios_camadas, self.janelas, self.faixas, self.y0 = inicios_camadas, janelas, faixas, y0
+
+    def imagem(self, t):
+        tempos = self.tempos
+        k = next(i for i, (a, b) in enumerate(tempos) if t < b or i == len(tempos) - 1)
+        pl, (a, b) = self.m['planos'][k], tempos[k]
+        rb = pl.get('rebobinar')
+        if rb and t - a < rb.get('duracao', 1.0):
+            antes = self.imagem(tempo_rebobinado(t, a, rb.get('duracao', 1.0), rb.get('de', 6.0)))
+            return vhs(antes, int(t * QPS))
+        st = self.stills[k]
+        if st['animadas']:
+            tela = st['parada'].convert('RGBA')
+            for c, inicio in zip(st['animadas'], self.inicios_camadas[k]):
+                tl = t - inicio
+                if tl < 0 and c['tipo'] not in ('relogio',):
+                    continue
+                desenhar_camada(tela, st['fundo'], self.pecas, c, tl)
+            base = tela.convert('RGB')
+        else:
+            base = st['parada']
+        a_zoom = a + (rb.get('duracao', 1.0) if rb else 0)
+        z0, z1 = pl.get('zoom', (1.0, 1.0))
+        cx, cy = pl.get('centro', (0.5, 0.5))
+        u = min(max((t - a_zoom) / max(b - a_zoom, 1e-6), 0.0), 1.0)
+        img = base.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], z0 + (z1 - z0) * u, cx, cy))
+        if pl.get('efeito') == 'lembranca':
+            img = efeito_lembranca(img)
+        tremor = pl.get('tremor')
+        if tremor and t - a < tremor:
+            rng = np.random.default_rng(int(t * QPS))
+            forca = 1 - (t - a) / tremor
+            img = img.transform((W, H), Image.AFFINE, (1, 0, rng.uniform(-14, 14) * forca, 0, 1,
+                                                      rng.uniform(-10, 10) * forca), Image.BICUBIC)
+        return img
+
+    def quadro(self, t):
+        img = self.imagem(t)
+        for (ini, fim), faixa in zip(self.janelas, self.faixas):
+            if ini <= t < fim:
+                img.paste(faixa, (0, self.y0), faixa)
+                break
+        return img
+
+
+def inicios_das_camadas(m, stills, tempos, pal, inicios):
+    """Instante em que cada camada animada começa: o começo do plano, um número de segundos
+    depois dele ("quando": 0.5) ou a palavra da linha ("quando": "não tem")."""
+    saida = []
+    limites = inicios + [len(pal)]
+    for k, st in enumerate(stills):
+        lista = []
+        for c in st['animadas']:
+            q = c.get('quando', 0.0)
+            if isinstance(q, str):
+                i = primeira_palavra_com([p['texto'] for p in pal], q, desde=limites[k], ate=limites[k + 1])
+                if i is None:
+                    raise SystemExit(f'plano {k + 1}: não achei "{q}" na linha')
+                lista.append(pal[i]['ini'] + c.get('atraso', 0.0))
+            else:
+                lista.append(tempos[k][0] + float(q) + c.get('atraso', 0.0))
+        saida.append(lista)
+    return saida
 
 
 # ---------- tudo junto ----------
@@ -411,12 +834,16 @@ def main():
         janelas = janelas_da_legenda(pal)
         faixas, y0 = faixas_da_legenda(pal, m.get('legenda', {}))
         stills = [montar_plano(pasta, pecas, pl) for pl in m['planos']]
+        video = Video(m, tempos, stills, pecas, inicios_das_camadas(m, stills, tempos, pal, inicios),
+                      janelas, faixas, y0)
 
         if a.previa:
             os.makedirs(os.path.join(pasta, 'previa'), exist_ok=True)
             for k, (ini, fim) in enumerate(tempos):
-                quadro((ini + fim) / 2, stills, m, tempos, janelas, faixas, y0).save(
-                    os.path.join(pasta, 'previa', f'plano-{k + 1:02d}.jpg'), quality=88)
+                extra = [('r', ini + 0.5 * m['planos'][k]['rebobinar'].get('duracao', 1.0))] \
+                    if 'rebobinar' in m['planos'][k] else []
+                for nome, t in [('a', ini + 0.6 * (fim - ini)), ('b', fim - 0.04)] + extra:
+                    video.quadro(t).save(os.path.join(pasta, 'previa', f'plano-{k + 1:02d}{nome}.jpg'), quality=85)
             print('prévia em', os.path.join(pasta, 'previa'))
             return
 
@@ -432,7 +859,7 @@ def main():
                                '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                                '-shortest', '-movflags', '+faststart', saida], stdin=subprocess.PIPE)
         for i in range(int(math.ceil(total * QPS))):
-            ff.stdin.write(quadro(i / QPS, stills, m, tempos, janelas, faixas, y0).tobytes())
+            ff.stdin.write(video.quadro(i / QPS).tobytes())
         ff.stdin.close()
         if ff.wait() != 0:
             raise SystemExit('o ffmpeg falhou')

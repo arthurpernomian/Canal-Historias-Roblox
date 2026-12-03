@@ -2,10 +2,11 @@
 import numpy as np
 import pytest
 
-from montagem import (envelope_da_musica, janela_do_zoom, janelas_da_legenda, mapear,
-                      marcar_chaves, palavras_do_alinhamento, planos,
-                      primeira_palavra_das_linhas, silencios, texto_da_legenda,
-                      trechos_mantidos)
+from montagem import (envelope_da_musica, faixas_de_musica, hora_no_instante, janela_do_zoom,
+                      janelas_da_legenda, mapear, marcar_chaves, palavras_do_alinhamento,
+                      palavras_entre_aspas, planos, primeira_palavra_com,
+                      primeira_palavra_das_linhas, sem_marcas, silencios, tempo_rebobinado,
+                      texto_da_legenda, trechos_mantidos)
 
 
 def _alinhamento(texto, dur=0.1):
@@ -89,3 +90,53 @@ def test_envelope_da_musica():
     assert g[250] == pytest.approx(0.0)
     assert g[450] == pytest.approx(1.0)
     assert g[999] < 0.05
+
+
+def test_sem_marcas_tira_as_marcas_de_emocao_da_voz():
+    s = sem_marcas(_alinhamento('[x] Oi [yy] tu'))
+    assert ''.join(s['characters']) == 'Oi tu'
+    assert s['character_start_times_seconds'][0] == pytest.approx(0.4)
+    assert s['character_start_times_seconds'][3] == pytest.approx(1.2)
+    assert len(s['character_end_times_seconds']) == 5
+    assert ''.join(sem_marcas(_alinhamento('Oi [x]'))['characters']) == 'Oi '
+
+
+def test_trechos_mantidos_com_pausa_maior_numa_excecao():
+    t = trechos_mantidos([(1.0, 2.0), (3.0, 4.0)], duracao=5.0, max_pausa=0.2, excecoes=[(3.5, 0.6)])
+    assert t == pytest.approx([(0.0, 1.1), (1.9, 3.3), (3.7, 5.0)])
+
+
+def test_palavras_entre_aspas():
+    assert palavras_entre_aspas('A diretora pegou o megafone: “Alguém espalhou um gabarito falso '
+                                'nesta escola.”') == [(5, 11)]
+    assert palavras_entre_aspas('“Dez.”') == [(0, 0)]
+    assert palavras_entre_aspas('Ele disse "oi" e "tchau, tu".') == [(2, 2), (4, 5)]
+    assert palavras_entre_aspas('sem aspas aqui') == []
+
+
+def test_hora_no_instante_anda_devagar_nas_pontas():
+    assert hora_no_instante((9, 0), (10, 15), 0.0) == pytest.approx(540)
+    assert hora_no_instante((9, 0), (10, 15), 0.5) == pytest.approx(577.5)
+    assert hora_no_instante((9, 0), (10, 15), 1.0) == pytest.approx(615)
+    assert hora_no_instante((9, 0), (10, 15), 0.1) < 540 + 0.1 * 75
+
+
+def test_faixas_de_musica():
+    assert faixas_de_musica([(0.0, 'tensa'), (30.2, 'cidade')], fim=40.0) == [
+        ('tensa', 0.0, 30.2), ('cidade', 30.2, 40.0)]
+
+
+def test_tempo_rebobinado_volta_no_tempo():
+    assert tempo_rebobinado(10.0, a=10.0, dur=1.0, de=6.0) == pytest.approx(10.0, abs=0.01)
+    assert tempo_rebobinado(10.5, a=10.0, dur=1.0, de=6.0) == pytest.approx(7.0, abs=0.01)
+    assert tempo_rebobinado(11.0, a=10.0, dur=1.0, de=6.0) == pytest.approx(4.0, abs=0.01)
+    assert tempo_rebobinado(10.9, a=1.0, dur=10.0, de=6.0) == 0.0
+    assert tempo_rebobinado(10.0, a=10.0, dur=1.0, de=6.0) < 10.0
+
+
+def test_primeira_palavra_com():
+    t = ['ou', 'não', 'tem', 'festa', 'pra', 'ninguém.”', 'não', 'tem']
+    assert primeira_palavra_com(t, 'não tem') == 1
+    assert primeira_palavra_com(t, 'NÃO TEM', desde=2) == 6
+    assert primeira_palavra_com(t, 'festa', desde=0, ate=3) is None
+    assert primeira_palavra_com(['voltar', 'pra', 'segunda-feira.'], 'segunda-feira') == 2

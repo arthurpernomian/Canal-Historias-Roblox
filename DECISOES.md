@@ -78,14 +78,20 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 - **Ambiente da nuvem:** perguntar antes de salvar qualquer mudança. [usuário]
 - **Nada pode se perder ao mudar de sessão:** tudo o que for definido fica
   salvo no repositório, a começar por este arquivo. [usuário]
+- **Imagens: eu escrevo o prompt completo e mando; o usuário gera.** Nada de
+  gerar imagens pela ElevenLabs, e evitar o OpenArt ("Para a criação de imagens
+  gere o prompt completo e mande para mim. Não gere imagens pelo eleven labs e
+  evite usar a open art"). [usuário, 03/12/2026] Os prompts de cada vídeo ficam
+  em `roteiros/<vídeo>/imagens.md`; os do avatar, em
+  `producao/avatar/prompts-chatgpt.md`.
 
 ## 4. Ferramentas e créditos
 
 | Ferramenta | Para quê | O que foi decidido |
 |---|---|---|
-| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça por volta de 11/12. A voz "Cicero", da biblioteca, foi adicionada à conta para o vídeo teste [minha escolha; provisória]. |
-| OpenArt | imagens e vídeo | Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 03/12/2026: 664 créditos (plano Starter), depois do vídeo teste. |
-| ChatGPT | avatar | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário]. |
+| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça por volta de 11/12; 71.573 usados em 03/12/2026. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]; ela ainda ocupa uma vaga de voz na conta. Voz provisória: a "Criada 1", feita para o canal no Voice Design, com o modelo eleven_v3 [minha escolha; o usuário escolhe na audição]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
+| OpenArt | imagens e vídeo | Evitar [usuário, 03/12/2026]. Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 03/12/2026: 562 créditos (plano Starter), depois do vídeo teste do gancho. |
+| ChatGPT | avatar | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário]. Os prompts das cenas (`roteiros/<vídeo>/imagens.md`) também foram escritos para o ChatGPT, mas servem em outro gerador [minha escolha]. |
 | Demucs | separar voz, música e efeitos | Endereço do modelo liberado na rede [usuário]. |
 | Python e ffmpeg | medições e montagem | Scripts em `ferramentas/` (como usar: `ferramentas/LEIAME.md`) [minha escolha]. |
 | OpenAI (API) | — | Sem créditos em 03/12/2026 [observado]: não dá para usar até o usuário pôr saldo. |
@@ -136,7 +142,11 @@ Detalhes em `producao/avatar.md`.
   `ferramentas/avatar_pecas.py`.
 - O avatar é o narrador e o protagonista de todas as histórias. [proposta; no
   vídeo 01 já é assim, e a história foi aprovada]
-- Falta: a versão para thumbnail e a versão zumbi (o vídeo 01 precisa dela).
+- Falta: a versão para thumbnail (pedido 5) e a versão zumbi (pedido 6, escrito
+  em 03/12/2026; o vídeo 01 precisa dela). Pela história aprovada, o Kromo
+  zumbi tem pele verde-acinzentada, diferente do verde-limão do moletom, e
+  olhos caídos. A cor exata da pele (#98BF8C) é escolha minha.
+- A voz do Kromo: ver `producao/voz.md`.
 
 ## 7. Som
 
@@ -148,7 +158,10 @@ Detalhes em `producao/som.md`.
   efeitos por minuto, com o som do que a narração diz.
 - Música e efeitos com licença, nada tirado dos canais de referência.
   [usuário: "não copiar"]
-- De onde vem a música: em aberto.
+- De onde vem a música: em aberto. Nos testes, uso músicas de Kevin MacLeod
+  (incompetech.com, licença CC BY 4.0): "Monkeys Spinning Monkeys" para a
+  cidade e "The Snow Queen" para os momentos tensos [minha escolha;
+  provisórias].
 
 ## 8. Vídeo 01: "Nesta CIDADE, quem tira ZERO vira ZUMBI"
 
@@ -178,19 +191,33 @@ Detalhes em `producao/som.md`.
   `producao/testes/2026-12-03-teste-20s/`, do "Ah, eu sou o Kromo" até "até a
   merendeira". Voz, música e imagens provisórias. O que ele mostrou está no
   LEIAME da pasta. [observado]
+- **O humor da parte 1 agradou** ("Eu gostei do humor"). [usuário, 03/12/2026]
+  A parte 1 inteira ainda espera a aprovação.
+- **Vídeo teste do gancho** (o B', a pedido do usuário em 03/12/2026, para ver
+  se o começo prende e gera curiosidade):
+  `producao/testes/2026-12-03-gancho/`, 36,6 s, do "Nesta cidade, quem tira
+  zero vira zumbi" até "voltar pra segunda-feira". Voz, música e imagens
+  provisórias. A análise do começo e a comparação com o Custki estão no LEIAME
+  da pasta.
+- **Imagens do vídeo 01:** os prompts estão em
+  `roteiros/01-zero-vira-zumbi/imagens.md` (por enquanto, só os do gancho).
+  Eles seguem a história aprovada; onde as imagens do teste eram diferentes
+  (a diretora, a pele dos zumbis), vale a história.
 
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
-| Aprovar o tom e o formato da narração do vídeo 01 (parte 1) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
+| Aprovar a parte 1 da narração do vídeo 01 (o humor já agradou) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
+| Deixar o gancho do vídeo 01 com 37 s ou encurtar para uns 30 s, como o do Custki (proposta: tirar as linhas 8 e 11) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
-| Voz do narrador: 3 opções na ElevenLabs (gasta créditos) | usuário escolhe | `producao/avatar.md` |
+| Voz do narrador: escolher pelo número na audição de 11 vozes | usuário | `producao/voz.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
-| De onde vêm as imagens dos vídeos longos: uma imagem nova por corte no OpenArt custaria uns 5.750 créditos por vídeo | usuário | `producao/testes/2026-12-03-teste-20s/LEIAME.md` |
-| Versão zumbi e versão para thumbnail do avatar | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
+| Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` |
+| Gerar as 10 cenas do gancho do vídeo 01 | usuário gera | `roteiros/01-zero-vira-zumbi/imagens.md` |
+| Versão zumbi e versão para thumbnail do avatar (pedidos 6 e 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
 | Quando começar as séries, e com quais personagens | usuário | — |
 
 ## 10. Registro
@@ -220,3 +247,8 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 02/12/2026: história do vídeo 01 aprovada. O avatar se chama Kromo.
 - 03/12/2026: vídeo teste de 20 s (B') feito, com voz, música e imagens
   provisórias. Ideias de nome do canal propostas, esperando o usuário.
+- 03/12/2026: o usuário gostou do humor da parte 1. A voz Cicero saiu; o
+  usuário pediu uma voz humana, expressiva e jovem (audição de 11 vozes feita;
+  provisória: a Criada 1). Imagens só por prompt, que o usuário gera: nada de
+  imagens pela ElevenLabs, e evitar o OpenArt. Vídeo teste do gancho feito, e
+  prompts das cenas do gancho e do Kromo zumbi escritos.

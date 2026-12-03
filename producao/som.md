@@ -127,6 +127,25 @@ As paradas servem para três coisas [deduzido]:
    - gerar na ElevenLabs (gasta créditos, que hoje estão reservados para a
      narração).
 
+## O que os testes usaram (03/12/2026) [provisório]
+
+Tudo isto é provisório: a origem da música e dos efeitos é o usuário que
+decide.
+
+- **Música:** duas faixas de Kevin MacLeod (incompetech.com), licença CC BY 4.0
+  (se for publicada, o crédito vai na descrição). "Monkeys Spinning Monkeys"
+  para a cidade e as piadas; "The Snow Queen" para os momentos tensos, porque
+  está em tom menor e quase não tem percussão [medido]. Os graves das duas
+  foram tirados (180 Hz), como no Custki.
+- **Troca de música:** no gancho do vídeo 01, a tensa toca até o rebobinar, e
+  a da cidade entra logo depois, como pede o roteiro.
+- **Parada antes da revelação:** a música para por 2 s e fica só um
+  tique-taque, na pausa antes do "fui eu".
+- **Efeitos feitos pelo script** (`ferramentas/montar_teste.py`): chiado de
+  alto-falante, gemido de zumbi, rangido longo, tique-taque e rebobinar. A voz
+  de megafone e a de alto-falante também são filtros do script.
+- Detalhes e medidas: o LEIAME de cada pasta em `producao/testes/`.
+
 ## O que ainda falta
 
 - **O clima e os instrumentos, de ouvido.** Eu meço volume, tom e formato, mas

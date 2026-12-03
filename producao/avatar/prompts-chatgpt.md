@@ -2,7 +2,8 @@
 
 O usuário escolheu a versão A em 02/12/2026, com curativo no olho do capuz,
 e gerou o avatar no ChatGPT no mesmo dia. Os pedidos 1 a 4 estão feitos, e as
-imagens estão em `producao/avatar/oficial/`. Falta o pedido 5 (thumbnail).
+imagens estão em `producao/avatar/oficial/`. Faltam o pedido 5 (thumbnail) e o
+pedido 6 (a versão zumbi, que o vídeo 01 precisa; acrescentado em 03/12/2026).
 
 - **Referência visual:** nos próximos pedidos, anexe a folha de 4 vistas feita
   no ChatGPT, `producao/avatar/oficial/folha-4-vistas.png`. A primeira
@@ -96,3 +97,45 @@ Troque `[POSE]` por uma de cada vez:
 ```
 Agora um close do mesmo personagem, da cintura para cima, com a câmera um pouco abaixo, expressão exagerada de choque (olhos bem arregalados e boca bem aberta) e as mãos no rosto. Cores ainda mais vivas e luz de contorno forte, para uma thumbnail do YouTube. Fundo transparente. Formato quadrado.
 ```
+
+## 6. Versão zumbi (vídeo 01)
+
+No vídeo 01, o Kromo vira zumbi a partir dos 7 minutos e já aparece assim no
+gancho. Pela história aprovada, o zumbi tem pele verde-acinzentada, diferente
+do verde-limão do moletom, olhos caídos e anda com os braços para a frente. O
+resto do personagem não muda. A cor da pele (#98BF8C) e as olheiras são escolha
+minha; a mesma pele vai nos alunos zumbis das cenas
+(`roteiros/01-zero-vira-zumbi/imagens.md`).
+
+Faça numa conversa nova, com a folha de 4 vistas anexada
+(`producao/avatar/oficial/folha-4-vistas.png`). São 3 imagens: primeiro o corpo
+inteiro, que vira a referência do Kromo zumbi para as cenas, e depois as duas
+grades de expressões.
+
+### 6a. Kromo zumbi de corpo inteiro
+
+```
+Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesma roupa, mesmo cabelo e mesmo estilo.
+
+Agora ele virou zumbi. Mude só isto:
+- A pele do rosto e das mãos fica verde-acinzentada clara, cor de sálvia (#98BF8C), bem diferente do verde-limão do moletom.
+- Olheiras verde-escuras leves e pálpebras um pouco caídas, de sono.
+
+Todo o resto continua igual: o moletom verde-limão (#A5D22B) inteiro, o capuz de zumbi, o cabelo preto, a calça, os tênis e o rosto 2D simples de desenho (olhos pretos ovais, sobrancelhas pretas grossas). Continua fofo e engraçado, nada assustador: sem sangue e sem feridas.
+
+Crie ele de corpo inteiro, de frente e levemente virado de lado (três quartos), andando devagar como zumbi, com os dois braços esticados para a frente e um sorriso bobo. Fundo transparente. Formato vertical. Sem texto, sem logotipo, sem marca-d'água.
+```
+
+### 6b. Expressões do Kromo zumbi (2 pedidos, 4 expressões em cada)
+
+```
+Agora faça 4 expressões do Kromo zumbi numa grade 2x2, cada uma da cintura para cima, de frente, com espaço entre elas e fundo transparente. Muda só o rosto 2D (olhos, sobrancelhas e boca); a pele verde-acinzentada, as olheiras, o capuz, as cores e a roupa continuam iguais. Expressões: envergonhado, com as bochechas coradas e um sorriso sem graça; pensativo e culpado, com os olhos virados para o lado; assustado, com os dentes cerrados; feliz.
+```
+
+Depois, repita o mesmo pedido trocando a lista de expressões:
+
+- com cara de bobo, a boca aberta e um fio de baba; surpreso; triste; bravo.
+
+No gancho do vídeo 01 entram o envergonhado, o feliz, o pensativo e o
+assustado. Mais poses do zumbi (andando com os braços para a frente, comendo
+brócolis) entram aqui quando as outras partes do roteiro forem escritas.

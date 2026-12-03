@@ -1,0 +1,63 @@
+{
+  "frase": "Nesta cidade, quem tira zero vira zumbi: verde, lento e louco por brócolis! E ela não fazia ideia de que quem espalhou aquele gabarito pra escola inteira... fui eu.",
+  "vozes": [
+    {
+      "arquivo": "amostras/01-criada-1.mp3",
+      "nome": "Criada 1 (a do vídeo do gancho)",
+      "origem": "criada para o canal (Voice Design da ElevenLabs)",
+      "frase": "Nesta cidade, quem tira zero vira zumbi: verde, lento e louco por brócolis! E ela não fazia ideia de que quem espalhou aquele gabarito pra escola inteira... fui eu. Calma: pra isso fazer sentido, eu preciso voltar pra segunda-feira."
+    },
+    {
+      "arquivo": "amostras/02-criada-2.mp3",
+      "nome": "Criada 2",
+      "origem": "criada para o canal (Voice Design da ElevenLabs)",
+      "frase": "Nesta cidade, quem tira zero vira zumbi: verde, lento e louco por brócolis! E ela não fazia ideia de que quem espalhou aquele gabarito pra escola inteira... fui eu. Calma: pra isso fazer sentido, eu preciso voltar pra segunda-feira."
+    },
+    {
+      "arquivo": "amostras/03-criada-3.mp3",
+      "nome": "Criada 3",
+      "origem": "criada para o canal (Voice Design da ElevenLabs)",
+      "frase": "Nesta cidade, quem tira zero vira zumbi: verde, lento e louco por brócolis! E ela não fazia ideia de que quem espalhou aquele gabarito pra escola inteira... fui eu. Calma: pra isso fazer sentido, eu preciso voltar pra segunda-feira."
+    },
+    {
+      "arquivo": "amostras/04-zozo.mp3",
+      "nome": "Zozo",
+      "origem": "brasileira, da biblioteca da ElevenLabs"
+    },
+    {
+      "arquivo": "amostras/05-matheus.mp3",
+      "nome": "Matheus",
+      "origem": "brasileira, da biblioteca da ElevenLabs"
+    },
+    {
+      "arquivo": "amostras/06-gabriel.mp3",
+      "nome": "Gabriel",
+      "origem": "brasileira, da biblioteca da ElevenLabs"
+    },
+    {
+      "arquivo": "amostras/07-will.mp3",
+      "nome": "Will",
+      "origem": "brasileira, da biblioteca da ElevenLabs"
+    },
+    {
+      "arquivo": "amostras/08-zel.mp3",
+      "nome": "Zel",
+      "origem": "brasileira, da biblioteca da ElevenLabs"
+    },
+    {
+      "arquivo": "amostras/09-nikolas.mp3",
+      "nome": "Nikolas",
+      "origem": "brasileira, da biblioteca da ElevenLabs"
+    },
+    {
+      "arquivo": "amostras/10-sheldon.mp3",
+      "nome": "Sheldon",
+      "origem": "americana, da biblioteca da ElevenLabs, falando português"
+    },
+    {
+      "arquivo": "amostras/11-drew.mp3",
+      "nome": "Drew",
+      "origem": "americana, da biblioteca da ElevenLabs, falando português"
+    }
+  ]
+}
