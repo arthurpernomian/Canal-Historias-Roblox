@@ -111,7 +111,7 @@ agora tem 17 linhas).
 | Kromo zumbi | corpo inteiro e 8 expressões (pedido 6 do avatar) | 5, 14 e 15 | em `producao/avatar/oficial/`: `pose-zumbi-andando.png` e as 2 folhas `expressoes-zumbi-*.png` |
 | 11 | A cidade vista de cima (primeiro minuto) | linha 1 de "O mundo em piadas" | `imagens/cena-11.png` (terceira leva) |
 | 12 | A escola debaixo da nuvem preta (primeiro minuto) | linha 2 de "O mundo em piadas" | `imagens/cena-12.png` (terceira leva) |
-| 13 | As mães com o saco de brócolis (primeiro minuto) | linhas 3 e 4 de "O mundo em piadas" (a 4 é a mãe da frente, de perto) | `imagens/cena-13.png` (terceira leva): as mães vieram com a pele amarela; a proposta é refazer (veja a cena 13, mais abaixo) |
+| 13 | As mães com o saco de brócolis (primeiro minuto) | linhas 3 e 4 de "O mundo em piadas" (a 4 é a mãe da frente, de perto) | `imagens/cena-13.png`: refeita pelo usuário (03/12/2026), com a pele das mães variada e as crianças saindo; a primeira versão tinha a pele amarela (veja a cena 13, mais abaixo) |
 | ~~1~~ | ~~O meteoro em forma de zero~~ | saiu do gancho em 03/12/2026 | o usuário não gostou |
 | ~~4~~ | ~~O zumbi e o brócolis~~ | trocada pela 4B, com a aluna | — |
 
@@ -443,6 +443,12 @@ refazer na mesma conversa do ChatGPT, anexe a imagem da cena 8 (a Duda) e mande:
 ```
 Refaça igual, mudando só duas coisas. 1) A pele das mães: tons de pele de gente de verdade, variados, do bege-rosado ao marrom-escuro, e nenhuma pele amarela; a mãe da frente com a pele bege-rosada, igual à da menina da imagem anexada. 2) No fundo, as crianças saem pela porta da escola, de mochila, e vêm andando na direção do portão, de frente para a câmera. Mantenha todo o resto: a fila, os sacos de brócolis, a mãe da frente desconfiada no terço direito, a escola e as cores.
 ```
+
+**Refeita (03/12/2026):** o usuário refez a cena no ChatGPT, e ela está no
+`imagens/cena-13.png`. As mães agora têm a pele de tons variados, do
+bege-rosado ao marrom (de #FDB891 a #AF6744, como as outras pessoas do vídeo),
+e as crianças do fundo saem da escola, na direção do portão. Continua no
+estilo: saturação de 0,53 e nenhum texto. [medido e observado]
 
 Na montagem, a linha 3 mostra a fila inteira, com a câmera andando para a
 direita, e a linha 4 chega perto da mãe da frente (zoom de 2,0 a 2,1).
