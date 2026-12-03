@@ -5,8 +5,10 @@ e mande para mim. Não gere imagens pelo eleven labs e evite usar a open art".
 Então: eu escrevo os prompts, o usuário gera as imagens e manda de volta no chat,
 e eu monto o vídeo com elas.
 
-Situação: **as imagens do gancho (0:00 a 0:37) foram geradas pelo usuário no
-ChatGPT em 03/12/2026, menos a cena 1A.** Elas estão em
+Situação: **as imagens do gancho (0:00 a 0:37) foram todas geradas pelo
+usuário no ChatGPT em 03/12/2026.** Vieram em duas levas: na primeira, todas
+menos a cena 1A; na segunda (um zip com 12 imagens), a cena 1A, as cenas 3 e 7
+refeitas e a cena 5 com balões no lugar da faixa. Elas estão em
 `roteiros/01-zero-vira-zumbi/imagens/`, cada uma com o nome da cena, e já
 estão no teste do gancho (`producao/testes/2026-12-03-gancho-chatgpt/`), onde
 está a conferência de cada uma. Os prompts das outras partes entram aqui
@@ -45,7 +47,7 @@ Roblox" por "no visual de um jogo de blocos".
 O que eu acrescento na edição (não precisa estar na imagem): a legenda, o
 zero vermelho na prova (escrito aos poucos, como a caneta escreve), a corrida
 e a transformação da aluna, o gabarito com o carimbo FALSO e os números 10, 9
-e 8 no telão, o nome da festa e o X vermelho na faixa, os ponteiros do relógio correndo, o tom de
+e 8 no telão, o nome da festa e o X vermelho por cima, os ponteiros do relógio correndo, o tom de
 foto antiga da lembrança, o efeito de rebobinar e o título SEGUNDA-FEIRA.
 
 ## Como os personagens e o meteoro são
@@ -86,15 +88,15 @@ agora tem 17 linhas).
 
 | Cena | Imagem | Linhas do gancho | Gerada no ChatGPT (03/12/2026) |
 |---|---|---|---|
-| 1A | A prova com zero, em primeira pessoa (nova) | 1 | **falta gerar** |
+| 1A | A prova com zero, em primeira pessoa (nova) | 1 | `imagens/cena-1a.png` (segunda leva) |
 | 1B | O corredor vazio (nova) | 2 (a aluna corre por cima) | `imagens/cena-1b.png` |
 | Folha da aluna | A aluna em 4 desenhos, com fundo transparente (nova) | 2 e 3 | `imagens/folha-aluna.png` |
 | 4B | O refeitório vazio, com o brócolis (nova) | 3 (a aluna zumbi anda por cima) | `imagens/cena-4b.png` |
 | 2 | A quadra dos zumbis e a diretora | 4 e 5 (desfocada, atrás do Kromo) | `imagens/cena-02.png` |
-| 3 | A diretora e o telão | 6, 10, 13 e 16 | `imagens/cena-03.png`; a diretora saiu sem o coque e com os óculos nos olhos (o usuário decide se aceita ou refaz) |
-| 5 | A faixa da festa | 7 | `imagens/cena-05.png` |
+| 3 | A diretora e o telão | 6, 10, 13 e 16 | `imagens/cena-03.png`, refeita na segunda leva: agora com o coque alto e os óculos na ponta do nariz |
+| 5 | A festa (era a faixa) | 7 | `imagens/cena-05.png`: na segunda leva veio com balões na grade, sem a faixa; a faixa da primeira leva ficou em `imagens/cena-05-faixa.png` |
 | 6 | A multidão virando a cabeça | 8, 14 e 15 (desfocada, atrás do Kromo) | `imagens/cena-06.png` |
-| 7 | O zumbi atrasado e o relógio | 9 | `imagens/cena-07.png`; o zumbi atrasado saiu de frente (refazer é opcional) |
+| 7 | O zumbi atrasado e o relógio | 9 | `imagens/cena-07.png`, refeita na segunda leva: o zumbi do meio, de costas, com a cabeça virada só até a metade |
 | 8 | A Duda e o Kromo zumbi | 11 | `imagens/cena-08.png` |
 | 9 | A lembrança: a Duda ensinando | 12 | `imagens/cena-09.png` |
 | 10 | A rua na segunda-feira | 17 | `imagens/cena-10.png` |
@@ -134,6 +136,13 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeç
 Na edição: o plano entra com o tranco de câmera ("soco"); na palavra "zero",
 a caneta escreve um zero vermelho enorme no quadrado (0,35 s), com som de
 caneta riscando; a câmera aproxima um pouco, devagar, até o corte.
+
+**Como saiu (03/12/2026, segunda leva):** como o prompt pedia, com o quadrado
+da nota vazio e nenhuma letra na folha (só rabiscos). A professora saiu
+nítida, e não desfocada; não atrapalha, porque a folha domina a imagem. Na
+montagem, o zero entra no meio do quadrado (`"nota"`: x 0,634, y 0,526,
+tamanho 0,23), um pouco maior que ele, e uma pausa de 0,5 s antes da linha 2
+deixa o zero pronto na tela por uns 0,3 s antes do corte.
 
 ## Cena 1B. O corredor vazio (nova)
 
@@ -231,12 +240,14 @@ Use a imagem anexada como referência da diretora, do palco e do telão. Plano m
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
 
-**Como saiu (03/12/2026):** a diretora saiu com o cabelo grisalho todo
-cacheado, sem o coque, e com óculos vermelhos nos olhos; nas cenas 2 e 6, de
-longe, ela tem o coque. Se o usuário quiser corrigir, na mesma conversa:
-"Refaça igual, mas com o cabelo grisalho preso num coque alto e óculos pequenos
-na ponta do nariz". O telão saiu cinza 55, mais claro que o das imagens
-antigas: na montagem, a inserção `tela` usa `"limiar": 65`.
+**Como saiu (03/12/2026):** na primeira leva, a diretora saiu com o cabelo
+grisalho todo cacheado, sem o coque, e com óculos vermelhos nos olhos. O
+usuário refez a cena ("Refaça igual, mas com o cabelo grisalho preso num coque
+alto e óculos pequenos na ponta do nariz"), e na segunda leva ela veio como a
+história manda: coque alto preso com contas douradas e óculos pequenos na ponta
+do nariz; o resto da imagem ficou igual. O telão saiu cinza 55, mais claro que
+o das imagens antigas: na montagem, a inserção `tela` usa `"limiar": 65`. As
+cores estão um pouco fracas (0,38): `"saturacao": 1.15`.
 
 ## Cena 4 (antiga, trocada pela 4B). O zumbi e o brócolis
 
@@ -290,10 +301,13 @@ A mesma quadra e os mesmos alunos zumbis da imagem anexada. Na frente, a multid�
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
 
-**Como saiu (03/12/2026):** o relógio saiu certo, sem números, mas o zumbi
-atrasado saiu de frente, como os outros. Refazer é opcional, na mesma
-conversa: "Refaça igual, mas com o aluno zumbi do meio de costas para a câmera
-e a cabeça virada só até a metade".
+**Como saiu (03/12/2026):** o relógio saiu certo, sem números. Na primeira
+leva, o zumbi atrasado já estava de costas, mas com a cabeça virada toda para
+a câmera, e parecia de frente, como os outros. O usuário refez a cena ("Refaça
+igual, mas com o aluno zumbi do meio de costas para a câmera e a cabeça virada
+só até a metade"), e na segunda leva a cabeça dele está virada só até a
+metade. Na montagem, a câmera abre um pouco mais (zoom de 1,35 a 1,40) para
+mostrar o relógio e ele no mesmo plano.
 
 ## Cena 8. A Duda e o Kromo zumbi
 

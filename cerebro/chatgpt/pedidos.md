@@ -13,12 +13,11 @@ transparente, e mande no chat do Claude **com o nome indicado** (o
 
 ## Ordem sugerida
 
-1. A cena 1A do vídeo 01 (`roteiros/01-zero-vira-zumbi/imagens.md`). As
-   cenas 1B e 4B, a folha da aluna e o Kromo zumbi (pedido 6 de
-   `producao/avatar/prompts-chatgpt.md`) ficaram prontos em 03/12/2026.
-2. Os pedidos A1 a A4, abaixo.
-4. A versão para thumbnail (pedido 5 de `producao/avatar/prompts-chatgpt.md`).
-5. O pedido B, quando aparecer o primeiro vídeo de terror, mistério,
+1. Os pedidos A1 a A4, abaixo. As imagens do gancho do vídeo 01 (as cenas,
+   a folha da aluna e o Kromo zumbi, pedido 6 de
+   `producao/avatar/prompts-chatgpt.md`) ficaram todas prontas em 03/12/2026.
+2. A versão para thumbnail (pedido 5 de `producao/avatar/prompts-chatgpt.md`).
+3. O pedido B, quando aparecer o primeiro vídeo de terror, mistério,
    curiosidade ou espaço.
 
 ## A. As 14 expressões novas do Kromo

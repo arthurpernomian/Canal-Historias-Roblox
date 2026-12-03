@@ -256,19 +256,27 @@ Detalhes em `producao/som.md`.
   refeitos com o cérebro: a linha do tema `escola` e o bloco de estilo
   inteiro; a faixa da festa sai sem texto (o nome entra na edição) [minha
   escolha]. No mesmo dia, o usuário gerou no ChatGPT todas as imagens do
-  gancho, menos a cena 1A, e o Kromo zumbi. Estão em
+  gancho e o Kromo zumbi, em duas levas. Estão em
   `roteiros/01-zero-vira-zumbi/imagens/`, com o nome da cena. Nenhuma tem
-  texto, e todas estão no estilo; 4 dos 10 cenários saíram com as cores um
-  pouco fracas (saturação de 0,35 a 0,39), e a edição corrige. Dois desvios: a
-  diretora da cena 3 saiu sem o coque e com os óculos nos olhos, e o zumbi
-  atrasado da cena 7 saiu de frente. [observado e medido]
+  texto, e todas estão no estilo; 4 dos 11 cenários saíram com as cores um
+  pouco fracas (saturação de 0,35 a 0,39), e a edição corrige. Na segunda
+  leva vieram a cena 1A e as cenas 3 e 7 refeitas, como eu tinha proposto:
+  agora a diretora tem o coque alto e os óculos na ponta do nariz, e o zumbi
+  atrasado está com a cabeça virada só até a metade. [observado e medido] A
+  cena 5 veio com balões na grade, no lugar da faixa, e entrou no vídeo; a
+  faixa ficou guardada em `imagens/cena-05-faixa.png`. [observado; pôr os
+  balões no vídeo foi leitura minha do que o usuário mandou, sem texto]
 - **Vídeo teste do gancho com as imagens do ChatGPT** (03/12/2026):
   `producao/testes/2026-12-03-gancho-chatgpt/`, 36,6 s, com a voz 3 e a câmera
   aprovada. A aluna recortada corre pelo corredor vazio e vira zumbi no
   caminho. Mediu como o Custki "Cidade": soco de 2,9% (ele tem 3,0%), deriva
-  de 1,94% por segundo (2,19%) e saturação média de 0,44 (0,43). O primeiro
-  teste, com as imagens do OpenArt, tinha medido 0,27. O plano 1 é
-  provisório até chegar a cena 1A. [medido]
+  de 1,94% por segundo (2,19%) e saturação média de 0,46 (0,43). O primeiro
+  teste, com as imagens do OpenArt, tinha medido 0,27. [medido] Com a
+  segunda leva, o plano 1 virou a prova com zero em primeira pessoa: a caneta
+  escreve o zero no quadrado, e uma pausa de 0,5 s depois do "zero" deixa ele
+  inteiro na tela por 0,3 s, antes da corrida. No vídeo da primeira leva, o
+  corte vinha com o zero pela metade. [observado nos quadros; a pausa é
+  escolha minha]
 - **Teste de movimento** (o B' dos passos 6 e 7 do tutorial):
   `producao/testes/2026-12-03-movimento/`, o gancho com a voz 3, as curvas de
   animação e o desfoque de movimento, em três versões. O que ele mostrou está
@@ -300,8 +308,6 @@ Detalhes em `producao/som.md`.
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada | usuário | `cerebro/biblioteca/estilo.md`, parte 1 |
-| Gerar a cena 1A do vídeo 01 (a prova com zero em primeira pessoa), a única do gancho que falta | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
-| A diretora: aceitar o visual da cena 3 (cabelo cacheado sem coque, óculos nos olhos) ou refazer a cena 3 com o coque e os óculos na ponta do nariz, como a história manda (proposta: refazer). Refazer a cena 7, com o zumbi atrasado de costas, é opcional | usuário | `producao/testes/2026-12-03-gancho-chatgpt/LEIAME.md` |
 | Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim, quando o usuário aprovar as cenas) | usuário | `cerebro/biblioteca/LEIAME.md` |
 | Versão para thumbnail do avatar (pedido 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
 | As 14 expressões novas do Kromo, para os temas novos (pedidos A1 a A4) | usuário gera no ChatGPT | `cerebro/chatgpt/pedidos.md` |
@@ -382,3 +388,9 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   ganhou o Kromo zumbi, a aluna, a Duda, a diretora e os cenários novos.
   Esperando o usuário: a cena 1A, a decisão sobre a diretora da cena 3 e, se
   quiser, a cena 7.
+- 03/12/2026: chegou a segunda leva de imagens do ChatGPT (um zip com 12): a
+  cena 1A, as cenas 3 e 7 refeitas (a diretora com o coque; o zumbi atrasado
+  com a cabeça virada só até a metade) e a cena 5 com balões no lugar da
+  faixa. O gancho foi montado de novo com elas e medido, com uma pausa
+  depois do "zero" para o zero ficar na tela; a biblioteca ganhou a prova em
+  primeira pessoa, a professora e a festa com balões.

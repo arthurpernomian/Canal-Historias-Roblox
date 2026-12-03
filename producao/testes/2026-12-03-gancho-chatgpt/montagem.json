@@ -23,6 +23,7 @@
     "max_pausa": 0.12,
     "ppm": 230,
     "pausas": {
+      "2": 0.5,
       "3": 0.45,
       "11": 0.3,
       "14": 0.3,
@@ -74,27 +75,20 @@
   "final": 1.5,
   "planos": [
     {
-      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-1b.png",
-      "desfoque": 30,
-      "escurecer": 0.55,
+      "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-1a.png",
       "centro": [
         0.5,
         0.5
       ],
       "camadas": [
         {
-          "tipo": "titulo",
-          "texto": "FALTA A CENA 1A",
-          "y": 0.2,
-          "tamanho": 0.07
-        },
-        {
           "tipo": "nota",
-          "x": 0.5,
-          "y": 0.52,
-          "tamanho": 0.42,
+          "x": 0.634,
+          "y": 0.526,
+          "tamanho": 0.23,
+          "grossura": 0.1,
           "duracao": 0.35,
-          "angulo": -8,
+          "angulo": -6,
           "quando": "zero"
         }
       ]
@@ -220,7 +214,7 @@
     },
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
-      "saturacao": 1.21,
+      "saturacao": 1.15,
       "centro": [
         0.5,
         0.42
@@ -264,35 +258,13 @@
           "tipo": "titulo",
           "texto": "FESTA DE",
           "y": 0.43,
-          "tamanho": 0.12,
-          "cor": [
-            36,
-            99,
-            214
-          ],
-          "contorno": [
-            255,
-            255,
-            255
-          ],
-          "sombra": false
+          "tamanho": 0.12
         },
         {
           "tipo": "titulo",
           "texto": "SÁBADO",
           "y": 0.6,
-          "tamanho": 0.16,
-          "cor": [
-            36,
-            99,
-            214
-          ],
-          "contorno": [
-            255,
-            255,
-            255
-          ],
-          "sombra": false
+          "tamanho": 0.16
         },
         {
           "tipo": "xis",
@@ -314,12 +286,12 @@
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-07.png",
       "zoom": [
-        1.5,
-        1.55
+        1.35,
+        1.4
       ],
       "centro": [
         0.505,
-        0.36
+        0.4
       ],
       "camadas": [
         {
@@ -350,7 +322,7 @@
     },
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
-      "saturacao": 1.21,
+      "saturacao": 1.15,
       "zoom": [
         1.0,
         1.03
@@ -396,7 +368,7 @@
     },
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
-      "saturacao": 1.21,
+      "saturacao": 1.15,
       "zoom": [
         1.12,
         1.15
@@ -485,7 +457,7 @@
     },
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
-      "saturacao": 1.21,
+      "saturacao": 1.15,
       "zoom": [
         1.25,
         1.28
