@@ -157,13 +157,17 @@ def preparar_narracao(pasta, cfg, narracoes, tmp, avisos=None):
     emendou as palavras), vai um aviso: a palavra de antes pode soar cortada.
     cfg['silabas_por_segundo'] = 7.0: o ritmo vai para 7 sílabas por segundo de fala (sem
     contar as pausas), no lugar das palavras por minuto (cfg['ppm']).
-    cfg['compressor'] = true: deixa o volume da voz parelho (comprimir_voz)."""
+    cfg['compressor'] = true: deixa o volume da voz parelho (comprimir_voz).
+    cfg['tratamento']: o caminho novo, sem compressor nem esticador (preparar_tratada)."""
     avisos = [] if avisos is None else avisos
     y = ler_audio(os.path.join(pasta, cfg['audio']))
     with open(os.path.join(pasta, cfg['alinhamento']), encoding='utf-8') as f:
         pal = palavras_do_alinhamento(sem_marcas(json.load(f)))
     inicios = primeira_palavra_das_linhas(narracoes, [p['texto'] for p in pal])
     pausas = {inicios[int(k) - 1]: float(v) for k, v in cfg.get('pausas', {}).items()}
+    if cfg.get('tratamento'):
+        y, pal, fator = preparar_tratada(y, pal, pausas, cfg, tmp, avisos)
+        return y, pal, inicios, fator
     excecoes = [((pal[i - 1]['fim'] + pal[i]['ini']) / 2, v) for i, v in pausas.items()]
     trechos = trechos_mantidos(silencios(y, SR, cfg.get('limiar_db', -38.0)), len(y) / SR,
                                cfg['max_pausa'], excecoes)
@@ -191,6 +195,86 @@ def preparar_narracao(pasta, cfg, narracoes, tmp, avisos=None):
     for p in pal:
         p['ini'], p['fim'] = p['ini'] / fator - zero, p['fim'] / fator - zero
     return y, pal, inicios, fator
+
+
+def indices_dos_periodos(pal):
+    """Os períodos da narração (medir_voz.periodos), como listas de índices das palavras."""
+    from medir_voz import periodos
+    pos = {id(p): i for i, p in enumerate(pal)}
+    return [[pos[id(p)] for p in g] for g in periodos(pal)]
+
+
+def preparar_tratada(y, pal, pausas, cfg, tmp, avisos):
+    """O tratamento da voz (cfg['tratamento'], veja tratar_voz.py), nesta ordem:
+    1. o realce do tom no começo dos períodos da narração (PSOLA, só no trecho realçado) e a
+       velocidade (cfg['silabas_por_segundo'] ou cfg['ppm'], pelo atempo; sem nenhum dos dois,
+       a voz fica na velocidade em que veio). "realce_do_comeco": {"tom_st": 3.0, "maximo_st": 3.0}: as 2
+       primeiras palavras de cada período (de 4 palavras ou mais, fora das falas entre aspas)
+       sobem até ficar tom_st semitons acima do tom mediano do período, no máximo maximo_st; o
+       período que já começa com um pico de teto_st semitons (6) fica como está;
+    2. as pausas, já na velocidade nova, para o tempo pedido ser o que se ouve:
+       cfg['pausa_entre_periodos'] entre um período e o seguinte; as pausas de suspense
+       (cfg['pausas']) com o valor pedido, quando ele é maior; as reticências de dentro do
+       período com até cfg['pausa_reticencias']; as outras, até cfg['max_pausa'];
+    3. o volume das palavras igualado ("forca", "limite_db"; "medida": "pico", a sílaba mais
+       forte de cada palavra, ou "media", a palavra inteira), com "volume_db" a mais nas 2
+       primeiras palavras de cada período da narração ("realce_do_comeco": {"volume_db": 1.5});
+    4. passa-altas ("passa_altas_hz", 70 Hz).
+    Devolve (voz, palavras, fator)."""
+    import tratar_voz as tv
+    from medir_voz import marcar_falas
+    tr = cfg['tratamento'] if isinstance(cfg['tratamento'], dict) else {}
+    rc = tr.get('realce_do_comeco', {})
+    marcar_falas(pal)
+    grupos = indices_dos_periodos(pal)
+    narracao = [g for g in grupos if len(g) >= 4 and not pal[g[0]]['fala']]
+    realces = []
+    if rc.get('tom_st'):
+        tons, picos = tv.tom_das_palavras(y, SR, pal)
+        realces = tv.realces_dos_comecos(pal, tons, narracao, rc['tom_st'], rc.get('maximo_st', 3.0),
+                                         picos, rc.get('teto_st', 6.0))
+    fator = fator_do_ritmo(pal, cfg) if (cfg.get('silabas_por_segundo') or cfg.get('ppm')) else 1.0
+    y, _ = tv.realcar_comecos(y, SR, realces)
+    y = tv.mudar_velocidade(y, SR, fator, tmp)
+    for p in pal:
+        p['ini'], p['fim'] = p['ini'] / fator, p['fim'] / fator
+    alvos = {}
+    if cfg.get('pausa_entre_periodos'):
+        alvos = {g[0]: float(cfg['pausa_entre_periodos']) for g in grupos[1:]}
+    for i, v in pausas.items():
+        alvos[i] = max(alvos.get(i, 0.0), v)
+    limites = [((pal[i - 1]['fim'] + pal[i]['ini']) / 2, v) for i, v in alvos.items()]
+    if cfg.get('pausa_reticencias'):
+        limites += [((pal[i - 1]['fim'] + pal[i]['ini']) / 2, float(cfg['pausa_reticencias']))
+                    for i in range(1, len(pal))
+                    if i not in alvos and pal[i - 1]['texto'].rstrip('"”').endswith(('...', '…'))]
+    trechos = trechos_mantidos(silencios(y, SR, cfg.get('limiar_db', -38.0)), len(y) / SR,
+                               cfg['max_pausa'], limites)
+    y = juntar(y, trechos)
+    for p in pal:
+        p['ini'], p['fim'] = mapear(p['ini'], trechos), mapear(p['fim'], trechos)
+    for i, alvo in sorted(alvos.items(), reverse=True):
+        falta = alvo - (pal[i]['ini'] - pal[i - 1]['fim'])
+        if falta > 0.005:
+            k = ponto_mais_quieto(y, pal[i - 1]['fim'] - 0.02, pal[i]['ini'] + 0.02)
+            if nivel_db(y, k, janela=0.005) > -30:
+                avisos.append(f'a pausa antes de "{pal[i]["texto"]}" cai no meio da fala: a voz emendou '
+                              f'"{pal[i - 1]["texto"]} {pal[i]["texto"]}" e a palavra de antes pode soar '
+                              'cortada; peça a pausa no texto da narração')
+            y = abrir_pausa(y, k, falta)
+            for p in pal[i:]:
+                p['ini'], p['fim'] = p['ini'] + falta, p['fim'] + falta
+    extras = {i: float(rc['volume_db']) for g in narracao for i in g[:2]} if rc.get('volume_db') else {}
+    # o tamanho de palavra curta vale pela palavra como veio, igual em qualquer velocidade
+    y, _ = tv.nivelar(y, SR, pal, tr.get('forca', 0.7), tr.get('limite_db', 6.0), extras,
+                      medida=tr.get('medida', 'pico'), curta=tv.CURTA / fator)
+    y = tv.passa_altas(y, SR, tr.get('passa_altas_hz', 70))
+    y = y / (np.abs(y).max() or 1.0) * 0.9
+    zero = max(pal[0]['ini'] - 0.1, 0.0)
+    y = y[int(zero * SR):]
+    for p in pal:
+        p['ini'], p['fim'] = p['ini'] - zero, p['fim'] - zero
+    return y, pal, fator
 
 
 def rms_db_na_fala(y, pal, janela=4096):

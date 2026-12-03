@@ -61,7 +61,7 @@ Na ordem em que são usadas:
 | `frases_planos.py stt.json cortes.csv transcricao.txt planos.csv` | transcrição frase a frase e lista de planos com a fala de cada um |
 | `medidas.py planos.csv stt.json transcricao.txt DURACAO_SEG` | cortes e palavras por minuto a cada 2 min, pausas, palavras por frase e falas entre aspas |
 | `tom_voz.py SAIDA/audio.mp3 stt.json` | tom médio da voz de cada falante |
-| `medir_voz.py AUDIO PALAVRAS.json [--de S] [--ate S] [--janela S] [--json SAIDA.json]` | a expressividade de uma voz: sílabas por segundo, pausas, faixa e arco do tom, volume entre as palavras, destaques, palavras esticadas, fim das frases e troca de voz nas falas (detalhes abaixo) |
+| `medir_voz.py AUDIO PALAVRAS.json [--de S] [--ate S] [--janela S] [--json SAIDA.json]` | a expressividade de uma voz: sílabas por segundo, pausas, faixa e arco do tom, volume entre as palavras, destaques, palavras esticadas, fim das frases, troca de voz nas falas e o começo e o fim de cada período (detalhes abaixo) |
 | `marcos.py stt.json "frase" ...` | em que tempo cada frase começa |
 | `quadros.py VIDEO PASTA INICIO FIM PASSO PREFIXO` | painéis com quadros de um trecho |
 | `quadros_lista.py VIDEO PASTA PREFIXO "t1,t2,...;t1,t2,..."` | painéis com quadros em tempos escolhidos (cada grupo vira uma linha) |
@@ -107,6 +107,16 @@ python3 -I ferramentas/medir_voz.py AUDIO PALAVRAS.json [--de S] [--ate S] [--ja
   Custki estão em `analises/01-custki-cidade-proibido-cobrir-o-rosto/voz/`.
 - O tom é medido com o pyin do librosa; ele pode errar em sussurro e grito, e
   as sílabas são contadas pelos grupos de vogais (erra pouco em ditongos).
+- **Os períodos** (da maiúscula até o ponto, "!" ou "?"; reticências só
+  fecham o período quando a palavra seguinte começa com maiúscula; as aspas
+  não contam): o tom do começo (a mais alta das 2 primeiras palavras) em
+  relação ao tom do período, a parte dos períodos que começa 3 semitons ou
+  mais acima, o salto desde o fim do período anterior, o volume do começo, o
+  tom do fim, a parte que sobe no fim e a pausa entre um período e o seguinte.
+  Só contam os períodos de 4 palavras ou mais. O tom do fim varia de uma
+  versão para a outra da mesma gravação: em alguns períodos, o pyin perde a
+  última palavra (a voz fica rouca no fim). Para comparar finais, compare
+  período por período.
 
 ## 4. Separar voz, música e efeitos (Demucs)
 
@@ -214,7 +224,8 @@ duas versões do mesmo teste; a prévia vai para `PASTA/previa-NOME/`).
   gerada com o `narrar.py` (abaixo). O script confere se a voz leu exatamente o
   roteiro, encurta as pausas, abre as pausas pedidas no ponto mais quieto
   entre as palavras, ajusta o ritmo (em sílabas por segundo ou em palavras por
-  minuto) e, se pedido, passa a voz pelo compressor.
+  minuto) e, se pedido, passa a voz pelo compressor. Com `"tratamento"` no
+  `narracao`, ela segue o caminho novo, sem compressor nem esticador (abaixo).
 - Um corte por linha do roteiro, um pouco antes da primeira palavra dela.
 - Legenda de uma palavra por vez; as palavras-chave ficam em vermelho.
 - "Música para N s" na coluna Som: a música some do fim da linha até N s
@@ -277,6 +288,38 @@ transparente. Os nomes das peças estão no `FOLHAS` do `avatar_pecas.py`.
   ou tirar a pausa.
 - Marcas de emoção do eleven_v3 no pedido, como `[excited]` ou `[whispers]`:
   o script tira elas antes de conferir o texto e de fazer a legenda.
+
+**O tratamento da voz** (`"tratamento"` no `narracao`; o caminho novo, de
+03/12/2026; exemplo: `producao/testes/2026-12-03-voz-tratada/montagem.json`).
+No lugar do compressor e do esticador (rubberband), que distorciam a voz, ela
+passa pelo `tratar_voz.py`, nesta ordem:
+
+1. `"realce_do_comeco": {"tom_st": 3.5, "maximo_st": 3.5, "teto_st": 6.0, "volume_db": 1.5}`:
+   as 2 primeiras palavras de cada período da narração (de 4 palavras ou
+   mais, fora das falas entre aspas) sobem de tom até ficar `tom_st` semitons
+   acima do tom do período, no máximo `maximo_st` a mais; o tom volta ao
+   normal em 0,15 s. O período que já começa com um pico de `teto_st`
+   semitons fica como está. A subida usa o PSOLA do Praat só no trecho
+   realçado; o resto da voz fica igual, amostra por amostra. As 2 palavras
+   ganham `volume_db` a mais.
+2. A velocidade, pelo atempo do ffmpeg: `silabas_por_segundo` (ou `ppm`), como
+   no caminho antigo; sem nenhum dos dois, a voz fica na velocidade em que
+   veio.
+3. As pausas, já na velocidade nova: `"pausa_entre_periodos": 0.35` entre um
+   período e o seguinte; as `pausas` pedidas, quando são maiores;
+   `"pausa_reticencias": 0.35` nas reticências de dentro do período; as
+   outras, até `max_pausa`.
+4. O volume igualado palavra por palavra: `"forca": 0.85` (quanto do caminho
+   até o volume mediano cada palavra anda) e `"limite_db": 8` (o máximo, para
+   cima ou para baixo). A medida é a sílaba mais forte da palavra (`"medida":
+   "pico"`; `"media"` usa a palavra inteira) e inclui o vão até o ponto mais
+   quieto entre ela e a vizinha, onde fica a vogal que o alinhamento deixou
+   de fora. As palavras com menos de 80 ms na gravação não sobem nem descem
+   além das vizinhas.
+5. `"passa_altas_hz": 70`, que tira o ronco de baixo.
+
+Precisa do `praat-parselmouth` (`pip install praat-parselmouth`; o ambiente
+da nuvem ainda não instala). Os testes: `ferramentas/test_tratar_voz.py`.
 
 **Vozes com filtro:** `"megafone": [linhas]` e `"alto-falante": [linhas]`.
 Só as palavras entre aspas dessas linhas ganham o som; o resto continua com a
@@ -354,9 +397,13 @@ python3 -I ferramentas/voz_pronta.py PASTA_DO_TESTE PASTA SAIDA.wav [--json mont
   eleven_multilingual_v2 leria as marcas em voz alta, e o script recusa.
   Custo medido em 03/12/2026: 0,44 crédito por caractere, nos dois modelos.
 - O `voz_pronta.py` passa essa voz pela mesma preparação do teste (pausas,
-  ritmo e compressor do `narracao` do json) e salva só a voz, com o tempo de
-  cada palavra (`SAIDA.json`), para ouvir, medir com o `medir_voz.py` e
-  comparar com o `audicao_vozes.py` antes de montar o vídeo.
+  ritmo e compressor, ou o tratamento, do `narracao` do json) e salva só a
+  voz, com o tempo de cada palavra (`SAIDA.json`), para ouvir, medir com o
+  `medir_voz.py` e comparar com o `audicao_vozes.py` antes de montar o vídeo.
+  No tratamento, o `tratar_voz.py` também tem `agudos_db` (a energia acima de
+  7 kHz em relação à fala; sobe com chiado e distorção) e `crista_db` (o pico
+  em relação ao volume médio; cai quando a voz é muito comprimida), para
+  conferir se a voz não piorou.
 
 ## 9b. O guia de narração
 

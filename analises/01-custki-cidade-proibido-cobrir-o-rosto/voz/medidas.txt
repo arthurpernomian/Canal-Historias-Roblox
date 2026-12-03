@@ -24,6 +24,14 @@ vocals.wav: de 0.1 a 1702.09 s, 6736 palavras
   falas com a voz trocada, 3 semitons ou mais (%)  50.0
   tom das falas em relação à narração (semitons)   -1.7
   volume das falas em relação à narração (dB)      -0.1
+  períodos (da maiúscula até o ponto)              633
+  começo do período: tom acima do período (semitons) 1.9
+  começos 3 semitons ou mais acima do período (%)  37.0
+  salto do tom do fim do anterior ao começo (semitons) 6.5
+  começo do período: volume acima do período (dB)  0.6
+  fim do período: tom em relação ao período (semitons) -4.8
+  períodos que sobem no fim (%)                    6.0
+  pausa mediana entre períodos (s)                 0.12
   janelas: de | palavras_por_minuto | pausas_por_minuto | faixa_do_tom_st | pulo_entre_palavras_st | arco_da_frase_st | faixa_de_volume_db | enfases_por_minuto | alongamentos_por_minuto | falas_tom_st
    0.1 | 232.0 | 0.0 | 17.5 | 4.0 | 12.3 | 3.3 | 34.0 | 7.0 | -3.2
    120.18 | 236.0 | 0.5 | 17.3 | 3.7 | 12.0 | 2.8 | 36.0 | 6.0 | 3.1

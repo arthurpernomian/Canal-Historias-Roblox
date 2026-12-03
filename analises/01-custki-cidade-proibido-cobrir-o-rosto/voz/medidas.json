@@ -28,7 +28,15 @@
   "troca_de_voz_nas_falas_st": 4.1,
   "falas_com_voz_trocada_pct": 50.0,
   "falas_tom_st": -1.7,
-  "falas_volume_db": -0.1
+  "falas_volume_db": -0.1,
+  "periodos": 633,
+  "comeco_do_periodo_st": 1.9,
+  "comecos_que_sobem_pct": 37.0,
+  "salto_ao_comecar_st": 6.5,
+  "volume_do_comeco_db": 0.6,
+  "fim_do_periodo_st": -4.8,
+  "periodos_que_sobem_no_fim_pct": 6.0,
+  "pausa_entre_periodos_s": 0.12
  },
  "janelas": [
   {

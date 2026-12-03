@@ -74,14 +74,22 @@ Os números e o jeito de fazer estão em `cerebro/biblioteca/movimento.md`.
   em todo vídeo [usuário, 03/12/2026]. O usuário quer narrar o vídeo 01 também;
   se a voz final for a dele, ou a dele trocada para a voz 3, isto muda
   (`producao/voz/guia-de-narracao.md`). [usuário, 03/12/2026]
-- **Como a voz fala** [proposta, medido no Custki em 03/12/2026; o usuário
-  ainda não ouviu]: 7 sílabas por segundo de fala, sem contar as pausas (com
-  as nossas palavras, dá umas 195 palavras por minuto); quase nenhuma pausa,
-  menos as de suspense, que a montagem põe; o volume parelho, com o
-  compressor; as frases caindo no fim; o destaque subindo o tom, e não o
-  volume; nas falas dos personagens, a voz muda pouco (uns 4 semitons), sem
-  gritar. Na montagem: `"silabas_por_segundo": 7.0` e `"compressor"`. Os
-  números: `producao/testes/2026-12-03-narrador-expressivo/LEIAME.md`.
+- **Como a voz fala** [o usuário pediu em 03/12/2026 o começo dos períodos
+  mais expressivo, um pouco mais de pausa entre os períodos, a velocidade do
+  Custki e a voz sem pressa nem distorção; os números são proposta minha, até
+  o usuário escolher entre a D e a E do teste da voz tratada]: 7 sílabas por
+  segundo de fala, sem contar as pausas, como o Custki (a versão D; a E fica
+  na velocidade em que a voz veio, 6,3); o começo de cada período no alto
+  (as 2 primeiras palavras sobem até 3,5 semitons acima do tom do período);
+  0,35 s de pausa entre um período e o seguinte, mais as de suspense; com as
+  nossas palavras e essas pausas, dá umas 180 palavras por minuto (o Custki
+  chega a 237 porque quase não para e usa palavras mais curtas); o volume
+  parelho, igualado palavra por palavra, sem compressor (o compressor
+  distorcia a voz); as frases caindo no fim; o destaque subindo o tom, e não
+  o volume; nas falas dos personagens, a voz muda pouco (uns 4 semitons), sem
+  gritar. Na montagem: o `"tratamento"` do `narracao`
+  (`ferramentas/LEIAME.md`, parte 8). Os números:
+  `producao/testes/2026-12-03-voz-tratada/LEIAME.md`.
 - **Música o tempo todo**, uns 15 dB abaixo da voz e sem bateria; uma música
   por bloco, trocando nas viradas; paradas de 2 a 6 s antes de piadas, de
   momentos tristes e da revelação. [proposta, medido no Custki]

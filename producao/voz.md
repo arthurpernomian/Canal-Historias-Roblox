@@ -16,9 +16,13 @@ expressivo ("Deixe o narrador mais expressivo. Coloquei um áudio meu com a
 expressividade que gosto", "Analise a narração do custki. Preciso da
 expressividade que aquele modelo possui") e disse que quer narrar o vídeo 01
 ("Quero fazer a narração desse vídeo também"). A análise e as 3 versões novas
-estão na parte "Expressividade", abaixo; o guia para ele narrar está em
+estão na parte "Expressividade", abaixo; o guia de narração está em
 `producao/voz/guia-de-narracao.md`. No gancho, entrou a versão C, com a voz
 3 a 7 sílabas por segundo [minha escolha; esperando o ouvido do usuário].
+Depois, o usuário achou a C rápida e um pouco distorcida e pediu mais
+expressividade no começo dos períodos e um pouco mais de pausa entre eles:
+veio a voz tratada, nas versões D e E (parte "Expressividade"), esperando a
+escolha do usuário.
 
 **Antes disso:** a voz 3 saiu mais devagar que a Criada 1, e a montagem
 acelerava a narração até 230 palavras por minuto, perto das 237 do Custki. A
@@ -155,6 +159,23 @@ compressor de voz. A audição está em
 `producao/testes/2026-12-03-narrador-expressivo/audicao-narrador.mp4`. No
 gancho, entrou a C [minha escolha]; o usuário decide pelo ouvido.
 
+**A voz tratada** (03/12/2026, a pedido do usuário: "Faça ele ser mais
+expressivos no início dos períodos", "Aumente um pouco o tempo de pausa entre
+períodos", "Mantenha o número de palavras por minuto na mesmo padrão do
+custki" e "Ele está falando muito rápido e parece que a voz está um pouco
+distorcida. Faça o tratamento adequado nela"). A mesma gravação da C, sem
+gastar créditos, preparada de outro jeito: sem o compressor e sem o esticador,
+que distorciam a voz (o chiado tinha subido 5,2 dB); o começo de cada período
+sobe de tom só nas 2 primeiras palavras; 0,35 s de pausa entre os períodos (a
+C tinha 0,09 s); o volume igualado palavra por palavra. Duas velocidades: a D,
+na velocidade de fala do Custki (7 sílabas por segundo, 180 palavras por
+minuto), e a E, na velocidade em que a voz veio (6,3; 165 palavras por
+minuto). As 237 palavras por minuto do Custki não cabem com pausas maiores e
+as nossas palavras, que são mais longas: a voz teria de falar pelo menos 9,2 sílabas por
+segundo. [medido e calculado] Tudo em
+`producao/testes/2026-12-03-voz-tratada/LEIAME.md`, com a audição
+(`audicao-voz-tratada.mp4`) e o gancho nas duas versões.
+
 **Dá para mexer na expressividade?** Sim, por 5 caminhos:
 
 1. **O texto:** reticências dão peso e pausa; exclamação dá energia;
@@ -165,7 +186,8 @@ gancho, entrou a C [minha escolha]; o usuário decide pelo ouvido.
    natural; perto de 1, fica parelha demais); no v2, o estilo (de 0 a 1,
    exagera o jeito da voz) e a estabilidade.
 3. **A montagem:** o ritmo (sílabas por segundo), as pausas (onde e quanto),
-   o compressor e os efeitos na voz, como o megafone da diretora.
+   o volume, a subida do tom no começo dos períodos (o tratamento da voz) e
+   os efeitos na voz, como o megafone da diretora.
 4. **Gerar de novo só a frase ruim:** custa só os caracteres dela.
 5. **A atuação de uma pessoa:** o usuário grava, e a voz final é a dele, ou a
    dele com o timbre da voz 3 (Voice Changer). Testado com a gravação do

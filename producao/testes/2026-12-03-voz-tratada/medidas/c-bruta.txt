@@ -1,0 +1,34 @@
+narracao-bruta.mp3: de 0.0 a 51.64 s, 134 palavras
+  palavras por minuto                              156.0
+  sílabas por segundo, sem as pausas               6.29
+  pausas (0,25 s ou mais) por minuto               22.1
+  pausa mediana (s)                                0.44
+  maior pausa (s)                                  1.15
+  tom mediano (Hz)                                 180.0
+  faixa do tom (semitons)                          17.5
+  desvio do tom (semitons)                         5.5
+  pulo de tom entre palavras (semitons)            4.2
+  sobe e desce dentro da frase (semitons)          11.2
+  faixa de volume entre palavras (dB)              10.1
+  ênfases por minuto                               31.3
+    de tom (3 semitons acima da frase)             21.4
+    de volume (4 dB acima da frase)                10.0
+    em palavras de ligação (%)                     5.0
+  palavras esticadas por minuto                    15.7
+  variação do ritmo entre frases (%)               11.0
+  sílabas por palavra (do texto)                   1.98
+  final da frase em relação a ela (semitons)       -4.4
+  frases que sobem no fim (%)                      7.0
+  falas entre aspas (% das palavras)               19.0
+  troca de voz em cada fala (semitons)             3.7
+  falas com a voz trocada, 3 semitons ou mais (%)  60.0
+  tom das falas em relação à narração (semitons)   -1.6
+  volume das falas em relação à narração (dB)      1.2
+  períodos (da maiúscula até o ponto)              16
+  começo do período: tom acima do período (semitons) 1.2
+  começos 3 semitons ou mais acima do período (%)  20.0
+  salto do tom do fim do anterior ao começo (semitons) 5.5
+  começo do período: volume acima do período (dB)  0.6
+  fim do período: tom em relação ao período (semitons) -5.4
+  períodos que sobem no fim (%)                    0.0
+  pausa mediana entre períodos (s)                 0.44

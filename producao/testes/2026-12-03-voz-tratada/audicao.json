@@ -1,0 +1,27 @@
+{
+  "rotulo": "VERSÃO",
+  "frase": "O gancho do vídeo 01 com a voz 3 do Kromo: a voz tratada",
+  "vozes": [
+    {
+      "arquivo": "../2026-12-03-narrador-expressivo/ouvir/c-v2-contador.mp3",
+      "titulo": "ANTES (C)",
+      "nome": "A versão C, como está no gancho de hoje",
+      "origem": "compressor forte; acelerada 10%; quase sem pausa entre as frases",
+      "frase": "195 palavras por minuto | pausa entre as frases: 0,09 s | começo das frases: +1,2 semitons | chiado: 5 dB acima da voz original"
+    },
+    {
+      "arquivo": "ouvir/d-velocidade-do-custki.mp3",
+      "titulo": "NOVA D",
+      "nome": "A mesma voz, tratada, na velocidade de fala do Custki",
+      "origem": "sem compressor; 7 sílabas por segundo, como o Custki",
+      "frase": "180 palavras por minuto | pausa entre as frases: 0,35 s | começo das frases: +2,6 semitons (Custki: +1,9) | chiado: 2 dB acima da original"
+    },
+    {
+      "arquivo": "ouvir/e-velocidade-natural.mp3",
+      "titulo": "NOVA E",
+      "nome": "A mesma voz, tratada, na velocidade em que ela veio",
+      "origem": "sem compressor; sem acelerar (6,3 sílabas por segundo)",
+      "frase": "165 palavras por minuto | pausa entre as frases: 0,35 s | começo das frases: +2,6 semitons (Custki: +1,9) | chiado: 2 dB acima da original"
+    }
+  ]
+}

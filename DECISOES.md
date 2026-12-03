@@ -298,12 +298,38 @@ Detalhes em `producao/som.md`.
   estava rápida demais (8,4 sílabas por segundo), com o volume desigual e
   27% das frases subindo no fim. [medido] A receita nova da voz: ritmo de
   7 sílabas por segundo e compressor no volume, no `montagem.json`
-  [proposta]. Das 3 versões novas, a C (modelo eleven_multilingual_v2, sem
+  [proposta; o compressor saiu depois, na voz tratada, logo abaixo]. Das 3
+  versões novas, a C (modelo eleven_multilingual_v2, sem
   as marcas de emoção) foi para o gancho: é a mais parecida com o Custki
   nos números, mas ficou um pouco mais aguda e não sussurra nem grita
   [minha escolha; quem decide é o ouvido do usuário]. Tudo em
   `producao/testes/2026-12-03-narrador-expressivo/`, com a audição das 4
   versões (`audicao-narrador.mp4`).
+- **A voz tratada** (o segundo teste do narrador): "Crie mais um teste",
+  "Faça ele ser mais expressivos no início dos períodos. A expressividade
+  das frases como um todo está bom", "Aumente um pouco o tempo de pausa
+  entre períodos.", "Mantenha o número de palavras por minuto na mesmo
+  padrão do custki" e, depois, "Ele está falando muito rápido e parece que a
+  voz está um pouco distorcida. Faça o tratamento adequado nela" [usuário,
+  03/12/2026]. A expressividade das frases fica [usuário; entendi que é a
+  da C, a versão que está no gancho]. O que
+  deixava a C rápida e distorcida: quase nenhuma pausa entre os períodos
+  (0,09 s), a voz acelerada 10% pelo esticador e o compressor forte (o
+  chiado subiu 5,2 dB) [medido]. O tratamento novo, sem compressor nem
+  esticador: o começo de cada período sobe de tom (fica 2,6 semitons acima
+  do tom do período; a C tinha 1,2, e o Custki, 1,9), 0,35 s de pausa entre
+  os períodos e o volume igualado palavra por palavra (varia 3,2 dB, como no
+  Custki) [proposta; medido]. As 237 palavras por minuto do Custki não cabem
+  com pausas maiores e as nossas palavras, que são mais longas: a voz teria
+  de falar pelo menos 9,2 sílabas por segundo, mais rápido que a C
+  [calculado]. Por
+  isso, duas versões: a D, na velocidade de fala do Custki (7 sílabas por
+  segundo, 180 palavras por minuto), e a E, na velocidade em que a voz veio
+  (6,3 sílabas por segundo, 165 palavras por minuto). Minha escolha: a D
+  [minha escolha; quem decide é o ouvido do usuário]. O gancho ficou com
+  46,2 s na D e 50,4 s na E. Não gastou créditos: é a mesma gravação da C.
+  Tudo em `producao/testes/2026-12-03-voz-tratada/`, com a audição
+  (`audicao-voz-tratada.mp4`) e o gancho nas duas versões.
 - **O usuário quer narrar o vídeo 01** ("Quero fazer a narração desse vídeo
   também. Crie um guia para me ajudar.") [usuário, 03/12/2026]. O guia de
   narração: `producao/voz/guia-de-narracao.md` e a página para o celular,
@@ -337,12 +363,12 @@ Detalhes em `producao/som.md`.
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
 | Aprovar a parte 1 da narração do vídeo 01 (o humor já agradou) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
-| O tamanho do gancho do vídeo 01: com a voz nova, mais devagar, ele foi de 37 s para 42,7 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das 6 pausas) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-narrador-expressivo/LEIAME.md`, parte 5 |
+| O tamanho do gancho do vídeo 01: com a voz mais devagar e as pausas entre os períodos, ele foi de 37 s para 46,2 s (voz D) ou 50,4 s (voz E); o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
-| A receita da voz, medida no Custki: 7 sílabas por segundo (no nosso texto, umas 195 palavras por minuto), quase sem pausas, compressor no volume, frases caindo no fim e destaque pelo tom (proposta: sim) | usuário | `producao/voz.md` e `cerebro/regras.md`, parte 4 |
-| Qual versão do narrador fica: a de antes, a A, a B ou a C (minha escolha: C, que já está no gancho) | usuário, ouvindo `audicao-narrador.mp4` | `producao/testes/2026-12-03-narrador-expressivo/LEIAME.md` |
+| A receita da voz: 7 sílabas por segundo (D) ou 6,3 (E), o começo dos períodos no alto, 0,35 s de pausa entre os períodos, o volume igualado sem compressor, as frases caindo no fim e o destaque pelo tom; com o nosso texto, umas 180 palavras por minuto (proposta: sim) | usuário | `producao/voz.md` e `cerebro/regras.md`, parte 4 |
+| Qual versão do narrador fica: a D (a C tratada, na velocidade do Custki) ou a E (a C tratada, na velocidade em que veio); minha escolha: D. A expressividade das frases da C já agradou. Também: se a pausa de 0,35 s entre os períodos está boa | usuário, ouvindo `audicao-voz-tratada.mp4` | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | A voz final dos vídeos: a voz do usuário, a voz do usuário trocada para a voz 3 (Voice Changer) ou a voz 3 lendo o texto. Com 3 vídeos de 25 min por semana, o plano de hoje não dá para os dois últimos em todos os vídeos (dá para uns 8 e uns 10 por mês) | usuário | `producao/voz/guia-de-narracao.md`, parte 5 |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste) | usuário | `cerebro/LEIAME.md` |
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
@@ -442,3 +468,11 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   narrar o vídeo 01 [usuário]: o guia de narração foi feito, em arquivo e
   como página. A gravação do usuário passada para a voz 3 manteve o jeito de
   falar da gravação. Gasto: 1.205 créditos da ElevenLabs.
+- 03/12/2026: o usuário aprovou a expressividade das frases do narrador
+  (entendi que é a da C, a do gancho) e pediu o
+  começo dos períodos mais expressivo, um pouco mais de pausa entre eles, as
+  palavras por minuto do Custki e a voz sem pressa nem distorção [usuário].
+  A voz tratada (D e E) saiu da mesma gravação, sem compressor nem
+  esticador; as 237 palavras por minuto do Custki não cabem com pausas
+  maiores no nosso texto. Esperando o usuário escolher entre a D e a E.
+  Gasto: nenhum crédito.

@@ -14,7 +14,10 @@
 # - final das frases: quanto a última palavra fica acima ou abaixo da frase (semitons; negativo
 #   é frase que cai no fim, como quem afirma) e quantas frases sobem no fim;
 # - falas: o tom e o volume das falas entre aspas, comparados com os da narração, e o quanto a
-#   voz muda em cada fala (a troca de voz dos personagens), em semitons.
+#   voz muda em cada fala (a troca de voz dos personagens), em semitons;
+# - períodos: quanto as 2 primeiras palavras de cada período sobem o tom e o volume em relação
+#   ao período, o salto do tom desde o fim do período anterior, como o período termina (o tom
+#   da última palavra) e a pausa entre os períodos.
 # PALAVRAS.json é a transcrição da ElevenLabs (transcrever.py, com "words") ou o alinhamento da
 # narração gerada (with-timestamps, com "characters").
 # --janela 120 mede também cada trecho de 2 minutos. --exemplos N lista as N palavras mais
@@ -122,6 +125,55 @@ def frases(pal):
     return grupos
 
 
+def periodos(pal):
+    """Os períodos (da maiúscula até o ponto). Um período termina numa palavra com '.', '!' ou
+    '?' no fim, ou com reticências seguidas de palavra com maiúscula ("Verde... lento" não
+    termina). As aspas não contam."""
+    grupos, atual = [], []
+    for i, p in enumerate(pal):
+        atual.append(p)
+        prox = pal[i + 1] if i + 1 < len(pal) else None
+        t = p['texto'].rstrip('"”’»)')
+        fim = t.endswith(('.', '!', '?', '…'))
+        if fim and t.endswith(('...', '…')) and prox is not None:
+            fim = prox['texto'].lstrip('"“‘«(')[:1].isupper()
+        if prox is None or fim:
+            grupos.append(atual)
+            atual = []
+    return grupos
+
+
+def medir_periodos(sel):
+    """Como a voz começa e termina cada período: o tom das 2 primeiras palavras (a mais alta
+    delas) em relação ao tom mediano do período, em semitons; quantos começos sobem 3 semitons
+    ou mais; o salto do tom do fim do período anterior para esse começo; o volume do começo em
+    relação ao período; o tom da última palavra em relação ao período; e a pausa entre um
+    período e o seguinte (s). Só contam os períodos com 4 palavras ou mais, com o tom medido em
+    pelo menos 3."""
+    comecos, saltos, volumes, pausas, finais = [], [], [], [], []
+    grupos = periodos(sel)
+    for k, g in enumerate(grupos):
+        if k > 0:
+            pausas.append(g[0]['ini'] - grupos[k - 1][-1]['fim'])
+        com_tom = [p for p in g if not np.isnan(p['f0'])]
+        inicio = [p for p in g[:2] if not np.isnan(p['f0']) and p['dur'] >= CURTA]
+        if len(g) < 4 or len(com_tom) < 3 or not inicio:
+            continue
+        ref = float(np.median([p['f0'] for p in com_tom]))
+        alto = max(p['f0'] for p in inicio)
+        comecos.append(st(alto, ref))
+        finais.append(st(com_tom[-1]['f0'], ref))
+        vols = [p['db'] for p in g if not np.isnan(p['db'])]
+        vol_ini = [p['db'] for p in g[:2] if not np.isnan(p['db'])]
+        if vols and vol_ini:
+            volumes.append(max(vol_ini) - float(np.median(vols)))
+        antes = [p for p in grupos[k - 1] if not np.isnan(p['f0'])] if k > 0 else []
+        if antes:
+            saltos.append(st(alto, antes[-1]['f0']))
+    return {'periodos': len(grupos), 'comecos': comecos, 'saltos': saltos, 'volumes': volumes,
+            'pausas': pausas, 'finais': finais}
+
+
 def trechos_de_fala(sel):
     """As falas entre aspas, cada uma como uma lista de palavras seguidas."""
     grupos, atual = [], []
@@ -220,6 +272,11 @@ def medidas(pal, f0, db, de, ate):
         tn_k = tom_med(perto)
         if not np.isnan(tf_k) and not np.isnan(tn_k):
             trocas.append(abs(st(tf_k, tn_k)))
+    cp = medir_periodos(sel)
+
+    def mediana(v, casas=1):
+        return round(float(np.median(v)), casas) if v else np.nan
+
     return {
         'de': round(inicio, 2), 'ate': round(fim, 2), 'palavras': len(sel),
         'palavras_por_minuto': round(len(sel) / (span / 60), 0),
@@ -248,6 +305,16 @@ def medidas(pal, f0, db, de, ate):
         'falas_tom_st': round(float(st(tf, tn)), 1) if not np.isnan(tf) and not np.isnan(tn) else np.nan,
         'falas_volume_db': (round(vol_med(falas) - vol_med(narr), 1)
                             if not np.isnan(vol_med(falas)) and not np.isnan(vol_med(narr)) else np.nan),
+        'periodos': cp['periodos'],
+        'comeco_do_periodo_st': mediana(cp['comecos']),
+        'comecos_que_sobem_pct': (round(100 * np.mean(np.array(cp['comecos']) >= ENFASE_TOM), 0)
+                                  if cp['comecos'] else np.nan),
+        'salto_ao_comecar_st': mediana(cp['saltos']),
+        'volume_do_comeco_db': mediana(cp['volumes']),
+        'fim_do_periodo_st': mediana(cp['finais']),
+        'periodos_que_sobem_no_fim_pct': (round(100 * np.mean(np.array(cp['finais']) >= 2), 0)
+                                          if cp['finais'] else np.nan),
+        'pausa_entre_periodos_s': mediana(cp['pausas'], 2),
         '_sel': sel,
     }
 
@@ -278,6 +345,14 @@ NOMES = [
     ('falas_com_voz_trocada_pct', 'falas com a voz trocada, 3 semitons ou mais (%)'),
     ('falas_tom_st', 'tom das falas em relação à narração (semitons)'),
     ('falas_volume_db', 'volume das falas em relação à narração (dB)'),
+    ('periodos', 'períodos (da maiúscula até o ponto)'),
+    ('comeco_do_periodo_st', 'começo do período: tom acima do período (semitons)'),
+    ('comecos_que_sobem_pct', 'começos 3 semitons ou mais acima do período (%)'),
+    ('salto_ao_comecar_st', 'salto do tom do fim do anterior ao começo (semitons)'),
+    ('volume_do_comeco_db', 'começo do período: volume acima do período (dB)'),
+    ('fim_do_periodo_st', 'fim do período: tom em relação ao período (semitons)'),
+    ('periodos_que_sobem_no_fim_pct', 'períodos que sobem no fim (%)'),
+    ('pausa_entre_periodos_s', 'pausa mediana entre períodos (s)'),
 ]
 
 
