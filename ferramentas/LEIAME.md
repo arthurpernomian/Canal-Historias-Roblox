@@ -66,6 +66,22 @@ Na ordem em que são usadas:
 | `quadros_lista.py VIDEO PASTA PREFIXO "t1,t2,...;t1,t2,..."` | painéis com quadros em tempos escolhidos (cada grupo vira uma linha) |
 | `fundo_sonoro.py VIDEO stt.json` | som de fundo nas pausas entre palavras: volume e se parece música ou ruído |
 
+### O movimento e as cores, quadro a quadro
+
+Precisam do OpenCV (`pip install opencv-python-headless`; não vem instalado).
+Fazem parte do método de animação (skill `recriar-animacao`); os resultados
+vão para `analises/<pasta>/movimento/` e para a tabela de
+`biblioteca/movimento.md`.
+
+| Script | O que faz |
+|---|---|
+| `medir_movimento.py VIDEO PASTA [--inicio S] [--fim S]` | mede todos os quadros: cortes, câmera (zoom, pan e giro de um quadro para o outro) e o "resto" (o que muda além da câmera, em geral os personagens). Salva `quadros.csv`, `planos.csv` (com a curva do Editor de Curvas que mais parece com o caminho da câmera) e `resumo.txt`, com a receita: o soco no corte, a deriva da câmera e as 4 classes dos personagens. Um vídeo de 30 min leva uns 8 min |
+| `medir_movimento.py --resumir PASTA` | refaz o `resumo.txt` a partir do `quadros.csv` da pasta, sem medir de novo |
+| `medir_cores.py VIDEO planos.csv` ou `medir_cores.py PASTA_DE_IMAGENS` | saturação e brilho médios e a paleta de 10 cores (o quadro do meio de cada plano, sem a faixa da legenda; ou cada imagem da pasta) |
+
+Comprima o `quadros.csv` antes de salvar no repositório (`gzip -9`).
+Testes: `python3 -I -m pytest -q ferramentas/test_medir_movimento.py`.
+
 ## 4. Separar voz, música e efeitos (Demucs)
 
 Instale uma vez por sessão (ocupa cerca de 6 GB). O modelo é baixado de
@@ -153,8 +169,11 @@ qual cenário, peça do Kromo, zoom e inserção vai em cada corte, e qual voz,
 legenda e música usar.
 
 ```
-python3 -I ferramentas/montar_teste.py producao/testes/PASTA [--pecas PASTA_DAS_PECAS] [--previa]
+python3 -I ferramentas/montar_teste.py producao/testes/PASTA [--json NOME] [--pecas PASTA_DAS_PECAS] [--previa]
 ```
+
+`--json` usa outro arquivo da pasta no lugar do `montagem.json` (para guardar
+duas versões do mesmo teste; a prévia vai para `PASTA/previa-NOME/`).
 
 - A narração vem da ElevenLabs com o tempo de cada letra (`/with-timestamps`).
   O script confere se a voz leu exatamente o roteiro, encurta as pausas e
@@ -174,8 +193,20 @@ python3 -I ferramentas/montar_teste.py producao/testes/PASTA [--pecas PASTA_DAS_
 
 ### Opções do `montagem.json`
 
-O exemplo mais completo é `producao/testes/2026-12-03-gancho/montagem.json`.
-As linhas contam a partir de 1, na ordem do bloco do roteiro.
+O exemplo mais completo é `producao/testes/2026-12-03-movimento/montagem-v2.json`.
+As linhas contam a partir de 1, na ordem do bloco do roteiro. O que cada
+movimento faz, com o nome dele no json, está em `biblioteca/movimento.md`
+(parte 5) e no vídeo `biblioteca/catalogo/movimentos.mp4`.
+
+**Câmera e cor** (valem para todos os cortes):
+
+- `"camera": {"zoom_base", "deriva_zoom", "deriva_pan", "soco", "soco_duracao"}`:
+  a receita da câmera (`biblioteca/movimento.md`, parte 3). Os cortes sem
+  `zoom` próprio deslizam devagar; `soco` é o tranco de zoom no começo do
+  corte (cada corte pode ter o seu `"soco"`; 0 desliga). O zoom nunca fica
+  abaixo de 1.
+- `"cor": {"saturacao": 1.6}`: deixa o cenário mais vivo (cada corte pode ter
+  a sua `"saturacao"`).
 
 **Narração** (`narracao`):
 
@@ -200,7 +231,8 @@ segundos de imagem e música depois da última palavra.
 
 **Cada corte** (`planos`):
 
-- `fundo`, `zoom` [começo, fim] e `centro` [x, y], em frações da imagem.
+- `fundo`, `zoom` [começo, fim] e `centro` [x, y], em frações da imagem;
+  `curva_zoom` (o nome de uma curva) e `centro_fim` (a câmera anda até lá).
 - `desfoque` (raio em pixels) e `escurecer` (de 0 a 1): para o fundo atrás de
   um close do Kromo.
 - `"efeito": "lembranca"`: tom de foto antiga, com as bordas escuras.
@@ -216,15 +248,17 @@ segundos de imagem e música depois da última palavra.
 
 | Tipo | O que faz | Campos |
 |---|---|---|
-| `peca` | uma peça do Kromo, com sombra no chão | `peca`, `x`, `base`, `altura`; `zumbi: true` pinta a pele do rosto de verde; `espelhar: true` vira a peça |
+| `peca` | uma peça (do Kromo ou de outro personagem recortado), com sombra no chão | `peca`, `x`, `base`, `altura`; `zumbi: true` pinta a pele do rosto de verde; `espelhar: true` vira a peça. Movimento: `entra`, `acoes`, `respira`, `balanca`, `fala`, `chaves`, `trocas` (com `funde` para transformação) e `obturador` (`biblioteca/movimento.md`, parte 5) |
 | `tela` | um número ou o gabarito dentro do telão | `caixa` [x0, y0, x1, y1], `centro`, `numero` ou `gabarito: true`; `mascara_escura: true` desenha só na parte escura do telão, sem cobrir quem está na frente; `pulo: true` faz o número entrar com um pulo |
 | `carimbo` | um texto carimbado, torto | `texto`, `x`, `y`, `tamanho`, `angulo` |
 | `xis` | um X vermelho, desenhado em dois riscos | `x`, `y`, `tamanho` |
+| `nota` | um zero vermelho escrito à mão, aos poucos | `x`, `y`, `tamanho`, `duracao`, `angulo`, `grossura`; `circulo: true` faz uma volta em torno |
 | `relogio` | um relógio de parede | `cx`, `cy`, `raio`, `hora`, `minuto`; `ate` [h, m] e `duracao` fazem os ponteiros correrem; `aro`, `fundo` |
 | `titulo` | um título em cima da tela | `texto`, `y`, `tamanho` |
 | `ranking` | o ranking da sala (teste de 20 s) | ver `producao/testes/2026-12-03-teste-20s/montagem.json` |
 
-Testes: `python3 -I -m pytest -q ferramentas/test_montagem.py`.
+Testes: `python3 -I -m pytest -q ferramentas/test_montagem.py ferramentas/test_movimento.py
+ferramentas/test_montar_teste.py`.
 
 ## 9. Audição de vozes
 
@@ -238,3 +272,18 @@ python3 -I ferramentas/audicao_vozes.py producao/voz/audicao.json producao/voz/a
 
 O formato da lista está no começo do script. A audição atual e a tabela das
 vozes estão em `producao/voz.md`.
+
+## 10. A biblioteca visual
+
+Refaça os dois quando o motor de movimento ganhar ou mudar um movimento, uma
+curva ou uma peça, ou quando entrar uma referência nova:
+
+```
+python3 -I ferramentas/catalogo_movimentos.py biblioteca/catalogo/movimentos.mp4 [--pecas PASTA]
+python3 -I ferramentas/catalogo_html.py [--pecas PASTA]
+```
+
+O primeiro monta o vídeo com cada movimento do motor (a lista fica em `DEMOS`,
+no começo do script). O segundo monta o `biblioteca/catalogo.html`: o
+simulador das curvas, as peças do Kromo e as cores medidas (das pastas
+`analises/*/movimento/` e dos `cores.txt` dos testes).

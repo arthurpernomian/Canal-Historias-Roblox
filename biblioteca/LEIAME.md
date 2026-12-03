@@ -1,0 +1,43 @@
+# Biblioteca do canal
+
+Tudo o que um vídeo novo reaproveita: o movimento, o estilo, os personagens,
+as expressões, os cenários e as cores, medidos nos vídeos de referência e
+validados pelo usuário. Veio do tutorial de animação que o usuário mandou
+seguir em 03/12/2026 (`referencias/tutorial-animacao-labs.md`): cada vídeo
+novo pega daqui em vez de criar do zero, gasta menos e o estilo não muda.
+
+## A regra
+
+**Antes de montar qualquer cena, confira a biblioteca e siga o estilo que foi
+validado.** O passo a passo está na skill `recriar-animacao`
+(`.claude/skills/recriar-animacao/SKILL.md`).
+
+- Siga sempre a referência original medida (os vídeos dos canais de
+  referência), nunca uma cópia da cópia: refazer em cima do que já foi refeito
+  vai piorando.
+- Não copiar: daqui só saem números e jeitos de fazer. História, falas,
+  personagens, arte, música e voz dos canais de referência nunca entram.
+- O que está marcado [proposta] ainda espera o usuário. Só o que ele aprova
+  vendo um vídeo vira [validado].
+
+## O que tem aqui
+
+| Arquivo | O quê |
+|---|---|
+| `movimento.md` | As referências medidas, o que se repete e o que muda, a receita da câmera e dos personagens, as curvas e quando usar cada uma, o que o motor faz e o que ainda não faz |
+| `estilo.md` | O jeito de montar (personagem recortado por cima do cenário vazio), personagens, expressões, cenários, cores e modelos de prompt |
+| `catalogo.html` | A biblioteca visual: o simulador das curvas, as peças do Kromo, as cores medidas e o vídeo dos movimentos. Abre no navegador |
+| `catalogo/movimentos.mp4` | Cada movimento do motor, com o nome e o pedaço do `montagem.json` que o produz |
+
+## Quando atualizar
+
+- **Chegou um vídeo de referência novo:** meça (skill `recriar-animacao`,
+  parte "Referência nova"), salve em `analises/`, ponha a coluna nova na
+  tabela de `movimento.md` e veja se muda o que se repete. Mudar a receita é
+  decisão do usuário.
+- **O motor ganhou um movimento novo:** acrescente em `movimento.md` (parte 5)
+  e refaça o catálogo:
+  `python3 -I ferramentas/catalogo_movimentos.py biblioteca/catalogo/movimentos.mp4`
+  e `python3 -I ferramentas/catalogo_html.py`.
+- **O usuário aprovou ou reprovou um teste:** marque [validado] ou corrija, com
+  a data.

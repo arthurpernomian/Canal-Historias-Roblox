@@ -1,0 +1,2 @@
+imagens medidas: 325 | saturação média 0.73 (quartis 0.64–0.84) | brilho médio 0.51
+paleta: #19151A 23%, #BA2F08 13%, #65220E 12%, #101D64 11%, #606042 9%, #1C3DA8 9%, #B58E59 7%, #E58910 7%, #578BCF 5%, #DBCCB4 3%
