@@ -59,8 +59,11 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   neles: enredos que prendem e temas sempre chamativos. [usuário]
 - Os vídeos de referência chegam pela pasta do Google Drive do usuário:
   https://drive.google.com/drive/folders/1-4QkTHoQ7FrT-OghOjawJc-Fxu2hi7Pb
-  [usuário]. Por enquanto ela tem 2 vídeos (um do Custki e um da MSA), já
-  analisados.
+  [usuário]. Ela tem 2 vídeos (um do Custki e um da MSA), já analisados. Em
+  03/12/2026, o usuário mandou outra pasta, com o tutorial de animação e mais
+  3 referências: https://drive.google.com/drive/folders/1D7QxYUUJIXXsNH1fe2TsE5Mcr_7ITZ_B
+  [usuário]. Os 5 vídeos de referência foram medidos quadro a quadro
+  (`cerebro/biblioteca/movimento.md`). [observado]
 
 ## 3. Como trabalhamos
 
@@ -84,14 +87,41 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   evite usar a open art"). [usuário, 03/12/2026] Os prompts de cada vídeo ficam
   em `roteiros/<vídeo>/imagens.md`; os do avatar, em
   `producao/avatar/prompts-chatgpt.md`.
+- **O método de animação do tutorial da LABS é o padrão** ("Execute fielmente
+  as instruções desse vídeo. Preciso que essa método para recriar animações se
+  torne um padrão salvo aqui"). [usuário, 03/12/2026] Medir as referências
+  quadro a quadro, guardar tudo numa biblioteca, montar cada cena a partir
+  dela, testar e refinar; nunca mandar a IA "fazer igual". Skill
+  `recriar-animacao`; o passo a passo e como cada passo ficou aqui:
+  `referencias/tutorial-animacao-labs.md`.
+- **O cérebro do canal** (pedido do usuário em 03/12/2026: "Crie um cérebro
+  para esse projeto local, para que a gente recrie esse mesmo estilo
+  fielmente independente da ideia que eu for te mandar. Não importa se forem
+  temas extremamente diferentes (curiosidade ou terror), você vai deixar nesse
+  mesmo estilo"): a pasta `cerebro/` (mapa em `cerebro/LEIAME.md`), com as
+  regras que nunca mudam, os 8 temas e a linha de cada um, os modelos de
+  prompt, a biblioteca, a biblioteca visual e o pacote do ChatGPT. Toda ideia
+  nova passa por ele (skill `cerebro-do-canal`). [usuário pediu; o conteúdo é
+  proposta minha, até o usuário aprovar um vídeo de cada tema]
+- **A biblioteca visual** (pedido do usuário em 03/12/2026: "Para combinar o
+  movimento e todos os assests crie uma biblioteca visual que facilite o
+  entendimento da própria inteligência artificial"):
+  `cerebro/biblioteca/biblioteca-visual.html`, também publicada como página
+  particular: https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp. Para a IA, o
+  índice `biblioteca.json` e as pranchas. [usuário pediu; o conteúdo é
+  proposta minha]
+- **Todo prompt de imagem:** a linha do tema no começo e o bloco de estilo no
+  fim, inteiro; nenhuma imagem gerada leva texto (letras e números entram na
+  edição). O `ferramentas/test_cerebro.py` confere. [minha escolha, no
+  cérebro]
 
 ## 4. Ferramentas e créditos
 
 | Ferramenta | Para quê | O que foi decidido |
 |---|---|---|
-| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça por volta de 11/12; 71.573 usados em 03/12/2026. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]; ela ainda ocupa uma vaga de voz na conta. Voz provisória: a "Criada 1", feita para o canal no Voice Design, com o modelo eleven_v3 [minha escolha; o usuário escolhe na audição]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
+| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026; 72.366 usados em 03/12/2026, no fim do dia. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
 | OpenArt | imagens e vídeo | Evitar [usuário, 03/12/2026]. Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 03/12/2026: 562 créditos (plano Starter), depois do vídeo teste do gancho. |
-| ChatGPT | avatar | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário]. Os prompts das cenas (`roteiros/<vídeo>/imagens.md`) também foram escritos para o ChatGPT, mas servem em outro gerador [minha escolha]. |
+| ChatGPT | avatar e todas as imagens | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário], e as imagens dos vídeos, com os prompts de `roteiros/<vídeo>/imagens.md` [usuário, 03/12/2026]. Para o estilo sair igual, um projeto no ChatGPT com as instruções e as 3 imagens de referência do cérebro: `cerebro/chatgpt/LEIAME.md` [proposta]. |
 | Demucs | separar voz, música e efeitos | Endereço do modelo liberado na rede [usuário]. |
 | Python e ffmpeg | medições e montagem | Scripts em `ferramentas/` (como usar: `ferramentas/LEIAME.md`) [minha escolha]. |
 | OpenAI (API) | — | Sem créditos em 03/12/2026 [observado]: não dá para usar até o usuário pôr saldo. |
@@ -142,11 +172,12 @@ Detalhes em `producao/avatar.md`.
   `ferramentas/avatar_pecas.py`.
 - O avatar é o narrador e o protagonista de todas as histórias. [proposta; no
   vídeo 01 já é assim, e a história foi aprovada]
-- Falta: a versão para thumbnail (pedido 5) e a versão zumbi (pedido 6, escrito
-  em 03/12/2026; o vídeo 01 precisa dela). Pela história aprovada, o Kromo
+- Falta: a versão para thumbnail (pedido 5), a versão zumbi (pedido 6, escrito
+  em 03/12/2026; o vídeo 01 precisa dela) e as 14 expressões novas que os
+  temas pedem (pedidos A1 a A4 de `cerebro/chatgpt/pedidos.md`) [proposta]. Pela história aprovada, o Kromo
   zumbi tem pele verde-acinzentada, diferente do verde-limão do moletom, e
   olhos caídos. A cor exata da pele (#98BF8C) é escolha minha.
-- A voz do Kromo: ver `producao/voz.md`.
+- A voz do Kromo: a voz 3 [usuário, 03/12/2026]. Detalhes em `producao/voz.md`.
 
 ## 7. Som
 
@@ -199,10 +230,26 @@ Detalhes em `producao/som.md`.
   zero vira zumbi" até "voltar pra segunda-feira". Voz, música e imagens
   provisórias. A análise do começo e a comparação com o Custki estão no LEIAME
   da pasta.
+- **Começo novo do vídeo 01** ("Troque o começo. A foto de um zero é muito
+  ruim. Faça uma perspectiva em primeira pessoa recebendo uma prova com 0.
+  Logo ela sai correndo desesperada, gritando e vai se transformando em
+  zumbi"). [usuário, 03/12/2026] A primeira linha virou duas no `roteiro.md`;
+  no lugar do meteoro e do zumbi com o brócolis entram a prova com zero vista
+  pelos olhos da aluna (cena 1A), o corredor vazio (1B), a aluna recortada
+  correndo e virando zumbi (a folha da aluna) e o refeitório vazio (4B). O
+  meteoro continua na história, mais adiante. Faltam dois efeitos sonoros:
+  o grito e a caneta riscando.
 - **Imagens do vídeo 01:** os prompts estão em
   `roteiros/01-zero-vira-zumbi/imagens.md` (por enquanto, só os do gancho).
   Eles seguem a história aprovada; onde as imagens do teste eram diferentes
-  (a diretora, a pele dos zumbis), vale a história.
+  (a diretora, a pele dos zumbis), vale a história. Em 03/12/2026, foram
+  refeitos com o cérebro: a linha do tema `escola` e o bloco de estilo
+  inteiro; a faixa da festa sai sem texto (o nome entra na edição) [minha
+  escolha].
+- **Teste de movimento** (o B' dos passos 6 e 7 do tutorial):
+  `producao/testes/2026-12-03-movimento/`, o gancho com a voz 3, as curvas de
+  animação e o desfoque de movimento, em duas versões. O que ele mostrou está
+  no LEIAME da pasta. [observado]
 
 ## 9. O que falta decidir
 
@@ -213,11 +260,15 @@ Detalhes em `producao/som.md`.
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
-| Voz do narrador: escolher pelo número na audição de 11 vozes | usuário | `producao/voz.md` |
+| A voz 3 fala devagar: deixar em umas 230 palavras por minuto (o Custki fala 237) ou em 215 (proposta: 230) | usuário | `producao/voz.md` |
+| Aprovar o cérebro: as regras fixas, os 8 temas e a linha de cada um | usuário | `cerebro/LEIAME.md` |
+| Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
+| Ver o teste de movimento v2 e dizer se o movimento ficou bom | usuário | `producao/testes/2026-12-03-movimento/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
-| Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` |
-| Gerar as 10 cenas do gancho do vídeo 01 | usuário gera | `roteiros/01-zero-vira-zumbi/imagens.md` |
+| Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos | usuário | `cerebro/biblioteca/estilo.md`, parte 1 |
+| Gerar as imagens do gancho do vídeo 01, a começar pelas do começo novo (1A, 1B, a folha da aluna e 4B) | usuário gera | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | Versão zumbi e versão para thumbnail do avatar (pedidos 6 e 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
+| As 14 expressões novas do Kromo, para os temas novos (pedidos A1 a A4) | usuário gera no ChatGPT | `cerebro/chatgpt/pedidos.md` |
 | Quando começar as séries, e com quais personagens | usuário | — |
 
 ## 10. Registro
@@ -252,3 +303,12 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   provisória: a Criada 1). Imagens só por prompt, que o usuário gera: nada de
   imagens pela ElevenLabs, e evitar o OpenArt. Vídeo teste do gancho feito, e
   prompts das cenas do gancho e do Kromo zumbi escritos.
+- 03/12/2026: a voz 3 é a voz do narrador. O método do tutorial de animação
+  da LABS virou o padrão (skill `recriar-animacao`); os 5 vídeos de
+  referência foram medidos quadro a quadro, e o motor de movimento ganhou as
+  curvas e o desfoque de movimento. Começo novo do vídeo 01: a prova com zero
+  em primeira pessoa e a aluna virando zumbi.
+- 03/12/2026: o cérebro do canal (`cerebro/`), a pedido do usuário, para
+  qualquer ideia sair no mesmo estilo, com a biblioteca visual publicada, o
+  pacote do ChatGPT, a skill `cerebro-do-canal` e o teste com duas ideias de
+  temas opostos. Os prompts do vídeo 01 foram refeitos com ele.

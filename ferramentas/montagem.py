@@ -185,10 +185,15 @@ def primeira_palavra_das_linhas(narracoes, textos=None):
     return inicios
 
 
-def planos(inicios, fim, antecipa=0.05):
+def planos(inicios, fim, antecipa=0.05, qps=None):
     """(início, fim) de cada plano. O corte vem `antecipa` segundos antes da primeira
-    palavra da linha; o primeiro plano começa no zero."""
-    cortes = [0.0] + [max(0.0, t - antecipa) for t in inicios[1:]] + [fim]
+    palavra da linha; o primeiro plano começa no zero. Com `qps` (quadros por segundo), cada
+    corte vai para o quadro mais perto, como numa edição: assim o primeiro quadro do plano é o
+    começo dele, e o soco no corte aparece inteiro."""
+    cortes = [0.0] + [max(0.0, t - antecipa) for t in inicios[1:]]
+    if qps:
+        cortes = [round(c * qps) / qps for c in cortes]
+    cortes.append(fim)
     return [(cortes[i], cortes[i + 1]) for i in range(len(inicios))]
 
 

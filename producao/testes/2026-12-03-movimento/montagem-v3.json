@@ -1,0 +1,449 @@
+{
+  "roteiro": "roteiros/01-zero-vira-zumbi/roteiro.md",
+  "bloco": "0:00 · Gancho do futuro",
+  "linhas": 17,
+  "saida": "gancho-movimento-v3.mp4",
+  "camera": {
+    "zoom_base": 1.06,
+    "deriva_zoom": 0.02,
+    "deriva_pan": 0.006,
+    "soco": 0.025,
+    "soco_duracao": 0.2
+  },
+  "cor": {
+    "saturacao": 1.6
+  },
+  "narracao": {
+    "audio": "narracao/narracao-bruta.mp3",
+    "alinhamento": "narracao/alinhamento.json",
+    "voz": "Kromo - narrador (voz 3), feita no Voice Design da ElevenLabs e escolhida pelo usuário em 03/12/2026; modelo eleven_v3, com marcas de emoção",
+    "max_pausa": 0.12,
+    "ppm": 230,
+    "pausas": {
+      "11": 0.3,
+      "14": 0.3,
+      "15": 0.5,
+      "16": 0.45,
+      "17": 0.35
+    }
+  },
+  "legenda": {
+    "chaves": [
+      "ZERO",
+      "ZUMBI",
+      "FALSO",
+      "FESTA",
+      "DEZ",
+      "NOVE",
+      "FUI EU",
+      "OITO"
+    ],
+    "tamanho": 0.105,
+    "altura": 0.82
+  },
+  "megafone": [
+    6,
+    7,
+    10,
+    13,
+    16
+  ],
+  "musicas": {
+    "tensa": {
+      "arquivo": "musica-tensa.mp3",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Snow%20Queen.mp3",
+      "credito": "\"The Snow Queen\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)",
+      "comeco": 0,
+      "tique_taque": true
+    },
+    "cidade": {
+      "arquivo": "musica-cidade.mp3",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+      "credito": "\"Monkeys Spinning Monkeys\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)",
+      "comeco": 0
+    }
+  },
+  "musica_geral": {
+    "abaixo_da_voz_db": 15,
+    "passa_altas_hz": 180
+  },
+  "final": 1.5,
+  "planos": [
+    {
+      "fundo": "../2026-12-03-gancho/imagens/meteoro.jpg",
+      "centro": [
+        0.5,
+        0.42
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/meteoro.jpg",
+      "centro": [
+        0.5,
+        0.42
+      ],
+      "zoom": [
+        1.25,
+        1.3
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/zumbi-brocolis.jpg",
+      "centro": [
+        0.55,
+        0.5
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/quadra-diretora.jpg",
+      "centro": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/quadra-diretora.jpg",
+      "desfoque": 14,
+      "escurecer": 0.15,
+      "centro": [
+        0.5,
+        0.45
+      ],
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "expressao-envergonhado",
+          "zumbi": true,
+          "x": 0.5,
+          "base": 1.06,
+          "altura": 0.95,
+          "entra": {
+            "de": "baixo",
+            "duracao": 0.3
+          },
+          "respira": true,
+          "fala": true
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/diretora-telao.jpg",
+      "centro": [
+        0.5,
+        0.4
+      ],
+      "camadas": [
+        {
+          "tipo": "tela",
+          "gabarito": true,
+          "caixa": [
+            0.336,
+            0.0,
+            0.899,
+            0.548
+          ],
+          "centro": [
+            0.69,
+            0.27
+          ],
+          "mascara_escura": true
+        },
+        {
+          "tipo": "carimbo",
+          "texto": "FALSO",
+          "x": 0.69,
+          "y": 0.29,
+          "tamanho": 0.12,
+          "angulo": 14,
+          "quando": "falso"
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/faixa-festa.jpg",
+      "centro": [
+        0.5,
+        0.5
+      ],
+      "camadas": [
+        {
+          "tipo": "xis",
+          "x": 0.5,
+          "y": 0.55,
+          "tamanho": 0.62,
+          "quando": "não tem"
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/multidao-virando.jpg",
+      "centro": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/quadra-diretora.jpg",
+      "zoom": [
+        1.5,
+        1.55
+      ],
+      "centro": [
+        0.62,
+        0.55
+      ],
+      "camadas": [
+        {
+          "tipo": "relogio",
+          "aro": true,
+          "cx": 0.85,
+          "cy": 0.33,
+          "raio": 0.075,
+          "hora": 9,
+          "minuto": 0,
+          "ate": [
+            10,
+            15
+          ],
+          "duracao": 0.45,
+          "fundo": [
+            250,
+            250,
+            246
+          ],
+          "quando": "recreio"
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/diretora-telao.jpg",
+      "zoom": [
+        1.0,
+        1.03
+      ],
+      "centro": [
+        0.62,
+        0.33
+      ],
+      "camadas": [
+        {
+          "tipo": "tela",
+          "numero": "10",
+          "caixa": [
+            0.336,
+            0.0,
+            0.899,
+            0.548
+          ],
+          "centro": [
+            0.69,
+            0.28
+          ],
+          "mascara_escura": true,
+          "pulo": true
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/duda.jpg",
+      "centro": [
+        0.5,
+        0.45
+      ],
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "expressao-feliz",
+          "zumbi": true,
+          "x": 0.27,
+          "base": 1.03,
+          "altura": 0.82,
+          "respira": true,
+          "fala": true,
+          "acoes": [
+            {
+              "tipo": "pulinho",
+              "quando": "Duda"
+            }
+          ],
+          "trocas": [
+            {
+              "quando": "Duda",
+              "peca": "expressao-apaixonado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/duda.jpg",
+      "efeito": "lembranca",
+      "zoom": [
+        1.3,
+        1.36
+      ],
+      "centro": [
+        0.72,
+        0.5
+      ],
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "expressao-surpreso",
+          "zumbi": true,
+          "x": 0.42,
+          "base": 1.05,
+          "altura": 0.8,
+          "respira": true,
+          "balanca": {
+            "graus": 4,
+            "periodo": 2.0
+          },
+          "trocas": [
+            {
+              "quando": "resultado",
+              "peca": "expressao-envergonhado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/diretora-telao.jpg",
+      "zoom": [
+        1.12,
+        1.15
+      ],
+      "centro": [
+        0.62,
+        0.33
+      ],
+      "camadas": [
+        {
+          "tipo": "tela",
+          "numero": "9",
+          "caixa": [
+            0.336,
+            0.0,
+            0.899,
+            0.548
+          ],
+          "centro": [
+            0.69,
+            0.28
+          ],
+          "mascara_escura": true,
+          "pulo": true
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/multidao-virando.jpg",
+      "desfoque": 18,
+      "escurecer": 0.35,
+      "zoom": [
+        1.0,
+        1.25
+      ],
+      "centro": [
+        0.5,
+        0.4
+      ],
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "expressao-pensativo",
+          "zumbi": true,
+          "x": 0.5,
+          "base": 1.08,
+          "altura": 0.95,
+          "respira": true,
+          "fala": {
+            "forca": 0.015
+          }
+        }
+      ],
+      "curva_zoom": "Ease In"
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/multidao-virando.jpg",
+      "desfoque": 18,
+      "escurecer": 0.45,
+      "zoom": [
+        1.12,
+        1.16
+      ],
+      "centro": [
+        0.5,
+        0.42
+      ],
+      "tremor": 0.25,
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "expressao-assustado",
+          "zumbi": true,
+          "x": 0.5,
+          "base": 1.2,
+          "altura": 1.12,
+          "acoes": [
+            {
+              "tipo": "susto",
+              "em": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/diretora-telao.jpg",
+      "zoom": [
+        1.25,
+        1.28
+      ],
+      "centro": [
+        0.62,
+        0.33
+      ],
+      "camadas": [
+        {
+          "tipo": "tela",
+          "numero": "8",
+          "caixa": [
+            0.336,
+            0.0,
+            0.899,
+            0.548
+          ],
+          "centro": [
+            0.69,
+            0.28
+          ],
+          "mascara_escura": true,
+          "pulo": true
+        }
+      ]
+    },
+    {
+      "fundo": "../2026-12-03-gancho/imagens/rua-segunda.jpg",
+      "rebobinar": {
+        "duracao": 1.0,
+        "de": 6.0
+      },
+      "centro": [
+        0.5,
+        0.5
+      ],
+      "camadas": [
+        {
+          "tipo": "titulo",
+          "texto": "SEGUNDA-FEIRA",
+          "y": 0.13,
+          "tamanho": 0.085,
+          "quando": "segunda-feira",
+          "atraso": 0.7
+        }
+      ]
+    }
+  ]
+}

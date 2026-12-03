@@ -59,30 +59,90 @@ def mascara_valida():
     return m
 
 
-def camera_entre(cv2, orb, a, b, kp_a=None):
-    """Transformação de semelhança (zoom, giro, deslocamento) que leva o quadro a ao b."""
-    ka, da = kp_a if kp_a else orb.detectAndCompute(a, None)
-    kb, db = orb.detectAndCompute(b, None)
-    if da is None or db is None or len(ka) < 12 or len(kb) < 12:
-        return None, (kb, db), 0
-    pares = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(da, db)
-    if len(pares) < 12:
-        return None, (kb, db), 0
-    pa = np.float32([ka[p.queryIdx].pt for p in pares])
-    pb = np.float32([kb[p.trainIdx].pt for p in pares])
-    M, inl = cv2.estimateAffinePartial2D(pa, pb, method=cv2.RANSAC, ransacReprojThreshold=2.0)
+def cantos(cv2, q, mascara):
+    return cv2.goodFeaturesToTrack(q, maxCorners=500, qualityLevel=0.01, minDistance=7,
+                                   mask=mascara, blockSize=7)
+
+
+def camera_entre(cv2, a, b, mascara, pa=None):
+    """Transformação de semelhança (zoom, giro, deslocamento) que leva o quadro a ao b, e quantos
+    pontos concordam com ela. Os pontos são cantos do quadro a, fora das bordas e da faixa da
+    legenda (texto parado puxaria a câmera medida para zero), seguidos até o b pelo fluxo óptico
+    (Lucas-Kanade, ida e volta), que acha o movimento com fração de pixel: a deriva lenta da
+    câmera anda menos de 1 pixel por quadro nesta medição."""
+    if pa is None:
+        pa = cantos(cv2, a, mascara)
+    if pa is None or len(pa) < 12:
+        return None, 0
+    criterio = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 40, 0.001)
+    pb, ok_ida, _ = cv2.calcOpticalFlowPyrLK(a, b, pa, None, winSize=(21, 21), maxLevel=3,
+                                             criteria=criterio)
+    volta, ok_volta, _ = cv2.calcOpticalFlowPyrLK(b, a, pb, None, winSize=(21, 21), maxLevel=3,
+                                                  criteria=criterio)
+    erro = np.linalg.norm((volta - pa).reshape(-1, 2), axis=1)
+    ok = (ok_ida.ravel() == 1) & (ok_volta.ravel() == 1) & (erro < 0.5)
+    if ok.sum() < 12:
+        return None, int(ok.sum())
+    M, inl = cv2.estimateAffinePartial2D(pa[ok], pb[ok], method=cv2.RANSAC, ransacReprojThreshold=1.0)
     n = int(inl.sum()) if inl is not None else 0
     if M is None or n < 12:
-        return None, (kb, db), n
-    return M, (kb, db), n
+        return None, n
+    return M, n
+
+
+class Camera:
+    """Segue a câmera dentro de um plano. Cada quadro é comparado com uma âncora (o primeiro
+    quadro do plano), e não só com o quadro anterior: somar medidas de menos de 1 pixel, quadro a
+    quadro, exagerava a deriva lenta em uns 20% (medido no vídeo de calibração do teste). O
+    movimento de um quadro para o outro sai da diferença entre duas medidas contra a âncora, e a
+    soma no plano dá o movimento medido de uma vez. A âncora passa para o quadro anterior quando
+    a medida fica fraca (personagens cobrindo o fundo) ou a câmera já andou muito."""
+    LONGE = 0.08     # zoom (em log) ou pan (da largura) a partir do qual a âncora muda
+
+    def __init__(self, cv2, mascara):
+        self.cv2, self.mascara = cv2, mascara
+        self.ancora = None
+
+    def ancorar(self, q):
+        self.ancora, self.pts, self.A_ant = q, cantos(self.cv2, q, self.mascara), np.eye(3)
+
+    def _fraca(self, M, n):
+        if M is None or self.pts is None or n < max(30, 0.4 * len(self.pts)):
+            return True
+        dx, dy = pan_do_centro(M)
+        return abs(math.log(math.hypot(M[0, 0], M[1, 0]))) > self.LONGE or math.hypot(dx, dy) > self.LONGE
+
+    def seguir(self, ant, q):
+        """(M, n): a transformação do quadro anterior ao q, e quantos pontos concordam com a medida."""
+        if self.ancora is None:
+            self.ancorar(ant)
+        M, n = camera_entre(self.cv2, self.ancora, q, self.mascara, self.pts)
+        if self._fraca(M, n) and self.ancora is not ant:
+            self.ancorar(ant)
+            M, n = camera_entre(self.cv2, ant, q, self.mascara, self.pts)
+        if M is None:
+            self.ancorar(q)
+            return None, n
+        A = np.vstack([M, [0.0, 0.0, 1.0]])
+        passo = (A @ np.linalg.inv(self.A_ant))[:2]
+        self.A_ant = A
+        return passo, n
+
+
+def pan_do_centro(M):
+    """Quanto o centro da tela anda (dx, dy, em fração da largura). Num zoom puro no centro, o
+    pan é zero; o deslocamento da matriz, medido no canto, misturaria zoom com pan."""
+    cx, cy = LARG / 2, ALT / 2
+    return ((M[0, 0] * cx + M[0, 1] * cy + M[0, 2] - cx) / LARG,
+            (M[1, 0] * cx + M[1, 1] * cy + M[1, 2] - cy) / LARG)
 
 
 def medir(video, inicio=0.0, fim=None):
     import cv2
     fps = fps_do_video(video)
-    orb = cv2.ORB_create(nfeatures=700, fastThreshold=12)
     valida = mascara_valida()
-    linhas, ant, kp_ant, plano = [], None, None, 1
+    camera = Camera(cv2, valida)
+    linhas, ant, plano = [], None, 1
     pequeno_ant, difs = None, []
     for i, q in enumerate(quadros(video, inicio, fim)):
         t = inicio + i / fps
@@ -96,14 +156,21 @@ def medir(video, inicio=0.0, fim=None):
             if d > 22 and d > 3 * base + 6:
                 plano += 1
                 lin.update(plano=plano, corte=1)
-                kp_ant = None
+                camera.ancorar(q)
             else:
-                M, kp_ant, n = camera_entre(cv2, orb, ant, q, kp_ant)
+                M, n = camera.seguir(ant, q)
                 lin['confianca'] = n
                 if M is not None:
                     s = math.hypot(M[0, 0], M[1, 0])
-                    lin.update(zoom=round(s, 5), giro=round(math.degrees(math.atan2(M[1, 0], M[0, 0])), 4),
-                               dx=round(M[0, 2] / LARG, 5), dy=round(M[1, 2] / LARG, 5))
+                    dx, dy = pan_do_centro(M)
+                    lin.update(zoom=round(s, 6), giro=round(math.degrees(math.atan2(M[1, 0], M[0, 0])), 4),
+                               dx=round(dx, 6), dy=round(dy, 6))
+                # Para o resto, o quadro anterior é alinhado com a medida direta entre os dois, que
+                # encaixa melhor de um quadro para o outro; a da âncora acerta o caminho do plano.
+                M_direto, _ = camera_entre(cv2, ant, q, valida)
+                if M_direto is not None:
+                    M = M_direto
+                if M is not None:
                     torto = cv2.warpAffine(ant, M, (LARG, ALT), borderMode=cv2.BORDER_REPLICATE)
                 else:
                     torto = ant
@@ -281,14 +348,19 @@ def escrever(pasta, fps, linhas, planos):
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--resumir':
         pasta = sys.argv[2]
-        linhas = list(csv.DictReader(open(os.path.join(pasta, 'quadros.csv'))))
+        caminho = os.path.join(pasta, 'quadros.csv')
+        if not os.path.exists(caminho) and os.path.exists(caminho + '.gz'):  # como fica no repositório
+            import gzip
+            linhas = list(csv.DictReader(gzip.open(caminho + '.gz', 'rt')))
+        else:
+            linhas = list(csv.DictReader(open(caminho)))
         for lin in linhas:
             for k in ('t', 'zoom', 'dx', 'dy', 'giro', 'resto'):
                 lin[k] = float(lin[k])
             for k in ('plano', 'corte', 'confianca'):
                 lin[k] = int(lin[k])
-        ts = [lin['t'] for lin in linhas[:200]]
-        fps = round(1 / float(np.median(np.diff(ts))), 3)
+        # os tempos estão arredondados em milésimos: a conta vai do primeiro ao último quadro
+        fps = round((len(linhas) - 1) / (linhas[-1]['t'] - linhas[0]['t']), 3)
         escrever(pasta, fps, linhas, resumir_planos(fps, linhas))
         return
     ap = argparse.ArgumentParser()

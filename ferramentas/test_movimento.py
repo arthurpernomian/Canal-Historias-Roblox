@@ -175,7 +175,7 @@ def test_camera_com_soco_no_corte_e_deriva():
     assert camera_no_instante(pl, cam, 0.2, 2.0, 0)[0] == pytest.approx(1.06)
     assert camera_no_instante(pl, cam, 2.0, 2.0, 0)[0] == pytest.approx(1.15)
     z, cx, _ = camera_no_instante({}, cam, 2.0, 2.0, 0)          # sem zoom no plano: a deriva
-    assert z == pytest.approx(1.014) and cx == pytest.approx(0.5 + 0.028)
+    assert z == pytest.approx(1.014 * 1.022) and cx == pytest.approx(0.5 + 0.028)  # com a folga do soco
     assert camera_no_instante({}, cam, 2.0, 2.0, 1)[1] == pytest.approx(0.5 - 0.028)
     z = camera_no_instante({}, dict(cam, zoom_base=1.06), 2.0, 2.0, 0)[0]  # a deriva parte do zoom_base
     assert z == pytest.approx(1.06 * 1.014)
@@ -183,6 +183,11 @@ def test_camera_com_soco_no_corte_e_deriva():
     assert camera_no_instante({'zoom': [1.1, 1.2], 'soco': 0.03}, {}, 0.0, 2.0, 0)[0] == pytest.approx(1.1 / 1.03)
     assert camera_no_instante({'zoom': [1.0, 1.1], 'soco': 0}, cam, 0.0, 2.0, 0)[0] == 1.0
     assert camera_no_instante({'zoom': [1.0, 1.1]}, cam, 0.0, 2.0, 0)[0] == 1.0  # nunca abaixo de 1
+    # o soco precisa de folga: num plano que começa no zoom 1, a câmera fica (1 + soco) mais perto
+    # no plano todo, para o soco aparecer (antes, ele ficava abaixo de 1 e sumia)
+    assert camera_no_instante({'zoom': [1.0, 1.1]}, cam, 0.2, 2.0, 0)[0] == pytest.approx(1.01 * 1.022)
+    assert camera_no_instante({'zoom': [1.0, 1.1]}, cam, 2.0, 2.0, 0)[0] == pytest.approx(1.1 * 1.022)
+    assert camera_no_instante({'zoom': [1.01, 1.1]}, cam, 0.0, 2.0, 0)[0] == pytest.approx(1.0)
     z, cx, cy = camera_no_instante({'zoom': [1, 1.2], 'centro': [0.4, 0.5], 'centro_fim': [0.6, 0.5],
                                     'curva_zoom': 'linear'}, {}, 1.0, 2.0, 0)
     assert z == pytest.approx(1.1) and cx == pytest.approx(0.5)

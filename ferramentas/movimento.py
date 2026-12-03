@@ -205,7 +205,8 @@ def camera_no_instante(pl, cam, tl, dur, indice):
       aproxima e anda para o lado devagar, tanto por segundo (o pan troca de lado a cada plano);
     - "zoom_base": o zoom com que esses planos começam (1,06 deixa 2,8% de folga de cada lado
       para o pan andar; com zoom 1 não sobra imagem para os lados).
-    O zoom nunca fica abaixo de 1 (a imagem não pode faltar na tela).
+    O zoom nunca fica abaixo de 1 (a imagem não pode faltar na tela); num plano com soco que começa
+    perto do zoom 1, a câmera fica (1 + soco) / zoom inicial mais perto no plano todo.
     Devolve (zoom, cx, cy)."""
     u = min(max(tl / max(dur, 1e-6), 0.0), 1.0)
     if 'zoom' in pl:
@@ -223,6 +224,9 @@ def camera_no_instante(pl, cam, tl, dur, indice):
     soco = pl.get('soco', cam.get('soco', 0.0))
     if soco:
         z /= 1 + soco * (1 - bezier(CURVAS['soco'], tl / cam.get('soco_duracao', 0.2)))
+        # o soco precisa de folga: se o plano começa perto do zoom 1, a câmera fica mais perto
+        # no plano todo, para o começo do soco não cair abaixo de 1 (e o soco não sumir)
+        z *= max(1.0, (1 + soco) / z0)
     return max(z, 1.0), cx, cy
 
 

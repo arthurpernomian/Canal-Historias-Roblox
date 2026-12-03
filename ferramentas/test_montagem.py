@@ -75,6 +75,11 @@ def test_primeira_palavra_das_linhas():
 def test_planos():
     assert planos([0.0, 1.0, 2.5], fim=4.0, antecipa=0.05) == pytest.approx(
         [(0.0, 0.95), (0.95, 2.45), (2.45, 4.0)])
+    # com qps, o corte cai num quadro: o primeiro quadro do plano é o começo dele (tl = 0), e o
+    # soco no corte começa inteiro (entre dois quadros, a parte mais rápida dele se perdia)
+    cortes = planos([0.0, 1.0, 2.5], fim=4.0, antecipa=0.06, qps=30)  # 0,94 e 2,44 s
+    assert cortes == [(0.0, 28 / 30), (28 / 30, 73 / 30), (73 / 30, 4.0)]
+    assert [i for i in range(120) if i / 30 == cortes[1][0]] == [28]
 
 
 def test_janela_do_zoom_fica_dentro_da_imagem():

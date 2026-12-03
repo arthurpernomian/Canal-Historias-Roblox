@@ -1065,7 +1065,7 @@ def main():
         voz, pal, inicios, fator = preparar_narracao(pasta, m['narracao'],
                                                      [x['narracao'] for x in linhas], tmp)
         total = pal[-1]['fim'] + m.get('final', 1.2)
-        tempos = planos([pal[i]['ini'] for i in inicios], total)
+        tempos = planos([pal[i]['ini'] for i in inicios], total, qps=QPS)
         janelas = janelas_da_legenda(pal)
         faixas, y0 = faixas_da_legenda(pal, m.get('legenda', {}))
         stills = [montar_plano(pasta, pecas, pl, m.get('cor')) for pl in m['planos']]

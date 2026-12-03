@@ -75,12 +75,15 @@ vão para `analises/<pasta>/movimento/` e para a tabela de
 
 | Script | O que faz |
 |---|---|
-| `medir_movimento.py VIDEO PASTA [--inicio S] [--fim S]` | mede todos os quadros: cortes, câmera (zoom, pan e giro de um quadro para o outro) e o "resto" (o que muda além da câmera, em geral os personagens). Salva `quadros.csv`, `planos.csv` (com a curva do Editor de Curvas que mais parece com o caminho da câmera) e `resumo.txt`, com a receita: o soco no corte, a deriva da câmera e as 4 classes dos personagens. Um vídeo de 30 min leva uns 8 min |
+| `medir_movimento.py VIDEO PASTA [--inicio S] [--fim S]` | mede todos os quadros: cortes, câmera (zoom, pan e giro de um quadro para o outro) e o "resto" (o que muda além da câmera, em geral os personagens). Salva `quadros.csv`, `planos.csv` (com a curva do Editor de Curvas que mais parece com o caminho da câmera) e `resumo.txt`, com a receita: o soco no corte, a deriva da câmera e as 4 classes dos personagens. A câmera é seguida por fluxo óptico, com fração de pixel, contra o primeiro quadro do plano; o pan é o quanto o centro da tela anda; a faixa da legenda fica de fora. Um vídeo de 30 min leva uns 8 min |
 | `medir_movimento.py --resumir PASTA` | refaz o `resumo.txt` a partir do `quadros.csv` da pasta, sem medir de novo |
 | `medir_cores.py VIDEO planos.csv` ou `medir_cores.py PASTA_DE_IMAGENS` | saturação e brilho médios e a paleta de 10 cores (o quadro do meio de cada plano, sem a faixa da legenda; ou cada imagem da pasta) |
 
 Comprima o `quadros.csv` antes de salvar no repositório (`gzip -9`).
-Testes: `python3 -I -m pytest -q ferramentas/test_medir_movimento.py`.
+Testes: `python3 -I -m pytest -q ferramentas/test_medir_movimento.py`. Um deles monta um vídeo
+com zoom e pan de tamanho conhecido e confere se a medida acerta. Até 03/12/2026, a ferramenta
+media a câmera lenta com uns 25% do valor certo (somava, quadro a quadro, movimentos de menos
+de 1 pixel, e o texto parado da legenda puxava a medida para zero); as medidas foram refeitas.
 
 ## 4. Separar voz, música e efeitos (Demucs)
 
@@ -273,17 +276,48 @@ python3 -I ferramentas/audicao_vozes.py producao/voz/audicao.json producao/voz/a
 O formato da lista está no começo do script. A audição atual e a tabela das
 vozes estão em `producao/voz.md`.
 
-## 10. A biblioteca visual
+## 10. O cérebro e a biblioteca visual
 
-Refaça os dois quando o motor de movimento ganhar ou mudar um movimento, uma
-curva ou uma peça, ou quando entrar uma referência nova:
+O cérebro do canal (`cerebro/`, mapa em `cerebro/LEIAME.md`) tem fontes
+escritas à mão (`regras.md`, `temas.md`, `prompt.md`, `biblioteca.json`,
+`chatgpt/pedidos.md`) e partes que saem delas por script. Depois de mudar uma
+fonte, refaça o que sai dela e rode o teste:
+
+```
+python3 -I ferramentas/cerebro_assets.py kromo                       # o Kromo mudou
+python3 -I ferramentas/cerebro_assets.py cenario IMAGEM --nome NOME  # cenário novo
+python3 -I ferramentas/pranchas.py
+python3 -I ferramentas/biblioteca_visual.py
+python3 -I -m pytest -q ferramentas/test_cerebro.py
+```
+
+- `cerebro_assets.py`: as imagens leves de `cerebro/assets/`. `kromo` recorta
+  cada expressão e cada pose do Kromo (as peças saem de
+  `producao/avatar/oficial/` com o `avatar_pecas.py`) e salva em WebP, com
+  480 px de altura; `cenario` põe um cenário em 1280 × 720.
+- `pranchas.py`: as 8 pranchas de `cerebro/biblioteca/pranchas/`, imagens com
+  o id de cada item embaixo, para a IA olhar a biblioteca (ela não abre a
+  página nem assiste vídeo). As tiras dos movimentos saem do motor de
+  verdade.
+- `biblioteca_visual.py`: a `cerebro/biblioteca/biblioteca-visual.html`. A
+  página é o modelo `ferramentas/biblioteca_visual_modelo.html` com os dados
+  dentro (a biblioteca, os blocos e modelos de prompt, as curvas, as cores
+  medidas). Mudou o jeito da página: mexa no modelo. Mudou o conteúdo: mexa
+  nas fontes. Para publicar a página com os arquivos ao lado, gere com
+  `--assets assets --saida PASTA/biblioteca-visual.html`
+  (`cerebro/biblioteca/LEIAME.md`, "Quando atualizar").
+- `test_cerebro.py`: confere se todo prompt de imagem (os exemplos do cérebro
+  e as `imagens.md` dos vídeos) começa com uma linha de tema da tabela, quando
+  é cenário ou cena, e termina com um bloco de estilo inteiro; se a tabela de
+  temas bate com a biblioteca; se os ids são únicos; e se tudo o que a
+  biblioteca cita existe.
+
+O vídeo do catálogo de movimentos (`cerebro/biblioteca/catalogo/movimentos.mp4`)
+sai de outro script; refaça quando o motor ganhar ou mudar um movimento, uma
+curva ou uma peça:
 
 ```
 python3 -I ferramentas/catalogo_movimentos.py cerebro/biblioteca/catalogo/movimentos.mp4 [--pecas PASTA]
-python3 -I ferramentas/biblioteca_visual.py [--pecas PASTA]
 ```
 
-O primeiro monta o vídeo com cada movimento do motor (a lista fica em `DEMOS`,
-no começo do script). O segundo monta o `cerebro/biblioteca/biblioteca-visual.html`: o
-simulador das curvas, as peças do Kromo e as cores medidas (das pastas
-`analises/*/movimento/` e dos `cores.txt` dos testes).
+A lista dos movimentos fica em `DEMOS`, no começo do script.
