@@ -1,13 +1,13 @@
 Duração medida: 1476.7 s (88604 quadros a 60 por segundo)
 Planos: 1451 (59.0 cortes por minuto)
-Planos com a câmera andando: 631 de 1451 (43%), 79% do tempo
-  por tipo: zoom: 6, pan: 231, zoom+pan: 394
-  curvas mais parecidas: linear: 142, ease in: 89, arranque tardio: 81, ease out: 74, soco: 59, estalo: 30, passa e volta: 29, easy ease: 15, pico suave: 14, freio longo: 12, pico: 9, geo all day: 6, suave: 6
-  zoom: mediana 1.023x; aproxima em 211, afasta em 189
-Movimento dos personagens (resto): mediana por plano 0.0009; planos quase parados (resto < 0,002): 789 de 1451
-Quadros sem nada mudando além da câmera: 84%
-Receita (planos de 1 s ou mais, com a câmera bem medida: 500)
-  soco no corte (zoom nos primeiros 0,2 s): mediana -0.0%; planos com soco acima de 1%: 12%
-  deriva do zoom depois do soco: mediana 0.07% por s (quartis -0.61 a 1.28)
-  deriva do pan: mediana 3.02% da largura por s (quartis 0.82 a 10.55)
-Personagens (planos de 0,5 s ou mais: 645): parados 20%, troca seca de pose ou expressão 11%, mexendo boa parte do plano 12%, pequenos movimentos 57%
+Planos com a câmera andando: 637 de 1451 (44%), 82% do tempo
+  por tipo: zoom: 44, pan: 303, zoom+pan: 290
+  curvas mais parecidas: linear: 225, ease out: 74, ease in: 67, arranque tardio: 66, soco: 49, estalo: 28, passa e volta: 16, easy ease: 13, geo all day: 12, freio longo: 11, suave: 9, pico suave: 6, pico: 4
+  zoom: mediana 1.030x; aproxima em 195, afasta em 139
+Movimento dos personagens (resto): mediana por plano 0.0006; planos quase parados (resto < 0,002): 810 de 1451
+Quadros sem nada mudando além da câmera: 85%
+Receita (planos de 1 s ou mais, com a câmera bem medida: 425)
+  soco no corte (zoom nos primeiros 0,2 s): mediana 0.0%; planos com soco acima de 1%: 10%
+  deriva do zoom depois do soco: mediana 0.01% por s (quartis -0.05 a 0.62)
+  deriva do pan: mediana 2.06% da largura por s (quartis 0.76 a 5.96)
+Personagens (planos de 0,5 s ou mais: 645): parados 24%, troca seca de pose ou expressão 9%, mexendo boa parte do plano 12%, pequenos movimentos 56%

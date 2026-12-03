@@ -303,12 +303,15 @@ def linhas_da_receita(r):
     ]
 
 
-def escrever(pasta, fps, linhas, planos):
+def escrever(pasta, fps, linhas, planos, com_quadros=True):
+    """Grava planos.csv e resumo.txt (e quadros.csv, menos ao refazer o resumo de uma pasta do
+    repositório, onde os quadros já estão em quadros.csv.gz)."""
     os.makedirs(pasta, exist_ok=True)
-    with open(os.path.join(pasta, 'quadros.csv'), 'w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=list(linhas[0]))
-        w.writeheader()
-        w.writerows(linhas)
+    if com_quadros:
+        with open(os.path.join(pasta, 'quadros.csv'), 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(linhas[0]))
+            w.writeheader()
+            w.writerows(linhas)
     with open(os.path.join(pasta, 'planos.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(planos[0]))
         w.writeheader()
@@ -349,7 +352,8 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--resumir':
         pasta = sys.argv[2]
         caminho = os.path.join(pasta, 'quadros.csv')
-        if not os.path.exists(caminho) and os.path.exists(caminho + '.gz'):  # como fica no repositório
+        do_gz = not os.path.exists(caminho) and os.path.exists(caminho + '.gz')  # como fica no repositório
+        if do_gz:
             import gzip
             linhas = list(csv.DictReader(gzip.open(caminho + '.gz', 'rt')))
         else:
@@ -361,7 +365,7 @@ def main():
                 lin[k] = int(lin[k])
         # os tempos estão arredondados em milésimos: a conta vai do primeiro ao último quadro
         fps = round((len(linhas) - 1) / (linhas[-1]['t'] - linhas[0]['t']), 3)
-        escrever(pasta, fps, linhas, resumir_planos(fps, linhas))
+        escrever(pasta, fps, linhas, resumir_planos(fps, linhas), com_quadros=not do_gz)
         return
     ap = argparse.ArgumentParser()
     ap.add_argument('video')

@@ -1,5 +1,5 @@
 # Testes do roteiro_medir.py. Rode com: python3 -I -m pytest -q ferramentas/test_roteiro_medir.py
-from roteiro_medir import (avisos, efeitos, frases, ler_linhas, onde, palavras,
+from roteiro_medir import (avisos, avisos_do_bloco, efeitos, frases, ler_linhas, onde, palavras,
                            palavras_entre_aspas, pausa, preencher, resumo,
                            tempos, trechos_iguais)
 
@@ -103,3 +103,11 @@ def test_trechos_iguais():
 def test_onde():
     assert onde(ler_linhas(EXEMPLO), "DIRETORA", 60) == [7]
     assert onde(ler_linhas(EXEMPLO), "telão", 60) == [11]
+
+
+def test_avisos_do_bloco_efeitos_por_minuto():
+    # o plano.md pede de 2 a 6 efeitos por minuto em cada bloco
+    assert avisos_do_bloco(dict(dur=30.0, efeitos=4)) == ['8,0 efeitos por minuto (o plano pede de 2 a 6)']
+    assert avisos_do_bloco(dict(dur=60.0, efeitos=3)) == []
+    assert avisos_do_bloco(dict(dur=120.0, efeitos=1)) == ['0,5 efeitos por minuto (o plano pede de 2 a 6)']
+    assert avisos_do_bloco(dict(dur=20.0, efeitos=0)) == []  # bloco curto: poucos efeitos não é erro

@@ -18,7 +18,7 @@ tema só gira oito "botões", sempre dentro dessas regras. Tudo nesta página é
 | 3. Os cenários | Cenário vazio + personagem recortado |
 | 4. Os personagens e as criaturas da história | O ritmo: cortes, câmera que nunca para, curvas |
 | 5. A música e os efeitos (sempre sem bateria) | A legenda e o formato |
-| 6. A dose dos acentos de câmera (soco, tremor, aproximação) | Música uns 15 dB abaixo da voz |
+| 6. A dose dos acentos de câmera (soco forte, tremor, aproximação) | Música uns 15 dB abaixo da voz |
 | 7. As inserções gráficas mais usadas | Nada que assuste de verdade uma criança de 8 anos |
 | 8. As expressões do Kromo mais usadas | Nada copiado |
 
@@ -44,9 +44,15 @@ da biblioteca visual.
 | `fantasia`: magia e poderes | poder secreto, desejo, portal, criatura mágica | Luz e cores: luz mágica com brilhos e partículas douradas, céu roxo e rosa, destaques em turquesa e dourado. | #8E6CEF #FF6FB5 #FFC83D #2ED3C6 #2E3A8C |
 | `espaco`: espaço, robôs e futuro | nave, alien, robô, invenção | Luz e cores: luz fria de neon azul e ciano com acentos quentes em laranja e magenta; estrelas e planetas coloridos; metal de blocos brilhante. | #3D7BFF #2EE6F0 #E040FB #FF8A3D #141A3A |
 | `games`: games e esporte | campeonato, partida, rival, time | Luz e cores: luz de arena, holofotes brancos e destaques em verde de gramado, azul elétrico, amarelo e vermelho. | #3FBF5A #3D7BFF #FFD23F #EB2328 #FFFFFF |
+| `noite`: noite tranquila (só de apoio) | cenas de noite em vídeo que não é de terror: quarto, rua, festa, céu | Luz e cores: noite tranquila, céu azul-arroxeado com lua e estrelas, luzes quentes de abajur, de poste e de janela; sombras coloridas, nunca pretas. | #2E3A8C #6B5BD6 #FFC857 #FF9F68 #9FD8FF |
 
 Um tema que não está aqui: use o mais parecido e anote a escolha na ficha de
 estilo. Se ele se repetir, proponha ao usuário um tema novo nesta tabela.
+
+O `noite` não é tema principal: entra de apoio, nas cenas de noite de um vídeo
+que não é de terror (o quarto do Kromo antes de dormir, a festa à noite).
+Noite com medo usa a linha do `terror`. [proposta, 03/12/2026, depois do teste
+do cérebro]
 
 ## 3. Terror no nosso estilo: "terror de brincadeira"
 
@@ -76,9 +82,15 @@ estilo. Se ele se repetir, proponha ao usuário um tema novo nesta tabela.
 
 ## 4. Curiosidade no nosso estilo
 
-- **A pergunta vira uma história do Kromo:** ele vive a curiosidade ("E se a
-  Terra parasse?" → o Kromo acorda e a Terra parou). A pergunta do título é
-  respondida com clareza até o fim.
+- **A pergunta vira uma história do Kromo:** ele vive a curiosidade ("E se eu
+  encolhesse?" → o Kromo acorda do tamanho de uma formiga). A pergunta do título
+  é respondida com clareza até o fim.
+- **Quando a resposta verdadeira é perigosa** (a Terra parando, o Sol
+  apagando), ela não acontece na história: o Kromo vive a pergunta como uma
+  ameaça que precisa impedir, e a resposta aparece nas cenas de "e se", só com
+  coisas, ar e água, sem ninguém se machucando. Assim o vídeo não ensina nada
+  falso nem mostra criança em perigo. [proposta; veio do teste do cérebro,
+  `cerebro/testes/LEIAME.md`]
 - **Fato é fato:** tudo o que o vídeo diz como verdade é conferido numa fonte
   confiável, anotada na `historia.md` do vídeo. O que é imaginação é dito como
   imaginação ("e se...", "imagina..."). [proposta]
@@ -87,7 +99,7 @@ estilo. Se ele se repetir, proponha ao usuário um tema novo nesta tabela.
 - **Luz de dia, limpa e clara**; cenários de laboratório, museu, sala de aula,
   natureza, espaço, mundo em miniatura.
 - **Inserções:** telão com número, comparação de tamanho, setas, ranking,
-  relógio. O número entra com pulo e soco.
+  relógio. O número entra com pulo, num corte (o soco vem junto).
 - **Música:** curiosa e saltitante (pizzicato, marimba, xilofone), sem
   bateria. **Efeitos:** "ding", "pop", "whoosh", tique-taque, bolhas.
 - **Expressões do Kromo:** pensativo, surpreso, maravilhado, confuso, com
@@ -98,8 +110,8 @@ estilo. Se ele se repetir, proponha ao usuário um tema novo nesta tabela.
 - Uma ideia pode ter dois temas. O **principal** dá a luz e as cores; o
   **de apoio** entra nos cenários, nos personagens e em algumas cenas.
 - A luz pode mudar de bloco para bloco (o dia na escola com a linha de
-  `escola`; a noite com a de `terror`). Cada cena do `imagens.md` diz qual
-  linha usa.
+  `escola`; a noite com a de `noite`, ou com a de `terror` quando a cena é de
+  medo). Cada cena do `imagens.md` diz qual linha usa.
 - **A crush de leve** não é um tema: é um tempero que entra em qualquer um.
 
 ## 6. A ficha de estilo do vídeo
@@ -122,6 +134,7 @@ Todo vídeo novo começa por ela, antes da história. Ela fica no começo da
 - Fatos a conferir (curiosidade): ___
 - O que não pode aparecer: ___
 - Título e thumbnail: ___
+- Short: ___ | duração do vídeo: ___ min
 ```
 
 ## 7. Dois exemplos

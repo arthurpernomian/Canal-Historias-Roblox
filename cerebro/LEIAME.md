@@ -37,7 +37,7 @@ ficha de estilo e a base da história; só depois da aprovação, o roteiro, a
 | Arquivo ou pasta | O quê |
 |---|---|
 | `regras.md` | O DNA: o que nunca muda (quem conta, o visual, o movimento, a voz, a história, a embalagem) e a lista de conferir antes de mostrar |
-| `temas.md` | O que muda com o tema: os 8 temas, a linha de cada um, o terror "de brincadeira", a curiosidade, a ficha de estilo do vídeo e dois exemplos |
+| `temas.md` | O que muda com o tema: os 9 temas (8 e a noite de apoio), a linha de cada um, o terror "de brincadeira", a curiosidade, a ficha de estilo do vídeo e dois exemplos |
 | `prompt.md` | O pedido de vídeo novo, como montar um prompt de imagem, os 4 blocos de estilo, os 7 modelos e o que responder quando o ChatGPT erra |
 | `biblioteca/` | O que já existe para reaproveitar (`biblioteca/LEIAME.md`) |
 | `biblioteca/biblioteca.json` | O índice da biblioteca, com um id que não muda para cada item: temas, personagens, 26 expressões, 10 poses, as peças do montador de personagem, cenários, objetos, materiais, movimentos, câmera, inserções e planos-tipo |

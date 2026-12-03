@@ -56,9 +56,10 @@ Os números e o jeito de fazer estão em `cerebro/biblioteca/movimento.md`.
 
 - **De 25 a 34 cortes por minuto**, um por frase ou meia frase. [medido no
   Custki]
-- **A câmera nunca para:** deriva lenta em todo plano (zoom de 0,6% e pan de
-  1% da largura por segundo) e soco de 2,2% nos acentos. [proposta, medido no
-  Custki]
+- **A câmera nunca para:** deriva lenta em todo plano (aproxima 2% e anda
+  0,6% da largura por segundo) e um soco de zoom em todo corte (`"soco":
+  0.025`, que na tela mede 3%, como no Custki "Cidade"). [proposta, medido no
+  Custki; refeito em 03/12/2026, depois que a medição foi corrigida]
 - **Expressão nova a cada corte**; troca seca na palavra-chave; fusão só em
   transformação. [medido no Custki]
 - **Curva em tudo o que se mexe** e desfoque de movimento ligado (obturador
@@ -108,7 +109,7 @@ Um vídeo, uma cena ou um prompt só sai se todas as respostas forem "sim":
 3. O Kromo é o de sempre (roupa, capuz, curativo)?
 4. Uma criança de 8 anos pode ver tudo, e cada bloco tem humor?
 5. Saturação média de 0,40 ou mais (`ferramentas/medir_cores.py`)?
-6. De 25 a 34 cortes por minuto, a câmera andando e soco nos acentos
+6. De 25 a 34 cortes por minuto, a câmera andando e soco em todo corte
    (`ferramentas/medir_movimento.py`)?
 7. Nada copiado das referências (história, falas, personagens, arte, música,
    voz)?

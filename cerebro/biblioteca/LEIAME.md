@@ -34,8 +34,9 @@ para montar e medir, a skill `recriar-animacao`.
 | `catalogo/movimentos.mp4` | Cada movimento do motor, com o nome e o pedaço do `montagem.json` que o produz |
 
 **A página publicada** (para abrir no celular ou mandar para alguém):
-https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp. É particular: só abre para
-quem o usuário der acesso.
+https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp. Em 03/12/2026, qualquer
+pessoa com o link abre a página; o usuário muda isso no menu Compartilhar
+dela.
 
 ## Quando atualizar
 

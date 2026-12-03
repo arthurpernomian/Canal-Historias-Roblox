@@ -198,7 +198,7 @@ def camera_no_instante(pl, cam, tl, dur, indice):
     """Zoom e centro da câmera tl segundos depois do começo do plano (que dura dur segundos).
     pl é o plano do montagem.json ("zoom" [começo, fim], "curva_zoom", "centro", "centro_fim");
     cam é a parte "camera" do montagem.json, que vale para todos os planos:
-    - "soco": quanto o plano começa mais aberto (0,022 = 2,2%) e fecha em "soco_duracao"
+    - "soco": quanto o plano começa mais aberto (0,025 = 2,5%) e fecha em "soco_duracao"
       segundos (0,2), com a curva "soco" (medida no Custki). Um plano pode ter o seu próprio
       "soco" (0 desliga);
     - "deriva_zoom" e "deriva_pan": para os planos sem "zoom" (ou sem "centro_fim"), a câmera

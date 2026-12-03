@@ -57,6 +57,60 @@ O que o cérebro faz contra cada falha:
 | 3. Um bloco diferente em cada prompt | `ferramentas/test_cerebro.py` reprova qualquer `imagens.md` com o bloco mudado |
 | 4. A luz inventada | A linha do tema, copiada da tabela de `temas.md`, no começo de cenários e cenas |
 
-## Rodada 2: com o cérebro
+## Rodada 2: com o cérebro (03/12/2026)
 
-(A preencher quando a rodada terminar.)
+O mesmo pedido, numa sessão nova, com o cérebro inteiro no repositório
+(`regras.md`, `temas.md`, `prompt.md`, a biblioteca, a skill
+`cerebro-do-canal` e o teste). A resposta completa está em
+`rodada-2-resposta.md`. [observado]
+
+O que deu certo:
+
+- A ficha de estilo e a história vieram antes dos prompts, tudo marcado como
+  proposta, como a skill manda.
+- **Os 6 prompts terminam com o bloco de estilo igual ao do canal**: cena no
+  fantasma da cabine, cenário no banheiro, na Terra e no quarto, folha no
+  fantasma e na Lua. No terror, o bloco ficou como é, com o "nada
+  assustador"; o clima veio da linha do tema.
+- Os 4 cenários e cenas começam com a linha do tema copiada da tabela (terror
+  no banheiro e na cabine; espaço na Terra e no quarto à noite). As folhas,
+  sem linha do tema.
+- As proibições ficaram na descrição: "Sem balão de fala, sem as letras do
+  'buuu', sem números na porta e nada escrito nas paredes"; "Sem nomes de
+  países ou de continentes, sem linhas de fronteira, sem setas e sem números".
+- Nenhuma luz inventada.
+- A sessão rodou o teste do cérebro numa cópia, com os prompts dela (13
+  passaram), e não mexeu em nenhum arquivo. Conferi os 6 prompts de novo, com
+  as mesmas regras do teste: todos certos.
+
+| | Rodada 1 (sem o cérebro) | Rodada 2 (com o cérebro) |
+|---|---|---|
+| Prompts com o bloco igual ao do canal | 0 de 6 | 6 de 6 |
+| Cenários e cenas com a linha do tema da tabela | 0 | 4 de 4 |
+| Proibições dentro do bloco | 3 prompts | nenhum |
+| Luz inventada na cena | sim | não |
+| Ficha de estilo antes dos prompts | não | sim |
+
+Pontos fracos que a rodada mostrou, e o que foi feito (03/12/2026):
+
+1. **O exemplo de `temas.md` contradizia as regras.** "E se a Terra parasse?
+   → o Kromo acorda e a Terra parou" choca com "fato é fato" e com "nada de
+   criança machucada": a resposta verdadeira é uma catástrofe. A sessão
+   resolveu sozinha (o Kromo tenta impedir a parada, e a resposta aparece nas
+   cenas de "e se", só com coisas). Virou regra na parte 4 de `temas.md`.
+2. **Não havia luz de noite fora do terror.** Para o quarto à noite, a sessão
+   usou a linha do espaço, como a skill manda, mas ela fala em "metal de
+   blocos brilhante". Entrou o tema de apoio `noite` [proposta].
+3. **O `roteiro_medir.py` não avisava do excesso de efeitos.** O primeiro
+   rascunho dos começos tinha uns 17 efeitos por minuto (o `plano.md` pede até
+   6 nos trechos de piada). Agora ele avisa.
+4. **As instruções do ChatGPT discordavam:** uma conversa por imagem em
+   `chatgpt/LEIAME.md` e `pedidos.md`, todas as imagens na mesma conversa no
+   `imagens.md` do vídeo 01. Ficou uma conversa por vídeo, com a referência
+   anexada em cada prompt; os pedidos do Kromo, uma conversa por pedido.
+5. **A ficha não tinha lugar para o Short e a duração.** Entraram na parte 6
+   de `temas.md`.
+
+A sessão também notou que o `DECISOES.md` do repositório estava atrasado (as
+decisões de 03/12/2026 ainda não tinham ido para o GitHub). Foi salvo no
+mesmo dia.

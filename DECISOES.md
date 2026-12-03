@@ -99,15 +99,17 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   fielmente independente da ideia que eu for te mandar. Não importa se forem
   temas extremamente diferentes (curiosidade ou terror), você vai deixar nesse
   mesmo estilo"): a pasta `cerebro/` (mapa em `cerebro/LEIAME.md`), com as
-  regras que nunca mudam, os 8 temas e a linha de cada um, os modelos de
+  regras que nunca mudam, os 9 temas (com a noite de apoio) e a linha de cada um, os modelos de
   prompt, a biblioteca, a biblioteca visual e o pacote do ChatGPT. Toda ideia
   nova passa por ele (skill `cerebro-do-canal`). [usuário pediu; o conteúdo é
   proposta minha, até o usuário aprovar um vídeo de cada tema]
 - **A biblioteca visual** (pedido do usuário em 03/12/2026: "Para combinar o
   movimento e todos os assests crie uma biblioteca visual que facilite o
   entendimento da própria inteligência artificial"):
-  `cerebro/biblioteca/biblioteca-visual.html`, também publicada como página
-  particular: https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp. Para a IA, o
+  `cerebro/biblioteca/biblioteca-visual.html`, também publicada como página:
+  https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp (em 03/12/2026, qualquer
+  pessoa com o link abre; o usuário muda isso no menu Compartilhar da
+  página). Para a IA, o
   índice `biblioteca.json` e as pranchas. [usuário pediu; o conteúdo é
   proposta minha]
 - **Todo prompt de imagem:** a linha do tema no começo e o bloco de estilo no
@@ -248,8 +250,19 @@ Detalhes em `producao/som.md`.
   escolha].
 - **Teste de movimento** (o B' dos passos 6 e 7 do tutorial):
   `producao/testes/2026-12-03-movimento/`, o gancho com a voz 3, as curvas de
-  animação e o desfoque de movimento, em duas versões. O que ele mostrou está
+  animação e o desfoque de movimento, em três versões. O que ele mostrou está
   no LEIAME da pasta. [observado]
+- **A medição da câmera foi corrigida** (03/12/2026). A primeira versão de
+  `ferramentas/medir_movimento.py` media a câmera lenta com cerca de um quarto
+  do valor certo; a v2 do teste seguiu esses números e saiu com a câmera mais
+  parada que a v1. A ferramenta nova erra cerca de 1% num vídeo de calibração,
+  e as 5 referências foram medidas de novo. [observado]
+- **Receita da câmera corrigida** [proposta, 03/12/2026]: aproxima 2% e anda
+  0,6% da largura por segundo, com um soco de 2,5% em todo corte, como no
+  Custki "Cidade" (no lugar de 0,6%, 1% e soco só nos acentos). A v3 do teste
+  já usa essa receita e mediu como o Custki: soco de 2,9% (ele tem 3,0%) e
+  deriva de 1,94% por segundo (ele tem 2,19%). Detalhes em
+  `cerebro/biblioteca/movimento.md`, parte 3.
 
 ## 9. O que falta decidir
 
@@ -261,9 +274,9 @@ Detalhes em `producao/som.md`.
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
 | A voz 3 fala devagar: deixar em umas 230 palavras por minuto (o Custki fala 237) ou em 215 (proposta: 230) | usuário | `producao/voz.md` |
-| Aprovar o cérebro: as regras fixas, os 8 temas e a linha de cada um | usuário | `cerebro/LEIAME.md` |
+| Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste) | usuário | `cerebro/LEIAME.md` |
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
-| Ver o teste de movimento v2 e dizer se o movimento ficou bom | usuário | `producao/testes/2026-12-03-movimento/LEIAME.md` |
+| Ver o teste de movimento v3 e dizer se o movimento ficou bom: o soco em todo corte dá ritmo ou cansa? (a receita corrigida da câmera espera essa resposta) | usuário | `producao/testes/2026-12-03-movimento/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos | usuário | `cerebro/biblioteca/estilo.md`, parte 1 |
 | Gerar as imagens do gancho do vídeo 01, a começar pelas do começo novo (1A, 1B, a folha da aluna e 4B) | usuário gera | `roteiros/01-zero-vira-zumbi/imagens.md` |
@@ -312,3 +325,8 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   qualquer ideia sair no mesmo estilo, com a biblioteca visual publicada, o
   pacote do ChatGPT, a skill `cerebro-do-canal` e o teste com duas ideias de
   temas opostos. Os prompts do vídeo 01 foram refeitos com ele.
+- 03/12/2026: o teste do cérebro com as ideias de terror e de curiosidade
+  passou (6 de 6 prompts no padrão); entrou o tema de apoio `noite`
+  [proposta]. A medição da câmera foi corrigida e as 5 referências, medidas de
+  novo; a receita da câmera foi refeita [proposta] e testada na v3 do teste de
+  movimento, que mediu como o Custki.

@@ -6,7 +6,8 @@ mistério, ação). O pedido B dá ao Kromo os objetos dos temas. Tudo é
 [proposta]: o usuário escolhe o que gerar e quando.
 
 Faça no projeto do ChatGPT (`cerebro/chatgpt/LEIAME.md`), uma conversa nova
-por pedido, com as imagens indicadas anexadas. Baixe em PNG, com fundo
+por pedido do Kromo, com as imagens indicadas anexadas. As imagens de um vídeo
+vão todas na mesma conversa, na ordem do `imagens.md` dele. Baixe em PNG, com fundo
 transparente, e mande no chat do Claude **com o nome indicado** (o
 `ferramentas/avatar_pecas.py` corta as folhas pelo nome do arquivo).
 

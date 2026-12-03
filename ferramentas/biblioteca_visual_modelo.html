@@ -479,7 +479,7 @@ function montarComecar() {
   const info = [
     ['Vídeo', '1920 × 1080', '16:9, 30 quadros por segundo'],
     ['Cortes', '25 a 34 por minuto', 'um por frase ou meia frase; expressão nova a cada corte'],
-    ['Câmera', 'nunca para', `deriva de ${virgula(+(cam.deriva_zoom * 100).toFixed(2))}% de zoom e ${virgula(+(cam.deriva_pan * 100).toFixed(2))}% de pan por segundo; soco de ${virgula(+(soco * 100).toFixed(2))}% nos acentos`],
+    ['Câmera', 'nunca para', `deriva de ${virgula(+(cam.deriva_zoom * 100).toFixed(2))}% de zoom e ${virgula(+(cam.deriva_pan * 100).toFixed(2))}% de pan por segundo; soco de ${virgula(+(soco * 100).toFixed(2))}% em todo corte`],
     ['Desfoque de movimento', 'obturador ' + virgula(D.obturador), 'em tudo o que se mexe rápido'],
     ['Cor', 'saturação de 0,40 ou mais', 'a noite e o terror também são coloridos'],
     ['Legenda', 'uma palavra por vez', 'Inter Black branca, com contorno preto; palavras-chave em vermelho (#EB2328), a 82% da altura'],
@@ -981,7 +981,10 @@ function cameraNoInstante(pl, cam, tl, dur, indice) {
   if (pl.centro_fim) { cx += (pl.centro_fim[0] - cx) * k; cy += (pl.centro_fim[1] - cy) * k; }
   else if (cam.deriva_pan) cx += (indice % 2 === 0 ? 1 : -1) * cam.deriva_pan * dur * u;
   const soco = pl.soco !== undefined ? pl.soco : (cam.soco || 0);
-  if (soco) z /= 1 + soco * (1 - bez('soco', tl / (cam.soco_duracao || .2)));
+  if (soco) {
+    z /= 1 + soco * (1 - bez('soco', tl / (cam.soco_duracao || .2)));
+    z *= Math.max(1, (1 + soco) / z0);  // a folga do soco, como no movimento.py
+  }
   return [Math.max(z, 1), cx, cy];
 }
 function janelaDoZoom(w, hh, z, cx, cy) {

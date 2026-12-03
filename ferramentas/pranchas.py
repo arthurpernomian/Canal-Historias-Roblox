@@ -98,7 +98,7 @@ def quadros_dos_movimentos(pecas, n=5):
         tempos.append((t, t + dur))
         batidas.append([t + b for b in bat])
         t += dur
-    m = {'planos': planos, 'camera': {'zoom_base': 1.06, 'deriva_zoom': 0.006, 'deriva_pan': 0.01}}
+    m = {'planos': planos, 'camera': cm.RECEITA}
     stills = [mt.montar_plano(pasta, pecas, pl) for pl in planos]
     inicios = [[a0] * len(st['animadas']) for (a0, _), st in zip(tempos, stills)]
     video = mt.Video(m, tempos, stills, pecas, inicios, [], [], 0, batidas)

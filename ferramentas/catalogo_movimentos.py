@@ -7,6 +7,7 @@
 #      [--fundo IMAGEM]
 # Sem --pecas, as peças do Kromo são geradas com ferramentas/avatar_pecas.py.
 import argparse
+import json
 import math
 import os
 import subprocess
@@ -26,6 +27,19 @@ FONTE_TEXTO = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 BUSTO = {'tipo': 'peca', 'x': 0.5, 'base': 1.05, 'altura': 0.92}
 CORPO = {'tipo': 'peca', 'x': 0.5, 'base': 0.95, 'altura': 0.72}
 PARADA = {'zoom': [1.06, 1.06], 'soco': 0}
+
+
+def receita_da_camera():
+    """A receita da câmera, como está na biblioteca (a parte "camera", id "receita")."""
+    with open(os.path.join(RAIZ, 'cerebro/biblioteca/biblioteca.json'), encoding='utf-8') as f:
+        return next(c for c in json.load(f)['camera'] if c['id'] == 'receita')['json']['camera']
+
+
+RECEITA = receita_da_camera()
+
+
+def porcento(x):
+    return f'{x * 100:.1f}'.replace('.', ',')
 
 
 def peca(base, **kw):
@@ -67,13 +81,14 @@ DEMOS = [
     ('Desfoque de movimento: desligado', '"obturador": 0', 1.5,
      dict(PARADA, camadas=[peca(CORPO, peca='pose-02-correndo', obturador=0,
                                 entra={'de': 'esquerda', 'duracao': 0.5, 'curva': 'freio longo'})]), []),
-    ('Câmera: soco no corte', '"soco": 0.022  (aproxima 2,2% em 0,2 s, no começo do plano)', 0.9,
-     {'zoom': [1.25, 1.25], 'centro': [0.35, 0.5], 'soco': 0.022}, []),
-    ('Câmera: soco no corte', '"soco": 0.022', 0.9,
-     {'zoom': [1.3, 1.3], 'centro': [0.7, 0.45], 'soco': 0.022}, []),
-    ('Câmera: soco no corte', '"soco": 0.022', 0.9,
-     {'zoom': [1.15, 1.15], 'centro': [0.5, 0.55], 'soco': 0.022}, []),
-    ('Câmera: deriva lenta', '"camera": {"zoom_base": 1.06, "deriva_zoom": 0.006, "deriva_pan": 0.01}', 3.0,
+    ('Câmera: soco no corte', f'"soco": {RECEITA["soco"]}  (aproxima {porcento(RECEITA["soco"])}% em 0,2 s, '
+     'no começo de todo plano)', 0.9,
+     {'zoom': [1.25, 1.25], 'centro': [0.35, 0.5], 'soco': RECEITA['soco']}, []),
+    ('Câmera: soco no corte', f'"soco": {RECEITA["soco"]}', 0.9,
+     {'zoom': [1.3, 1.3], 'centro': [0.7, 0.45], 'soco': RECEITA['soco']}, []),
+    ('Câmera: soco no corte', f'"soco": {RECEITA["soco"]}', 0.9,
+     {'zoom': [1.15, 1.15], 'centro': [0.5, 0.55], 'soco': RECEITA['soco']}, []),
+    ('Câmera: a receita (deriva e soco)', '"camera": ' + json.dumps(RECEITA), 3.0,
      {}, []),
     ('Câmera: aproximação dramática', '"zoom": [1.06, 1.3], "curva_zoom": "ease in"', 2.0,
      {'zoom': [1.06, 1.3], 'curva_zoom': 'ease in', 'soco': 0}, []),
@@ -116,7 +131,7 @@ def main():
             anterior = titulo
             rotulos.append(rotulo(titulo, codigo, numero))
             t += dur
-        m = {'planos': planos, 'camera': {'zoom_base': 1.06, 'deriva_zoom': 0.006, 'deriva_pan': 0.01}}
+        m = {'planos': planos, 'camera': RECEITA}
         stills = [mt.montar_plano(pasta, pecas, pl) for pl in planos]
         inicios = [[a0] * len(st['animadas']) for (a0, _), st in zip(tempos, stills)]
         video = mt.Video(m, tempos, stills, pecas, inicios, [], [], 0, batidas)

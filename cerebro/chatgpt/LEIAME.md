@@ -24,7 +24,11 @@ conhecimento e deixe a geração de imagens ligada.
 
 ## Usar em toda imagem
 
-1. Abra uma conversa nova **dentro do projeto**.
+1. Abra uma conversa nova **dentro do projeto** para cada vídeo e gere nela
+   todas as imagens dele, na ordem do `imagens.md`: os lugares e os
+   personagens saem mais parecidos de uma imagem para a outra. Os pedidos do
+   Kromo (`pedidos.md`) vão cada um na sua conversa. Se um personagem começar
+   a mudar, abra outra conversa, com a referência anexada.
 2. Cole o prompt que o Claude mandar (ou copie da biblioteca visual,
    `cerebro/biblioteca/biblioteca-visual.html`).
 3. Quando o prompt pedir, **anexe a imagem de referência na conversa**. Os

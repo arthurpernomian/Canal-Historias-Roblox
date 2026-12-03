@@ -1,10 +1,13 @@
 # Testes do medir_movimento.py: as contas (sem vídeo) e a calibração (um vídeo com a câmera
 # de tamanho conhecido; precisa do ffmpeg e do OpenCV).
 # Rode com: python3 -I -m pytest -q ferramentas/test_medir_movimento.py
+import csv
+import gzip
 import math
 import os
 import shutil
 import subprocess
+import sys
 
 import pytest
 
@@ -50,6 +53,21 @@ def test_receita_soco_deriva_e_personagens():
     r1 = receita(30, linhas[:60])
     assert r1['soco'] == pytest.approx(0.02, abs=1e-6)
     assert r1['deriva_zoom'] == pytest.approx(math.log(1.003), rel=1e-3)
+
+
+def test_resumir_uma_pasta_do_repositorio_nao_deixa_o_quadros_csv(tmp_path):
+    # no repositório, os quadros ficam só em quadros.csv.gz; refazer o resumo não pode deixar
+    # uma cópia sem compressão (de uns 3 MB) ao lado
+    import medir_movimento as mm
+    linhas = [linha(i / 30, 1, zoom=1.001) for i in range(60)]
+    with gzip.open(tmp_path / 'quadros.csv.gz', 'wt', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(linhas[0]))
+        w.writeheader()
+        w.writerows(linhas)
+    sys.argv = ['medir_movimento.py', '--resumir', str(tmp_path)]
+    mm.main()
+    assert (tmp_path / 'resumo.txt').exists() and (tmp_path / 'planos.csv').exists()
+    assert not (tmp_path / 'quadros.csv').exists()
 
 
 # Calibração: um vídeo com câmera de tamanho conhecido, codificado como o montar_teste.py.

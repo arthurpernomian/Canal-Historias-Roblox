@@ -101,6 +101,15 @@ def avisos(narracao):
     return saida
 
 
+def avisos_do_bloco(b):
+    """Efeitos fora do que o plano.md pede (de 2 a 6 por minuto em cada bloco). Poucos efeitos só
+    contam em blocos de 1 minuto ou mais."""
+    por_minuto = b['efeitos'] / max(b['dur'], 1e-9) * 60
+    if por_minuto > 6 or (por_minuto < 2 and b['dur'] >= 60):
+        return [f'{por_minuto:.1f} efeitos por minuto (o plano pede de 2 a 6)'.replace('.', ',')]
+    return []
+
+
 def _normal(texto):
     return re.sub(r'[^\w\s]', ' ', texto.lower()).split()
 
@@ -185,6 +194,8 @@ def main():
     print(_linha_resumo('TOTAL', total))
 
     lista = [(mmss(t), av) for linha, t in zip(linhas, ts) for av in avisos(linha['narracao'])]
+    lista += [(mmss(b['inicio']), f'bloco "{bloco}": {av}')
+              for (_, bloco), b in resumo(linhas, a.ppm).items() for av in avisos_do_bloco(b)]
     print('\navisos:', 'nenhum' if not lista else '')
     for t, av in lista:
         print(f'  {t} {av}')
