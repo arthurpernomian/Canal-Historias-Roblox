@@ -8,6 +8,16 @@ e eu monto o vídeo com elas.
 Situação: **prompts do gancho (0:00 a 0:37) prontos.** Os das outras partes
 entram aqui quando o roteiro delas estiver aprovado.
 
+**Começo novo (03/12/2026).** O usuário pediu: "Troque o começo. A foto de um
+zero é muito ruim. Faça uma perspectiva em primeira pessoa recebendo uma prova
+com 0. Logo ela sai correndo desesperada, gritando e vai se transformando em
+zumbi". A primeira linha do gancho virou duas no `roteiro.md` ("Nesta cidade,
+quem tira zero" e "vira zumbi:"). As cenas 1 (o meteoro) e 4 (o zumbi e o
+brócolis) saíram do gancho; no lugar delas entram as cenas **1A, 1B e 4B** e a
+**folha da aluna**, abaixo. A aluna vem recortada, com fundo transparente, para
+correr, tremer e virar zumbi por cima do cenário vazio (o jeito da
+`biblioteca/estilo.md`).
+
 O vídeo teste do gancho (`producao/testes/2026-12-03-gancho/`) usou 8 imagens
 feitas no OpenArt antes desse pedido. Os prompts abaixo servem para refazer
 essas cenas e para as que faltaram (as cenas 7 e 9 e o Kromo zumbi). No teste,
@@ -29,15 +39,25 @@ Se o gerador recusar por causa da palavra "Roblox", troque "no visual do
 Roblox" por "no visual de um jogo de blocos".
 
 O que eu acrescento na edição (não precisa estar na imagem): a legenda, o
-gabarito com o carimbo FALSO e os números 10, 9 e 8 no telão, o X vermelho na
-faixa, os ponteiros do relógio correndo, o tom de foto antiga da lembrança, o
-efeito de rebobinar e o título SEGUNDA-FEIRA.
+zero vermelho na prova (escrito aos poucos, como a caneta escreve), a corrida
+e a transformação da aluna, o gabarito com o carimbo FALSO e os números 10, 9
+e 8 no telão, o X vermelho na faixa, os ponteiros do relógio correndo, o tom de
+foto antiga da lembrança, o efeito de rebobinar e o título SEGUNDA-FEIRA.
 
 ## Como os personagens e o meteoro são
 
 O que está marcado [história] vem da história aprovada (`historia.md`). O resto
 é escolha minha e pode mudar.
 
+- **A aluna do zero** (só aparece na abertura; é ela quem recebe a prova com
+  zero e vira zumbi) [usuário pediu a cena; o visual é escolha minha]: menina
+  de uns 11 anos, cabelo ruivo-alaranjado em duas marias-chiquinhas com
+  elásticos amarelos, sardas, camiseta amarela com uma estrela branca no
+  peito, saia jeans e tênis vermelhos. Zumbi, fica com a pele verde-acinzentada
+  dos outros zumbis (#98BF8C) e os olhos caídos.
+- **A professora da prova** (só aparece na abertura, desfocada): cabelo
+  castanho curto, óculos de armação vermelha, blusa verde-água e caneta
+  vermelha na mão.
 - **Alunos zumbis:** verdes, lentos, andam com os braços para a frente,
   adoram brócolis e não mordem ninguém [história]. Crianças de uns 11 anos com
   pele verde-acinzentada clara (#98BF8C), olhos caídos de sono, cabelos e
@@ -57,19 +77,26 @@ O que está marcado [história] vem da história aprovada (`historia.md`). O res
 
 ## Onde cada imagem entra
 
+Os números das linhas são os de depois da divisão da primeira linha (o gancho
+agora tem 17 linhas).
+
 | Cena | Imagem | Linhas do gancho | No teste |
 |---|---|---|---|
-| 1 | O meteoro em forma de zero | 1 | feita |
-| 2 | A quadra dos zumbis e a diretora | 3 e 4 (desfocada, atrás do Kromo) | feita |
-| 3 | A diretora e o telão | 5, 9, 12 e 15 | feita |
-| 4 | O zumbi e o brócolis | 2 | feita |
-| 5 | A faixa da festa | 6 | feita |
-| 6 | A multidão virando a cabeça | 7, 13 e 14 (desfocada, atrás do Kromo) | feita |
-| 7 | O zumbi atrasado e o relógio | 8 | faltou: usei a cena 2 com um relógio desenhado |
-| 8 | A Duda e o Kromo zumbi | 10 | feita só a Duda; o Kromo zumbi foi pintado de verde por cima |
-| 9 | A lembrança: a Duda ensinando | 11 | faltou: usei a cena 8 de perto |
-| 10 | A rua na segunda-feira | 16 | feita |
-| Kromo zumbi | corpo inteiro e 8 expressões (pedido 6 do avatar) | 4, 13 e 14 | faltou: pintei a pele das expressões oficiais de verde |
+| 1A | A prova com zero, em primeira pessoa (nova) | 1 | falta gerar |
+| 1B | O corredor vazio (nova) | 2 (a aluna corre por cima) | falta gerar |
+| Folha da aluna | A aluna em 4 desenhos, com fundo transparente (nova) | 2 e 3 | falta gerar |
+| 4B | O refeitório vazio, com o brócolis (nova) | 3 (a aluna zumbi anda por cima) | falta gerar |
+| 2 | A quadra dos zumbis e a diretora | 4 e 5 (desfocada, atrás do Kromo) | feita |
+| 3 | A diretora e o telão | 6, 10, 13 e 16 | feita |
+| 5 | A faixa da festa | 7 | feita |
+| 6 | A multidão virando a cabeça | 8, 14 e 15 (desfocada, atrás do Kromo) | feita |
+| 7 | O zumbi atrasado e o relógio | 9 | faltou: usei a cena 2 com um relógio desenhado |
+| 8 | A Duda e o Kromo zumbi | 11 | feita só a Duda; o Kromo zumbi foi pintado de verde por cima |
+| 9 | A lembrança: a Duda ensinando | 12 | faltou: usei a cena 8 de perto |
+| 10 | A rua na segunda-feira | 17 | feita |
+| Kromo zumbi | corpo inteiro e 8 expressões (pedido 6 do avatar) | 5, 14 e 15 | faltou: pintei a pele das expressões oficiais de verde |
+| ~~1~~ | ~~O meteoro em forma de zero~~ | saiu do gancho em 03/12/2026 | o usuário não gostou |
+| ~~4~~ | ~~O zumbi e o brócolis~~ | trocada pela 4B, com a aluna | feita |
 
 ## O estilo (já está dentro de cada prompt)
 
@@ -77,9 +104,79 @@ Render 3D de jogo de blocos, no visual do Roblox; personagens com cabeça e
 corpo de blocos e rosto 2D simples; plástico liso com facetas; cores vivas;
 divertido para crianças, nada assustador; horizontal 16:9; sem texto.
 
-## Cena 1. O meteoro em forma de zero
+## Cena 1A. A prova com zero, em primeira pessoa (nova)
 
-Linha 1: "Nesta cidade, quem tira zero vira zumbi:"
+Linha 1: "Nesta cidade, quem tira zero". Vista pelos olhos da aluna. O
+quadrado da nota precisa sair **vazio**: na edição, a caneta vermelha escreve o
+zero nele, na palavra "zero", e a câmera dá um tranco.
+
+```
+Vista em primeira pessoa, pelos olhos de uma menina de uns 11 anos sentada na carteira da sala de aula, olhando para baixo, para a mesa. Em primeiro plano, embaixo, as duas mãos dela (mãos de blocos de personagem de jogo, com as mangas curtas de uma camiseta amarela aparecendo nas bordas da imagem) seguram pelas pontas uma folha de prova branca que acabou de ser entregue. A folha está no centro da imagem, reta e de frente para a câmera, ocupando quase metade da imagem. Ela tem linhas de questões com rabiscos cinza de lápis e, no canto de cima à direita da folha, um quadrado grande e vazio, com a borda preta, para a nota: o quadrado fica totalmente em branco. Atrás da folha, desfocada, a professora em pé do outro lado da carteira, vista da cintura para cima: cabelo castanho curto, óculos de armação vermelha, blusa verde-água e uma caneta vermelha na mão, com cara séria. Ao fundo, também desfocados, a lousa verde, outras carteiras e alguns alunos. Luz da manhã entrando pela janela.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Na folha, nenhuma letra ou número legível, e o quadrado da nota vazio. Sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+Na edição: o plano entra com o tranco de câmera ("soco"); na palavra "zero",
+a caneta escreve um zero vermelho enorme no quadrado (0,35 s), com som de
+caneta riscando; a câmera aproxima um pouco, devagar, até o corte.
+
+## Cena 1B. O corredor vazio (nova)
+
+Linha 2: "vira zumbi:". É o cenário: a aluna (folha da aluna) entra recortada
+por cima. Anexe a imagem da cena 1A, para a escola sair igual.
+
+```
+Use a imagem anexada só como referência do estilo da escola. Corredor de uma escola, visto de frente, na altura dos olhos de uma criança, com o ponto de fuga bem no meio da imagem: armários coloridos dos dois lados (azuis, amarelos e vermelhos), portas das salas de aula, quadros de aviso com papéis coloridos, piso de lajotas brilhando e luzes no teto. O corredor está totalmente vazio, sem nenhuma pessoa, e o meio dele fica livre, do chão até o teto. Manhã, luz clara.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+## Folha da aluna (nova): 4 desenhos com fundo transparente
+
+Linhas 2 e 3. Uma imagem só, com a aluna 4 vezes, numa grade de 2 por 2. Eu
+recorto cada desenho e animo: ela vem correndo do fundo do corredor até a
+câmera, tremendo e gritando, e vira zumbi no caminho (o desenho 1 se funde no
+2 e o 2 no 3); depois, no refeitório, anda devagar (desenho 4). Peça a imagem
+em PNG **com fundo transparente**, como nas imagens oficiais do Kromo.
+
+```
+Folha de personagem com 4 desenhos da mesma menina, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+A menina: uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo ruivo-alaranjado em duas marias-chiquinhas com elásticos amarelos, sardas, camiseta amarela com uma estrela branca no peito, saia jeans e tênis vermelhos.
+
+1. Em cima, à esquerda: correndo de frente para a câmera, desesperada, gritando com a boca bem aberta, olhos arregalados com lágrimas voando, os dois braços para o alto e as marias-chiquinhas voando. Pele normal.
+2. Em cima, à direita: a mesma pose e o mesmo ângulo, no meio da transformação em zumbi: manchas verde-acinzentadas (#98BF8C) subindo pelas mãos, pelos braços e por metade do rosto, um olho já caído de sono, ainda gritando.
+3. Embaixo, à esquerda: a mesma pose e o mesmo ângulo, já zumbi: pele toda verde-acinzentada clara (#98BF8C), olhos caídos de sono, boca aberta num gemido, braços esticados para a frente. A roupa e o cabelo continuam iguais, só um pouco amassados.
+4. Embaixo, à direita: a mesma menina zumbi, de corpo inteiro, vista de lado e virada para a direita, andando bem devagar com os dois braços esticados para a frente e a boca aberta.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+Se o fundo vier branco em vez de transparente, peça: "Refaça igual, com o
+fundo transparente". Se a pose dos desenhos 1 a 3 mudar entre eles, peça:
+"Deixe os desenhos 2 e 3 exatamente na pose do 1, mudando só a pele e o rosto".
+
+## Cena 4B. O refeitório vazio, com o brócolis (nova)
+
+Linha 3: "verde, lento e louco por brócolis." É o cenário: a aluna zumbi
+(desenho 4 da folha) anda por cima, devagar, da esquerda até o prato. Anexe a
+imagem da cena 1A.
+
+```
+Use a imagem anexada só como referência do estilo da escola. Refeitório de uma escola visto de lado, na altura dos olhos de uma criança. À direita, uma mesa comprida com um prato enorme cheio de brócolis fresco, verde-vivo, brilhando de leve como se fosse um tesouro. Ao fundo, o balcão com bandejas de comida, bancos e janelas com luz de sol. A metade esquerda e o meio da imagem ficam livres, com o chão liso e sem ninguém.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+## Cena 1 (antiga, fora do gancho). O meteoro em forma de zero
+
+Saiu do gancho em 03/12/2026 ("A foto de um zero é muito ruim"). O meteoro
+continua na história (a origem da regra, por volta de 1:25); o prompt dele
+será refeito quando essa parte for montada. O antigo fica aqui como registro.
+
+Era a linha 1: "Nesta cidade, quem tira zero vira zumbi:"
 
 ```
 Plano aberto da quadra de esportes ao ar livre de uma escola, ao entardecer. No meio da quadra, cravado no chão, um meteoro enorme de pedra verde com o formato exato do número zero: um anel oval grosso, em pé, com um buraco no meio. Ele brilha verde por dentro, com faíscas verdes flutuando em volta e rachaduras no chão em volta dele. Linhas da quadra pintadas no chão, tabelas de basquete, arquibancada e o prédio da escola ao fundo, céu roxo e laranja. Sem pessoas. Misterioso e empolgante.
@@ -89,7 +186,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, supe
 
 ## Cena 2. A quadra dos zumbis e a diretora
 
-Linhas 3 e 4: "E naquela sexta-feira, cento e doze alunos da minha escola
+Linhas 4 e 5: "E naquela sexta-feira, cento e doze alunos da minha escola
 estavam assim, eu inclusive." Esta cena define a escola, a diretora e os
 zumbis; as cenas 3, 4, 6 e 7 usam ela como referência.
 
@@ -101,7 +198,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeç
 
 ## Cena 3. A diretora e o telão
 
-Linhas 5, 9, 12 e 15: o gabarito falso e a contagem "Dez", "Nove", "Oito".
+Linhas 6, 10, 13 e 16: o gabarito falso e a contagem "Dez", "Nove", "Oito".
 Anexe a imagem da cena 2. O telão precisa sair desligado e liso: o gabarito e
 os números entram na edição.
 
@@ -111,9 +208,11 @@ Use a imagem anexada como referência da diretora, do palco e do telão. Plano m
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagem com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
 
-## Cena 4. O zumbi e o brócolis
+## Cena 4 (antiga, trocada pela 4B). O zumbi e o brócolis
 
-Linha 2: "verde, lento e louco por brócolis." Anexe a imagem da cena 2.
+Era a linha 2: "verde, lento e louco por brócolis." Trocada pela cena 4B em
+03/12/2026, para a aluna da abertura aparecer já zumbi. Anexe a imagem da
+cena 2.
 
 ```
 Use os alunos zumbis da imagem anexada como referência. Um aluno zumbi igual a eles (pele verde-acinzentada clara, olhos caídos de sono) anda bem devagar, com os dois braços esticados para a frente e a boca aberta, até uma mesa do refeitório da escola onde há um prato enorme cheio de brócolis fresco, brilhando de leve como se fosse um tesouro. Ao fundo, o refeitório com bandejas de comida e bancos. Corpo inteiro, visto de lado: o zumbi à esquerda e o brócolis à direita.
@@ -123,7 +222,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagem com cabeça
 
 ## Cena 5. A faixa da festa
 
-Linha 6: "Ou essa pessoa se entrega até eu chegar no zero, ou não tem festa pra
+Linha 7: "Ou essa pessoa se entrega até eu chegar no zero, ou não tem festa pra
 ninguém." O X vermelho entra na edição.
 
 ```
@@ -134,8 +233,8 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, supe
 
 ## Cena 6. A multidão virando a cabeça
 
-Linha 7: "Cento e doze zumbis viraram a cabeça, bem devagar,". Também é o fundo
-desfocado dos closes do Kromo nas linhas 13 e 14. Anexe a imagem da cena 2.
+Linha 8: "Cento e doze zumbis viraram a cabeça, bem devagar,". Também é o fundo
+desfocado dos closes do Kromo nas linhas 14 e 15. Anexe a imagem da cena 2.
 
 ```
 Os mesmos alunos zumbis da imagem anexada, agora vistos de frente, na altura dos olhos: uma multidão apertada de alunos zumbis na quadra da escola, todos com a cabeça virada devagar para a câmera, olhando direto para quem assiste, com olhar vazio de zumbi e boca aberta; algumas cabeças ainda estão no meio da virada, tortas. Dia nublado. Engraçado e só um pouquinho sinistro.
@@ -145,7 +244,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeç
 
 ## Cena 7. O zumbi atrasado e o relógio
 
-Linha 8: "e teve um que só terminou de virar no recreio." Anexe a imagem da
+Linha 9: "e teve um que só terminou de virar no recreio." Anexe a imagem da
 cena 2. Na edição, os ponteiros do relógio correm até a hora do recreio.
 
 ```
@@ -156,7 +255,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeç
 
 ## Cena 8. A Duda e o Kromo zumbi
 
-Linha 10: "Do meu lado estava a Duda, a única da minha sala que ainda era
+Linha 11: "Do meu lado estava a Duda, a única da minha sala que ainda era
 gente." Anexe o Kromo zumbi de corpo inteiro (pedido 6 do avatar) e a imagem
 da cena 2. Esta cena define a Duda; a cena 9 usa ela como referência.
 
@@ -170,7 +269,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de 
 
 ## Cena 9. A lembrança: a Duda ensinando
 
-Linha 11: "Era ela que estava me ensinando matemática a semana inteira, com
+Linha 12: "Era ela que estava me ensinando matemática a semana inteira, com
 muita paciência e pouco resultado." Anexe a imagem da cena 8. O tom de foto
 antiga entra na edição.
 
@@ -182,7 +281,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeç
 
 ## Cena 10. A rua na segunda-feira
 
-Linha 16: "Calma: pra isso fazer sentido, eu preciso voltar pra segunda-feira."
+Linha 17: "Calma: pra isso fazer sentido, eu preciso voltar pra segunda-feira."
 É o primeiro lugar da parte seguinte do vídeo.
 
 ```

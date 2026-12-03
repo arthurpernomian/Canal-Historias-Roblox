@@ -211,10 +211,19 @@ Plantar → pagar neste vídeo: [observado]
     por cima, moletom cinza. Revelada: cabelo castanho e olhos verdes.
   - Vilã: cabelo loiro curto, roupa rosa. Policial: uniforme azul e quepe.
     Mentor: idoso de barba e óculos.
-- **Movimento:** os personagens andam, andam de skate e gesticulam; a câmera
-  fica quase parada, com aproximações lentas em alguns planos. [observado na
-  amostra de 4:04 a 4:13] Muitas cenas são uma pose com expressão, trocada a
-  cada frase. [observado]
+- **Movimento:** os personagens andam, andam de skate e gesticulam. Muitas
+  cenas são uma pose com expressão, trocada a cada frase. [observado]
+  - **Corrigido em 03/12/2026, com a medição quadro a quadro** (os 51.099
+    quadros, `movimento/`): a câmera quase nunca fica parada. Em 96% dos planos
+    ela dá um "soco" no corte: aproxima 2,2% em 0,2 s, rápido no começo e
+    freando. Depois disso, desliza devagar até o próximo corte: o zoom anda
+    0,7% por segundo e o pan, 1,4% da largura por segundo (medianas). Os
+    personagens ficam parados em 50% dos planos (só a câmera anda); em 12%,
+    uma troca seca de pose ou expressão; em 17%, eles se mexem boa parte do
+    plano; nos outros 21%, mexem pouco. [medido] A frase antiga ("a câmera
+    fica quase parada, com aproximações lentas em alguns planos") veio de uma
+    amostra de 9 s e estava errada. Comparação com outro vídeo do canal e a
+    receita para os nossos vídeos: `biblioteca/movimento.md`.
 - **Imagem literal:** cada frase ganha uma imagem que mostra exatamente o que foi
   dito ("cereal" → a tigela; "caixa" → uma caixa de cereal "CHOCO-LINA" com o
   rosto dela). [observado]
@@ -279,7 +288,11 @@ As cenas (sequências) estão na tabela do item 3.
 - **Legenda:** uma palavra por vez, no centro embaixo, branca com contorno
   preto; palavras-chave em vermelho (proibido, famosa, verde, pato,
   travesseiro, nova, tinta). [observado]
-- **Transições:** cortes secos. [deduzido pelos quadros]
+- **Transições:** cortes secos. [deduzido pelos quadros] Quase todo corte vem
+  com o "soco" de câmera (item 6, "Movimento"). [medido em 03/12/2026]
+- **Câmera:** sempre andando, devagar e em linha reta, depois do soco do corte;
+  aproxima em 567 dos 635 planos em que o zoom passa de 2%. [medido em
+  03/12/2026, `movimento/resumo.txt`]
 - **Som:** nenhum silêncio no vídeo inteiro. [observado] Volume médio de −14,2
   LUFS, o padrão do YouTube, quase sem variação. [observado]
 - **Música:** medida com a voz separada pelo Demucs (detalhes e a comparação

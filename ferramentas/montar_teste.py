@@ -1,6 +1,7 @@
-# Uso: python3 -I ferramentas/montar_teste.py PASTA [--pecas PASTA_DAS_PECAS] [--previa]
+# Uso: python3 -I ferramentas/montar_teste.py PASTA [--json NOME] [--pecas PASTA_DAS_PECAS] [--previa]
 #
-# Monta um vídeo de teste (B') de um trecho do roteiro, seguindo PASTA/montagem.json:
+# Monta um vídeo de teste (B') de um trecho do roteiro, seguindo PASTA/montagem.json (ou
+# PASTA/NOME, com --json, para guardar duas versões na mesma pasta):
 # - narração da ElevenLabs com tempos por palavra; as pausas são encurtadas e o ritmo
 #   vai para as palavras por minuto pedidas;
 # - um corte por linha do roteiro, com o cenário, as peças do Kromo e as inserções;
@@ -11,6 +12,11 @@
 # - fala de megafone ou de alto-falante só no trecho entre aspas das linhas pedidas;
 # - camadas que aparecem numa palavra da narração ("quando"), relógio que anda, número no
 #   telão, X vermelho, carimbo, Kromo zumbi, lembrança e rebobinar;
+# - movimento das peças com curvas de animação (movimento.py): chaves, entrada, pulo, susto,
+#   andar, virar, sair, respirar, balançar de zumbi, pulinhos na fala e troca de expressão no
+#   meio do plano; desfoque de movimento nas peças rápidas; zoom e pan da câmera com curva;
+# - câmera da receita medida ("camera" no json): soco no corte e deriva lenta de zoom e pan;
+# - cores do cenário mais vivas ("cor": {"saturacao": 1.6});
 # - volume final de -14 LUFS.
 # --previa salva só um quadro do meio de cada plano em PASTA/previa/, para conferir rápido.
 # Sem --pecas, as peças do Kromo são geradas com ferramentas/avatar_pecas.py.
@@ -25,7 +31,7 @@ import tempfile
 
 import numpy as np
 import soundfile as sf
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 from scipy import signal
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -36,12 +42,17 @@ from montagem import (envelope_da_musica, faixas_de_musica, hora_no_instante,  #
                       palavras_do_alinhamento, palavras_entre_aspas, planos,
                       primeira_palavra_com, primeira_palavra_das_linhas, sem_marcas, silencios,
                       tempo_rebobinado, texto_da_legenda, trechos_mantidos)
+from movimento import (CURVAS, batidas_da_fala, bezier, camera_no_instante,  # noqa: E402
+                       distancia_entre_poses, pecas_no_instante, pose, tem_movimento)
 from roteiro_medir import ler_linhas  # noqa: E402
 
 W, H, QPS, SR = 1920, 1080, 30, 48000
 TELA = (2304, 1296)  # cada plano é montado 20% maior que o vídeo, para o zoom não perder nitidez
 FONTE = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
 VERMELHO = (235, 35, 40)
+# Desfoque de movimento: quanto do tempo de um quadro o "obturador" fica aberto (0 desliga).
+# 0,32 é o valor que o tutorial usou (Blender, EEVEE). Cada peça pode mudar com "obturador".
+OBTURADOR = 0.32
 
 
 # ---------- som ----------
@@ -425,21 +436,153 @@ def zumbificar(peca, faixa=(0.27, 0.64)):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
+_PECAS = {}
+
+
+def preparar_peca(pecas, c, alt):
+    """A peça recortada, com alt pixels de altura, já zumbi, espelhada e com o tom pedidos.
+    Fica guardada, para as peças que se mexem não serem refeitas a cada quadro."""
+    chave = (pecas, c['peca'], round(alt), bool(c.get('zumbi')), bool(c.get('espelhar')),
+             tuple(c.get('tom', ())))
+    if chave not in _PECAS:
+        peca = Image.open(os.path.join(pecas, c['peca'] + '.png')).convert('RGBA')
+        alfa = np.asarray(peca)[:, :, 3]
+        ys, xs = np.nonzero(alfa > 10)
+        peca = peca.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+        peca = peca.resize((round(peca.width * alt / peca.height), round(alt)), Image.LANCZOS)
+        if c.get('zumbi'):
+            peca = zumbificar(peca)
+        if c.get('espelhar'):
+            peca = peca.transpose(Image.FLIP_LEFT_RIGHT)
+        if 'tom' in c:
+            a = np.asarray(peca).astype(float)
+            a[:, :, :3] *= np.array(c['tom'])
+            peca = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+        _PECAS[chave] = peca
+    return _PECAS[chave]
+
+
+def compor(tela, img, x, y):
+    """Cola img (RGBA) com o canto de cima à esquerda em (x, y), cortando o que sai da tela."""
+    x, y = round(x), round(y)
+    x0, y0 = max(x, 0), max(y, 0)
+    x1, y1 = min(x + img.width, tela.width), min(y + img.height, tela.height)
+    if x1 > x0 and y1 > y0:
+        tela.alpha_composite(img.crop((x0 - x, y0 - y, x1 - x, y1 - y)), (x0, y0))
+
+
+def sombra_no_chao(tela, cx, chao, largura, altura_peca, sobe=0.0):
+    """A sombra fica no chão; quando a peça sobe, ela diminui e clareia."""
+    f = 1 - min(sobe / 0.25, 0.6)
+    sw, sh, borda = largura * 0.62 * f, altura_peca * 0.05 * f, 42
+    img = Image.new('RGBA', (round(sw + 2 * borda), round(sh + 2 * borda)), (0, 0, 0, 0))
+    ImageDraw.Draw(img).ellipse((borda, borda, borda + sw, borda + sh), fill=(0, 0, 0, round(110 * f)))
+    compor(tela, img.filter(ImageFilter.GaussianBlur(14)), cx - sw / 2 - borda, chao - sh * 0.75 - borda)
+
+
+def colar_peca_em_movimento(tela, fundo, pecas, c, p, nome=None):
+    """Cola a peça na pose p (movimento.pose): esticada, virada, girada pelos pés e levantada
+    do chão, com a sombra no chão. p pode ser uma lista de poses: aí elas são misturadas, o
+    que dá o desfoque de movimento. nome troca a peça (expressão trocada no meio do plano)."""
+    if isinstance(p, list):
+        if len(p) == 1:
+            p = p[0]
+        else:
+            misturar_poses(tela, fundo, pecas, c, p, nome)
+            return
+    if nome and nome != c['peca']:
+        c = dict(c, peca=nome)
+    maior = max([c['altura']] + [k['altura'] for k in c.get('chaves', []) if 'altura' in k])
+    peca = preparar_peca(pecas, c, maior * 1.15 * TELA[1])
+    alt0 = p['altura'] * TELA[1]
+    larg0 = peca.width * alt0 / peca.height
+    img = peca.resize((max(2, round(larg0 * abs(p['lx']) / p['esticar'])), max(2, round(alt0 * p['esticar']))),
+                      Image.BICUBIC)
+    if p['lx'] < 0:
+        img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    cx, chao = p['x'] * TELA[0], p['base'] * TELA[1]
+    pe = chao - p['sobe'] * TELA[1]
+    if c.get('sombra'):
+        sombra_no_chao(tela, cx, chao, larg0, alt0, p['sobe'])
+    if abs(p['angulo']) > 0.01:
+        h0, th = img.height, math.radians(p['angulo'])
+        img = img.rotate(p['angulo'], resample=Image.BICUBIC, expand=True)
+        compor(tela, img, cx - img.width / 2 - h0 / 2 * math.sin(th), pe - img.height / 2 - h0 / 2 * math.cos(th))
+    else:
+        compor(tela, img, cx - img.width / 2, pe - img.height)
+    if 'frente_abaixo_de' in c:
+        y = round(c['frente_abaixo_de'] * TELA[1])
+        tela.paste(fundo.crop((0, y, TELA[0], TELA[1])), (0, y))
+
+
+def media_das_camadas(tela, camadas, pesos):
+    """Cola em tela a média das camadas (imagens RGBA do tamanho da tela), com os pesos e com a
+    transparência levada em conta, só na região onde alguma camada tem desenho."""
+    caixa = None
+    for camada in camadas:
+        b = camada.getbbox()
+        if b:
+            caixa = b if caixa is None else (min(caixa[0], b[0]), min(caixa[1], b[1]),
+                                             max(caixa[2], b[2]), max(caixa[3], b[3]))
+    if caixa is None:
+        return
+    soma = np.zeros((caixa[3] - caixa[1], caixa[2] - caixa[0], 4), np.float32)
+    for camada, peso in zip(camadas, pesos):
+        a = np.asarray(camada.crop(caixa)).astype(np.float32)
+        a[:, :, :3] *= a[:, :, 3:4] / 255.0
+        soma += a * peso
+    soma /= sum(pesos)
+    alfa = soma[:, :, 3:4]
+    soma[:, :, :3] = np.where(alfa > 0, soma[:, :, :3] * 255.0 / np.maximum(alfa, 1e-6), 0)
+    tela.alpha_composite(Image.fromarray(np.clip(soma, 0, 255).astype(np.uint8)), (caixa[0], caixa[1]))
+
+
+def misturar_poses(tela, fundo, pecas, c, poses, nome):
+    """Desfoque de movimento: desenha a peça em cada pose e tira a média (com a transparência
+    levada em conta), só na região onde a peça passou."""
+    c0 = {k: v for k, v in c.items() if k != 'frente_abaixo_de'}
+    camadas = []
+    for p in poses:
+        camada = Image.new('RGBA', TELA, (0, 0, 0, 0))
+        colar_peca_em_movimento(camada, fundo, pecas, c0, p, nome)
+        camadas.append(camada)
+    media_das_camadas(tela, camadas, [1.0] * len(camadas))
+    if 'frente_abaixo_de' in c:
+        y = round(c['frente_abaixo_de'] * TELA[1])
+        tela.paste(fundo.crop((0, y, TELA[0], TELA[1])), (0, y))
+
+
+def colar_peca_fundindo(tela, fundo, pecas, c, poses, mistura):
+    """Troca com fusão: as duas peças na mesma pose, uma sumindo e a outra aparecendo."""
+    c0 = {k: v for k, v in c.items() if k != 'frente_abaixo_de'}
+    camadas = []
+    for nome, _ in mistura:
+        camada = Image.new('RGBA', TELA, (0, 0, 0, 0))
+        colar_peca_em_movimento(camada, fundo, pecas, c0, poses, nome)
+        camadas.append(camada)
+    media_das_camadas(tela, camadas, [peso for _, peso in mistura])
+    if 'frente_abaixo_de' in c:
+        y = round(c['frente_abaixo_de'] * TELA[1])
+        tela.paste(fundo.crop((0, y, TELA[0], TELA[1])), (0, y))
+
+
+def poses_do_quadro(c, tl, batidas=()):
+    """As poses que entram no quadro: uma só, ou várias seguidas quando a peça anda rápido
+    (desfoque de movimento, pelo "obturador")."""
+    p = pose(c, tl, batidas)
+    obt = c.get('obturador', OBTURADOR)
+    if not obt:
+        return [p]
+    abre = tl - obt / QPS
+    passo = distancia_entre_poses(pose(c, abre, batidas), p, TELA)
+    if passo < 2.0:
+        return [p]
+    n = min(10, max(3, math.ceil(passo / 4)))
+    return [pose(c, abre + (tl - abre) * i / (n - 1), batidas) for i in range(n)]
+
+
 def colar_peca(tela, fundo, pecas, c):
-    peca = Image.open(os.path.join(pecas, c['peca'] + '.png')).convert('RGBA')
-    alfa = np.asarray(peca)[:, :, 3]
-    ys, xs = np.nonzero(alfa > 10)
-    peca = peca.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
-    alt = c['altura'] * TELA[1]
-    peca = peca.resize((round(peca.width * alt / peca.height), round(alt)), Image.LANCZOS)
-    if c.get('zumbi'):
-        peca = zumbificar(peca)
-    if c.get('espelhar'):
-        peca = peca.transpose(Image.FLIP_LEFT_RIGHT)
-    if 'tom' in c:
-        a = np.asarray(peca).astype(float)
-        a[:, :, :3] *= np.array(c['tom'])
-        peca = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    peca = preparar_peca(pecas, c, c['altura'] * TELA[1])
     cx, base = c['x'] * TELA[0], c['base'] * TELA[1]
     camada = Image.new('RGBA', TELA, (0, 0, 0, 0))
     if c.get('sombra'):
@@ -537,8 +680,9 @@ def _caixa(c):
 
 
 def _pulo(tl, de=1.3, dur=0.15):
-    """Escala de um "pulo" na tela: começa maior e assenta em 1."""
-    return 1 + (de - 1) * max(0.0, 1 - tl / dur)
+    """Escala de um "pulo" na tela: começa maior e assenta em 1, com a curva "Estalo"
+    (rápida no começo e macia no fim, como uma batida)."""
+    return de + (1 - de) * bezier(CURVAS['estalo'], tl / dur)
 
 
 def mascara_do_telao(fundo, caixa, limiar=50):
@@ -611,6 +755,34 @@ def desenhar_carimbo(tela, c, tl=1.0):
     tela.alpha_composite(img, (round(c['x'] * TELA[0] - img.width / 2), round(c['y'] * TELA[1] - img.height / 2)))
 
 
+def desenhar_nota(tela, c, tl=1.0):
+    """Nota escrita à mão com caneta vermelha: um zero que vai sendo desenhado ("duracao", 0,35 s),
+    começando em cima e girando como a mão escreve, um pouco torto ("angulo"). "x" e "y" são o
+    centro e "tamanho" é a altura do zero (frações da tela). Com "circulo": true, a caneta ainda
+    faz uma volta maior em torno do zero."""
+    dur = c.get('duracao', 0.35)
+    k = bezier(CURVAS['ease out'], min(max(tl / dur, 0.0), 1.0)) if dur > 0 else 1.0
+    if k <= 0:
+        return
+    alt = c.get('tamanho', 0.2) * TELA[1]
+    larg = alt * 0.68
+    grossura = max(3, round(alt * c.get('grossura', 0.085)))
+    lado = round(alt * (1.9 if c.get('circulo') else 1.25))
+    img = Image.new('RGBA', (lado, lado), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    meio = lado / 2
+    caixa = (meio - larg / 2, meio - alt / 2, meio + larg / 2, meio + alt / 2)
+    giro = 380 * min(k * (1.6 if c.get('circulo') else 1.0), 1.0)
+    d.arc(caixa, start=-80 - giro, end=-80, fill=VERMELHO + (255,), width=grossura)
+    if c.get('circulo') and k > 0.62:
+        g2 = 360 * (k - 0.62) / 0.38
+        r = alt * 0.85
+        d.arc((meio - r * 0.95, meio - r * 0.8, meio + r * 0.95, meio + r * 0.8), start=-100 - g2, end=-100,
+              fill=VERMELHO + (255,), width=max(3, round(grossura * 0.7)))
+    img = img.rotate(c.get('angulo', -8), resample=Image.BICUBIC, expand=True)
+    tela.alpha_composite(img, (round(c['x'] * TELA[0] - img.width / 2), round(c['y'] * TELA[1] - img.height / 2)))
+
+
 def desenhar_xis(tela, c, tl=1.0):
     """X vermelho riscado em dois traços, com contorno branco."""
     lado = c.get('tamanho', 0.6) * TELA[1]
@@ -652,16 +824,24 @@ def efeito_lembranca(img):
     return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
 
 
-ANIMADAS = {'xis', 'carimbo'}
+ANIMADAS = {'xis', 'carimbo', 'nota'}
 
 
 def eh_animada(c):
-    return c['tipo'] in ANIMADAS or 'quando' in c or (c['tipo'] == 'relogio' and 'ate' in c) or c.get('pulo')
+    return (c['tipo'] in ANIMADAS or 'quando' in c or (c['tipo'] == 'relogio' and 'ate' in c) or c.get('pulo')
+            or (c['tipo'] == 'peca' and tem_movimento(c)))
 
 
-def desenhar_camada(tela, fundo, pecas, c, tl=1.0):
+def desenhar_camada(tela, fundo, pecas, c, tl=1.0, batidas=()):
     if c['tipo'] == 'peca':
-        colar_peca(tela, fundo, pecas, c)
+        if tem_movimento(c):
+            mistura = pecas_no_instante(c, tl)
+            if len(mistura) == 1:
+                colar_peca_em_movimento(tela, fundo, pecas, c, poses_do_quadro(c, tl, batidas), mistura[0][0])
+            else:
+                colar_peca_fundindo(tela, fundo, pecas, c, poses_do_quadro(c, tl, batidas), mistura)
+        else:
+            colar_peca(tela, fundo, pecas, c)
     elif c['tipo'] == 'ranking':
         desenhar_ranking(tela, c)
     elif c['tipo'] == 'titulo':
@@ -674,14 +854,20 @@ def desenhar_camada(tela, fundo, pecas, c, tl=1.0):
         desenhar_carimbo(tela, c, tl)
     elif c['tipo'] == 'xis':
         desenhar_xis(tela, c, tl)
+    elif c['tipo'] == 'nota':
+        desenhar_nota(tela, c, tl)
     else:
         raise ValueError(f"camada desconhecida: {c['tipo']}")
 
 
-def montar_plano(pasta, pecas, pl):
+def montar_plano(pasta, pecas, pl, cor=None):
     """A parte parada do plano (cenário e camadas fixas). As camadas animadas são desenhadas
-    a cada quadro, por cima disto."""
+    a cada quadro, por cima disto. cor: a parte "cor" do montagem.json; "saturacao" deixa as
+    cores do cenário mais vivas (1 = como está; o plano pode ter a sua)."""
     fundo = carregar_fundo(pasta, pl['fundo'])
+    sat = pl.get('saturacao', (cor or {}).get('saturacao', 1.0))
+    if sat != 1.0:
+        fundo = ImageEnhance.Color(fundo.convert('RGB')).enhance(sat).convert('RGBA')
     if pl.get('desfoque'):
         fundo = fundo.filter(ImageFilter.GaussianBlur(pl['desfoque']))
     if pl.get('escurecer'):
@@ -737,9 +923,10 @@ def vhs(img, semente):
 class Video:
     """Desenha o quadro de cada instante: plano, zoom, camadas animadas, rebobinar e legenda."""
 
-    def __init__(self, m, tempos, stills, pecas, inicios_camadas, janelas, faixas, y0):
+    def __init__(self, m, tempos, stills, pecas, inicios_camadas, janelas, faixas, y0, batidas=None):
         self.m, self.tempos, self.stills, self.pecas = m, tempos, stills, pecas
         self.inicios_camadas, self.janelas, self.faixas, self.y0 = inicios_camadas, janelas, faixas, y0
+        self.batidas = batidas or [[] for _ in tempos]
 
     def imagem(self, t):
         tempos = self.tempos
@@ -756,15 +943,13 @@ class Video:
                 tl = t - inicio
                 if tl < 0 and c['tipo'] not in ('relogio',):
                     continue
-                desenhar_camada(tela, st['fundo'], self.pecas, c, tl)
+                desenhar_camada(tela, st['fundo'], self.pecas, c, tl, [b - inicio for b in self.batidas[k]])
             base = tela.convert('RGB')
         else:
             base = st['parada']
         a_zoom = a + (rb.get('duracao', 1.0) if rb else 0)
-        z0, z1 = pl.get('zoom', (1.0, 1.0))
-        cx, cy = pl.get('centro', (0.5, 0.5))
-        u = min(max((t - a_zoom) / max(b - a_zoom, 1e-6), 0.0), 1.0)
-        img = base.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], z0 + (z1 - z0) * u, cx, cy))
+        z, cx, cy = camera_no_instante(pl, self.m.get('camera', {}), t - a_zoom, b - a_zoom, k)
+        img = base.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], z, cx, cy))
         if pl.get('efeito') == 'lembranca':
             img = efeito_lembranca(img)
         tremor = pl.get('tremor')
@@ -804,6 +989,55 @@ def inicios_das_camadas(m, stills, tempos, pal, inicios):
     return saida
 
 
+def resolver_acoes(stills, tempos, pal, inicios, inicios_camadas):
+    """As ações das peças ("acoes": [{"tipo": "pulinho", "quando": "Duda"}]) ganham "em": os
+    segundos desde o começo da camada. "quando" é uma palavra ou frase da linha, ou segundos
+    desde o começo do plano; "atraso" soma segundos. Depois, confere se as curvas e as ações
+    existem, para o erro aparecer antes de montar o vídeo."""
+    limites = inicios + [len(pal)]
+    textos = [p['texto'] for p in pal]
+    for k, st in enumerate(stills):
+        for j, c in enumerate(st['animadas']):
+            if c['tipo'] != 'peca' or not tem_movimento(c):
+                continue
+            resolvidas = {}
+            for campo in ('acoes', 'trocas'):
+                novas = []
+                for a in c.get(campo, []):
+                    q = a.get('quando')
+                    if q is None:
+                        novas.append(dict(a, em=a.get('em', 0.0)))
+                        continue
+                    if isinstance(q, str):
+                        i = primeira_palavra_com(textos, q, desde=limites[k], ate=limites[k + 1])
+                        if i is None:
+                            raise SystemExit(f'plano {k + 1}: não achei "{q}" na linha')
+                        t = pal[i]['ini']
+                    else:
+                        t = tempos[k][0] + float(q)
+                    novas.append(dict(a, em=t + a.get('atraso', 0.0) - inicios_camadas[k][j]))
+                resolvidas[campo] = novas
+            st['animadas'][j] = c = dict(c, **resolvidas)
+            try:
+                for tl in (0.0, 0.5, 1.0, 5.0):
+                    pose(c, tl, [0.2])
+            except (ValueError, KeyError) as erro:
+                raise SystemExit(f'plano {k + 1}, peça {c["peca"]}: {erro}')
+
+
+def batidas_dos_planos(linhas, pal, inicios):
+    """Para cada plano, os instantes dos pulinhos da fala: as palavras da linha, menos as que
+    estão entre aspas (quando quem fala é outro personagem)."""
+    limites = inicios + [len(pal)]
+    saida = []
+    for k, linha in enumerate(linhas):
+        aspas = set()
+        for p0, p1 in palavras_entre_aspas(linha['narracao']):
+            aspas.update(range(limites[k] + p0, limites[k] + p1 + 1))
+        saida.append(batidas_da_fala([pal[i]['ini'] for i in range(limites[k], limites[k + 1]) if i not in aspas]))
+    return saida
+
+
 # ---------- tudo junto ----------
 
 def main():
@@ -811,9 +1045,10 @@ def main():
     p.add_argument('pasta')
     p.add_argument('--pecas', help='pasta com as peças do Kromo (saída do avatar_pecas.py)')
     p.add_argument('--previa', action='store_true', help='só um quadro de cada plano, em PASTA/previa/')
+    p.add_argument('--json', default='montagem.json', help='o arquivo da montagem, dentro da PASTA')
     a = p.parse_args()
     pasta = os.path.abspath(a.pasta)
-    with open(os.path.join(pasta, 'montagem.json'), encoding='utf-8') as f:
+    with open(os.path.join(pasta, a.json), encoding='utf-8') as f:
         m = json.load(f)
     with open(os.path.join(RAIZ, m['roteiro']), encoding='utf-8') as f:
         linhas = [x for x in ler_linhas(f.read()) if x['bloco'] == m['bloco']][:m['linhas']]
@@ -833,18 +1068,22 @@ def main():
         tempos = planos([pal[i]['ini'] for i in inicios], total)
         janelas = janelas_da_legenda(pal)
         faixas, y0 = faixas_da_legenda(pal, m.get('legenda', {}))
-        stills = [montar_plano(pasta, pecas, pl) for pl in m['planos']]
-        video = Video(m, tempos, stills, pecas, inicios_das_camadas(m, stills, tempos, pal, inicios),
-                      janelas, faixas, y0)
+        stills = [montar_plano(pasta, pecas, pl, m.get('cor')) for pl in m['planos']]
+        inicios_camadas = inicios_das_camadas(m, stills, tempos, pal, inicios)
+        resolver_acoes(stills, tempos, pal, inicios, inicios_camadas)
+        video = Video(m, tempos, stills, pecas, inicios_camadas, janelas, faixas, y0,
+                      batidas_dos_planos(linhas, pal, inicios))
 
         if a.previa:
-            os.makedirs(os.path.join(pasta, 'previa'), exist_ok=True)
+            nome_previa = 'previa' if a.json == 'montagem.json' else 'previa-' + os.path.splitext(a.json)[0]
+            os.makedirs(os.path.join(pasta, nome_previa), exist_ok=True)
             for k, (ini, fim) in enumerate(tempos):
                 extra = [('r', ini + 0.5 * m['planos'][k]['rebobinar'].get('duracao', 1.0))] \
                     if 'rebobinar' in m['planos'][k] else []
                 for nome, t in [('a', ini + 0.6 * (fim - ini)), ('b', fim - 0.04)] + extra:
-                    video.quadro(t).save(os.path.join(pasta, 'previa', f'plano-{k + 1:02d}{nome}.jpg'), quality=85)
-            print('prévia em', os.path.join(pasta, 'previa'))
+                    video.quadro(t).save(os.path.join(pasta, nome_previa, f'plano-{k + 1:02d}{nome}.jpg'),
+                                         quality=85)
+            print('prévia em', os.path.join(pasta, nome_previa))
             return
 
         mistura, paradas, avisos, medido = montar_som(pasta, m, linhas, voz, pal, inicios, tempos, total)

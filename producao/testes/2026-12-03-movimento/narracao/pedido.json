@@ -1,0 +1,10 @@
+{
+ "voz": "Kromo - narrador (voz 3), feita no Voice Design da ElevenLabs; escolhida pelo usuário em 03/12/2026",
+ "voice_id": "UrwlBwt9ZeZjLAezplhj",
+ "text": "[excited] Nesta cidade, quem tira zero vira zumbi: verde, lento e louco por brócolis. E naquela sexta-feira, cento e doze alunos da minha escola estavam assim, [nervous laugh] eu inclusive. A diretora pegou o megafone: [shouts] “Alguém espalhou um gabarito falso nesta escola.” “Ou essa pessoa se entrega até eu chegar no zero, ou não tem festa pra ninguém.” Cento e doze zumbis viraram a cabeça, bem devagar, e teve um que só terminou de virar no recreio. [shouts] “Dez.” Do meu lado estava a Duda, a única da minha sala que ainda era gente. Era ela que estava me ensinando matemática a semana inteira, com muita paciência e pouco resultado. [shouts] “Nove.” [whispers] E ela não fazia ideia de que quem espalhou aquele gabarito pra escola inteira... ...fui eu. [shouts] “Oito.” [excited] Calma: pra isso fazer sentido, eu preciso voltar pra segunda-feira.",
+ "model_id": "eleven_v3",
+ "language_code": "pt",
+ "voice_settings": {
+  "stability": 0.5
+ }
+}

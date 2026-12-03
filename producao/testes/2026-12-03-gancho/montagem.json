@@ -1,7 +1,7 @@
 {
   "roteiro": "roteiros/01-zero-vira-zumbi/roteiro.md",
   "bloco": "0:00 · Gancho do futuro",
-  "linhas": 16,
+  "linhas": 17,
   "saida": "gancho.mp4",
   "narracao": {
     "audio": "narracao/narracao-bruta.mp3",
@@ -9,14 +9,14 @@
     "voz": "Kromo - voz criada 1 (provisória), feita no Voice Design da ElevenLabs; modelo eleven_v3, com marcas de emoção",
     "max_pausa": 0.12,
     "ppm": 230,
-    "pausas": {"10": 0.3, "13": 0.3, "14": 0.5, "15": 0.45, "16": 0.35}
+    "pausas": {"11": 0.3, "14": 0.3, "15": 0.5, "16": 0.45, "17": 0.35}
   },
   "legenda": {
     "chaves": ["ZERO", "ZUMBI", "FALSO", "FESTA", "DEZ", "NOVE", "FUI EU", "OITO"],
     "tamanho": 0.105,
     "altura": 0.82
   },
-  "megafone": [5, 6, 9, 12, 15],
+  "megafone": [6, 7, 10, 13, 16],
   "musicas": {
     "tensa": {
       "arquivo": "musica-tensa.mp3",
@@ -38,6 +38,11 @@
     {
       "fundo": "imagens/meteoro.jpg",
       "zoom": [1.0, 1.08],
+      "centro": [0.5, 0.42]
+    },
+    {
+      "fundo": "imagens/meteoro.jpg",
+      "zoom": [1.25, 1.3],
       "centro": [0.5, 0.42]
     },
     {

@@ -23,8 +23,9 @@ usuário aprovar o tom e o formato. As outras partes vêm depois.
 
 | Tempo | Narração | Imagem | Som |
 |---|---|---|---|
-| 0:00 | Nesta cidade, quem tira zero vira zumbi: | A quadra da escola; no meio, o meteoro em forma de zero, brilhando verde | música: tensa, com tique-taque de relógio |
-| 0:01 | verde, lento e louco por brócolis. | Um aluno zumbi andando devagar até um prato de brócolis | efeito: gemido de zumbi |
+| 0:00 | Nesta cidade, quem tira zero | Em primeira pessoa, pelos olhos de uma aluna: a professora entrega a prova, e a caneta vermelha escreve um zero enorme na nota | música: tensa, com tique-taque de relógio; efeito: caneta riscando |
+| 0:01 | vira zumbi: | A aluna sai correndo pelo corredor, desesperada e gritando, e vira zumbi enquanto corre | efeito: grito |
+| 0:02 | verde, lento e louco por brócolis. | A mesma aluna, já zumbi, anda devagar até um prato de brócolis no refeitório | efeito: gemido de zumbi |
 | 0:03 | E naquela sexta-feira, cento e doze alunos da minha escola estavam assim, | A quadra lotada de alunos zumbis; num palquinho, a diretora de megafone | |
 | 0:06 | eu inclusive. | Close do Kromo zumbi, de moletom, sorrindo sem graça (envergonhado) | |
 | 0:07 | A diretora pegou o megafone: “Alguém espalhou um gabarito falso nesta escola.” | A diretora; atrás dela, no telão, o gabarito com um carimbo “FALSO” | |

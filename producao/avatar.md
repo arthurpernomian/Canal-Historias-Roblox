@@ -129,7 +129,7 @@ O prompt em português, para o ChatGPT, está em
 | 5 | 10 poses | Usuário, no ChatGPT | Feito em 02/12/2026 |
 | 6 | Versão para thumbnail | Usuário, no ChatGPT | Falta (o prompt 5 está pronto) |
 | 7 | Conferir se o personagem ficou igual em todas as imagens e testar em cenas | Eu, com as imagens que o usuário mandar | Conferido em 02/12/2026; o teste numa cena de verdade fica para o B' |
-| 8 | A voz do avatar: voz humana, expressiva e jovem (pedido do usuário em 03/12/2026) | Eu crio, o usuário escolhe | Audição de 11 vozes feita em 03/12/2026; provisória: a Criada 1. Detalhes em `producao/voz.md` |
+| 8 | A voz do avatar: voz humana, expressiva e jovem (pedido do usuário em 03/12/2026) | Eu crio, o usuário escolhe | Feito: o usuário escolheu a voz 3 (Criada 3) na audição de 11 vozes, em 03/12/2026. Detalhes em `producao/voz.md` |
 | 9 | B': 30 a 60 s com o avatar, a voz e a edição medida no C | Eu | Dois testes feitos em 03/12/2026, com voz provisória: 20 s (`producao/testes/2026-12-03-teste-20s/`) e o gancho do vídeo 01, 37 s (`producao/testes/2026-12-03-gancho/`) |
 | 10 | Versão zumbi (no vídeo 01, o narrador vira zumbi) | Eu escrevo o prompt, o usuário gera no ChatGPT | Prompt escrito em 03/12/2026 (pedido 6 de `producao/avatar/prompts-chatgpt.md`); falta gerar |
 

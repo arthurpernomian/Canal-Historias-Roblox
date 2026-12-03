@@ -1,0 +1,2 @@
+imagens medidas: 508 | saturação média 0.50 (quartis 0.41–0.59) | brilho médio 0.52
+paleta: #111310 16%, #887961 14%, #ADA499 14%, #504A43 11%, #DFD2C0 11%, #5D230D 9%, #A15320 8%, #2C740C 7%, #D19D4F 5%, #5C8098 5%

@@ -6,9 +6,16 @@ Pedidos do usuário em 03/12/2026:
 - "Quero uma voz humana, expressiva e jovem. Use modelos gringos se precisar ou
   me ajude a desenvolver uma voz".
 
-Situação: **esperando o usuário escolher** na audição
-(`producao/voz/audicao-vozes.mp4`). Enquanto isso, a voz provisória é a
-Criada 1, a do vídeo do gancho [minha escolha].
+Situação: **escolhida a voz 3, a Criada 3** ("Voz 3", resposta do usuário à
+audição em 03/12/2026). Ela foi salva na conta como "Kromo - narrador (voz 3)",
+código `UrwlBwt9ZeZjLAezplhj`, e já narra o teste de movimento
+(`producao/testes/2026-12-03-movimento/`). [usuário]
+
+**Ponto para ouvir:** a voz 3 fala mais devagar que a Criada 1. No gancho, a
+narração saiu com 46,3 s e foi acelerada 17% (x1,17) pelo script para chegar a
+230 palavras por minuto, perto das 237 do Custki [medido]. Se a aceleração
+soar artificial, dá para baixar a meta para uns 215 palavras por minuto ou
+pedir mais rapidez no próprio texto [proposta].
 
 ## O que mudou desde o teste de 20 s
 
@@ -56,7 +63,7 @@ biblioteca.
 |---|---|---|---|---|---|---|---|
 | 1 | Criada 1 | criada para o canal | 201 Hz (216 no gancho) | 5,2 (5,3 no gancho) | só o canal | — | `mUICk4YbpuTL0MEiTduL` (salva na conta) |
 | 2 | Criada 2 | criada para o canal | 146 Hz | 3,4 | só o canal | — | `MlkFEaCIkJ9tloU1Yp5h` (prévia, não salva) |
-| 3 | Criada 3 | criada para o canal | 159 Hz | 4,6 | só o canal | — | `UrwlBwt9ZeZjLAezplhj` (prévia, não salva) |
+| 3 | Criada 3 (**a escolhida**) | criada para o canal | 159 Hz | 4,6 | só o canal | — | `UrwlBwt9ZeZjLAezplhj` (salva na conta como "Kromo - narrador (voz 3)") |
 | 4 | Zozo | biblioteca, brasileira | 154 Hz | 7,0 | 21.450 | animada, expressiva e alegre; para propaganda de videogame | `4dlXQwYXFHlCAUmQAu9j` |
 | 5 | Matheus | biblioteca, brasileira | 168 Hz | 4,6 | 769.655 | jovem e cheia de energia; para redes sociais e Shorts | `36rVQA1AOIPwpA3Hg1tC` |
 | 6 | Gabriel | biblioteca, brasileira | 140 Hz | 4,2 | 7.092 | um cara comum, como um amigo contando uma história | `BECjFqjKpX1jVslC0trK` |
@@ -71,6 +78,9 @@ pelo código da voz, sem adicionar a voz à conta.
 
 ## Como escolher
 
+A escolha já foi feita (voz 3, em 03/12/2026). O que segue é o guia que foi
+usado.
+
 1. Assista à audição e diga o número da voz que mais combina com o Kromo. Pode
    escolher mais de uma, para eu testar num trecho maior.
 2. Descarte qualquer voz que lembre o narrador do Custki, da MSA ou do Tenkai
@@ -78,9 +88,8 @@ pelo código da voz, sem adicionar a voz à conta.
    tipo de vídeo do Tenkai: vale ouvir com atenção.
 3. Pese isto:
    - **Voz criada** (1 a 3): fica na conta e é só do canal. Ninguém mais tem a
-     mesma voz. As prévias 2 e 3 ainda não foram salvas; se elas tiverem
-     expirado quando o usuário escolher, uma rodada nova com a mesma descrição
-     dá outras vozes, não as mesmas.
+     mesma voz. A prévia 2 não foi salva; se ela tiver expirado,
+     uma rodada nova com a mesma descrição dá outras vozes, não as mesmas.
    - **Voz da biblioteca** (4 a 11): é de outra pessoa, que pode tirar a voz da
      biblioteca, e outros canais usam a mesma voz. As vozes Matheus e Drew são muito
      usadas (centenas de milhares de contas): o público pode reconhecer de
@@ -109,5 +118,7 @@ As três gastam créditos da ElevenLabs. Pergunto antes de gastar.
 - Esta rodada (as 3 vozes criadas, as 11 amostras e a narração do gancho):
   uns 4.300 créditos da ElevenLabs. Usado no ciclo: 71.573 de 131.000; o ciclo
   recomeça por volta de 11/12.
-- Vagas de voz na conta: 2 em uso, a Cicero e a Criada 1. A Cicero não vai mais
-  ser usada; dá para tirar da conta se o usuário quiser.
+- A narração do gancho com a voz 3 (teste de movimento): 857 caracteres.
+- Vagas de voz na conta: 3 em uso, a Cicero, a Criada 1 e a "Kromo - narrador
+  (voz 3)". A Cicero e a Criada 1 não vão mais ser usadas; dá para tirar as
+  duas da conta se o usuário quiser.

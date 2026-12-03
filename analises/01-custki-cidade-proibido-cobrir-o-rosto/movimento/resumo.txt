@@ -1,0 +1,13 @@
+Duração medida: 1686.3 s (51099 quadros a 30.303 por segundo)
+Planos: 723 (25.7 cortes por minuto)
+Planos com a câmera andando: 674 de 723 (93%), 98% do tempo
+  por tipo: zoom: 97, pan: 39, zoom+pan: 538
+  curvas mais parecidas: soco: 137, linear: 107, easy ease: 65, ease out: 63, estalo: 59, ease in: 51, arranque tardio: 43, freio longo: 10, passa e volta: 8, geo all day: 7, pico: 4, suave: 2, pico suave: 2
+  zoom: mediana 1.038x; aproxima em 567, afasta em 68
+Movimento dos personagens (resto): mediana por plano 0.0003; planos quase parados (resto < 0,002): 525 de 723
+Quadros sem nada mudando além da câmera: 83%
+Receita (planos de 1 s ou mais, com a câmera bem medida: 595)
+  soco no corte (zoom nos primeiros 0,2 s): mediana 2.2%; planos com soco acima de 1%: 96%
+  deriva do zoom depois do soco: mediana 0.69% por s (quartis 0.23 a 3.21)
+  deriva do pan: mediana 1.38% da largura por s (quartis 0.45 a 4.30)
+Personagens (planos de 0,5 s ou mais: 664): parados 50%, troca seca de pose ou expressão 12%, mexendo boa parte do plano 17%, pequenos movimentos 21%
