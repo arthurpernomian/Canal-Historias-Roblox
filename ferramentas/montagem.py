@@ -112,8 +112,17 @@ def mapear(t, trechos):
 
 
 def texto_da_legenda(palavra):
-    """A palavra como aparece na legenda: maiúscula, sem pontuação (o hífen fica)."""
+    """A palavra sem pontuação (o hífen fica) e em maiúsculas: a forma usada para achar as
+    palavras-chave."""
     return re.sub(r'[^\w-]', '', palavra).strip('-').upper()
+
+
+def texto_na_tela(palavra, caixa='alta'):
+    """A palavra como aparece na legenda: sem pontuação (o hífen fica), toda em maiúsculas
+    ("alta", a legenda antiga) ou toda em minúsculas ("baixa", a do vídeo modelo, como a do
+    Custki)."""
+    limpa = re.sub(r'[^\w-]', '', palavra).strip('-')
+    return limpa.lower() if caixa == 'baixa' else limpa.upper()
 
 
 def marcar_chaves(textos, chaves):
@@ -196,6 +205,21 @@ def planos(inicios, fim, antecipa=0.05, qps=None):
     cortes.append(fim)
     return [(cortes[i], cortes[i + 1]) for i in range(len(inicios))]
 
+
+def juntar_com_base(base, m):
+    """O montagem.json de um vídeo por cima da base (a receita do canal,
+    cerebro/modelo/montagem-base.json): o que o vídeo escreve vale; as partes que são
+    dicionários se juntam chave por chave (a "legenda" do vídeo traz as palavras-chave, e a
+    base, a fonte e o tamanho); as outras, o vídeo troca inteiras. A base não é mudada."""
+    saida = dict(base)
+    for k, v in m.items():
+        if k == 'base':
+            continue
+        if isinstance(v, dict) and isinstance(saida.get(k), dict):
+            saida[k] = juntar_com_base(saida[k], v)
+        else:
+            saida[k] = v
+    return saida
 
 def janela_do_zoom(largura, altura, zoom, cx, cy):
     """Recorte (x0, y0, x1, y1) de uma imagem com o zoom dado, centrado em (cx, cy)

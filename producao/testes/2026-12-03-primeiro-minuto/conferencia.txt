@@ -1,0 +1,17 @@
+Conferência do padrão do canal: producao/testes/2026-12-03-primeiro-minuto/primeiro-minuto.mp4
+(alvos: cerebro/modelo/alvos.json)
+
+cortes por minuto                        25.9  (regra: 25 a 34)  ok
+plano mediano (s)                        2.37  (regra: 1.5 a 2.6)  ok
+soco no corte (%)                         2.9  (regra: 2 a 4)  ok
+planos com soco (%)                       100  (regra: 90 ou mais)  ok
+deriva do zoom (% por s)                 1.93  (regra: 1.5 a 2.6)  ok
+deriva do pan (% da largura por s)        0.6  (regra: 0.45 a 0.85)  ok
+saturação média                          0.47  (regra: 0.4 a 0.6)  ok
+brilho médio                             0.62  (regra: 0.52 a 0.72)  ok
+volume (LUFS)                             -14  (regra: -15 a -13)  ok
+música abaixo da voz (dB)                16.1  (regra: 13 a 18)  ok
+palavras por minuto da voz                167  (regra: 150 a 190)  ok
+planos com personagem se mexendo (%)        7  (meta: 15 ou mais)  abaixo da meta
+
+PASSOU: todas as regras dentro da faixa.

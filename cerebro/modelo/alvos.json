@@ -1,0 +1,29 @@
+{
+  "sobre": "Os números que todo vídeo do canal precisa ter para sair no padrão do vídeo modelo (o primeiro minuto do vídeo 01, aprovado pelo usuário em 03/12/2026). Quem confere: ferramentas/conferir_padrao.py. \"regra\": fora da faixa, o vídeo não sai (corrija a montagem, não o número). \"meta\": onde queremos chegar; fora dela, só avisa. As faixas são proposta minha, a partir das medidas do Custki (cerebro/biblioteca/movimento.md) e do vídeo modelo; mudar uma faixa é decisão do usuário.",
+  "alvos": [
+    {"medida": "cortes_por_minuto", "nome": "cortes por minuto", "min": 25, "max": 34, "tipo": "regra",
+     "de_onde": "Custki: de 25,5 a 34,0; vídeo modelo: 26 (cerebro/regras.md, parte 3)"},
+    {"medida": "plano_mediano_s", "nome": "plano mediano (s)", "min": 1.5, "max": 2.6, "tipo": "regra",
+     "de_onde": "Custki: 2,1 a 2,3 s; vídeo modelo: 2,4 s"},
+    {"medida": "soco_pct", "nome": "soco no corte (%)", "min": 2.0, "max": 4.0, "tipo": "regra",
+     "de_onde": "Custki: 3,0%; vídeo modelo: 2,9%"},
+    {"medida": "planos_com_soco_pct", "nome": "planos com soco (%)", "min": 90, "tipo": "regra",
+     "de_onde": "Custki: 98%; vídeo modelo: 100%"},
+    {"medida": "deriva_zoom_pct_s", "nome": "deriva do zoom (% por s)", "min": 1.5, "max": 2.6, "tipo": "regra",
+     "de_onde": "Custki: 2,2%; vídeo modelo: 1,9%"},
+    {"medida": "deriva_pan_pct_s", "nome": "deriva do pan (% da largura por s)", "min": 0.45, "max": 0.85, "tipo": "regra",
+     "de_onde": "Custki: 0,6%; vídeo modelo: 0,6%"},
+    {"medida": "saturacao", "nome": "saturação média", "min": 0.40, "max": 0.60, "tipo": "regra",
+     "de_onde": "Custki: 0,43 a 0,50; vídeo modelo: 0,47 (cerebro/regras.md, parte 2)"},
+    {"medida": "brilho", "nome": "brilho médio", "min": 0.52, "max": 0.72, "tipo": "regra",
+     "de_onde": "Custki: 0,52 a 0,64; vídeo modelo: 0,62"},
+    {"medida": "lufs", "nome": "volume (LUFS)", "min": -15.0, "max": -13.0, "tipo": "regra",
+     "de_onde": "o volume do YouTube, -14 LUFS; o montar_teste.py normaliza"},
+    {"medida": "musica_abaixo_da_voz_db", "nome": "música abaixo da voz (dB)", "min": 13, "max": 18, "tipo": "regra",
+     "de_onde": "Custki: uns 15 dB (producao/som.md); vídeo modelo: 15"},
+    {"medida": "palavras_por_minuto", "nome": "palavras por minuto da voz", "min": 150, "max": 190, "tipo": "regra",
+     "de_onde": "a voz E, escolhida pelo usuário: uns 165 por minuto, com as pausas"},
+    {"medida": "personagens_mexendo_pct", "nome": "planos com personagem se mexendo (%)", "min": 15, "tipo": "meta",
+     "de_onde": "Custki: 17% a 18%; vídeo modelo: 7% (mais ação, pedido do usuário em 03/12/2026)"}
+  ]
+}

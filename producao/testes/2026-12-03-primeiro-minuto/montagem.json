@@ -10,21 +10,12 @@
       "linhas": 4
     }
   ],
-  "sobre": "a versão que ficou (\"Fica a versão com mais cortes\", escolha do usuário em 03/12/2026): as 6 linhas que passavam de 4 s numa imagem só (6, 7, 11, 12, 14 e 17) viram dois cortes cada (\"divide\"), com outro enquadramento de uma imagem que o vídeo já tem; 26 cortes por minuto. A versão de antes, com um corte por linha, está em montagem-um-corte-por-linha.json",
+  "sobre": "o vídeo modelo do canal, aprovado pelo usuário em 03/12/2026 (\"Esse modelo de vídeo já está completo para mim\"): a versão com mais cortes (\"Fica a versão com mais cortes\"), em que as 6 linhas que passavam de 4 s numa imagem só (6, 7, 11, 12, 14 e 17) viram dois cortes cada (\"divide\"); 26 cortes por minuto. Depois da aprovação, a pedido do usuário: a legenda em minúsculas, como a do Custki; a profundidade (os personagens recortados andam 1,5 vez o que o cenário anda); o Kromo acenando no plano da cidade; e a cena 13 refeita. A receita (câmera, cor, legenda, voz, música) vem da base do canal (\"base\"). A versão de antes, com um corte por linha, está em montagem-um-corte-por-linha.json",
+  "base": "cerebro/modelo/montagem-base.json",
   "saida": "primeiro-minuto.mp4",
   "folhas": [
     "roteiros/01-zero-vira-zumbi/imagens"
   ],
-  "camera": {
-    "zoom_base": 1.06,
-    "deriva_zoom": 0.02,
-    "deriva_pan": 0.006,
-    "soco": 0.025,
-    "soco_duracao": 0.2
-  },
-  "cor": {
-    "saturacao": 1.0
-  },
   "narracao": {
     "audio": [
       "../2026-12-03-narrador-expressivo/t3-v2-contador/narracao-bruta.mp3",
@@ -34,7 +25,6 @@
       "../2026-12-03-narrador-expressivo/t3-v2-contador/alinhamento.json",
       "narracao-mundo/alinhamento.json"
     ],
-    "entre_gravacoes": 0.5,
     "silenciar": [
       {
         "gravacao": 1,
@@ -56,9 +46,6 @@
       }
     ],
     "voz": "Kromo - narrador (voz 3), versão E da voz tratada (escolha do usuário em 03/12/2026): o gancho é a take C do teste do narrador expressivo; as 4 linhas seguintes são uma gravação nova, com os mesmos ajustes (eleven_multilingual_v2, estilo 0,45, semente 11) e o fim do gancho como texto de antes; tratamento sem compressor, na velocidade em que a voz veio",
-    "max_pausa": 0.2,
-    "pausa_reticencias": 0.35,
-    "pausa_entre_periodos": 0.35,
     "pausas": {
       "3": 0.45,
       "11": 0.3,
@@ -69,17 +56,6 @@
       "18": 1.0,
       "21": 0.45,
       "20": 0.7
-    },
-    "tratamento": {
-      "realce_do_comeco": {
-        "tom_st": 3.5,
-        "maximo_st": 3.5,
-        "teto_st": 6.0,
-        "volume_db": 1.5
-      },
-      "forca": 0.85,
-      "limite_db": 8.0,
-      "passa_altas_hz": 70
     }
   },
   "legenda": {
@@ -94,9 +70,7 @@
       "OITO",
       "BOLETIM",
       "BRÓCOLIS"
-    ],
-    "tamanho": 0.105,
-    "altura": 0.82
+    ]
   },
   "megafone": [
     6,
@@ -120,11 +94,6 @@
       "comeco": 0
     }
   },
-  "musica_geral": {
-    "abaixo_da_voz_db": 15,
-    "passa_altas_hz": 180
-  },
-  "final": 1.5,
   "planos": [
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-1a.png",
@@ -679,7 +648,7 @@
       }
     },
     {
-      "o_que": "a cidade vista de cima; a câmera chega devagar na escola, que é o lugar do plano seguinte",
+      "o_que": "a cidade vista de cima; a câmera chega devagar na escola, que é o lugar do plano seguinte; o Kromo entra pela direita acenando, como quem vai mostrar a cidade (mais ação, a pedido do usuário)",
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-11.png",
       "zoom": [
         1.06,
@@ -693,6 +662,21 @@
       "centro_fim": [
         0.5,
         0.44
+      ],
+      "camadas": [
+        {
+          "tipo": "peca",
+          "peca": "pose-10-acenando",
+          "x": 0.79,
+          "base": 1.02,
+          "altura": 0.56,
+          "entra": {
+            "de": "direita",
+            "duracao": 0.35
+          },
+          "respira": true,
+          "fala": true
+        }
       ]
     },
     {
@@ -752,7 +736,7 @@
       ]
     },
     {
-      "o_que": "de perto, a mãe da frente, desconfiada, no terço da direita",
+      "o_que": "de perto, a mãe da frente, desconfiada, no terço da direita (na cena 13 refeita, o rosto dela fica entre 0,77 e 0,89 da largura; os olhos, a 0,48 da altura)",
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-13.png",
       "zoom": [
         2.0,
@@ -760,7 +744,7 @@
       ],
       "centro": [
         0.745,
-        0.5
+        0.52
       ]
     }
   ]

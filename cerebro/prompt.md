@@ -58,6 +58,16 @@ Sempre em português. Nunca o nome de outro canal, de marca, de jogo de
 verdade ou de personagem famoso; nunca "no estilo de...". Nenhum texto na
 imagem: o que é letra ou número entra na edição.
 
+**Ângulos variados** [proposta, 03/12/2026, a pedido do usuário]: o
+`[ÂNGULO]` das cenas e dos objetos muda de uma imagem para a outra, dentro de
+um bloco. Os que servem: "de longe, mostrando o lugar inteiro"; "na altura dos
+olhos"; "de baixo para cima" (quem manda, o monstro, o prédio enorme); "de
+cima para baixo" (quem está encrencado, a multidão, a cidade); "por cima do
+ombro de [PERSONAGEM]"; "bem de perto" (o objeto, a mão, o rosto); "em
+primeira pessoa" (o que o personagem vê). Nunca duas imagens seguidas no
+mesmo ângulo. Os cenários vazios ficam na altura dos olhos, porque os
+personagens recortados são desenhados de frente.
+
 ## 3. Os blocos de estilo (iguais em todo vídeo, de qualquer tema)
 
 **Cena completa** (com personagens desenhados dentro):
@@ -127,6 +137,34 @@ A descrição fixa segue este jeito: "[idade], com cabeça e corpo de blocos e
 rosto 2D simples de desenho, no visual do Roblox; [cabelo], [rosto], [roupa],
 [sapatos]". O montador de personagem da biblioteca visual monta a descrição
 a partir das peças escolhidas.
+
+Para quem aparece em muitos planos, as poses da folha são de ação (andando,
+correndo, apontando, pulando, de braços cruzados), para a montagem ter o que
+mexer. [proposta, 03/12/2026: o usuário pediu mais ação e mais movimentação]
+
+### Folha de expressões (estilo: folha)
+
+Para todo personagem que volta em muitos planos: as expressões são trocadas na
+montagem, na palavra-chave, como as do Kromo. Anexe a imagem em que o
+personagem já apareceu, para ele sair igual. [proposta, 03/12/2026: o usuário
+pediu qualidade nas expressões faciais]
+
+<!-- modelo: folha-expressoes; estilo: estilo-folha -->
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: [DESCRIÇÃO FIXA DO PERSONAGEM]. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: [EXPRESSÃO 1].
+2. Em cima, à direita: [EXPRESSÃO 2].
+3. Embaixo, à esquerda: [EXPRESSÃO 3].
+4. Embaixo, à direita: [EXPRESSÃO 4].
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+[ESTILO]
+```
 
 ### Folha de transformação (estilo: folha)
 

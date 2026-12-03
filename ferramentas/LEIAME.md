@@ -82,6 +82,24 @@ vão para `analises/<pasta>/movimento/` e para a tabela de
 | `contar_enquadramentos.py VIDEO planos.csv [LIMIAR]` | quantos enquadramentos diferentes o vídeo usa: o quadro do meio de cada plano, numa miniatura de 48 × 27 em cinza, sem a legenda; planos parecidos (correlação de 0,80 ou mais) contam como o mesmo enquadramento. Conta aproximada (a mesma imagem com um zoom bem diferente conta como outra). Desde 03/12/2026; o Custki "Cidade" deu 605 em 666 planos (`referencias/custki-e-nossa-producao.md`). Testes: `ferramentas/test_contar_enquadramentos.py` |
 
 Comprima o `quadros.csv` antes de salvar no repositório (`gzip -9`).
+
+**A conferência do padrão do canal** (desde 03/12/2026, quando o usuário
+aprovou o vídeo modelo):
+
+```
+python3 -I ferramentas/conferir_padrao.py VIDEO.mp4 [--movimento PASTA] [--sem-medir]
+```
+
+Mede o vídeo com o `medir_movimento.py` e o `medir_cores.py` (as medidas vão
+para a pasta `movimento` ao lado do vídeo, com o `quadros.csv` já comprimido,
+e para o `cores.txt`), lê o `VIDEO-medidas.json` que o `montar_teste.py` grava
+ao montar (cortes por minuto e plano mediano da montagem, música abaixo da
+voz, volume e palavras por minuto) e compara tudo com os alvos de
+`cerebro/modelo/alvos.json`. A tabela vai para a tela e para o
+`conferencia.txt`. Sai com código 1 se uma regra ficar fora; as metas só
+avisam. `--sem-medir` usa o `quadros.csv(.gz)` que já está na pasta. Com
+`--movimento movimento-x`, os arquivos levam o mesmo sufixo (`cores-x.txt`,
+`conferencia-x.txt`). Testes: `ferramentas/test_conferir_padrao.py`.
 Testes: `python3 -I -m pytest -q ferramentas/test_medir_movimento.py`. Um deles monta um vídeo
 com zoom e pan de tamanho conhecido e confere se a medida acerta. Até 03/12/2026, a ferramenta
 media a câmera lenta com uns 25% do valor certo (somava, quadro a quadro, movimentos de menos
@@ -220,6 +238,17 @@ python3 -I ferramentas/montar_teste.py producao/testes/PASTA [--json NOME] [--pe
 
 `--json` usa outro arquivo da pasta no lugar do `montagem.json` (para guardar
 duas versões do mesmo teste; a prévia vai para `PASTA/previa-NOME/`).
+
+**A receita do canal:** com `"base": "cerebro/modelo/montagem-base.json"` no
+`montagem.json`, a câmera, a cor, a legenda, o tratamento da voz e a música
+vêm de lá (a receita do vídeo modelo); o json do vídeo só escreve o que é
+dele, e o que ele escreve vale por cima da base (as partes que são
+dicionários se juntam chave por chave). Ao terminar, o script grava
+`VIDEO-medidas.json`, que o `conferir_padrao.py` (parte 3) compara com os
+alvos do canal. A legenda do vídeo modelo é em minúsculas, como a do Custki
+(`"fonte": "Montserrat Black"`, `"caixa": "baixa"`, `"linha_de_base": 0.9`;
+a fonte está em `ferramentas/fontes/`, com a licença OFL), e os personagens
+recortados andam mais que o cenário (`"profundidade"` na câmera).
 
 - A narração vem da ElevenLabs com o tempo de cada letra (`/with-timestamps`),
   gerada com o `narrar.py` (abaixo). O script confere se a voz leu exatamente o

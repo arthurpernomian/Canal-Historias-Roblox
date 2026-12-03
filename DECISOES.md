@@ -142,7 +142,45 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   marrom-escuro, variados numa multidão; o verde é só dos zumbis, e o amarelo
   do Roblox clássico não entra. Entrou nas regras do cérebro, nas instruções
   do ChatGPT e na tabela "Quando o ChatGPT erra", depois de as mães da cena
-  13 virem amarelas. [proposta, 03/12/2026]
+  13 virem amarelas. [proposta, 03/12/2026] O usuário refez a cena 13 no
+  ChatGPT, e as mães vieram com a pele variada [observado, 03/12/2026].
+- **O vídeo modelo está aprovado, e a produção em série começa** ("Esse
+  modelo de vídeo já está completo para mim. Vamos começar a criar conteúdo
+  em massa a partir de agora. Garanta a preservação desse estilo e
+  características ao longo do tempo") [usuário, 03/12/2026]. O vídeo modelo
+  é o primeiro minuto do vídeo 01. **O foco agora:** terminar a história do
+  vídeo 01 e criar outras ("Agora vamos ficar em terminar essa história e
+  criar outras") [usuário]. Para o estilo não mudar com o tempo [minha
+  escolha]: a receita da montagem ficou num arquivo só,
+  `cerebro/modelo/montagem-base.json` (câmera, cor, legenda, tratamento da
+  voz e música), que todo `montagem.json` usa com `"base"`; e todo vídeo
+  passa na conferência do padrão antes de ir para o usuário
+  (`ferramentas/conferir_padrao.py`, com os alvos de
+  `cerebro/modelo/alvos.json`: cortes por minuto, plano mediano, soco,
+  deriva, cores, volume, música e o ritmo da voz). Mudar a receita ou um alvo
+  é decisão do usuário. Detalhes: `cerebro/regras.md`, parte 0.
+- **A legenda como a do Custki** ("A legenda pode ser como a dele") [usuário,
+  03/12/2026]: em minúsculas, letra Montserrat Black (licença livre, OFL) de
+  7,6% da altura da tela, contorno preto, as palavras-chave em vermelho, com
+  o pé das letras a 90% da altura [medido no Custki "Cidade"]. Antes, era em
+  maiúsculas, a 82% da altura.
+- **"Quero com o que temos hoje, ângulos variados, mais ação, mais
+  movimentação, qualidade de expressões faciais, dinâmica, ritmo, textura e
+  profundidade"** [usuário, 03/12/2026]. O que entrou, cada palavra na minha
+  leitura [proposta]: **profundidade**: os personagens recortados andam 1,5
+  vez o que o cenário anda, como numa câmera de verdade (`"profundidade"` na
+  câmera); **ângulos variados**: nos prompts, nunca duas imagens seguidas no
+  mesmo ângulo (`cerebro/prompt.md`, parte 2); **ação e movimentação**: o
+  Kromo entra acenando no plano da cidade do primeiro minuto, e a meta é um
+  personagem se mexendo em 1 de cada 6 planos, como no Custki (o vídeo modelo
+  tem 7%), com as folhas de personagem com poses de ação; **expressões**: a
+  folha de expressões para os personagens de cada vídeo (modelo novo em
+  `cerebro/prompt.md`) e as folhas do vídeo 01 em `imagens.md`; **ritmo e
+  dinâmica**: a conferência cobra de 25 a 34 cortes por minuto e o soco em
+  todo corte, em todo vídeo. **Textura**: em aberto (parte 9).
+- **Editar pelo Roblox Studio fica para o futuro** ("Quero que você consiga
+  editar pelo Roblox Studio. Mas isso fica para o futuro") [usuário,
+  03/12/2026]. Até lá, as imagens continuam vindo do ChatGPT.
 
 ## 4. Ferramentas e créditos
 
@@ -300,7 +338,10 @@ Detalhes em `producao/som.md`.
   e 12 [medido e observado]. Na cena 13, as mães vieram com a pele amarela
   do Roblox clássico, e as crianças do fundo estão entrando na escola, e não
   saindo; proponho refazê-la no mesmo chat, com o pedido de conserto do
-  `imagens.md` e a imagem da Duda anexada [proposta]. O portão da escola não
+  `imagens.md` e a imagem da Duda anexada [proposta]. O usuário refez a cena
+  13 no ChatGPT, e agora as mães têm a pele de tons variados, do bege-rosado
+  ao marrom, e as crianças saem da escola, na direção do portão; a imagem
+  continua no estilo, sem texto [observado e medido, 03/12/2026]. O portão da escola não
   é igual nas cenas 12 e 13, mas num corte rápido não se nota [minha
   leitura]. O primeiro minuto foi montado de novo com as três, no lugar das
   provisórias: a câmera continua na receita, e o brilho foi de 0,58 para
@@ -443,6 +484,22 @@ Detalhes em `producao/som.md`.
   escolha do usuário, `ferramentas/movimento.py` e o simulador da biblioteca
   visual passaram a dividir o pan pelo zoom. Montado de novo, o minuto mediu
   0,60%, e o Custki tem 0,61% [medido]. Detalhes no LEIAME do teste.
+- **O vídeo modelo, depois da aprovação** (03/12/2026). O primeiro minuto foi
+  montado de novo com o que o usuário pediu na mensagem da aprovação (parte
+  3): a legenda como a do Custki, a profundidade nos planos com personagem
+  recortado e o Kromo entrando acenando no plano da cidade, que antes não
+  tinha ninguém [proposta; o usuário ainda não viu], mais a cena 13 refeita.
+  A receita agora vem da base do canal (`cerebro/modelo/montagem-base.json`):
+  montado por ela, o vídeo saiu idêntico, byte a byte, ao montado com a
+  receita escrita no próprio `montagem.json` [medido]. Passou na conferência
+  do padrão em todas as regras: 26 cortes por minuto, plano mediano de 2,4 s,
+  soco de 2,9% em todo corte, deriva de 1,93% por segundo, saturação de 0,47,
+  brilho de 0,62, volume de −14 LUFS, música 16 dB abaixo da voz e 167
+  palavras por minuto [medido]. Só a meta de ação ficou abaixo: 7% dos planos
+  com personagem se mexendo, e o Custki tem de 17% a 18%. Para chegar lá,
+  faltam personagens recortados com poses de ação: as folhas de personagem
+  do `imagens.md`, que o usuário gera no ChatGPT [proposta]. Detalhes no
+  LEIAME do teste, "O vídeo modelo, depois da aprovação".
 
 ## 9. O que falta decidir
 
@@ -450,7 +507,6 @@ Detalhes em `producao/som.md`.
 |---|---|---|
 | Aprovar a parte 1 da narração do vídeo 01 (o humor já agradou) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
-| Refazer a cena 13 (proposta: sim): as mães com tons de pele de gente de verdade, e não amarela, e as crianças saindo da escola. O pedido de conserto está pronto, para mandar no mesmo chat com a imagem da Duda (cena 8) anexada | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md`, cena 13 |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
@@ -460,8 +516,9 @@ Detalhes em `producao/som.md`.
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada. A comparação com o Custki mostra que é o mais urgente: no ritmo do primeiro minuto (uns 2 cortes por imagem), um vídeo de 25 min pediria umas 350 imagens; o alvo é uns 8 cortes por imagem, umas 80 imagens por vídeo | usuário | `cerebro/biblioteca/estilo.md`, parte 1, e `referencias/custki-e-nossa-producao.md`, parte 4 |
-| As outras propostas da comparação com o Custki: ângulos variados nos prompts (de longe, de frente, de cima ou de baixo, o objeto de perto), a câmera com profundidade (o Kromo e o fundo andando em velocidades diferentes, que pede um vídeo teste), mais ação, a legenda em minúsculas e um pouco mais baixa, inserções novas na edição (celular, TV "URGENTE", câmera de segurança, confete) e o ritmo de cortes ao longo do vídeo. Minha recomendação: começar pelos ângulos e pela câmera com profundidade, junto com o item de cima, e continuar sem o Roblox Studio | usuário | `referencias/custki-e-nossa-producao.md`, parte 4 |
-| Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim, quando o usuário aprovar as cenas; as cenas 11 e 12 também, e a 13 depois de refeita) | usuário | `cerebro/biblioteca/LEIAME.md` |
+| As propostas da comparação com o Custki que ainda não entraram: inserções novas na edição (celular, TV "URGENTE", câmera de segurança, confete) e o ritmo de cortes ao longo do vídeo. Os ângulos, a profundidade, a ação e a legenda o usuário pediu em 03/12/2026 e já entraram (parte 3) | usuário | `referencias/custki-e-nossa-producao.md`, parte 4 |
+| Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim; as cenas 11, 12 e 13, a 13 já refeita, com as mães de pele variada) | usuário | `cerebro/biblioteca/LEIAME.md` |
+| O que é "textura" para você? Medi o detalhe fino dos quadros: o vídeo modelo tem tanto quanto o Custki (mediana de 4,8; o Custki tem de 2,9 a 6,6; nos nossos planos de perto, de 2,2 a 3,4). Se for a textura dos materiais (madeira com veio, tijolo, tecido), ela muda o bloco de estilo, que hoje pede plástico liso; se for poeira, brilho ou partículas na tela, entra na montagem | usuário | — |
 | Versão para thumbnail do avatar (pedido 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
 | As 14 expressões novas do Kromo, para os temas novos (pedidos A1 a A4) | usuário gera no ChatGPT | `cerebro/chatgpt/pedidos.md` |
 | Quando começar as séries, e com quais personagens | usuário | — |
@@ -592,3 +649,15 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   diferente, com as propostas de melhoria
   (`referencias/custki-e-nossa-producao.md`) e a ferramenta nova
   `contar_enquadramentos.py`. Gasto: nenhum crédito.
+- 03/12/2026: o usuário aprovou o vídeo modelo, o primeiro minuto do vídeo
+  01, e pediu a produção em série com o estilo preservado ("Esse modelo de
+  vídeo já está completo para mim..."); a legenda como a do Custki; ângulos
+  variados, ação, expressões, ritmo, textura e profundidade com o que temos
+  hoje; o Roblox Studio fica para o futuro; e o foco em terminar a história
+  do vídeo 01 e criar outras [usuário]. A receita da montagem virou a base
+  do canal (`cerebro/modelo/montagem-base.json`), e todo vídeo passa na
+  conferência do padrão (`ferramentas/conferir_padrao.py`) [minha escolha].
+  O vídeo modelo foi montado de novo com a legenda nova, a profundidade, o
+  Kromo acenando e a cena 13 refeita, e passou na conferência; a meta de
+  ação ainda não. A biblioteca visual foi publicada de novo. Gasto: nenhum
+  crédito.

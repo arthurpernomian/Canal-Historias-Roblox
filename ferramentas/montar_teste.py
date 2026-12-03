@@ -9,7 +9,9 @@
 #   trechos da gravação zerados ("silenciar" no "narracao"), para tirar um som fora do texto;
 # - um corte por linha do roteiro, com o cenário, as peças do Kromo e as inserções, ou dois,
 #   na linha que tem "divide" (o segundo corte entra numa palavra da linha);
-# - legenda de uma palavra por vez, com as palavras-chave em vermelho;
+# - legenda de uma palavra por vez, com as palavras-chave em vermelho; na do vídeo modelo,
+#   em minúsculas, como a do Custki ("legenda": "fonte", "caixa", "tamanho", "borda",
+#   "linha_de_base"; veja faixas_da_legenda);
 # - música por baixo da voz, com as paradas da coluna Som ("música para N s": a música
 #   some do fim da linha até N s depois); com várias músicas ("musicas" no json), a coluna
 #   Som troca de música ("música: cidade"); os efeitos da coluna Som que têm som pronto (no
@@ -27,10 +29,16 @@
 #   andar, virar, sair, respirar, balançar de zumbi, pulinhos na fala e troca de expressão no
 #   meio do plano; desfoque de movimento nas peças rápidas; zoom e pan da câmera com curva;
 # - câmera da receita medida ("camera" no json): soco no corte e deriva lenta de zoom e pan;
+#   com "profundidade" (1,5 = 50% a mais), os personagens recortados andam mais que o
+#   cenário, como numa câmera de verdade (cada plano pode ter a sua; 1 desliga);
 # - cores do cenário mais vivas ("cor": {"saturacao": 1.6}; cada plano pode ter a sua);
 # - peças de outros personagens: "folhas" no json, com as pastas das folhas 2x2 com fundo
 #   transparente (os nomes das peças estão no FOLHAS do avatar_pecas.py);
 # - volume final de -14 LUFS.
+# Com "base": "cerebro/modelo/montagem-base.json" no json, a receita do canal (câmera, cor,
+# legenda, tratamento da voz, música) vem de lá, e o json do vídeo só escreve o que é dele.
+# No fim, grava VIDEO-medidas.json (cortes, plano mediano, música, volume, palavras por minuto),
+# que o ferramentas/conferir_padrao.py compara com os alvos do canal.
 # --previa salva só um quadro do meio de cada plano em PASTA/previa/, para conferir rápido.
 # Sem --pecas, as peças do Kromo são geradas com ferramentas/avatar_pecas.py.
 import argparse
@@ -51,11 +59,11 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 from montagem import (envelope_da_musica, faixas_de_musica, hora_no_instante,  # noqa: E402
-                      janela_do_zoom, janelas_da_legenda, mapear, marcar_chaves,
+                      janela_do_zoom, janelas_da_legenda, juntar_com_base, mapear, marcar_chaves,
                       palavras_do_alinhamento, palavras_entre_aspas, planos,
                       primeira_palavra_com, primeira_palavra_das_linhas, sem_marcas, silencios,
-                      tempo_rebobinado, texto_da_legenda, trechos_mantidos)
-from movimento import (CURVAS, batidas_da_fala, bezier, camera_no_instante,  # noqa: E402
+                      tempo_rebobinado, texto_na_tela, trechos_mantidos)
+from movimento import (CURVAS, batidas_da_fala, bezier, camera_de_perto, camera_no_instante,  # noqa: E402
                        distancia_entre_poses, pecas_no_instante, pose, tem_movimento)
 from roteiro_medir import ler_linhas  # noqa: E402
 from medir_voz import silabas  # noqa: E402
@@ -63,6 +71,12 @@ from medir_voz import silabas  # noqa: E402
 W, H, QPS, SR = 1920, 1080, 30, 48000
 TELA = (2304, 1296)  # cada plano é montado 20% maior que o vídeo, para o zoom não perder nitidez
 FONTE = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
+# As fontes que a legenda pode usar ("fonte" na parte "legenda" do montagem.json). A Montserrat
+# Black (licença SIL OFL, em ferramentas/fontes/) é a do vídeo modelo: redonda e larga, como a
+# do Custki.
+FONTES = {'Inter Black': FONTE,
+          'Montserrat Black': os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fontes',
+                                           'Montserrat-Black.ttf')}  # o AQUI ainda não existe
 VERMELHO = (235, 35, 40)
 # Desfoque de movimento: quanto do tempo de um quadro o "obturador" fica aberto (0 desliga).
 # 0,32 é o valor que o tutorial usou (Blender, EEVEE). Cada peça pode mudar com "obturador".
@@ -1148,10 +1162,30 @@ def desenhar_camada(tela, fundo, pecas, c, tl=1.0, batidas=()):
         raise ValueError(f"camada desconhecida: {c['tipo']}")
 
 
-def montar_plano(pasta, pecas, pl, cor=None):
+def grupos_das_camadas(pl):
+    """Em que camada de profundidade fica cada camada do plano: "fundo" (o cenário, com a câmera
+    da receita), "perto" (os personagens recortados, que andam mais que o cenário) ou "depois"
+    (os clarões que vêm depois dos personagens e clareiam a imagem toda). None quando o plano não
+    dá para separar sem mudar o que fica na frente: com "cartao", sem personagem, com
+    "frente_abaixo_de" ou com outra camada depois do primeiro personagem (ela ficaria embaixo
+    dele)."""
+    camadas = pl.get('camadas', [])
+    tipos = [c['tipo'] for c in camadas]
+    if 'cartao' in pl or 'peca' not in tipos or any('frente_abaixo_de' in c for c in camadas):
+        return None
+    primeira = tipos.index('peca')
+    if any(tp not in ('peca', 'clarao') for tp in tipos[primeira:]):
+        return None
+    return ['fundo' if i < primeira else 'perto' if tp == 'peca' else 'depois' for i, tp in enumerate(tipos)]
+
+
+def montar_plano(pasta, pecas, pl, cor=None, profundidade=1.0):
     """A parte parada do plano (cenário e camadas fixas). As camadas animadas são desenhadas
     a cada quadro, por cima disto. cor: a parte "cor" do montagem.json; "saturacao" deixa as
-    cores do cenário mais vivas (1 = como está; o plano pode ter a sua)."""
+    cores do cenário mais vivas (1 = como está; o plano pode ter a sua).
+    profundidade: quantas vezes os personagens recortados andam o que o cenário anda (a parte
+    "camera" do montagem.json; o plano pode ter a sua). Com mais de 1, os personagens ficam
+    numa camada à parte ("perto"), que a câmera de perto (movimento.camera_de_perto) enquadra."""
     fundo = carregar_fundo(pasta, pl['fundo'])
     sat = pl.get('saturacao', (cor or {}).get('saturacao', 1.0))
     if sat != 1.0:
@@ -1161,26 +1195,47 @@ def montar_plano(pasta, pecas, pl, cor=None):
     if pl.get('escurecer'):
         fundo = Image.eval(fundo.convert('RGB'), lambda v: int(v * (1 - pl['escurecer']))).convert('RGBA')
     tela = montar_cartao(fundo, pl['cartao']) if 'cartao' in pl else fundo.copy()
-    for c in pl.get('camadas', []):
+    camadas = pl.get('camadas', [])
+    fator = pl.get('profundidade', profundidade)
+    grupos = grupos_das_camadas(pl) if fator != 1 else None
+    perto = Image.new('RGBA', TELA, (0, 0, 0, 0)) if grupos else None
+    for i, c in enumerate(camadas):
         if not eh_animada(c):
-            desenhar_camada(tela, fundo, pecas, c)
-    return {'parada': tela.convert('RGB'), 'fundo': fundo,
-            'animadas': [c for c in pl.get('camadas', []) if eh_animada(c)]}
+            desenhar_camada(perto if grupos and grupos[i] == 'perto' else tela, fundo, pecas, c)
+    st = {'parada': tela.convert('RGB'), 'fundo': fundo, 'animadas': [c for c in camadas if eh_animada(c)]}
+    if grupos:
+        st.update(perto=perto, profundidade=fator,
+                  grupos=[g for c, g in zip(camadas, grupos) if eh_animada(c)])
+    return st
 
 
 def faixas_da_legenda(pal, cfg):
-    """Uma imagem (largura do vídeo) por palavra, com a posição vertical dela."""
+    """Uma imagem (largura do vídeo) por palavra, com a posição vertical dela.
+
+    cfg (a parte "legenda" do montagem.json): "tamanho" (fração da altura da tela), "fonte"
+    (um nome de FONTES), "caixa" ("alta" ou "baixa"), "borda" (a grossura do contorno, em
+    fração do tamanho) e a posição: "linha_de_base" (onde fica o pé das letras, em fração da
+    altura) ou, na legenda antiga, "altura" (o meio da faixa). "chaves": as palavras em
+    vermelho."""
     tam = round(cfg.get('tamanho', 0.105) * H)
-    f, borda = fonte(tam), round(tam * 0.09)
+    f = ImageFont.truetype(FONTES[cfg.get('fonte', 'Inter Black')], max(8, tam))
+    borda = round(tam * cfg.get('borda', 0.09))
     alt = round(tam * 2.2)
-    y0 = round(cfg.get('altura', 0.82) * H - alt / 2)
+    if 'linha_de_base' in cfg:
+        pe = round(alt * 0.68)
+        ponto, ancora = (W / 2, pe), 'ms'
+        y0 = round(cfg['linha_de_base'] * H) - pe
+    else:
+        ponto, ancora = (W / 2, alt / 2), 'mm'
+        y0 = round(cfg.get('altura', 0.82) * H - alt / 2)
+    caixa = cfg.get('caixa', 'alta')
     vermelho = marcar_chaves([p['texto'] for p in pal], cfg.get('chaves', []))
     faixas = []
     for p, v in zip(pal, vermelho):
         img = Image.new('RGBA', (W, alt), (0, 0, 0, 0))
-        ImageDraw.Draw(img).text((W / 2, alt / 2), texto_da_legenda(p['texto']), font=f,
-                                 fill=VERMELHO if v else 'white', anchor='mm', stroke_width=borda,
-                                 stroke_fill='black')
+        ImageDraw.Draw(img).text(ponto, texto_na_tela(p['texto'], caixa), font=f,
+                                 fill=VERMELHO if v else 'white', anchor=ancora,
+                                 stroke_width=borda, stroke_fill='black')
         faixas.append(img)
     return faixas, y0
 
@@ -1225,19 +1280,20 @@ class Video:
             antes = self.imagem(tempo_rebobinado(t, a, rb.get('duracao', 1.0), rb.get('de', 6.0)))
             return vhs(antes, int(t * QPS))
         st = self.stills[k]
-        if st['animadas']:
-            tela = st['parada'].convert('RGBA')
-            for c, inicio in zip(st['animadas'], self.inicios_camadas[k]):
-                tl = t - inicio
-                if tl < 0 and c['tipo'] not in ('relogio',):
-                    continue
-                desenhar_camada(tela, st['fundo'], self.pecas, c, tl, [b - inicio for b in self.batidas[k]])
-            base = tela.convert('RGB')
-        else:
-            base = st['parada']
         a_zoom = a + (rb.get('duracao', 1.0) if rb else 0)
-        z, cx, cy = camera_no_instante(pl, self.m.get('camera', {}), t - a_zoom, b - a_zoom, k)
-        img = base.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], z, cx, cy))
+        cam = self.m.get('camera', {})
+        z, cx, cy = camera_no_instante(pl, cam, t - a_zoom, b - a_zoom, k)
+        if 'perto' in st:
+            img = self.com_profundidade(k, st, t, (z, cx, cy),
+                                        camera_de_perto(pl, cam, t - a_zoom, b - a_zoom, k, st['profundidade']))
+        else:
+            if st['animadas']:
+                tela = st['parada'].convert('RGBA')
+                self.desenhar_animadas(k, st, tela, t)
+                base = tela.convert('RGB')
+            else:
+                base = st['parada']
+            img = base.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], z, cx, cy))
         if pl.get('efeito') == 'lembranca':
             img = efeito_lembranca(img)
         tremor = pl.get('tremor')
@@ -1246,6 +1302,39 @@ class Video:
             forca = 1 - (t - a) / tremor
             img = img.transform((W, H), Image.AFFINE, (1, 0, rng.uniform(-14, 14) * forca, 0, 1,
                                                       rng.uniform(-10, 10) * forca), Image.BICUBIC)
+        return img
+
+    def desenhar_animadas(self, k, st, tela, t, grupo=None):
+        """Desenha em tela as camadas animadas do corte k no instante t (só as do grupo, se for
+        dado: "fundo", "perto" ou "depois")."""
+        grupos = st.get('grupos')
+        for j, (c, inicio) in enumerate(zip(st['animadas'], self.inicios_camadas[k])):
+            if grupo is not None and grupos[j] != grupo:
+                continue
+            tl = t - inicio
+            if tl < 0 and c['tipo'] not in ('relogio',):
+                continue
+            desenhar_camada(tela, st['fundo'], self.pecas, c, tl, [b - inicio for b in self.batidas[k]])
+
+    def com_profundidade(self, k, st, t, camera, camera_perto):
+        """O quadro com profundidade: o cenário com a câmera da receita, os personagens com a
+        câmera de perto, por cima, e os clarões que vêm depois deles na imagem toda."""
+        grupos = st['grupos']
+        fundo = st['parada']
+        if 'fundo' in grupos:
+            fundo = fundo.convert('RGBA')
+            self.desenhar_animadas(k, st, fundo, t, 'fundo')
+            fundo = fundo.convert('RGB')
+        perto = st['perto']
+        if 'perto' in grupos:
+            perto = perto.copy()
+            self.desenhar_animadas(k, st, perto, t, 'perto')
+        img = fundo.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], *camera))
+        if perto.getbbox():
+            frente = perto.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], *camera_perto))
+            img = Image.alpha_composite(img.convert('RGBA'), frente).convert('RGB')
+        if 'depois' in grupos:
+            self.desenhar_animadas(k, st, img, t, 'depois')
         return img
 
     def quadro(self, t):
@@ -1397,6 +1486,9 @@ def main():
     pasta = os.path.abspath(a.pasta)
     with open(os.path.join(pasta, a.json), encoding='utf-8') as f:
         m = json.load(f)
+    if 'base' in m:  # a receita do canal (cerebro/modelo/montagem-base.json), com o vídeo por cima
+        with open(os.path.join(RAIZ, m['base']), encoding='utf-8') as f:
+            m = juntar_com_base(json.load(f), m)
     with open(os.path.join(RAIZ, m['roteiro']), encoding='utf-8') as f:
         linhas = linhas_dos_trechos(f.read(), m)
     if len(linhas) != len(m['planos']):
@@ -1422,7 +1514,8 @@ def main():
         tempos_v = planos([pal[i]['ini'] for i in inicios_v], total, qps=QPS)
         janelas = janelas_da_legenda(pal)
         faixas, y0 = faixas_da_legenda(pal, m.get('legenda', {}))
-        stills = [montar_plano(pasta, pecas, pl, m.get('cor')) for pl in cortes]
+        stills = [montar_plano(pasta, pecas, pl, m.get('cor'), m.get('camera', {}).get('profundidade', 1.0))
+                  for pl in cortes]
         inicios_camadas = inicios_das_camadas(mv, stills, tempos_v, pal, inicios_v)
         resolver_acoes(stills, tempos_v, pal, inicios_v, inicios_camadas)
         video = Video(mv, tempos_v, stills, pecas, inicios_camadas, janelas, faixas, y0,
@@ -1458,14 +1551,25 @@ def main():
             raise SystemExit('o ffmpeg falhou')
 
     fala = pal[-1]['fim'] - pal[0]['ini']
+    duracoes = [b - a for a, b in tempos_v]
+    # o que o ferramentas/conferir_padrao.py compara com os alvos do canal (cerebro/modelo/alvos.json)
+    medidas = {'video': os.path.basename(saida), 'duracao_s': round(total, 2), 'cortes': len(tempos_v),
+               'cortes_por_minuto': round(len(tempos_v) / total * 60, 1),
+               'plano_mediano_s': round(float(np.median(duracoes)), 2),
+               'plano_mais_curto_s': round(min(duracoes), 2), 'plano_mais_longo_s': round(max(duracoes), 2),
+               'palavras_por_minuto': round(len(pal) / fala * 60), 'ritmo_da_voz': round(fator, 3),
+               'musica_abaixo_da_voz_db': round(medido, 1), 'lufs': round(lufs(saida), 1)}
+    with open(os.path.splitext(saida)[0] + '-medidas.json', 'w', encoding='utf-8') as f:
+        f.write(json.dumps(medidas, ensure_ascii=False, indent=2) + '\n')
     print(f'vídeo: {saida}')
-    print(f'duração {total:.1f} s | {len(pal)} palavras em {fala:.1f} s = {len(pal) / fala * 60:.0f} '
+    print(f'duração {total:.1f} s | {len(pal)} palavras em {fala:.1f} s = {medidas["palavras_por_minuto"]} '
           f'palavras por minuto (ritmo da voz x{fator:.3f})')
-    print(f'{len(tempos_v)} planos = {len(tempos_v) / total * 60:.0f} cortes por minuto | '
-          f'plano mais curto {min(b - a for a, b in tempos_v):.1f} s, mais longo {max(b - a for a, b in tempos_v):.1f} s')
+    print(f'{len(tempos_v)} planos = {len(tempos_v) / total * 60:.0f} cortes por minuto | plano mediano '
+          f'{medidas["plano_mediano_s"]:.1f} s, mais curto {min(duracoes):.1f} s, mais longo {max(duracoes):.1f} s')
     print(f'música {medido:.1f} dB abaixo da voz | paradas da música: '
           + (', '.join(f'{x:.1f}–{y:.1f} s' for x, y in paradas) or 'nenhuma'))
-    print(f'volume final: {lufs(saida):.1f} LUFS')
+    print(f'volume final: {medidas["lufs"]:.1f} LUFS')
+    print('confira o padrão do canal: python3 -I ferramentas/conferir_padrao.py ' + os.path.relpath(saida, RAIZ))
     limites_v = inicios_v + [len(pal)]
     for k, (ini, fim) in enumerate(tempos_v):
         texto = ' '.join(p['texto'] for p in pal[limites_v[k]:limites_v[k + 1]])

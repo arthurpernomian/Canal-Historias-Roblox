@@ -26,16 +26,18 @@ em 03/12/2026 (`referencias/tutorial-animacao-labs.md`).
    ElevenLabs; evitar o OpenArt). Os prompts vão para
    `roteiros/<vídeo>/imagens.md`.
 3. **Montagem:** um plano por linha do `roteiro.md` (frase ou meia frase). No
-   `montagem.json`: a `"camera"` da receita, a expressão da frase em cada
+   `montagem.json`: `"base": "cerebro/modelo/montagem-base.json"` (a câmera,
+   a legenda, a voz e a música do vídeo modelo), a expressão da frase em cada
    plano, ações e trocas na proporção da receita, curva em tudo o que se mexe
    e o desfoque de movimento ligado. Os nomes de cada movimento estão em
    `movimento.md`, parte 5, e no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
 4. **Teste (B'):** `python3 -I ferramentas/montar_teste.py PASTA --previa`
    para conferir os quadros; depois sem `--previa`.
-5. **Confira com números:** meça o B' com `ferramentas/medir_movimento.py` e
-   compare com a tabela de `movimento.md` (cortes por minuto, plano mediano,
-   soco, deriva, classes dos personagens). Diferença grande: corrija a receita
-   ou a montagem, não o número.
+5. **Confira com números:** `python3 -I ferramentas/conferir_padrao.py
+   VIDEO.mp4` mede o B' (cortes por minuto, plano mediano, soco, deriva,
+   personagens, cores, volume, música, ritmo da voz) e compara com os alvos do
+   canal (`cerebro/modelo/alvos.json`). Regra fora: corrija a montagem, não o
+   número; mudar um alvo é decisão do usuário.
 6. **Mostre ao usuário.** Aprovou: marque [validado] na biblioteca, com a data
    (e em `DECISOES.md`). Pediu mudança: corrija e anote o porquê.
 

@@ -26,10 +26,26 @@ efeitos. **O estilo não muda.** Tudo o que garante isso está em `cerebro/`
 3. **Roteiro** em partes, como no `plano.md` do vídeo 01.
 4. **`imagens.md`** do vídeo: um prompt por imagem, pela receita abaixo. O que
    a biblioteca já tem (peças do Kromo, cenários prontos) não se gera de novo.
-5. **Plano de cena** (`montagem.json`): os planos-tipo da biblioteca
-   (`biblioteca.json`, parte `planos_tipo`) e a receita de
-   `cerebro/biblioteca/movimento.md`. Depois, teste com a skill
-   `recriar-animacao`.
+5. **Plano de cena** (`montagem.json`): começa com `"base":
+   "cerebro/modelo/montagem-base.json"` (a receita do vídeo modelo, que o
+   usuário aprovou) e só escreve o que é do vídeo: roteiro, narração, músicas,
+   palavras-chave da legenda e planos. Os planos saem dos planos-tipo da
+   biblioteca (`biblioteca.json`, parte `planos_tipo`). Depois, teste com a
+   skill `recriar-animacao`.
+6. **Conferência:** `python3 -I ferramentas/conferir_padrao.py VIDEO.mp4`.
+   Só mostre ao usuário o vídeo que passou; regra fora: corrija a montagem,
+   não o número.
+
+## O modelo está aprovado: produção em série
+
+O usuário aprovou o vídeo modelo em 03/12/2026 e pediu conteúdo em massa,
+com o estilo preservado ao longo do tempo (`cerebro/regras.md`, parte 0).
+
+| Pensamento | O que fazer |
+|---|---|
+| "Este vídeo fica melhor com outra câmera, outra legenda, outro tratamento de voz" | A receita é a `montagem-base.json`. Proponha a mudança ao usuário; não escreva números da receita no json do vídeo |
+| "A conferência reprovou, mas o vídeo está bom" | Corrija a montagem (mais cortes, outro plano, as cores), não o alvo. Mudar um alvo é decisão do usuário |
+| "O tema novo pede outro visual" | A linha do tema muda a luz e as cores; o bloco de estilo e a receita da montagem, não |
 
 ## A receita de todo prompt de imagem
 

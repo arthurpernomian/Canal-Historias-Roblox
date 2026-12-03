@@ -129,6 +129,16 @@ para todos os planos:
   tirar.
 - Aproximação dramática só em momento de tensão, com `"zoom": [1.06, 1.3]` e
   `"curva_zoom": "ease in"`.
+- **Profundidade** (`"profundidade": 1.5`): nos planos com personagem
+  recortado, o personagem anda 1,5 vez o que o cenário anda (zoom e pan), e o
+  soco é igual nos dois; no começo do plano, os dois estão no mesmo lugar.
+  Imita a câmera 3D do Custki, em que o que está perto passa mais rápido que o
+  fundo. Não vale nos planos com `"frente_abaixo_de"` nem nos que têm uma
+  inserção depois do personagem (o motor deixa esses como antes). [proposta,
+  03/12/2026, a pedido do usuário; o número é minha escolha]
+- Toda esta receita, com a legenda e o tratamento da voz, está em
+  `cerebro/modelo/montagem-base.json`, a base de todo vídeo (`cerebro/regras.md`,
+  parte 0).
 
 **Personagens** [proposta, até um vídeo inteiro ser aprovado]: a proporção
 do Custki, por plano:
@@ -196,8 +206,13 @@ Todos aparecem no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
   qualquer momento, com curva), `"trocas"` (seca, ou com `"funde": 0.2` para
   uma transformação), `"obturador"` (desfoque de movimento; 0 desliga),
   `"zumbi"`, `"espelhar"`, `"sombra"`.
-- Câmera: `"camera"` (soco, deriva, zoom_base), `"zoom"`, `"curva_zoom"`,
-  `"centro"`, `"centro_fim"`, `"tremor"`.
+- Câmera: `"camera"` (soco, deriva, zoom_base, profundidade), `"zoom"`,
+  `"curva_zoom"`, `"centro"`, `"centro_fim"`, `"tremor"`; `"profundidade"` no
+  plano troca a da câmera só nele (1 desliga).
+- Legenda: `"legenda"` (`"fonte"`, `"caixa"`: `"baixa"` para minúsculas,
+  `"tamanho"`, `"borda"`, `"linha_de_base"` e as `"chaves"` em vermelho).
+- Receita: `"base": "cerebro/modelo/montagem-base.json"` traz a receita do
+  canal; o json do vídeo só escreve o que é dele.
 - Cortes: `"divide": {"em": "palavra", "antes": {...}, "depois": {...}}` corta
   uma linha em dois cortes, na palavra, sem mexer no som; cada metade pode ter
   outro fundo, zoom, centro e outras camadas (o rebobinar e o tremor ficam só
@@ -219,18 +234,20 @@ Todos aparecem no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
   (cabeça, tronco, braços, pernas) para montar um esqueleto. Ainda não pedida.
 - **Boca falando:** os pulinhos na fala fazem o papel. Saída futura: duas
   peças de boca (aberta e fechada) trocadas nas sílabas.
-- **Câmera em 3D (girar em volta, profundidade):** os cenários são imagens
-  paradas. Dá para imitar com o personagem recortado na frente e o cenário
-  atrás andando em velocidades diferentes. Ainda não feito.
+- **Câmera em 3D (girar em volta):** os cenários são imagens paradas. A
+  profundidade já é imitada (o personagem recortado anda mais que o cenário,
+  `"profundidade"`); girar em volta, não.
 - **Personagens que já estão desenhados no cenário** não se mexem. Por isso,
   as cenas novas pedem o cenário vazio e o personagem separado.
 
 ## 7. Como conferir uma montagem nossa
 
 1. Monte o B' com `ferramentas/montar_teste.py`.
-2. Meça o B' com `ferramentas/medir_movimento.py` (o mesmo jeito de medir das
-   referências) e compare com a tabela da parte 1: cortes por minuto, plano
-   mediano, soco, deriva e as classes dos personagens.
+2. Confira com `python3 -I ferramentas/conferir_padrao.py VIDEO.mp4`: ele mede
+   o vídeo como as referências foram medidas (`medir_movimento.py` e
+   `medir_cores.py`) e compara com os alvos do canal
+   (`cerebro/modelo/alvos.json`): cortes por minuto, plano mediano, soco,
+   deriva, cores, volume, música e o ritmo da voz.
    Os cortes por minuto do B' saem do `montagem.json`: nas nossas montagens,
    o detector vê corte onde uma inserção aparece de uma vez (o telão, o
    clarão), e conta a mais (no teste v3, 22 planos onde há 17).

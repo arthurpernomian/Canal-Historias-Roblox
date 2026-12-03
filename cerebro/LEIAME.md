@@ -36,7 +36,9 @@ ficha de estilo e a base da história; só depois da aprovação, o roteiro, a
 
 | Arquivo ou pasta | O quê |
 |---|---|
-| `regras.md` | O DNA: o que nunca muda (quem conta, o visual, o movimento, a voz, a história, a embalagem) e a lista de conferir antes de mostrar |
+| `regras.md` | O DNA: o vídeo modelo aprovado (parte 0), o que nunca muda (quem conta, o visual, o movimento, a voz, a história, a embalagem) e a lista de conferir antes de mostrar |
+| `modelo/montagem-base.json` | A receita da montagem do vídeo modelo (câmera, cor, legenda, tratamento da voz, música). Todo `montagem.json` começa com `"base"` apontando para ela |
+| `modelo/alvos.json` | Os números que todo vídeo precisa ter (cortes, câmera, cores, volume, música, ritmo da voz). Quem confere: `ferramentas/conferir_padrao.py` |
 | `temas.md` | O que muda com o tema: os 9 temas (8 e a noite de apoio), a linha de cada um, o terror "de brincadeira", a curiosidade, a ficha de estilo do vídeo e dois exemplos |
 | `prompt.md` | O pedido de vídeo novo, como montar um prompt de imagem, os 4 blocos de estilo, os 7 modelos e o que responder quando o ChatGPT erra |
 | `biblioteca/` | O que já existe para reaproveitar (`biblioteca/LEIAME.md`) |
@@ -83,10 +85,26 @@ com a biblioteca e se tudo o que a biblioteca cita existe. Para atualizar a
 página publicada, gere com `--assets assets` e publique de novo
 (`biblioteca/LEIAME.md`).
 
+## O vídeo modelo e a produção em série
+
+Em 03/12/2026, o usuário aprovou o modelo ("Esse modelo de vídeo já está
+completo para mim. Vamos começar a criar conteúdo em massa a partir de agora.
+Garanta a preservação desse estilo e características ao longo do tempo"). O
+vídeo modelo é o primeiro minuto do vídeo 01. Para nenhum vídeo sair
+diferente dele:
+
+1. A receita da montagem fica num arquivo só, `modelo/montagem-base.json`;
+   o `montagem.json` de cada vídeo começa com `"base"` e não repete os
+   números dela.
+2. Todo vídeo passa na conferência antes de ir para o usuário:
+   `python3 -I ferramentas/conferir_padrao.py VIDEO.mp4`.
+3. Mudar a receita ou um alvo é decisão do usuário; depois de mudar, o vídeo
+   modelo é montado de novo e conferido.
+
 ## As marcas
 
 **[usuário]** decidido pelo usuário; **[medido]** nas referências; **[minha
 escolha]**; **[proposta]** espera o usuário; **[validado]** aprovado vendo um
-vídeo. Quase tudo aqui ainda é [proposta]: vira [validado] quando o usuário
-aprovar um vídeo de cada tema. Mudar uma regra é decisão do usuário (anote em
-`regras.md` e em `DECISOES.md`).
+vídeo. O vídeo modelo (escola) está [validado]; os outros temas ainda são
+[proposta] até o usuário aprovar um vídeo de cada um. Mudar uma regra é
+decisão do usuário (anote em `regras.md` e em `DECISOES.md`).

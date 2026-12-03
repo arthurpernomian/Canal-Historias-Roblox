@@ -1,0 +1,43 @@
+{
+  "sobre": "A receita do vídeo modelo: o primeiro minuto do vídeo 01 (producao/testes/2026-12-03-primeiro-minuto/), que o usuário aprovou em 03/12/2026 (\"Esse modelo de vídeo já está completo para mim. Vamos começar a criar conteúdo em massa a partir de agora. Garanta a preservação desse estilo e características ao longo do tempo\"). Todo montagem.json de vídeo novo começa com \"base\": \"cerebro/modelo/montagem-base.json\" e só escreve o que é dele: roteiro, trechos, narração (áudio, alinhamento, pausas), músicas, palavras-chave da legenda e planos. O que o vídeo escreve vale por cima desta receita. Mudar a receita é decisão do usuário; depois de mudar, monte o vídeo modelo de novo e confira com ferramentas/conferir_padrao.py.",
+  "camera": {
+    "zoom_base": 1.06,
+    "deriva_zoom": 0.02,
+    "deriva_pan": 0.006,
+    "soco": 0.025,
+    "soco_duracao": 0.2,
+    "profundidade": 1.5
+  },
+  "cor": {
+    "saturacao": 1.0
+  },
+  "legenda": {
+    "fonte": "Montserrat Black",
+    "caixa": "baixa",
+    "tamanho": 0.076,
+    "linha_de_base": 0.9,
+    "borda": 0.12
+  },
+  "narracao": {
+    "entre_gravacoes": 0.5,
+    "max_pausa": 0.2,
+    "pausa_reticencias": 0.35,
+    "pausa_entre_periodos": 0.35,
+    "tratamento": {
+      "realce_do_comeco": {
+        "tom_st": 3.5,
+        "maximo_st": 3.5,
+        "teto_st": 6.0,
+        "volume_db": 1.5
+      },
+      "forca": 0.85,
+      "limite_db": 8.0,
+      "passa_altas_hz": 70
+    }
+  },
+  "musica_geral": {
+    "abaixo_da_voz_db": 15,
+    "passa_altas_hz": 180
+  },
+  "final": 1.5
+}

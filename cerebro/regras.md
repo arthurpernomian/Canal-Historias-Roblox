@@ -11,6 +11,28 @@ Marcas: **[usuário]** decidido pelo usuário; **[medido]** nas referências;
 vendo um vídeo. Mudar uma regra é decisão do usuário: anote a data aqui e em
 `DECISOES.md`.
 
+## 0. O vídeo modelo [validado]
+
+Em 03/12/2026, o usuário aprovou o modelo: "Esse modelo de vídeo já está
+completo para mim. Vamos começar a criar conteúdo em massa a partir de agora.
+Garanta a preservação desse estilo e características ao longo do tempo". O
+vídeo modelo é o primeiro minuto do vídeo 01
+(`producao/testes/2026-12-03-primeiro-minuto/`). Para todo vídeo sair igual:
+
+- **A receita da montagem mora num arquivo só:**
+  `cerebro/modelo/montagem-base.json` (câmera, cor, legenda, tratamento da voz,
+  música). Todo `montagem.json` de vídeo novo começa com `"base":
+  "cerebro/modelo/montagem-base.json"` e só escreve o que é dele (roteiro,
+  narração, músicas, palavras-chave e planos). Ninguém copia os números da
+  receita para dentro de um vídeo.
+- **Todo vídeo passa na conferência antes de ir para o usuário:**
+  `python3 -I ferramentas/conferir_padrao.py VIDEO.mp4` mede o vídeo e
+  compara com os alvos de `cerebro/modelo/alvos.json` (cortes por minuto,
+  plano mediano, soco, deriva, cores, volume, música, ritmo da voz). Regra
+  fora da faixa: corrija a montagem, não o número.
+- **Mudar a receita ou um alvo é decisão do usuário.** Depois de mudar, monte
+  o vídeo modelo de novo e confira.
+
 ## 1. Quem conta e para quem
 
 - Histórias animadas, inventadas e divertidas, em português do Brasil, para
@@ -72,9 +94,26 @@ Os números e o jeito de fazer estão em `cerebro/biblioteca/movimento.md`.
   transformação. [medido no Custki]
 - **Curva em tudo o que se mexe** e desfoque de movimento ligado (obturador
   0,32). [tutorial]
-- **Legenda de uma palavra por vez:** letra Inter Black branca, com contorno
-  preto, e as palavras-chave em vermelho (#EB2328), a 82% da altura da tela.
-  [minha escolha, nos testes]
+- **Legenda de uma palavra por vez, como a do Custki:** em minúsculas, letra
+  Montserrat Black branca, de 7,6% da altura da tela, com contorno preto, e as
+  palavras-chave em vermelho (#EB2328); o pé das letras fica a 90% da altura
+  da tela. [usuário, 03/12/2026: "A legenda pode ser como a dele"; os números
+  são medidos no Custki "Cidade"] Antes, era em maiúsculas, Inter Black, a 82%
+  da altura.
+- **Profundidade:** os personagens recortados andam 1,5 vez o que o cenário
+  anda (`"profundidade": 1.5` na câmera), como numa câmera de verdade, em que
+  o que está perto passa mais rápido. [proposta, 03/12/2026, a pedido do
+  usuário: "profundidade"]
+- **Ângulos variados:** num bloco, as imagens trocam de ângulo (de longe, na
+  altura dos olhos, de baixo para cima, de cima para baixo, por cima do ombro,
+  o objeto bem de perto, em primeira pessoa); nunca duas seguidas no mesmo
+  ângulo (`cerebro/prompt.md`, parte 2). [proposta, 03/12/2026, a pedido do
+  usuário: "ângulos variados"]
+- **Ação:** um personagem recortado se mexendo (entra, anda, pula, leva susto,
+  acena) em pelo menos 1 de cada 6 planos, como no Custki (17%). O vídeo modelo
+  ainda tem 7%: as folhas de personagem com poses de ação (`prompt.md`,
+  parte 4) são o caminho. [proposta, 03/12/2026, a pedido do usuário: "mais
+  ação, mais movimentação"]
 
 ## 4. A voz e o som
 
@@ -145,3 +184,6 @@ Um vídeo, uma cena ou um prompt só sai se todas as respostas forem "sim":
    antes de uma palavra (`ferramentas/sons_fora_do_texto.py`, e conferir no
    ouvido o que ele achar)? [minha escolha, 03/12/2026: o usuário ouviu um no
    gancho do vídeo 01]
+9. O `montagem.json` usa a base do canal (`"base"`), e o vídeo passou na
+   conferência (`ferramentas/conferir_padrao.py`)? [minha escolha, 03/12/2026,
+   para o estilo não mudar com o tempo]

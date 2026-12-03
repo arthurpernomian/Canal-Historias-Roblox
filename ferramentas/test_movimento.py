@@ -1,8 +1,9 @@
 # Testes do movimento.py. Rode com: python3 -I -m pytest -q ferramentas/test_movimento.py
+import math
 import pytest
 
-from movimento import (batidas_da_fala, bezier, camera_no_instante, curva, distancia_entre_poses,
-                       peca_no_instante, pecas_no_instante, pose, tem_movimento, valor_nas_chaves)
+from movimento import (batidas_da_fala, bezier, camera_de_perto, camera_no_instante, curva,
+                       distancia_entre_poses, peca_no_instante, pecas_no_instante, pose, tem_movimento, valor_nas_chaves)
 
 PARADA = {'x': 0.4, 'base': 1.0, 'altura': 0.8}
 
@@ -229,3 +230,34 @@ def test_troca_com_fusao_mistura_as_duas_pecas():
     assert (a, b) == ('aluna', 'meio-zumbi') and pa == pytest.approx(0.5) and pb == pytest.approx(0.5)
     assert pecas_no_instante(c, 1.25) == [('meio-zumbi', 1.0)]
     assert pecas_no_instante(c, 2.05) == [('zumbi', 1.0)]          # sem "funde": troca seca
+
+
+CAMERA_DO_MODELO = {'zoom_base': 1.06, 'deriva_zoom': 0.02, 'deriva_pan': 0.006, 'soco': 0.025,
+                    'soco_duracao': 0.2}
+
+
+def test_camera_de_perto_comeca_igual_a_do_cenario():
+    for pl in ({}, {'zoom': [1.0, 1.25], 'curva_zoom': 'Ease In'}, {'centro': [0.4, 0.5], 'centro_fim': [0.6, 0.5]}):
+        assert camera_de_perto(pl, CAMERA_DO_MODELO, 0.0, 2.4, 0, 1.5) == \
+            pytest.approx(camera_no_instante(pl, CAMERA_DO_MODELO, 0.0, 2.4, 0))
+
+
+def test_camera_de_perto_anda_o_fator_vezes_o_que_o_cenario_anda():
+    pl, dur = {}, 2.4
+    z0, cx0, _ = camera_no_instante(pl, CAMERA_DO_MODELO, 1.0, dur, 0)   # o soco já passou
+    z1, cx1, _ = camera_no_instante(pl, CAMERA_DO_MODELO, dur, dur, 0)
+    zp0, cxp0, _ = camera_de_perto(pl, CAMERA_DO_MODELO, 1.0, dur, 0, 1.5)
+    zp1, cxp1, _ = camera_de_perto(pl, CAMERA_DO_MODELO, dur, dur, 0, 1.5)
+    assert cxp1 - cxp0 == pytest.approx(1.5 * (cx1 - cx0))
+    assert math.log(zp1 / zp0) == pytest.approx(1.5 * math.log(z1 / z0))
+
+
+def test_camera_de_perto_tem_o_mesmo_soco_e_fator_1_e_a_camera_do_cenario():
+    pl = {'zoom': [1.2, 1.3]}
+    assert camera_de_perto(pl, CAMERA_DO_MODELO, 0.05, 2.0, 3, 1.0) == \
+        pytest.approx(camera_no_instante(pl, CAMERA_DO_MODELO, 0.05, 2.0, 3))
+    za, _, _ = camera_no_instante(pl, CAMERA_DO_MODELO, 0.05, 2.0, 3)
+    zb, _, _ = camera_no_instante(dict(pl, soco=0), CAMERA_DO_MODELO, 0.05, 2.0, 3)
+    zpa, _, _ = camera_de_perto(pl, CAMERA_DO_MODELO, 0.05, 2.0, 3, 1.5)
+    zpb, _, _ = camera_de_perto(dict(pl, soco=0), CAMERA_DO_MODELO, 0.05, 2.0, 3, 1.5)
+    assert zpa / zpb == pytest.approx(za / zb)

@@ -295,7 +295,7 @@
   {"id": "espelhar", "nome": "espelhar", "json": {"espelhar": true}, "curva": "—", "quando": "o personagem olhando para o outro lado"}
  ],
  "camera": [
-  {"id": "receita", "nome": "deriva lenta e soco em todo corte (vale para todo plano)", "json": {"camera": {"zoom_base": 1.06, "deriva_zoom": 0.02, "deriva_pan": 0.006, "soco": 0.025, "soco_duracao": 0.2}}, "quando": "no topo do montagem.json, sempre", "demo": "Câmera: a receita (deriva e soco)"},
+  {"id": "receita", "nome": "deriva lenta, soco em todo corte e profundidade (vale para todo plano)", "json": {"camera": {"zoom_base": 1.06, "deriva_zoom": 0.02, "deriva_pan": 0.006, "soco": 0.025, "soco_duracao": 0.2, "profundidade": 1.5}}, "quando": "sempre, e já vem da base do canal (\"base\": \"cerebro/modelo/montagem-base.json\" no topo do montagem.json): o vídeo não repete estes números; com a profundidade, o personagem recortado anda 1,5 vez o que o cenário anda", "demo": "Câmera: a receita (deriva e soco)"},
   {"id": "soco", "nome": "soco no corte", "json": {"soco": 0.025}, "quando": "já vem da receita, em todo corte, como no Custki; no plano, só para mudar o valor (0 tira o soco)", "demo": "Câmera: soco no corte"},
   {"id": "soco-forte", "nome": "soco forte", "json": {"soco": 0.04}, "quando": "o susto do terror"},
   {"id": "aproximacao", "nome": "aproximação dramática", "json": {"zoom": [1.06, 1.3], "curva_zoom": "ease in"}, "quando": "tensão crescendo", "demo": "Câmera: aproximação dramática"},
@@ -305,7 +305,7 @@
   {"id": "linha-em-dois-cortes", "nome": "linha longa em dois cortes", "json": {"divide": {"em": "PALAVRA DO MEIO DA FRASE", "antes": {"zoom": [1.5, 1.55], "centro": [0.5, 0.42]}, "depois": {}}}, "quando": "uma linha do roteiro que passa de 4 s numa imagem só: o segundo corte começa numa palavra do meio da frase, com outro enquadramento da mesma imagem ou outra expressão; o som não muda (o usuário escolheu essa versão no primeiro minuto do vídeo 01, em 03/12/2026)"}
  ],
  "insercoes": [
-  {"id": "legenda", "nome": "legenda", "json": {"legenda": {"chaves": ["palavra"]}}, "quando": "sempre; as palavras-chave ficam vermelhas"},
+  {"id": "legenda", "nome": "legenda", "json": {"legenda": {"chaves": ["palavra"]}}, "quando": "sempre; em minúsculas, como a do Custki (a fonte, o tamanho e a altura vêm da base do canal, cerebro/modelo/montagem-base.json); as palavras-chave ficam vermelhas"},
   {"id": "tela-numero", "nome": "número no telão", "json": {"tipo": "tela", "caixa": [0.3, 0.1, 0.7, 0.45], "numero": "10", "pulo": true, "quando": "dez"}, "quando": "contagem, nota, número da curiosidade"},
   {"id": "tela-gabarito", "nome": "gabarito no telão", "json": {"tipo": "tela", "caixa": [0.3, 0.1, 0.7, 0.45], "gabarito": true}, "quando": "prova, gabarito"},
   {"id": "carimbo", "nome": "carimbo", "json": {"tipo": "carimbo", "texto": "FALSO", "x": 0.5, "y": 0.45, "tamanho": 0.12, "angulo": -12, "quando": "falso"}, "quando": "veredito, mentira descoberta"},

@@ -232,6 +232,21 @@ def camera_no_instante(pl, cam, tl, dur, indice):
     return max(z, 1.0), cx, cy
 
 
+def camera_de_perto(pl, cam, tl, dur, indice, fator):
+    """A câmera da camada de perto (os personagens recortados por cima do cenário), para dar
+    profundidade, como numa câmera de verdade: o que está perto anda mais na tela que o fundo.
+    A camada de perto anda `fator` vezes o que o cenário anda no plano (o zoom e o pan, da
+    deriva ou do próprio plano); o soco do corte é igual nas duas, e no começo do plano as duas
+    câmeras são iguais. Com fator 1, é a câmera do cenário. Devolve (zoom, cx, cy)."""
+    z, cx, cy = camera_no_instante(pl, cam, tl, dur, indice)
+    if fator == 1:
+        return z, cx, cy
+    sem_soco = dict(pl, soco=0)
+    z0, cx0, cy0 = camera_no_instante(sem_soco, cam, 0.0, dur, indice)
+    zn, cxn, cyn = camera_no_instante(sem_soco, cam, tl, dur, indice)
+    return (max(z * (zn / z0) ** (fator - 1), 1.0), cx + (fator - 1) * (cxn - cx0),
+            cy + (fator - 1) * (cyn - cy0))
+
 def distancia_entre_poses(p0, p1, tela):
     """Quantos pixels a peça andou de uma pose para a outra (o maior entre ir para o lado, subir,
     crescer e girar), numa tela de tamanho tela = (largura, altura). Serve para decidir o

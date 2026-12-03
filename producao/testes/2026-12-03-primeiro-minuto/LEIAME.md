@@ -5,6 +5,16 @@ O usuário pediu "Crie o primeiro minuto de vídeo para eu ver" e escolheu a voz
 primeiras linhas do bloco seguinte, até a primeira piada sobre a cidade. É só
 um teste: nunca publicar.
 
+**Este é o vídeo modelo do canal.** O usuário aprovou o modelo em 03/12/2026
+("Esse modelo de vídeo já está completo para mim. Vamos começar a criar
+conteúdo em massa a partir de agora. Garanta a preservação desse estilo e
+características ao longo do tempo"). A receita dele (câmera, cor, legenda,
+tratamento da voz e música) está em `cerebro/modelo/montagem-base.json`, e
+os números que todo vídeo precisa ter, em `cerebro/modelo/alvos.json`
+(`cerebro/regras.md`, parte 0). Depois da aprovação, entraram a legenda como
+a do Custki, a profundidade, o Kromo acenando no plano da cidade e a cena 13
+refeita ("O vídeo modelo, depois da aprovação", abaixo).
+
 - **Vídeo:** `primeiro-minuto.mp4` (62,5 s, 1920×1080, 30 quadros por
   segundo), a versão com mais cortes: as 6 linhas que passavam de 4 s numa
   imagem só viram dois cortes cada (27 cortes, 26 por minuto). O usuário pediu
@@ -46,8 +56,13 @@ um teste: nunca publicar.
   (`voz-do-minuto.txt`) e só a parte nova (`voz-trecho-novo.txt`), com o tempo
   de cada palavra (`voz-do-minuto.json`).
 - `cores.txt` e `movimento/`: as medidas do vídeo, feitas com o
-  `medir_cores.py` e o `medir_movimento.py`; `cores-um-corte-por-linha.txt` e
-  `movimento-um-corte-por-linha/`, as da versão de antes.
+  `medir_cores.py` e o `medir_movimento.py` (pelo `conferir_padrao.py`);
+  `cores-um-corte-por-linha.txt` e `movimento-um-corte-por-linha/`, as da
+  versão de antes.
+- `primeiro-minuto-medidas.json`: o que o `montar_teste.py` mediu ao montar
+  (cortes, plano mediano, música, volume, palavras por minuto), e
+  `conferencia.txt`: a conferência do padrão do canal
+  (`python3 -I ferramentas/conferir_padrao.py producao/testes/2026-12-03-primeiro-minuto/primeiro-minuto.mp4`).
 - Para montar de novo:
   `python3 -I ferramentas/montar_teste.py producao/testes/2026-12-03-primeiro-minuto`.
   A versão de antes sai com o mesmo comando e `--json
@@ -189,7 +204,8 @@ deriva do zoom de 1,93% por segundo), e o brilho médio subiu de 0,58 para
 0,47 a 0,53 (a regra pede 0,40 ou mais), e a escola, o relógio e o meteoro
 são os mesmos nas cenas 11 e 12. [medido e observado] Dois pontos:
 
-- **A cena 13 tem dois problemas.** As mães vieram com a pele amarela do
+- **A cena 13 tinha dois problemas** (consertados: o usuário refez a cena,
+  abaixo). As mães vieram com a pele amarela do
   Roblox clássico (tom de 37 a 47°; as pessoas das outras cenas ficam entre
   24 e 30°), o que destoa do vídeo e, num vídeo de zumbi, confunde quem virou
   zumbi e quem não. E as crianças do fundo estão entrando na escola, e não
@@ -203,6 +219,70 @@ são os mesmos nas cenas 11 e 12. [medido e observado] Dois pontos:
 As 3 cenas ainda não entraram na biblioteca do cérebro (a referência 04 do
 ChatGPT e o `biblioteca.json`): entram quando o usuário aprovar, e a 13 depois
 de refeita.
+
+**A cena 13 refeita** (o usuário gerou de novo no ChatGPT e mandou em
+03/12/2026): as mães agora têm a pele de tons variados, do bege-rosado ao
+marrom (de #FDB891 a #AF6744, tom de 20 a 23°, como as outras pessoas do
+vídeo), e as crianças do fundo saem da escola, na direção do portão. A
+imagem continua no estilo: saturação de 0,53, brilho de 0,78 e nenhum
+texto. O rosto da mãe da frente fica entre 0,77 e 0,89 da largura, com os
+olhos a 0,48 da altura; o plano de perto (21) desceu um pouco o centro (de
+0,50 para 0,52), para os olhos ficarem no terço de cima. [medido e observado]
+
+## O vídeo modelo, depois da aprovação
+
+Na mesma mensagem em que aprovou o modelo, o usuário pediu: "Quero com o que
+temos hoje, ângulos variados, mais ação, mais movimentação, qualidade de
+expressões faciais, dinâmica, ritmo, textura e profundidade" e "A legenda
+pode ser como a dele". O que mudou neste vídeo (o resto ficou em
+`cerebro/`):
+
+- **A legenda como a do Custki:** em minúsculas, letra Montserrat Black de
+  7,6% da altura da tela (82 px), contorno preto de 12% do tamanho da letra,
+  as palavras-chave em vermelho, com o pé das letras a 90% da altura. Os
+  números são os medidos no Custki "Cidade": o "d" com uns 69 px de altura e
+  o pé das letras a uns 972 px. A fonte e a licença dela (OFL, livre) estão em
+  `ferramentas/fontes/`. [usuário pediu; medido]
+- **A profundidade:** nos planos com personagem recortado (a aluna correndo e
+  andando, o Kromo zumbi nas reações, o Kromo assustado no trovão e o Kromo
+  acenando), o personagem anda 1,5 vez o que o cenário anda, no zoom e no pan,
+  como numa câmera de verdade, em que o que está perto passa mais rápido que o
+  fundo. No começo de cada plano, os dois estão no mesmo lugar, e o soco é
+  igual nos dois. [proposta; o número 1,5 é minha escolha]
+- **Mais ação:** no plano da cidade ("Primeiro, deixa eu te explicar como
+  funciona a minha cidade"), o Kromo entra pela direita acenando, respirando
+  e com os pulinhos da fala. Antes, o plano não tinha ninguém. [minha escolha]
+- **A cena 13 refeita** (acima).
+- **A receita veio da base do canal:** o `montagem.json` agora tem `"base":
+  "cerebro/modelo/montagem-base.json"` e não repete a câmera, a cor, a
+  legenda, o tratamento da voz nem a música. Montado pela base, o vídeo saiu
+  idêntico, byte a byte, ao montado com a receita escrita dentro do json
+  (o mesmo md5). [medido]
+
+**A conferência do padrão** (`conferencia.txt`), em 03/12/2026 [medido]:
+
+| Medida | Regra do canal | O vídeo modelo |
+|---|---|---|
+| Cortes por minuto | de 25 a 34 | 25,9 |
+| Plano mediano | de 1,5 a 2,6 s | 2,37 s |
+| Soco no corte | de 2% a 4% (em 90% dos planos ou mais) | 2,9% (em 100%) |
+| Deriva do zoom | de 1,5% a 2,6% por segundo | 1,93% |
+| Deriva do pan | de 0,45% a 0,85% da largura por segundo | 0,60% |
+| Saturação média | de 0,40 a 0,60 | 0,47 |
+| Brilho médio | de 0,52 a 0,72 | 0,62 |
+| Volume | de −15 a −13 LUFS | −14,0 |
+| Música abaixo da voz | de 13 a 18 dB | 16,1 dB |
+| Palavras por minuto | de 150 a 190 | 167 |
+| Planos com personagem se mexendo (meta) | 15% ou mais | **7%** |
+
+A profundidade e a legenda nova não mudaram os números da câmera: a medição
+segue o cenário, que anda como antes. A meta de ação ainda não foi
+alcançada: o Kromo acenando entrou como "pequenos movimentos" (que foram de
+19% para 22% dos planos), e os planos com personagem se mexendo boa parte do
+tempo continuam em 7%. Para chegar aos 15% do Custki, faltam personagens
+recortados que se mexem: as folhas de personagem com poses de ação, que o
+usuário gera no ChatGPT (`roteiros/01-zero-vira-zumbi/imagens.md`).
+[medido; proposta]
 
 ## O trovão e o relâmpago
 
@@ -307,5 +387,10 @@ da montagem: 21 e 27.
 8. **As cenas 11, 12 e 13 do ChatGPT entraram sem mudar a receita:** a
    câmera e as cores continuam no padrão, e o brilho ficou mais perto do
    Custki. A cena 13 veio com a pele das mães amarela e as crianças entrando
-   na escola; a proposta é refazê-la ("As imagens das 4 linhas novas",
-   acima). [medido]
+   na escola; o usuário refez a cena, e a nova entrou no vídeo modelo
+   ("As imagens das 4 linhas novas", acima). [medido]
+9. **A receita do canal num arquivo só reproduz o modelo exatamente:**
+   montado pela base, o vídeo saiu idêntico ao de antes, e passou na
+   conferência do padrão. Daqui em diante, todo vídeo usa a base e passa na
+   conferência antes de ir para o usuário. A meta de ação (15% dos planos
+   com personagem se mexendo) ainda não foi alcançada: 7%. [medido]

@@ -6,7 +6,7 @@ from montagem import (envelope_da_musica, faixas_de_musica, hora_no_instante, ja
                       janelas_da_legenda, mapear, marcar_chaves, palavras_do_alinhamento,
                       palavras_entre_aspas, planos, primeira_palavra_com,
                       primeira_palavra_das_linhas, sem_marcas, silencios, tempo_rebobinado,
-                      texto_da_legenda, trechos_mantidos)
+                      texto_da_legenda, texto_na_tela, trechos_mantidos, juntar_com_base)
 
 
 def _alinhamento(texto, dur=0.1):
@@ -56,6 +56,13 @@ def test_marcar_chaves_so_a_expressao_inteira():
     textos = ['Minha', 'média', 'era', 'um', 'e', 'meio,', 'e', 'o', 'meio', 'ponto']
     assert marcar_chaves(textos, ['UM E MEIO']) == [False] * 3 + [True] * 3 + [False] * 4
     assert marcar_chaves(['o', 'Kromo,'], ['kromo']) == [False, True]
+
+
+def test_texto_na_tela_em_minusculas_como_no_video_modelo():
+    assert texto_na_tela('“Atenção,', 'baixa') == 'atenção'
+    assert texto_na_tela('SEGUNDA-FEIRA.', 'baixa') == 'segunda-feira'
+    assert texto_na_tela('são', 'alta') == 'SÃO'
+    assert texto_na_tela('Kromo!') == 'KROMO'
 
 
 def test_janelas_da_legenda():
@@ -145,3 +152,16 @@ def test_primeira_palavra_com():
     assert primeira_palavra_com(t, 'NÃO TEM', desde=2) == 6
     assert primeira_palavra_com(t, 'festa', desde=0, ate=3) is None
     assert primeira_palavra_com(['voltar', 'pra', 'segunda-feira.'], 'segunda-feira') == 2
+
+
+def test_juntar_com_base_o_video_vale_por_cima_da_receita():
+    base = {'camera': {'soco': 0.025, 'profundidade': 1.5}, 'legenda': {'fonte': 'Montserrat Black'},
+            'final': 1.5, 'sobre': 'a receita'}
+    video = {'base': 'cerebro/modelo/montagem-base.json', 'legenda': {'chaves': ['ZERO']},
+             'camera': {'profundidade': 1.0}, 'planos': [{'fundo': 'a.png'}], 'sobre': 'o vídeo'}
+    m = juntar_com_base(base, video)
+    assert m['legenda'] == {'fonte': 'Montserrat Black', 'chaves': ['ZERO']}
+    assert m['camera'] == {'soco': 0.025, 'profundidade': 1.0}
+    assert m['final'] == 1.5 and m['planos'] == [{'fundo': 'a.png'}] and m['sobre'] == 'o vídeo'
+    assert 'base' not in m
+    assert base['camera'] == {'soco': 0.025, 'profundidade': 1.5}     # a base não muda

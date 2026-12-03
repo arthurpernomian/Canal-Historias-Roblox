@@ -6,8 +6,9 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from montar_teste import (RAIZ, TELA, colar_peca_fundindo, desenhar_nota, desenhar_tela, desenhar_titulo,
-                          montar_plano, pastas_das_pecas)
+from montar_teste import (H, RAIZ, TELA, colar_peca_fundindo, desenhar_nota, desenhar_tela, desenhar_titulo,
+                          faixas_da_legenda,
+                          Video, grupos_das_camadas, montar_plano, pastas_das_pecas)
 
 
 def _saturacao(img):
@@ -330,3 +331,78 @@ def test_pulinhos_da_fala_ficam_no_corte_em_que_a_palavra_cai():
     from montar_teste import batidas_dos_cortes
     assert batidas_dos_cortes([[0.1, 0.5, 1.2, 1.6], [2.1]], [0, 0, 1],
                               [(0.0, 1.0), (1.0, 2.0), (2.0, 3.0)]) == [[0.1, 0.5], [1.2, 1.6], [2.1]]
+
+
+LEGENDA_DO_MODELO = {'fonte': 'Montserrat Black', 'caixa': 'baixa', 'tamanho': 0.076,
+                     'linha_de_base': 0.90, 'borda': 0.12, 'chaves': ['ZUMBI']}
+
+
+def test_legenda_do_modelo_tem_o_pe_das_letras_na_linha_de_base():
+    faixas, y0 = faixas_da_legenda([{'texto': 'ano'}], LEGENDA_DO_MODELO)
+    tinta = np.where(np.asarray(faixas[0])[..., 3].max(axis=1) > 0)[0]
+    borda = round(round(0.076 * H) * 0.12)
+    # "ano" não tem perna: o pé das letras fica na linha de base, e só a borda passa dela
+    assert abs(y0 + tinta.max() - (0.90 * H + borda)) <= 3
+    assert y0 + tinta.max() < H
+
+
+def test_legenda_do_modelo_em_minusculas_e_mais_baixa_que_em_maiusculas():
+    minusc, y0 = faixas_da_legenda([{'texto': 'ano'}], LEGENDA_DO_MODELO)
+    maiusc, _ = faixas_da_legenda([{'texto': 'ano'}], {**LEGENDA_DO_MODELO, 'caixa': 'alta'})
+    topo = lambda img: np.where(np.asarray(img)[..., 3].max(axis=1) > 0)[0].min()
+    assert topo(minusc[0]) > topo(maiusc[0]) + 10
+
+
+def test_legenda_do_modelo_pinta_a_chave_de_vermelho_em_qualquer_caixa():
+    faixas, _ = faixas_da_legenda([{'texto': 'Zumbi!'}, {'texto': 'gente'}], LEGENDA_DO_MODELO)
+    assert _vermelhos(faixas[0]) > 500
+    assert _vermelhos(faixas[1]) == 0
+
+
+CAMERA_DO_MODELO = {'zoom_base': 1.06, 'deriva_zoom': 0.02, 'deriva_pan': 0.006, 'soco': 0.025,
+                    'soco_duracao': 0.2}
+PECA_PARADA = {'tipo': 'peca', 'peca': 'p', 'x': 0.5, 'base': 0.9, 'altura': 0.5}
+
+
+def test_grupos_das_camadas_so_separa_quando_a_ordem_fica_igual():
+    tit = {'tipo': 'titulo', 'texto': 'A'}
+    clarao = {'tipo': 'clarao'}
+    assert grupos_das_camadas({'camadas': [tit, PECA_PARADA, clarao]}) == ['fundo', 'perto', 'depois']
+    assert grupos_das_camadas({'camadas': [clarao, PECA_PARADA]}) == ['fundo', 'perto']
+    assert grupos_das_camadas({'camadas': [PECA_PARADA, tit]}) is None          # o título ficaria embaixo
+    assert grupos_das_camadas({'camadas': [tit]}) is None                       # sem personagem
+    assert grupos_das_camadas({'camadas': [dict(PECA_PARADA, frente_abaixo_de=0.7)]}) is None
+    assert grupos_das_camadas({'camadas': [PECA_PARADA], 'cartao': {}}) is None
+
+
+def _video_de_um_plano(tmp_path, fator):
+    Image.new('RGB', (64, 36), (240, 240, 240)).save(tmp_path / 'f.png')
+    pecas = tmp_path / 'pecas'
+    pecas.mkdir(exist_ok=True)
+    Image.new('RGBA', (40, 80), (220, 0, 0, 255)).save(pecas / 'p.png')
+    pl = {'fundo': 'f.png', 'camadas': [PECA_PARADA]}
+    st = montar_plano(str(tmp_path), str(pecas), pl, None, fator)
+    m = {'camera': dict(CAMERA_DO_MODELO, profundidade=fator), 'planos': [pl]}
+    return Video(m, [(0.0, 2.4)], [st], str(pecas), [[]], [], [], 0), st
+
+
+def _vermelho(img):
+    a = np.asarray(img.convert('RGB')).astype(int)
+    xs = np.nonzero(((a[..., 0] > 150) & (a[..., 1] < 80)).any(axis=0))[0]
+    return (xs.min() + xs.max()) / 2, xs.max() - xs.min() + 1
+
+
+def test_profundidade_o_personagem_anda_mais_que_o_cenario(tmp_path):
+    v1, st1 = _video_de_um_plano(tmp_path, 1.0)
+    v15, st15 = _video_de_um_plano(tmp_path, 1.5)
+    assert 'perto' not in st1 and 'perto' in st15
+    assert _vermelhos(st15['parada']) == 0                  # o personagem não fica no cenário
+    # no começo do plano, as duas câmeras são iguais
+    assert np.abs(np.asarray(v1.quadro(0.0), int) - np.asarray(v15.quadro(0.0), int)).mean() < 0.5
+    x1a, l1a = _vermelho(v1.quadro(0.5))
+    x1b, l1b = _vermelho(v1.quadro(2.39))
+    x15a, l15a = _vermelho(v15.quadro(0.5))
+    x15b, l15b = _vermelho(v15.quadro(2.39))
+    assert abs(x1b - x1a) > 10                               # a deriva anda uns 20 px
+    assert abs(x15b - x15a) == pytest.approx(1.5 * abs(x1b - x1a), rel=0.15)
+    assert (l15b / l15a - 1) == pytest.approx(1.5 * (l1b / l1a - 1), rel=0.25)

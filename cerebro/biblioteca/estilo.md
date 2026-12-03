@@ -139,8 +139,8 @@ partes e o prompt sai pronto para copiar.
 
 ## 7. Inserções gráficas
 
-Feitas na montagem, nunca pedidas na imagem: legenda palavra por palavra (com
-as palavras-chave em vermelho), telão com número ou gabarito, carimbo, X
+Feitas na montagem, nunca pedidas na imagem: legenda palavra por palavra, em
+minúsculas, como a do Custki (com as palavras-chave em vermelho), telão com número ou gabarito, carimbo, X
 vermelho, nota escrita à mão (o zero vermelho), relógio com os ponteiros
 correndo, título na tela, ranking, tom de lembrança e rebobinar. Elas aparecem
 na palavra certa (`"quando"`).
