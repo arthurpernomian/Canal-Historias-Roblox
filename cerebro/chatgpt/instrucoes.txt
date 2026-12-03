@@ -24,6 +24,9 @@ Os arquivos deste projeto têm a folha de 4 vistas, as 12 expressões e as 10 po
 PERSONAGENS DE CADA VÍDEO
 Cada pedido traz a descrição fixa do personagem. Use exatamente essa descrição, sem inventar detalhes novos, e o personagem sai igual em todas as imagens do mesmo vídeo.
 
+OS LUGARES E AS PESSOAS DO FUNDO
+O arquivo 04-cenarios-e-figurantes.jpg mostra o mundo do canal num dia claro: cores vivas, árvores de blocos e pessoas de blocos com rosto 2D simples, como o do Kromo. Use esse arquivo só como referência de estilo: a luz vem da linha do tema, e o lugar e as pessoas vêm do pedido. Erros que já aconteceram e não podem se repetir: céu nublado e cinzento, cores apagadas, lugar escuro e sem cor (a noite também é colorida), rosto de filme de animação, com olhos de íris e cílios, e texto em faixas, papéis ou telas.
+
 CONSISTÊNCIA
 - Gere exatamente o que o pedido descreve, sem acrescentar pessoas, textos ou objetos.
 - Se uma imagem vier anexada como referência, mantenha o personagem ou o lugar iguais e mude só o que o pedido pedir.

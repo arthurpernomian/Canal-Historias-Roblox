@@ -202,7 +202,7 @@ def test_os_arquivos_citados_existem(bib):
         assert os.path.exists(os.path.join(CEREBRO, 'biblioteca', 'pranchas', arq)), arq
     for ref in sorted(glob.glob(os.path.join(CEREBRO, 'chatgpt', 'referencias', '*'))):
         assert os.path.getsize(ref) > 0, ref
-    assert len(glob.glob(os.path.join(CEREBRO, 'chatgpt', 'referencias', '*.jpg'))) == 3
+    assert len(glob.glob(os.path.join(CEREBRO, 'chatgpt', 'referencias', '*.jpg'))) == 4
 
 
 def test_as_demonstracoes_existem_no_catalogo(bib):
@@ -229,8 +229,15 @@ def test_os_planos_tipo_usam_pecas_da_biblioteca(bib):
 def test_as_instrucoes_do_chatgpt_cabem_e_falam_das_regras():
     texto = ler('cerebro', 'chatgpt', 'instrucoes.txt')
     assert len(texto) <= 8000, 'as instruções de um projeto do ChatGPT têm limite de 8.000 caracteres'
-    for trecho in ('Luz e cores', 'FUNDO TRANSPARENTE', 'Nenhum texto', 'Kromo', '#A5D22B'):
+    for trecho in ('Luz e cores', 'FUNDO TRANSPARENTE', 'Nenhum texto', 'Kromo', '#A5D22B',
+                   '04-cenarios-e-figurantes.jpg'):
         assert trecho in texto, trecho
+
+
+def test_a_referencia_dos_cenarios_tem_as_cores_do_canal():
+    import referencia_cenarios as rc
+    for rel, img, _ in rc.imagens():
+        assert rc.saturacao(img) >= 0.40, f'{rel}: cores apagadas (a regra pede 0,40 ou mais)'
 
 
 def test_a_biblioteca_visual_monta(tmp_path):

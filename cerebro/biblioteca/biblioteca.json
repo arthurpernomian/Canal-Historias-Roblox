@@ -129,13 +129,16 @@
    "pedido": "roteiros/01-zero-vira-zumbi/imagens.md, cena 1A (desfocada, dentro da cena)"},
   {"id": "duda", "nome": "Duda", "video": "01-zero-vira-zumbi", "status": "provisorio",
    "descricao": "óculos redondos, coque com um lápis amarelo espetado, cabelo castanho-escuro, caneta vermelha no bolso, camisa azul-clara com gravatinha azul, saia azul-marinho, um caderno de cada cor",
-   "arquivo": "cerebro/assets/cenarios/duda.jpg"},
+   "arquivo": "cerebro/assets/cenarios/duda.jpg",
+   "nota": "imagem do teste, feita no OpenArt, fora do estilo: rosto de filme de animação (olhos de íris e cílios) e céu cinzento. Não use como referência no ChatGPT; vale a descrição"},
   {"id": "diretora-socorro", "nome": "Diretora Socorro", "video": "01-zero-vira-zumbi", "status": "provisorio",
    "descricao": "coque alto grisalho, óculos na ponta do nariz, blazer roxo, megafone branco",
-   "arquivo": "cerebro/assets/cenarios/diretora-telao.jpg"},
+   "arquivo": "cerebro/assets/cenarios/diretora-telao.jpg",
+   "nota": "imagem do teste, feita no OpenArt, fora do estilo: cabelo crespo solto, sem o coque alto da história, e céu cinzento. Não use como referência no ChatGPT; vale a descrição"},
   {"id": "alunos-zumbis", "nome": "Alunos zumbis", "video": "01-zero-vira-zumbi", "status": "provisorio",
    "descricao": "crianças de uns 11 anos com pele verde-acinzentada clara (#98BF8C), olhos caídos de sono, roupas do dia a dia variadas; lentos, braços para a frente, adoram brócolis e não mordem ninguém",
-   "arquivo": "cerebro/assets/cenarios/multidao-virando.jpg"}
+   "arquivo": "cerebro/assets/cenarios/multidao-virando.jpg",
+   "nota": "imagem do teste, feita no OpenArt, fora do estilo: céu cinzento e cores apagadas, e todos com a mesma camisa branca rasgada (a descrição pede roupas do dia a dia variadas). Não use como referência no ChatGPT; vale a descrição"}
  ],
  "expressoes": [
   {"id": "expressao-feliz", "nome": "feliz", "quando": "apresentação, coisa boa acontecendo", "status": "pronto"},

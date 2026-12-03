@@ -56,6 +56,11 @@ python3 -I -m pytest -q ferramentas/test_cerebro.py
 - **Chegou um cenário novo:**
   `python3 -I ferramentas/cerebro_assets.py cenario IMAGEM --nome NOME` e um
   item novo em `biblioteca.json`, parte `cenarios`.
+- **O usuário aprovou lugares ou pessoas novos, gerados no ChatGPT:** troque
+  as imagens de `ferramentas/referencia_cenarios.py` (listas `EM_CIMA` e
+  `EMBAIXO`), rode o script e peça ao usuário para subir a
+  `cerebro/chatgpt/referencias/04-cenarios-e-figurantes.jpg` de novo no
+  projeto do ChatGPT.
 - **Chegou um vídeo de referência novo:** meça (skill `recriar-animacao`,
   parte "Referência nova"), salve em `analises/`, ponha a coluna nova na
   tabela de `movimento.md` e veja se muda o que se repete. Mudar a receita é

@@ -287,6 +287,7 @@ fonte, refaça o que sai dela e rode o teste:
 python3 -I ferramentas/cerebro_assets.py kromo                       # o Kromo mudou
 python3 -I ferramentas/cerebro_assets.py cenario IMAGEM --nome NOME  # cenário novo
 python3 -I ferramentas/pranchas.py
+python3 -I ferramentas/referencia_cenarios.py                      # a imagem 04 do ChatGPT
 python3 -I ferramentas/biblioteca_visual.py
 python3 -I -m pytest -q ferramentas/test_cerebro.py
 ```
@@ -299,6 +300,10 @@ python3 -I -m pytest -q ferramentas/test_cerebro.py
   o id de cada item embaixo, para a IA olhar a biblioteca (ela não abre a
   página nem assiste vídeo). As tiras dos movimentos saem do motor de
   verdade.
+- `referencia_cenarios.py`: a `cerebro/chatgpt/referencias/04-cenarios-e-figurantes.jpg`,
+  a imagem dos lugares e das pessoas do fundo para o projeto do ChatGPT: as
+  imagens dos testes que estão no estilo, sem texto, com as cores reforçadas
+  até a saturação de 0,42.
 - `biblioteca_visual.py`: a `cerebro/biblioteca/biblioteca-visual.html`. A
   página é o modelo `ferramentas/biblioteca_visual_modelo.html` com os dados
   dentro (a biblioteca, os blocos e modelos de prompt, as curvas, as cores
@@ -309,8 +314,9 @@ python3 -I -m pytest -q ferramentas/test_cerebro.py
 - `test_cerebro.py`: confere se todo prompt de imagem (os exemplos do cérebro
   e as `imagens.md` dos vídeos) começa com uma linha de tema da tabela, quando
   é cenário ou cena, e termina com um bloco de estilo inteiro; se a tabela de
-  temas bate com a biblioteca; se os ids são únicos; e se tudo o que a
-  biblioteca cita existe.
+  temas bate com a biblioteca; se os ids são únicos; se tudo o que a
+  biblioteca cita existe; e se as imagens da `04` do ChatGPT têm saturação de
+  0,40 ou mais.
 
 O vídeo do catálogo de movimentos (`cerebro/biblioteca/catalogo/movimentos.mp4`)
 sai de outro script; refaça quando o motor ganhar ou mudar um movimento, uma

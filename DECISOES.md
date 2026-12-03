@@ -125,7 +125,7 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 |---|---|---|
 | ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026; 72.366 usados em 03/12/2026, no fim do dia. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
 | OpenArt | imagens e vídeo | Evitar [usuário, 03/12/2026]. Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 03/12/2026: 562 créditos (plano Starter), depois do vídeo teste do gancho. |
-| ChatGPT | avatar e todas as imagens | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário], e as imagens dos vídeos, com os prompts de `roteiros/<vídeo>/imagens.md` [usuário, 03/12/2026], confirmado depois do teste das imagens por código ("Vou gerar pelo chat gpt"). Para o estilo sair igual, um projeto no ChatGPT com as instruções e as 3 imagens de referência do cérebro: `cerebro/chatgpt/LEIAME.md` [proposta]. |
+| ChatGPT | avatar e todas as imagens | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário], e as imagens dos vídeos, com os prompts de `roteiros/<vídeo>/imagens.md` [usuário, 03/12/2026], confirmado depois do teste das imagens por código ("Vou gerar pelo chat gpt"). Para o estilo sair igual, um projeto no ChatGPT com as instruções e as 4 imagens de referência do cérebro: `cerebro/chatgpt/LEIAME.md` [proposta]. A 4ª, com os lugares e as pessoas do fundo, entrou a pedido do usuário, para o ChatGPT não fugir do estilo [usuário, 03/12/2026]. |
 | Demucs | separar voz, música e efeitos | Endereço do modelo liberado na rede [usuário]. |
 | Python e ffmpeg | medições e montagem | Scripts em `ferramentas/` (como usar: `ferramentas/LEIAME.md`) [minha escolha]. |
 | OpenAI (API) | imagens: não usada | O usuário escolheu gerar as imagens no ChatGPT ("Vou gerar pelo chat gpt") [usuário, 03/12/2026]. A API fica parada: está sem créditos (conferido em 03/12/2026), e o saldo é à parte da assinatura do ChatGPT [observado]. A conta tem os modelos de imagem `gpt-image-2` a `gpt-image-2.6`, o motor do ChatGPT [observado]; com saldo, um script geraria as imagens com os prompts do cérebro. Custo estimado por terceiros: de poucos centavos a uns 20 centavos de dólar por imagem [deduzido]. |
@@ -347,3 +347,11 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   puser saldo.
 - 03/12/2026: o usuário escolheu gerar as imagens no ChatGPT ("Vou gerar pelo
   chat gpt"). A API da OpenAI fica parada.
+- 03/12/2026: a pedido do usuário ("Mande um arquivo com imagens feitas que
+  você já tem de cenários e outros personagens. O objetivo é ele não mandar
+  resultados que fiquem fora do desejado"), a imagem 04 do pacote do ChatGPT
+  (`cerebro/chatgpt/referencias/04-cenarios-e-figurantes.jpg`): as 5 imagens
+  dos testes que estão no estilo, com as cores reforçadas até a saturação do
+  canal. As outras ficaram de fora (texto, céu cinzento, rosto realista, a
+  diretora sem o coque, a sala escura, o meteoro). As instruções do ChatGPT
+  ganharam a lista do que já deu errado.

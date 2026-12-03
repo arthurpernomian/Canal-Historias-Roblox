@@ -46,7 +46,7 @@ ficha de estilo e a base da história; só depois da aprovação, o roteiro, a
 | `biblioteca/movimento.md` e `estilo.md` | Os números medidos nas referências, a receita da câmera e dos personagens, e o jeito de montar |
 | `biblioteca/catalogo/` | O vídeo com cada movimento do motor |
 | `assets/kromo/` e `assets/cenarios/` | As peças do Kromo e os cenários, em tamanho leve, para a página e as pranchas |
-| `chatgpt/` | O pacote para o projeto do ChatGPT: as instruções, as 3 imagens de referência e os pedidos do que falta gerar |
+| `chatgpt/` | O pacote para o projeto do ChatGPT: as instruções, as 4 imagens de referência e os pedidos do que falta gerar |
 | `testes/` | Os testes do cérebro com ideias de temas diferentes (sem o cérebro e com ele) |
 
 ## A regra de ouro
