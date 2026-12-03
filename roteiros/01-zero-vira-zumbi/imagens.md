@@ -446,3 +446,499 @@ Refaça igual, mudando só duas coisas. 1) A pele das mães: tons de pele de gen
 
 Na montagem, a linha 3 mostra a fila inteira, com a câmera andando para a
 direita, e a linha 4 chega perto da mãe da frente (zoom de 2,0 a 2,1).
+
+## Folhas dos personagens (o resto do vídeo)
+
+Pedido do usuário em 03/12/2026: mais ação, mais movimentação e expressões
+faciais de qualidade. Para isso, os personagens que voltam muitas vezes no
+vídeo ganham três folhas cada um: uma de corpo inteiro, com 4 poses de ação, e
+duas de expressões, com 8 expressões bem exageradas, escolhidas pelo que cada
+um vive na história. Na montagem, eles entram recortados (fundo transparente)
+por cima dos cenários vazios, e a expressão troca na palavra-chave, como já se
+faz com o Kromo. Os prompts seguem os modelos `folha-personagem` e
+`folha-expressoes` de `cerebro/prompt.md`: sem a linha do tema (folha não
+leva) e com o bloco de estilo da folha no fim, inteiro. [proposta]
+
+**Por que as folhas vêm antes das cenas:** cada folha é gerada uma vez e serve
+para muitos cortes, e toda cena que vier depois com o personagem anexa a folha
+dele, para ele sair igual em todas.
+
+A ordem segue a primeira vez que cada um aparece depois do primeiro minuto: o
+Vitório no outdoor (1:38), o Seu Rimaldo no portão (1:48), a Duda (2:55), a
+diretora no pátio (3:20) e o Kauã (3:36). Assim, a montagem do resto da parte
+1 já vai usando as folhas que chegarem. A Duda e a diretora já existem (cenas
+8 e 3); os outros três nascem aqui, e a folha de poses de cada um vira a
+referência das folhas de expressões dele.
+
+Quando o `roteiro.md` já dá nome à expressão entre parênteses, como "Duda
+(séria)" ou "Kauã zumbi (orgulhoso)", a folha usa o mesmo nome, para a
+montagem achar a peça certa; os nomes que aparecem uma vez só ficam com a
+expressão mais perto, e o resto vem da história. Ficaram de fora os que
+aparecem em poucas cenas, quase sempre no mesmo lugar: a mãe do Kromo (6
+planos na parte 3, todos na cozinha), a professora de matemática (5 planos nas
+partes 2 e 3, na sala de aula), a zumbizinha do 1º ano (5 planos, no pátio), o
+Vitório zumbi e o Seu Rimaldo menino. Eles entram em cenas completas; se a
+montagem pedir algum deles recortado, a folha sai com os mesmos modelos. As
+poses novas do Kromo zumbi ficam no pedido 6 de
+`producao/avatar/prompts-chatgpt.md`, onde já estão previstas.
+
+| Ordem | Folha | Salve como | Anexe no pedido |
+|---|---|---|---|
+| 1 | Professor Vitório: 4 poses de ação | `imagens/folha-vitorio-poses.png` | nada: é a primeira imagem dele |
+| 2 | Professor Vitório: expressões 1 a 4 | `imagens/folha-vitorio-expressoes-1.png` | a folha 1 |
+| 3 | Professor Vitório: expressões 5 a 8 | `imagens/folha-vitorio-expressoes-2.png` | a folha 1 |
+| 4 | Seu Rimaldo: 4 poses de ação | `imagens/folha-rimaldo-poses.png` | nada: é a primeira imagem dele |
+| 5 | Seu Rimaldo: expressões 1 a 4 | `imagens/folha-rimaldo-expressoes-1.png` | a folha 4 |
+| 6 | Seu Rimaldo: expressões 5 a 8 | `imagens/folha-rimaldo-expressoes-2.png` | a folha 4 |
+| 7 | Duda: 4 poses de ação | `imagens/folha-duda-poses.png` | `imagens/cena-08.png` |
+| 8 | Duda: expressões 1 a 4 | `imagens/folha-duda-expressoes-1.png` | `imagens/cena-08.png` |
+| 9 | Duda: expressões 5 a 8 | `imagens/folha-duda-expressoes-2.png` | `imagens/cena-08.png` |
+| 10 | Diretora Socorro: 4 poses de ação | `imagens/folha-diretora-poses.png` | `imagens/cena-03.png` |
+| 11 | Diretora Socorro: expressões 1 a 4 | `imagens/folha-diretora-expressoes-1.png` | `imagens/cena-03.png` |
+| 12 | Diretora Socorro: expressões 5 a 8 | `imagens/folha-diretora-expressoes-2.png` | `imagens/cena-03.png` |
+| 13 | Kauã: 4 poses de ação | `imagens/folha-kaua-poses.png` | nada: é a primeira imagem dele |
+| 14 | Kauã: expressões 1 a 4 | `imagens/folha-kaua-expressoes-1.png` | a folha 13 |
+| 15 | Kauã: expressões 5 a 8 | `imagens/folha-kaua-expressoes-2.png` | a folha 13 |
+
+**Como gerar:**
+
+1. Na conversa do vídeo 01, dentro do projeto do ChatGPT
+   (`cerebro/chatgpt/LEIAME.md`), na ordem da tabela, com a imagem da última
+   coluna anexada no pedido. Se um personagem começar a mudar, ou a se
+   misturar com outro, abra uma conversa nova só para ele, com a mesma imagem
+   anexada.
+2. Baixe em PNG, com o fundo transparente, e mande no chat do Claude com o
+   nome da tabela.
+3. Os 4 desenhos de cada folha precisam vir separados, sem se encostar: o
+   `ferramentas/avatar_pecas.py` corta a folha em 4 peças, uma por desenho.
+4. Se algo sair errado, responda no ChatGPT como manda a tabela "Quando o
+   ChatGPT erra" de `cerebro/prompt.md`. As respostas que mais servem aqui:
+   "Refaça igual, com o fundo transparente" e "Mantenha exatamente o
+   personagem da imagem de referência. Mude só a expressão". Se os desenhos se
+   encostarem: "Refaça igual, com mais espaço vazio entre os 4 desenhos".
+
+### As descrições fixas
+
+Cada personagem tem uma descrição só, igual nos 3 prompts dele e nas cenas que
+vierem depois.
+
+- **Professor Vitório** [história: terno dourado, cabelo de gel e sorriso
+  enorme (o sorriso fica nas expressões em que ele sorri); o resto é minha
+  escolha. Ele não tem bigode: o bigode é o que o Kromo desenha no outdoor]:
+  homem de uns 45 anos, com cabeça e corpo de blocos e rosto 2D simples de
+  desenho, no visual do Roblox; cabelo preto penteado para trás, duro e
+  brilhando de gel; pele bege-rosada, rosto sem bigode e sem barba, dentes
+  muito brancos e brilhantes; terno dourado brilhante, camisa branca e gravata
+  vermelha; sapatos sociais pretos e brilhantes.
+- **Seu Rimaldo** [história: senhor magro, de bigode branco e boné de
+  porteiro; é o porteiro há 40 anos e tinha 11 no dia do meteoro, há 50, por
+  isso uns 60; o resto é minha escolha. O relógio de pulso é o que ele aponta
+  no "Chegou atrasado de novo, menino?" (1:52), e as chaves são as do portão]:
+  senhor alto e magro de uns 60 anos, com cabeça e corpo de blocos e rosto 2D
+  simples de desenho, no visual do Roblox; cabelo branco curto, aparecendo
+  embaixo do boné; pele morena, sobrancelhas brancas e bigode branco grosso;
+  boné de porteiro azul-marinho, liso, sem emblema, com a aba preta, camisa de
+  uniforme cinza-clara de manga curta, calça azul-marinho, relógio de pulso e
+  um molho de chaves preso no cinto; sapatos pretos.
+- **Duda** [a descrição da cena 8, na ordem do modelo. A pele bege-rosada é a
+  dela na imagem, a mesma que o conserto da cena 13 cita. A cena 8 não mostra
+  os sapatos, e nenhuma descrição fala deles: a folha de poses decide]: menina
+  de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho,
+  no visual do Roblox; cabelo castanho-escuro preso num coque alto com um
+  lápis amarelo espetado; pele bege-rosada e óculos redondos pretos; camisa
+  azul-clara com gravatinha azul, uma caneta vermelha presa no bolso da camisa
+  e saia azul-marinho.
+- **Diretora Socorro** [a descrição das cenas 2 e 3, com o que a cena 3
+  refeita mostra e a biblioteca anotou: as contas douradas no coque, os óculos
+  vermelhos, o brinco e o colar de pérola. A pele bege-rosada é a dela na
+  imagem. O "brava" saiu, porque é expressão, e não aparência. A saia roxa da
+  cena 3 e os sapatos não estão em nenhuma descrição: a imagem anexada e a
+  folha de poses decidem]: senhora, com cabeça e corpo de blocos e rosto 2D
+  simples de desenho, no visual do Roblox; cabelo grisalho preso num coque
+  alto com contas douradas; pele bege-rosada, óculos vermelhos pequenos na
+  ponta do nariz, brinco e colar de pérola; blazer roxo e um megafone branco
+  na mão.
+- **Kauã** [história: zumbi há dois meses, lento, quieto e feliz assim, com
+  uma pomba que fez ninho na cabeça dele; o resto é minha escolha. A pele é a
+  dos alunos zumbis, e o "zumbi de desenho" vem do montador da biblioteca. A
+  folha é a dele zumbi, como ele passa quase o vídeo todo; como gente (o
+  relance de 3:39 e o fim), ele entra numa cena completa]: menino de uns 11
+  anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual
+  do Roblox; cabelo castanho liso, em corte de tigela com franja reta, e, no
+  alto da cabeça, um ninho redondo de gravetos com uma pomba cinza fofa, de
+  blocos, sentada nele; zumbi de desenho: pele verde-acinzentada clara
+  (#98BF8C), a mesma dos alunos zumbis, e olhos caídos de sono, fofo, sem
+  sangue e sem feridas; camiseta laranja larga e bermuda jeans; tênis azuis
+  com os cadarços desamarrados.
+
+### Folha 1. Professor Vitório: 4 poses de ação
+
+Salve como `imagens/folha-vitorio-poses.png`. Sem imagem anexada: é a primeira
+imagem dele, e as duas folhas seguintes anexam esta. Onde entra, na ordem do
+prompt: 1, as entradas dele, a passos largos (o aulão, a festa); 2, "Menina,
+isso é vandalismo!" e "Você! O moleque do bigode!" (4:30 a 6:35) e "vai pagar
+caro!" (12:55); 3, a alegria no cursinho lotado (7:20 a 12:55), o aulão grátis
+(12:55) e o discurso da festa (20:25); 4, a fuga do clímax.
+
+```
+Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: homem de uns 45 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo preto penteado para trás, duro e brilhando de gel; pele bege-rosada, rosto sem bigode e sem barba, dentes muito brancos e brilhantes; terno dourado brilhante, camisa branca e gravata vermelha; sapatos sociais pretos e brilhantes.
+
+1. Em cima, à esquerda: andando de lado, virado para a direita, a passos largos e de nariz empinado, ajeitando a gola do terno com as duas mãos, todo convencido.
+2. Em cima, à direita: furioso, inclinado para a frente, com o braço esticado apontando o dedo indicador, o rosto vermelho de raiva, as sobrancelhas em V e a boca aberta, gritando.
+3. Embaixo, à esquerda: discursando como um apresentador de TV, de frente, com os dois braços bem abertos para o alto e um sorriso enorme, mostrando todos os dentes.
+4. Embaixo, à direita: fugindo, correndo de lado, virado para a direita, com as pernas bem abertas no passo, os braços balançando e a gravata voando para trás, olhando para trás por cima do ombro, em pânico.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 2. Professor Vitório: expressões 1 a 4
+
+Salve como `imagens/folha-vitorio-expressoes-1.png`. Anexe a folha 1
+(`imagens/folha-vitorio-poses.png`). Onde entra, na ordem do prompt: 1, o
+outdoor (1:38), que a edição monta com este desenho, e as propagandas do
+cursinho; 2, "Menina, isso é vandalismo!", a veia saltando no "quase ninguém
+tira zero nesta cidade!" e a saída do carro (4:30 a 6:35); 3, "O bigode até
+que ficou bom. Mas eu não esqueço uma cara!" (4:30 a 6:35) e o sorriso no
+palco, na contagem (16:40); 4, o cursinho lotado: "Pagou, passou!" (7:20 a
+12:55).
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: homem de uns 45 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo preto penteado para trás, duro e brilhando de gel; pele bege-rosada, rosto sem bigode e sem barba, dentes muito brancos e brilhantes; terno dourado brilhante, camisa branca e gravata vermelha; sapatos sociais pretos e brilhantes. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: sorriso enorme de propaganda, mostrando todos os dentes, com os olhos bem abertos e animados, fazendo joinha com uma das mãos.
+2. Em cima, à direita: bravo e furioso, com o rosto vermelho de raiva, uma veia de raiva de desenho animado saltando na testa, as sobrancelhas em V, os dentes cerrados e os dois punhos fechados.
+3. Embaixo, à esquerda: desconfiado, olhando de lado, com os olhos bem apertados, uma sobrancelha baixa, um sorriso torto e malvado no canto da boca e dois dedos alisando o lábio de cima, onde não tem bigode.
+4. Embaixo, à direita: feliz e ganancioso, esfregando as duas mãos, com os olhos brilhando, um sorriso enorme e um brilho num dos dentes.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 3. Professor Vitório: expressões 5 a 8
+
+Salve como `imagens/folha-vitorio-expressoes-2.png`. Anexe a folha 1
+(`imagens/folha-vitorio-poses.png`). Onde entra, na ordem do prompt: 1, a
+armação na frente da diretora (14:05) e o desconto aos zumbis na festa
+(20:25); 2, "Isso não prova nada!"; 3, a risada do "E se não passar, paga mais
+uma semana!" (7:20 a 12:55) e quando ele escreve no palco, todo metido; 4,
+encurralado, na confissão.
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: homem de uns 45 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo preto penteado para trás, duro e brilhando de gel; pele bege-rosada, rosto sem bigode e sem barba, dentes muito brancos e brilhantes; terno dourado brilhante, camisa branca e gravata vermelha; sapatos sociais pretos e brilhantes. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: simpático de mentira, com as sobrancelhas levantadas de pena, a boca num biquinho preocupado e as mãos juntas na frente do peito.
+2. Em cima, à direita: nervoso, com um sorriso forçado e tremido, os olhos arregalados olhando para o lado, gotas de suor na testa e um dedo puxando a gola da camisa.
+3. Embaixo, à esquerda: rindo, todo metido, de queixo para cima e olhos fechados, com a boca bem aberta numa gargalhada e uma das mãos ajeitando a gravata.
+4. Embaixo, à direita: em pânico, encurralado, com os olhos enormes, a boca bem aberta num grito e as duas mãos para o alto.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 4. Seu Rimaldo: 4 poses de ação
+
+Salve como `imagens/folha-rimaldo-poses.png`. Sem imagem anexada: é a primeira
+imagem dele, e as duas folhas seguintes anexam esta. Onde entra, na ordem do
+prompt: 1, "Chegou atrasado de novo, menino?" (1:52); 2, toda vez que ele rima
+(1:55 e depois); 3, a conversa no portão, na sexta à noite (18:00); 4, quando
+ele abre o portão da festa para o Kromo (20:30) e depois para os zumbis.
+
+```
+Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: senhor alto e magro de uns 60 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo branco curto, aparecendo embaixo do boné; pele morena, sobrancelhas brancas e bigode branco grosso; boné de porteiro azul-marinho, liso, sem emblema, com a aba preta, camisa de uniforme cinza-clara de manga curta, calça azul-marinho, relógio de pulso e um molho de chaves preso no cinto; sapatos pretos.
+
+1. Em cima, à esquerda: de pé, de frente, batendo com o dedo no relógio de pulso, com uma sobrancelha levantada e cara de bronca de brincadeira.
+2. Em cima, à direita: declamando uma rima, de pé e de lado, com o dedo indicador para cima, a outra mão nas costas, o queixo erguido, os olhos fechados e um sorrisinho debaixo do bigode.
+3. Embaixo, à esquerda: sentado, visto de lado, como se estivesse num degrau (o degrau não aparece), com os cotovelos nos joelhos, as mãos juntas e o olhar para baixo, pensativo.
+4. Embaixo, à direita: andando de lado, virado para a direita, decidido, levantando o molho de chaves numa das mãos, com um sorriso de lado.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 5. Seu Rimaldo: expressões 1 a 4
+
+Salve como `imagens/folha-rimaldo-expressoes-1.png`. Anexe a folha 4
+(`imagens/folha-rimaldo-poses.png`). Onde entra, na ordem do prompt: 1, as
+rimas; 2, os atrasos do Kromo; 3, o mentor (18:00 a 19:30); 4, o segredo: ele
+foi o primeiro zumbi da cidade.
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: senhor alto e magro de uns 60 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo branco curto, aparecendo embaixo do boné; pele morena, sobrancelhas brancas e bigode branco grosso; boné de porteiro azul-marinho, liso, sem emblema, com a aba preta, camisa de uniforme cinza-clara de manga curta, calça azul-marinho, relógio de pulso e um molho de chaves preso no cinto; sapatos pretos. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: rimando todo contente, com uma sobrancelha levantada, um sorriso maroto debaixo do bigode e o dedo indicador para cima.
+2. Em cima, à direita: dando uma bronca de brincadeira, com as mãos na cintura, uma sobrancelha bem levantada, a outra baixa, e o bigode torto.
+3. Embaixo, à esquerda: sábio e calmo, com os olhos meio fechados e um sorriso gentil, alisando o bigode com uma das mãos.
+4. Embaixo, à direita: triste, lembrando do passado, com os olhos cheios de lágrimas olhando para baixo, as sobrancelhas tristes e o bigode caído.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 6. Seu Rimaldo: expressões 5 a 8
+
+Salve como `imagens/folha-rimaldo-expressoes-2.png`. Anexe a folha 4
+(`imagens/folha-rimaldo-poses.png`). Onde entra, na ordem do prompt: 1, "Zero
+é só onde a conta começa", a primeira fala dele sem rima; 2, as risadas; 3, o
+"bom dia" sem rima do epílogo; 4, o portão aberto para o Kromo, na festa
+(20:30).
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: senhor alto e magro de uns 60 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo branco curto, aparecendo embaixo do boné; pele morena, sobrancelhas brancas e bigode branco grosso; boné de porteiro azul-marinho, liso, sem emblema, com a aba preta, camisa de uniforme cinza-clara de manga curta, calça azul-marinho, relógio de pulso e um molho de chaves preso no cinto; sapatos pretos. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: sério, falando sem rimar pela primeira vez, com o olhar firme direto para a frente, as sobrancelhas retas, a boca reta e uma mão no peito.
+2. Em cima, à direita: rindo, com os olhos fechados, a boca bem aberta, o bigode levantado e as duas mãos na barriga.
+3. Embaixo, à esquerda: cumprimentando, alegre, com um sorriso largo e uma das mãos levantada, acenando.
+4. Embaixo, à direita: piscando um olho, com um sorriso maroto, segurando o molho de chaves perto do rosto.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 7. Duda: 4 poses de ação
+
+Salve como `imagens/folha-duda-poses.png`. Anexe a `imagens/cena-08.png`. Onde
+entra, na ordem do prompt: 1, a Duda chegando e indo embora (o corredor; a
+biblioteca lotada de zumbis, 7:20 a 12:55) e parada no pátio, apertando os
+cadernos contra o peito (12:00); 2, o ensaio no palco (7:20 a 12:55) e o show
+de talentos da festa, que ela apresenta; 3, quando ela vira a cara (3:09), a
+recusa do gabarito (4:30 a 6:35), "Eu avisei" (6:35), quando ela vira as
+costas na biblioteca (7:20 a 12:55) e a thumbnail; 4, a placa (3:03), o
+outdoor (4:30 a 6:35), o bilhete (7:20 a 12:55) e o palco do clímax.
+
+```
+Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo castanho-escuro preso num coque alto com um lápis amarelo espetado; pele bege-rosada e óculos redondos pretos; camisa azul-clara com gravatinha azul, uma caneta vermelha presa no bolso da camisa e saia azul-marinho. Ela é exatamente a menina de óculos da imagem anexada, que é gente, e não zumbi; o menino de capuz verde e o fundo não entram na folha.
+
+1. Em cima, à esquerda: andando depressa, de lado, virada para a direita, abraçando uma pilha de cadernos, cada um de uma cor, com cara séria e o nariz empinado.
+2. Em cima, à direita: de pé, de frente, apresentando, com um microfone perto da boca numa das mãos e, na outra, um cartãozinho liso, sem nada escrito, com as sobrancelhas tortas de nervoso, um sorriso tremido e os joelhos juntos.
+3. Embaixo, à esquerda: de braços cruzados, com a caneta vermelha numa das mãos, virando o rosto para o lado, de olhos fechados e nariz empinado.
+4. Embaixo, à direita: corrigindo um erro, concentrada, na ponta dos pés, com o braço esticado para cima e para a frente, riscando o ar com a caneta vermelha, os olhos apertados e a boca torta de concentração.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 8. Duda: expressões 1 a 4
+
+Salve como `imagens/folha-duda-expressoes-1.png`. Anexe a
+`imagens/cena-08.png`. Onde entra, na ordem do prompt: 1, a cara de quase toda
+cena dela: as aulas, o jornal da noite e as piadas do Kromo, de que ela não ri
+(2:55, com o grilo); 2, "Quem usar esse gabarito vai se arrepender" (4:30),
+"Você, não." e o caderno babado (7:20 a 12:55); 3, a freada do carro dourado
+(4:30 a 6:35), a Duda branca que nem papel e espiando do portão (12:00) e o
+"FUI EU!" (17:00); 4, "Eu sou péssima nisso", no ensaio, e a saída correndo
+pelo portão (12:00).
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo castanho-escuro preso num coque alto com um lápis amarelo espetado; pele bege-rosada e óculos redondos pretos; camisa azul-clara com gravatinha azul, uma caneta vermelha presa no bolso da camisa e saia azul-marinho. Se houver uma imagem anexada, ele é exatamente o personagem dela. Na imagem anexada, ela é a menina de óculos, que é gente, e não zumbi; o menino de capuz verde e o fundo não entram na folha.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: séria, sem achar a menor graça, com os olhos meio fechados, uma sobrancelha levantada e a boca reta.
+2. Em cima, à direita: brava, de braços cruzados, com as sobrancelhas franzidas e a boca pequena e apertada.
+3. Embaixo, à esquerda: surpresa, levando um susto, com os olhos enormes, a boca bem aberta, os óculos tortos na ponta do nariz e as duas mãos no rosto.
+4. Embaixo, à direita: triste, com os olhos cheios de lágrimas, as sobrancelhas tristes e a boca tremendo.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 9. Duda: expressões 5 a 8
+
+Salve como `imagens/folha-duda-expressoes-2.png`. Anexe a
+`imagens/cena-08.png`. Onde entra, na ordem do prompt: 1, o ensaio do show, no
+microfone (7:20 a 12:55); 2, o quase-riso da biblioteca (10:40), que serve
+também para os outros planos em que ela esconde a boca atrás do caderno; 3, a
+saída da biblioteca, lado a lado com o Kromo (10:40), e "Pra mim, é." (23:15);
+4, a primeira risada, no show (23:30).
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo castanho-escuro preso num coque alto com um lápis amarelo espetado; pele bege-rosada e óculos redondos pretos; camisa azul-clara com gravatinha azul, uma caneta vermelha presa no bolso da camisa e saia azul-marinho. Se houver uma imagem anexada, ele é exatamente o personagem dela. Na imagem anexada, ela é a menina de óculos, que é gente, e não zumbi; o menino de capuz verde e o fundo não entram na folha.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: nervosa, lendo um cartãozinho liso, sem nada escrito, numa das mãos, com um microfone perto da boca na outra, as sobrancelhas tortas de nervoso, um sorriso tremido e uma gota de suor na testa.
+2. Em cima, à direita: quase rindo, escondendo a boca atrás de um caderno azul, só com os olhos aparecendo, apertados de tanto segurar o riso, e as bochechas coradas.
+3. Embaixo, à esquerda: envergonhada, com as bochechas bem vermelhas, da cor da caneta dela, um sorriso tímido e o olhar para o lado.
+4. Embaixo, à direita: rindo escandalosamente, de olhos fechados, com a boca enorme aberta e uma mão na barriga.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 10. Diretora Socorro: 4 poses de ação
+
+Salve como `imagens/folha-diretora-poses.png`. Anexe a `imagens/cena-03.png`.
+Onde entra, na ordem do prompt: 1, o aviso da prova (3:25) e a contagem da
+assembleia (16:40); 2, "E como VOCÊ sabe que o gabarito estava numa mochila?"
+(14:55 a 16:40) e a suspensão; 3, as chegadas dela ao pátio e ao palco; 4, o
+"FUI EU!" (17:00) e a voz dela imitada na festa (20:50).
+
+```
+Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: senhora, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo grisalho preso num coque alto com contas douradas; pele bege-rosada, óculos vermelhos pequenos na ponta do nariz, brinco e colar de pérola; blazer roxo e um megafone branco na mão. Ela é exatamente a senhora da imagem anexada; o palco, o telão e o fundo não entram na folha.
+
+1. Em cima, à esquerda: gritando no megafone, inclinada para a frente, com a outra mão na cintura, as sobrancelhas em V e a boca bem aberta.
+2. Em cima, à direita: acusando, com o braço esticado e o dedo indicador apontado para a frente, os olhos apertados por cima dos óculos e o megafone debaixo do outro braço.
+3. Embaixo, à esquerda: andando depressa, de lado, virada para a direita, com passos firmes, o queixo erguido e o megafone na mão.
+4. Embaixo, à direita: levando um susto, com os dois pés fora do chão, os braços para o alto, o megafone numa das mãos, a boca bem aberta e os óculos tortos na ponta do nariz.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 11. Diretora Socorro: expressões 1 a 4
+
+Salve como `imagens/folha-diretora-expressoes-1.png`. Anexe a
+`imagens/cena-03.png`. Onde entra, na ordem do prompt: 1, o megafone (o
+gancho, o aviso da prova e a contagem); 2, "De quem?" (7:05) e a armação do
+Vitório (14:05); 3, os 112 zeros (7:05); 4, "Como 112 alunos erraram as mesmas
+questões?" (7:05).
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: senhora, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo grisalho preso num coque alto com contas douradas; pele bege-rosada, óculos vermelhos pequenos na ponta do nariz, brinco e colar de pérola; blazer roxo e um megafone branco na mão. Se houver uma imagem anexada, ele é exatamente o personagem dela. Na imagem anexada, ela é a senhora de blazer roxo; o palco, o telão e o fundo não entram na folha.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: brava, gritando no megafone, com a boca enorme, as sobrancelhas em V e a mão livre fechada.
+2. Em cima, à direita: desconfiada, olhando por cima dos óculos, com os olhos apertados, uma sobrancelha levantada e a boca torta.
+3. Embaixo, à esquerda: chocada, com os olhos arregalados, a boca aberta em O e a mão livre aberta no ar.
+4. Embaixo, à direita: sem entender nada, com uma sobrancelha lá em cima e a outra lá embaixo, a boca de lado e a mão livre coçando a cabeça.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 12. Diretora Socorro: expressões 5 a 8
+
+Salve como `imagens/folha-diretora-expressoes-2.png`. Anexe a
+`imagens/cena-03.png`. Onde entra, na ordem do prompt: 1, a assembleia marcada
+(13:55 a 14:55) e "a regra é a regra" (clímax); 2, a escola cheia de zumbis;
+3, quando o Kromo imita a voz dela (20:50); 4, quando ela cancela a suspensão
+e os zumbis voltam a ser gente (clímax).
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: senhora, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo grisalho preso num coque alto com contas douradas; pele bege-rosada, óculos vermelhos pequenos na ponta do nariz, brinco e colar de pérola; blazer roxo e um megafone branco na mão. Se houver uma imagem anexada, ele é exatamente o personagem dela. Na imagem anexada, ela é a senhora de blazer roxo; o palco, o telão e o fundo não entram na folha.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: séria e firme, de braços cruzados, com a boca reta, as sobrancelhas baixas e o megafone preso debaixo do braço.
+2. Em cima, à direita: cansada de tanta confusão, de olhos fechados, com a mão livre na testa e a boca torta, suspirando.
+3. Embaixo, à esquerda: ofendida, de nariz empinado, com as sobrancelhas lá em cima, a boca aberta de indignação e a mão livre no peito.
+4. Embaixo, à direita: satisfeita, com um sorriso discreto de orgulho, os olhos fechados, o queixo erguido e o megafone levantado, como quem comemora.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 13. Kauã: 4 poses de ação
+
+Salve como `imagens/folha-kaua-poses.png`. Sem imagem anexada: é a primeira
+imagem dele, e as duas folhas seguintes anexam esta. Se a pele dele não sair
+igual à dos alunos zumbis, anexe a `imagens/cena-02.png` e peça: "Refaça
+igual, com a pele verde-acinzentada dos alunos zumbis da imagem anexada". Onde
+entra, na ordem do prompt: 1, a chegada dele (3:36), a aula de zumbi a caminho
+da escola (7:20), a invasão mais lenta da história (14:55) e os tombos bem
+devagar (4:30 a 6:35 e 7:20), com a montagem girando o desenho pelos pés; 2,
+"O Kauã vigiava o corredor, ou seja, ninguém vigiava" (4:18) e esquecido no
+cursinho (15:30 a 20:10); 3, a pilha de envelopes que ele traz (20:10) e
+despeja no palco; 4, "ninguém passa pelo Kauã", no portão (22:00).
+
+```
+Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: menino de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo castanho liso, em corte de tigela com franja reta, e, no alto da cabeça, um ninho redondo de gravetos com uma pomba cinza fofa, de blocos, sentada nele; zumbi de desenho: pele verde-acinzentada clara (#98BF8C), a mesma dos alunos zumbis, e olhos caídos de sono, fofo, sem sangue e sem feridas; camiseta laranja larga e bermuda jeans; tênis azuis com os cadarços desamarrados. A pomba fica sentada no ninho, inteira, em todos os desenhos.
+
+1. Em cima, à esquerda: andando bem devagar, de lado, virado para a direita, com os dois braços esticados para a frente e um sorriso bobo e feliz.
+2. Em cima, à direita: dormindo em pé, de frente, com a cabeça caída para o lado, os olhos fechados, a boca aberta e os braços pendurados, enquanto a pomba, acordada, olha para a frente.
+3. Embaixo, à esquerda: de frente, carregando nos braços uma pilha alta de envelopes de papel pardo, lisos e sem nada escrito, que vai até o queixo, andando devagar, feliz.
+4. Embaixo, à direita: parado de frente, com os braços bem abertos para os lados, como uma barreira, e um sorriso bobo.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 14. Kauã: expressões 1 a 4
+
+Salve como `imagens/folha-kaua-expressoes-1.png`. Anexe a folha 13
+(`imagens/folha-kaua-poses.png`). Onde entra, na ordem do prompt: 1, quase
+toda cena dele, porque ele adora ser zumbi: "bem-vindo ao clube" (6:35) e o
+sonho com brócolis (7:20); 2, "Uuuh... isso... é... ouro." (3:45); 3, "Uh...
+uh... uh." (4:30 a 6:35); 4, a rede (3:39) e o corredor (4:18).
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: menino de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo castanho liso, em corte de tigela com franja reta, e, no alto da cabeça, um ninho redondo de gravetos com uma pomba cinza fofa, de blocos, sentada nele; zumbi de desenho: pele verde-acinzentada clara (#98BF8C), a mesma dos alunos zumbis, e olhos caídos de sono, fofo, sem sangue e sem feridas; camiseta laranja larga e bermuda jeans; tênis azuis com os cadarços desamarrados. Se houver uma imagem anexada, ele é exatamente o personagem dela. A pomba fica sentada no ninho, inteira, em todos os desenhos.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: feliz de ser zumbi, com um sorriso bobo e satisfeito, os olhos caídos meio fechados e as mãos na barriga.
+2. Em cima, à direita: de olhos arregalados, maravilhado, com os olhos bem abertos e brilhando, a boca aberta de espanto e as duas mãos esticadas para a frente.
+3. Embaixo, à esquerda: rindo devagar, de olhos fechados, com a boca aberta numa risada preguiçosa e uma mão na barriga.
+4. Embaixo, à direita: dormindo, com os olhos fechados, a cabeça caída para o lado, a boca aberta e um fiozinho de baba.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 15. Kauã: expressões 5 a 8
+
+Salve como `imagens/folha-kaua-expressoes-2.png`. Anexe a folha 13
+(`imagens/folha-kaua-poses.png`). Onde entra, na ordem do prompt: 1, "Uuuh...
+eu... tirei." (4:30 a 6:35) e a volta com a pilha de envelopes (20:10); 2,
+"Uuuh... ela... tá pichando?" (4:30 a 6:35) e esquecido no cursinho; 3, o Kauã
+abrindo a boca para falar (4:30) e a aula de zumbi: "uuuh" é sim (7:20); 4,
+"uuuuuh" é não (7:20).
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: menino de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo castanho liso, em corte de tigela com franja reta, e, no alto da cabeça, um ninho redondo de gravetos com uma pomba cinza fofa, de blocos, sentada nele; zumbi de desenho: pele verde-acinzentada clara (#98BF8C), a mesma dos alunos zumbis, e olhos caídos de sono, fofo, sem sangue e sem feridas; camiseta laranja larga e bermuda jeans; tênis azuis com os cadarços desamarrados. Se houver uma imagem anexada, ele é exatamente o personagem dela. A pomba fica sentada no ninho, inteira, em todos os desenhos.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: orgulhoso, de queixo para cima, com um sorriso bobo e satisfeito e uma das mãos levantada bem alto, como quem responde à chamada.
+2. Em cima, à direita: confuso, com o olhar perdido, os olhos sem foco, cada um olhando para um lado, e a boca entreaberta.
+3. Embaixo, à esquerda: concentrado, explicando como um professor, com o dedo indicador levantado, os olhos semicerrados e a boca aberta em O.
+4. Embaixo, à direita: sério, com a cara mais séria do mundo: as sobrancelhas retas, a boca reta e os olhos caídos bem abertos, olhando direto para a frente.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
