@@ -53,7 +53,8 @@ testes, feitas no OpenArt, que estão no estilo, com as cores reforçadas até a
 saturação do canal (0,42; elas tinham de 0,33 a 0,38). Ficaram de fora as que
 têm texto (a faixa da festa, o boletim, a prova), as de céu cinzento e cores
 apagadas (a quadra, a multidão, o zumbi do refeitório), a Duda (rosto de
-filme de animação), a diretora (sem o coque alto da história), a sala
+filme de animação), a diretora (sem o coque alto da história), o zumbi
+verde-vivo do teste de 20 s (a pele da história é verde-acinzentada), a sala
 escura e o meteoro. Quem monta: `ferramentas/referencia_cenarios.py`.
 
 ## O que pedir primeiro
