@@ -4,7 +4,7 @@ Este é o lugar único com tudo o que já foi definido no projeto. O `CLAUDE.md`
 manda toda sessão ler este arquivo antes de começar. Os detalhes ficam nos
 arquivos indicados em cada parte.
 
-Atualizado em 02/12/2026.
+Atualizado em 03/12/2026.
 
 ## Regras deste arquivo
 
@@ -83,11 +83,12 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 
 | Ferramenta | Para quê | O que foi decidido |
 |---|---|---|
-| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça por volta de 11/12. |
-| OpenArt | imagens e vídeo | Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 02/12/2026: 756 créditos (plano Starter). |
+| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça por volta de 11/12. A voz "Cicero", da biblioteca, foi adicionada à conta para o vídeo teste [minha escolha; provisória]. |
+| OpenArt | imagens e vídeo | Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 03/12/2026: 664 créditos (plano Starter), depois do vídeo teste. |
 | ChatGPT | avatar | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário]. |
 | Demucs | separar voz, música e efeitos | Endereço do modelo liberado na rede [usuário]. |
 | Python e ffmpeg | medições e montagem | Scripts em `ferramentas/` (como usar: `ferramentas/LEIAME.md`) [minha escolha]. |
+| OpenAI (API) | — | Sem créditos em 03/12/2026 [observado]: não dá para usar até o usuário pôr saldo. |
 
 ## 5. Ideias de vídeo
 
@@ -173,17 +174,22 @@ Detalhes em `producao/som.md`.
 - **Narração completa:** `roteiros/01-zero-vira-zumbi/roteiro.md`, escrita em 5
   partes. O usuário vê a parte 1 antes de eu escrever as outras. Como escrevo
   e confiro: `roteiros/01-zero-vira-zumbi/plano.md`. [minha escolha]
+- **Vídeo teste de 20 s** (o B', a pedido do usuário):
+  `producao/testes/2026-12-03-teste-20s/`, do "Ah, eu sou o Kromo" até "até a
+  merendeira". Voz, música e imagens provisórias. O que ele mostrou está no
+  LEIAME da pasta. [observado]
 
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
 | Aprovar o tom e o formato da narração do vídeo 01 (parte 1) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
-| Nome do canal | usuário | — |
+| Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
 | Voz do narrador: 3 opções na ElevenLabs (gasta créditos) | usuário escolhe | `producao/avatar.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
+| De onde vêm as imagens dos vídeos longos: uma imagem nova por corte no OpenArt custaria uns 5.750 créditos por vídeo | usuário | `producao/testes/2026-12-03-teste-20s/LEIAME.md` |
 | Versão zumbi e versão para thumbnail do avatar | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
 | Quando começar as séries, e com quais personagens | usuário | — |
 
@@ -212,3 +218,5 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   principal. Dois formatos, histórias soltas e séries, começando pelas soltas.
   No vídeo 01, a Duda é a crush do narrador, de leve.
 - 02/12/2026: história do vídeo 01 aprovada. O avatar se chama Kromo.
+- 03/12/2026: vídeo teste de 20 s (B') feito, com voz, música e imagens
+  provisórias. Ideias de nome do canal propostas, esperando o usuário.

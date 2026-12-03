@@ -12,6 +12,8 @@ usuário aprovar o tom e o formato. As outras partes vêm depois.
 - **Imagem:** o que aparece. A expressão ou a pose do Kromo vem entre
   parênteses, com o nome da peça do avatar.
 - **Som:** a música, as paradas da música (a voz continua) e os efeitos.
+  "Música para N s" quer dizer que a música some do fim da linha até N
+  segundos depois.
 - Cada linha é um corte: uma imagem nova. Às vezes a frase continua na linha
   seguinte, e o corte cai no meio dela.
 

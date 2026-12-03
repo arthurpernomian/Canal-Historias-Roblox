@@ -143,3 +143,30 @@ python3 -I ferramentas/roteiro_medir.py roteiros/PASTA/roteiro.md --onde "outdoo
   escrito; escreva por extenso) e falas com aspas sem par.
 
 Testes: `python3 -I -m pytest -q ferramentas/test_roteiro_medir.py`.
+
+## 8. Montar um vídeo de teste (B')
+
+O `montar_teste.py` monta um trecho do roteiro em vídeo, seguindo o
+`montagem.json` da pasta do teste (exemplo: `producao/testes/2026-12-03-teste-20s/`).
+O texto, a imagem de cada corte e o som vêm do roteiro; o `montagem.json` diz
+qual cenário, peça do Kromo, zoom e inserção vai em cada corte, e qual voz,
+legenda e música usar.
+
+```
+python3 -I ferramentas/montar_teste.py producao/testes/PASTA [--pecas PASTA_DAS_PECAS] [--previa]
+```
+
+- A narração vem da ElevenLabs com o tempo de cada letra (`/with-timestamps`).
+  O script confere se a voz leu exatamente o roteiro, encurta as pausas e
+  ajusta o ritmo para as palavras por minuto pedidas.
+- Um corte por linha do roteiro, um pouco antes da primeira palavra dela.
+- Legenda de uma palavra por vez; as palavras-chave ficam em vermelho.
+- "Música para N s" na coluna Som: a música some do fim da linha até N s
+  depois. Efeitos com som pronto: `chiado de alto-falante` (os outros aparecem
+  como aviso).
+- Volume final de −14 LUFS. No fim, o script mostra as medidas para comparar
+  com o C: palavras e cortes por minuto, música abaixo da voz e volume.
+- `--previa` salva só um quadro de cada corte em `PASTA/previa/`, em segundos.
+- Sem `--pecas`, as peças do Kromo são geradas com o `avatar_pecas.py`.
+
+Testes: `python3 -I -m pytest -q ferramentas/test_montagem.py`.

@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# vídeos de teste: a música é baixada pelo script; a prévia é só para conferir
+producao/testes/*/musica.mp3
+producao/testes/*/previa/

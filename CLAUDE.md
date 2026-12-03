@@ -94,6 +94,11 @@ O que atrai nesses canais: enredos que prendem e temas sempre chamativos.
   `producao/avatar/prompts-chatgpt.md`.
 - `producao/som.md`: o que já se sabe sobre música e efeitos sonoros e o que
   falta.
+- `producao/testes/`: os vídeos de teste (B'), um por pasta, com o
+  `montagem.json` e um LEIAME com as medidas e o que o teste mostrou. Quem
+  monta é o `ferramentas/montar_teste.py`.
+- `ideias/nomes-do-canal.md`: as ideias de nome do canal, esperando a escolha
+  do usuário.
 - `ferramentas/`: os scripts que fazem as medições do método. Como usar:
   `ferramentas/LEIAME.md`.
 

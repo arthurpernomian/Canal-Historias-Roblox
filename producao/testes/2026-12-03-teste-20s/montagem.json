@@ -1,0 +1,90 @@
+{
+  "roteiro": "roteiros/01-zero-vira-zumbi/roteiro.md",
+  "bloco": "1:55 · O narrador com defeito",
+  "linhas": 9,
+  "saida": "teste-20s.mp4",
+  "narracao": {
+    "audio": "narracao/narracao-bruta.mp3",
+    "alinhamento": "narracao/alinhamento.json",
+    "voz": "Cicero, da biblioteca da ElevenLabs (provisória); modelo eleven_multilingual_v2; velocidade 1,1",
+    "max_pausa": 0.12,
+    "ppm": 230
+  },
+  "legenda": {
+    "chaves": ["KROMO", "UM E MEIO", "NOME", "ALTO-FALANTE"],
+    "tamanho": 0.105,
+    "altura": 0.82
+  },
+  "voz_alto_falante": [6],
+  "musica": {
+    "arquivo": "musica.mp3",
+    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+    "credito": "\"Monkeys Spinning Monkeys\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)",
+    "comeco": 0,
+    "abaixo_da_voz_db": 15,
+    "passa_altas_hz": 180
+  },
+  "final": 1.2,
+  "planos": [
+    {
+      "fundo": "imagens/01-escola.jpg",
+      "zoom": [1.0, 1.05],
+      "centro": [0.4, 0.6],
+      "camadas": [
+        {"tipo": "peca", "peca": "pose-10-acenando", "x": 0.23, "base": 0.945, "altura": 0.8, "sombra": true},
+        {"tipo": "ranking", "x": 0.6, "y": 0.07, "largura": 0.36, "titulo": "RANKING DA SALA", "destaque": "KROMO",
+         "linhas": [["1º", "Bia", "9,8"], ["2º", "Theo", "9,5"], ["3º", "Lara", "9,1"], ["", "...", ""], ["30º", "KROMO", "1,5"]]}
+      ]
+    },
+    {
+      "fundo": "imagens/02-boletim.jpg",
+      "cartao": {"escala": 0.74, "y": 0.025},
+      "zoom": [1.0, 1.06],
+      "centro": [0.5, 0.45]
+    },
+    {
+      "fundo": "imagens/03-prova.jpg",
+      "zoom": [1.2, 1.27],
+      "centro": [0.552, 0.583]
+    },
+    {
+      "fundo": "imagens/04-roda.jpg",
+      "zoom": [1.0, 1.05],
+      "centro": [0.5, 0.42],
+      "camadas": [
+        {"tipo": "peca", "peca": "expressao-rindo", "x": 0.15, "base": 1.04, "altura": 0.62}
+      ]
+    },
+    {
+      "fundo": "imagens/05-zumbi-sozinho.jpg",
+      "camadas": [
+        {"tipo": "titulo", "texto": "NO DIA SEGUINTE", "y": 0.11, "tamanho": 0.085}
+      ]
+    },
+    {
+      "fundo": "imagens/06-sala-do-som.jpg",
+      "zoom": [1.0, 1.05],
+      "centro": [0.5, 0.45],
+      "camadas": [
+        {"tipo": "peca", "peca": "expressao-piscando", "x": 0.47, "base": 0.8, "altura": 0.56,
+         "tom": [0.78, 0.66, 0.55], "frente_abaixo_de": 0.694}
+      ]
+    },
+    {
+      "fundo": "imagens/07-corredor.jpg",
+      "zoom": [1.0, 1.07],
+      "centro": [0.8, 0.2]
+    },
+    {
+      "fundo": "imagens/08-portao.jpg",
+      "zoom": [1.0, 1.05],
+      "centro": [0.515, 0.3],
+      "camadas": [
+        {"tipo": "relogio", "cx": 0.5152, "cy": 0.1671, "raio": 0.0687, "hora": 9, "minuto": 0}
+      ]
+    },
+    {
+      "fundo": "imagens/09-merendeira.jpg"
+    }
+  ]
+}
