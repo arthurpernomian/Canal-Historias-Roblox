@@ -4,6 +4,10 @@ Pergunta do usuário em 03/12/2026, depois de receber os 15 prompts do gancho
 para o ChatGPT: "Você consegue gerar essas imagens por código?". É só um
 teste: nada daqui vai para um vídeo publicado.
 
+**Descartado pelo usuário em 03/12/2026.** Fica aqui só como registro, para
+nenhuma sessão propor o mesmo caminho de novo. O porquê está no fim, em "O que
+o usuário decidiu".
+
 ## Os caminhos que existem
 
 | Caminho | Como funciona | Situação em 03/12/2026 |
@@ -81,4 +85,17 @@ em `imagens/`.
 
 ## O que o usuário decidiu
 
-(esperando a resposta)
+**Descartado** [usuário, 03/12/2026]. O usuário viu o Kromo zumbi
+(`imagens/recusada-pelo-usuario.png`, a mesma imagem de
+`kromo-zumbi-corpo-inteiro.png`, do jeito que voltou pelo chat) e respondeu:
+"Se gerar imagens por código ficar assim como resultado final, esqueça e
+descarte a ideia".
+
+O resultado final ficaria perto daquele. Com mais trabalho no modelo, o Kromo
+melhoraria um pouco, mas continuaria duro e abaixo do ChatGPT [deduzido]. Por
+isso a ideia saiu inteira: nenhuma imagem do canal sai por código, nem os
+cenários [minha leitura do pedido].
+
+O que sobra: o usuário gera as imagens no ChatGPT, com os prompts de
+`roteiros/01-zero-vira-zumbi/imagens.md`, ou eu gero pela API da OpenAI, se o
+usuário puser saldo.

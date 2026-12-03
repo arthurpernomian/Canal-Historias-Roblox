@@ -127,7 +127,7 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 | Demucs | separar voz, música e efeitos | Endereço do modelo liberado na rede [usuário]. |
 | Python e ffmpeg | medições e montagem | Scripts em `ferramentas/` (como usar: `ferramentas/LEIAME.md`) [minha escolha]. |
 | OpenAI (API) | imagens, se tiver saldo | Sem créditos em 03/12/2026, conferido de novo no fim do dia [observado]: não dá para usar até o usuário pôr saldo, que é à parte da assinatura do ChatGPT. A conta tem os modelos de imagem `gpt-image-2` a `gpt-image-2.6`, o motor do ChatGPT [observado]: com saldo, um script gera as imagens com os prompts do cérebro, sem o usuário copiar e colar. Custo estimado por terceiros: de poucos centavos a uns 20 centavos de dólar por imagem [deduzido]. |
-| three.js (render 3D por código) | imagens, em teste | Teste de 03/12/2026, a pergunta do usuário "Você consegue gerar essas imagens por código?": o Kromo, o Kromo zumbi e a cena 1B feitos só com código, de graça, de 0,3 a 1,8 s por imagem. O cenário ficou no estilo (saturação 0,45, a do Custki); o Kromo ficou reconhecível, mas abaixo do ChatGPT [observado]. Detalhes em `producao/testes/2026-12-03-imagens-por-codigo/LEIAME.md`. |
+| three.js (render 3D por código) | imagens: **descartado** | O usuário viu o Kromo zumbi feito por código e descartou a ideia: "Se gerar imagens por código ficar assim como resultado final, esqueça e descarte a ideia" [usuário, 03/12/2026]. O resultado final ficaria perto daquele: com mais trabalho, o personagem melhoraria pouco e continuaria abaixo do ChatGPT [deduzido]. Vale também para os cenários, como o corredor da cena 1B: nenhuma imagem do canal sai por código [minha leitura do pedido]. Não propor de novo, a não ser que o usuário peça. O teste fica guardado só como registro: `producao/testes/2026-12-03-imagens-por-codigo/LEIAME.md`. |
 
 ## 5. Ideias de vídeo
 
@@ -280,8 +280,8 @@ Detalhes em `producao/som.md`.
 | Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos | usuário | `cerebro/biblioteca/estilo.md`, parte 1 |
-| Quem gera as imagens: o usuário no ChatGPT, com os prompts; eu pela API da OpenAI, depois de o usuário pôr saldo (uns US$ 5 dão para as 15 do gancho, pela estimativa); ou eu em 3D por código, de graça (o cenário ficou bom, o personagem ficou abaixo do ChatGPT). Proposta: a API para o gancho; os cenários vazios por código, para o vídeo inteiro | usuário | `producao/testes/2026-12-03-imagens-por-codigo/LEIAME.md` |
-| Gerar as imagens do gancho do vídeo 01, a começar pelas do começo novo (1A, 1B, a folha da aluna e 4B). A 1B já existe por código, em teste | usuário gera (ou eu, conforme a linha de cima) | `roteiros/01-zero-vira-zumbi/imagens.md` |
+| Quem gera as imagens: o usuário no ChatGPT, com os prompts, ou eu pela API da OpenAI, depois de o usuário pôr saldo (uns US$ 5 dão para as 15 do gancho, pela estimativa). Proposta: a API para o gancho. As imagens por código saíram da lista [usuário, 03/12/2026] | usuário | seção 4, linha da OpenAI |
+| Gerar as imagens do gancho do vídeo 01, a começar pelas do começo novo (1A, 1B, a folha da aluna e 4B) | usuário gera (ou eu, conforme a linha de cima) | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | Versão zumbi e versão para thumbnail do avatar (pedidos 6 e 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
 | As 14 expressões novas do Kromo, para os temas novos (pedidos A1 a A4) | usuário gera no ChatGPT | `cerebro/chatgpt/pedidos.md` |
 | Quando começar as séries, e com quais personagens | usuário | — |
@@ -339,3 +339,8 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   A API da OpenAI continua sem saldo. O teste de render 3D por código (o
   Kromo, o Kromo zumbi e a cena 1B) funcionou: o cenário ficou no estilo, o
   Kromo ficou abaixo do ChatGPT. Esperando o usuário escolher o caminho.
+- 03/12/2026: o usuário viu o Kromo zumbi feito por código e descartou as
+  imagens por código ("Se gerar imagens por código ficar assim como resultado
+  final, esqueça e descarte a ideia"), cenários incluídos. Continuam dois
+  caminhos: o usuário gera no ChatGPT, ou eu gero pela API da OpenAI, se ele
+  puser saldo.
