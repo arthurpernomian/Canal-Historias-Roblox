@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/r3d-deps/node_modules/three/build/three.module.js","three/addons/":"/r3d-deps/node_modules/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#000}</style></head><body>
+<script type="module">
+// Cena 1B do vídeo 01: o corredor da escola, vazio, de manhã, visto na altura
+// dos olhos de uma criança, com o ponto de fuga no meio. Unidade: metro.
+// ?kromo=1 põe o Kromo no corredor (para ver um plano com personagem).
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { criarRender, mat, malha, rng } from './lib/comum.js';
+import { criarKromo } from './lib/kromo.js';
+
+const q = new URLSearchParams(location.search);
+const W = 1920, H = 1080;
+const { scene, render } = criarRender({ W, H, escala: 2, ao: { raio: 0.35, forca: 1.1 }, ambiente: 0.35, exposicao: 1.0 });
+const sorte = rng(3);
+
+const LARG = 4.4, ALT = 3.2, FIM = -32, INI = 4;
+const meio = (a, b) => (a + b) / 2;
+function bloco(w, h, d, cor, x, y, z, o = {}) {
+  const geo = o.raio ? new RoundedBoxGeometry(w, h, d, 2, o.raio) : new THREE.BoxGeometry(w, h, d);
+  const m = malha(geo, o.material || mat(cor, o.rug ?? 0.6, o.extra || {}), o.sombra ?? true);
+  m.position.set(x, y, z); scene.add(m); return m;
+}
+
+// ---------- piso de lajotas brilhando (reflexo de verdade, embaixo das lajotas) ----------
+const espelho = new Reflector(new THREE.PlaneGeometry(LARG, INI - FIM), { textureWidth: W, textureHeight: H, color: 0x8a8a8a, clipBias: 0.003, multisample: 4 });
+espelho.rotation.x = -Math.PI / 2; espelho.position.set(0, -0.002, meio(INI, FIM)); scene.add(espelho);
+const lajotas = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+    x.fillStyle = (i + j) % 2 ? '#F7EDD6' : '#F4D9A6'; x.fillRect(i * 256, j * 256, 256, 256);
+  }
+  x.strokeStyle = 'rgba(150,120,80,0.35)'; x.lineWidth = 6;
+  for (let k = 0; k <= 512; k += 256) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k, 512); x.stroke(); x.beginPath(); x.moveTo(0, k); x.lineTo(512, k); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(LARG / 1.2, (INI - FIM) / 1.2); t.anisotropy = 16; return t;
+})();
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(LARG, INI - FIM), new THREE.MeshStandardMaterial({ map: lajotas, roughness: 0.3, transparent: true, opacity: 0.84 }));
+piso.rotation.x = -Math.PI / 2; piso.position.set(0, 0.001, meio(INI, FIM)); piso.receiveShadow = true; scene.add(piso);
+
+// ---------- paredes, teto e a faixa verde-limão ----------
+const parede = mat('#FFF1D6', 0.85);
+for (const s of [-1, 1]) {
+  bloco(0.2, ALT, INI - FIM, null, s * (LARG / 2 + 0.1), ALT / 2, meio(INI, FIM), { material: parede });
+  bloco(0.04, 0.16, INI - FIM, '#A5D22B', s * (LARG / 2 - 0.02), 2.28, meio(INI, FIM), { rug: 0.5 });
+  bloco(0.05, 0.12, INI - FIM, '#E9DCC0', s * (LARG / 2 - 0.025), 0.06, meio(INI, FIM), { rug: 0.7 });
+}
+bloco(LARG + 0.4, 0.2, INI - FIM, '#F8F7F2', 0, ALT + 0.1, meio(INI, FIM), { rug: 0.9 });
+for (let z = 1.5; z > FIM + 2; z -= 3.2) { // luzes do teto
+  const luz = bloco(1.3, 0.05, 0.6, '#FFFFFF', 0, ALT - 0.03, z, { material: new THREE.MeshStandardMaterial({ color: '#FFFFFF', emissive: '#FFF6E5', emissiveIntensity: 2.2 }), sombra: false });
+  const p = new THREE.PointLight('#FFF1DC', 4.5, 0, 2); p.position.set(0, ALT - 0.25, z); scene.add(p);
+}
+
+// ---------- o fim do corredor: uma janela grande com o céu da manhã ----------
+const JW = 3.0, JH = 2.1, JY = 0.75;
+bloco(LARG, JY, 0.2, null, 0, JY / 2, FIM, { material: parede });
+bloco(LARG, ALT - JY - JH, 0.2, null, 0, JY + JH + (ALT - JY - JH) / 2, FIM, { material: parede });
+for (const s of [-1, 1]) bloco((LARG - JW) / 2, JH, 0.2, null, s * (JW / 2 + (LARG - JW) / 4), JY + JH / 2, FIM, { material: parede });
+const moldura = mat('#FFFFFF', 0.4);
+for (const [w, h, x, y] of [[JW, 0.08, 0, JY], [JW, 0.08, 0, JY + JH], [0.08, JH, -JW / 2, JY + JH / 2], [0.08, JH, JW / 2, JY + JH / 2], [0.06, JH, 0, JY + JH / 2], [JW, 0.05, 0, JY + JH * 0.55]])
+  bloco(w, h, 0.14, null, x, y, FIM + 0.05, { material: moldura });
+const ceu = (() => {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 720; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 720); g.addColorStop(0, '#69BDF7'); g.addColorStop(0.75, '#CDEBFF'); g.addColorStop(1, '#E9F7FF');
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 720);
+  x.fillStyle = '#FFFFFF';
+  for (const [cx, cy, s] of [[230, 190, 1], [700, 130, 1.3], [880, 300, 0.8]]) {
+    for (const [dx, dy, w, h] of [[-60, 0, 120, 60], [0, -30, 130, 90], [70, 5, 110, 55]]) { x.beginPath(); x.roundRect(cx + dx * s - w * s / 2, cy + dy * s - h * s / 2, w * s, h * s, 20 * s); x.fill(); }
+  }
+  x.fillStyle = '#7CCB4E'; x.fillRect(0, 610, 1024, 110);
+  x.fillStyle = '#4E9E35';
+  for (const tx of [90, 260, 470, 650, 840, 980]) { x.beginPath(); x.roundRect(tx - 55, 520, 110, 110, 18); x.fill(); x.fillStyle = '#8A5A2B'; x.fillRect(tx - 10, 620, 20, 40); x.fillStyle = '#4E9E35'; }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const fundoCeu = new THREE.Mesh(new THREE.PlaneGeometry(9, 6.3), new THREE.MeshBasicMaterial({ map: ceu, color: new THREE.Color(1.25, 1.25, 1.25) }));
+fundoCeu.position.set(0, 1.9, FIM - 3); scene.add(fundoCeu);
+
+// o sol da manhã entra pela janela
+const sol = new THREE.DirectionalLight('#FFE7BF', 3.2);
+sol.position.set(-2.5, 9, FIM - 14); sol.target.position.set(0.6, 0, FIM + 9); scene.add(sol, sol.target);
+sol.castShadow = true; sol.shadow.mapSize.set(4096, 4096);
+Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 60 });
+sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.02;
+scene.add(new THREE.HemisphereLight('#E3F1FF', '#F5DDB4', 1.15));
+
+// ---------- armários, portas e quadros de aviso, dos dois lados ----------
+const CORES_ARMARIO = { azul: '#3E86E0', amarelo: '#F8C537', vermelho: '#E8503F', laranja: '#F59A2C' };
+function armarios(s, z0, n, cor) {
+  const x = s * (LARG / 2 - 0.22), corpo = mat(cor, 0.42), escuro = mat('#2B3340', 0.6), puxador = mat('#D9DDE2', 0.3, { metalness: 0.3 });
+  bloco(0.44, 0.1, n * 0.46, '#4A4F58', x, 0.05, z0 - n * 0.23, { rug: 0.7 });
+  for (let i = 0; i < n; i++) {
+    const z = z0 - 0.23 - i * 0.46;
+    bloco(0.42, 1.86, 0.44, null, x, 0.1 + 0.93, z, { material: corpo, raio: 0.025 });
+    for (let v = 0; v < 3; v++) bloco(0.012, 0.025, 0.26, null, x - s * 0.212, 1.62 + v * 0.06, z, { material: escuro, sombra: false });
+    bloco(0.03, 0.14, 0.04, null, x - s * 0.22, 1.02, z + 0.14, { material: puxador, sombra: false });
+  }
+  return z0 - n * 0.46;
+}
+function porta(s, z0, cor) {
+  const x = s * (LARG / 2 - 0.03), zc = z0 - 0.75;
+  bloco(0.06, 2.5, 1.36, '#F7F3EA', x, 1.25, zc, { rug: 0.5 });
+  bloco(0.06, 2.32, 1.12, cor, x - s * 0.02, 1.16, zc, { rug: 0.45 });
+  bloco(0.02, 0.62, 0.42, '#BFE6FF', x - s * 0.05, 1.62, zc + 0.2, { material: new THREE.MeshStandardMaterial({ color: '#BFE6FF', emissive: '#9FD8FF', emissiveIntensity: 0.35, roughness: 0.1 }) });
+  bloco(0.06, 0.05, 0.18, '#D9DDE2', x - s * 0.07, 1.05, zc - 0.38, { rug: 0.3, extra: { metalness: 0.3 } });
+  return z0 - 1.5;
+}
+function quadro(s, z0) {
+  const x = s * (LARG / 2 - 0.02), zc = z0 - 0.95;
+  bloco(0.05, 1.1, 1.7, '#9A6232', x, 1.55, zc, { rug: 0.7 });
+  bloco(0.05, 0.98, 1.58, '#CF9A5F', x - s * 0.01, 1.55, zc, { rug: 0.95 });
+  const papeis = ['#FF9FC2', '#FFE36B', '#8FD3FF', '#B9F07A', '#FFFFFF', '#FFB86B', '#D7B6FF'];
+  for (let i = 0; i < 9; i++) {
+    const p = bloco(0.008, 0.26 + sorte() * 0.12, 0.22 + sorte() * 0.1, papeis[i % papeis.length], x - s * 0.04, 1.2 + (i % 3) * 0.32 + sorte() * 0.05, zc - 0.62 + Math.floor(i / 3) * 0.52 + sorte() * 0.06, { rug: 0.8, sombra: false });
+    p.rotation.x = (sorte() - 0.5) * 0.25;
+    bloco(0.03, 0.03, 0.03, sorte() > 0.5 ? '#E8503F' : '#3E86E0', x - s * 0.05, p.position.y + 0.12, p.position.z, { rug: 0.3, sombra: false });
+  }
+  return z0 - 1.9;
+}
+// a sequência de cada lado (de perto para longe)
+const lados = {
+  [-1]: [['a', 6, 'azul'], ['p', 'laranja'], ['a', 5, 'amarelo'], ['q'], ['a', 6, 'vermelho'], ['p', 'azul'], ['a', 7, 'amarelo'], ['q'], ['a', 6, 'azul'], ['p', 'vermelho'], ['a', 6, 'vermelho'], ['a', 6, 'amarelo']],
+  [1]: [['a', 4, 'vermelho'], ['q'], ['a', 6, 'amarelo'], ['p', 'azul'], ['a', 6, 'azul'], ['q'], ['a', 5, 'vermelho'], ['p', 'laranja'], ['a', 7, 'amarelo'], ['a', 5, 'azul'], ['p', 'vermelho'], ['a', 6, 'amarelo']],
+};
+for (const s of [-1, 1]) {
+  let z = INI - 1.5;
+  for (const [tipo, a, b] of lados[s]) {
+    if (z < FIM + 1.6) break;
+    if (tipo === 'a') z = armarios(s, z, a, CORES_ARMARIO[b]);
+    else if (tipo === 'p') z = porta(s, z, CORES_ARMARIO[a]);
+    else z = quadro(s, z);
+    z -= 0.05;
+  }
+}
+
+if (q.get('kromo') === '1') {
+  const k = criarKromo({ pose: { cabeca: [0.05, -0.15, 0], bracoE: [0, 0, 0.35], bracoD: [-0.25, 0, -0.12] } });
+  k.scale.setScalar(0.19); k.position.set(-0.25, 0, -0.9); k.rotation.y = 0.3; scene.add(k);
+  // sombra de contato embaixo dos pés (as luzes do teto não fazem sombra)
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 128, 10, 128, 128, 128); g.addColorStop(0, 'rgba(40,25,10,0.55)'); g.addColorStop(1, 'rgba(40,25,10,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c);
+  const sombra = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.75), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+  sombra.rotation.x = -Math.PI / 2; sombra.position.set(-0.25, 0.004, -0.85); scene.add(sombra);
+}
+
+const cam = new THREE.PerspectiveCamera(50, W / H, 0.05, 120);
+cam.position.set(0, 1.2, 3.2); cam.lookAt(0, 1.2, -30);
+render(cam);
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/r3d-deps/node_modules/three/build/three.module.js","three/addons/":"/r3d-deps/node_modules/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:transparent}</style></head><body>
+<script type="module">
+// O Kromo zumbi de corpo inteiro (pedido 6a do ChatGPT), feito por código:
+// três quartos, andando devagar, braços esticados para a frente, fundo transparente.
+import * as THREE from 'three';
+import { criarRender } from './lib/comum.js';
+import { criarKromo } from './lib/kromo.js';
+const W = 1024, H = 1536;
+const { scene, render } = criarRender({ W, H, escala: 2, alpha: true, ambiente: 0.3 });
+scene.add(new THREE.HemisphereLight('#FFFFFF', '#A0A0A0', 0.7));
+const sol = new THREE.DirectionalLight('#FFF6EA', 3.0); sol.position.set(-6, 16, 11); scene.add(sol);
+const preenche = new THREE.DirectionalLight('#EAF2FF', 0.8); preenche.position.set(10, 5, 8); scene.add(preenche);
+const contra = new THREE.DirectionalLight('#FFFFFF', 1.2); contra.position.set(2, 9, -12); scene.add(contra);
+const k = criarKromo({ zumbi: true, pose: {
+  corpo: [0.06, 0, 0], cabeca: [0.1, 0.1, 0.12],
+  bracoE: [-1.45, 0.0, 0.12], bracoD: [-1.38, 0.0, -0.12],
+  pernaE: [0.14, 0, 0], pernaD: [-0.12, 0, 0] } });
+k.rotation.y = 0.42; k.position.x = -0.2; scene.add(k);
+const cam = new THREE.PerspectiveCamera(20, W / H, 1, 200);
+cam.position.set(0, 4.3, 36); cam.lookAt(0, 4.0, 0.8);
+render(cam);
+</script></body></html>
