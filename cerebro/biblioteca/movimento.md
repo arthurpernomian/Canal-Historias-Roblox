@@ -113,6 +113,13 @@ para todos os planos:
 - Todo plano sem `"zoom"` próprio desliza: aproxima 2% por segundo e anda
   0,6% da largura por segundo para o lado, trocando de lado a cada plano
   (medianas do Custki: de 1,6% a 2,2% e 0,6%).
+- **O pan é medido na tela**, como nas referências: num corte de perto, a
+  câmera anda menos na imagem (o `deriva_pan` dividido pelo zoom do meio do
+  corte), para andar o mesmo 0,6% da largura da tela. Antes de 03/12/2026, ela
+  andava o mesmo tanto na imagem, e um corte com zoom 1,5 parecia deslizar 1,5
+  vez mais rápido: o primeiro minuto do vídeo 01, com vários cortes de perto,
+  mediu 0,84% por segundo. [medido; consertado quando o usuário escolheu a
+  versão com mais cortes]
 - `zoom_base` 1,06: a imagem começa 6% mais perto, para sobrar imagem para o
   pan andar.
 - **Soco em todo corte:** o plano começa 2,5% mais aberto e fecha em 0,2 s,
@@ -143,7 +150,14 @@ do Custki, por plano:
 teste (0,27), use `"cor": {"saturacao": 1.6}`; nos prompts novos, peça "cores
 vivas e saturadas".
 
-**Cortes:** um plano por frase ou meia frase, de 25 a 34 por minuto.
+**Cortes:** um plano por frase ou meia frase, de 25 a 34 por minuto. Uma
+linha do roteiro que passa de 4 s numa imagem só vira dois cortes, numa
+palavra do meio da frase (o `"divide"`, parte 5), com outro enquadramento da
+mesma imagem ou outra expressão do Kromo. No primeiro minuto do vídeo 01, com
+a voz E, isso levou de 20 para 26 cortes por minuto, e o plano mediano, de 3,1
+para 2,4 s (o Custki tem 2,3). O usuário escolheu essa versão ("Fica a versão
+com mais cortes", 03/12/2026). [usuário escolheu a versão; as 4 s são a minha
+leitura da regra]
 
 ## 4. As curvas: qual usar em quê
 
@@ -184,6 +198,10 @@ Todos aparecem no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
   `"zumbi"`, `"espelhar"`, `"sombra"`.
 - Câmera: `"camera"` (soco, deriva, zoom_base), `"zoom"`, `"curva_zoom"`,
   `"centro"`, `"centro_fim"`, `"tremor"`.
+- Cortes: `"divide": {"em": "palavra", "antes": {...}, "depois": {...}}` corta
+  uma linha em dois cortes, na palavra, sem mexer no som; cada metade pode ter
+  outro fundo, zoom, centro e outras camadas (o rebobinar e o tremor ficam só
+  no primeiro corte). Usado no primeiro minuto do vídeo 01.
 - Inserções: `tela` (telão com número ou gabarito), `carimbo`, `xis`, `nota`
   (zero vermelho escrito à mão), `relogio`, `titulo`, `ranking`, efeito
   `lembranca`, `rebobinar`, `clarao` (o clarão do relâmpago).

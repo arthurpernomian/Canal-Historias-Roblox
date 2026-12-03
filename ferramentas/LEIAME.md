@@ -266,7 +266,9 @@ movimento faz, com o nome dele no json, está em `cerebro/biblioteca/movimento.m
   a receita da câmera (`cerebro/biblioteca/movimento.md`, parte 3). Os cortes sem
   `zoom` próprio deslizam devagar; `soco` é o tranco de zoom no começo do
   corte (cada corte pode ter o seu `"soco"`; 0 desliga). O zoom nunca fica
-  abaixo de 1.
+  abaixo de 1. O `deriva_pan` é medido na tela: num corte com zoom, a câmera
+  anda menos na imagem (dividido pelo zoom do meio do corte), para andar o
+  mesmo tanto na tela (desde 03/12/2026).
 - `"cor": {"saturacao": 1.6}`: deixa o cenário mais vivo (cada corte pode ter
   a sua `"saturacao"`). Use quando a imagem medir menos de 0,40 de saturação
   (`medir_cores.py PASTA_DE_IMAGENS`); a nota de cada cenário na biblioteca

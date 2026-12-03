@@ -175,8 +175,8 @@ def test_camera_com_soco_no_corte_e_deriva():
     assert camera_no_instante(pl, cam, 0.2, 2.0, 0)[0] == pytest.approx(1.06)
     assert camera_no_instante(pl, cam, 2.0, 2.0, 0)[0] == pytest.approx(1.15)
     z, cx, _ = camera_no_instante({}, cam, 2.0, 2.0, 0)          # sem zoom no plano: a deriva
-    assert z == pytest.approx(1.014 * 1.022) and cx == pytest.approx(0.5 + 0.028)  # com a folga do soco
-    assert camera_no_instante({}, cam, 2.0, 2.0, 1)[1] == pytest.approx(0.5 - 0.028)
+    assert z == pytest.approx(1.014 * 1.022) and cx == pytest.approx(0.5 + 0.028 / 1.007)  # com a folga do soco
+    assert camera_no_instante({}, cam, 2.0, 2.0, 1)[1] == pytest.approx(0.5 - 0.028 / 1.007)
     z = camera_no_instante({}, dict(cam, zoom_base=1.06), 2.0, 2.0, 0)[0]  # a deriva parte do zoom_base
     assert z == pytest.approx(1.06 * 1.014)
     assert camera_no_instante({'zoom': [1.0, 1.1]}, {}, 0.0, 2.0, 0)[0] == 1.0   # sem "camera": como antes
@@ -191,6 +191,25 @@ def test_camera_com_soco_no_corte_e_deriva():
     z, cx, cy = camera_no_instante({'zoom': [1, 1.2], 'centro': [0.4, 0.5], 'centro_fim': [0.6, 0.5],
                                     'curva_zoom': 'linear'}, {}, 1.0, 2.0, 0)
     assert z == pytest.approx(1.1) and cx == pytest.approx(0.5)
+
+
+def test_o_pan_anda_o_mesmo_tanto_na_tela_em_qualquer_zoom():
+    """A deriva do pan é medida na tela, como nas referências: com zoom 2, a tela mostra metade da
+    imagem, então a câmera anda metade na imagem para andar o mesmo 0,6% na tela. Antes, ela
+    andava o mesmo tanto na imagem, e os planos de perto pareciam deslizar mais rápido."""
+    cam = {'deriva_pan': 0.006}
+    def na_tela(pl, indice=0):
+        z, cx, _ = camera_no_instante(pl, cam, 2.0, 2.0, indice)
+        return (cx - pl.get('centro', (0.5, 0.5))[0]) * z
+    assert na_tela({'zoom': [1.0, 1.0]}) == pytest.approx(0.012)
+    assert na_tela({'zoom': [2.0, 2.0]}) == pytest.approx(0.012)
+    assert na_tela({'zoom': [1.6, 1.6], 'centro': [0.69, 0.4]}, indice=1) == pytest.approx(-0.012)
+    # com o zoom mudando no plano, a conta usa o zoom do meio do plano
+    _, cx, _ = camera_no_instante({'zoom': [1.0, 1.4], 'curva_zoom': 'linear'}, cam, 2.0, 2.0, 0)
+    assert cx == pytest.approx(0.5 + 0.012 / 1.2)
+    # sem zoom no plano: a deriva do zoom_base, como na receita
+    _, cx, _ = camera_no_instante({}, dict(cam, zoom_base=1.06, deriva_zoom=0.02), 2.0, 2.0, 0)
+    assert cx == pytest.approx(0.5 + 0.012 / (1.06 * 1.02))
 
 
 def test_distancia_entre_poses_em_pixels():

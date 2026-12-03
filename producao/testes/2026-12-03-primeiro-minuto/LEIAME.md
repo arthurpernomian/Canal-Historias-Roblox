@@ -5,15 +5,16 @@ O usuário pediu "Crie o primeiro minuto de vídeo para eu ver" e escolheu a voz
 primeiras linhas do bloco seguinte, até a primeira piada sobre a cidade. É só
 um teste: nunca publicar.
 
-- **Vídeos:** duas versões, para comparar (pedido do usuário em 03/12/2026:
-  "Gere desse jeito para eu avaliar e comparar as duas versões"). As duas
-  têm 62,5 s, 1920×1080 e 30 quadros por segundo, com a mesma voz, a mesma
-  música e as mesmas imagens; só muda o número de cortes.
-  - `primeiro-minuto.mp4`: a versão de antes, com um corte por linha do
-    roteiro (21 cortes, 20 por minuto).
-  - `primeiro-minuto-cortes.mp4`: as 6 linhas que passavam de 4 s numa
-    imagem só viram dois cortes cada (27 cortes, 26 por minuto). Detalhes
-    em "A versão com mais cortes", abaixo.
+- **Vídeo:** `primeiro-minuto.mp4` (62,5 s, 1920×1080, 30 quadros por
+  segundo), a versão com mais cortes: as 6 linhas que passavam de 4 s numa
+  imagem só viram dois cortes cada (27 cortes, 26 por minuto). O usuário pediu
+  as duas versões para comparar ("Gere desse jeito para eu avaliar e comparar
+  as duas versões") e escolheu esta: "Fica a versão com mais cortes"
+  (03/12/2026). Detalhes em "A versão com mais cortes", abaixo.
+- **A versão de antes** fica guardada, só como registro, do jeito que o
+  usuário viu: `primeiro-minuto-um-corte-por-linha.mp4`, com um corte por
+  linha do roteiro (21 cortes, 20 por minuto). A voz, a música e as imagens
+  são as mesmas.
 - **Trecho:** as 17 linhas do bloco "0:00 · Gancho do futuro" e as 4 primeiras
   do bloco "0:35 · O mundo em piadas" (`roteiros/01-zero-vira-zumbi/roteiro.md`),
   de "Nesta cidade, quem tira zero vira zumbi" até "As mães vão buscar os
@@ -27,29 +28,31 @@ um teste: nunca publicar.
   incompetech.com, licença CC BY 4.0). A da cidade continua depois do
   rebobinar.
 - **Câmera:** a receita aprovada em 03/12/2026 ("Dá ritmo"): aproxima 2% e anda
-  0,6% da largura por segundo, com um soco de 2,5% em todo corte.
+  0,6% da largura por segundo, com um soco de 2,5% em todo corte. Desde a
+  escolha desta versão, o pan anda os mesmos 0,6% da tela em qualquer zoom
+  (abaixo).
 
 ## O que tem nesta pasta
 
-- `montagem.json`: o plano da montagem, corte por corte. Os dois blocos do
+- `montagem.json`: o plano da montagem, linha por linha. Os dois blocos do
   roteiro entram pelo `"trechos"`, e as duas gravações, pelas listas `"audio"`
   e `"alinhamento"` do `"narracao"`. O `"silenciar"` tira os sons fora do
-  texto (abaixo).
-- `montagem-cortes.json`: a mesma montagem, com o `"divide"` nas linhas 6, 7,
-  11, 12, 14 e 17. Cada `"divide"` tem uma nota (`"o_que"`) dizendo o que
-  aparece em cada metade.
+  texto, e o `"divide"` corta em dois as linhas 6, 7, 11, 12, 14 e 17, com uma
+  nota (`"o_que"`) dizendo o que aparece em cada metade (abaixo).
+- `montagem-um-corte-por-linha.json`: a versão de antes, sem o `"divide"`.
 - `narracao-mundo/`: a gravação das 4 linhas novas (`pedido.json`,
   `narracao-bruta.mp3` e `alinhamento.json`).
 - `medidas/`: a voz do minuto medida com o `medir_voz.py`, inteira
   (`voz-do-minuto.txt`) e só a parte nova (`voz-trecho-novo.txt`), com o tempo
   de cada palavra (`voz-do-minuto.json`).
-- `cores.txt` e `movimento/`: as medidas do vídeo de antes, feitas com o
-  `medir_cores.py` e o `medir_movimento.py`; `cores-cortes.txt` e
-  `movimento-cortes/`, as da versão com mais cortes.
+- `cores.txt` e `movimento/`: as medidas do vídeo, feitas com o
+  `medir_cores.py` e o `medir_movimento.py`; `cores-um-corte-por-linha.txt` e
+  `movimento-um-corte-por-linha/`, as da versão de antes.
 - Para montar de novo:
-  `python3 -I ferramentas/montar_teste.py producao/testes/2026-12-03-primeiro-minuto`
-  e, para a versão com mais cortes, o mesmo comando com
-  `--json montagem-cortes.json`.
+  `python3 -I ferramentas/montar_teste.py producao/testes/2026-12-03-primeiro-minuto`.
+  A versão de antes sai com o mesmo comando e `--json
+  montagem-um-corte-por-linha.json`, mas com o pan de agora, um pouco
+  diferente do vídeo guardado.
   As imagens vêm de `roteiros/01-zero-vira-zumbi/imagens/` e as peças do
   Kromo, de `producao/avatar/oficial/`; as músicas são baixadas sozinhas e
   não ficam no repositório.
@@ -117,9 +120,10 @@ Retire" (03/12/2026).
 
 A proposta era esta: "essas 6 linhas viram dois cortes cada, meia frase em
 cada um, com outro enquadramento da mesma imagem ou outra expressão do Kromo".
-O usuário pediu: "Gere desse jeito". Todas as imagens já estavam no vídeo.
-Onde cortar cada linha e o que vai em cada metade é escolha minha. [minha
-escolha]
+O usuário pediu: "Gere desse jeito" e, depois de comparar, escolheu esta
+versão ("Fica a versão com mais cortes", 03/12/2026). Todas as imagens já
+estavam no vídeo. Onde cortar cada linha e o que vai em cada metade é escolha
+minha. [usuário escolheu a versão; os cortes são minha escolha]
 
 | Linha | 1º corte | 2º corte (começa em) |
 |---|---|---|
@@ -140,21 +144,30 @@ escolha]
   [observado nos quadros]
 - **Os enquadramentos de perto** usam zoom de 1,5 a 1,9 nas imagens do
   ChatGPT, que têm 1672 pixels de largura. A imagem fica um pouco mais suave
-  que no plano aberto. Vale o usuário olhar se incomoda. [observado]
-- **O pan anda um pouco mais rápido nos cortes de perto:** a deriva do pan é
-  medida na largura da imagem, e não na do quadro; com zoom de 1,5, o mesmo
-  andar parece 1,5 vez mais rápido. A mediana subiu de 0,74% para 0,84% da
-  largura por segundo; a do Custki é de 0,61%. A diferença é pequena (num
-  corte de 2,5 s, a câmera anda 2% da largura). Se o usuário quiser, a
-  câmera passa a andar o mesmo tanto em qualquer zoom (uma linha no
-  `movimento.py`). [medido; o conserto é proposta]
+  que no plano aberto. O usuário escolheu esta versão sem falar disso.
+  [observado]
+- **O pan dos cortes de perto (consertado):** na primeira montagem desta
+  versão, a câmera andava 0,6% da largura da imagem por segundo, e não da
+  tela. Com zoom de 1,5, a tela mostra só dois terços da imagem, e o mesmo
+  andar parecia 1,5 vez mais rápido: a mediana subiu de 0,74% para 0,84% da
+  largura da tela por segundo (a do Custki é de 0,61%). Quando o usuário
+  escolheu esta versão, a câmera passou a andar o mesmo tanto na tela em
+  qualquer zoom (`ferramentas/movimento.py`, com teste em
+  `test_movimento.py`, e o simulador da biblioteca visual), e o minuto foi
+  montado de novo. Agora a mediana é de 0,60%: os cortes de perto, que
+  andavam de 0,8% a 1,1% por segundo, andam uns 0,6%. [medido]
+- **Ao ler o `movimento/resumo.txt`:** a medição só chama de "zoom+pan" o
+  plano que anda mais que uns 0,65% por segundo para o lado. Por isso, 12
+  planos aparecem como "zoom", mas todos andam uns 0,6% por segundo
+  (`movimento/planos.csv`, coluna `pan_total`). [medido]
 
 ## As imagens que ainda faltam (provisórias)
 
 As 4 linhas novas pedem 3 imagens que ainda não existem. Os prompts estão em
 `roteiros/01-zero-vira-zumbi/imagens.md` (cenas 11, 12 e 13), para o usuário
 gerar no ChatGPT. Enquanto isso, entram imagens do gancho, e cada plano
-provisório tem uma nota `"provisorio"` no `montagem.json`:
+provisório tem uma nota `"provisorio"` no `montagem.json` (no vídeo, os
+planos 18 a 21 são os cortes 24 a 27):
 
 | Plano | Linha | A imagem certa | O que está no lugar |
 |---|---|---|---|
@@ -167,8 +180,7 @@ provisório tem uma nota `"provisorio"` no `montagem.json`:
 `cena-13.png` em `roteiros/01-zero-vira-zumbi/imagens/`; no `montagem.json`,
 trocar o `"fundo"` dos planos 18 a 21 (o 21 usa a cena 13 com zoom na mãe da
 frente, no terço da direita); tirar o Kromo dos planos 18, 20 e 21, se a cena
-já contar a piada sozinha; fazer o mesmo no `montagem-cortes.json`, onde esses
-planos viram os cortes 24 a 27 do vídeo; e montar de novo. O clarão do relâmpago e o
+já contar a piada sozinha; e montar de novo. O clarão do relâmpago e o
 trovão do plano 19 ficam como estão.
 
 ## O trovão e o relâmpago
@@ -211,9 +223,10 @@ linha seguinte.
 ## As medidas
 
 Medido em 03/12/2026 com as ferramentas do método, do mesmo jeito que as
-referências, depois do conserto do som [medido]:
+referências, depois do conserto do som; a versão que ficou, também depois
+do conserto do pan [medido]:
 
-| Medida | Custki "Cidade" | Regra do canal | Versão de antes | Versão com mais cortes |
+| Medida | Custki "Cidade" | Regra do canal | A versão de antes | A que ficou, com mais cortes |
 |---|---|---|---|---|
 | Palavras por minuto | 237 | umas 165 (a voz E) | 167 | 167 |
 | Sílabas por segundo, sem as pausas | 7,0 | uns 6,3 | 6,3 | 6,3 |
@@ -222,7 +235,7 @@ referências, depois do conserto do som [medido]:
 | Planos com mais de 4 s | — | — | 6 | nenhum |
 | Soco no corte (mediana) | 3,0% | 3% | 2,9% | 2,9% |
 | Deriva do zoom (mediana por segundo) | 2,19% | 2% | 1,92% | 1,93% |
-| Deriva do pan (mediana por segundo) | 0,61% | 0,6% | 0,74% | 0,84% |
+| Deriva do pan (mediana por segundo) | 0,61% | 0,6% | 0,74% | 0,60% (0,84% antes do conserto do pan) |
 | Tempo com a câmera andando | 100% | sempre | 99% | 98% |
 | Saturação média | 0,43 | 0,40 ou mais | 0,47 (quartis 0,45 a 0,49) | 0,47 (quartis 0,43 a 0,53) |
 | Brilho médio | 0,64 | — | 0,61 | 0,58 |
@@ -254,8 +267,8 @@ da montagem: 21 e 27.
    plano, sobra pouco corte. Na versão com mais cortes, essas 6 linhas viram
    dois cortes cada, com outro enquadramento de uma imagem que o vídeo já
    tem ou outra expressão do Kromo. Ela fica com 26 cortes por minuto e a
-   mediana de 2,4 s por corte, como no Custki, sem imagem nova. Espera o
-   usuário comparar as duas. [medido]
+   mediana de 2,4 s por corte, como no Custki, sem imagem nova. O usuário
+   comparou e escolheu a versão com mais cortes. [medido; usuário]
 4. **O gancho continua longo:** ocupa os primeiros 49,8 s do minuto (o do
    Custki tem uns 30). A proposta de antes continua de pé: tirar as linhas 8 e
    11 e encurtar algumas pausas de suspense (`../2026-12-03-gancho/LEIAME.md`).
@@ -264,7 +277,8 @@ da montagem: 21 e 27.
    `montar_teste.py` avisa a cada montagem. [observado]
 6. **As cores e a câmera estão no padrão do canal, nas duas versões:**
    saturação de 0,47, soco de 2,9% e deriva do zoom de 1,92 e 1,93% por
-   segundo, como no gancho que o usuário viu. [medido]
+   segundo, como no gancho que o usuário viu. Na versão que ficou, o pan
+   anda 0,60% da tela por segundo, como manda a regra. [medido]
 7. **A voz 3 pode fazer sons que não estão no texto**, como o "hum" ou o
    "ãh" grave antes de uma palavra, depois de uma pausa. Foram três no
    gancho, e o usuário ouviu um. Antes de montar uma gravação nova, passe o

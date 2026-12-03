@@ -979,7 +979,7 @@ function cameraNoInstante(pl, cam, tl, dur, indice) {
   let z = z0 + (z1 - z0) * k;
   let [cx, cy] = pl.centro || [.5, .5];
   if (pl.centro_fim) { cx += (pl.centro_fim[0] - cx) * k; cy += (pl.centro_fim[1] - cy) * k; }
-  else if (cam.deriva_pan) cx += (indice % 2 === 0 ? 1 : -1) * cam.deriva_pan * dur * u;
+  else if (cam.deriva_pan) cx += (indice % 2 === 0 ? 1 : -1) * cam.deriva_pan * dur * u / ((z0 + z1) / 2);  // medido na tela, como no movimento.py
   const soco = pl.soco !== undefined ? pl.soco : (cam.soco || 0);
   if (soco) {
     z /= 1 + soco * (1 - bez('soco', tl / (cam.soco_duracao || .2)));
@@ -1261,7 +1261,8 @@ const palco = (() => {
     ctl.enq = h('div', { class: 'liga' }, ENQUADRAMENTOS.map(([id, rotulo, v]) => h('button', { type: 'button', 'data-id': id, 'aria-pressed': 'false',
       onclick: () => { const c = peca(); if (c) { Object.assign(c, v); sincronizar(); } } }, rotulo)));
     ctl.mov = h('div', { class: 'liga' }, B.movimentos.map(m => chip(m.nome, m.id, m.quando, ligarMov)));
-    ctl.cam = h('div', { class: 'liga' }, B.camera.map(m => chip(m.nome, m.id, m.quando, ligarCam)));
+    // o "divide" corta a linha em dois na montagem; num plano só, não tem o que mostrar
+    ctl.cam = h('div', { class: 'liga' }, B.camera.filter(m => !m.json.divide).map(m => chip(m.nome, m.id, m.quando, ligarCam)));
     ctl.ins = h('div', { class: 'liga' }, INSERCOES_NO_PALCO.map(id => chip(INS[id].nome, id, INS[id].quando, ligarIns)));
     const dur = h('input', { type: 'range', min: '1', max: '5', step: '0.1', value: String(est.dur), oninput: e => { est.dur = +e.target.value; $('#palco-tempo').max = est.dur; durRot.textContent = virgula(est.dur, 1) + ' s'; if (!tocando) desenharAgora(); } });
     const durRot = h('span', {}, virgula(est.dur, 1) + ' s');

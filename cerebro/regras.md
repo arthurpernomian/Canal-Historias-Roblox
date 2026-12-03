@@ -55,9 +55,12 @@ vendo um vídeo. Mudar uma regra é decisão do usuário: anote a data aqui e em
 Os números e o jeito de fazer estão em `cerebro/biblioteca/movimento.md`.
 
 - **De 25 a 34 cortes por minuto**, um por frase ou meia frase. [medido no
-  Custki]
+  Custki] Uma linha que passa de 4 s numa imagem só vira dois cortes (o
+  `"divide"`), com outro enquadramento ou outra expressão. [o usuário escolheu
+  essa versão no primeiro minuto do vídeo 01, em 03/12/2026: "Fica a versão
+  com mais cortes"]
 - **A câmera nunca para:** deriva lenta em todo plano (aproxima 2% e anda
-  0,6% da largura por segundo) e um soco de zoom em todo corte (`"soco":
+  0,6% da largura da tela por segundo, em qualquer zoom) e um soco de zoom em todo corte (`"soco":
   0.025`, que na tela mede 3%, como no Custki "Cidade"). [medido no Custki;
   aprovado pelo usuário vendo o teste v3, em 03/12/2026: "Dá ritmo"]
 - **Expressão nova a cada corte**; troca seca na palavra-chave; fusão só em

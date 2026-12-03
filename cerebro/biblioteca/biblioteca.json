@@ -301,7 +301,8 @@
   {"id": "aproximacao", "nome": "aproximação dramática", "json": {"zoom": [1.06, 1.3], "curva_zoom": "ease in"}, "quando": "tensão crescendo", "demo": "Câmera: aproximação dramática"},
   {"id": "pan-de-pista", "nome": "pan de um ponto a outro", "json": {"zoom": [1.3, 1.3], "centro": [0.3, 0.5], "centro_fim": [0.7, 0.5], "curva_zoom": "suave"}, "quando": "ir de uma pista a outra, mostrar uma comparação"},
   {"id": "tremor", "nome": "tremor", "json": {"tremor": 0.3}, "quando": "impacto, susto, explosão"},
-  {"id": "close-fundo-desfocado", "nome": "close com o fundo desfocado", "json": {"desfoque": 10, "escurecer": 0.15}, "quando": "o Kromo em primeiro plano falando com quem assiste"}
+  {"id": "close-fundo-desfocado", "nome": "close com o fundo desfocado", "json": {"desfoque": 10, "escurecer": 0.15}, "quando": "o Kromo em primeiro plano falando com quem assiste"},
+  {"id": "linha-em-dois-cortes", "nome": "linha longa em dois cortes", "json": {"divide": {"em": "PALAVRA DO MEIO DA FRASE", "antes": {"zoom": [1.5, 1.55], "centro": [0.5, 0.42]}, "depois": {}}}, "quando": "uma linha do roteiro que passa de 4 s numa imagem só: o segundo corte começa numa palavra do meio da frase, com outro enquadramento da mesma imagem ou outra expressão; o som não muda (o usuário escolheu essa versão no primeiro minuto do vídeo 01, em 03/12/2026)"}
  ],
  "insercoes": [
   {"id": "legenda", "nome": "legenda", "json": {"legenda": {"chaves": ["palavra"]}}, "quando": "sempre; as palavras-chave ficam vermelhas"},

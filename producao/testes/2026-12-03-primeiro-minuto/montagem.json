@@ -10,6 +10,7 @@
       "linhas": 4
     }
   ],
+  "sobre": "a versão que ficou (\"Fica a versão com mais cortes\", escolha do usuário em 03/12/2026): as 6 linhas que passavam de 4 s numa imagem só (6, 7, 11, 12, 14 e 17) viram dois cortes cada (\"divide\"), com outro enquadramento de uma imagem que o vídeo já tem; 26 cortes por minuto. A versão de antes, com um corte por linha, está em montagem-um-corte-por-linha.json",
   "saida": "primeiro-minuto.mp4",
   "folhas": [
     "roteiros/01-zero-vira-zumbi/imagens"
@@ -296,7 +297,22 @@
           "angulo": 14,
           "quando": "falso"
         }
-      ]
+      ],
+      "divide": {
+        "em": "“Alguém",
+        "o_que": "antes da fala, a diretora com o megafone mais de perto, com o telão ainda apagado; a fala, no plano aberto, com o gabarito no telão e o carimbo",
+        "antes": {
+          "zoom": [
+            1.5,
+            1.55
+          ],
+          "centro": [
+            0.34,
+            0.42
+          ],
+          "camadas": []
+        }
+      }
     },
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
@@ -324,7 +340,35 @@
           "tamanho": 0.62,
           "quando": "não tem"
         }
-      ]
+      ],
+      "divide": {
+        "em": "ou não tem",
+        "o_que": "a ameaça da diretora com a reação do Kromo zumbi (surpreso), na frente dela desfocada; a festa cancelada, no plano aberto, com o X",
+        "antes": {
+          "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+          "saturacao": 1.15,
+          "desfoque": 14,
+          "escurecer": 0.15,
+          "centro": [
+            0.42,
+            0.42
+          ],
+          "camadas": [
+            {
+              "tipo": "peca",
+              "peca": "expressao-zumbi-surpreso",
+              "x": 0.64,
+              "base": 1.06,
+              "altura": 0.95,
+              "entra": {
+                "de": "baixo",
+                "duracao": 0.3
+              },
+              "respira": true
+            }
+          ]
+        }
+      }
     },
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
@@ -407,7 +451,21 @@
       "centro": [
         0.5,
         0.45
-      ]
+      ],
+      "divide": {
+        "em": "a única",
+        "o_que": "a Duda de perto; depois, o plano aberto com os zumbis em volta (\"a única que ainda era gente\")",
+        "antes": {
+          "zoom": [
+            1.6,
+            1.65
+          ],
+          "centro": [
+            0.69,
+            0.4
+          ]
+        }
+      }
     },
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-09.png",
@@ -415,7 +473,21 @@
       "centro": [
         0.5,
         0.5
-      ]
+      ],
+      "divide": {
+        "em": "com muita",
+        "o_que": "a aula no plano aberto; a piada (\"pouco resultado\") no Kromo babando, de perto",
+        "depois": {
+          "zoom": [
+            1.65,
+            1.72
+          ],
+          "centro": [
+            0.33,
+            0.47
+          ]
+        }
+      }
     },
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
@@ -474,7 +546,28 @@
             "forca": 0.015
           }
         }
-      ]
+      ],
+      "divide": {
+        "em": "aquele gabarito",
+        "o_que": "\"ela não fazia ideia\": a Duda sorrindo, de perto, na lembrança da aula; depois, o Kromo zumbi com a câmera entrando",
+        "antes": {
+          "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-09.png",
+          "efeito": "lembranca",
+          "saturacao": 1.0,
+          "desfoque": 0,
+          "escurecer": 0,
+          "zoom": [
+            1.8,
+            1.86
+          ],
+          "centro": [
+            0.7,
+            0.38
+          ],
+          "curva_zoom": null,
+          "camadas": []
+        }
+      }
     },
     {
       "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
@@ -556,7 +649,34 @@
           "quando": "segunda-feira",
           "atraso": 0.7
         }
-      ]
+      ],
+      "divide": {
+        "em": "eu preciso",
+        "o_que": "o rebobinar e a rua no plano aberto; depois, a escola de perto, com o título SEGUNDA-FEIRA",
+        "antes": {
+          "camadas": []
+        },
+        "depois": {
+          "zoom": [
+            1.5,
+            1.55
+          ],
+          "centro": [
+            0.5,
+            0.42
+          ],
+          "camadas": [
+            {
+              "tipo": "titulo",
+              "texto": "SEGUNDA-FEIRA",
+              "y": 0.16,
+              "tamanho": 0.06,
+              "quando": "segunda-feira",
+              "atraso": 0.7
+            }
+          ]
+        }
+      }
     },
     {
       "provisorio": "falta a cena 11 (a cidade vista de cima); por enquanto, o Kromo na rua da segunda-feira",

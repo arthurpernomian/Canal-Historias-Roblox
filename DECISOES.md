@@ -391,19 +391,28 @@ Detalhes em `producao/som.md`.
   com 62,5 s [medido]. A ferramenta nova `ferramentas/sons_fora_do_texto.py`
   acha esses sons numa gravação, para conferir antes de montar [minha
   escolha]. Não gastou créditos.
-- **Duas versões do primeiro minuto, para comparar** ("Gere desse jeito para
-  eu avaliar e comparar as duas versões") [usuário, 03/12/2026]: a de antes,
-  com um corte por linha (20 cortes por minuto), e a com mais cortes
-  (`primeiro-minuto-cortes.mp4`), em que as 6 linhas que passavam de 4 s viram
-  dois cortes cada, com outro enquadramento de uma imagem que o vídeo já tem
-  ou outra expressão do Kromo. A com mais cortes tem 26 cortes por minuto,
-  dentro da regra, e a mediana de 2,4 s por corte (o Custki tem 2,3), com a
-  mesma câmera e as mesmas cores [medido]. Onde cortar cada linha e o que vai
-  em cada metade é escolha minha. O `montar_teste.py` ganhou o `"divide"`,
-  que corta uma linha em dois numa palavra, sem mexer no som [minha
-  escolha]. Nos cortes de perto, o pan parece andar mais rápido: a mediana foi
-  de 0,74% para 0,84% da largura por segundo, e a regra é 0,6% [medido].
-  Detalhes no LEIAME do teste.
+- **Ficou a versão do primeiro minuto com mais cortes** ("Fica a versão com
+  mais cortes") [usuário, 03/12/2026], depois de comparar as duas versões que
+  ele pediu ("Gere desse jeito para eu avaliar e comparar as duas versões").
+  Nela, as 6 linhas que passavam de 4 s numa imagem só viram dois cortes cada,
+  com outro enquadramento de uma imagem que o vídeo já tem ou outra expressão
+  do Kromo: 26 cortes por minuto, dentro da regra, e a mediana de 2,4 s por
+  corte (o Custki tem 2,3), com a mesma câmera e as mesmas cores [medido].
+  Onde cortar cada linha e o que vai em cada metade é escolha minha. Ela
+  agora é o `primeiro-minuto.mp4` e o `montagem.json` da pasta; a de antes
+  ficou guardada como `primeiro-minuto-um-corte-por-linha.mp4`. O
+  `montar_teste.py` ganhou o `"divide"`, que corta uma linha em dois numa
+  palavra, sem mexer no som [minha escolha]. Daqui em diante, toda linha que
+  passar de 4 s numa imagem só vira dois cortes (`cerebro/regras.md`, parte 3)
+  [minha leitura da escolha].
+- **O pan da câmera agora é medido na tela, em qualquer zoom.** A câmera
+  andava 0,6% da largura da imagem por segundo, e não da tela. Por isso, nos
+  cortes de perto ela parecia deslizar mais rápido: na versão com mais cortes,
+  a mediana do pan foi de 0,74% para 0,84% por segundo, e a regra é 0,6%
+  [medido]. Eu tinha proposto acertar isso se essa versão ficasse; com a
+  escolha do usuário, `ferramentas/movimento.py` e o simulador da biblioteca
+  visual passaram a dividir o pan pelo zoom. Montado de novo, o minuto mediu
+  0,60%, e o Custki tem 0,61% [medido]. Detalhes no LEIAME do teste.
 
 ## 9. O que falta decidir
 
@@ -411,7 +420,6 @@ Detalhes em `producao/som.md`.
 |---|---|---|
 | Aprovar a parte 1 da narração do vídeo 01 (o humor já agradou) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
-| Os cortes do vídeo 01: comparar as duas versões do primeiro minuto, a de antes (20 cortes por minuto) e a com as 6 linhas longas divididas em dois cortes (26 por minuto, dentro dos 25 a 34 da regra). Se ficar a com mais cortes, proposta: a câmera passa a andar o mesmo tanto em qualquer zoom, para o pan dos cortes de perto voltar para uns 0,6% por segundo | usuário | `producao/testes/2026-12-03-primeiro-minuto/LEIAME.md` |
 | As 3 imagens do primeiro minuto: a cidade vista de cima (cena 11), a escola debaixo da nuvem preta (cena 12) e as mães com o saco de brócolis (cena 13) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
@@ -538,3 +546,9 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   a de antes ("Gere desse jeito para eu avaliar e comparar as duas versões").
   Os prompts das cenas 11, 12 e 13 foram colados na conversa, para o usuário
   gerar no ChatGPT. Gasto: nenhum crédito.
+- 03/12/2026: o usuário escolheu a versão do primeiro minuto com mais cortes
+  ("Fica a versão com mais cortes"); ela virou o vídeo principal da pasta do
+  teste, e a regra das linhas longas em dois cortes entrou no cérebro. Como
+  eu tinha proposto para esse caso, o pan da câmera passou a ser medido na
+  tela, em qualquer zoom, e o minuto foi montado de novo. A página da
+  biblioteca visual foi publicada de novo. Gasto: nenhum crédito.

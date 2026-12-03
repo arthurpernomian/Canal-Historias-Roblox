@@ -202,7 +202,9 @@ def camera_no_instante(pl, cam, tl, dur, indice):
       segundos (0,2), com a curva "soco" (medida no Custki). Um plano pode ter o seu próprio
       "soco" (0 desliga);
     - "deriva_zoom" e "deriva_pan": para os planos sem "zoom" (ou sem "centro_fim"), a câmera
-      aproxima e anda para o lado devagar, tanto por segundo (o pan troca de lado a cada plano);
+      aproxima e anda para o lado devagar, tanto por segundo (o pan troca de lado a cada plano).
+      O pan é medido na tela, como nas referências: num plano com zoom, a câmera anda menos na
+      imagem (dividido pelo zoom do meio do plano), para andar o mesmo tanto na tela;
     - "zoom_base": o zoom com que esses planos começam (1,06 deixa 2,8% de folga de cada lado
       para o pan andar; com zoom 1 não sobra imagem para os lados).
     O zoom nunca fica abaixo de 1 (a imagem não pode faltar na tela); num plano com soco que começa
@@ -220,7 +222,7 @@ def camera_no_instante(pl, cam, tl, dur, indice):
     if 'centro_fim' in pl:
         cx, cy = cx + (pl['centro_fim'][0] - cx) * k, cy + (pl['centro_fim'][1] - cy) * k
     elif cam.get('deriva_pan'):
-        cx += (1 if indice % 2 == 0 else -1) * cam['deriva_pan'] * dur * u
+        cx += (1 if indice % 2 == 0 else -1) * cam['deriva_pan'] * dur * u / ((z0 + z1) / 2)
     soco = pl.get('soco', cam.get('soco', 0.0))
     if soco:
         z /= 1 + soco * (1 - bezier(CURVAS['soco'], tl / cam.get('soco_duracao', 0.2)))

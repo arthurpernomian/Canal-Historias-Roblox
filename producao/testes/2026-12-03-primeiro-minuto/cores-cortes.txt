@@ -1,2 +1,0 @@
-imagens medidas: 14 | saturação média 0.47 (quartis 0.43–0.53) | brilho médio 0.58
-paleta: #424031 16%, #151713 15%, #A19991 11%, #66AEE5 11%, #686C7B 11%, #E2B875 8%, #6E7F1E 8%, #E1DFE0 7%, #BB6836 6%, #AFC01F 5%
