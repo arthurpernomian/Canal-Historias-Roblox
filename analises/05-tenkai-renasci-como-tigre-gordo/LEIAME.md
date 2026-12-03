@@ -14,7 +14,7 @@
 ## O que foi feito
 
 Só a medição quadro a quadro do movimento e das cores (03/12/2026), para a
-biblioteca (`biblioteca/movimento.md`). Ainda sem transcrição e sem C.
+biblioteca (`cerebro/biblioteca/movimento.md`). Ainda sem transcrição e sem C.
 Arquivos em `movimento/` (resumo, planos, quadros e cores).
 
 ## O que ele mostrou

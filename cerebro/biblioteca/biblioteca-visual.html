@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biblioteca visual do Kromo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+<!-- Gerada por ferramentas/biblioteca_visual.py a partir de cerebro/biblioteca/biblioteca.json,
+     cerebro/prompt.md, cerebro/regras.md e cerebro/chatgpt/pedidos.md. Não edite à mão:
+     mude a fonte e gere de novo. -->
+<style>
+:root {
+  --fundo: #f5f4ef; --cartao: #ffffff; --cartao2: #f0eee8; --texto: #1c1d21; --suave: #5b5d66;
+  --linha: #dcd9d0; --cor: #2f7d32; --cor-texto: #ffffff; --cor-suave: #e3f1e3; --curva: #d9480f;
+  --falta: #9a4a00; --falta-fundo: #fff1dc; --prov: #5b3fb8; --prov-fundo: #efe9ff;
+  --ok: #24692a; --ok-fundo: #e3f2e4; --aviso: #b42318; --aviso-fundo: #fdecea;
+  --xadrez: #ecebe6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #131418; --cartao: #1d1e24; --cartao2: #26272e; --texto: #ececf1; --suave: #a7a8b2;
+    --linha: #35363e; --cor: #7bd27f; --cor-texto: #0d1a0e; --cor-suave: #1d3320; --curva: #ff8a50;
+    --falta: #ffb454; --falta-fundo: #3a2a12; --prov: #c3b4ff; --prov-fundo: #2b2442;
+    --ok: #8fdc92; --ok-fundo: #193a1c; --aviso: #ff9b91; --aviso-fundo: #3d1a17; --xadrez: #24252b;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #131418; --cartao: #1d1e24; --cartao2: #26272e; --texto: #ececf1; --suave: #a7a8b2;
+  --linha: #35363e; --cor: #7bd27f; --cor-texto: #0d1a0e; --cor-suave: #1d3320; --curva: #ff8a50;
+  --falta: #ffb454; --falta-fundo: #3a2a12; --prov: #c3b4ff; --prov-fundo: #2b2442;
+  --ok: #8fdc92; --ok-fundo: #193a1c; --aviso: #ff9b91; --aviso-fundo: #3d1a17; --xadrez: #24252b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--texto);
+       font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.topo, main, .abas { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left));
+                     padding-right: max(16px, env(safe-area-inset-right)); }
+.topo { padding-top: 28px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; margin: 8px 0 6px; }
+h3 { font-size: 17px; margin: 28px 0 10px; }
+h4 { font-size: 13px; margin: 8px 0 4px; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+p { margin: 4px 0 10px; }
+.sub { color: var(--suave); max-width: 760px; }
+code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--cartao2);
+       padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+a { color: var(--cor); }
+.contagem { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.contagem span { background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px; padding: 2px 10px;
+                 font-size: 13px; color: var(--suave); }
+.contagem b { color: var(--texto); }
+.busca { display: flex; gap: 8px; align-items: center; margin: 14px 0 4px; }
+.busca input { flex: 1; min-width: 0; font: inherit; padding: 10px 14px; border-radius: 10px;
+               border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); }
+.abas { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; padding-bottom: 10px; position: sticky; top: 0;
+        z-index: 5; background: var(--fundo); border-bottom: 1px solid var(--linha); }
+.abas button { font: inherit; font-size: 14px; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
+               border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.abas button[aria-current="page"] { background: var(--cor); border-color: var(--cor); color: var(--cor-texto); font-weight: 600; }
+main { padding-top: 18px; padding-bottom: 80px; }
+.aba > .sub { margin-bottom: 14px; }
+body.buscando .aba > .sub, body.buscando .so-fora-da-busca { display: none; }
+.resultado { background: var(--cor-suave); border-radius: 10px; padding: 10px 14px; }
+.regra { background: var(--cartao); border: 1px solid var(--linha); border-left: 4px solid var(--cor);
+         padding: 12px 16px; border-radius: 10px; margin: 10px 0 16px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.grade.pequena { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); }
+.grade.larga { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 14px;
+          display: flex; flex-direction: column; gap: 6px; min-width: 0; scroll-margin-top: 90px; }
+.cartao.destaque { outline: 3px solid var(--curva); outline-offset: 2px; }
+.cartao h3 { margin: 0; font-size: 17px; }
+.linha-titulo { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.quando { color: var(--suave); font-size: 14px; margin: 0; }
+.nota { color: var(--suave); font-size: 13px; margin: 0; }
+.selo { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.selo-pronto, .selo-validado { background: var(--ok-fundo); color: var(--ok); }
+.selo-provisorio { background: var(--prov-fundo); color: var(--prov); }
+.selo-falta { background: var(--falta-fundo); color: var(--falta); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 13px; background: var(--cartao2); border-radius: 999px; padding: 1px 9px; }
+.img-peca { height: 170px; display: flex; align-items: center; justify-content: center; border-radius: 9px;
+            background: repeating-conic-gradient(var(--xadrez) 0 25%, transparent 0 50%) 0 0 / 18px 18px; }
+.img-peca img { max-height: 160px; max-width: 100%; object-fit: contain; }
+.img-peca.vazia, .img-cena.vazia { border: 2px dashed var(--falta); background: var(--falta-fundo); color: var(--falta);
+                                    padding: 10px; text-align: center; font-size: 13px; }
+.img-cena { aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: var(--cartao2);
+            display: flex; align-items: center; justify-content: center; }
+.img-cena img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.codigo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.codigo pre { margin: 0; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--cartao2);
+              border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; max-height: 300px; overflow: auto; }
+button { font: inherit; }
+.copiar, .secundario, .principal { font-size: 14px; border-radius: 8px; padding: 6px 12px; cursor: pointer; align-self: flex-start; }
+.copiar { background: var(--cor); color: var(--cor-texto); border: 1px solid var(--cor); font-weight: 600; }
+.copiar.feito { background: var(--cartao2); color: var(--texto); border-color: var(--linha); }
+.secundario { background: transparent; color: var(--texto); border: 1px solid var(--linha); }
+.principal { background: var(--curva); color: #fff; border: 1px solid var(--curva); font-weight: 600; }
+.acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.paleta { display: flex; height: 26px; border-radius: 7px; overflow: hidden; }
+.paleta span { flex: 1; }
+.detalhe h4 { margin-top: 6px; }
+.cuidado { background: var(--aviso-fundo); color: var(--texto); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+.mini-pecas { display: flex; flex-wrap: wrap; gap: 6px; }
+.mini { margin: 0; width: 64px; text-align: center; font-size: 11px; color: var(--suave); }
+.mini img { height: 58px; max-width: 64px; object-fit: contain; }
+.mini-vazio { height: 58px; border: 1.5px dashed var(--falta); border-radius: 6px; display: flex; align-items: center;
+              justify-content: center; color: var(--falta); }
+.info { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+.info div { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; }
+.info small { display: block; color: var(--suave); font-size: 13px; }
+.info strong { display: block; font-size: 20px; line-height: 1.25; margin: 2px 0; }
+.lista-conferir { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 16px 12px 36px; margin: 0; }
+.lista-conferir li { margin: 4px 0; }
+.camadas-prompt { display: grid; gap: 8px; margin: 10px 0 18px; }
+.camadas-prompt div { border-radius: 10px; padding: 10px 14px; border: 1px solid var(--linha); background: var(--cartao); }
+.camadas-prompt div:nth-child(1) { border-left: 5px solid #8E6CEF; }
+.camadas-prompt div:nth-child(2) { border-left: 5px solid var(--curva); }
+.camadas-prompt div:nth-child(3) { border-left: 5px solid var(--cor); }
+.camadas-prompt small { color: var(--suave); display: block; }
+.montador { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 820px) { .montador { grid-template-columns: minmax(0, 1fr); } }
+.campos { display: flex; flex-direction: column; gap: 10px; background: var(--cartao); border: 1px solid var(--linha);
+          border-radius: 12px; padding: 14px; min-width: 0; }
+.campos label, .campo-titulo { display: block; font-size: 13px; font-weight: 600; color: var(--suave); }
+.campos select, .campos input[type="text"], .campos input:not([type]), .campos textarea, .quadro-json {
+  display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 15px; color: var(--texto); background: var(--fundo);
+  border: 1px solid var(--linha); border-radius: 8px; padding: 7px 9px; }
+.campos textarea { resize: vertical; min-height: 60px; }
+.ajuda-campo { margin-top: 4px; font-size: 13px; }
+.cores-escolha { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.cores-escolha button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--linha); cursor: pointer; padding: 0; }
+.cores-escolha button[aria-pressed="true"] { outline: 3px solid var(--curva); outline-offset: 1px; }
+.saida { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.avisos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.avisos li { border-radius: 8px; padding: 7px 10px; font-size: 14px; }
+.avisos .ruim { background: var(--aviso-fundo); }
+.avisos .bom { background: var(--ok-fundo); }
+.previa-personagem { background: linear-gradient(#bfe9ff, #e8f7ff 70%, #cfe8c2 70%); border-radius: 12px; display: flex;
+                     justify-content: center; }
+.previa-personagem canvas { width: 300px; max-width: 100%; height: auto; }
+.liga { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.liga button { font-size: 13px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto);
+               border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.liga button[aria-pressed="true"] { background: var(--curva); border-color: var(--curva); color: #fff; }
+.palco-caixa { background: #000; border-radius: 12px; overflow: hidden; }
+#palco-canvas { width: 100%; height: auto; display: block; }
+.controles { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; color: var(--suave); font-size: 14px; }
+.controles input[type="range"] { flex: 1; min-width: 120px; }
+.quadro-json { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height: 190px; resize: vertical; }
+.erro-json { color: var(--aviso); font-size: 13px; min-height: 1em; }
+.simulador { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; background: var(--cartao);
+             border: 1px solid var(--linha); border-radius: 12px; padding: 14px; }
+@media (max-width: 700px) { .simulador { grid-template-columns: minmax(0, 1fr); } }
+.lista-curvas { display: flex; flex-direction: column; gap: 3px; max-height: 420px; overflow: auto; }
+@media (max-width: 700px) { .lista-curvas { flex-direction: row; flex-wrap: wrap; max-height: none; } }
+.lista-curvas button { text-align: left; background: none; border: 1px solid transparent; color: var(--texto);
+                       padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.lista-curvas button[aria-pressed="true"] { border-color: var(--curva); color: var(--curva); font-weight: 600; }
+#grafico { width: 100%; height: auto; display: block; }
+.pista { position: relative; height: 64px; border-top: 1px dashed var(--linha); margin-top: 8px; }
+.bola { position: absolute; top: 16px; width: 32px; height: 32px; border-radius: 8px; background: var(--curva); }
+video, .prancha img { width: 100%; border-radius: 10px; display: block; }
+video { background: #000; }
+.prancha { margin: 0; }
+.prancha figcaption { color: var(--suave); font-size: 14px; margin-top: 4px; }
+.cores-video { display: grid; gap: 14px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 14px; }
+.barra-cores { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin: 4px 0 2px; }
+table.erros { width: 100%; border-collapse: collapse; background: var(--cartao); border-radius: 12px; overflow: hidden; font-size: 14px; }
+table.erros th, table.erros td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+table.erros th { color: var(--suave); font-weight: 600; }
+dl.combina { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 4px 0; font-size: 14px; }
+dl.combina dt { color: var(--suave); }
+dl.combina dd { margin: 0; }
+details summary { cursor: pointer; color: var(--suave); font-size: 14px; }
+@media (max-width: 640px) { .abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .abas button { flex: none; } }
+@media (max-width: 480px) { h1 { font-size: 25px; } .abas button { font-size: 13px; padding: 4px 10px; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>Biblioteca visual do Kromo</h1>
+  <p class="sub">Tudo o que o canal já tem para montar um vídeo de qualquer tema, sempre no mesmo estilo: temas,
+    o Kromo, personagens, cenários, objetos, materiais, movimentos e câmera, com os montadores de prompt, de
+    personagem e de cena. A IA lê o mesmo conteúdo em <code>cerebro/biblioteca/biblioteca.json</code>.</p>
+  <div class="contagem" id="contagem"></div>
+  <div class="busca"><input id="busca" type="search" placeholder="Buscar (ex.: terror, susto, lanterna, zumbi)"
+       aria-label="Buscar na biblioteca" autocomplete="off"></div>
+</header>
+<nav class="abas" id="abas" aria-label="Partes da biblioteca"></nav>
+<main>
+<p id="resultado-busca" class="resultado" hidden></p>
+
+<section class="aba" data-aba="comecar" id="aba-comecar">
+  <h2>Como usar</h2>
+  <ol class="sub">
+    <li><strong>Escolha o tema</strong> (aba Temas). Ele muda só a luz, as cores, a música e os efeitos; o estilo fica igual.</li>
+    <li><strong>Faça as imagens que faltam</strong> em Montar prompt (cenários, objetos, cenas) e Montar personagem
+      (personagens novos). Copie o prompt e gere no ChatGPT, no projeto do canal (<code>cerebro/chatgpt/LEIAME.md</code>).</li>
+    <li><strong>Junte peça, movimento e câmera</strong> em Montar cena, ou comece por um dos Planos-tipo. Sai o pedaço pronto
+      do <code>montagem.json</code>.</li>
+    <li><strong>Confira</strong> com a lista do fim desta página antes de usar.</li>
+  </ol>
+  <div class="regra"><strong>A regra:</strong> antes de montar qualquer cena, confira a biblioteca e siga o estilo
+    validado. Em dúvida, volte à referência original, nunca à nossa cópia.</div>
+  <h3>O pedido de vídeo novo (para o Claude)</h3>
+  <p class="sub">Numa sessão nova, basta mandar a ideia. Se o Claude não seguir o caminho do cérebro sozinho, mande este pedido inteiro.</p>
+  <div id="prompt-mestre"></div>
+  <h3>Os números que não mudam</h3>
+  <div class="info" id="info"></div>
+  <h3>Som</h3>
+  <div id="som"></div>
+  <h3>Conferir antes de usar</h3>
+  <ol class="lista-conferir" id="conferir"></ol>
+</section>
+
+<section class="aba" data-aba="temas" id="aba-temas" hidden>
+  <h2>Temas</h2>
+  <p class="sub">O estilo nunca muda. O tema gira só oito botões: a luz, as cores de destaque, os cenários, os
+    personagens, a música e os efeitos, os acentos da câmera, as inserções e as expressões mais usadas. No prompt, o
+    tema é uma linha só, antes do bloco de estilo.</p>
+  <div class="camadas-prompt so-fora-da-busca">
+    <div><strong>1. Linha do tema</strong><small>muda com o tema; cenários e cenas completas</small></div>
+    <div><strong>2. O que a imagem mostra</strong><small>muda em cada imagem; personagem sempre com a descrição fixa</small></div>
+    <div><strong>3. Bloco de estilo</strong><small>nunca muda, palavra por palavra, em qualquer tema</small></div>
+  </div>
+  <div class="grade larga" id="lista-temas"></div>
+</section>
+
+<section class="aba" data-aba="prompt" id="aba-prompt" data-ferramenta="1" hidden>
+  <h2>Montar prompt</h2>
+  <p class="sub">Escolha o tipo de imagem e o tema, preencha os campos e copie. O bloco de estilo e a linha do tema
+    entram sozinhos, sem mudar uma palavra. Gere no projeto do canal no ChatGPT.</p>
+  <div class="montador">
+    <div class="campos" id="prompt-campos"></div>
+    <div class="saida">
+      <div class="codigo"><pre id="prompt-saida"></pre><button type="button" class="copiar" id="prompt-copiar">Copiar o prompt</button></div>
+      <ul class="avisos" id="prompt-avisos"></ul>
+      <h3>Quando o ChatGPT erra</h3>
+      <div id="erros-chatgpt"></div>
+    </div>
+  </div>
+</section>
+
+<section class="aba" data-aba="personagem" id="aba-personagem" data-ferramenta="1" hidden>
+  <h2>Montar personagem</h2>
+  <p class="sub">Escolha as peças e copie a descrição fixa e o prompt da folha. A prévia mostra só as cores e as
+    peças; a imagem de verdade sai do ChatGPT. Use a mesma descrição em todas as imagens do vídeo.</p>
+  <div class="montador">
+    <div class="campos" id="pers-campos"></div>
+    <div class="saida">
+      <div class="previa-personagem"><canvas id="pers-canvas" width="300" height="400" aria-label="Prévia do personagem"></canvas></div>
+      <h4>Descrição fixa</h4>
+      <div class="codigo"><pre id="pers-descricao"></pre><button type="button" class="copiar" id="pers-copiar-desc">Copiar a descrição</button></div>
+      <h4>Prompt da folha de personagem (4 desenhos, fundo transparente)</h4>
+      <div class="codigo"><pre id="pers-prompt"></pre><button type="button" class="copiar" id="pers-copiar-prompt">Copiar o prompt</button></div>
+    </div>
+  </div>
+  <h3>As peças: tipos, cabeças, cabelos e roupas</h3>
+  <div class="grade" id="pers-pecas"></div>
+</section>
+
+<section class="aba" data-aba="cena" id="aba-cena" data-ferramenta="1" hidden>
+  <h2>Montar cena</h2>
+  <p class="sub">Junte cenário, peça, movimento e câmera. A prévia faz as mesmas contas do motor de montagem
+    (curvas, câmera e desfoque de movimento). Copie o plano para o <code>montagem.json</code>, ou cole um plano no
+    quadro para ver como ele fica.</p>
+  <div class="montador">
+    <div class="campos" id="cena-campos"></div>
+    <div class="saida">
+      <div class="palco-caixa"><canvas id="palco-canvas" width="960" height="540" aria-label="Prévia da cena"></canvas></div>
+      <div class="controles">
+        <button type="button" class="principal" id="palco-tocar">Pausar</button>
+        <input type="range" id="palco-tempo" min="0" max="2.4" step="0.01" value="0" aria-label="Tempo do plano">
+        <span id="palco-rotulo">0,00 s</span>
+      </div>
+      <p class="nota" id="palco-nota"></p>
+      <label class="campo-titulo" for="palco-json">O plano (vai em "planos" no montagem.json; dá para editar aqui)</label>
+      <textarea class="quadro-json" id="palco-json" spellcheck="false"></textarea>
+      <div class="erro-json" id="palco-erro"></div>
+      <div class="acoes"><button type="button" class="copiar" id="palco-copiar">Copiar o plano</button>
+        <button type="button" class="secundario" id="palco-copiar-camera">Copiar a câmera (vai no topo)</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="aba" data-aba="kromo" id="aba-kromo" hidden>
+  <h2>Kromo</h2>
+  <p class="sub">As 26 expressões e as 10 poses do Kromo. O nome embaixo é o que vai em <code>"peca"</code> no
+    <code>montagem.json</code>. As que faltam saem dos pedidos A1 a A4 (<code>cerebro/chatgpt/pedidos.md</code>):
+    numa conversa nova do projeto, anexe a folha de 4 vistas e as expressões oficiais e cole o pedido.</p>
+  <div class="grupo"><h3>Expressões</h3><div class="grade pequena" id="grade-expressoes"></div></div>
+  <div class="grupo"><h3>Poses</h3><div class="grade pequena" id="grade-poses"></div></div>
+</section>
+
+<section class="aba" data-aba="personagens" id="aba-personagens" hidden>
+  <h2>Personagens</h2>
+  <p class="sub">Os personagens com descrição fixa. A descrição vai igual, palavra por palavra, em todo prompt do vídeo.
+    Personagens de um vídeo só valem para ele (histórias soltas).</p>
+  <div class="grade" id="lista-personagens"></div>
+</section>
+
+<section class="aba" data-aba="cenarios" id="aba-cenarios" hidden>
+  <h2>Cenários</h2>
+  <p class="sub">Os cenários e as cenas que já existem. Os provisórios foram feitos antes das regras e serão refeitos;
+    os que faltam têm o pedido indicado. Cenário vazio: o personagem entra recortado por cima. Cena completa: os
+    personagens estão desenhados dentro.</p>
+  <div class="grade" id="lista-cenarios"></div>
+</section>
+
+<section class="aba" data-aba="objetos" id="aba-objetos" hidden>
+  <h2>Objetos e materiais</h2>
+  <p class="sub">Objetos para gerar recortados (fundo transparente) e os materiais (as texturas) que entram nas
+    descrições. Todo objeto sai no mesmo estilo de blocos.</p>
+  <div class="grupo"><h3>Objetos</h3><div class="grade" id="lista-objetos"></div></div>
+  <div class="grupo"><h3>Materiais e texturas</h3><div class="grade" id="lista-materiais"></div></div>
+</section>
+
+<section class="aba" data-aba="movimentos" id="aba-movimentos" hidden>
+  <h2>Movimentos, câmera e inserções</h2>
+  <p class="sub">Tudo o que o motor de montagem faz, com o pedaço do <code>montagem.json</code> que produz cada coisa.
+    "Ver no palco" abre em Montar cena.</p>
+  <div class="grupo"><h3>Movimentos do personagem</h3><div class="grade" id="lista-movimentos"></div></div>
+  <div class="grupo"><h3>Câmera</h3><div class="grade" id="lista-camera"></div></div>
+  <div class="grupo"><h3>Inserções e efeitos</h3><div class="grade" id="lista-insercoes"></div></div>
+  <div class="so-fora-da-busca">
+    <h3>Todos os movimentos em vídeo</h3>
+    <p class="sub">Cada trecho mostra um movimento e o código que o produz, montado pelo motor de verdade.</p>
+    <video src="catalogo/movimentos.mp4" poster="catalogo/movimentos.jpg" controls preload="none"></video>
+    <h3>Pranchas (para a IA olhar)</h3>
+    <p class="sub">Cinco quadros de cada movimento, lado a lado, em <code>cerebro/biblioteca/pranchas/</code>.</p>
+    <div class="grade larga" id="pranchas"></div>
+  </div>
+</section>
+
+<section class="aba" data-aba="planos" id="aba-planos" hidden>
+  <h2>Planos-tipo</h2>
+  <p class="sub">Receitas prontas: cada uma junta a expressão, o movimento, a câmera, a inserção e o som de um momento
+    da história. Metade dos planos de um vídeo é "fala simples".</p>
+  <div class="grade larga" id="lista-planos"></div>
+</section>
+
+<section class="aba" data-aba="curvas" id="aba-curvas" data-ferramenta="1" hidden>
+  <h2>Curvas</h2>
+  <p class="sub">As curvas do Editor de Curvas que o motor usa. Escolha uma e veja o caminho (de 0 a 100%) e o
+    movimento. O nome vai em <code>"curva"</code> no <code>montagem.json</code>.</p>
+  <div class="simulador">
+    <div class="lista-curvas" id="lista-curvas"></div>
+    <div>
+      <canvas id="grafico" width="760" height="380" aria-label="Gráfico da curva"></canvas>
+      <div class="pista"><div class="bola" id="bola"></div></div>
+      <div class="controles"><button type="button" class="principal" id="tocar-curva">Tocar</button>
+        <label>Duração <input id="duracao-curva" type="range" min="0.2" max="3" step="0.1" value="1"></label>
+        <span id="seg-curva">1,0 s</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="aba" data-aba="cores" id="aba-cores" data-ferramenta="1" hidden>
+  <h2>Cores medidas</h2>
+  <p class="sub">Saturação e brilho médios (de 0 a 1) e a paleta de cada vídeo medido. Alvo do canal: saturação de
+    0,40 ou mais.</p>
+  <div class="cores-video" id="cores"></div>
+</section>
+</main>
+
+<script>
+'use strict';
+const D = {"bib":{"sobre":{"o_que_e":"Índice de tudo o que a biblioteca do canal tem, para a IA entender e combinar: temas, personagens, expressões, poses, peças do montador de personagem, cenários, objetos, materiais, movimentos, câmera, inserções e planos-tipo. Cada item tem um id que não muda. Os itens de montagem trazem o pedaço do montagem.json que os produz; os que faltam gerar trazem o pedido para o ChatGPT.","atualizado":"2026-12-03","como_usar":["Leia antes cerebro/regras.md (o que nunca muda) e cerebro/temas.md (o que muda com o tema).","Escolha os itens pelo id. Em 'peca', o id é o nome que vai no montagem.json.","status 'pronto': a imagem existe (campo 'arquivo'). 'provisorio': existe, mas foi feita antes das regras e precisa ser refeita. 'falta': gere com o pedido indicado (cerebro/chatgpt/pedidos.md ou cerebro/prompt.md).","Para combinar movimento e assets, comece pelos planos_tipo: cada um diz a expressão, o movimento, a câmera, a inserção e o som de um momento da história.","A biblioteca visual (cerebro/biblioteca/biblioteca-visual.html) mostra tudo isto com imagens; as pranchas (cerebro/biblioteca/pranchas/) mostram em imagens fixas, para a IA olhar."]},"temas":[{"id":"escola","nome":"Escola e cidade","quando":"o dia a dia: escola, casa, rua, amigos, comédia","linha":"Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.","paleta":["#5EC8F2","#A5D22B","#FFD23F","#FF8A3D","#8E6CEF"],"cenarios":["sala de aula","corredor da escola","quadra","refeitório","quarto do Kromo","rua da cidade","praça"],"personagens":["colegas","professores","diretora","família","porteiro"],"musica":"leve e saltitante (piano, pizzicato, xilofone), sem bateria","efeitos":["sino da escola","boing","pop","risadas","apito","passos correndo"],"camera":"a receita padrão; soco nas piadas e revelações","insercoes":["titulo","ranking","nota","carimbo","xis","relogio"],"expressoes":["expressao-feliz","expressao-rindo","expressao-envergonhado","expressao-surpreso","expressao-piscando","expressao-sorriso-nervoso"],"cuidados":"zoeira sem humilhar ninguém de verdade; bullying só se a história mostrar que é errado"},{"id":"terror","nome":"Terror de brincadeira","quando":"fantasma, casa assombrada, monstro, noite","linha":"Luz e cores: noite com luar azul-arroxeado e uma luz quente de lanterna ou de janela; sombras coloridas, nunca pretas; névoa lilás leve; brilho verde-claro no que é sobrenatural. Suspense de brincadeira, como num desenho para crianças: dá um friozinho na barriga, mas nada assustador de verdade (sem sangue, sem feridas, sem armas, sem rostos deformados).","paleta":["#2E3A8C","#5B3FA8","#7CFF8A","#FFB547","#B9A7FF"],"cenarios":["banheiro da escola à noite","corredor escuro","sótão","porão","casa velha","floresta à noite","biblioteca à noite","parque de diversões fechado"],"personagens":["fantasma de bloco translúcido azul-claro","zumbi que adora brócolis","vampiro baixinho de capa","monstro do armário peludo de blocos","múmia de papel higiênico"],"musica":"suspense de desenho animado (pizzicato grave, sinos, órgão de brinquedo), sem bateria; some de 0,6 a 1 s antes do susto","efeitos":["porta rangendo","passos","vento","coruja","trovão ao longe","buuu","grito curto"],"camera":"aproximação lenta (ease in) na tensão; soco forte (0,04) e tremor de 0,3 s no susto","insercoes":["relogio","titulo"],"expressoes":["expressao-assustado","expressao-gritando","expressao-apavorado","expressao-aliviado","expressao-desconfiado","expressao-sorriso-nervoso"],"cuidados":"nunca: sangue, ferida, faca ou arma, morte mostrada, demônio, possessão, palhaço assassino, rosto deformado, criança machucada, tela piscando. O que assusta é engraçado, fofo ou tem um motivo bobo; uma piada alivia em até dois planos depois do susto."},{"id":"curiosidade","nome":"Curiosidade e ciência","quando":"'e se...', 'o que acontece se...', fatos, corpo, natureza","linha":"Luz e cores: dia claro, luz limpa e brilhante, céu azul, destaques em amarelo, laranja e ciano, como num laboratório de desenho animado.","paleta":["#3FA9F5","#FFD23F","#FF8A3D","#2ED3C6","#F5F7FA"],"cenarios":["laboratório","museu","sala de aula","natureza","espaço","mundo em miniatura","cozinha de experiências"],"personagens":["professora cientista","amigo que sabe tudo","bichos de blocos simpáticos"],"musica":"curiosa e saltitante (pizzicato, marimba, xilofone), sem bateria","efeitos":["ding","pop","whoosh","tique-taque","bolhas","boing"],"camera":"aproximação nos detalhes; soco no número; pan nas comparações","insercoes":["tela-numero","ranking","relogio","titulo","xis"],"expressoes":["expressao-pensativo","expressao-surpreso","expressao-maravilhado","expressao-confuso","expressao-nojo","expressao-confiante","expressao-chocado"],"cuidados":"todo fato dito como verdade é conferido em fonte confiável, anotada na historia.md; imaginação é dita como imaginação; nada que a criança possa imitar e se machucar (fogo, choque, altura, produto de limpeza, ficar sem comer ou sem dormir)"},{"id":"misterio","nome":"Mistério e detetive","quando":"sumiço, segredo, pista, suspeito","linha":"Luz e cores: fim de tarde e luz de abajur, âmbar e quente, com sombras longas em azul-petróleo; destaques em vermelho nas pistas.","paleta":["#1F5F7A","#F2A541","#EB2328","#F3E3C3","#3B2A5A"],"cenarios":["quarto com quadro de pistas","biblioteca","rua com poste no fim de tarde","sótão","sala dos professores"],"personagens":["o Kromo detetive","suspeitos variados","vilão de leve"],"musica":"suspense saltitante (contrabaixo pizzicato, piano), sem bateria","efeitos":["passos","papel","porta","tcham","lupa (ding)"],"camera":"pan de uma pista a outra (centro até centro_fim); aproximação na pista; soco na revelação","insercoes":["xis","carimbo","ranking","relogio","lembranca"],"expressoes":["expressao-desconfiado","expressao-pensativo","expressao-tramando","expressao-surpreso","expressao-confiante"],"cuidados":"o crime é sempre leve (lanche roubado, troféu sumido), nunca violência"},{"id":"aventura","nome":"Aventura e ação","quando":"perseguição, viagem, desafio, sobrevivência","linha":"Luz e cores: sol forte da tarde com contraluz dourado, céu azul profundo, verdes vivos de mata e laranja de pôr do sol.","paleta":["#FF7A2F","#4CB5F5","#3FBF5A","#FFD23F","#A0643C"],"cenarios":["floresta","montanha","ilha","rio","rua em perseguição","parque"],"personagens":["rival","amigo corajoso","bichos","chefão bobo"],"musica":"heroica e animada (cordas, metais leves), sem bateria","efeitos":["whoosh","passos correndo","pulo","impacto leve","vento"],"camera":"soco mais vezes; desfoque de movimento nas corridas; tremor no impacto","insercoes":["titulo","relogio","xis"],"expressoes":["expressao-determinado","expressao-confiante","expressao-assustado","expressao-surpreso","expressao-rindo"],"cuidados":"o perigo é de desenho e ninguém se machuca de verdade; nada de manobra perigosa que a criança possa imitar"},{"id":"fantasia","nome":"Magia e poderes","quando":"poder secreto, desejo, portal, criatura mágica","linha":"Luz e cores: luz mágica com brilhos e partículas douradas, céu roxo e rosa, destaques em turquesa e dourado.","paleta":["#8E6CEF","#FF6FB5","#FFC83D","#2ED3C6","#2E3A8C"],"cenarios":["castelo","floresta encantada","quarto com um portal","céu com ilhas flutuantes","loja de coisas mágicas"],"personagens":["criaturas mágicas fofas","mago atrapalhado","dragão pequeno"],"musica":"mágica (sinos, celesta, harpa), sem bateria","efeitos":["plim","zap","puf","harpa subindo"],"camera":"aproximação lenta na magia; soco no 'puf'","insercoes":["titulo","carimbo","lembranca"],"expressoes":["expressao-maravilhado","expressao-surpreso","expressao-confiante","expressao-piscando"],"cuidados":"magia de desenho, sem bruxaria assustadora; nada de escolas, varinhas ou personagens de histórias famosas"},{"id":"espaco","nome":"Espaço, robôs e futuro","quando":"nave, alien, robô, invenção","linha":"Luz e cores: luz fria de neon azul e ciano com acentos quentes em laranja e magenta; estrelas e planetas coloridos; metal de blocos brilhante.","paleta":["#3D7BFF","#2EE6F0","#E040FB","#FF8A3D","#141A3A"],"cenarios":["nave espacial","estação espacial","planeta alienígena","laboratório de robôs","cidade do futuro"],"personagens":["robô de blocos","alien simpático","astronauta"],"musica":"sintetizador leve e curioso, sem bateria","efeitos":["bip","zap","motor","porta automática","whoosh"],"camera":"deriva lenta, como quem flutua; soco no bip decisivo","insercoes":["tela-numero","relogio","titulo"],"expressoes":["expressao-maravilhado","expressao-confuso","expressao-surpreso","expressao-determinado"],"cuidados":"fatos de ciência conferidos (vale a regra da curiosidade)"},{"id":"games","nome":"Games e esporte","quando":"campeonato, partida, rival, time","linha":"Luz e cores: luz de arena, holofotes brancos e destaques em verde de gramado, azul elétrico, amarelo e vermelho.","paleta":["#3FBF5A","#3D7BFF","#FFD23F","#EB2328","#FFFFFF"],"cenarios":["quadra","campo","arena de jogo","quarto gamer","fliperama"],"personagens":["rival","time","torcida","juiz"],"musica":"animada, de torcida, sem bateria","efeitos":["apito","torcida","bola","moeda de jogo","derrota de jogo"],"camera":"soco nos lances; pan acompanhando; tremor no gol","insercoes":["tela-numero","ranking","relogio","titulo"],"expressoes":["expressao-determinado","expressao-confiante","expressao-rindo","expressao-bravo","expressao-chocado"],"cuidados":"sem logotipos, marcas, jogos ou atletas de verdade"}],"personagens":[{"id":"kromo","nome":"Kromo","papel":"narrador e protagonista de todos os vídeos","status":"pronto","descricao":"Menino de uns 11 anos em estilo de avatar do Roblox, render 3D low-poly facetado; cabeça em forma de cubo com rosto 2D simples de desenho (olhos pretos ovais, sobrancelhas pretas grossas, sorriso grande); pele morena clara (#DF9550); cabelo preto (#181512) espetado e bagunçado, em blocos, saindo pelo capuz; moletom verde-limão (#A5D22B) com punhos verde-escuros, bolso canguru e cordões pretos; o capuz fica sempre levantado e é a cabeça de um zumbi fofo de desenho (um olho grande de pálpebra caída e um olho menor coberto por um curativo bege em X, costuras verde-escuras, remendo rasgado na lateral, dentes brancos tortos em volta da abertura do rosto); calça jogger cinza-escura; tênis brancos com cadarço branco e sola verde-limão.","referencias":["producao/avatar/oficial/folha-4-vistas.png","producao/avatar/oficial/expressoes-feliz-rindo-assustado-envergonhado.png","producao/avatar/oficial/expressoes-bravo-triste-chorando-surpreso.png","producao/avatar/oficial/expressoes-apaixonado-piscando-pensativo-confiante.png"],"pecas":"as expressões e as poses abaixo; no tamanho da montagem, saem de: python3 -I ferramentas/avatar_pecas.py producao/avatar/oficial PASTA"},{"id":"kromo-zumbi","nome":"Kromo zumbi","papel":"o Kromo quando vira zumbi (vídeo 01)","status":"falta","descricao":"o Kromo de sempre, com a pele do rosto e das mãos verde-acinzentada clara (#98BF8C), olheiras verde-escuras leves e pálpebras caídas; fofo, sem sangue e sem feridas. Enquanto não chega, 'zumbi': true pinta a pele das peças.","pedido":"producao/avatar/prompts-chatgpt.md, pedido 6"},{"id":"kromo-thumbnail","nome":"Kromo da thumbnail","papel":"close de choque para as thumbnails","status":"falta","pedido":"producao/avatar/prompts-chatgpt.md, pedido 5"},{"id":"aluna-do-zero","nome":"A aluna do zero","video":"01-zero-vira-zumbi","status":"falta","descricao":"menina de uns 11 anos, cabelo ruivo-alaranjado em duas marias-chiquinhas com elásticos amarelos, sardas, camiseta amarela com uma estrela branca no peito, saia jeans e tênis vermelhos; zumbi, pele #98BF8C e olhos caídos","pedido":"roteiros/01-zero-vira-zumbi/imagens.md, folha da aluna"},{"id":"professora-da-prova","nome":"A professora da prova","video":"01-zero-vira-zumbi","status":"falta","descricao":"cabelo castanho curto, óculos de armação vermelha, blusa verde-água e caneta vermelha na mão","pedido":"roteiros/01-zero-vira-zumbi/imagens.md, cena 1A (desfocada, dentro da cena)"},{"id":"duda","nome":"Duda","video":"01-zero-vira-zumbi","status":"provisorio","descricao":"óculos redondos, coque com um lápis amarelo espetado, cabelo castanho-escuro, caneta vermelha no bolso, camisa azul-clara com gravatinha azul, saia azul-marinho, um caderno de cada cor","arquivo":"cerebro/assets/cenarios/duda.jpg"},{"id":"diretora-socorro","nome":"Diretora Socorro","video":"01-zero-vira-zumbi","status":"provisorio","descricao":"coque alto grisalho, óculos na ponta do nariz, blazer roxo, megafone branco","arquivo":"cerebro/assets/cenarios/diretora-telao.jpg"},{"id":"alunos-zumbis","nome":"Alunos zumbis","video":"01-zero-vira-zumbi","status":"provisorio","descricao":"crianças de uns 11 anos com pele verde-acinzentada clara (#98BF8C), olhos caídos de sono, roupas do dia a dia variadas; lentos, braços para a frente, adoram brócolis e não mordem ninguém","arquivo":"cerebro/assets/cenarios/multidao-virando.jpg"}],"expressoes":[{"id":"expressao-feliz","nome":"feliz","quando":"apresentação, coisa boa acontecendo","status":"pronto"},{"id":"expressao-rindo","nome":"rindo","quando":"piada contada por ele, alívio","status":"pronto"},{"id":"expressao-confiante","nome":"confiante","quando":"plano, desafio, 'eu sabia'","status":"pronto"},{"id":"expressao-piscando","nome":"piscando","quando":"cumplicidade com quem assiste, segredo","status":"pronto"},{"id":"expressao-apaixonado","nome":"apaixonado","quando":"a crush aparece","status":"pronto"},{"id":"expressao-envergonhado","nome":"envergonhado","quando":"erro dele, vergonha, 'eu inclusive'","status":"pronto"},{"id":"expressao-surpreso","nome":"surpreso","quando":"descoberta, virada pequena","status":"pronto"},{"id":"expressao-assustado","nome":"assustado","quando":"susto, ameaça, revelação contra ele","status":"pronto"},{"id":"expressao-pensativo","nome":"pensativo","quando":"dúvida, plano se formando","status":"pronto"},{"id":"expressao-triste","nome":"triste","quando":"perda, castigo","status":"pronto"},{"id":"expressao-chorando","nome":"chorando","quando":"o fundo do poço","status":"pronto"},{"id":"expressao-bravo","nome":"bravo","quando":"injustiça, vilão","status":"pronto"},{"id":"expressao-chocado","nome":"chocado","descricao":"chocado, com os olhos enormes e a boca bem aberta","quando":"revelação enorme, thumbnail","status":"falta","pedido":"A1"},{"id":"expressao-gritando","nome":"gritando","descricao":"gritando de medo, com a boca enorme, os olhos fechados com força e lágrimas voando","quando":"o susto do terror, desespero cômico","status":"falta","pedido":"A1"},{"id":"expressao-apavorado","nome":"apavorado","descricao":"apavorado, com os olhos pequenos e tremidos, os dentes batendo e uma gota de suor","quando":"tensão no terror","status":"falta","pedido":"A1"},{"id":"expressao-aliviado","nome":"aliviado","descricao":"aliviado, de olhos fechados, sorrindo e com uma gota de suor escorrendo","quando":"depois do susto, 'ufa'","status":"falta","pedido":"A1"},{"id":"expressao-nojo","nome":"com nojo","descricao":"com nojo, com a língua para fora, os olhos apertados e o nariz franzido","quando":"coisa nojenta, comida ruim","status":"falta","pedido":"A2"},{"id":"expressao-desconfiado","nome":"desconfiado","descricao":"desconfiado, com um olho apertado, uma sobrancelha levantada e a boca de lado","quando":"mistério, alguém mentindo","status":"falta","pedido":"A2"},{"id":"expressao-confuso","nome":"confuso","descricao":"confuso, com as sobrancelhas tortas, a boca torta e os olhos olhando para cima","quando":"não entendeu nada","status":"falta","pedido":"A2"},{"id":"expressao-maravilhado","nome":"maravilhado","descricao":"maravilhado, com os olhos brilhando com estrelinhas e um sorriso de boca aberta","quando":"descoberta incrível, curiosidade, magia","status":"falta","pedido":"A2"},{"id":"expressao-sorriso-nervoso","nome":"sorriso nervoso","descricao":"com um sorriso amarelo, de dentes cerrados, e uma gota de suor","quando":"enrascada, mentirinha","status":"falta","pedido":"A3"},{"id":"expressao-emburrado","nome":"emburrado","descricao":"emburrado, fazendo bico, com as bochechas infladas e as sobrancelhas para baixo","quando":"birra, injustiça pequena","status":"falta","pedido":"A3"},{"id":"expressao-determinado","nome":"determinado","descricao":"determinado, com o olhar firme, as sobrancelhas baixas e um sorriso de canto","quando":"decidiu agir, começo da aventura","status":"falta","pedido":"A3"},{"id":"expressao-sonolento","nome":"sonolento","descricao":"sonolento, bocejando, com os olhos quase fechados","quando":"manhã, tédio, aula chata","status":"falta","pedido":"A3"},{"id":"expressao-metido","nome":"metido","descricao":"metido, com os olhos semicerrados, um sorriso torto e o queixo para cima","quando":"se achando, ganhou a aposta","status":"falta","pedido":"A4"},{"id":"expressao-tramando","nome":"tramando","descricao":"tramando um plano, com um sorriso maroto e as sobrancelhas para baixo","quando":"plano secreto, travessura","status":"falta","pedido":"A4"}],"poses":[{"id":"pose-01-andando","nome":"andando para a direita","quando":"chegar, ir a algum lugar (com a ação 'anda')","status":"pronto"},{"id":"pose-02-correndo","nome":"correndo","quando":"pressa, fuga, perseguição (com 'entra' e desfoque)","status":"pronto"},{"id":"pose-03-sentado","nome":"sentado no chão","quando":"conversa calma, tristeza, pensando na vida","status":"pronto"},{"id":"pose-04-apontando","nome":"apontando para a frente","quando":"'olha isso', mostrar algo, acusar","status":"pronto"},{"id":"pose-05-bracos-cruzados","nome":"de braços cruzados","quando":"desconfiança, birra, 'eu avisei'","status":"pronto"},{"id":"pose-06-pulando","nome":"pulando de alegria","quando":"comemoração (com a ação 'pulo')","status":"pronto"},{"id":"pose-07-skate","nome":"andando de skate","quando":"chegar com estilo, passagem de tempo","status":"pronto"},{"id":"pose-08-pensando","nome":"mão no queixo, pensando","quando":"plano se formando","status":"pronto"},{"id":"pose-09-caido","nome":"caído no chão, de costas","quando":"tombo, derrota cômica, desmaio de susto","status":"pronto"},{"id":"pose-10-acenando","nome":"acenando","quando":"oi, tchau, chamada do fim","status":"pronto"}],"montador":{"sobre":"Peças para montar a descrição fixa de um personagem novo, de qualquer tema. A descrição vai no modelo 'folha de personagem' (cerebro/prompt.md). As cores servem para a prévia; no prompt vai o nome.","tipos":["menino de uns 11 anos","menina de uns 11 anos","adolescente de uns 15 anos","homem adulto","mulher adulta","senhor idoso","senhora idosa"],"peles":[{"nome":"pele clara","cor":"#F2C9A0"},{"nome":"pele morena clara","cor":"#DF9550"},{"nome":"pele morena","cor":"#B06A3B"},{"nome":"pele negra","cor":"#6E4326"}],"cabelos":["cabelo espetado e bagunçado, em blocos","cabelo curto e liso","cabelo cacheado volumoso","cabelo black power","duas marias-chiquinhas","rabo de cavalo","coque alto","coque com um lápis espetado","franja reta","trancinhas","moicano","careca"],"cores_de_cabelo":[{"nome":"preto","cor":"#181512"},{"nome":"castanho-escuro","cor":"#4A2C1D"},{"nome":"castanho","cor":"#7B4A2B"},{"nome":"ruivo-alaranjado","cor":"#D9622B"},{"nome":"loiro","cor":"#E8C15A"},{"nome":"grisalho","cor":"#B9B9B9"},{"nome":"azul","cor":"#3D7BFF"},{"nome":"rosa","cor":"#FF6FB5"},{"nome":"verde","cor":"#3FBF5A"},{"nome":"roxo","cor":"#8E6CEF"}],"rosto":["sem extras","sardas","óculos redondos","óculos de armação vermelha","bochechas coradas","curativo no nariz","um dente separado","cílios longos"],"cores_de_roupa":[{"nome":"vermelho","cor":"#E53935"},{"nome":"laranja","cor":"#FF8A3D"},{"nome":"amarelo","cor":"#FFD23F"},{"nome":"verde-limão","cor":"#A5D22B"},{"nome":"verde","cor":"#3FBF5A"},{"nome":"azul","cor":"#3D7BFF"},{"nome":"azul-claro","cor":"#8FD3FF"},{"nome":"roxo","cor":"#8E6CEF"},{"nome":"rosa","cor":"#FF6FB5"},{"nome":"branco","cor":"#F5F7FA"},{"nome":"preto","cor":"#2A2A2E"},{"nome":"cinza","cor":"#8A8F98"},{"nome":"cáqui","cor":"#C8B07A"}],"roupas_de_cima":["camiseta [COR] com uma estrela branca no peito","camiseta [COR] lisa","moletom [COR] com capuz","camisa de uniforme [COR] com gravatinha","jaqueta jeans","blazer [COR]","jaleco branco de laboratório","colete de explorador [COR]","vestido [COR]","camisa de time [COR], sem número e sem escudo"],"roupas_de_baixo":["calça jogger [COR]","calça jeans","bermuda [COR]","saia jeans","saia [COR]","calça social [COR]","legging [COR]"],"sapatos":["tênis brancos","tênis [COR]","botas marrons","sapatos pretos","chinelos"],"acessorios":["nenhum","mochila [COR]","boné [COR] virado para trás","fone de ouvido","relógio de pulso","lanterna na mão","lupa na mão","caderno na mão","skate debaixo do braço","capacete de astronauta"],"versoes":[{"nome":"normal","texto":""},{"nome":"zumbi","texto":"zumbi de desenho: pele verde-acinzentada clara (#98BF8C), olhos caídos de sono e braços para a frente; fofo, sem sangue e sem feridas"},{"nome":"fantasma","texto":"fantasma de desenho: corpo de blocos translúcido azul-claro, com um brilho suave, flutuando um pouco acima do chão; fofo e medroso"},{"nome":"vampiro","texto":"vampiro de desenho: pele pálida lilás-clara, capa preta com forro vermelho e dois dentinhos pontudos; fofo, sem sangue"},{"nome":"lobisomem","texto":"lobisomem de desenho: pelos de blocos castanhos, orelhas pontudas e focinho de cachorro fofo"},{"nome":"robô","texto":"robô de blocos: corpo de metal prateado, olhos de luz azul e uma antena"},{"nome":"alien","texto":"alien de desenho: pele verde-água, duas antenas e três olhos grandes e simpáticos"},{"nome":"super-herói","texto":"super-herói de desenho: capa e máscara de olhos, sem símbolo no peito"}]},"cenarios":[{"id":"rua-segunda","nome":"Rua da cidade de manhã","tipo":"cenario","tema":"escola","status":"provisorio","arquivo":"cerebro/assets/cenarios/rua-segunda.jpg","nota":"quase vazia (gente pequena ao fundo); serve para o Kromo recortado por cima"},{"id":"quadra-diretora","nome":"Quadra com os zumbis e a diretora","tipo":"cena","tema":"escola","status":"provisorio","arquivo":"cerebro/assets/cenarios/quadra-diretora.jpg"},{"id":"diretora-telao","nome":"A diretora e o telão","tipo":"cena","tema":"escola","status":"provisorio","arquivo":"cerebro/assets/cenarios/diretora-telao.jpg"},{"id":"multidao-virando","nome":"Multidão de zumbis virando a cabeça","tipo":"cena","tema":"escola","status":"provisorio","arquivo":"cerebro/assets/cenarios/multidao-virando.jpg"},{"id":"duda-na-quadra","nome":"A Duda na quadra","tipo":"cena","tema":"escola","status":"provisorio","arquivo":"cerebro/assets/cenarios/duda.jpg"},{"id":"zumbi-brocolis","nome":"Zumbi e o brócolis no refeitório","tipo":"cena","tema":"escola","status":"provisorio","arquivo":"cerebro/assets/cenarios/zumbi-brocolis.jpg","nota":"trocada pela cena 4B (refeitório vazio)"},{"id":"faixa-festa","nome":"A faixa da festa","tipo":"cena","tema":"escola","status":"provisorio","arquivo":"cerebro/assets/cenarios/faixa-festa.jpg","nota":"tem texto na imagem, fora da regra: refazer sem texto e escrever na edição"},{"id":"meteoro","nome":"O meteoro em forma de zero","tipo":"cena","tema":"escola","status":"provisorio","arquivo":"cerebro/assets/cenarios/meteoro.jpg","nota":"o usuário não gostou; saiu do gancho"},{"id":"prova-pov","nome":"A prova vista em primeira pessoa","tipo":"cena","tema":"escola","status":"falta","pedido":"roteiros/01-zero-vira-zumbi/imagens.md, cena 1A"},{"id":"corredor-vazio","nome":"Corredor da escola vazio","tipo":"cenario","tema":"escola","status":"falta","pedido":"roteiros/01-zero-vira-zumbi/imagens.md, cena 1B"},{"id":"refeitorio-brocolis","nome":"Refeitório vazio com o brócolis","tipo":"cenario","tema":"escola","status":"falta","pedido":"roteiros/01-zero-vira-zumbi/imagens.md, cena 4B"}],"objetos":[{"id":"prova","nome":"prova","objeto":"Uma folha de prova branca, com linhas de questões rabiscadas em cinza e um quadrado vazio de borda preta para a nota","temas":["escola"]},{"id":"mochila","nome":"mochila","objeto":"Uma mochila escolar de blocos, verde-limão, com zíper e um chaveiro","temas":["escola","aventura"]},{"id":"brocolis","nome":"prato de brócolis","objeto":"Um prato branco cheio de brócolis fresco, verde-vivo, brilhando de leve","temas":["escola"]},{"id":"celular","nome":"celular","objeto":"Um celular de blocos com a tela acesa, sem nada escrito","temas":["escola","misterio"]},{"id":"lanterna","nome":"lanterna","objeto":"Uma lanterna amarela de blocos, acesa, com um facho de luz quente","temas":["terror","misterio","aventura"]},{"id":"vela","nome":"vela","objeto":"Uma vela num castiçal de metal, com a chama alaranjada","temas":["terror"]},{"id":"chave-antiga","nome":"chave antiga","objeto":"Uma chave antiga, grande e dourada, de blocos","temas":["terror","misterio","fantasia"]},{"id":"livro-velho","nome":"livro velho","objeto":"Um livro velho de capa roxa, fechado, com cantos de metal","temas":["terror","fantasia","misterio"]},{"id":"lupa","nome":"lupa","objeto":"Uma lupa de cabo vermelho","temas":["misterio","curiosidade"]},{"id":"pegada","nome":"pegada misteriosa","objeto":"Uma pegada de lama no chão, vista de cima","temas":["misterio"]},{"id":"microscopio","nome":"microscópio","objeto":"Um microscópio branco e azul de blocos","temas":["curiosidade"]},{"id":"globo","nome":"globo terrestre","objeto":"Um globo terrestre de blocos, colorido, sem nomes escritos","temas":["curiosidade"]},{"id":"tubo-de-ensaio","nome":"tubo de ensaio","objeto":"Um tubo de ensaio com um líquido verde borbulhante","temas":["curiosidade","fantasia"]},{"id":"foguete","nome":"foguete","objeto":"Um foguete branco e vermelho de blocos, com fogo laranja saindo embaixo","temas":["espaco","curiosidade"]},{"id":"varinha","nome":"varinha mágica","objeto":"Uma varinha de madeira com uma estrela dourada brilhando na ponta","temas":["fantasia"]},{"id":"pocao","nome":"poção","objeto":"Um frasco redondo com uma poção rosa brilhante e uma rolha","temas":["fantasia"]},{"id":"controle","nome":"controle de videogame","objeto":"Um controle de videogame de blocos, sem marca","temas":["games"]},{"id":"trofeu","nome":"troféu","objeto":"Um troféu dourado brilhante de blocos","temas":["games","misterio"]},{"id":"bola","nome":"bola","objeto":"Uma bola de futebol de blocos","temas":["games"]},{"id":"mapa-do-tesouro","nome":"mapa do tesouro","objeto":"Um mapa do tesouro de papel velho, com um X vermelho, sem letras","temas":["aventura","misterio"]}],"materiais":[{"id":"plastico-liso","nome":"plástico liso (o padrão)","texto":"superfícies lisas de plástico com facetas low-poly","onde":"tudo, em todo prompt (já está no bloco de estilo)"},{"id":"blocos","nome":"formas de blocos","texto":"formas de blocos","onde":"cenários e objetos (já está nos blocos de cenário e de objeto)"},{"id":"metal","nome":"metal de blocos","texto":"metal prateado de blocos, com brilho","onde":"robôs, naves, troféus"},{"id":"translucido","nome":"translúcido com brilho","texto":"bloco translúcido azul-claro com brilho suave","onde":"fantasmas, hologramas"},{"id":"madeira","nome":"madeira de blocos","texto":"madeira de blocos com veios simples","onde":"casas, móveis, barcos"},{"id":"pedra","nome":"pedra de blocos","texto":"pedra de blocos cinza-azulada","onde":"castelos, cavernas, meteoros"},{"id":"tecido","nome":"tecido","texto":"tecido liso de cores vivas, com dobras simples","onde":"roupas, capas, cortinas"},{"id":"agua","nome":"água","texto":"água azul-turquesa brilhante, de facetas","onde":"rio, mar, piscina"},{"id":"brilho-magico","nome":"brilhos mágicos","texto":"brilhos e partículas douradas flutuando","onde":"magia, poder, transformação"},{"id":"nevoa","nome":"névoa colorida","texto":"névoa lilás leve","onde":"terror, mistério (já está na linha do terror)"},{"id":"neon","nome":"neon","texto":"luzes de neon azul e magenta","onde":"espaço, arena, fliperama"}],"movimentos":[{"id":"entra-baixo","nome":"entrar de baixo","json":{"entra":{"de":"baixo"}},"curva":"passa e volta","quando":"o personagem aparece no começo do plano","demo":"Entrar de baixo"},{"id":"entra-lado","nome":"entrar pelo lado","json":{"entra":{"de":"esquerda"}},"curva":"passa e volta","quando":"chegar na cena vindo de fora (ou 'direita')"},{"id":"entra-pulo","nome":"surgir do chão","json":{"entra":{"de":"pulo"}},"curva":"passa e volta","quando":"aparecer de surpresa"},{"id":"pulo","nome":"pulo","json":{"acoes":[{"tipo":"pulo","em":0.5}]},"curva":"agacha, parábola e assenta","quando":"comemoração, susto bom","demo":"Pulo"},{"id":"pulinho","nome":"pulinho","json":{"acoes":[{"tipo":"pulinho","em":0.3}]},"curva":"agacha, parábola e assenta","quando":"animação pequena, 'eba'"},{"id":"susto","nome":"susto","json":{"acoes":[{"tipo":"susto","em":0.5}]},"curva":"pulo curto e tremida que diminui","quando":"revelação, barulho, susto","demo":"Susto"},{"id":"treme","nome":"tremer","json":{"acoes":[{"tipo":"treme","em":0.4,"duracao":0.8}]},"curva":"tremida que diminui","quando":"raiva, medo, frio","demo":"Tremer de raiva"},{"id":"anda","nome":"andar","json":{"acoes":[{"tipo":"anda","em":0.2,"ate":0.7,"duracao":1.4}]},"curva":"easy ease, com o balanço dos passos","quando":"ir de um lugar a outro (use a pose andando)","demo":"Andar"},{"id":"vira","nome":"virar","json":{"acoes":[{"tipo":"vira","em":0.7}]},"curva":"easy ease","quando":"mudar de lado, olhar para trás","demo":"Virar"},{"id":"sai","nome":"sair","json":{"acoes":[{"tipo":"sai","em":0.9,"para":"direita"}]},"curva":"ease in","quando":"ir embora, fugir","demo":"Sair pela direita"},{"id":"respira","nome":"respirar","json":{"respira":true},"curva":"seno lento","quando":"todo plano parado: o personagem continua vivo","demo":"Respirar (parado, mas vivo)"},{"id":"balanca","nome":"balançar de zumbi","json":{"zumbi":true,"balanca":true},"curva":"seno lento","quando":"zumbi parado, tontura","demo":"Balançar de zumbi"},{"id":"fala","nome":"pulinhos na fala","json":{"fala":true},"curva":"um pulso por palavra","quando":"quem está falando no plano","demo":"Pulinhos na fala"},{"id":"troca-seca","nome":"troca seca de expressão","json":{"trocas":[{"quando":"palavra","peca":"expressao-surpreso"}]},"curva":"corte seco","quando":"a emoção muda na palavra-chave","demo":"Troca seca de expressão"},{"id":"transformacao","nome":"transformação","json":{"trocas":[{"quando":"palavra","peca":"PECA-DO-MEIO","funde":0.25},{"quando":"outra palavra","peca":"PECA-FINAL","funde":0.25}]},"curva":"easy ease na fusão","quando":"gente virando zumbi, fantasma, bicho (folha de transformação)"},{"id":"chaves","nome":"caminho livre (chaves)","json":{"chaves":[{"t":0,"x":0.3},{"t":1.2,"x":0.6,"curva":"freio longo"}]},"curva":"a de cada chave","quando":"qualquer movimento fora da lista: x, base, altura e ângulo"},{"id":"desfoque","nome":"desfoque de movimento","json":{"obturador":0.32},"curva":"—","quando":"sempre ligado (o padrão); 0 desliga","demo":"Desfoque de movimento: ligado"},{"id":"espelhar","nome":"espelhar","json":{"espelhar":true},"curva":"—","quando":"o personagem olhando para o outro lado"}],"camera":[{"id":"receita","nome":"deriva lenta (vale para todo plano)","json":{"camera":{"zoom_base":1.06,"deriva_zoom":0.006,"deriva_pan":0.01,"soco":0.0}},"quando":"no topo do montagem.json, sempre","demo":"Câmera: deriva lenta"},{"id":"soco","nome":"soco no corte","json":{"soco":0.022},"quando":"batidas fortes: revelação, número, susto, carimbo","demo":"Câmera: soco no corte"},{"id":"soco-forte","nome":"soco forte","json":{"soco":0.04},"quando":"o susto do terror"},{"id":"aproximacao","nome":"aproximação dramática","json":{"zoom":[1.06,1.3],"curva_zoom":"ease in"},"quando":"tensão crescendo","demo":"Câmera: aproximação dramática"},{"id":"pan-de-pista","nome":"pan de um ponto a outro","json":{"zoom":[1.3,1.3],"centro":[0.3,0.5],"centro_fim":[0.7,0.5],"curva_zoom":"suave"},"quando":"ir de uma pista a outra, mostrar uma comparação"},{"id":"tremor","nome":"tremor","json":{"tremor":0.3},"quando":"impacto, susto, explosão"},{"id":"close-fundo-desfocado","nome":"close com o fundo desfocado","json":{"desfoque":10,"escurecer":0.15},"quando":"o Kromo em primeiro plano falando com quem assiste"}],"insercoes":[{"id":"legenda","nome":"legenda","json":{"legenda":{"chaves":["palavra"]}},"quando":"sempre; as palavras-chave ficam vermelhas"},{"id":"tela-numero","nome":"número no telão","json":{"tipo":"tela","caixa":[0.3,0.1,0.7,0.45],"numero":"10","pulo":true,"quando":"dez"},"quando":"contagem, nota, número da curiosidade"},{"id":"tela-gabarito","nome":"gabarito no telão","json":{"tipo":"tela","caixa":[0.3,0.1,0.7,0.45],"gabarito":true},"quando":"prova, gabarito"},{"id":"carimbo","nome":"carimbo","json":{"tipo":"carimbo","texto":"FALSO","x":0.5,"y":0.45,"tamanho":0.12,"angulo":-12,"quando":"falso"},"quando":"veredito, mentira descoberta"},{"id":"xis","nome":"X vermelho","json":{"tipo":"xis","x":0.5,"y":0.45,"tamanho":0.3,"quando":"não"},"quando":"proibido, errado, cancelado"},{"id":"nota","nome":"zero escrito à mão","json":{"tipo":"nota","x":0.62,"y":0.4,"tamanho":0.2,"quando":"zero"},"quando":"nota, marcação feita à mão"},{"id":"relogio","nome":"relógio","json":{"tipo":"relogio","cx":0.8,"cy":0.25,"raio":0.12,"hora":11,"minuto":50,"ate":[12,0],"duracao":1.2},"quando":"prazo, meia-noite, tempo passando"},{"id":"titulo","nome":"título na tela","json":{"tipo":"titulo","texto":"SEGUNDA-FEIRA","y":0.2,"tamanho":0.09},"quando":"mudança de dia ou de lugar"},{"id":"ranking","nome":"ranking","json":{"tipo":"ranking"},"quando":"comparação, lista (ver producao/testes/2026-12-03-teste-20s/montagem.json)"},{"id":"lembranca","nome":"lembrança","json":{"efeito":"lembranca"},"quando":"flashback, 'isso me lembrou'"},{"id":"rebobinar","nome":"rebobinar","json":{"rebobinar":{"duracao":0.8,"de":3}},"quando":"'voltando um pouco no tempo'"},{"id":"megafone","nome":"voz de megafone","json":{"megafone":[6]},"quando":"fala pelo megafone ou alto-falante (só as palavras entre aspas)"}],"planos_tipo":[{"id":"fala-simples","nome":"fala simples","quanto":"metade dos planos","quando":"o Kromo conta a história; nada de especial acontece","combina":{"expressao":"a da emoção da frase","movimento":["respira","fala"],"camera":"receita","som":"só a música do bloco"},"json":{"fundo":"CENARIO.jpg","camadas":[{"tipo":"peca","peca":"expressao-feliz","x":0.5,"base":1.05,"altura":0.92,"respira":true,"fala":true}]}},{"id":"apresentacao","nome":"apresentação","quanto":"começo de bloco","quando":"o Kromo aparece ou fala direto com quem assiste","combina":{"expressao":"expressao-feliz","movimento":["entra-baixo","respira","fala"],"camera":"close-fundo-desfocado","som":"pop"},"json":{"fundo":"CENARIO.jpg","desfoque":10,"escurecer":0.15,"camadas":[{"tipo":"peca","peca":"expressao-feliz","x":0.5,"base":1.05,"altura":0.92,"entra":{"de":"baixo"},"respira":true,"fala":true}]}},{"id":"troca-na-palavra","nome":"troca na palavra-chave","quanto":"1 plano em cada 10","quando":"a emoção muda no meio da frase","combina":{"expressao":"duas: a de antes e a da palavra","movimento":["troca-seca","respira"],"camera":"receita","som":"efeito curto na troca, se couber"},"json":{"fundo":"CENARIO.jpg","camadas":[{"tipo":"peca","peca":"expressao-confiante","x":0.5,"base":1.05,"altura":0.92,"respira":true,"trocas":[{"quando":"PALAVRA","peca":"expressao-assustado"}]}]}},{"id":"revelacao","nome":"revelação","quanto":"nas viradas","quando":"a descoberta, a virada, o segredo contado","combina":{"expressao":"expressao-surpreso ou expressao-chocado","movimento":["susto"],"camera":"soco","som":"pausa de 0,4 a 0,6 s antes e um efeito de impacto"},"json":{"fundo":"CENARIO.jpg","soco":0.022,"camadas":[{"tipo":"peca","peca":"expressao-surpreso","x":0.5,"base":1.05,"altura":0.92,"acoes":[{"tipo":"susto","em":0.1}]}]}},{"id":"piada","nome":"piada","quanto":"em todo bloco","quando":"a piada ou o alívio cômico","combina":{"expressao":"expressao-rindo, expressao-envergonhado ou expressao-sorriso-nervoso","movimento":["pulinho","fala"],"camera":"soco","som":"pausa curta antes e um boing"},"json":{"fundo":"CENARIO.jpg","soco":0.022,"camadas":[{"tipo":"peca","peca":"expressao-envergonhado","x":0.5,"base":1.05,"altura":0.92,"acoes":[{"tipo":"pulinho","em":0.2}],"fala":true}]}},{"id":"tensao","nome":"tensão crescendo","quanto":"antes do clímax e do susto","quando":"algo vai acontecer","combina":{"expressao":"expressao-pensativo, expressao-assustado ou expressao-apavorado","movimento":["respira"],"camera":"aproximacao","som":"música tensa, tique-taque"},"json":{"fundo":"CENARIO.jpg","zoom":[1.06,1.3],"curva_zoom":"ease in","camadas":[{"tipo":"peca","peca":"expressao-assustado","x":0.5,"base":1.05,"altura":0.92,"respira":true}]}},{"id":"susto-terror","nome":"susto (terror)","quanto":"poucos por vídeo","temas":["terror"],"quando":"o susto de brincadeira","combina":{"expressao":"expressao-gritando ou expressao-assustado","movimento":["susto"],"camera":"soco-forte + tremor","som":"a música some de 0,6 a 1 s antes ('pausas'); grito curto ou buuu; uma piada em até 2 planos"},"json":{"fundo":"CENARIO.jpg","soco":0.04,"tremor":0.3,"camadas":[{"tipo":"peca","peca":"expressao-assustado","x":0.5,"base":1.05,"altura":0.92,"acoes":[{"tipo":"susto","em":0.05}]}]}},{"id":"explicacao-numero","nome":"número na tela","quanto":"nas explicações","temas":["curiosidade","espaco","games"],"quando":"um número, uma medida, uma contagem","combina":{"expressao":"expressao-pensativo ou expressao-maravilhado","movimento":["respira","fala"],"camera":"soco","insercao":"tela-numero","som":"ding"},"json":{"fundo":"CENARIO-COM-TELAO.jpg","soco":0.022,"camadas":[{"tipo":"tela","caixa":[0.3,0.1,0.7,0.45],"numero":"50","pulo":true,"quando":"NUMERO"},{"tipo":"peca","peca":"expressao-maravilhado","x":0.82,"base":1.05,"altura":0.8,"respira":true}]}},{"id":"correria","nome":"correria","quanto":"nas cenas de ação","temas":["aventura","terror","escola"],"quando":"fuga, pressa, perseguição","combina":{"pose":"pose-02-correndo","movimento":["entra-lado","desfoque"],"camera":"soco","som":"whoosh, passos correndo"},"json":{"fundo":"CENARIO.jpg","soco":0.022,"camadas":[{"tipo":"peca","peca":"pose-02-correndo","x":0.5,"base":0.95,"altura":0.72,"entra":{"de":"esquerda","duracao":0.5,"curva":"freio longo"}}]}},{"id":"virando-outra-coisa","nome":"transformação","quanto":"uma por transformação","quando":"alguém vira zumbi, fantasma, bicho","combina":{"pecas":"os desenhos 1, 2 e 3 de uma folha de transformação","movimento":["transformacao","treme"],"camera":"soco","som":"efeito mágico ou gemido"},"json":{"fundo":"CENARIO-VAZIO.jpg","soco":0.022,"camadas":[{"tipo":"peca","peca":"DESENHO-1","x":0.5,"base":0.95,"altura":0.72,"acoes":[{"tipo":"treme","em":0.2,"duracao":1.2}],"trocas":[{"quando":"PALAVRA-1","peca":"DESENHO-2","funde":0.25},{"quando":"PALAVRA-2","peca":"DESENHO-3","funde":0.25}]}]}},{"id":"flashback","nome":"lembrança","quanto":"nos flashbacks","quando":"o Kromo lembra de algo","combina":{"expressao":"a da lembrança","movimento":["respira"],"camera":"receita","insercao":"lembranca","som":"música suave"},"json":{"fundo":"CENARIO.jpg","efeito":"lembranca","camadas":[{"tipo":"peca","peca":"expressao-pensativo","x":0.5,"base":1.05,"altura":0.92,"respira":true}]}},{"id":"plano-de-lugar","nome":"plano de lugar","quanto":"começo de bloco ou de cena","quando":"mostrar onde a história está (cena completa, sem recorte)","combina":{"movimento":[],"camera":"receita ou pan-de-pista","som":"a música nova do bloco"},"json":{"fundo":"CENA-COMPLETA.jpg"}},{"id":"saida","nome":"saída","quanto":"fim de cena","quando":"o personagem vai embora","combina":{"pose":"pose-10-acenando ou pose-01-andando","movimento":["sai"],"camera":"receita","som":"whoosh"},"json":{"fundo":"CENARIO.jpg","camadas":[{"tipo":"peca","peca":"pose-10-acenando","x":0.5,"base":0.95,"altura":0.72,"acoes":[{"tipo":"sai","em":0.9,"para":"direita"}]}]}}],"som":{"regra":"música o tempo todo, uns 15 dB abaixo da voz, sem bateria; uma por bloco; paradas de 2 a 6 s antes de piadas, de momentos tristes e da revelação; 2 a 3 efeitos por minuto (cerebro/regras.md, parte 4)","efeitos_prontos_no_motor":["chiado de alto-falante","gemido de zumbi","rangido longo","rebobinar"],"musicas_provisorias":["Monkeys Spinning Monkeys (Kevin MacLeod, CC BY 4.0): cidade","The Snow Queen (Kevin MacLeod, CC BY 4.0): momentos tensos"],"falta":"a fonte da música e dos efeitos (decisão do usuário, producao/som.md)"}},"blocos":{"estilo-cena":"Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.","estilo-cenario":"Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.","estilo-folha":"Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.","estilo-objeto":"Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água."},"modelos":[{"id":"cenario-vazio","nome":"Cenário vazio","estilo":"estilo-cenario","texto":"[LINHA DO TEMA]\n\n[LUGAR], visto na altura dos olhos de uma criança, [DETALHES DO LUGAR]. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.\n\n[ESTILO]"},{"id":"folha-personagem","nome":"Folha de personagem","estilo":"estilo-folha","texto":"Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.\n\nO personagem: [DESCRIÇÃO FIXA DO PERSONAGEM].\n\n1. Em cima, à esquerda: [POSE E EXPRESSÃO 1].\n2. Em cima, à direita: [POSE E EXPRESSÃO 2].\n3. Embaixo, à esquerda: [POSE E EXPRESSÃO 3].\n4. Embaixo, à direita: [POSE E EXPRESSÃO 4].\n\nOs 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.\n\n[ESTILO]"},{"id":"folha-transformacao","nome":"Folha de transformação","estilo":"estilo-folha","texto":"Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.\n\nO personagem: [DESCRIÇÃO FIXA DO PERSONAGEM].\n\n1. Em cima, à esquerda: [POSE E EXPRESSÃO], antes da transformação.\n2. Em cima, à direita: a mesma pose e o mesmo ângulo, no meio da transformação em [TRANSFORMAÇÃO]: [O QUE JÁ MUDOU].\n3. Embaixo, à esquerda: a mesma pose e o mesmo ângulo, já transformado: [COMO FICA]. A roupa e o cabelo continuam iguais.\n4. Embaixo, à direita: o personagem já transformado, [OUTRA POSE].\n\nOs 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.\n\n[ESTILO]"},{"id":"objeto","nome":"Objeto recortado","estilo":"estilo-objeto","texto":"[OBJETO], sozinho, visto [ÂNGULO], inteiro dentro da imagem, com margem em volta. [DETALHES]. Fundo transparente (PNG), sem chão, sem sombra e sem cenário.\n\n[ESTILO]"},{"id":"cena-completa","nome":"Cena completa","estilo":"estilo-cena","texto":"[LINHA DO TEMA]\n\n[O QUE A CENA MOSTRA E ONDE], visto [ÂNGULO]. [QUEM ESTÁ NA CENA, COM A DESCRIÇÃO FIXA DE CADA UM]. [DETALHES DO MOMENTO].\n\n[ESTILO]"},{"id":"kromo-expressoes","nome":"Expressões do Kromo","estilo":null,"texto":"Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.\n\nFaça 4 expressões do mesmo personagem numa grade 2x2, cada uma da cintura para cima, de frente, com espaço entre elas e fundo transparente. Muda só o rosto 2D (olhos, sobrancelhas e boca); o capuz, as cores e a roupa continuam iguais. Expressões: [EXPRESSÃO 1]; [EXPRESSÃO 2]; [EXPRESSÃO 3]; [EXPRESSÃO 4]. Sem texto, sem logotipo, sem marca-d'água."},{"id":"kromo-pose","nome":"Pose do Kromo","estilo":null,"texto":"Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.\n\nO mesmo personagem de corpo inteiro, [POSE]. Fundo transparente, formato quadrado, o corpo inteiro dentro da imagem com uma pequena margem. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água."}],"prompt_mestre":"Ideia nova: [A IDEIA]. Siga o cérebro do canal (cerebro/LEIAME.md): monte a ficha de estilo e a base da história para eu aprovar. Depois do meu ok: roteiro, cena por cena, os prompts das imagens para eu gerar no ChatGPT e o plano de cena, sempre a partir da biblioteca e no mesmo estilo de sempre.","erros":[["O personagem mudou","\"Mantenha exatamente o personagem da imagem de referência. Mude só a pose (ou a expressão).\" Se continuar, conversa nova, com a referência anexada"],["Saiu texto, letra ou logotipo","\"Refaça igual, sem nenhum texto\""],["O fundo veio branco","\"Refaça igual, com o fundo transparente\""],["Recusou por causa da palavra \"Roblox\"","Troque \"no visual do Roblox\" por \"no visual de um jogo de blocos\""],["Ficou escuro ou apagado demais","\"Refaça com cores mais vivas e saturadas, mantendo a luz do tema\""],["No terror, ficou assustador demais","\"Refaça mais fofo e engraçado, como num desenho para crianças\""],["Nas folhas de transformação, a pose mudou","\"Deixe os desenhos 2 e 3 exatamente na pose do 1, mudando só [o que transforma]\""]],"conferir":["Todo prompt de imagem tem o bloco de estilo inteiro, sem mudar uma palavra?","A linha do tema é a da tabela de `temas.md`?","O Kromo é o de sempre (roupa, capuz, curativo)?","Uma criança de 8 anos pode ver tudo, e cada bloco tem humor?","Saturação média de 0,40 ou mais (`ferramentas/medir_cores.py`)?","De 25 a 34 cortes por minuto, a câmera andando e soco nos acentos (`ferramentas/medir_movimento.py`)?","Nada copiado das referências (história, falas, personagens, arte, música, voz)?"],"pedidos":{"A1":{"titulo":"para o terror e a thumbnail","arquivo":"expressoes-chocado-gritando-apavorado-aliviado.png","texto":"Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.\n\nFaça 4 expressões do mesmo personagem numa grade 2x2, cada uma da cintura para cima, de frente, com espaço entre elas e fundo transparente. Muda só o rosto 2D (olhos, sobrancelhas e boca); o capuz, as cores e a roupa continuam iguais. Expressões: chocado, com os olhos enormes e a boca bem aberta; gritando de medo, com a boca enorme, os olhos fechados com força e lágrimas voando; apavorado, com os olhos pequenos e tremidos, os dentes batendo e uma gota de suor; aliviado, de olhos fechados, sorrindo e com uma gota de suor escorrendo. Sem texto, sem logotipo, sem marca-d'água."},"A2":{"titulo":"para a curiosidade e o mistério","arquivo":"expressoes-nojo-desconfiado-confuso-maravilhado.png","texto":"Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.\n\nFaça 4 expressões do mesmo personagem numa grade 2x2, cada uma da cintura para cima, de frente, com espaço entre elas e fundo transparente. Muda só o rosto 2D (olhos, sobrancelhas e boca); o capuz, as cores e a roupa continuam iguais. Expressões: com nojo, com a língua para fora, os olhos apertados e o nariz franzido; desconfiado, com um olho apertado, uma sobrancelha levantada e a boca de lado; confuso, com as sobrancelhas tortas, a boca torta e os olhos olhando para cima; maravilhado, com os olhos brilhando com estrelinhas e um sorriso de boca aberta. Sem texto, sem logotipo, sem marca-d'água."},"A3":{"titulo":"para a comédia e a ação","arquivo":"expressoes-sorriso-nervoso-emburrado-determinado-sonolento.png","texto":"Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.\n\nFaça 4 expressões do mesmo personagem numa grade 2x2, cada uma da cintura para cima, de frente, com espaço entre elas e fundo transparente. Muda só o rosto 2D (olhos, sobrancelhas e boca); o capuz, as cores e a roupa continuam iguais. Expressões: com um sorriso amarelo, de dentes cerrados, e uma gota de suor; emburrado, fazendo bico, com as bochechas infladas e as sobrancelhas para baixo; determinado, com o olhar firme, as sobrancelhas baixas e um sorriso de canto; sonolento, bocejando, com os olhos quase fechados. Sem texto, sem logotipo, sem marca-d'água."},"A4":{"titulo":"as duas últimas","arquivo":"expressoes-metido-tramando.png","texto":"Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.\n\nFaça 2 expressões do mesmo personagem lado a lado, cada uma da cintura para cima, de frente, com espaço entre elas e fundo transparente. Muda só o rosto 2D (olhos, sobrancelhas e boca); o capuz, as cores e a roupa continuam iguais. Expressões: metido, com os olhos semicerrados, um sorriso torto e o queixo para cima; tramando um plano, com um sorriso maroto e as sobrancelhas para baixo. Sem texto, sem logotipo, sem marca-d'água."}},"curvas":{"linear":[0.0,0.0083,0.0167,0.025,0.0333,0.0417,0.05,0.0583,0.0667,0.075,0.0833,0.0917,0.1,0.1083,0.1167,0.125,0.1333,0.1417,0.15,0.1583,0.1667,0.175,0.1833,0.1917,0.2,0.2083,0.2167,0.225,0.2333,0.2417,0.25,0.2583,0.2667,0.275,0.2833,0.2917,0.3,0.3083,0.3167,0.325,0.3333,0.3417,0.35,0.3583,0.3667,0.375,0.3833,0.3917,0.4,0.4083,0.4167,0.425,0.4333,0.4417,0.45,0.4583,0.4667,0.475,0.4833,0.4917,0.5,0.5083,0.5167,0.525,0.5333,0.5417,0.55,0.5583,0.5667,0.575,0.5833,0.5917,0.6,0.6083,0.6167,0.625,0.6333,0.6417,0.65,0.6583,0.6667,0.675,0.6833,0.6917,0.7,0.7083,0.7167,0.725,0.7333,0.7417,0.75,0.7583,0.7667,0.775,0.7833,0.7917,0.8,0.8083,0.8167,0.825,0.8333,0.8417,0.85,0.8583,0.8667,0.875,0.8833,0.8917,0.9,0.9083,0.9167,0.925,0.9333,0.9417,0.95,0.9583,0.9667,0.975,0.9833,0.9917,1.0],"easy ease":[0.0,0.0002,0.0008,0.0018,0.0033,0.0051,0.0072,0.0098,0.0127,0.016,0.0197,0.0237,0.028,0.0327,0.0377,0.043,0.0486,0.0545,0.0608,0.0673,0.0741,0.0812,0.0885,0.0961,0.104,0.1121,0.1205,0.1291,0.1379,0.147,0.1562,0.1657,0.1754,0.1853,0.1953,0.2056,0.216,0.2266,0.2373,0.2482,0.2593,0.2704,0.2817,0.2932,0.3047,0.3164,0.3282,0.34,0.352,0.364,0.3762,0.3883,0.4006,0.4129,0.4253,0.4376,0.4501,0.4625,0.475,0.4875,0.5,0.5125,0.525,0.5375,0.5499,0.5624,0.5747,0.5871,0.5994,0.6117,0.6238,0.636,0.648,0.66,0.6718,0.6836,0.6953,0.7068,0.7183,0.7296,0.7407,0.7518,0.7627,0.7734,0.784,0.7944,0.8047,0.8147,0.8246,0.8343,0.8437,0.853,0.8621,0.8709,0.8795,0.8879,0.896,0.9039,0.9115,0.9188,0.9259,0.9327,0.9392,0.9455,0.9514,0.957,0.9623,0.9673,0.972,0.9763,0.9803,0.984,0.9873,0.9902,0.9928,0.9949,0.9967,0.9982,0.9992,0.9998,1.0],"suave":[0.0,0.0001,0.0006,0.0014,0.0025,0.0039,0.0058,0.008,0.0106,0.0137,0.0173,0.0213,0.0259,0.031,0.0367,0.043,0.0499,0.0576,0.066,0.0751,0.0851,0.0959,0.1077,0.1203,0.1339,0.1486,0.1642,0.1808,0.1985,0.2171,0.2366,0.2569,0.2781,0.2998,0.322,0.3446,0.3673,0.3901,0.4127,0.4352,0.4573,0.4789,0.5,0.5205,0.5405,0.5597,0.5783,0.5963,0.6136,0.6302,0.6462,0.6616,0.6764,0.6906,0.7043,0.7174,0.73,0.7421,0.7537,0.7648,0.7756,0.7859,0.7958,0.8053,0.8144,0.8232,0.8317,0.8398,0.8476,0.8551,0.8624,0.8693,0.876,0.8824,0.8885,0.8945,0.9002,0.9056,0.9109,0.9159,0.9208,0.9254,0.9299,0.9342,0.9382,0.9422,0.9459,0.9495,0.953,0.9562,0.9594,0.9624,0.9652,0.9679,0.9705,0.9729,0.9753,0.9775,0.9795,0.9815,0.9834,0.9851,0.9867,0.9882,0.9897,0.991,0.9922,0.9933,0.9944,0.9953,0.9961,0.9969,0.9976,0.9981,0.9986,0.9991,0.9994,0.9997,0.9999,1.0,1.0],"ease in":[0.0,0.0001,0.0005,0.0011,0.002,0.0031,0.0045,0.006,0.0078,0.0098,0.012,0.0144,0.017,0.0198,0.0228,0.026,0.0293,0.0329,0.0366,0.0405,0.0445,0.0487,0.0531,0.0576,0.0623,0.0671,0.0721,0.0772,0.0825,0.0879,0.0935,0.0992,0.105,0.1109,0.117,0.1232,0.1296,0.136,0.1426,0.1493,0.1562,0.1631,0.1702,0.1773,0.1846,0.192,0.1995,0.2071,0.2149,0.2227,0.2306,0.2386,0.2468,0.255,0.2633,0.2718,0.2803,0.2889,0.2976,0.3065,0.3154,0.3244,0.3334,0.3426,0.3519,0.3612,0.3707,0.3802,0.3898,0.3995,0.4093,0.4192,0.4291,0.4392,0.4493,0.4595,0.4697,0.4801,0.4905,0.5011,0.5117,0.5223,0.5331,0.5439,0.5548,0.5658,0.5769,0.588,0.5992,0.6105,0.6219,0.6333,0.6448,0.6564,0.6681,0.6798,0.6916,0.7035,0.7155,0.7275,0.7397,0.7519,0.7641,0.7765,0.7889,0.8014,0.814,0.8267,0.8394,0.8523,0.8652,0.8782,0.8913,0.9045,0.9178,0.9311,0.9446,0.9582,0.972,0.9859,1.0],"ease out":[0.0,0.0141,0.028,0.0418,0.0554,0.0689,0.0822,0.0955,0.1087,0.1218,0.1348,0.1477,0.1606,0.1733,0.186,0.1986,0.2111,0.2235,0.2359,0.2481,0.2603,0.2725,0.2845,0.2965,0.3084,0.3202,0.3319,0.3436,0.3552,0.3667,0.3781,0.3895,0.4008,0.412,0.4231,0.4342,0.4452,0.4561,0.4669,0.4777,0.4883,0.4989,0.5095,0.5199,0.5303,0.5405,0.5507,0.5608,0.5709,0.5808,0.5907,0.6005,0.6102,0.6198,0.6293,0.6388,0.6481,0.6574,0.6666,0.6756,0.6846,0.6935,0.7024,0.7111,0.7197,0.7282,0.7367,0.745,0.7532,0.7614,0.7694,0.7773,0.7851,0.7929,0.8005,0.808,0.8154,0.8227,0.8298,0.8369,0.8438,0.8507,0.8574,0.864,0.8704,0.8768,0.883,0.8891,0.895,0.9008,0.9065,0.9121,0.9175,0.9228,0.9279,0.9329,0.9377,0.9424,0.9469,0.9513,0.9555,0.9595,0.9634,0.9671,0.9707,0.974,0.9772,0.9802,0.983,0.9856,0.988,0.9902,0.9922,0.994,0.9955,0.9969,0.998,0.9989,0.9995,0.9999,1.0],"estalo":[0.0,0.0513,0.1009,0.1487,0.1947,0.2388,0.2811,0.3213,0.3597,0.3961,0.4307,0.4634,0.4944,0.5236,0.5512,0.5772,0.6017,0.6247,0.6464,0.6668,0.686,0.7041,0.7211,0.7371,0.7521,0.7663,0.7796,0.7922,0.804,0.8151,0.8256,0.8355,0.8448,0.8536,0.8619,0.8698,0.8772,0.8842,0.8908,0.897,0.9029,0.9084,0.9137,0.9187,0.9234,0.9278,0.932,0.936,0.9398,0.9433,0.9467,0.9499,0.9529,0.9557,0.9584,0.961,0.9634,0.9657,0.9678,0.9699,0.9718,0.9736,0.9753,0.9769,0.9785,0.9799,0.9813,0.9826,0.9838,0.9849,0.986,0.987,0.988,0.9889,0.9897,0.9905,0.9912,0.9919,0.9926,0.9932,0.9938,0.9943,0.9948,0.9952,0.9957,0.9961,0.9964,0.9968,0.9971,0.9974,0.9977,0.9979,0.9982,0.9984,0.9986,0.9987,0.9989,0.999,0.9992,0.9993,0.9994,0.9995,0.9996,0.9996,0.9997,0.9998,0.9998,0.9998,0.9999,0.9999,0.9999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"passa e volta":[0.0,0.0378,0.0749,0.1112,0.1468,0.1815,0.2156,0.2488,0.2813,0.3131,0.3441,0.3744,0.4039,0.4327,0.4608,0.4882,0.5149,0.5408,0.566,0.5906,0.6144,0.6376,0.6601,0.6819,0.703,0.7235,0.7434,0.7625,0.7811,0.799,0.8163,0.833,0.849,0.8645,0.8794,0.8937,0.9074,0.9205,0.9331,0.9451,0.9566,0.9676,0.978,0.9879,0.9974,1.0063,1.0147,1.0227,1.0302,1.0372,1.0438,1.05,1.0557,1.061,1.0659,1.0704,1.0746,1.0783,1.0817,1.0847,1.0874,1.0898,1.0918,1.0935,1.0949,1.096,1.0969,1.0974,1.0977,1.0978,1.0976,1.0972,1.0966,1.0957,1.0947,1.0935,1.0921,1.0905,1.0888,1.0869,1.0849,1.0828,1.0806,1.0782,1.0758,1.0732,1.0706,1.068,1.0652,1.0625,1.0596,1.0568,1.0539,1.0511,1.0482,1.0453,1.0425,1.0396,1.0369,1.0341,1.0314,1.0288,1.0262,1.0237,1.0213,1.019,1.0167,1.0146,1.0126,1.0107,1.009,1.0074,1.0059,1.0046,1.0034,1.0024,1.0015,1.0009,1.0004,1.0001,1.0],"pico":[0.0,0.0,0.0001,0.0003,0.0006,0.0009,0.0013,0.0018,0.0024,0.003,0.0038,0.0046,0.0056,0.0066,0.0078,0.0091,0.0104,0.0119,0.0136,0.0153,0.0172,0.0192,0.0214,0.0237,0.0262,0.0289,0.0318,0.0348,0.0381,0.0415,0.0452,0.0492,0.0533,0.0578,0.0626,0.0676,0.0731,0.0788,0.085,0.0916,0.0987,0.1063,0.1145,0.1233,0.1328,0.1431,0.1542,0.1664,0.1798,0.1945,0.2107,0.2289,0.2493,0.2725,0.2991,0.3299,0.3659,0.4078,0.4555,0.5064,0.5563,0.6014,0.6406,0.6742,0.7031,0.7282,0.7502,0.7697,0.7872,0.8029,0.8172,0.8302,0.8422,0.8531,0.8633,0.8727,0.8814,0.8895,0.8971,0.9041,0.9108,0.917,0.9228,0.9282,0.9334,0.9382,0.9427,0.947,0.951,0.9548,0.9584,0.9617,0.9649,0.9678,0.9706,0.9732,0.9757,0.978,0.9801,0.9821,0.984,0.9857,0.9874,0.9889,0.9903,0.9915,0.9927,0.9938,0.9948,0.9957,0.9965,0.9972,0.9978,0.9983,0.9988,0.9992,0.9995,0.9997,0.9999,1.0,1.0],"pico suave":[0.0,0.0,0.0002,0.0004,0.0008,0.0013,0.0018,0.0025,0.0033,0.0043,0.0053,0.0065,0.0079,0.0093,0.011,0.0127,0.0147,0.0168,0.0191,0.0215,0.0242,0.027,0.0301,0.0334,0.0368,0.0406,0.0446,0.0488,0.0533,0.0581,0.0633,0.0687,0.0745,0.0806,0.0872,0.0941,0.1015,0.1093,0.1177,0.1266,0.136,0.1461,0.1568,0.1682,0.1804,0.1934,0.2073,0.2221,0.238,0.2549,0.2731,0.2924,0.3131,0.3351,0.3584,0.383,0.4087,0.4355,0.463,0.4909,0.5189,0.5466,0.5736,0.5998,0.6248,0.6486,0.6711,0.6923,0.7122,0.7309,0.7484,0.7647,0.78,0.7944,0.8078,0.8204,0.8323,0.8434,0.8538,0.8636,0.8729,0.8815,0.8897,0.8974,0.9047,0.9115,0.918,0.9241,0.9298,0.9352,0.9403,0.9451,0.9496,0.9538,0.9578,0.9615,0.9651,0.9684,0.9714,0.9743,0.977,0.9795,0.9819,0.984,0.986,0.9879,0.9895,0.9911,0.9925,0.9938,0.9949,0.9959,0.9968,0.9976,0.9982,0.9988,0.9992,0.9996,0.9998,1.0,1.0],"arranque tardio":[0.0,0.0,0.0001,0.0002,0.0004,0.0006,0.0009,0.0012,0.0015,0.002,0.0024,0.003,0.0036,0.0042,0.0049,0.0056,0.0065,0.0073,0.0083,0.0093,0.0103,0.0115,0.0127,0.0139,0.0153,0.0167,0.0181,0.0197,0.0213,0.023,0.0248,0.0266,0.0286,0.0306,0.0327,0.0349,0.0372,0.0395,0.042,0.0446,0.0472,0.05,0.0529,0.0558,0.0589,0.0621,0.0654,0.0688,0.0724,0.076,0.0798,0.0837,0.0878,0.092,0.0964,0.1009,0.1055,0.1103,0.1153,0.1204,0.1258,0.1313,0.137,0.1428,0.1489,0.1552,0.1618,0.1685,0.1755,0.1828,0.1903,0.1981,0.2062,0.2145,0.2232,0.2323,0.2417,0.2514,0.2615,0.2721,0.2831,0.2946,0.3065,0.319,0.3321,0.3458,0.3601,0.3751,0.3909,0.4075,0.425,0.4435,0.463,0.4837,0.5056,0.5288,0.5535,0.5798,0.6076,0.637,0.668,0.7002,0.7333,0.7666,0.7992,0.8301,0.8585,0.884,0.9063,0.9254,0.9416,0.9552,0.9664,0.9755,0.9829,0.9886,0.993,0.9962,0.9984,0.9996,1.0],"freio longo":[0.0,0.0002,0.0008,0.0018,0.0034,0.0055,0.0081,0.0114,0.0154,0.0202,0.0259,0.0326,0.0404,0.0495,0.0601,0.0722,0.0863,0.1025,0.121,0.1423,0.1664,0.1935,0.2233,0.2556,0.2894,0.3238,0.358,0.391,0.4226,0.4524,0.4803,0.5064,0.5307,0.5535,0.5748,0.5947,0.6135,0.6311,0.6477,0.6634,0.6783,0.6924,0.7057,0.7184,0.7305,0.742,0.753,0.7635,0.7735,0.7831,0.7923,0.8011,0.8095,0.8176,0.8254,0.8329,0.84,0.847,0.8536,0.86,0.8661,0.8721,0.8778,0.8833,0.8886,0.8937,0.8986,0.9033,0.9079,0.9123,0.9165,0.9206,0.9245,0.9283,0.932,0.9355,0.9389,0.9422,0.9453,0.9483,0.9512,0.954,0.9567,0.9593,0.9618,0.9642,0.9665,0.9687,0.9708,0.9728,0.9747,0.9765,0.9783,0.9799,0.9815,0.9831,0.9845,0.9859,0.9872,0.9884,0.9895,0.9906,0.9916,0.9926,0.9935,0.9943,0.9951,0.9958,0.9964,0.997,0.9975,0.998,0.9984,0.9988,0.9991,0.9994,0.9996,0.9998,0.9999,1.0,1.0],"geo all day":[0.0,0.0002,0.0007,0.0015,0.0028,0.0044,0.0064,0.0088,0.0117,0.0149,0.0187,0.0229,0.0276,0.0327,0.0384,0.0447,0.0514,0.0587,0.0666,0.0751,0.0842,0.0938,0.1041,0.1149,0.1264,0.1385,0.1512,0.1644,0.1783,0.1927,0.2076,0.223,0.2389,0.2552,0.2719,0.2889,0.3062,0.3238,0.3415,0.3594,0.3773,0.3953,0.4132,0.4311,0.4489,0.4665,0.4839,0.5011,0.518,0.5346,0.551,0.567,0.5827,0.5981,0.6131,0.6277,0.642,0.6559,0.6694,0.6826,0.6954,0.7078,0.7199,0.7316,0.743,0.754,0.7647,0.775,0.7851,0.7948,0.8042,0.8133,0.822,0.8306,0.8388,0.8467,0.8544,0.8618,0.8689,0.8758,0.8825,0.8889,0.8951,0.901,0.9067,0.9123,0.9175,0.9226,0.9275,0.9322,0.9367,0.941,0.9451,0.9491,0.9528,0.9564,0.9599,0.9631,0.9662,0.9692,0.972,0.9746,0.9771,0.9795,0.9817,0.9837,0.9857,0.9875,0.9892,0.9907,0.9921,0.9934,0.9946,0.9957,0.9966,0.9975,0.9982,0.9988,0.9993,0.9997,1.0],"soco":[0.0,0.0239,0.0476,0.0709,0.094,0.1167,0.1391,0.1612,0.183,0.2044,0.2254,0.2461,0.2664,0.2864,0.306,0.3252,0.3441,0.3626,0.3807,0.3984,0.4158,0.4328,0.4495,0.4658,0.4817,0.4972,0.5124,0.5273,0.5418,0.556,0.5698,0.5833,0.5965,0.6093,0.6218,0.6341,0.646,0.6576,0.6689,0.6799,0.6907,0.7011,0.7113,0.7212,0.7309,0.7403,0.7494,0.7583,0.767,0.7754,0.7837,0.7916,0.7994,0.8069,0.8143,0.8214,0.8283,0.835,0.8416,0.8479,0.8541,0.8601,0.8659,0.8715,0.877,0.8823,0.8875,0.8924,0.8973,0.902,0.9065,0.9109,0.9152,0.9193,0.9233,0.9271,0.9308,0.9344,0.9379,0.9413,0.9445,0.9476,0.9506,0.9535,0.9563,0.959,0.9616,0.9641,0.9665,0.9687,0.9709,0.973,0.975,0.9769,0.9787,0.9805,0.9821,0.9837,0.9852,0.9866,0.9879,0.9892,0.9903,0.9914,0.9925,0.9934,0.9943,0.9951,0.9959,0.9965,0.9972,0.9977,0.9982,0.9986,0.999,0.9993,0.9996,0.9998,0.9999,1.0,1.0],"avança e respira":[0.0,0.0002,0.0009,0.0021,0.0038,0.006,0.0086,0.0118,0.0155,0.0197,0.0245,0.0297,0.0355,0.0418,0.0486,0.056,0.0638,0.0722,0.081,0.0904,0.1002,0.1104,0.1211,0.1322,0.1436,0.1555,0.1676,0.18,0.1927,0.2056,0.2187,0.232,0.2454,0.2589,0.2724,0.2859,0.2994,0.3128,0.3261,0.3393,0.3523,0.3652,0.3778,0.3902,0.4023,0.4141,0.4257,0.4369,0.4478,0.4583,0.4685,0.4784,0.4878,0.4969,0.5057,0.514,0.522,0.5295,0.5367,0.5436,0.55,0.5564,0.5632,0.5704,0.5779,0.5859,0.5943,0.6032,0.6125,0.6222,0.6325,0.6432,0.6544,0.6661,0.6782,0.6907,0.7036,0.7168,0.7303,0.744,0.7578,0.7715,0.7853,0.7988,0.812,0.8249,0.8374,0.8495,0.861,0.872,0.8824,0.8922,0.9015,0.9103,0.9184,0.9261,0.9332,0.9399,0.9461,0.9518,0.9571,0.962,0.9666,0.9707,0.9745,0.978,0.9812,0.9841,0.9866,0.989,0.991,0.9929,0.9944,0.9958,0.997,0.9979,0.9987,0.9993,0.9997,0.9999,1.0],"dois picos":[0.0,0.0001,0.0003,0.0007,0.0012,0.0019,0.0028,0.0039,0.0052,0.0068,0.0086,0.0107,0.0131,0.0159,0.019,0.0226,0.0267,0.0313,0.0365,0.0425,0.0494,0.0572,0.0664,0.0771,0.0899,0.1054,0.1247,0.1496,0.183,0.2277,0.2781,0.3203,0.3515,0.3751,0.3936,0.4086,0.4211,0.4316,0.4407,0.4485,0.4554,0.4614,0.4667,0.4714,0.4755,0.4792,0.4824,0.4853,0.4878,0.4901,0.492,0.4937,0.4951,0.4964,0.4974,0.4982,0.4989,0.4994,0.4997,0.4999,0.5,0.5001,0.5003,0.5007,0.5012,0.5019,0.5028,0.5039,0.5052,0.5068,0.5086,0.5107,0.5131,0.5159,0.519,0.5226,0.5267,0.5313,0.5365,0.5425,0.5494,0.5572,0.5664,0.5771,0.5899,0.6054,0.6247,0.6496,0.683,0.7277,0.7781,0.8203,0.8515,0.8751,0.8936,0.9086,0.9211,0.9316,0.9407,0.9485,0.9554,0.9614,0.9667,0.9714,0.9755,0.9792,0.9824,0.9853,0.9878,0.9901,0.992,0.9937,0.9951,0.9964,0.9974,0.9982,0.9989,0.9994,0.9997,0.9999,1.0],"três picos":[0.0,0.0001,0.0004,0.001,0.0019,0.003,0.0045,0.0064,0.0087,0.0116,0.0151,0.0193,0.0244,0.0305,0.0382,0.0477,0.0599,0.0763,0.0997,0.1359,0.1854,0.2247,0.2501,0.2676,0.2807,0.2909,0.299,0.3057,0.3111,0.3157,0.3195,0.3226,0.3252,0.3274,0.3291,0.3305,0.3316,0.3324,0.3329,0.3332,0.3333,0.3334,0.3338,0.3343,0.3352,0.3364,0.3379,0.3397,0.3421,0.3449,0.3484,0.3526,0.3577,0.3639,0.3715,0.381,0.3933,0.4096,0.433,0.4693,0.5188,0.5581,0.5834,0.601,0.6141,0.6242,0.6324,0.639,0.6445,0.649,0.6528,0.6559,0.6586,0.6607,0.6625,0.6638,0.6649,0.6657,0.6663,0.6666,0.6667,0.6668,0.6671,0.6677,0.6685,0.6697,0.6712,0.6731,0.6754,0.6783,0.6817,0.6859,0.691,0.6972,0.7048,0.7144,0.7266,0.743,0.7664,0.8026,0.8521,0.8914,0.9167,0.9343,0.9474,0.9576,0.9657,0.9723,0.9778,0.9823,0.9861,0.9893,0.9919,0.994,0.9958,0.9972,0.9983,0.9991,0.9996,0.9999,1.0],"segura no meio":[0.0,0.0001,0.0004,0.001,0.0017,0.0028,0.0041,0.0058,0.0078,0.0103,0.0131,0.0165,0.0204,0.025,0.0303,0.0365,0.0438,0.0524,0.0626,0.0748,0.0899,0.1089,0.1338,0.1683,0.2179,0.2781,0.3273,0.3617,0.3867,0.4058,0.4211,0.4336,0.444,0.4527,0.4602,0.4667,0.4722,0.477,0.4812,0.4848,0.4878,0.4905,0.4927,0.4946,0.4961,0.4974,0.4984,0.4991,0.4996,0.4999,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5001,0.5004,0.501,0.5017,0.5028,0.5041,0.5058,0.5078,0.5103,0.5131,0.5165,0.5204,0.525,0.5303,0.5365,0.5438,0.5524,0.5626,0.5748,0.5899,0.6089,0.6338,0.6683,0.7179,0.7781,0.8273,0.8617,0.8867,0.9058,0.9211,0.9336,0.944,0.9527,0.9602,0.9667,0.9722,0.977,0.9812,0.9848,0.9878,0.9905,0.9927,0.9946,0.9961,0.9974,0.9984,0.9991,0.9996,0.9999,1.0],"freia e deriva":[0.0,0.0002,0.0007,0.0017,0.003,0.0048,0.007,0.0097,0.013,0.0168,0.0212,0.0262,0.032,0.0385,0.0458,0.0539,0.063,0.0731,0.0844,0.0969,0.1107,0.126,0.143,0.1617,0.1824,0.2052,0.2302,0.2577,0.2876,0.3199,0.3542,0.3902,0.427,0.4639,0.4999,0.5342,0.5663,0.5959,0.6228,0.647,0.6688,0.6882,0.7056,0.7209,0.7345,0.7466,0.7572,0.7665,0.7746,0.7816,0.7876,0.7928,0.7971,0.8007,0.804,0.8074,0.8109,0.8144,0.818,0.8216,0.8252,0.8289,0.8327,0.8365,0.8404,0.8443,0.8483,0.8523,0.8564,0.8605,0.8647,0.8689,0.8732,0.8775,0.8819,0.8863,0.8907,0.8952,0.8997,0.9042,0.9087,0.9132,0.9176,0.9221,0.9265,0.9308,0.9351,0.9393,0.9434,0.9474,0.9512,0.955,0.9586,0.962,0.9653,0.9684,0.9713,0.9741,0.9767,0.9792,0.9814,0.9836,0.9855,0.9873,0.989,0.9905,0.9919,0.9931,0.9943,0.9953,0.9962,0.9969,0.9976,0.9982,0.9987,0.9991,0.9994,0.9997,0.9999,1.0,1.0],"elástico":[0.0,0.0705,0.1628,0.2718,0.392,0.5185,0.6464,0.7717,0.8906,1.0,1.0975,1.1812,1.25,1.3034,1.3412,1.3641,1.3729,1.3689,1.3536,1.3286,1.296,1.2575,1.215,1.1703,1.125,1.0807,1.0387,1.0,0.9655,0.9359,0.9116,0.8927,0.8794,0.8713,0.8682,0.8696,0.875,0.8838,0.8954,0.909,0.924,0.9398,0.9558,0.9715,0.9863,1.0,1.0122,1.0226,1.0312,1.0379,1.0427,1.0455,1.0466,1.0461,1.0442,1.0411,1.037,1.0322,1.0269,1.0213,1.0156,1.0101,1.0048,1.0,0.9957,0.992,0.989,0.9866,0.9849,0.9839,0.9835,0.9837,0.9844,0.9855,0.9869,0.9886,0.9905,0.9925,0.9945,0.9964,0.9983,1.0,1.0015,1.0028,1.0039,1.0047,1.0053,1.0057,1.0058,1.0058,1.0055,1.0051,1.0046,1.004,1.0034,1.0027,1.002,1.0013,1.0006,1.0,0.9995,0.999,0.9986,0.9983,0.9981,0.998,0.9979,0.998,0.998,0.9982,0.9984,0.9986,0.9988,0.9991,0.9993,0.9996,0.9998,1.0,1.0002,1.0004,1.0]},"padroes":{"entra":{"duracao":0.35,"curva":"passa e volta"},"pulo":{"duracao":0.6,"altura":0.1},"pulinho":{"duracao":0.35,"altura":0.035},"susto":{"duracao":0.5,"altura":0.03,"forca":0.007},"treme":{"duracao":0.4,"forca":0.006},"anda":{"duracao":1.0,"curva":"easy ease","passos":2.2},"vira":{"duracao":0.25},"sai":{"duracao":0.3,"curva":"ease in"},"respira":{"forca":0.012,"periodo":2.6},"balanca":{"graus":3.5,"periodo":2.4},"fala":{"forca":0.03,"duracao":0.2}},"obturador":0.32,"pecas":{"expressao-apaixonado":"../assets/kromo/expressao-apaixonado.webp","expressao-assustado":"../assets/kromo/expressao-assustado.webp","expressao-bravo":"../assets/kromo/expressao-bravo.webp","expressao-chorando":"../assets/kromo/expressao-chorando.webp","expressao-confiante":"../assets/kromo/expressao-confiante.webp","expressao-envergonhado":"../assets/kromo/expressao-envergonhado.webp","expressao-feliz":"../assets/kromo/expressao-feliz.webp","expressao-pensativo":"../assets/kromo/expressao-pensativo.webp","expressao-piscando":"../assets/kromo/expressao-piscando.webp","expressao-rindo":"../assets/kromo/expressao-rindo.webp","expressao-surpreso":"../assets/kromo/expressao-surpreso.webp","expressao-triste":"../assets/kromo/expressao-triste.webp","pose-01-andando":"../assets/kromo/pose-01-andando.webp","pose-02-correndo":"../assets/kromo/pose-02-correndo.webp","pose-03-sentado":"../assets/kromo/pose-03-sentado.webp","pose-04-apontando":"../assets/kromo/pose-04-apontando.webp","pose-05-bracos-cruzados":"../assets/kromo/pose-05-bracos-cruzados.webp","pose-06-pulando":"../assets/kromo/pose-06-pulando.webp","pose-07-skate":"../assets/kromo/pose-07-skate.webp","pose-08-pensando":"../assets/kromo/pose-08-pensando.webp","pose-09-caido":"../assets/kromo/pose-09-caido.webp","pose-10-acenando":"../assets/kromo/pose-10-acenando.webp"},"urls":{"cerebro/assets/cenarios/diretora-telao.jpg":"../assets/cenarios/diretora-telao.jpg","cerebro/assets/cenarios/duda.jpg":"../assets/cenarios/duda.jpg","cerebro/assets/cenarios/faixa-festa.jpg":"../assets/cenarios/faixa-festa.jpg","cerebro/assets/cenarios/meteoro.jpg":"../assets/cenarios/meteoro.jpg","cerebro/assets/cenarios/multidao-virando.jpg":"../assets/cenarios/multidao-virando.jpg","cerebro/assets/cenarios/quadra-diretora.jpg":"../assets/cenarios/quadra-diretora.jpg","cerebro/assets/cenarios/rua-segunda.jpg":"../assets/cenarios/rua-segunda.jpg","cerebro/assets/cenarios/zumbi-brocolis.jpg":"../assets/cenarios/zumbi-brocolis.jpg","cerebro/assets/kromo/expressao-apaixonado.webp":"../assets/kromo/expressao-apaixonado.webp","cerebro/assets/kromo/expressao-assustado.webp":"../assets/kromo/expressao-assustado.webp","cerebro/assets/kromo/expressao-bravo.webp":"../assets/kromo/expressao-bravo.webp","cerebro/assets/kromo/expressao-chorando.webp":"../assets/kromo/expressao-chorando.webp","cerebro/assets/kromo/expressao-confiante.webp":"../assets/kromo/expressao-confiante.webp","cerebro/assets/kromo/expressao-envergonhado.webp":"../assets/kromo/expressao-envergonhado.webp","cerebro/assets/kromo/expressao-feliz.webp":"../assets/kromo/expressao-feliz.webp","cerebro/assets/kromo/expressao-pensativo.webp":"../assets/kromo/expressao-pensativo.webp","cerebro/assets/kromo/expressao-piscando.webp":"../assets/kromo/expressao-piscando.webp","cerebro/assets/kromo/expressao-rindo.webp":"../assets/kromo/expressao-rindo.webp","cerebro/assets/kromo/expressao-surpreso.webp":"../assets/kromo/expressao-surpreso.webp","cerebro/assets/kromo/expressao-triste.webp":"../assets/kromo/expressao-triste.webp","cerebro/assets/kromo/pose-01-andando.webp":"../assets/kromo/pose-01-andando.webp","cerebro/assets/kromo/pose-02-correndo.webp":"../assets/kromo/pose-02-correndo.webp","cerebro/assets/kromo/pose-03-sentado.webp":"../assets/kromo/pose-03-sentado.webp","cerebro/assets/kromo/pose-04-apontando.webp":"../assets/kromo/pose-04-apontando.webp","cerebro/assets/kromo/pose-05-bracos-cruzados.webp":"../assets/kromo/pose-05-bracos-cruzados.webp","cerebro/assets/kromo/pose-06-pulando.webp":"../assets/kromo/pose-06-pulando.webp","cerebro/assets/kromo/pose-07-skate.webp":"../assets/kromo/pose-07-skate.webp","cerebro/assets/kromo/pose-08-pensando.webp":"../assets/kromo/pose-08-pensando.webp","cerebro/assets/kromo/pose-09-caido.webp":"../assets/kromo/pose-09-caido.webp","cerebro/assets/kromo/pose-10-acenando.webp":"../assets/kromo/pose-10-acenando.webp"},"palco_demo":{"entra-baixo":{"peca":"expressao-feliz","x":0.5,"base":1.05,"altura":0.92},"pulo":{"peca":"pose-06-pulando","x":0.5,"base":0.95,"altura":0.72},"susto":{"peca":"expressao-assustado","x":0.5,"base":1.05,"altura":0.92},"treme":{"peca":"expressao-bravo","x":0.5,"base":1.05,"altura":0.92},"anda":{"peca":"pose-01-andando","x":0.3,"base":0.95,"altura":0.72},"vira":{"peca":"pose-04-apontando","x":0.5,"base":0.95,"altura":0.72},"sai":{"peca":"pose-10-acenando","x":0.5,"base":0.95,"altura":0.72},"respira":{"peca":"expressao-confiante","x":0.5,"base":1.05,"altura":0.92},"balanca":{"peca":"expressao-triste","x":0.5,"base":1.05,"altura":0.92},"fala":{"peca":"expressao-rindo","x":0.5,"base":1.05,"altura":0.92},"troca-seca":{"peca":"expressao-feliz","x":0.5,"base":1.05,"altura":0.92},"desfoque":{"peca":"pose-02-correndo","x":0.5,"base":0.95,"altura":0.72}},"pranchas":[["pranchas/kromo-expressoes.jpg","As expressões prontas do Kromo, com o nome de cada peça"],["pranchas/kromo-poses.jpg","As poses do Kromo, com o nome de cada peça"],["pranchas/temas.jpg","Os temas: a paleta e a linha de cada um"],["pranchas/cenarios.jpg","Os cenários e as cenas que já existem"],["pranchas/curvas.jpg","As curvas de animação"],["pranchas/movimentos-1.jpg","Os movimentos, quadro a quadro (1 de 3)"],["pranchas/movimentos-2.jpg","Os movimentos, quadro a quadro (2 de 3)"],["pranchas/movimentos-3.jpg","Os movimentos, quadro a quadro (3 de 3)"]],"cores":[{"video":"01-custki-cidade-proibido-cobrir-o-rosto","saturacao":0.43,"brilho":0.64,"paleta":[["#DEDCD6",20],["#141113",15],["#A2AAB7",13],["#D4BF92",12],["#686265",10],["#7A2C0D",9],["#C47940",9],["#9ADE73",5],["#1850AC",4],["#12821A",3]]},{"video":"02-msa-no-one-has-seen-my-real-face","saturacao":0.31,"brilho":0.56,"paleta":[["#413835",18],["#8E7E71",13],["#231C1E",12],["#60616B",10],["#B5A096",10],["#E8CDB6",10],["#EFEFE7",9],["#7D4630",9],["#EFB277",5],["#6FA0DD",3]]},{"video":"03-custki-obrigado-a-casar","saturacao":0.5,"brilho":0.52,"paleta":[["#111310",16],["#887961",14],["#ADA499",14],["#504A43",11],["#DFD2C0",11],["#5D230D",9],["#A15320",8],["#2C740C",7],["#D19D4F",5],["#5C8098",5]]},{"video":"04-msa-im-a-secret-star","saturacao":0.41,"brilho":0.48,"paleta":[["#131011",20],["#47291F",15],["#79533D",11],["#2F3A47",10],["#E3C1AA",10],["#A19084",9],["#606C74",9],["#EDEDEB",8],["#DA8F62",5],["#78AFDE",3]]},{"video":"05-tenkai-renasci-como-tigre-gordo","saturacao":0.73,"brilho":0.51,"paleta":[["#19151A",23],["#BA2F08",13],["#65220E",12],["#101D64",11],["#606042",9],["#1C3DA8",9],["#B58E59",7],["#E58910",7],["#578BCF",5],["#DBCCB4",3]]},{"video":"nosso teste: 2026-12-03-gancho","saturacao":0.27,"brilho":0.54,"paleta":[["#2A2B2F",16],["#65636F",15],["#858186",15],["#504846",15],["#A7A1A9",15],["#CECCD8",8],["#BB6859",5],["#59883C",4],["#4DA2ED",3],["#DEAB5B",3]]}]};
+const B = D.bib;
+
+// ---------- utilidades ----------
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function h(tag, attrs, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k === 'dataset') Object.assign(e.dataset, v);
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const f of filhos.flat(Infinity)) {
+    if (f === null || f === undefined || f === false) continue;
+    e.append(f instanceof Node ? f : document.createTextNode(String(f)));
+  }
+  return e;
+}
+const semAcento = s => String(s === undefined || s === null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const clone = o => JSON.parse(JSON.stringify(o));
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const virgula = (v, casas) => (casas === undefined ? String(v) : Number(v).toFixed(casas)).replace('.', ',');
+function fmt(s) {
+  const esc = String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  return esc.replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function guardar(k, v) { try { localStorage.setItem('biblioteca-kromo:' + k, v); } catch (e) { /* sem armazenamento */ } }
+function lembrar(k) { try { return localStorage.getItem('biblioteca-kromo:' + k); } catch (e) { return null; } }
+async function copiar(texto, botao) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(texto); ok = true; } catch (e) {
+    const t = h('textarea', { style: 'position:fixed;left:-9999px;top:0' }); t.value = texto; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    t.remove();
+  }
+  if (botao) {
+    const antes = botao.dataset.rotulo || botao.textContent; botao.dataset.rotulo = antes;
+    botao.textContent = ok ? 'Copiado!' : 'Não deu: selecione e copie à mão'; botao.classList.add('feito');
+    clearTimeout(botao._t); botao._t = setTimeout(() => { botao.textContent = antes; botao.classList.remove('feito'); }, 1600);
+  }
+}
+function botaoCopiar(texto, rotulo) {
+  return h('button', { type: 'button', class: 'copiar', onclick: ev => copiar(typeof texto === 'function' ? texto() : texto, ev.currentTarget) }, rotulo || 'Copiar');
+}
+function codigo(texto, rotulo) { return h('div', { class: 'codigo' }, h('pre', {}, texto), botaoCopiar(texto, rotulo)); }
+function cartao(id, busca, ...filhos) { return h('article', { class: 'cartao', id: id ? 'item-' + id : null, dataset: { busca: semAcento(busca) } }, ...filhos); }
+const NOMES_STATUS = { pronto: 'pronto', provisorio: 'provisório', falta: 'falta gerar', validado: 'validado' };
+const selo = st => h('span', { class: 'selo selo-' + st }, NOMES_STATUS[st] || st);
+const chips = (lista, extra) => h('div', { class: 'chips' }, (lista || []).map(x => h('span', { class: 'chip ' + (extra || '') }, x)));
+const jsonCurto = o => JSON.stringify(o).replace(/":/g, '": ').replace(/,"/g, ', "').replace(/,\{/g, ', {').replace(/,\[/g, ', [');
+function detalhe(titulo, conteudo) { return h('div', { class: 'detalhe' }, h('h4', {}, titulo), conteudo); }
+const urlDe = arquivo => (arquivo && D.urls[arquivo]) || null;
+const nomeDaPeca = id => { const e = B.expressoes.concat(B.poses).find(x => x.id === id); return e ? e.nome : id; };
+
+// ---------- abas e busca ----------
+const ABAS = [['comecar', 'Começar'], ['temas', 'Temas'], ['prompt', 'Montar prompt'], ['personagem', 'Montar personagem'],
+  ['cena', 'Montar cena'], ['kromo', 'Kromo'], ['personagens', 'Personagens'], ['cenarios', 'Cenários'],
+  ['objetos', 'Objetos e materiais'], ['movimentos', 'Movimentos'], ['planos', 'Planos-tipo'], ['curvas', 'Curvas'], ['cores', 'Cores']];
+let abaAtual = 'comecar';
+function irPara(id, alvo) {
+  if (!ABAS.some(a => a[0] === id)) id = 'comecar';
+  if ($('#busca').value) { $('#busca').value = ''; }
+  abaAtual = id; aplicarBusca();
+  guardar('aba', id);
+  try { history.replaceState(null, '', '#' + id); } catch (e) { /* ok */ }
+  if (alvo) {
+    const e = document.getElementById(alvo);
+    if (e) { e.scrollIntoView({ block: 'center' }); e.classList.add('destaque'); setTimeout(() => e.classList.remove('destaque'), 1800); }
+  } else {
+    const nav = $('#abas'); if (window.scrollY > nav.offsetTop) window.scrollTo(0, nav.offsetTop);
+  }
+}
+function aplicarBusca() {
+  const bruto = $('#busca').value.trim(), q = semAcento(bruto), palavras = q.split(/\s+/).filter(Boolean);
+  const res = $('#resultado-busca');
+  if (q.length < 2) {
+    document.body.classList.remove('buscando');
+    $$('.cartao[data-busca]').forEach(c => { c.hidden = false; });
+    $$('.grupo').forEach(g => { g.hidden = false; });
+    $$('.aba').forEach(s => { s.hidden = s.dataset.aba !== abaAtual; });
+    $$('#abas button').forEach(b => b.setAttribute('aria-current', b.dataset.ir === abaAtual ? 'page' : 'false'));
+    res.hidden = true;
+    palco.visivel(abaAtual === 'cena');
+    return;
+  }
+  document.body.classList.add('buscando');
+  let n = 0;
+  $$('.cartao[data-busca]').forEach(c => { const ok = palavras.every(p => c.dataset.busca.includes(p)); c.hidden = !ok; if (ok) n++; });
+  $$('.grupo').forEach(g => { g.hidden = !g.querySelector('.cartao[data-busca]:not([hidden])'); });
+  $$('.aba').forEach(s => { s.hidden = !!s.dataset.ferramenta || !s.querySelector('.cartao[data-busca]:not([hidden])'); });
+  $$('#abas button').forEach(b => b.setAttribute('aria-current', 'false'));
+  res.hidden = false;
+  res.textContent = n ? `${n} ${n === 1 ? 'item encontrado' : 'itens encontrados'} para “${bruto}”. Apague a busca para voltar às abas.`
+                      : `Nada encontrado para “${bruto}”.`;
+  palco.visivel(false);
+}
+
+// ---------- começar ----------
+function montarComecar() {
+  $('#prompt-mestre').append(codigo(D.prompt_mestre, 'Copiar o pedido'));
+  const cam = (B.camera.find(c => c.id === 'receita') || {}).json.camera;
+  const soco = (B.camera.find(c => c.id === 'soco') || {}).json.soco;
+  const info = [
+    ['Vídeo', '1920 × 1080', '16:9, 30 quadros por segundo'],
+    ['Cortes', '25 a 34 por minuto', 'um por frase ou meia frase; expressão nova a cada corte'],
+    ['Câmera', 'nunca para', `deriva de ${virgula(+(cam.deriva_zoom * 100).toFixed(2))}% de zoom e ${virgula(+(cam.deriva_pan * 100).toFixed(2))}% de pan por segundo; soco de ${virgula(+(soco * 100).toFixed(2))}% nos acentos`],
+    ['Desfoque de movimento', 'obturador ' + virgula(D.obturador), 'em tudo o que se mexe rápido'],
+    ['Cor', 'saturação de 0,40 ou mais', 'a noite e o terror também são coloridos'],
+    ['Legenda', 'uma palavra por vez', 'Inter Black branca, com contorno preto; palavras-chave em vermelho (#EB2328), a 82% da altura'],
+    ['Voz', 'voz 3', '“Kromo - narrador (voz 3)”, umas 230 palavras por minuto'],
+    ['Música', '15 dB abaixo da voz', 'sem bateria; uma por bloco; 2 a 3 efeitos por minuto'],
+  ];
+  $('#info').append(...info.map(([a, b, c]) => h('div', {}, h('small', {}, a), h('strong', {}, b), h('small', {}, c))));
+  const s = B.som;
+  $('#som').append(h('div', { class: 'grade larga' },
+    h('div', { class: 'cartao' }, h('h4', {}, 'A regra'), h('p', {}, s.regra)),
+    h('div', { class: 'cartao' }, h('h4', {}, 'Efeitos prontos no motor'), chips(s.efeitos_prontos_no_motor),
+      h('h4', {}, 'Músicas provisórias'), h('ul', {}, s.musicas_provisorias.map(m => h('li', {}, m))),
+      h('h4', {}, 'Falta'), h('p', {}, s.falta))));
+  $('#conferir').append(...D.conferir.map(t => h('li', { html: fmt(t) })));
+  const n = { 'expressões': B.expressoes.length, 'poses': B.poses.length, 'personagens': B.personagens.length,
+    'cenários': B.cenarios.length, 'objetos': B.objetos.length, 'materiais': B.materiais.length,
+    'movimentos': B.movimentos.length, 'câmeras': B.camera.length, 'inserções': B.insercoes.length,
+    'planos-tipo': B.planos_tipo.length, 'temas': B.temas.length, 'curvas': Object.keys(D.curvas).length };
+  $('#contagem').append(...Object.entries(n).map(([k, v]) => h('span', {}, h('b', {}, v), ' ' + k)));
+  const prontas = B.expressoes.filter(e => e.status === 'pronto').length;
+  $('#contagem').append(h('span', {}, `atualizada em ${B.sobre.atualizado.split('-').reverse().join('/')}; ${prontas} de ${B.expressoes.length} expressões prontas`));
+}
+
+// ---------- temas ----------
+function montarTemas() {
+  const lista = $('#lista-temas');
+  for (const t of B.temas) {
+    const exprs = h('div', { class: 'mini-pecas' }, (t.expressoes || []).map(id => {
+      const url = D.pecas[id];
+      return url ? h('figure', { class: 'mini' }, h('img', { src: url, alt: 'Kromo ' + nomeDaPeca(id), loading: 'lazy' }), h('figcaption', {}, nomeDaPeca(id)))
+                 : h('figure', { class: 'mini' }, h('div', { class: 'mini-vazio', title: 'falta gerar' }, '?'), h('figcaption', {}, nomeDaPeca(id)));
+    }));
+    lista.append(cartao('tema-' + t.id, [t.id, t.nome, t.quando, t.linha, (t.cenarios || []).join(' '), (t.personagens || []).join(' '), t.musica,
+      (t.efeitos || []).join(' '), t.camera, t.cuidados || ''].join(' '),
+      h('div', { class: 'linha-titulo' }, h('h3', {}, t.nome), h('code', {}, t.id)),
+      h('div', { class: 'paleta', role: 'img', 'aria-label': 'Cores de destaque: ' + t.paleta.join(', ') }, t.paleta.map(c => h('span', { style: 'background:' + c, title: c }))),
+      h('p', { class: 'quando' }, 'Quando: ' + t.quando),
+      h('h4', {}, 'Linha do tema (começo do prompt)'), codigo(t.linha, 'Copiar a linha'),
+      detalhe('Cenários', chips(t.cenarios)), detalhe('Personagens e criaturas', chips(t.personagens)),
+      detalhe('Música', h('p', {}, t.musica)), detalhe('Efeitos sonoros', chips(t.efeitos)),
+      detalhe('Câmera', h('p', {}, t.camera)), detalhe('Inserções', chips(t.insercoes)),
+      detalhe('Expressões do Kromo', exprs),
+      t.cuidados ? h('p', { class: 'cuidado' }, h('strong', {}, 'Cuidados: '), t.cuidados) : null,
+      h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => abrirPrompt('cenario-vazio', t.id) }, 'Montar um cenário neste tema'))));
+  }
+}
+
+// ---------- montar prompt ----------
+const DICAS = {
+  'LUGAR': 'o corredor da escola', 'DETALHES DO LUGAR': 'armários coloridos dos dois lados e janelas com sol',
+  'OBJETO': 'Uma lanterna amarela acesa', 'ÂNGULO': 'de três quartos, um pouco de cima', 'DETALHES': 'a luz saindo pela frente',
+  'O QUE A CENA MOSTRA E ONDE': 'a quadra da escola cheia de alunos', 'QUEM ESTÁ NA CENA, COM A DESCRIÇÃO FIXA DE CADA UM': 'cada personagem com a descrição fixa dele',
+  'DETALHES DO MOMENTO': 'todos olhando para o telão, com cara de susto', 'DESCRIÇÃO FIXA DO PERSONAGEM': 'use o Montar personagem ou escolha abaixo',
+  'TRANSFORMAÇÃO': 'zumbi', 'O QUE JÁ MUDOU': 'a pele começando a ficar verde nas mãos', 'COMO FICA': 'pele verde-acinzentada e olhos caídos',
+  'OUTRA POSE': 'andando com os braços para a frente', 'POSE': 'segurando uma lanterna acesa com as duas mãos',
+  'POSE E EXPRESSÃO': 'de pé, de frente, sorrindo',
+};
+const POSES_FOLHA = ['de frente, de pé, sorrindo, com os braços ao lado do corpo', 'de frente, assustado, com as mãos no rosto',
+  'de três quartos, falando e apontando para a frente', 'de perfil, andando para a direita'];
+const LONGOS = n => /DESCRIÇÃO|DETALHES|QUEM|MOSTRA|COMO FICA|O QUE JÁ/.test(n);
+const pr = { modelo: 'cenario-vazio', tema: 'escola', valores: {} };
+function marcadores(texto) {
+  const vistos = [];
+  for (const m of texto.matchAll(/\[([^\]]+)\]/g)) if (m[1] !== 'LINHA DO TEMA' && m[1] !== 'ESTILO' && !vistos.includes(m[1])) vistos.push(m[1]);
+  return vistos;
+}
+function sugestoes(nome) {
+  const tema = B.temas.find(t => t.id === pr.tema);
+  if (nome === 'LUGAR') return tema ? tema.cenarios : [];
+  if (nome === 'ÂNGULO') return ['de frente', 'de três quartos, um pouco de cima', 'de cima', 'de lado', 'de baixo para cima', 'em primeira pessoa, pelos olhos do Kromo'];
+  if (/^EXPRESSÃO/.test(nome)) return B.expressoes.map(e => e.descricao || e.nome);
+  if (/^POSE E EXPRESSÃO/.test(nome) || nome === 'OUTRA POSE') return POSES_FOLHA;
+  if (nome === 'POSE') return B.poses.map(p => p.nome);
+  if (nome === 'TRANSFORMAÇÃO') return B.montador.versoes.filter(v => v.texto).map(v => v.nome);
+  return null;
+}
+function preencherCom(nome) {
+  const pers = B.personagens.filter(p => p.descricao).map(p => [p.nome, p.descricao]);
+  if (nome === 'DESCRIÇÃO FIXA DO PERSONAGEM') return { rotulo: 'Preencher com', modo: 'troca', opcoes: [['o personagem do Montar personagem', () => descricaoPersonagem()], ...pers] };
+  if (/^QUEM ESTÁ/.test(nome)) return { rotulo: 'Acrescentar', modo: 'junta', opcoes: [['o personagem do Montar personagem', () => descricaoPersonagem()], ...pers.map(([n, d]) => [n, n + ': ' + d])] };
+  if (nome === 'OBJETO') return { rotulo: 'Preencher com', modo: 'troca', opcoes: B.objetos.map(o => [o.nome, o.objeto]) };
+  if (nome === 'COMO FICA') return { rotulo: 'Preencher com', modo: 'troca', opcoes: B.montador.versoes.filter(v => v.texto).map(v => [v.nome, v.texto]) };
+  if (/^DETALHES/.test(nome)) return { rotulo: 'Acrescentar material', modo: 'junta', opcoes: B.materiais.map(m => [m.nome, m.texto]) };
+  return null;
+}
+function compor(modelo, temaId, valores) {
+  const tema = B.temas.find(t => t.id === temaId);
+  let t = modelo.texto.split('[LINHA DO TEMA]').join(tema ? tema.linha : '[LINHA DO TEMA]');
+  t = t.split('[ESTILO]').join(D.blocos[modelo.estilo] || '');
+  for (const nome of marcadores(modelo.texto)) {
+    const v = (valores[nome] || '').trim().replace(/[.;,\s]+$/, '');
+    const m = '[' + nome + ']';
+    if (v) { t = t.split(m).join(v); continue; }
+    if (/^DETALHES/.test(nome)) t = t.split(', ' + m + '.').join('.').split(m + '. ').join('').split(m + '.').join('');
+  }
+  return t;
+}
+const PROIBIDAS = /\b(sangue|ferida|feridas|faca|facas|arma|armas|morte|morto|morta|mortos|demonio|demonios|possessao|palhaco assassino|rosto deformado|rostos deformados|machucado|machucada|caveira|caveiras)\b/g;
+const TEXTO_NA_IMAGEM = /\b(escrito|escrita|escritos|letreiro|placa com|texto|letras|logotipo|logo|marca.d.agua|numero|numeros)\b/g;
+// O que aparece no texto sem ser negado ("sem sangue", "nem texto" não contam).
+function achados(texto, re) {
+  const saida = [];
+  for (const m of texto.matchAll(re)) {
+    const antes = texto.slice(Math.max(0, m.index - 12), m.index);
+    if (!/\b(sem|nem|nada de|nenhum|nenhuma)\s+(\w+\s+)?$/.test(antes) && !saida.includes(m[0])) saida.push(m[0]);
+  }
+  return saida;
+}
+function avisosDoPrompt(modelo, valores, saida) {
+  const av = [];
+  const faltam = marcadores(saida);
+  if (faltam.length) av.push(['ruim', 'Falta preencher: ' + faltam.join(', ') + '.']);
+  const tudo = semAcento(Object.values(valores).join(' \n '));
+  const ruins = achados(tudo, PROIBIDAS);
+  if (ruins.length) av.push(['ruim', `Fora da regra para crianças: ${ruins.join(', ')}. Troque por algo engraçado ou fofo (cerebro/temas.md, parte 3).`]);
+  const texto = achados(tudo, TEXTO_NA_IMAGEM);
+  if (texto.length) av.push(['ruim', `"${texto[0]}": a imagem não pode ter texto. Letras e números entram na edição.`]);
+  if (/no estilo d|estilo do |estilo da /.test(tudo)) av.push(['ruim', 'Nunca "no estilo de" outro canal, jogo ou personagem.']);
+  if (!av.length) av.push(['bom', modelo.estilo ? 'Tudo preenchido. O bloco de estilo e a linha do tema estão inteiros.' : 'Tudo preenchido. Anexe a imagem de referência do Kromo na conversa.']);
+  if (/kromo-/.test(modelo.id)) av.push(['bom', 'Anexe a folha de 4 vistas do Kromo (cerebro/chatgpt/referencias/01-kromo-folha-4-vistas.jpg).']);
+  return av;
+}
+function montarCamposPrompt() {
+  const caixa = $('#prompt-campos'); caixa.textContent = '';
+  const modelo = D.modelos.find(m => m.id === pr.modelo);
+  const selModelo = h('select', { id: 'pr-modelo', onchange: e => { pr.modelo = e.target.value; montarCamposPrompt(); } },
+    D.modelos.map(m => h('option', { value: m.id, selected: m.id === pr.modelo }, m.nome)));
+  caixa.append(h('label', {}, 'Tipo de imagem', selModelo));
+  if (modelo.texto.includes('[LINHA DO TEMA]')) {
+    caixa.append(h('label', {}, 'Tema', h('select', { onchange: e => { pr.tema = e.target.value; montarCamposPrompt(); } },
+      B.temas.map(t => h('option', { value: t.id, selected: t.id === pr.tema }, t.nome)))));
+  } else {
+    caixa.append(h('p', { class: 'nota' }, modelo.estilo ? 'Este tipo não leva a linha do tema: a luz fica neutra, para o recorte servir em qualquer cena.'
+                                                         : 'Este pedido usa a imagem de referência do Kromo, sem bloco de estilo.'));
+  }
+  marcadores(modelo.texto).forEach((nome, i) => {
+    const id = 'pr-campo-' + i, lista = sugestoes(nome), ajuda = preencherCom(nome);
+    const atual = pr.valores[nome] !== undefined ? pr.valores[nome] : (/^POSE E EXPRESSÃO (\d)/.test(nome) ? POSES_FOLHA[+nome.slice(-1) - 1] : '');
+    pr.valores[nome] = atual;
+    const dica = DICAS[nome.replace(/ \d$/, '')] || '';
+    const campo = LONGOS(nome)
+      ? h('textarea', { id, rows: 3, placeholder: dica, oninput: e => { pr.valores[nome] = e.target.value; atualizarPrompt(); } })
+      : h('input', { id, type: 'text', placeholder: dica, list: lista ? id + '-lista' : null, oninput: e => { pr.valores[nome] = e.target.value; atualizarPrompt(); } });
+    campo.value = atual;
+    const rotulo = h('label', { for: id }, nome.charAt(0) + nome.slice(1).toLowerCase(), campo);
+    caixa.append(rotulo);
+    if (lista) caixa.append(h('datalist', { id: id + '-lista' }, lista.map(x => h('option', { value: x }))));
+    if (ajuda) {
+      const sel = h('select', { class: 'ajuda-campo', 'aria-label': ajuda.rotulo + ' (' + nome.toLowerCase() + ')', onchange: e => {
+        const op = ajuda.opcoes[+e.target.value]; if (!op) return;
+        const v = typeof op[1] === 'function' ? op[1]() : op[1];
+        campo.value = ajuda.modo === 'junta' && campo.value.trim() ? campo.value.trim().replace(/[.;,]+$/, '') + (/^DETALHES/.test(nome) ? ', ' : '. ') + v : v;
+        pr.valores[nome] = campo.value; e.target.value = ''; atualizarPrompt();
+      } }, h('option', { value: '' }, ajuda.rotulo + '…'), ajuda.opcoes.map((op, j) => h('option', { value: j }, op[0])));
+      rotulo.append(sel);
+    }
+  });
+  atualizarPrompt();
+}
+function atualizarPrompt() {
+  const modelo = D.modelos.find(m => m.id === pr.modelo);
+  const saida = compor(modelo, pr.tema, pr.valores);
+  $('#prompt-saida').textContent = saida;
+  const av = $('#prompt-avisos'); av.textContent = '';
+  for (const [tipo, txt] of avisosDoPrompt(modelo, pr.valores, saida)) av.append(h('li', { class: tipo }, txt));
+}
+function abrirPrompt(modeloId, temaId, valores) {
+  pr.modelo = modeloId; if (temaId) pr.tema = temaId;
+  if (valores) Object.assign(pr.valores, valores);
+  montarCamposPrompt(); irPara('prompt');
+}
+function montarErros() {
+  $('#erros-chatgpt').append(h('table', { class: 'erros' }, h('thead', {}, h('tr', {}, h('th', {}, 'Aconteceu'), h('th', {}, 'Responda no ChatGPT'))),
+    h('tbody', {}, D.erros.map(([a, b]) => h('tr', {}, h('td', { html: fmt(a) }), h('td', { html: fmt(b) }))))));
+}
+
+// ---------- montar personagem ----------
+const MB = B.montador;
+const pers = { nome: 'Personagem novo', tipo: 1, pele: 0, cabelo: 4, corCabelo: 3, rosto: 1, cima: 0, corCima: 2, baixo: 3, corBaixo: 0,
+  sapatos: 1, corSapatos: 0, acessorio: 1, corAcessorio: 6, versao: 0, poses: POSES_FOLHA.slice() };
+const GENERO = { camiseta: 'f', camisa: 'f', jaqueta: 'f', 'calça': 'f', bermuda: 'f', saia: 'f', legging: 'f', mochila: 'f', 'tênis': 'mp' };
+// Concorda a cor com a peça: "camiseta amarela", "tênis vermelhos", "mochila azul-clara".
+// Nas cores compostas, só "claro" e "escuro" mudam; "verde-limão", "laranja", "rosa", "cinza" e "cáqui" não mudam.
+function flexiona(cor, genero) {
+  const partes = cor.split('-');
+  if (partes.length > 1) return /^(claro|escuro)$/.test(partes[partes.length - 1])
+    ? partes.slice(0, -1).concat(flexiona(partes[partes.length - 1], genero)).join('-') : cor;
+  if (['laranja', 'rosa', 'cinza', 'cáqui'].includes(cor)) return cor;
+  let c = cor;
+  if (genero[0] === 'f' && c.endsWith('o')) c = c.slice(0, -1) + 'a';
+  if (genero.endsWith('p')) c = c.endsWith('l') ? c.slice(0, -1) + 'is' : c + 's';
+  return c;
+}
+function comCor(peca, corIdx) {
+  if (!peca.includes('[COR]')) return peca;
+  return peca.replace('[COR]', flexiona(MB.cores_de_roupa[corIdx].nome, GENERO[peca.split(' ')[0]] || 'm'));
+}
+function textoCabelo(estilo, cor) {
+  if (estilo === 'careca') return 'careca';
+  if (estilo.startsWith('cabelo ')) return 'cabelo ' + cor + ' ' + estilo.slice(7);
+  if (estilo.startsWith('franja')) return 'cabelo ' + cor + ' com ' + estilo;
+  return 'cabelo ' + cor + ' em ' + estilo;
+}
+function juntar(lista) { return lista.length < 2 ? lista.join('') : lista.slice(0, -1).join(', ') + ' e ' + lista[lista.length - 1]; }
+function descricaoPersonagem() {
+  const s = pers, v = MB.versoes[s.versao];
+  const partes = [];
+  const mudaPele = v.texto && /pele|corpo|pelos/.test(v.texto);
+  if (!mudaPele) partes.push(MB.peles[s.pele].nome);
+  partes.push(textoCabelo(MB.cabelos[s.cabelo], MB.cores_de_cabelo[s.corCabelo].nome));
+  if (MB.rosto[s.rosto] !== 'sem extras') partes.push(MB.rosto[s.rosto]);
+  partes.push(comCor(MB.roupas_de_cima[s.cima], s.corCima));
+  if (!/vestido/.test(MB.roupas_de_cima[s.cima]) || !/^saia/.test(MB.roupas_de_baixo[s.baixo])) partes.push(comCor(MB.roupas_de_baixo[s.baixo], s.corBaixo));
+  partes.push(comCor(MB.sapatos[s.sapatos], s.corSapatos));
+  if (MB.acessorios[s.acessorio] !== 'nenhum') partes.push(comCor(MB.acessorios[s.acessorio], s.corAcessorio));
+  let d = MB.tipos[s.tipo] + ', com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; ' + juntar(partes);
+  if (v.texto) d += '; na versão ' + v.texto;
+  return d;
+}
+function promptFolha() {
+  const modelo = D.modelos.find(m => m.id === 'folha-personagem');
+  const valores = { 'DESCRIÇÃO FIXA DO PERSONAGEM': descricaoPersonagem() };
+  pers.poses.forEach((p, i) => { valores['POSE E EXPRESSÃO ' + (i + 1)] = p; });
+  return compor(modelo, null, valores);
+}
+function seletorCores(lista, chave, rotulo) {
+  const caixa = h('div', { class: 'cores-escolha', role: 'group', 'aria-label': rotulo });
+  lista.forEach((c, i) => caixa.append(h('button', { type: 'button', title: c.nome, 'aria-label': c.nome, 'aria-pressed': String(pers[chave] === i), style: 'background:' + c.cor,
+    onclick: e => { pers[chave] = i; $$('button', caixa).forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); atualizarPersonagem(); } })));
+  return caixa;
+}
+function seletor(rotulo, lista, chave, nomes) {
+  return h('label', {}, rotulo, h('select', { onchange: e => { pers[chave] = +e.target.value; atualizarPersonagem(); } },
+    lista.map((x, i) => h('option', { value: i, selected: pers[chave] === i }, nomes ? nomes(x) : x))));
+}
+function montarCamposPersonagem() {
+  const c = $('#pers-campos');
+  const corDe = x => x.replace(' [COR]', '').replace('[COR]', '');
+  c.append(
+    seletor('Tipo', MB.tipos, 'tipo'),
+    h('div', {}, h('span', { class: 'campo-titulo' }, 'Pele'), seletorCores(MB.peles, 'pele', 'Pele')),
+    seletor('Cabelo', MB.cabelos, 'cabelo'),
+    h('div', {}, h('span', { class: 'campo-titulo' }, 'Cor do cabelo'), seletorCores(MB.cores_de_cabelo, 'corCabelo', 'Cor do cabelo')),
+    seletor('Rosto', MB.rosto, 'rosto'),
+    seletor('Roupa de cima', MB.roupas_de_cima, 'cima', corDe), seletorCores(MB.cores_de_roupa, 'corCima', 'Cor da roupa de cima'),
+    seletor('Roupa de baixo', MB.roupas_de_baixo, 'baixo', corDe), seletorCores(MB.cores_de_roupa, 'corBaixo', 'Cor da roupa de baixo'),
+    seletor('Sapatos', MB.sapatos, 'sapatos', corDe), seletorCores(MB.cores_de_roupa, 'corSapatos', 'Cor dos sapatos'),
+    seletor('Acessório', MB.acessorios, 'acessorio', corDe), seletorCores(MB.cores_de_roupa, 'corAcessorio', 'Cor do acessório'),
+    seletor('Versão', MB.versoes, 'versao', v => v.nome),
+    h('p', { class: 'nota' }, 'As cores só valem para as peças marcadas com [COR] na biblioteca.'));
+  pers.poses.forEach((p, i) => {
+    const campo = h('input', { type: 'text', oninput: e => { pers.poses[i] = e.target.value; atualizarPersonagem(); } }); campo.value = p;
+    c.append(h('label', {}, 'Desenho ' + (i + 1) + ' da folha (pose e expressão)', campo));
+  });
+  c.append(h('button', { type: 'button', class: 'secundario', onclick: () => abrirPrompt('folha-personagem', null, { 'DESCRIÇÃO FIXA DO PERSONAGEM': descricaoPersonagem() }) }, 'Levar para o Montar prompt'));
+  $('#pers-copiar-desc').addEventListener('click', e => copiar(descricaoPersonagem(), e.currentTarget));
+  $('#pers-copiar-prompt').addEventListener('click', e => copiar(promptFolha(), e.currentTarget));
+  const pecas = $('#pers-pecas');
+  const amostras = l => h('div', { class: 'chips' }, l.map(x => h('span', { class: 'chip' }, h('span', { style: `display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);background:${x.cor}` }), x.nome)));
+  const grupos = [['Tipos', chips(MB.tipos)], ['Peles', amostras(MB.peles)], ['Cabelos', chips(MB.cabelos)], ['Cores de cabelo', amostras(MB.cores_de_cabelo)],
+    ['Rosto (cabeças)', chips(MB.rosto)], ['Roupas de cima', chips(MB.roupas_de_cima)], ['Roupas de baixo', chips(MB.roupas_de_baixo)],
+    ['Sapatos', chips(MB.sapatos)], ['Acessórios', chips(MB.acessorios)], ['Cores de roupa', amostras(MB.cores_de_roupa)]];
+  for (const [t, conteudo] of grupos) pecas.append(h('div', { class: 'cartao' }, h('h4', {}, t), conteudo));
+  pecas.append(h('div', { class: 'cartao' }, h('h4', {}, 'Versões'), h('ul', {}, MB.versoes.filter(v => v.texto).map(v => h('li', {}, h('strong', {}, v.nome + ': '), v.texto)))));
+}
+function atualizarPersonagem() {
+  $('#pers-descricao').textContent = descricaoPersonagem();
+  $('#pers-prompt').textContent = promptFolha();
+  desenharPersonagem($('#pers-canvas'), pers);
+}
+function escurecerCor(hex, f) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, k = 1 - f;
+  return `rgb(${Math.round(r * k)},${Math.round(g * k)},${Math.round(b * k)})`;
+}
+function desenharPersonagem(cv, s) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = 300, H = 400;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const versao = MB.versoes[s.versao].nome, tipo = MB.tipos[s.tipo];
+  const PELE_VERSAO = { zumbi: '#98BF8C', vampiro: '#D9C8F0', lobisomem: '#8A5A36', 'robô': '#C9CED6', alien: '#7FE0C8', fantasma: '#BFE6FF' };
+  const pele = PELE_VERSAO[versao] || MB.peles[s.pele].cor;
+  const corCab = MB.cores_de_cabelo[s.corCabelo].cor;
+  const cima = MB.roupas_de_cima[s.cima], baixo = MB.roupas_de_baixo[s.baixo], sap = MB.sapatos[s.sapatos], ac = MB.acessorios[s.acessorio];
+  const cor = i => MB.cores_de_roupa[i].cor;
+  const JEANS = '#3C6FB0';
+  let corCima = cima.includes('[COR]') ? cor(s.corCima) : (/jaleco/.test(cima) ? '#F5F7FA' : JEANS);
+  let corBaixo = baixo.includes('[COR]') ? cor(s.corBaixo) : JEANS;
+  const corSap = sap.includes('[COR]') ? cor(s.corSapatos) : (/brancos/.test(sap) ? '#F5F7FA' : /botas/.test(sap) ? '#6B4226' : /pretos/.test(sap) ? '#24252A' : '#3D7BFF');
+  const corAc = cor(s.corAcessorio);
+  const escala = /11 anos/.test(tipo) ? 0.88 : /15 anos/.test(tipo) ? 0.94 : 1;
+  const ret = (x, y, w, hh, c) => { g.fillStyle = c; g.fillRect(x, y, w, hh); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.2; g.strokeRect(x + .5, y + .5, w - 1, hh - 1); };
+  g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(150, 360, 70, 9, 0, 0, Math.PI * 2); g.fill();
+  g.save(); g.translate(150, 358); g.scale(escala, escala); g.translate(-150, -358);
+  if (versao === 'fantasma') { g.globalAlpha = 0.78; g.translate(0, -16); }
+  const capa = versao === 'vampiro' ? ['#26222c', '#c62828'] : versao === 'super-herói' ? ['#d32f2f', '#9a1c1c'] : null;
+  if (capa) { g.fillStyle = capa[1]; g.beginPath(); g.moveTo(98, 150); g.lineTo(202, 150); g.lineTo(222, 330); g.lineTo(78, 330); g.closePath(); g.fill();
+    g.fillStyle = capa[0]; g.beginPath(); g.moveTo(104, 150); g.lineTo(196, 150); g.lineTo(214, 326); g.lineTo(86, 326); g.closePath(); g.fill(); }
+  if (/moletom/.test(cima)) ret(110, 48, 80, 40, escurecerCor(corCima, .18));
+  // pernas e sapatos
+  const pernaPele = /bermuda|saia/.test(baixo) || /vestido/.test(cima);
+  if (versao === 'fantasma') {
+    g.fillStyle = pele; g.beginPath(); g.moveTo(104, 232); g.lineTo(196, 232); g.quadraticCurveTo(170, 300, 150, 345); g.quadraticCurveTo(130, 300, 104, 232); g.fill();
+  } else {
+    ret(105, 232, 43, 100, pernaPele ? pele : corBaixo); ret(152, 232, 43, 100, pernaPele ? pele : corBaixo);
+    if (/bermuda/.test(baixo)) { ret(103, 230, 46, 46, corBaixo); ret(151, 230, 46, 46, corBaixo); }
+    if (/legging|calça/.test(baixo) && pernaPele) { ret(105, 232, 43, 100, corBaixo); ret(152, 232, 43, 100, corBaixo); }
+    if (/jogger/.test(baixo)) { ret(105, 318, 43, 10, escurecerCor(corBaixo, .2)); ret(152, 318, 43, 10, escurecerCor(corBaixo, .2)); }
+    if (/^saia/.test(baixo) && !/vestido/.test(cima)) { g.fillStyle = corBaixo; g.beginPath(); g.moveTo(100, 228); g.lineTo(200, 228); g.lineTo(214, 282); g.lineTo(86, 282); g.closePath(); g.fill(); }
+    if (/chinelos/.test(sap)) { ret(100, 330, 52, 8, '#3D7BFF'); ret(148, 330, 52, 8, '#3D7BFF'); ret(110, 322, 30, 6, pele); ret(160, 322, 30, 6, pele); }
+    else if (/botas/.test(sap)) { ret(101, 300, 50, 40, corSap); ret(149, 300, 50, 40, corSap); }
+    else { ret(100, 326, 51, 16, corSap); ret(149, 326, 51, 16, corSap); if (/tênis/.test(sap)) { ret(100, 337, 51, 5, /brancos/.test(sap) ? '#A5D22B' : '#F5F7FA'); ret(149, 337, 51, 5, /brancos/.test(sap) ? '#A5D22B' : '#F5F7FA'); } }
+  }
+  // tronco e braços
+  const mangas = /jaleco/.test(cima) ? '#F5F7FA' : corCima;
+  ret(72, 138, 28, 86, mangas); ret(200, 138, 28, 86, mangas);
+  ret(74, 224, 24, 22, pele); ret(202, 224, 24, 22, pele);
+  if (/colete/.test(cima)) { ret(100, 134, 100, 100, '#F5F7FA'); ret(100, 134, 36, 100, corCima); ret(164, 134, 36, 100, corCima); ret(104, 170, 24, 18, escurecerCor(corCima, .2)); ret(172, 170, 24, 18, escurecerCor(corCima, .2)); }
+  else ret(100, 134, 100, 100, corCima);
+  if (/vestido/.test(cima)) { g.fillStyle = corCima; g.beginPath(); g.moveTo(100, 226); g.lineTo(200, 226); g.lineTo(218, 292); g.lineTo(82, 292); g.closePath(); g.fill(); }
+  if (/jaleco/.test(cima)) { ret(100, 134, 100, 140, '#F5F7FA'); g.strokeStyle = '#b9bec7'; g.beginPath(); g.moveTo(150, 140); g.lineTo(150, 272); g.stroke(); }
+  if (/blazer/.test(cima)) { g.fillStyle = escurecerCor(corCima, .25); g.beginPath(); g.moveTo(130, 134); g.lineTo(150, 180); g.lineTo(170, 134); g.closePath(); g.fill(); ret(146, 140, 8, 30, '#F5F7FA'); }
+  if (/estrela/.test(cima)) estrela(g, 150, 178, 18, '#FFFFFF');
+  if (/gravatinha/.test(cima)) { ret(132, 134, 36, 10, '#F5F7FA'); g.fillStyle = '#E53935'; g.beginPath(); g.moveTo(144, 144); g.lineTo(156, 144); g.lineTo(150, 172); g.closePath(); g.fill(); }
+  if (/moletom/.test(cima)) { ret(122, 196, 56, 26, escurecerCor(corCima, .12)); ret(138, 136, 4, 30, '#222'); ret(158, 136, 4, 30, '#222'); }
+  if (/time/.test(cima)) { ret(100, 134, 100, 8, escurecerCor(corCima, .3)); ret(72, 214, 28, 10, escurecerCor(corCima, .3)); ret(200, 214, 28, 10, escurecerCor(corCima, .3)); }
+  if (/jaqueta/.test(cima)) { ret(100, 134, 18, 100, escurecerCor(JEANS, .15)); ret(182, 134, 18, 100, escurecerCor(JEANS, .15)); ret(118, 134, 64, 100, '#F5F7FA'); }
+  // cabeça
+  if (/capacete/.test(ac)) { g.fillStyle = 'rgba(200,235,255,.35)'; g.beginPath(); g.arc(150, 88, 68, 0, Math.PI * 2); g.fill(); }
+  if (/black power/.test(MB.cabelos[s.cabelo])) { g.fillStyle = corCab; g.beginPath(); g.arc(150, 74, 66, 0, Math.PI * 2); g.fill(); }
+  if (/cacheado/.test(MB.cabelos[s.cabelo])) { g.fillStyle = corCab; for (const [x, y, r] of [[102, 70, 18], [116, 44, 20], [140, 34, 20], [164, 34, 20], [186, 46, 20], [200, 70, 18], [104, 98, 14], [198, 98, 14]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); } }
+  ret(105, 40, 90, 92, pele);
+  if (versao === 'lobisomem') { g.fillStyle = pele; for (const x of [108, 172]) { g.beginPath(); g.moveTo(x, 44); g.lineTo(x + 10, 16); g.lineTo(x + 20, 44); g.fill(); } ret(132, 92, 36, 26, '#C9A27A'); }
+  cabelo(g, MB.cabelos[s.cabelo], corCab);
+  // rosto
+  const olhoCor = versao === 'robô' ? '#3DB4FF' : '#15161a';
+  if (versao === 'alien') { for (const x of [124, 150, 176]) { g.fillStyle = '#15161a'; g.beginPath(); g.ellipse(x, 80, 7, 10, 0, 0, Math.PI * 2); g.fill(); } }
+  else { g.fillStyle = olhoCor; g.beginPath(); g.ellipse(132, 80, 6.5, 10, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(168, 80, 6.5, 10, 0, 0, Math.PI * 2); g.fill(); }
+  if (versao === 'zumbi') { ret(124, 70, 16, 9, pele); ret(160, 70, 16, 9, pele); }
+  g.strokeStyle = '#15161a'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(121, 63); g.lineTo(141, 61); g.moveTo(159, 61); g.lineTo(179, 63); g.stroke();
+  g.lineWidth = 4; g.beginPath(); g.arc(150, 98, 16, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+  const rosto = MB.rosto[s.rosto];
+  if (/sardas/.test(rosto)) { g.fillStyle = '#a5603a'; for (const [x, y] of [[120, 96], [126, 100], [118, 102], [180, 96], [174, 100], [182, 102]]) { g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fill(); } }
+  if (/bochechas/.test(rosto)) { g.fillStyle = 'rgba(255,111,181,.45)'; g.beginPath(); g.arc(118, 100, 8, 0, 7); g.arc(182, 100, 8, 0, 7); g.fill(); }
+  if (/óculos/.test(rosto)) { g.strokeStyle = /vermelha/.test(rosto) ? '#E53935' : '#24252A'; g.lineWidth = 3.5; g.beginPath();
+    if (/redondos/.test(rosto)) { g.arc(132, 80, 15, 0, 7); g.moveTo(183, 80); g.arc(168, 80, 15, 0, 7); } else { g.rect(116, 68, 32, 24); g.rect(152, 68, 32, 24); }
+    g.moveTo(147, 78); g.lineTo(153, 78); g.stroke(); }
+  if (/curativo/.test(rosto)) { ret(140, 86, 20, 8, '#E8C9A0'); }
+  if (/dente/.test(rosto)) { ret(143, 106, 6, 7, '#fff'); ret(151, 106, 6, 7, '#fff'); }
+  if (/cílios/.test(rosto)) { g.strokeStyle = '#15161a'; g.lineWidth = 2; g.beginPath(); for (const x of [124, 128, 172, 176]) { g.moveTo(x, 71); g.lineTo(x - 2, 66); } g.stroke(); }
+  if (versao === 'vampiro') { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(140, 104); g.lineTo(145, 104); g.lineTo(142.5, 112); g.moveTo(155, 104); g.lineTo(160, 104); g.lineTo(157.5, 112); g.fill(); }
+  if (versao === 'super-herói') { g.fillStyle = 'rgba(20,20,30,.85)'; g.fillRect(112, 70, 76, 20); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(132, 80, 6, 6, 0, 0, 7); g.ellipse(168, 80, 6, 6, 0, 0, 7); g.fill(); }
+  if (versao === 'robô') { g.strokeStyle = '#8A8F98'; g.lineWidth = 4; g.beginPath(); g.moveTo(150, 40); g.lineTo(150, 20); g.stroke(); g.fillStyle = '#E53935'; g.beginPath(); g.arc(150, 17, 6, 0, 7); g.fill(); }
+  if (versao === 'alien') { g.strokeStyle = pele; g.lineWidth = 4; g.beginPath(); g.moveTo(128, 40); g.lineTo(118, 14); g.moveTo(172, 40); g.lineTo(182, 14); g.stroke(); g.fillStyle = pele; g.beginPath(); g.arc(118, 13, 6, 0, 7); g.arc(182, 13, 6, 0, 7); g.fill(); }
+  // acessórios
+  if (/mochila/.test(ac)) { ret(104, 134, 10, 70, corAc); ret(186, 134, 10, 70, corAc); ret(200, 150, 22, 60, corAc); }
+  if (/boné/.test(ac)) { ret(103, 32, 94, 20, corAc); ret(176, 38, 36, 10, escurecerCor(corAc, .2)); }
+  if (/fone/.test(ac)) { g.strokeStyle = '#24252A'; g.lineWidth = 6; g.beginPath(); g.arc(150, 62, 52, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); ret(94, 64, 14, 30, '#24252A'); ret(192, 64, 14, 30, '#24252A'); }
+  if (/relógio/.test(ac)) ret(72, 212, 28, 8, '#24252A');
+  if (/lanterna/.test(ac)) { g.fillStyle = 'rgba(255,224,102,.45)'; g.beginPath(); g.moveTo(236, 226); g.lineTo(296, 196); g.lineTo(296, 262); g.closePath(); g.fill(); ret(204, 222, 34, 12, '#FFD23F'); }
+  if (/lupa/.test(ac)) { g.strokeStyle = '#E53935'; g.lineWidth = 6; g.beginPath(); g.moveTo(214, 238); g.lineTo(230, 214); g.stroke(); g.strokeStyle = '#8A8F98'; g.lineWidth = 4; g.fillStyle = 'rgba(190,230,255,.6)'; g.beginPath(); g.arc(240, 198, 18, 0, 7); g.fill(); g.stroke(); }
+  if (/caderno/.test(ac)) { ret(204, 206, 30, 38, corAc); ret(206, 208, 4, 34, '#fff'); }
+  if (/skate/.test(ac)) { ret(228, 120, 14, 120, '#8E6CEF'); ret(226, 132, 18, 6, '#24252A'); ret(226, 222, 18, 6, '#24252A'); }
+  g.restore();
+}
+function estrela(g, cx, cy, r, c) {
+  g.fillStyle = c; g.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); }
+  g.closePath(); g.fill();
+}
+function cabelo(g, estilo, c) {
+  const ret = (x, y, w, hh) => { g.fillStyle = c; g.fillRect(x, y, w, hh); };
+  if (estilo === 'careca') return;
+  if (/moicano/.test(estilo)) { ret(140, 22, 20, 26); return; }
+  if (/black power|cacheado/.test(estilo)) { ret(105, 34, 90, 16); return; }
+  ret(103, 32, 94, 20); ret(103, 32, 10, 40); ret(187, 32, 10, 40);
+  if (/espetado/.test(estilo)) { g.fillStyle = c; g.beginPath(); for (const x of [104, 124, 144, 164, 182]) { g.moveTo(x, 36); g.lineTo(x + 8, 14); g.lineTo(x + 18, 36); } g.fill(); }
+  if (/franja/.test(estilo)) ret(105, 40, 90, 18);
+  if (/marias/.test(estilo)) { ret(82, 46, 22, 30); ret(196, 46, 22, 30); }
+  if (/rabo/.test(estilo)) { ret(194, 40, 18, 64); }
+  if (/coque/.test(estilo)) { ret(132, 8, 36, 28); if (/lápis/.test(estilo)) { g.save(); g.translate(150, 20); g.rotate(-0.5); g.fillStyle = '#FFD23F'; g.fillRect(-4, -34, 8, 52); g.restore(); } }
+  if (/trancinhas/.test(estilo)) { ret(94, 46, 12, 96); ret(194, 46, 12, 96); }
+  if (/liso/.test(estilo)) { ret(103, 32, 94, 14); }
+}
+
+// ---------- motor de movimento (o mesmo do ferramentas/movimento.py) ----------
+const P = D.padroes;
+const CHAVE_CURVA = {};
+for (const n of Object.keys(D.curvas)) CHAVE_CURVA[semAcento(n)] = n;
+const APELIDOS = { overshoot: 'passa e volta', elastico: 'elástico' };
+function bezierCss(x1, y1, x2, y2, u) {
+  let lo = 0, hi = 1, s = .5;
+  for (let i = 0; i < 40; i++) { s = (lo + hi) / 2; const x = 3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s * s * x2 + s ** 3; if (x < u) lo = s; else hi = s; }
+  s = (lo + hi) / 2; return 3 * (1 - s) ** 2 * s * y1 + 3 * (1 - s) * s * s * y2 + s ** 3;
+}
+function bez(nome, u) {
+  if (u <= 0) return 0;
+  if (u >= 1) return 1;
+  if (Array.isArray(nome) && nome.length === 4) return bezierCss(...nome, u);
+  const s = semAcento(String(nome).trim());
+  const m = s.match(/^cubic-bezier\((.*)\)$/);
+  if (m) { const p = m[1].split(',').map(Number); if (p.length === 4 && p.every(isFinite)) return bezierCss(...p, u); }
+  const n = CHAVE_CURVA[APELIDOS[s] ? semAcento(APELIDOS[s]) : s];
+  if (!n) return u;
+  const v = D.curvas[n], k = v.length - 1, x = u * k, i = Math.floor(x);
+  return i >= k ? v[k] : v[i] + (v[i + 1] - v[i]) * (x - i);
+}
+function valorNasChaves(chaves, prop, t, padrao) {
+  const ks = (chaves || []).filter(k => prop in k).sort((a, b) => a.t - b.t);
+  if (!ks.length) return padrao;
+  if (t <= ks[0].t) return ks[0][prop];
+  for (let i = 0; i < ks.length - 1; i++) {
+    const a = ks[i], b = ks[i + 1];
+    if (t < b.t) {
+      const nome = b.curva || 'easy ease';
+      if (String(nome).trim().toLowerCase() === 'segura') return a[prop];
+      return a[prop] + (b[prop] - a[prop]) * bez(nome, (t - a.t) / (b.t - a.t));
+    }
+  }
+  return ks[ks.length - 1][prop];
+}
+const cfgDe = (v, padrao) => (v && typeof v === 'object') ? Object.assign({}, padrao, v) : Object.assign({}, padrao);
+const uDe = (tl, ini, dur) => dur > 0 ? Math.min(Math.max((tl - ini) / dur, 0), 1) : (tl >= ini ? 1 : 0);
+const onda = u => Math.sin(Math.PI * Math.min(Math.max(u, 0), 1));
+function pulo(u, altura) {
+  if (u <= 0 || u >= 1) return [0, 1];
+  if (u < .18) return [0, 1 - .10 * bez('ease out', u / .18)];
+  if (u < .82) { const v = (u - .18) / .64; return [altura * 4 * v * (1 - v), v < .5 ? 1 + .08 * (1 - 2 * v) : 1 + .05 * (2 * v - 1)]; }
+  return [0, .88 + .12 * bez('passa e volta', (u - .82) / .18)];
+}
+function aleatorio(semente) {
+  let t = (semente * 2654435761 + 0x6D2B79F5) | 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function tremida(tl, forca) { const s = Math.floor(tl * 60); return [forca * (aleatorio(2 * s) * 2 - 1), forca * .7 * (aleatorio(2 * s + 1) * 2 - 1)]; }
+function deslocamento(para, k, x, altura) {
+  if (para === 'baixo') return [0, k * altura * 1.05];
+  if (para === 'esquerda') return [-k * (x + .45), 0];
+  if (para === 'direita') return [k * (1.45 - x), 0];
+  return [0, 0];
+}
+function pose(c, tl, batidas) {
+  const ch = c.chaves || [];
+  let x = valorNasChaves(ch, 'x', tl, c.x !== undefined ? c.x : .5);
+  const base = valorNasChaves(ch, 'base', tl, c.base !== undefined ? c.base : 1);
+  let altura = valorNasChaves(ch, 'altura', tl, c.altura !== undefined ? c.altura : .8);
+  let angulo = valorNasChaves(ch, 'angulo', tl, c.angulo || 0);
+  let esticar = 1, sobe = 0, lx = 1, dx = 0, dy = 0;
+  if (c.entra) {
+    const cfg = cfgDe(typeof c.entra === 'object' ? c.entra : { de: c.entra }, P.entra);
+    const k = bez(cfg.curva, uDe(tl, 0, cfg.duracao));
+    if (cfg.de === 'pulo') altura *= Math.max(k, .05);
+    else { const [ex, ey] = deslocamento(cfg.de, 1 - k, x, altura); dx += ex; dy += ey; }
+  }
+  for (const a of (c.acoes || []).slice().sort((p, q) => p.em - q.em)) {
+    const tipo = a.tipo;
+    if (!P[tipo] || ['entra', 'respira', 'balanca', 'fala'].includes(tipo)) continue;
+    const cfg = cfgDe(a, P[tipo]), u = uDe(tl, a.em, cfg.duracao);
+    if (tipo === 'pulo' || tipo === 'pulinho') { const [s, f] = pulo(u, cfg.altura); sobe += s; esticar *= f; }
+    else if (tipo === 'susto') {
+      const [s, f] = pulo(uDe(tl, a.em, cfg.duracao * .45), cfg.altura); sobe += s; esticar *= f;
+      if (u > 0 && u < 1) { const [tx, ty] = tremida(tl, cfg.forca * (1 - u)); dx += tx; dy += ty; }
+    } else if (tipo === 'treme') {
+      if (u > 0 && u < 1) { const [tx, ty] = tremida(tl, cfg.forca * (1 - u)); dx += tx; dy += ty; }
+    } else if (tipo === 'anda') {
+      x = x + (cfg.ate - x) * bez(cfg.curva, u);
+      if (u > 0 && u < 1) { const fase = (tl - a.em) * cfg.passos; sobe += .012 * Math.abs(Math.sin(Math.PI * fase)); angulo += 2.5 * Math.sin(Math.PI * fase); }
+    } else if (tipo === 'vira') lx *= Math.cos(Math.PI * bez('easy ease', u));
+    else if (tipo === 'sai') { const k = bez(cfg.curva, u); const [ex, ey] = deslocamento(cfg.para || 'baixo', k, x, altura); dx += ex; dy += ey; }
+  }
+  for (const tr of c.trocas || []) if (tr.pulinho && tl - tr.em >= 0 && tl - tr.em < .14) esticar *= 1 - .045 * onda((tl - tr.em) / .14);
+  if (c.respira) { const cfg = cfgDe(c.respira, P.respira); esticar *= 1 + cfg.forca * Math.sin(2 * Math.PI * tl / cfg.periodo); }
+  if (c.balanca) { const cfg = cfgDe(c.balanca, P.balanca); angulo += cfg.graus * Math.sin(2 * Math.PI * tl / cfg.periodo); }
+  if (c.fala) {
+    const cfg = cfgDe(c.fala, P.fala);
+    for (const b of batidas) if (tl - b >= 0 && tl - b < cfg.duracao) { const p = onda((tl - b) / cfg.duracao); esticar *= 1 + cfg.forca * p; sobe += cfg.forca * .25 * p; }
+  }
+  if (Math.abs(lx) < .05) lx = (lx < 0 ? -1 : 1) * .05;
+  return { x: x + dx, base: base + dy, altura, angulo, esticar, sobe, lx };
+}
+function pecasNoInstante(c, tl) {
+  let nome = c.peca, mistura = null;
+  for (const tr of (c.trocas || []).slice().sort((a, b) => a.em - b.em)) {
+    if (tl < tr.em) break;
+    const f = tr.funde || 0; mistura = null;
+    if (f && tl < tr.em + f) { const k = bez('easy ease', (tl - tr.em) / f); mistura = [[nome, 1 - k], [tr.peca, k]]; }
+    nome = tr.peca;
+  }
+  return mistura || [[nome, 1]];
+}
+function cameraNoInstante(pl, cam, tl, dur, indice) {
+  const u = Math.min(Math.max(tl / Math.max(dur, 1e-6), 0), 1);
+  let z0, z1;
+  if (pl.zoom) { z0 = pl.zoom[0]; z1 = pl.zoom[1]; } else { z0 = cam.zoom_base || 1; z1 = z0 * (1 + (cam.deriva_zoom || 0) * dur); }
+  const k = pl.curva_zoom ? bez(pl.curva_zoom, u) : u;
+  let z = z0 + (z1 - z0) * k;
+  let [cx, cy] = pl.centro || [.5, .5];
+  if (pl.centro_fim) { cx += (pl.centro_fim[0] - cx) * k; cy += (pl.centro_fim[1] - cy) * k; }
+  else if (cam.deriva_pan) cx += (indice % 2 === 0 ? 1 : -1) * cam.deriva_pan * dur * u;
+  const soco = pl.soco !== undefined ? pl.soco : (cam.soco || 0);
+  if (soco) z /= 1 + soco * (1 - bez('soco', tl / (cam.soco_duracao || .2)));
+  return [Math.max(z, 1), cx, cy];
+}
+function janelaDoZoom(w, hh, z, cx, cy) {
+  const ww = w / z, hz = hh / z;
+  return [Math.min(Math.max(cx * w - ww / 2, 0), w - ww), Math.min(Math.max(cy * hh - hz / 2, 0), hh - hz), ww, hz];
+}
+function distancia(p0, p1) {
+  const w = 2304, hh = 1296, alt = Math.max(p0.altura * p0.esticar, p1.altura * p1.esticar);
+  return Math.max(Math.abs(p1.x - p0.x) * w, Math.abs((p1.base - p1.sobe) - (p0.base - p0.sobe)) * hh,
+    Math.abs(p1.altura * p1.esticar - p0.altura * p0.esticar) * hh, Math.abs((p1.angulo - p0.angulo) * Math.PI / 180) * alt * hh,
+    Math.abs(p1.lx - p0.lx) * alt * hh * .4);
+}
+function posesDoQuadro(c, tl, batidas) {
+  const p = pose(c, tl, batidas), obt = c.obturador !== undefined ? c.obturador : D.obturador;
+  if (!obt) return [p];
+  const abre = tl - obt / 30;
+  const passo = distancia(pose(c, abre, batidas), p);
+  if (passo < 2) return [p];
+  const n = Math.min(10, Math.max(3, Math.ceil(passo / 4)));
+  return Array.from({ length: n }, (_, i) => pose(c, abre + (tl - abre) * i / (n - 1), batidas));
+}
+
+// ---------- montar cena (o palco) ----------
+const receitaCamera = clone(B.camera.find(c => c.id === 'receita').json.camera);
+const ENQUADRAMENTOS = [['busto', 'Busto (fala)', { x: .5, base: 1.05, altura: .92 }], ['corpo', 'Corpo inteiro', { x: .5, base: .95, altura: .72 }],
+  ['lado', 'Ao lado de um telão', { x: .82, base: 1.05, altura: .8 }]];
+const MOV = Object.fromEntries(B.movimentos.map(m => [m.id, m]));
+const CAM = Object.fromEntries(B.camera.map(m => [m.id, m]));
+const INS = Object.fromEntries(B.insercoes.map(m => [m.id, m]));
+const INSERCOES_NO_PALCO = ['tela-numero', 'tela-gabarito', 'carimbo', 'xis', 'nota', 'relogio', 'titulo', 'lembranca', 'legenda'];
+const ACOES = ['pulo', 'pulinho', 'susto', 'treme', 'anda', 'vira', 'sai'];
+const palco = (() => {
+  const W = 1152, H = 648, CW = 960, CH = 540;
+  const cv = $('#palco-canvas'), vctx = cv.getContext('2d');
+  const novo = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; };
+  const [off, octx] = novo(), [acc, actx] = novo(), [tmp, tctx] = novo();
+  const cache = {};
+  const imagem = url => { if (!url) return null; if (!cache[url]) { const i = new Image(); i.src = url; cache[url] = i; } return cache[url]; };
+  const pronta = i => i && i.complete && i.naturalWidth > 0;
+  const est = { plano: null, camera: clone(receitaCamera), dur: 2.4, legenda: false, textoLegenda: 'nesta cidade, quem tira *zero* vira *zumbi*' };
+  let t0 = performance.now(), tocando = true, aberto = false, raf = 0;
+  const peca = () => (est.plano.camadas || []).find(c => c.tipo === 'peca');
+  function fundoUrl(f) {
+    if (!f) return null;
+    const nome = String(f).split('/').pop();
+    for (const c of B.cenarios) if (c.arquivo && c.arquivo.split('/').pop() === nome) return urlDe(c.arquivo);
+    return null;
+  }
+  function palavras(dur) {
+    const passos = [.21, .34, .18, .27, .42, .2, .3, .24, .38, .19];
+    const ts = []; let t = .12, i = 0;
+    while (t < dur - .08) { ts.push(t); t += passos[i++ % passos.length]; }
+    return ts;
+  }
+  function batidas(ts) { const out = []; for (const x of ts) if (!out.length || x - out[out.length - 1] >= .28) out.push(x); return out; }
+  function paraPrevia(pl) {
+    const p = clone(pl);
+    for (const c of p.camadas || []) {
+      (c.trocas || []).forEach((tr, i) => { if (typeof tr.em !== 'number') tr.em = +(est.dur * (.38 + .24 * i)).toFixed(2); });
+      if (c.tipo !== 'peca') c._em = typeof c.quando === 'number' ? c.quando : (c.quando ? +(est.dur * .3).toFixed(2) : 0);
+      if (c.tipo === 'peca') (c.acoes || []).forEach(a => { if (typeof a.em !== 'number') a.em = 0; });
+    }
+    return p;
+  }
+  function desenharVazia(g, nome, p) {
+    const alt0 = p.altura * H, w = alt0 * .55 * Math.abs(p.lx) / p.esticar, hh = alt0 * p.esticar;
+    g.save(); g.translate(p.x * W, (p.base - p.sobe) * H); g.rotate(-p.angulo * Math.PI / 180);
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.strokeStyle = '#ffb454'; g.setLineDash([14, 10]); g.lineWidth = 5;
+    g.beginPath(); g.rect(-w / 2, -hh, w, hh); g.fill(); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#5a3a00'; g.font = '700 26px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(nome || 'peça', 0, -hh / 2);
+    g.restore();
+  }
+  function sombraNoChao(g, cx, chao, larg, alt, sobe) {
+    const f = 1 - Math.min(sobe / .25, .6), sw = larg * .62 * f, sh = alt * .05 * f;
+    g.save(); g.filter = 'blur(7px)'; g.fillStyle = `rgba(0,0,0,${(110 * f / 255).toFixed(3)})`;
+    g.beginPath(); g.ellipse(cx, chao - sh * .25, sw / 2, Math.max(sh / 2, 1), 0, 0, Math.PI * 2); g.fill(); g.restore();
+  }
+  function desenharPeca(g, c, nome, p) {
+    const img = imagem(D.pecas[nome]);
+    if (!pronta(img)) { desenharVazia(g, nome, p); return; }
+    const alt0 = p.altura * H, larg0 = img.naturalWidth * alt0 / img.naturalHeight;
+    const w = Math.max(2, larg0 * Math.abs(p.lx) / p.esticar), hh = Math.max(2, alt0 * p.esticar);
+    const cx = p.x * W, chao = p.base * H, pe = chao - p.sobe * H;
+    if (c.sombra) sombraNoChao(g, cx, chao, larg0, alt0, p.sobe);
+    g.save(); g.translate(cx, pe); g.rotate(-p.angulo * Math.PI / 180);
+    if ((p.lx < 0) !== !!c.espelhar) g.scale(-1, 1);
+    g.drawImage(img, -w / 2, -hh, w, hh); g.restore();
+  }
+  function desenharCamadaPeca(g, c, tl, bts) {
+    const poses = posesDoQuadro(c, tl, bts), mistura = pecasNoInstante(c, tl);
+    if (poses.length === 1 && mistura.length === 1) { desenharPeca(g, c, mistura[0][0], poses[0]); return; }
+    actx.clearRect(0, 0, W, H); let soma = 0;
+    for (const [nome, peso] of mistura) for (const p of poses) {
+      const w = peso / poses.length; if (w <= 0) continue; soma += w;
+      tctx.clearRect(0, 0, W, H); desenharPeca(tctx, c, nome, p);
+      actx.globalAlpha = w / soma; actx.drawImage(tmp, 0, 0);
+    }
+    actx.globalAlpha = 1; g.drawImage(acc, 0, 0);
+  }
+  function caixaArredondada(g, x, y, w, hh, r) {
+    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r);
+    g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function textoContorno(g, txt, x, y, tam, cor) {
+    g.font = `900 ${tam}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.lineWidth = tam * .18; g.strokeStyle = '#000'; g.strokeText(txt, x, y); g.fillStyle = cor; g.fillText(txt, x, y);
+  }
+  function desenharInsercao(g, c, tl) {
+    const em = c._em || 0; if (tl < em) return;
+    const pop = Math.max(bez('passa e volta', (tl - em) / .3), .001), batida = 1 + .6 * (1 - bez('soco', (tl - em) / .2));
+    g.save();
+    if (c.tipo === 'tela') {
+      const [x0, y0, x1, y1] = c.caixa || [.3, .1, .7, .45], X = x0 * W, Y = y0 * H, w = (x1 - x0) * W, hh = (y1 - y0) * H;
+      g.fillStyle = '#1b2440'; g.strokeStyle = '#0a0f1f'; g.lineWidth = 10; caixaArredondada(g, X, Y, w, hh, 16); g.fill(); g.stroke();
+      if (c.numero !== undefined) { g.translate(X + w / 2, Y + hh / 2); const k = c.pulo ? pop : 1; g.scale(k, k); textoContorno(g, String(c.numero), 0, 0, hh * .62, '#fff'); }
+      else if (c.gabarito) {
+        for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) {
+          g.beginPath(); g.arc(X + w * (.22 + .56 * j / 3), Y + hh * (.16 + .68 * i / 4), hh * .06, 0, Math.PI * 2);
+          g.fillStyle = (i * 3 + 1) % 4 === j ? '#7CFF8A' : 'rgba(255,255,255,.22)'; g.fill();
+        }
+      }
+    } else if (c.tipo === 'carimbo') {
+      const tam = (c.tamanho || .12) * H; g.translate((c.x || .5) * W, (c.y || .45) * H); g.rotate(-(c.angulo || 0) * Math.PI / 180); g.scale(batida, batida);
+      g.font = `900 ${tam}px Inter, system-ui, sans-serif`; const larg = g.measureText(c.texto || 'FALSO').width + tam * .6;
+      g.lineWidth = tam * .1; g.strokeStyle = '#EB2328'; caixaArredondada(g, -larg / 2, -tam * .72, larg, tam * 1.44, tam * .18); g.stroke();
+      g.fillStyle = '#EB2328'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.texto || 'FALSO', 0, tam * .04);
+    } else if (c.tipo === 'xis') {
+      const r = (c.tamanho || .3) * H / 2; g.translate((c.x || .5) * W, (c.y || .45) * H); g.scale(batida, batida); g.lineCap = 'round';
+      for (const [cor, larg] of [['#000', r * .34], ['#EB2328', r * .22]]) { g.strokeStyle = cor; g.lineWidth = larg; g.beginPath(); g.moveTo(-r, -r); g.lineTo(r, r); g.moveTo(r, -r); g.lineTo(-r, r); g.stroke(); }
+    } else if (c.tipo === 'nota') {
+      const r = (c.tamanho || .2) * H / 2; g.translate((c.x || .5) * W, (c.y || .4) * H); g.scale(batida, batida);
+      g.strokeStyle = '#EB2328'; g.lineWidth = r * .12; g.beginPath(); g.ellipse(0, 0, r * 1.1, r, -.15, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = '#EB2328'; g.font = `900 ${r * 1.4}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('0', 0, r * .06);
+    } else if (c.tipo === 'relogio') {
+      const r = (c.raio || .12) * H, X = (c.cx || .8) * W, Y = (c.cy || .25) * H;
+      const ini = (c.hora || 0) * 60 + (c.minuto || 0), fim = c.ate ? c.ate[0] * 60 + c.ate[1] : ini;
+      const min = ini + (fim - ini) * bez('easy ease', (tl - em) / (c.duracao || 1));
+      g.fillStyle = '#fff'; g.strokeStyle = '#1c1d21'; g.lineWidth = r * .1; g.beginPath(); g.arc(X, Y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+      const ponteiro = (ang, comp, larg) => { g.lineWidth = larg; g.lineCap = 'round'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + comp * Math.sin(ang), Y - comp * Math.cos(ang)); g.stroke(); };
+      ponteiro((min / 720) * Math.PI * 2, r * .5, r * .1); ponteiro(((min % 60) / 60) * Math.PI * 2, r * .78, r * .06);
+    } else if (c.tipo === 'titulo') {
+      g.translate(W / 2, (c.y || .2) * H); g.scale(pop, pop); textoContorno(g, c.texto || 'TÍTULO', 0, 0, (c.tamanho || .09) * H, '#fff');
+    }
+    g.restore();
+  }
+  function desenharLegenda(g, tl, ts) {
+    const pal = est.textoLegenda.split(/\s+/).filter(Boolean);
+    let i = -1; ts.forEach((t, j) => { if (tl >= t) i = j; });
+    if (i < 0) return;
+    const bruta = pal[i % pal.length], chave = /^\*.*\*$/.test(bruta.replace(/[^\w*À-ú-]/g, ''));
+    const txt = bruta.replace(/[^\wÀ-ú-]/g, '').toUpperCase();
+    const tam = .105 * CH; g.save(); g.font = `900 ${tam}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineJoin = 'round'; g.lineWidth = tam * .18; g.strokeStyle = '#000'; g.strokeText(txt, CW / 2, .82 * CH);
+    g.fillStyle = chave ? '#EB2328' : '#fff'; g.fillText(txt, CW / 2, .82 * CH); g.restore();
+  }
+  function quadro(tl) {
+    const pl = paraPrevia(est.plano), ts = palavras(est.dur), bts = batidas(ts);
+    octx.clearRect(0, 0, W, H);
+    const f = imagem(fundoUrl(pl.fundo));
+    if (pronta(f)) { if (pl.desfoque) octx.filter = `blur(${(pl.desfoque * W / 2304).toFixed(1)}px)`; octx.drawImage(f, -6, -6, W + 12, H + 12); octx.filter = 'none'; }
+    else { const gr = octx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#8fd3ff'); gr.addColorStop(.72, '#d8f1ff'); gr.addColorStop(.72, '#b9dfa4'); gr.addColorStop(1, '#9ccc85'); octx.fillStyle = gr; octx.fillRect(0, 0, W, H);
+      if (pl.fundo) { octx.fillStyle = 'rgba(0,0,0,.45)'; octx.font = '600 24px system-ui, sans-serif'; octx.textAlign = 'left'; octx.fillText('fundo: ' + pl.fundo, 24, 40); } }
+    if (pl.escurecer) { octx.fillStyle = `rgba(0,0,0,${pl.escurecer})`; octx.fillRect(0, 0, W, H); }
+    for (const c of pl.camadas || []) { if (c.tipo === 'peca') desenharCamadaPeca(octx, c, tl, bts); else desenharInsercao(octx, c, tl); }
+    const [z, cx, cy] = cameraNoInstante(pl, est.camera, tl, est.dur, 0);
+    const [x0, y0, w, hh] = janelaDoZoom(W, H, z, cx, cy);
+    let dx = 0, dy = 0;
+    if (pl.tremor && tl < pl.tremor) { const forca = 1 - tl / pl.tremor, s = Math.floor(tl * 30); dx = (aleatorio(7 * s) * 28 - 14) * forca * CW / 1920; dy = (aleatorio(7 * s + 3) * 20 - 10) * forca * CW / 1920; }
+    vctx.fillStyle = '#000'; vctx.fillRect(0, 0, CW, CH);
+    vctx.save(); if (pl.efeito === 'lembranca') vctx.filter = 'grayscale(.7) sepia(.35)';
+    vctx.drawImage(off, x0, y0, w, hh, dx, dy, CW, CH); vctx.restore();
+    if (pl.efeito === 'lembranca') { const gr = vctx.createRadialGradient(CW / 2, CH / 2, CH * .35, CW / 2, CH / 2, CW * .62); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(20,10,0,.6)'); vctx.fillStyle = gr; vctx.fillRect(0, 0, CW, CH); }
+    if (est.legenda) desenharLegenda(vctx, tl, ts);
+  }
+  function laco(agora) {
+    raf = 0;
+    if (!aberto) return;
+    const total = est.dur + .7;
+    if (tocando) {
+      let tl = ((agora - t0) / 1000) % total; if (tl > est.dur) tl = est.dur;
+      $('#palco-tempo').value = tl; $('#palco-rotulo').textContent = virgula(tl, 2) + ' s'; quadro(tl);
+      raf = requestAnimationFrame(laco);
+    }
+  }
+  function desenharAgora() { const tl = +$('#palco-tempo').value; $('#palco-rotulo').textContent = virgula(tl, 2) + ' s'; quadro(tl); }
+  function visivel(sim) { aberto = sim; if (sim && tocando && !raf) { t0 = performance.now() - (+$('#palco-tempo').value) * 1000; raf = requestAnimationFrame(laco); } if (sim && !tocando) desenharAgora(); }
+  // estado <-> controles
+  function temMov(id) {
+    const c = peca(); if (!c) return false;
+    const j = MOV[id].json;
+    if (j.entra) return !!c.entra && (typeof c.entra === 'object' ? c.entra.de : c.entra) === j.entra.de;
+    if (j.acoes) return (c.acoes || []).some(a => a.tipo === j.acoes[0].tipo);
+    if (id === 'troca-seca') return (c.trocas || []).some(t => !t.funde);
+    if (id === 'transformacao') return (c.trocas || []).some(t => t.funde);
+    if (id === 'desfoque') return (c.obturador !== undefined ? c.obturador : D.obturador) > 0;
+    if (id === 'balanca') return !!c.balanca;
+    const k = Object.keys(j)[0]; return c[k] !== undefined && c[k] !== false && !(Array.isArray(c[k]) && !c[k].length);
+  }
+  function ligarMov(id, sim) {
+    let c = peca();
+    if (!c) { c = Object.assign({ tipo: 'peca', peca: 'expressao-feliz' }, ENQUADRAMENTOS[0][2]); est.plano.camadas = (est.plano.camadas || []).concat([c]); }
+    const j = clone(MOV[id].json);
+    if (j.entra) { if (sim) c.entra = j.entra; else delete c.entra; }
+    else if (j.acoes) { const tipo = j.acoes[0].tipo; c.acoes = (c.acoes || []).filter(a => a.tipo !== tipo); if (sim) c.acoes.push(j.acoes[0]); if (!c.acoes.length) delete c.acoes; }
+    else if (id === 'troca-seca' || id === 'transformacao') {
+      const funde = id === 'transformacao'; c.trocas = (c.trocas || []).filter(t => !!t.funde !== funde);
+      if (sim) c.trocas = c.trocas.concat(j.trocas); if (!c.trocas.length) delete c.trocas;
+    } else if (id === 'desfoque') { if (sim) c.obturador = j.obturador; else c.obturador = 0; }
+    else if (id === 'balanca') { if (sim) Object.assign(c, j); else { delete c.balanca; delete c.zumbi; } }
+    else { for (const k of Object.keys(j)) { if (sim) c[k] = j[k]; else delete c[k]; } }
+  }
+  function temCam(id) { const j = CAM[id].json; if (id === 'receita') return igual(est.camera, j.camera); return Object.keys(j).every(k => igual(est.plano[k], j[k])); }
+  function ligarCam(id, sim) {
+    const j = clone(CAM[id].json);
+    if (id === 'receita') { est.camera = sim ? j.camera : {}; return; }
+    if (sim) {
+      if ('soco' in j) delete est.plano.soco;
+      if ('zoom' in j) for (const k of ['zoom', 'centro', 'centro_fim', 'curva_zoom']) delete est.plano[k];
+      Object.assign(est.plano, j);
+    } else for (const k of Object.keys(j)) delete est.plano[k];
+  }
+  const casaIns = (c, j) => c.tipo === j.tipo && (!('numero' in j) || 'numero' in c) && (!('gabarito' in j) || 'gabarito' in c);
+  function temIns(id) { const j = INS[id].json; if (id === 'legenda') return est.legenda; if (id === 'lembranca') return est.plano.efeito === 'lembranca'; return (est.plano.camadas || []).some(c => casaIns(c, j)); }
+  function ligarIns(id, sim) {
+    const j = clone(INS[id].json);
+    if (id === 'legenda') { est.legenda = sim; return; }
+    if (id === 'lembranca') { if (sim) est.plano.efeito = 'lembranca'; else delete est.plano.efeito; return; }
+    est.plano.camadas = (est.plano.camadas || []).filter(c => !casaIns(c, j));
+    if (sim) { if (j.tipo === 'tela') est.plano.camadas.unshift(j); else est.plano.camadas.push(j); }
+  }
+  function jsonDoPlano(pl) {
+    const linhas = Object.entries(pl).map(([k, v]) => k === 'camadas'
+      ? `  "camadas": [\n${v.map(c => '    ' + jsonCurto(c)).join(',\n')}\n  ]` : `  ${JSON.stringify(k)}: ${jsonCurto(v)}`);
+    return '{\n' + linhas.join(',\n') + '\n}';
+  }
+  const ctl = {};
+  function sincronizar(deFora) {
+    const c = peca();
+    ctl.fundo.value = B.cenarios.some(x => x.arquivo && x.arquivo === est.plano.fundo) ? est.plano.fundo : (est.plano.fundo ? '__outro' : '');
+    ctl.fundoOutro.textContent = est.plano.fundo && ctl.fundo.value === '__outro' ? 'outro: ' + est.plano.fundo : 'outro';
+    if (c && !D.pecas[c.peca] && !ctl.peca.querySelector(`option[value="${CSS.escape(c.peca)}"]`)) ctl.peca.append(h('option', { value: c.peca }, c.peca + ' (falta)'));
+    ctl.peca.value = c ? c.peca : '';
+    const enq = c ? ENQUADRAMENTOS.find(e => ['x', 'base', 'altura'].every(k => c[k] === e[2][k])) : null;
+    $$('button', ctl.enq).forEach(b => b.setAttribute('aria-pressed', String(!!enq && b.dataset.id === enq[0])));
+    $$('button', ctl.mov).forEach(b => b.setAttribute('aria-pressed', String(temMov(b.dataset.id))));
+    $$('button', ctl.cam).forEach(b => b.setAttribute('aria-pressed', String(temCam(b.dataset.id))));
+    $$('button', ctl.ins).forEach(b => b.setAttribute('aria-pressed', String(temIns(b.dataset.id))));
+    if (!deFora) $('#palco-json').value = jsonDoPlano(est.plano);
+    $('#palco-erro').textContent = '';
+    const notas = [];
+    if (c && c.zumbi) notas.push('"zumbi": true pinta a pele de verde no vídeo; na prévia, a cor não muda.');
+    if ((c && c.trocas || []).some(t => typeof t.quando === 'string')) notas.push('"quando" marca a palavra da narração; na prévia, a troca acontece num tempo de exemplo.');
+    if ((est.plano.camadas || []).some(x => x.tipo !== 'peca' && typeof x.quando === 'string')) notas.push('As inserções com "quando" aparecem na palavra; na prévia, num tempo de exemplo.');
+    if (est.plano.rebobinar || est.plano.megafone) notas.push('Rebobinar e megafone só aparecem no vídeo montado.');
+    if (est.legenda) notas.push('A legenda vale para o vídeo todo: vai em "legenda", no topo do montagem.json. Na prévia, as palavras entre *asteriscos* ficam vermelhas.');
+    $('#palco-nota').textContent = notas.join(' ');
+    if (!tocando || !raf) desenharAgora();
+  }
+  function carregar(pl) { est.plano = pl; sincronizar(); }
+  function planoBase() { return { fundo: ctl.fundo && ctl.fundo.value && ctl.fundo.value !== '__outro' ? ctl.fundo.value : (B.cenarios.find(c => c.arquivo) || {}).arquivo, camadas: [Object.assign({ tipo: 'peca', peca: 'expressao-feliz' }, ENQUADRAMENTOS[0][2], { respira: true, fala: true })] }; }
+  function chip(rotulo, id, titulo, ao) { return h('button', { type: 'button', 'data-id': id, title: titulo || null, 'aria-pressed': 'false', onclick: e => { ao(id, e.currentTarget.getAttribute('aria-pressed') !== 'true'); sincronizar(); } }, rotulo); }
+  function montarControles() {
+    const caixa = $('#cena-campos');
+    ctl.tipo = h('select', { onchange: e => { const pt = B.planos_tipo.find(p => p.id === e.target.value); if (pt) usarPlanoTipo(pt.id); } },
+      h('option', { value: '' }, 'livre (monte você mesmo)'), B.planos_tipo.map(p => h('option', { value: p.id }, p.nome)));
+    ctl.fundoOutro = h('option', { value: '__outro' }, 'outro');
+    ctl.fundo = h('select', { onchange: e => { if (e.target.value !== '__outro') { est.plano.fundo = e.target.value || 'CENARIO.jpg'; sincronizar(); } } },
+      h('option', { value: '' }, 'liso (sem imagem)'), B.cenarios.filter(c => urlDe(c.arquivo)).map(c => h('option', { value: c.arquivo }, c.nome + (c.status === 'provisorio' ? ' (provisório)' : ''))), ctl.fundoOutro);
+    ctl.peca = h('select', { onchange: e => { let c = peca(); if (!e.target.value) { est.plano.camadas = (est.plano.camadas || []).filter(x => x.tipo !== 'peca'); }
+        else { if (!c) { c = Object.assign({ tipo: 'peca' }, ENQUADRAMENTOS[0][2]); est.plano.camadas = (est.plano.camadas || []).concat([c]); } c.peca = e.target.value; } sincronizar(); } },
+      h('option', { value: '' }, 'sem personagem'),
+      h('optgroup', { label: 'Expressões' }, B.expressoes.filter(x => D.pecas[x.id]).map(x => h('option', { value: x.id }, x.nome))),
+      h('optgroup', { label: 'Poses' }, B.poses.filter(x => D.pecas[x.id]).map(x => h('option', { value: x.id }, x.nome))));
+    ctl.enq = h('div', { class: 'liga' }, ENQUADRAMENTOS.map(([id, rotulo, v]) => h('button', { type: 'button', 'data-id': id, 'aria-pressed': 'false',
+      onclick: () => { const c = peca(); if (c) { Object.assign(c, v); sincronizar(); } } }, rotulo)));
+    ctl.mov = h('div', { class: 'liga' }, B.movimentos.map(m => chip(m.nome, m.id, m.quando, ligarMov)));
+    ctl.cam = h('div', { class: 'liga' }, B.camera.map(m => chip(m.nome, m.id, m.quando, ligarCam)));
+    ctl.ins = h('div', { class: 'liga' }, INSERCOES_NO_PALCO.map(id => chip(INS[id].nome, id, INS[id].quando, ligarIns)));
+    const dur = h('input', { type: 'range', min: '1', max: '5', step: '0.1', value: String(est.dur), oninput: e => { est.dur = +e.target.value; $('#palco-tempo').max = est.dur; durRot.textContent = virgula(est.dur, 1) + ' s'; if (!tocando) desenharAgora(); } });
+    const durRot = h('span', {}, virgula(est.dur, 1) + ' s');
+    const leg = h('input', { type: 'text', oninput: e => { est.textoLegenda = e.target.value || ' '; if (!tocando) desenharAgora(); } }); leg.value = est.textoLegenda;
+    caixa.append(h('label', {}, 'Plano-tipo (receita pronta)', ctl.tipo), h('label', {}, 'Fundo', ctl.fundo), h('label', {}, 'Peça do Kromo', ctl.peca),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Enquadramento'), ctl.enq),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Movimentos do personagem'), ctl.mov),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Câmera'), ctl.cam),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Inserções'), ctl.ins),
+      h('label', {}, 'Texto da legenda de exemplo', leg),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Duração do plano na prévia'), h('div', { class: 'controles' }, dur, durRot)),
+      h('button', { type: 'button', class: 'secundario', onclick: () => { ctl.tipo.value = ''; est.camera = clone(receitaCamera); est.legenda = false; carregar(planoBase()); } }, 'Começar de novo'));
+    $('#palco-tocar').addEventListener('click', e => { tocando = !tocando; e.currentTarget.textContent = tocando ? 'Pausar' : 'Tocar';
+      if (tocando) { t0 = performance.now() - (+$('#palco-tempo').value) * 1000; if (!raf && aberto) raf = requestAnimationFrame(laco); } });
+    $('#palco-tempo').max = est.dur;
+    $('#palco-tempo').addEventListener('input', () => { tocando = false; $('#palco-tocar').textContent = 'Tocar'; desenharAgora(); });
+    let espera = 0;
+    $('#palco-json').addEventListener('input', e => { clearTimeout(espera); espera = setTimeout(() => {
+      try { const p = JSON.parse(e.target.value); if (!p || typeof p !== 'object' || Array.isArray(p)) throw new Error('o plano é um objeto { ... }');
+        if (p.camadas && !Array.isArray(p.camadas)) throw new Error('"camadas" é uma lista [ ... ]'); est.plano = p; sincronizar(true); }
+      catch (err) { $('#palco-erro').textContent = 'O plano tem um erro: ' + err.message; } }, 350); });
+    $('#palco-copiar').addEventListener('click', e => copiar($('#palco-json').value, e.currentTarget));
+    $('#palco-copiar-camera').addEventListener('click', e => copiar('"camera": ' + jsonCurto(est.camera), e.currentTarget));
+    carregar(planoBase());
+    for (const c of B.cenarios) if (urlDe(c.arquivo)) imagem(urlDe(c.arquivo));
+  }
+  function usarPlanoTipo(id) {
+    const pt = B.planos_tipo.find(p => p.id === id), pl = clone(pt.json);
+    if (/^CEN/.test(pl.fundo || '') && ctl.fundo.value && ctl.fundo.value !== '__outro') pl.fundo = ctl.fundo.value;
+    ctl.tipo.value = id; carregar(pl);
+  }
+  // "Ver no palco": cada demonstração começa de um plano limpo (o Kromo no busto, a câmera padrão,
+  // sem legenda), para mostrar só aquele movimento, aquela câmera ou aquela inserção.
+  function verMovimento(tipo, id) {
+    irPara('cena');
+    ctl.tipo.value = ''; est.plano = planoBase(); est.camera = clone(receitaCamera); est.legenda = false;
+    if (tipo === 'mov') {
+      const c = peca();
+      delete c.fala; const demo = D.palco_demo[id]; if (demo) Object.assign(c, demo);
+      if (id === 'treme') c.peca = D.palco_demo[id] ? c.peca : 'expressao-bravo';
+      ligarMov(id, true);
+    } else if (tipo === 'cam') ligarCam(id, true);
+    else ligarIns(id, true);
+    sincronizar();
+  }
+  function verFundo(arquivo) { irPara('cena'); est.plano.fundo = arquivo; sincronizar(); }
+  return { montarControles, visivel, usarPlanoTipo: id => { irPara('cena'); usarPlanoTipo(id); }, verMovimento, verFundo };
+})();
+
+// ---------- kromo, personagens, cenários, objetos ----------
+function montarKromo() {
+  const ge = $('#grade-expressoes'), gp = $('#grade-poses');
+  for (const e of B.expressoes) {
+    const url = D.pecas[e.id], ped = e.pedido && D.pedidos[e.pedido];
+    const juntos = ped ? B.expressoes.filter(x => x.pedido === e.pedido && x.id !== e.id).map(x => x.nome) : [];
+    ge.append(cartao(e.id, [e.id, e.nome, e.quando, e.descricao || '', NOMES_STATUS[e.status], e.pedido || '', 'expressão kromo'].join(' '),
+      url ? h('div', { class: 'img-peca' }, h('img', { src: url, alt: 'Kromo ' + e.nome, loading: 'lazy' }))
+          : h('div', { class: 'img-peca vazia' }, e.descricao || e.nome),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, e.nome), selo(e.status)),
+      h('code', {}, e.id), h('p', { class: 'quando' }, e.quando),
+      ped ? h('p', { class: 'nota' }, `Pedido ${e.pedido}, junto com: ${juntos.join(', ') || '—'}. Arquivo: ${ped.arquivo}`) : null,
+      ped ? h('div', { class: 'acoes' }, botaoCopiar(ped.texto, 'Copiar o pedido ' + e.pedido)) : null));
+  }
+  for (const p of B.poses) {
+    const url = D.pecas[p.id];
+    gp.append(cartao(p.id, [p.id, p.nome, p.quando, NOMES_STATUS[p.status], 'pose kromo'].join(' '),
+      url ? h('div', { class: 'img-peca' }, h('img', { src: url, alt: 'Kromo ' + p.nome, loading: 'lazy' })) : h('div', { class: 'img-peca vazia' }, p.nome),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, p.nome), selo(p.status)), h('code', {}, p.id), h('p', { class: 'quando' }, p.quando)));
+  }
+}
+function montarPersonagens() {
+  const l = $('#lista-personagens');
+  for (const p of B.personagens) {
+    const url = p.id === 'kromo' ? D.pecas['pose-10-acenando'] : urlDe(p.arquivo);
+    const ehPeca = p.id === 'kromo';
+    l.append(cartao(p.id, [p.id, p.nome, p.papel || '', p.video || '', p.descricao || '', NOMES_STATUS[p.status], p.pedido || ''].join(' '),
+      url ? h('div', { class: ehPeca ? 'img-peca' : 'img-cena' }, h('img', { src: url, alt: p.nome, loading: 'lazy' }))
+          : h('div', { class: 'img-cena vazia' }, 'falta gerar'),
+      h('div', { class: 'linha-titulo' }, h('h3', {}, p.nome), selo(p.status)),
+      h('p', { class: 'quando' }, [p.papel, p.video ? 'vídeo ' + p.video : ''].filter(Boolean).join(' · ')),
+      p.descricao ? codigo(p.descricao, 'Copiar a descrição') : null,
+      p.pedido ? h('p', { class: 'nota', html: 'Pedido: ' + fmt(p.pedido) }) : null,
+      p.descricao && p.id !== 'kromo' ? h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario',
+        onclick: () => abrirPrompt('folha-personagem', null, { 'DESCRIÇÃO FIXA DO PERSONAGEM': p.descricao }) }, 'Usar no Montar prompt')) : null));
+  }
+}
+function montarCenarios() {
+  const l = $('#lista-cenarios');
+  for (const c of B.cenarios) {
+    const url = urlDe(c.arquivo);
+    l.append(cartao(c.id, [c.id, c.nome, c.tipo === 'cena' ? 'cena completa' : 'cenário vazio', c.tema, NOMES_STATUS[c.status], c.nota || '', c.pedido || ''].join(' '),
+      url ? h('div', { class: 'img-cena' }, h('img', { src: url, alt: c.nome, loading: 'lazy' })) : h('div', { class: 'img-cena vazia' }, 'falta gerar'),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, c.nome), selo(c.status)),
+      chips([c.tipo === 'cena' ? 'cena completa' : 'cenário vazio', 'tema: ' + c.tema]), h('code', {}, c.id),
+      c.nota ? h('p', { class: 'nota' }, c.nota) : null,
+      c.pedido ? h('p', { class: 'nota', html: 'Pedido: ' + fmt(c.pedido) }) : null,
+      url ? h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.verFundo(c.arquivo) }, 'Ver no palco')) : null));
+  }
+}
+function promptObjeto(o) {
+  const modelo = D.modelos.find(m => m.id === 'objeto');
+  return compor(modelo, null, { 'OBJETO': o.objeto, 'ÂNGULO': 'de três quartos, um pouco de cima', 'DETALHES': '' });
+}
+function montarObjetos() {
+  const l = $('#lista-objetos'), lm = $('#lista-materiais');
+  for (const o of B.objetos) {
+    const txt = promptObjeto(o);
+    l.append(cartao(o.id, [o.id, o.nome, o.objeto, (o.temas || []).join(' '), 'objeto'].join(' '),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, o.nome), h('code', {}, o.id)), h('p', {}, o.objeto), chips(o.temas),
+      h('details', {}, h('summary', {}, 'Ver o prompt'), h('pre', { style: 'white-space:pre-wrap;font-size:12.5px' }, txt)),
+      h('div', { class: 'acoes' }, botaoCopiar(txt, 'Copiar o prompt'),
+        h('button', { type: 'button', class: 'secundario', onclick: () => abrirPrompt('objeto', null, { 'OBJETO': o.objeto }) }, 'Ajustar'))));
+  }
+  for (const m of B.materiais) {
+    lm.append(cartao(m.id, [m.id, m.nome, m.texto, m.onde, 'material textura'].join(' '),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, m.nome), h('code', {}, m.id)), codigo(m.texto, 'Copiar'), h('p', { class: 'nota' }, 'Onde: ' + m.onde)));
+  }
+}
+function montarMovimentos() {
+  const lm = $('#lista-movimentos'), lc = $('#lista-camera'), li = $('#lista-insercoes');
+  for (const m of B.movimentos) lm.append(cartao(m.id, [m.id, m.nome, m.quando, m.curva || '', jsonCurto(m.json), 'movimento'].join(' '),
+    h('div', { class: 'linha-titulo' }, h('strong', {}, m.nome), h('code', {}, m.id)), h('p', { class: 'quando' }, m.quando),
+    m.curva ? chips(['curva: ' + m.curva]) : null, codigo(jsonCurto(m.json), 'Copiar'),
+    h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.verMovimento('mov', m.id) }, 'Ver no palco'))));
+  for (const m of B.camera) lc.append(cartao(m.id, [m.id, m.nome, m.quando, jsonCurto(m.json), 'câmera camera'].join(' '),
+    h('div', { class: 'linha-titulo' }, h('strong', {}, m.nome), h('code', {}, m.id)), h('p', { class: 'quando' }, m.quando), codigo(jsonCurto(m.json), 'Copiar'),
+    h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.verMovimento('cam', m.id) }, 'Ver no palco'))));
+  for (const m of B.insercoes) li.append(cartao(m.id, [m.id, m.nome, m.quando, jsonCurto(m.json), 'inserção insercao efeito'].join(' '),
+    h('div', { class: 'linha-titulo' }, h('strong', {}, m.nome), h('code', {}, m.id)), h('p', { class: 'quando' }, m.quando), codigo(jsonCurto(m.json), 'Copiar'),
+    INSERCOES_NO_PALCO.includes(m.id) ? h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.verMovimento('ins', m.id) }, 'Ver no palco'))
+                                      : h('p', { class: 'nota' }, 'Aparece só no vídeo montado.')));
+  for (const [arq, legenda] of D.pranchas) $('#pranchas').append(h('figure', { class: 'prancha' }, h('a', { href: arq }, h('img', { src: arq, alt: legenda, loading: 'lazy' })), h('figcaption', {}, legenda)));
+}
+function montarPlanos() {
+  const l = $('#lista-planos');
+  const nomeMov = id => (MOV[id] ? MOV[id].nome : id);
+  for (const p of B.planos_tipo) {
+    const cb = p.combina || {};
+    const linhas = [['Expressão', cb.expressao], ['Pose', cb.pose], ['Peças', cb.pecas], ['Movimento', (cb.movimento || []).map(nomeMov).join(', ')],
+      ['Câmera', cb.camera], ['Inserção', cb.insercao], ['Som', cb.som]].filter(([, v]) => v);
+    l.append(cartao(p.id, [p.id, p.nome, p.quando, p.quanto, JSON.stringify(cb), (p.temas || []).join(' '), 'plano-tipo'].join(' '),
+      h('div', { class: 'linha-titulo' }, h('h3', {}, p.nome), h('span', { class: 'selo selo-pronto' }, p.quanto)),
+      h('code', {}, p.id), h('p', { class: 'quando' }, p.quando),
+      h('dl', { class: 'combina' }, linhas.map(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
+      p.temas ? chips(p.temas.map(t => 'tema: ' + t)) : null,
+      h('details', {}, h('summary', {}, 'Ver o plano'), codigo(JSON.stringify(p.json, null, 1), 'Copiar o plano')),
+      h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.usarPlanoTipo(p.id) }, 'Ver no palco'))));
+  }
+}
+
+// ---------- curvas e cores ----------
+function montarCurvas() {
+  const lista = $('#lista-curvas'), grafico = $('#grafico'), ctx = grafico.getContext('2d'), bola = $('#bola');
+  let atual = Object.keys(D.curvas)[0], inicio = null;
+  const cor = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function desenhar(u) {
+    const w = grafico.width, hh = grafico.height, m = 44, ys = v => hh - m - (v + .2) * (hh - 2 * m) / 1.4;
+    ctx.clearRect(0, 0, w, hh); ctx.strokeStyle = cor('--linha'); ctx.lineWidth = 1;
+    [0, 1].forEach(v => { ctx.beginPath(); ctx.moveTo(m, ys(v)); ctx.lineTo(w - m, ys(v)); ctx.stroke(); });
+    ctx.fillStyle = cor('--suave'); ctx.font = '15px system-ui'; ctx.fillText('100%', 2, ys(1) + 5); ctx.fillText('0%', 12, ys(0) + 5);
+    ctx.strokeStyle = cor('--curva'); ctx.lineWidth = 3; ctx.beginPath();
+    const v = D.curvas[atual]; v.forEach((y, i) => { const x = m + i * (w - 2 * m) / (v.length - 1); if (i) ctx.lineTo(x, ys(y)); else ctx.moveTo(x, ys(y)); }); ctx.stroke();
+    if (u !== null) { ctx.fillStyle = cor('--curva'); ctx.beginPath(); ctx.arc(m + u * (w - 2 * m), ys(bez(atual, u)), 7, 0, 7); ctx.fill(); }
+    bola.style.left = ((bola.parentElement.clientWidth - 32) * (.08 + .76 * bez(atual, u === null ? 0 : u))) + 'px';
+  }
+  function quadroCurva(t) {
+    if (inicio === null) inicio = t;
+    const u = (t - inicio) / (parseFloat($('#duracao-curva').value) * 1000); desenhar(Math.min(u, 1));
+    if (u < 1.35) requestAnimationFrame(quadroCurva); else inicio = null;
+  }
+  for (const nome of Object.keys(D.curvas)) {
+    const b = h('button', { type: 'button', 'aria-pressed': String(nome === atual), onclick: () => { atual = nome; $$('button', lista).forEach(x => x.setAttribute('aria-pressed', String(x === b))); desenhar(null); } }, nome);
+    lista.append(b);
+  }
+  $('#tocar-curva').addEventListener('click', () => { inicio = null; requestAnimationFrame(quadroCurva); });
+  $('#duracao-curva').addEventListener('input', e => { $('#seg-curva').textContent = virgula(parseFloat(e.target.value), 1) + ' s'; });
+  desenhar(null);
+  window.addEventListener('resize', () => desenhar(null));
+}
+function montarCores() {
+  const caixa = $('#cores'), f = v => v === null ? '?' : virgula(v, 2);
+  for (const c of D.cores) caixa.append(h('div', {}, h('strong', {}, c.video), ' ', h('span', { class: 'nota' }, `saturação ${f(c.saturacao)} · brilho ${f(c.brilho)}`),
+    h('div', { class: 'barra-cores', role: 'img', 'aria-label': 'Paleta de ' + c.video }, c.paleta.map(([cor, p]) => h('span', { title: `${cor} ${p}%`, style: `background:${cor};flex:${p}` })))));
+}
+
+// ---------- início ----------
+montarAbas();
+function montarAbas() { const nav = $('#abas'); for (const [id, nome] of ABAS) nav.append(h('button', { type: 'button', 'data-ir': id, onclick: () => irPara(id) }, nome)); }
+montarComecar(); montarTemas(); montarErros(); montarCamposPrompt(); montarCamposPersonagem(); atualizarPersonagem();
+palco.montarControles(); montarKromo(); montarPersonagens(); montarCenarios(); montarObjetos(); montarMovimentos(); montarPlanos(); montarCurvas(); montarCores();
+$('#prompt-copiar').addEventListener('click', e => copiar($('#prompt-saida').textContent, e.currentTarget));
+$('#busca').addEventListener('input', aplicarBusca);
+irPara((location.hash || '').slice(1) || lembrar('aba') || 'comecar');
+if (document.fonts && document.fonts.load) document.fonts.load('900 40px Inter').then(() => palco.visivel(abaAtual === 'cena')).catch(() => {});
+</script>
+</body>
+</html>

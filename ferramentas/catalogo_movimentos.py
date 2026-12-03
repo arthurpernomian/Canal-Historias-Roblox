@@ -1,4 +1,4 @@
-# Monta o vídeo do catálogo de movimentos (biblioteca/catalogo/movimentos.mp4): cada movimento
+# Monta o vídeo do catálogo de movimentos (cerebro/biblioteca/catalogo/movimentos.mp4): cada movimento
 # que o montar_teste.py sabe fazer, com o nome e o pedaço do montagem.json que o produz.
 # Serve para a biblioteca visual: ver, num lugar só, o que cada palavra do json faz.
 # Refaça sempre que o motor de movimento mudar (movimento.py ou montar_teste.py).

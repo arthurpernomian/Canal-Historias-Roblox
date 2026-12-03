@@ -26,7 +26,7 @@ validado.** O passo a passo está na skill `recriar-animacao`
 |---|---|
 | `movimento.md` | As referências medidas, o que se repete e o que muda, a receita da câmera e dos personagens, as curvas e quando usar cada uma, o que o motor faz e o que ainda não faz |
 | `estilo.md` | O jeito de montar (personagem recortado por cima do cenário vazio), personagens, expressões, cenários, cores e modelos de prompt |
-| `catalogo.html` | A biblioteca visual: o simulador das curvas, as peças do Kromo, as cores medidas e o vídeo dos movimentos. Abre no navegador |
+| `biblioteca-visual.html` | A biblioteca visual: o simulador das curvas, as peças do Kromo, as cores medidas e o vídeo dos movimentos. Abre no navegador |
 | `catalogo/movimentos.mp4` | Cada movimento do motor, com o nome e o pedaço do `montagem.json` que o produz |
 
 ## Quando atualizar
@@ -37,7 +37,7 @@ validado.** O passo a passo está na skill `recriar-animacao`
   decisão do usuário.
 - **O motor ganhou um movimento novo:** acrescente em `movimento.md` (parte 5)
   e refaça o catálogo:
-  `python3 -I ferramentas/catalogo_movimentos.py biblioteca/catalogo/movimentos.mp4`
-  e `python3 -I ferramentas/catalogo_html.py`.
+  `python3 -I ferramentas/catalogo_movimentos.py cerebro/biblioteca/catalogo/movimentos.mp4`
+  e `python3 -I ferramentas/biblioteca_visual.py`.
 - **O usuário aprovou ou reprovou um teste:** marque [validado] ou corrija, com
   a data.

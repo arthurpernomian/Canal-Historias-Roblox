@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biblioteca visual do Kromo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+<!-- Gerada por ferramentas/biblioteca_visual.py a partir de cerebro/biblioteca/biblioteca.json,
+     cerebro/prompt.md, cerebro/regras.md e cerebro/chatgpt/pedidos.md. Não edite à mão:
+     mude a fonte e gere de novo. -->
+<style>
+:root {
+  --fundo: #f5f4ef; --cartao: #ffffff; --cartao2: #f0eee8; --texto: #1c1d21; --suave: #5b5d66;
+  --linha: #dcd9d0; --cor: #2f7d32; --cor-texto: #ffffff; --cor-suave: #e3f1e3; --curva: #d9480f;
+  --falta: #9a4a00; --falta-fundo: #fff1dc; --prov: #5b3fb8; --prov-fundo: #efe9ff;
+  --ok: #24692a; --ok-fundo: #e3f2e4; --aviso: #b42318; --aviso-fundo: #fdecea;
+  --xadrez: #ecebe6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #131418; --cartao: #1d1e24; --cartao2: #26272e; --texto: #ececf1; --suave: #a7a8b2;
+    --linha: #35363e; --cor: #7bd27f; --cor-texto: #0d1a0e; --cor-suave: #1d3320; --curva: #ff8a50;
+    --falta: #ffb454; --falta-fundo: #3a2a12; --prov: #c3b4ff; --prov-fundo: #2b2442;
+    --ok: #8fdc92; --ok-fundo: #193a1c; --aviso: #ff9b91; --aviso-fundo: #3d1a17; --xadrez: #24252b;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #131418; --cartao: #1d1e24; --cartao2: #26272e; --texto: #ececf1; --suave: #a7a8b2;
+  --linha: #35363e; --cor: #7bd27f; --cor-texto: #0d1a0e; --cor-suave: #1d3320; --curva: #ff8a50;
+  --falta: #ffb454; --falta-fundo: #3a2a12; --prov: #c3b4ff; --prov-fundo: #2b2442;
+  --ok: #8fdc92; --ok-fundo: #193a1c; --aviso: #ff9b91; --aviso-fundo: #3d1a17; --xadrez: #24252b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--texto);
+       font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.topo, main, .abas { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left));
+                     padding-right: max(16px, env(safe-area-inset-right)); }
+.topo { padding-top: 28px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; margin: 8px 0 6px; }
+h3 { font-size: 17px; margin: 28px 0 10px; }
+h4 { font-size: 13px; margin: 8px 0 4px; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+p { margin: 4px 0 10px; }
+.sub { color: var(--suave); max-width: 760px; }
+code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--cartao2);
+       padding: 1px 5px; border-radius: 5px; word-break: break-word; }
+a { color: var(--cor); }
+.contagem { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.contagem span { background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px; padding: 2px 10px;
+                 font-size: 13px; color: var(--suave); }
+.contagem b { color: var(--texto); }
+.busca { display: flex; gap: 8px; align-items: center; margin: 14px 0 4px; }
+.busca input { flex: 1; min-width: 0; font: inherit; padding: 10px 14px; border-radius: 10px;
+               border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); }
+.abas { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; padding-bottom: 10px; position: sticky; top: 0;
+        z-index: 5; background: var(--fundo); border-bottom: 1px solid var(--linha); }
+.abas button { font: inherit; font-size: 14px; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto);
+               border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.abas button[aria-current="page"] { background: var(--cor); border-color: var(--cor); color: var(--cor-texto); font-weight: 600; }
+main { padding-top: 18px; padding-bottom: 80px; }
+.aba > .sub { margin-bottom: 14px; }
+body.buscando .aba > .sub, body.buscando .so-fora-da-busca { display: none; }
+.resultado { background: var(--cor-suave); border-radius: 10px; padding: 10px 14px; }
+.regra { background: var(--cartao); border: 1px solid var(--linha); border-left: 4px solid var(--cor);
+         padding: 12px 16px; border-radius: 10px; margin: 10px 0 16px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.grade.pequena { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); }
+.grade.larga { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 14px;
+          display: flex; flex-direction: column; gap: 6px; min-width: 0; scroll-margin-top: 90px; }
+.cartao.destaque { outline: 3px solid var(--curva); outline-offset: 2px; }
+.cartao h3 { margin: 0; font-size: 17px; }
+.linha-titulo { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.quando { color: var(--suave); font-size: 14px; margin: 0; }
+.nota { color: var(--suave); font-size: 13px; margin: 0; }
+.selo { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.selo-pronto, .selo-validado { background: var(--ok-fundo); color: var(--ok); }
+.selo-provisorio { background: var(--prov-fundo); color: var(--prov); }
+.selo-falta { background: var(--falta-fundo); color: var(--falta); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 13px; background: var(--cartao2); border-radius: 999px; padding: 1px 9px; }
+.img-peca { height: 170px; display: flex; align-items: center; justify-content: center; border-radius: 9px;
+            background: repeating-conic-gradient(var(--xadrez) 0 25%, transparent 0 50%) 0 0 / 18px 18px; }
+.img-peca img { max-height: 160px; max-width: 100%; object-fit: contain; }
+.img-peca.vazia, .img-cena.vazia { border: 2px dashed var(--falta); background: var(--falta-fundo); color: var(--falta);
+                                    padding: 10px; text-align: center; font-size: 13px; }
+.img-cena { aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: var(--cartao2);
+            display: flex; align-items: center; justify-content: center; }
+.img-cena img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.codigo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.codigo pre { margin: 0; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--cartao2);
+              border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; max-height: 300px; overflow: auto; }
+button { font: inherit; }
+.copiar, .secundario, .principal { font-size: 14px; border-radius: 8px; padding: 6px 12px; cursor: pointer; align-self: flex-start; }
+.copiar { background: var(--cor); color: var(--cor-texto); border: 1px solid var(--cor); font-weight: 600; }
+.copiar.feito { background: var(--cartao2); color: var(--texto); border-color: var(--linha); }
+.secundario { background: transparent; color: var(--texto); border: 1px solid var(--linha); }
+.principal { background: var(--curva); color: #fff; border: 1px solid var(--curva); font-weight: 600; }
+.acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.paleta { display: flex; height: 26px; border-radius: 7px; overflow: hidden; }
+.paleta span { flex: 1; }
+.detalhe h4 { margin-top: 6px; }
+.cuidado { background: var(--aviso-fundo); color: var(--texto); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+.mini-pecas { display: flex; flex-wrap: wrap; gap: 6px; }
+.mini { margin: 0; width: 64px; text-align: center; font-size: 11px; color: var(--suave); }
+.mini img { height: 58px; max-width: 64px; object-fit: contain; }
+.mini-vazio { height: 58px; border: 1.5px dashed var(--falta); border-radius: 6px; display: flex; align-items: center;
+              justify-content: center; color: var(--falta); }
+.info { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+.info div { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; }
+.info small { display: block; color: var(--suave); font-size: 13px; }
+.info strong { display: block; font-size: 20px; line-height: 1.25; margin: 2px 0; }
+.lista-conferir { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 16px 12px 36px; margin: 0; }
+.lista-conferir li { margin: 4px 0; }
+.camadas-prompt { display: grid; gap: 8px; margin: 10px 0 18px; }
+.camadas-prompt div { border-radius: 10px; padding: 10px 14px; border: 1px solid var(--linha); background: var(--cartao); }
+.camadas-prompt div:nth-child(1) { border-left: 5px solid #8E6CEF; }
+.camadas-prompt div:nth-child(2) { border-left: 5px solid var(--curva); }
+.camadas-prompt div:nth-child(3) { border-left: 5px solid var(--cor); }
+.camadas-prompt small { color: var(--suave); display: block; }
+.montador { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 820px) { .montador { grid-template-columns: minmax(0, 1fr); } }
+.campos { display: flex; flex-direction: column; gap: 10px; background: var(--cartao); border: 1px solid var(--linha);
+          border-radius: 12px; padding: 14px; min-width: 0; }
+.campos label, .campo-titulo { display: block; font-size: 13px; font-weight: 600; color: var(--suave); }
+.campos select, .campos input[type="text"], .campos input:not([type]), .campos textarea, .quadro-json {
+  display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 15px; color: var(--texto); background: var(--fundo);
+  border: 1px solid var(--linha); border-radius: 8px; padding: 7px 9px; }
+.campos textarea { resize: vertical; min-height: 60px; }
+.ajuda-campo { margin-top: 4px; font-size: 13px; }
+.cores-escolha { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.cores-escolha button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--linha); cursor: pointer; padding: 0; }
+.cores-escolha button[aria-pressed="true"] { outline: 3px solid var(--curva); outline-offset: 1px; }
+.saida { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.avisos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.avisos li { border-radius: 8px; padding: 7px 10px; font-size: 14px; }
+.avisos .ruim { background: var(--aviso-fundo); }
+.avisos .bom { background: var(--ok-fundo); }
+.previa-personagem { background: linear-gradient(#bfe9ff, #e8f7ff 70%, #cfe8c2 70%); border-radius: 12px; display: flex;
+                     justify-content: center; }
+.previa-personagem canvas { width: 300px; max-width: 100%; height: auto; }
+.liga { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.liga button { font-size: 13px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto);
+               border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.liga button[aria-pressed="true"] { background: var(--curva); border-color: var(--curva); color: #fff; }
+.palco-caixa { background: #000; border-radius: 12px; overflow: hidden; }
+#palco-canvas { width: 100%; height: auto; display: block; }
+.controles { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; color: var(--suave); font-size: 14px; }
+.controles input[type="range"] { flex: 1; min-width: 120px; }
+.quadro-json { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height: 190px; resize: vertical; }
+.erro-json { color: var(--aviso); font-size: 13px; min-height: 1em; }
+.simulador { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; background: var(--cartao);
+             border: 1px solid var(--linha); border-radius: 12px; padding: 14px; }
+@media (max-width: 700px) { .simulador { grid-template-columns: minmax(0, 1fr); } }
+.lista-curvas { display: flex; flex-direction: column; gap: 3px; max-height: 420px; overflow: auto; }
+@media (max-width: 700px) { .lista-curvas { flex-direction: row; flex-wrap: wrap; max-height: none; } }
+.lista-curvas button { text-align: left; background: none; border: 1px solid transparent; color: var(--texto);
+                       padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.lista-curvas button[aria-pressed="true"] { border-color: var(--curva); color: var(--curva); font-weight: 600; }
+#grafico { width: 100%; height: auto; display: block; }
+.pista { position: relative; height: 64px; border-top: 1px dashed var(--linha); margin-top: 8px; }
+.bola { position: absolute; top: 16px; width: 32px; height: 32px; border-radius: 8px; background: var(--curva); }
+video, .prancha img { width: 100%; border-radius: 10px; display: block; }
+video { background: #000; }
+.prancha { margin: 0; }
+.prancha figcaption { color: var(--suave); font-size: 14px; margin-top: 4px; }
+.cores-video { display: grid; gap: 14px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 14px; }
+.barra-cores { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin: 4px 0 2px; }
+table.erros { width: 100%; border-collapse: collapse; background: var(--cartao); border-radius: 12px; overflow: hidden; font-size: 14px; }
+table.erros th, table.erros td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+table.erros th { color: var(--suave); font-weight: 600; }
+dl.combina { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 4px 0; font-size: 14px; }
+dl.combina dt { color: var(--suave); }
+dl.combina dd { margin: 0; }
+details summary { cursor: pointer; color: var(--suave); font-size: 14px; }
+@media (max-width: 640px) { .abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .abas button { flex: none; } }
+@media (max-width: 480px) { h1 { font-size: 25px; } .abas button { font-size: 13px; padding: 4px 10px; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>Biblioteca visual do Kromo</h1>
+  <p class="sub">Tudo o que o canal já tem para montar um vídeo de qualquer tema, sempre no mesmo estilo: temas,
+    o Kromo, personagens, cenários, objetos, materiais, movimentos e câmera, com os montadores de prompt, de
+    personagem e de cena. A IA lê o mesmo conteúdo em <code>cerebro/biblioteca/biblioteca.json</code>.</p>
+  <div class="contagem" id="contagem"></div>
+  <div class="busca"><input id="busca" type="search" placeholder="Buscar (ex.: terror, susto, lanterna, zumbi)"
+       aria-label="Buscar na biblioteca" autocomplete="off"></div>
+</header>
+<nav class="abas" id="abas" aria-label="Partes da biblioteca"></nav>
+<main>
+<p id="resultado-busca" class="resultado" hidden></p>
+
+<section class="aba" data-aba="comecar" id="aba-comecar">
+  <h2>Como usar</h2>
+  <ol class="sub">
+    <li><strong>Escolha o tema</strong> (aba Temas). Ele muda só a luz, as cores, a música e os efeitos; o estilo fica igual.</li>
+    <li><strong>Faça as imagens que faltam</strong> em Montar prompt (cenários, objetos, cenas) e Montar personagem
+      (personagens novos). Copie o prompt e gere no ChatGPT, no projeto do canal (<code>cerebro/chatgpt/LEIAME.md</code>).</li>
+    <li><strong>Junte peça, movimento e câmera</strong> em Montar cena, ou comece por um dos Planos-tipo. Sai o pedaço pronto
+      do <code>montagem.json</code>.</li>
+    <li><strong>Confira</strong> com a lista do fim desta página antes de usar.</li>
+  </ol>
+  <div class="regra"><strong>A regra:</strong> antes de montar qualquer cena, confira a biblioteca e siga o estilo
+    validado. Em dúvida, volte à referência original, nunca à nossa cópia.</div>
+  <h3>O pedido de vídeo novo (para o Claude)</h3>
+  <p class="sub">Numa sessão nova, basta mandar a ideia. Se o Claude não seguir o caminho do cérebro sozinho, mande este pedido inteiro.</p>
+  <div id="prompt-mestre"></div>
+  <h3>Os números que não mudam</h3>
+  <div class="info" id="info"></div>
+  <h3>Som</h3>
+  <div id="som"></div>
+  <h3>Conferir antes de usar</h3>
+  <ol class="lista-conferir" id="conferir"></ol>
+</section>
+
+<section class="aba" data-aba="temas" id="aba-temas" hidden>
+  <h2>Temas</h2>
+  <p class="sub">O estilo nunca muda. O tema gira só oito botões: a luz, as cores de destaque, os cenários, os
+    personagens, a música e os efeitos, os acentos da câmera, as inserções e as expressões mais usadas. No prompt, o
+    tema é uma linha só, antes do bloco de estilo.</p>
+  <div class="camadas-prompt so-fora-da-busca">
+    <div><strong>1. Linha do tema</strong><small>muda com o tema; cenários e cenas completas</small></div>
+    <div><strong>2. O que a imagem mostra</strong><small>muda em cada imagem; personagem sempre com a descrição fixa</small></div>
+    <div><strong>3. Bloco de estilo</strong><small>nunca muda, palavra por palavra, em qualquer tema</small></div>
+  </div>
+  <div class="grade larga" id="lista-temas"></div>
+</section>
+
+<section class="aba" data-aba="prompt" id="aba-prompt" data-ferramenta="1" hidden>
+  <h2>Montar prompt</h2>
+  <p class="sub">Escolha o tipo de imagem e o tema, preencha os campos e copie. O bloco de estilo e a linha do tema
+    entram sozinhos, sem mudar uma palavra. Gere no projeto do canal no ChatGPT.</p>
+  <div class="montador">
+    <div class="campos" id="prompt-campos"></div>
+    <div class="saida">
+      <div class="codigo"><pre id="prompt-saida"></pre><button type="button" class="copiar" id="prompt-copiar">Copiar o prompt</button></div>
+      <ul class="avisos" id="prompt-avisos"></ul>
+      <h3>Quando o ChatGPT erra</h3>
+      <div id="erros-chatgpt"></div>
+    </div>
+  </div>
+</section>
+
+<section class="aba" data-aba="personagem" id="aba-personagem" data-ferramenta="1" hidden>
+  <h2>Montar personagem</h2>
+  <p class="sub">Escolha as peças e copie a descrição fixa e o prompt da folha. A prévia mostra só as cores e as
+    peças; a imagem de verdade sai do ChatGPT. Use a mesma descrição em todas as imagens do vídeo.</p>
+  <div class="montador">
+    <div class="campos" id="pers-campos"></div>
+    <div class="saida">
+      <div class="previa-personagem"><canvas id="pers-canvas" width="300" height="400" aria-label="Prévia do personagem"></canvas></div>
+      <h4>Descrição fixa</h4>
+      <div class="codigo"><pre id="pers-descricao"></pre><button type="button" class="copiar" id="pers-copiar-desc">Copiar a descrição</button></div>
+      <h4>Prompt da folha de personagem (4 desenhos, fundo transparente)</h4>
+      <div class="codigo"><pre id="pers-prompt"></pre><button type="button" class="copiar" id="pers-copiar-prompt">Copiar o prompt</button></div>
+    </div>
+  </div>
+  <h3>As peças: tipos, cabeças, cabelos e roupas</h3>
+  <div class="grade" id="pers-pecas"></div>
+</section>
+
+<section class="aba" data-aba="cena" id="aba-cena" data-ferramenta="1" hidden>
+  <h2>Montar cena</h2>
+  <p class="sub">Junte cenário, peça, movimento e câmera. A prévia faz as mesmas contas do motor de montagem
+    (curvas, câmera e desfoque de movimento). Copie o plano para o <code>montagem.json</code>, ou cole um plano no
+    quadro para ver como ele fica.</p>
+  <div class="montador">
+    <div class="campos" id="cena-campos"></div>
+    <div class="saida">
+      <div class="palco-caixa"><canvas id="palco-canvas" width="960" height="540" aria-label="Prévia da cena"></canvas></div>
+      <div class="controles">
+        <button type="button" class="principal" id="palco-tocar">Pausar</button>
+        <input type="range" id="palco-tempo" min="0" max="2.4" step="0.01" value="0" aria-label="Tempo do plano">
+        <span id="palco-rotulo">0,00 s</span>
+      </div>
+      <p class="nota" id="palco-nota"></p>
+      <label class="campo-titulo" for="palco-json">O plano (vai em "planos" no montagem.json; dá para editar aqui)</label>
+      <textarea class="quadro-json" id="palco-json" spellcheck="false"></textarea>
+      <div class="erro-json" id="palco-erro"></div>
+      <div class="acoes"><button type="button" class="copiar" id="palco-copiar">Copiar o plano</button>
+        <button type="button" class="secundario" id="palco-copiar-camera">Copiar a câmera (vai no topo)</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="aba" data-aba="kromo" id="aba-kromo" hidden>
+  <h2>Kromo</h2>
+  <p class="sub">As 26 expressões e as 10 poses do Kromo. O nome embaixo é o que vai em <code>"peca"</code> no
+    <code>montagem.json</code>. As que faltam saem dos pedidos A1 a A4 (<code>cerebro/chatgpt/pedidos.md</code>):
+    numa conversa nova do projeto, anexe a folha de 4 vistas e as expressões oficiais e cole o pedido.</p>
+  <div class="grupo"><h3>Expressões</h3><div class="grade pequena" id="grade-expressoes"></div></div>
+  <div class="grupo"><h3>Poses</h3><div class="grade pequena" id="grade-poses"></div></div>
+</section>
+
+<section class="aba" data-aba="personagens" id="aba-personagens" hidden>
+  <h2>Personagens</h2>
+  <p class="sub">Os personagens com descrição fixa. A descrição vai igual, palavra por palavra, em todo prompt do vídeo.
+    Personagens de um vídeo só valem para ele (histórias soltas).</p>
+  <div class="grade" id="lista-personagens"></div>
+</section>
+
+<section class="aba" data-aba="cenarios" id="aba-cenarios" hidden>
+  <h2>Cenários</h2>
+  <p class="sub">Os cenários e as cenas que já existem. Os provisórios foram feitos antes das regras e serão refeitos;
+    os que faltam têm o pedido indicado. Cenário vazio: o personagem entra recortado por cima. Cena completa: os
+    personagens estão desenhados dentro.</p>
+  <div class="grade" id="lista-cenarios"></div>
+</section>
+
+<section class="aba" data-aba="objetos" id="aba-objetos" hidden>
+  <h2>Objetos e materiais</h2>
+  <p class="sub">Objetos para gerar recortados (fundo transparente) e os materiais (as texturas) que entram nas
+    descrições. Todo objeto sai no mesmo estilo de blocos.</p>
+  <div class="grupo"><h3>Objetos</h3><div class="grade" id="lista-objetos"></div></div>
+  <div class="grupo"><h3>Materiais e texturas</h3><div class="grade" id="lista-materiais"></div></div>
+</section>
+
+<section class="aba" data-aba="movimentos" id="aba-movimentos" hidden>
+  <h2>Movimentos, câmera e inserções</h2>
+  <p class="sub">Tudo o que o motor de montagem faz, com o pedaço do <code>montagem.json</code> que produz cada coisa.
+    "Ver no palco" abre em Montar cena.</p>
+  <div class="grupo"><h3>Movimentos do personagem</h3><div class="grade" id="lista-movimentos"></div></div>
+  <div class="grupo"><h3>Câmera</h3><div class="grade" id="lista-camera"></div></div>
+  <div class="grupo"><h3>Inserções e efeitos</h3><div class="grade" id="lista-insercoes"></div></div>
+  <div class="so-fora-da-busca">
+    <h3>Todos os movimentos em vídeo</h3>
+    <p class="sub">Cada trecho mostra um movimento e o código que o produz, montado pelo motor de verdade.</p>
+    <video src="catalogo/movimentos.mp4" poster="catalogo/movimentos.jpg" controls preload="none"></video>
+    <h3>Pranchas (para a IA olhar)</h3>
+    <p class="sub">Cinco quadros de cada movimento, lado a lado, em <code>cerebro/biblioteca/pranchas/</code>.</p>
+    <div class="grade larga" id="pranchas"></div>
+  </div>
+</section>
+
+<section class="aba" data-aba="planos" id="aba-planos" hidden>
+  <h2>Planos-tipo</h2>
+  <p class="sub">Receitas prontas: cada uma junta a expressão, o movimento, a câmera, a inserção e o som de um momento
+    da história. Metade dos planos de um vídeo é "fala simples".</p>
+  <div class="grade larga" id="lista-planos"></div>
+</section>
+
+<section class="aba" data-aba="curvas" id="aba-curvas" data-ferramenta="1" hidden>
+  <h2>Curvas</h2>
+  <p class="sub">As curvas do Editor de Curvas que o motor usa. Escolha uma e veja o caminho (de 0 a 100%) e o
+    movimento. O nome vai em <code>"curva"</code> no <code>montagem.json</code>.</p>
+  <div class="simulador">
+    <div class="lista-curvas" id="lista-curvas"></div>
+    <div>
+      <canvas id="grafico" width="760" height="380" aria-label="Gráfico da curva"></canvas>
+      <div class="pista"><div class="bola" id="bola"></div></div>
+      <div class="controles"><button type="button" class="principal" id="tocar-curva">Tocar</button>
+        <label>Duração <input id="duracao-curva" type="range" min="0.2" max="3" step="0.1" value="1"></label>
+        <span id="seg-curva">1,0 s</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="aba" data-aba="cores" id="aba-cores" data-ferramenta="1" hidden>
+  <h2>Cores medidas</h2>
+  <p class="sub">Saturação e brilho médios (de 0 a 1) e a paleta de cada vídeo medido. Alvo do canal: saturação de
+    0,40 ou mais.</p>
+  <div class="cores-video" id="cores"></div>
+</section>
+</main>
+
+<script>
+'use strict';
+const D = __DADOS__;
+const B = D.bib;
+
+// ---------- utilidades ----------
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function h(tag, attrs, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k === 'dataset') Object.assign(e.dataset, v);
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const f of filhos.flat(Infinity)) {
+    if (f === null || f === undefined || f === false) continue;
+    e.append(f instanceof Node ? f : document.createTextNode(String(f)));
+  }
+  return e;
+}
+const semAcento = s => String(s === undefined || s === null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const clone = o => JSON.parse(JSON.stringify(o));
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const virgula = (v, casas) => (casas === undefined ? String(v) : Number(v).toFixed(casas)).replace('.', ',');
+function fmt(s) {
+  const esc = String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  return esc.replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function guardar(k, v) { try { localStorage.setItem('biblioteca-kromo:' + k, v); } catch (e) { /* sem armazenamento */ } }
+function lembrar(k) { try { return localStorage.getItem('biblioteca-kromo:' + k); } catch (e) { return null; } }
+async function copiar(texto, botao) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(texto); ok = true; } catch (e) {
+    const t = h('textarea', { style: 'position:fixed;left:-9999px;top:0' }); t.value = texto; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    t.remove();
+  }
+  if (botao) {
+    const antes = botao.dataset.rotulo || botao.textContent; botao.dataset.rotulo = antes;
+    botao.textContent = ok ? 'Copiado!' : 'Não deu: selecione e copie à mão'; botao.classList.add('feito');
+    clearTimeout(botao._t); botao._t = setTimeout(() => { botao.textContent = antes; botao.classList.remove('feito'); }, 1600);
+  }
+}
+function botaoCopiar(texto, rotulo) {
+  return h('button', { type: 'button', class: 'copiar', onclick: ev => copiar(typeof texto === 'function' ? texto() : texto, ev.currentTarget) }, rotulo || 'Copiar');
+}
+function codigo(texto, rotulo) { return h('div', { class: 'codigo' }, h('pre', {}, texto), botaoCopiar(texto, rotulo)); }
+function cartao(id, busca, ...filhos) { return h('article', { class: 'cartao', id: id ? 'item-' + id : null, dataset: { busca: semAcento(busca) } }, ...filhos); }
+const NOMES_STATUS = { pronto: 'pronto', provisorio: 'provisório', falta: 'falta gerar', validado: 'validado' };
+const selo = st => h('span', { class: 'selo selo-' + st }, NOMES_STATUS[st] || st);
+const chips = (lista, extra) => h('div', { class: 'chips' }, (lista || []).map(x => h('span', { class: 'chip ' + (extra || '') }, x)));
+const jsonCurto = o => JSON.stringify(o).replace(/":/g, '": ').replace(/,"/g, ', "').replace(/,\{/g, ', {').replace(/,\[/g, ', [');
+function detalhe(titulo, conteudo) { return h('div', { class: 'detalhe' }, h('h4', {}, titulo), conteudo); }
+const urlDe = arquivo => (arquivo && D.urls[arquivo]) || null;
+const nomeDaPeca = id => { const e = B.expressoes.concat(B.poses).find(x => x.id === id); return e ? e.nome : id; };
+
+// ---------- abas e busca ----------
+const ABAS = [['comecar', 'Começar'], ['temas', 'Temas'], ['prompt', 'Montar prompt'], ['personagem', 'Montar personagem'],
+  ['cena', 'Montar cena'], ['kromo', 'Kromo'], ['personagens', 'Personagens'], ['cenarios', 'Cenários'],
+  ['objetos', 'Objetos e materiais'], ['movimentos', 'Movimentos'], ['planos', 'Planos-tipo'], ['curvas', 'Curvas'], ['cores', 'Cores']];
+let abaAtual = 'comecar';
+function irPara(id, alvo) {
+  if (!ABAS.some(a => a[0] === id)) id = 'comecar';
+  if ($('#busca').value) { $('#busca').value = ''; }
+  abaAtual = id; aplicarBusca();
+  guardar('aba', id);
+  try { history.replaceState(null, '', '#' + id); } catch (e) { /* ok */ }
+  if (alvo) {
+    const e = document.getElementById(alvo);
+    if (e) { e.scrollIntoView({ block: 'center' }); e.classList.add('destaque'); setTimeout(() => e.classList.remove('destaque'), 1800); }
+  } else {
+    const nav = $('#abas'); if (window.scrollY > nav.offsetTop) window.scrollTo(0, nav.offsetTop);
+  }
+}
+function aplicarBusca() {
+  const bruto = $('#busca').value.trim(), q = semAcento(bruto), palavras = q.split(/\s+/).filter(Boolean);
+  const res = $('#resultado-busca');
+  if (q.length < 2) {
+    document.body.classList.remove('buscando');
+    $$('.cartao[data-busca]').forEach(c => { c.hidden = false; });
+    $$('.grupo').forEach(g => { g.hidden = false; });
+    $$('.aba').forEach(s => { s.hidden = s.dataset.aba !== abaAtual; });
+    $$('#abas button').forEach(b => b.setAttribute('aria-current', b.dataset.ir === abaAtual ? 'page' : 'false'));
+    res.hidden = true;
+    palco.visivel(abaAtual === 'cena');
+    return;
+  }
+  document.body.classList.add('buscando');
+  let n = 0;
+  $$('.cartao[data-busca]').forEach(c => { const ok = palavras.every(p => c.dataset.busca.includes(p)); c.hidden = !ok; if (ok) n++; });
+  $$('.grupo').forEach(g => { g.hidden = !g.querySelector('.cartao[data-busca]:not([hidden])'); });
+  $$('.aba').forEach(s => { s.hidden = !!s.dataset.ferramenta || !s.querySelector('.cartao[data-busca]:not([hidden])'); });
+  $$('#abas button').forEach(b => b.setAttribute('aria-current', 'false'));
+  res.hidden = false;
+  res.textContent = n ? `${n} ${n === 1 ? 'item encontrado' : 'itens encontrados'} para “${bruto}”. Apague a busca para voltar às abas.`
+                      : `Nada encontrado para “${bruto}”.`;
+  palco.visivel(false);
+}
+
+// ---------- começar ----------
+function montarComecar() {
+  $('#prompt-mestre').append(codigo(D.prompt_mestre, 'Copiar o pedido'));
+  const cam = (B.camera.find(c => c.id === 'receita') || {}).json.camera;
+  const soco = (B.camera.find(c => c.id === 'soco') || {}).json.soco;
+  const info = [
+    ['Vídeo', '1920 × 1080', '16:9, 30 quadros por segundo'],
+    ['Cortes', '25 a 34 por minuto', 'um por frase ou meia frase; expressão nova a cada corte'],
+    ['Câmera', 'nunca para', `deriva de ${virgula(+(cam.deriva_zoom * 100).toFixed(2))}% de zoom e ${virgula(+(cam.deriva_pan * 100).toFixed(2))}% de pan por segundo; soco de ${virgula(+(soco * 100).toFixed(2))}% nos acentos`],
+    ['Desfoque de movimento', 'obturador ' + virgula(D.obturador), 'em tudo o que se mexe rápido'],
+    ['Cor', 'saturação de 0,40 ou mais', 'a noite e o terror também são coloridos'],
+    ['Legenda', 'uma palavra por vez', 'Inter Black branca, com contorno preto; palavras-chave em vermelho (#EB2328), a 82% da altura'],
+    ['Voz', 'voz 3', '“Kromo - narrador (voz 3)”, umas 230 palavras por minuto'],
+    ['Música', '15 dB abaixo da voz', 'sem bateria; uma por bloco; 2 a 3 efeitos por minuto'],
+  ];
+  $('#info').append(...info.map(([a, b, c]) => h('div', {}, h('small', {}, a), h('strong', {}, b), h('small', {}, c))));
+  const s = B.som;
+  $('#som').append(h('div', { class: 'grade larga' },
+    h('div', { class: 'cartao' }, h('h4', {}, 'A regra'), h('p', {}, s.regra)),
+    h('div', { class: 'cartao' }, h('h4', {}, 'Efeitos prontos no motor'), chips(s.efeitos_prontos_no_motor),
+      h('h4', {}, 'Músicas provisórias'), h('ul', {}, s.musicas_provisorias.map(m => h('li', {}, m))),
+      h('h4', {}, 'Falta'), h('p', {}, s.falta))));
+  $('#conferir').append(...D.conferir.map(t => h('li', { html: fmt(t) })));
+  const n = { 'expressões': B.expressoes.length, 'poses': B.poses.length, 'personagens': B.personagens.length,
+    'cenários': B.cenarios.length, 'objetos': B.objetos.length, 'materiais': B.materiais.length,
+    'movimentos': B.movimentos.length, 'câmeras': B.camera.length, 'inserções': B.insercoes.length,
+    'planos-tipo': B.planos_tipo.length, 'temas': B.temas.length, 'curvas': Object.keys(D.curvas).length };
+  $('#contagem').append(...Object.entries(n).map(([k, v]) => h('span', {}, h('b', {}, v), ' ' + k)));
+  const prontas = B.expressoes.filter(e => e.status === 'pronto').length;
+  $('#contagem').append(h('span', {}, `atualizada em ${B.sobre.atualizado.split('-').reverse().join('/')}; ${prontas} de ${B.expressoes.length} expressões prontas`));
+}
+
+// ---------- temas ----------
+function montarTemas() {
+  const lista = $('#lista-temas');
+  for (const t of B.temas) {
+    const exprs = h('div', { class: 'mini-pecas' }, (t.expressoes || []).map(id => {
+      const url = D.pecas[id];
+      return url ? h('figure', { class: 'mini' }, h('img', { src: url, alt: 'Kromo ' + nomeDaPeca(id), loading: 'lazy' }), h('figcaption', {}, nomeDaPeca(id)))
+                 : h('figure', { class: 'mini' }, h('div', { class: 'mini-vazio', title: 'falta gerar' }, '?'), h('figcaption', {}, nomeDaPeca(id)));
+    }));
+    lista.append(cartao('tema-' + t.id, [t.id, t.nome, t.quando, t.linha, (t.cenarios || []).join(' '), (t.personagens || []).join(' '), t.musica,
+      (t.efeitos || []).join(' '), t.camera, t.cuidados || ''].join(' '),
+      h('div', { class: 'linha-titulo' }, h('h3', {}, t.nome), h('code', {}, t.id)),
+      h('div', { class: 'paleta', role: 'img', 'aria-label': 'Cores de destaque: ' + t.paleta.join(', ') }, t.paleta.map(c => h('span', { style: 'background:' + c, title: c }))),
+      h('p', { class: 'quando' }, 'Quando: ' + t.quando),
+      h('h4', {}, 'Linha do tema (começo do prompt)'), codigo(t.linha, 'Copiar a linha'),
+      detalhe('Cenários', chips(t.cenarios)), detalhe('Personagens e criaturas', chips(t.personagens)),
+      detalhe('Música', h('p', {}, t.musica)), detalhe('Efeitos sonoros', chips(t.efeitos)),
+      detalhe('Câmera', h('p', {}, t.camera)), detalhe('Inserções', chips(t.insercoes)),
+      detalhe('Expressões do Kromo', exprs),
+      t.cuidados ? h('p', { class: 'cuidado' }, h('strong', {}, 'Cuidados: '), t.cuidados) : null,
+      h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => abrirPrompt('cenario-vazio', t.id) }, 'Montar um cenário neste tema'))));
+  }
+}
+
+// ---------- montar prompt ----------
+const DICAS = {
+  'LUGAR': 'o corredor da escola', 'DETALHES DO LUGAR': 'armários coloridos dos dois lados e janelas com sol',
+  'OBJETO': 'Uma lanterna amarela acesa', 'ÂNGULO': 'de três quartos, um pouco de cima', 'DETALHES': 'a luz saindo pela frente',
+  'O QUE A CENA MOSTRA E ONDE': 'a quadra da escola cheia de alunos', 'QUEM ESTÁ NA CENA, COM A DESCRIÇÃO FIXA DE CADA UM': 'cada personagem com a descrição fixa dele',
+  'DETALHES DO MOMENTO': 'todos olhando para o telão, com cara de susto', 'DESCRIÇÃO FIXA DO PERSONAGEM': 'use o Montar personagem ou escolha abaixo',
+  'TRANSFORMAÇÃO': 'zumbi', 'O QUE JÁ MUDOU': 'a pele começando a ficar verde nas mãos', 'COMO FICA': 'pele verde-acinzentada e olhos caídos',
+  'OUTRA POSE': 'andando com os braços para a frente', 'POSE': 'segurando uma lanterna acesa com as duas mãos',
+  'POSE E EXPRESSÃO': 'de pé, de frente, sorrindo',
+};
+const POSES_FOLHA = ['de frente, de pé, sorrindo, com os braços ao lado do corpo', 'de frente, assustado, com as mãos no rosto',
+  'de três quartos, falando e apontando para a frente', 'de perfil, andando para a direita'];
+const LONGOS = n => /DESCRIÇÃO|DETALHES|QUEM|MOSTRA|COMO FICA|O QUE JÁ/.test(n);
+const pr = { modelo: 'cenario-vazio', tema: 'escola', valores: {} };
+function marcadores(texto) {
+  const vistos = [];
+  for (const m of texto.matchAll(/\[([^\]]+)\]/g)) if (m[1] !== 'LINHA DO TEMA' && m[1] !== 'ESTILO' && !vistos.includes(m[1])) vistos.push(m[1]);
+  return vistos;
+}
+function sugestoes(nome) {
+  const tema = B.temas.find(t => t.id === pr.tema);
+  if (nome === 'LUGAR') return tema ? tema.cenarios : [];
+  if (nome === 'ÂNGULO') return ['de frente', 'de três quartos, um pouco de cima', 'de cima', 'de lado', 'de baixo para cima', 'em primeira pessoa, pelos olhos do Kromo'];
+  if (/^EXPRESSÃO/.test(nome)) return B.expressoes.map(e => e.descricao || e.nome);
+  if (/^POSE E EXPRESSÃO/.test(nome) || nome === 'OUTRA POSE') return POSES_FOLHA;
+  if (nome === 'POSE') return B.poses.map(p => p.nome);
+  if (nome === 'TRANSFORMAÇÃO') return B.montador.versoes.filter(v => v.texto).map(v => v.nome);
+  return null;
+}
+function preencherCom(nome) {
+  const pers = B.personagens.filter(p => p.descricao).map(p => [p.nome, p.descricao]);
+  if (nome === 'DESCRIÇÃO FIXA DO PERSONAGEM') return { rotulo: 'Preencher com', modo: 'troca', opcoes: [['o personagem do Montar personagem', () => descricaoPersonagem()], ...pers] };
+  if (/^QUEM ESTÁ/.test(nome)) return { rotulo: 'Acrescentar', modo: 'junta', opcoes: [['o personagem do Montar personagem', () => descricaoPersonagem()], ...pers.map(([n, d]) => [n, n + ': ' + d])] };
+  if (nome === 'OBJETO') return { rotulo: 'Preencher com', modo: 'troca', opcoes: B.objetos.map(o => [o.nome, o.objeto]) };
+  if (nome === 'COMO FICA') return { rotulo: 'Preencher com', modo: 'troca', opcoes: B.montador.versoes.filter(v => v.texto).map(v => [v.nome, v.texto]) };
+  if (/^DETALHES/.test(nome)) return { rotulo: 'Acrescentar material', modo: 'junta', opcoes: B.materiais.map(m => [m.nome, m.texto]) };
+  return null;
+}
+function compor(modelo, temaId, valores) {
+  const tema = B.temas.find(t => t.id === temaId);
+  let t = modelo.texto.split('[LINHA DO TEMA]').join(tema ? tema.linha : '[LINHA DO TEMA]');
+  t = t.split('[ESTILO]').join(D.blocos[modelo.estilo] || '');
+  for (const nome of marcadores(modelo.texto)) {
+    const v = (valores[nome] || '').trim().replace(/[.;,\s]+$/, '');
+    const m = '[' + nome + ']';
+    if (v) { t = t.split(m).join(v); continue; }
+    if (/^DETALHES/.test(nome)) t = t.split(', ' + m + '.').join('.').split(m + '. ').join('').split(m + '.').join('');
+  }
+  return t;
+}
+const PROIBIDAS = /\b(sangue|ferida|feridas|faca|facas|arma|armas|morte|morto|morta|mortos|demonio|demonios|possessao|palhaco assassino|rosto deformado|rostos deformados|machucado|machucada|caveira|caveiras)\b/g;
+const TEXTO_NA_IMAGEM = /\b(escrito|escrita|escritos|letreiro|placa com|texto|letras|logotipo|logo|marca.d.agua|numero|numeros)\b/g;
+// O que aparece no texto sem ser negado ("sem sangue", "nem texto" não contam).
+function achados(texto, re) {
+  const saida = [];
+  for (const m of texto.matchAll(re)) {
+    const antes = texto.slice(Math.max(0, m.index - 12), m.index);
+    if (!/\b(sem|nem|nada de|nenhum|nenhuma)\s+(\w+\s+)?$/.test(antes) && !saida.includes(m[0])) saida.push(m[0]);
+  }
+  return saida;
+}
+function avisosDoPrompt(modelo, valores, saida) {
+  const av = [];
+  const faltam = marcadores(saida);
+  if (faltam.length) av.push(['ruim', 'Falta preencher: ' + faltam.join(', ') + '.']);
+  const tudo = semAcento(Object.values(valores).join(' \n '));
+  const ruins = achados(tudo, PROIBIDAS);
+  if (ruins.length) av.push(['ruim', `Fora da regra para crianças: ${ruins.join(', ')}. Troque por algo engraçado ou fofo (cerebro/temas.md, parte 3).`]);
+  const texto = achados(tudo, TEXTO_NA_IMAGEM);
+  if (texto.length) av.push(['ruim', `"${texto[0]}": a imagem não pode ter texto. Letras e números entram na edição.`]);
+  if (/no estilo d|estilo do |estilo da /.test(tudo)) av.push(['ruim', 'Nunca "no estilo de" outro canal, jogo ou personagem.']);
+  if (!av.length) av.push(['bom', modelo.estilo ? 'Tudo preenchido. O bloco de estilo e a linha do tema estão inteiros.' : 'Tudo preenchido. Anexe a imagem de referência do Kromo na conversa.']);
+  if (/kromo-/.test(modelo.id)) av.push(['bom', 'Anexe a folha de 4 vistas do Kromo (cerebro/chatgpt/referencias/01-kromo-folha-4-vistas.jpg).']);
+  return av;
+}
+function montarCamposPrompt() {
+  const caixa = $('#prompt-campos'); caixa.textContent = '';
+  const modelo = D.modelos.find(m => m.id === pr.modelo);
+  const selModelo = h('select', { id: 'pr-modelo', onchange: e => { pr.modelo = e.target.value; montarCamposPrompt(); } },
+    D.modelos.map(m => h('option', { value: m.id, selected: m.id === pr.modelo }, m.nome)));
+  caixa.append(h('label', {}, 'Tipo de imagem', selModelo));
+  if (modelo.texto.includes('[LINHA DO TEMA]')) {
+    caixa.append(h('label', {}, 'Tema', h('select', { onchange: e => { pr.tema = e.target.value; montarCamposPrompt(); } },
+      B.temas.map(t => h('option', { value: t.id, selected: t.id === pr.tema }, t.nome)))));
+  } else {
+    caixa.append(h('p', { class: 'nota' }, modelo.estilo ? 'Este tipo não leva a linha do tema: a luz fica neutra, para o recorte servir em qualquer cena.'
+                                                         : 'Este pedido usa a imagem de referência do Kromo, sem bloco de estilo.'));
+  }
+  marcadores(modelo.texto).forEach((nome, i) => {
+    const id = 'pr-campo-' + i, lista = sugestoes(nome), ajuda = preencherCom(nome);
+    const atual = pr.valores[nome] !== undefined ? pr.valores[nome] : (/^POSE E EXPRESSÃO (\d)/.test(nome) ? POSES_FOLHA[+nome.slice(-1) - 1] : '');
+    pr.valores[nome] = atual;
+    const dica = DICAS[nome.replace(/ \d$/, '')] || '';
+    const campo = LONGOS(nome)
+      ? h('textarea', { id, rows: 3, placeholder: dica, oninput: e => { pr.valores[nome] = e.target.value; atualizarPrompt(); } })
+      : h('input', { id, type: 'text', placeholder: dica, list: lista ? id + '-lista' : null, oninput: e => { pr.valores[nome] = e.target.value; atualizarPrompt(); } });
+    campo.value = atual;
+    const rotulo = h('label', { for: id }, nome.charAt(0) + nome.slice(1).toLowerCase(), campo);
+    caixa.append(rotulo);
+    if (lista) caixa.append(h('datalist', { id: id + '-lista' }, lista.map(x => h('option', { value: x }))));
+    if (ajuda) {
+      const sel = h('select', { class: 'ajuda-campo', 'aria-label': ajuda.rotulo + ' (' + nome.toLowerCase() + ')', onchange: e => {
+        const op = ajuda.opcoes[+e.target.value]; if (!op) return;
+        const v = typeof op[1] === 'function' ? op[1]() : op[1];
+        campo.value = ajuda.modo === 'junta' && campo.value.trim() ? campo.value.trim().replace(/[.;,]+$/, '') + (/^DETALHES/.test(nome) ? ', ' : '. ') + v : v;
+        pr.valores[nome] = campo.value; e.target.value = ''; atualizarPrompt();
+      } }, h('option', { value: '' }, ajuda.rotulo + '…'), ajuda.opcoes.map((op, j) => h('option', { value: j }, op[0])));
+      rotulo.append(sel);
+    }
+  });
+  atualizarPrompt();
+}
+function atualizarPrompt() {
+  const modelo = D.modelos.find(m => m.id === pr.modelo);
+  const saida = compor(modelo, pr.tema, pr.valores);
+  $('#prompt-saida').textContent = saida;
+  const av = $('#prompt-avisos'); av.textContent = '';
+  for (const [tipo, txt] of avisosDoPrompt(modelo, pr.valores, saida)) av.append(h('li', { class: tipo }, txt));
+}
+function abrirPrompt(modeloId, temaId, valores) {
+  pr.modelo = modeloId; if (temaId) pr.tema = temaId;
+  if (valores) Object.assign(pr.valores, valores);
+  montarCamposPrompt(); irPara('prompt');
+}
+function montarErros() {
+  $('#erros-chatgpt').append(h('table', { class: 'erros' }, h('thead', {}, h('tr', {}, h('th', {}, 'Aconteceu'), h('th', {}, 'Responda no ChatGPT'))),
+    h('tbody', {}, D.erros.map(([a, b]) => h('tr', {}, h('td', { html: fmt(a) }), h('td', { html: fmt(b) }))))));
+}
+
+// ---------- montar personagem ----------
+const MB = B.montador;
+const pers = { nome: 'Personagem novo', tipo: 1, pele: 0, cabelo: 4, corCabelo: 3, rosto: 1, cima: 0, corCima: 2, baixo: 3, corBaixo: 0,
+  sapatos: 1, corSapatos: 0, acessorio: 1, corAcessorio: 6, versao: 0, poses: POSES_FOLHA.slice() };
+const GENERO = { camiseta: 'f', camisa: 'f', jaqueta: 'f', 'calça': 'f', bermuda: 'f', saia: 'f', legging: 'f', mochila: 'f', 'tênis': 'mp' };
+// Concorda a cor com a peça: "camiseta amarela", "tênis vermelhos", "mochila azul-clara".
+// Nas cores compostas, só "claro" e "escuro" mudam; "verde-limão", "laranja", "rosa", "cinza" e "cáqui" não mudam.
+function flexiona(cor, genero) {
+  const partes = cor.split('-');
+  if (partes.length > 1) return /^(claro|escuro)$/.test(partes[partes.length - 1])
+    ? partes.slice(0, -1).concat(flexiona(partes[partes.length - 1], genero)).join('-') : cor;
+  if (['laranja', 'rosa', 'cinza', 'cáqui'].includes(cor)) return cor;
+  let c = cor;
+  if (genero[0] === 'f' && c.endsWith('o')) c = c.slice(0, -1) + 'a';
+  if (genero.endsWith('p')) c = c.endsWith('l') ? c.slice(0, -1) + 'is' : c + 's';
+  return c;
+}
+function comCor(peca, corIdx) {
+  if (!peca.includes('[COR]')) return peca;
+  return peca.replace('[COR]', flexiona(MB.cores_de_roupa[corIdx].nome, GENERO[peca.split(' ')[0]] || 'm'));
+}
+function textoCabelo(estilo, cor) {
+  if (estilo === 'careca') return 'careca';
+  if (estilo.startsWith('cabelo ')) return 'cabelo ' + cor + ' ' + estilo.slice(7);
+  if (estilo.startsWith('franja')) return 'cabelo ' + cor + ' com ' + estilo;
+  return 'cabelo ' + cor + ' em ' + estilo;
+}
+function juntar(lista) { return lista.length < 2 ? lista.join('') : lista.slice(0, -1).join(', ') + ' e ' + lista[lista.length - 1]; }
+function descricaoPersonagem() {
+  const s = pers, v = MB.versoes[s.versao];
+  const partes = [];
+  const mudaPele = v.texto && /pele|corpo|pelos/.test(v.texto);
+  if (!mudaPele) partes.push(MB.peles[s.pele].nome);
+  partes.push(textoCabelo(MB.cabelos[s.cabelo], MB.cores_de_cabelo[s.corCabelo].nome));
+  if (MB.rosto[s.rosto] !== 'sem extras') partes.push(MB.rosto[s.rosto]);
+  partes.push(comCor(MB.roupas_de_cima[s.cima], s.corCima));
+  if (!/vestido/.test(MB.roupas_de_cima[s.cima]) || !/^saia/.test(MB.roupas_de_baixo[s.baixo])) partes.push(comCor(MB.roupas_de_baixo[s.baixo], s.corBaixo));
+  partes.push(comCor(MB.sapatos[s.sapatos], s.corSapatos));
+  if (MB.acessorios[s.acessorio] !== 'nenhum') partes.push(comCor(MB.acessorios[s.acessorio], s.corAcessorio));
+  let d = MB.tipos[s.tipo] + ', com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; ' + juntar(partes);
+  if (v.texto) d += '; na versão ' + v.texto;
+  return d;
+}
+function promptFolha() {
+  const modelo = D.modelos.find(m => m.id === 'folha-personagem');
+  const valores = { 'DESCRIÇÃO FIXA DO PERSONAGEM': descricaoPersonagem() };
+  pers.poses.forEach((p, i) => { valores['POSE E EXPRESSÃO ' + (i + 1)] = p; });
+  return compor(modelo, null, valores);
+}
+function seletorCores(lista, chave, rotulo) {
+  const caixa = h('div', { class: 'cores-escolha', role: 'group', 'aria-label': rotulo });
+  lista.forEach((c, i) => caixa.append(h('button', { type: 'button', title: c.nome, 'aria-label': c.nome, 'aria-pressed': String(pers[chave] === i), style: 'background:' + c.cor,
+    onclick: e => { pers[chave] = i; $$('button', caixa).forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); atualizarPersonagem(); } })));
+  return caixa;
+}
+function seletor(rotulo, lista, chave, nomes) {
+  return h('label', {}, rotulo, h('select', { onchange: e => { pers[chave] = +e.target.value; atualizarPersonagem(); } },
+    lista.map((x, i) => h('option', { value: i, selected: pers[chave] === i }, nomes ? nomes(x) : x))));
+}
+function montarCamposPersonagem() {
+  const c = $('#pers-campos');
+  const corDe = x => x.replace(' [COR]', '').replace('[COR]', '');
+  c.append(
+    seletor('Tipo', MB.tipos, 'tipo'),
+    h('div', {}, h('span', { class: 'campo-titulo' }, 'Pele'), seletorCores(MB.peles, 'pele', 'Pele')),
+    seletor('Cabelo', MB.cabelos, 'cabelo'),
+    h('div', {}, h('span', { class: 'campo-titulo' }, 'Cor do cabelo'), seletorCores(MB.cores_de_cabelo, 'corCabelo', 'Cor do cabelo')),
+    seletor('Rosto', MB.rosto, 'rosto'),
+    seletor('Roupa de cima', MB.roupas_de_cima, 'cima', corDe), seletorCores(MB.cores_de_roupa, 'corCima', 'Cor da roupa de cima'),
+    seletor('Roupa de baixo', MB.roupas_de_baixo, 'baixo', corDe), seletorCores(MB.cores_de_roupa, 'corBaixo', 'Cor da roupa de baixo'),
+    seletor('Sapatos', MB.sapatos, 'sapatos', corDe), seletorCores(MB.cores_de_roupa, 'corSapatos', 'Cor dos sapatos'),
+    seletor('Acessório', MB.acessorios, 'acessorio', corDe), seletorCores(MB.cores_de_roupa, 'corAcessorio', 'Cor do acessório'),
+    seletor('Versão', MB.versoes, 'versao', v => v.nome),
+    h('p', { class: 'nota' }, 'As cores só valem para as peças marcadas com [COR] na biblioteca.'));
+  pers.poses.forEach((p, i) => {
+    const campo = h('input', { type: 'text', oninput: e => { pers.poses[i] = e.target.value; atualizarPersonagem(); } }); campo.value = p;
+    c.append(h('label', {}, 'Desenho ' + (i + 1) + ' da folha (pose e expressão)', campo));
+  });
+  c.append(h('button', { type: 'button', class: 'secundario', onclick: () => abrirPrompt('folha-personagem', null, { 'DESCRIÇÃO FIXA DO PERSONAGEM': descricaoPersonagem() }) }, 'Levar para o Montar prompt'));
+  $('#pers-copiar-desc').addEventListener('click', e => copiar(descricaoPersonagem(), e.currentTarget));
+  $('#pers-copiar-prompt').addEventListener('click', e => copiar(promptFolha(), e.currentTarget));
+  const pecas = $('#pers-pecas');
+  const amostras = l => h('div', { class: 'chips' }, l.map(x => h('span', { class: 'chip' }, h('span', { style: `display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);background:${x.cor}` }), x.nome)));
+  const grupos = [['Tipos', chips(MB.tipos)], ['Peles', amostras(MB.peles)], ['Cabelos', chips(MB.cabelos)], ['Cores de cabelo', amostras(MB.cores_de_cabelo)],
+    ['Rosto (cabeças)', chips(MB.rosto)], ['Roupas de cima', chips(MB.roupas_de_cima)], ['Roupas de baixo', chips(MB.roupas_de_baixo)],
+    ['Sapatos', chips(MB.sapatos)], ['Acessórios', chips(MB.acessorios)], ['Cores de roupa', amostras(MB.cores_de_roupa)]];
+  for (const [t, conteudo] of grupos) pecas.append(h('div', { class: 'cartao' }, h('h4', {}, t), conteudo));
+  pecas.append(h('div', { class: 'cartao' }, h('h4', {}, 'Versões'), h('ul', {}, MB.versoes.filter(v => v.texto).map(v => h('li', {}, h('strong', {}, v.nome + ': '), v.texto)))));
+}
+function atualizarPersonagem() {
+  $('#pers-descricao').textContent = descricaoPersonagem();
+  $('#pers-prompt').textContent = promptFolha();
+  desenharPersonagem($('#pers-canvas'), pers);
+}
+function escurecerCor(hex, f) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, k = 1 - f;
+  return `rgb(${Math.round(r * k)},${Math.round(g * k)},${Math.round(b * k)})`;
+}
+function desenharPersonagem(cv, s) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = 300, H = 400;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const versao = MB.versoes[s.versao].nome, tipo = MB.tipos[s.tipo];
+  const PELE_VERSAO = { zumbi: '#98BF8C', vampiro: '#D9C8F0', lobisomem: '#8A5A36', 'robô': '#C9CED6', alien: '#7FE0C8', fantasma: '#BFE6FF' };
+  const pele = PELE_VERSAO[versao] || MB.peles[s.pele].cor;
+  const corCab = MB.cores_de_cabelo[s.corCabelo].cor;
+  const cima = MB.roupas_de_cima[s.cima], baixo = MB.roupas_de_baixo[s.baixo], sap = MB.sapatos[s.sapatos], ac = MB.acessorios[s.acessorio];
+  const cor = i => MB.cores_de_roupa[i].cor;
+  const JEANS = '#3C6FB0';
+  let corCima = cima.includes('[COR]') ? cor(s.corCima) : (/jaleco/.test(cima) ? '#F5F7FA' : JEANS);
+  let corBaixo = baixo.includes('[COR]') ? cor(s.corBaixo) : JEANS;
+  const corSap = sap.includes('[COR]') ? cor(s.corSapatos) : (/brancos/.test(sap) ? '#F5F7FA' : /botas/.test(sap) ? '#6B4226' : /pretos/.test(sap) ? '#24252A' : '#3D7BFF');
+  const corAc = cor(s.corAcessorio);
+  const escala = /11 anos/.test(tipo) ? 0.88 : /15 anos/.test(tipo) ? 0.94 : 1;
+  const ret = (x, y, w, hh, c) => { g.fillStyle = c; g.fillRect(x, y, w, hh); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.2; g.strokeRect(x + .5, y + .5, w - 1, hh - 1); };
+  g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(150, 360, 70, 9, 0, 0, Math.PI * 2); g.fill();
+  g.save(); g.translate(150, 358); g.scale(escala, escala); g.translate(-150, -358);
+  if (versao === 'fantasma') { g.globalAlpha = 0.78; g.translate(0, -16); }
+  const capa = versao === 'vampiro' ? ['#26222c', '#c62828'] : versao === 'super-herói' ? ['#d32f2f', '#9a1c1c'] : null;
+  if (capa) { g.fillStyle = capa[1]; g.beginPath(); g.moveTo(98, 150); g.lineTo(202, 150); g.lineTo(222, 330); g.lineTo(78, 330); g.closePath(); g.fill();
+    g.fillStyle = capa[0]; g.beginPath(); g.moveTo(104, 150); g.lineTo(196, 150); g.lineTo(214, 326); g.lineTo(86, 326); g.closePath(); g.fill(); }
+  if (/moletom/.test(cima)) ret(110, 48, 80, 40, escurecerCor(corCima, .18));
+  // pernas e sapatos
+  const pernaPele = /bermuda|saia/.test(baixo) || /vestido/.test(cima);
+  if (versao === 'fantasma') {
+    g.fillStyle = pele; g.beginPath(); g.moveTo(104, 232); g.lineTo(196, 232); g.quadraticCurveTo(170, 300, 150, 345); g.quadraticCurveTo(130, 300, 104, 232); g.fill();
+  } else {
+    ret(105, 232, 43, 100, pernaPele ? pele : corBaixo); ret(152, 232, 43, 100, pernaPele ? pele : corBaixo);
+    if (/bermuda/.test(baixo)) { ret(103, 230, 46, 46, corBaixo); ret(151, 230, 46, 46, corBaixo); }
+    if (/legging|calça/.test(baixo) && pernaPele) { ret(105, 232, 43, 100, corBaixo); ret(152, 232, 43, 100, corBaixo); }
+    if (/jogger/.test(baixo)) { ret(105, 318, 43, 10, escurecerCor(corBaixo, .2)); ret(152, 318, 43, 10, escurecerCor(corBaixo, .2)); }
+    if (/^saia/.test(baixo) && !/vestido/.test(cima)) { g.fillStyle = corBaixo; g.beginPath(); g.moveTo(100, 228); g.lineTo(200, 228); g.lineTo(214, 282); g.lineTo(86, 282); g.closePath(); g.fill(); }
+    if (/chinelos/.test(sap)) { ret(100, 330, 52, 8, '#3D7BFF'); ret(148, 330, 52, 8, '#3D7BFF'); ret(110, 322, 30, 6, pele); ret(160, 322, 30, 6, pele); }
+    else if (/botas/.test(sap)) { ret(101, 300, 50, 40, corSap); ret(149, 300, 50, 40, corSap); }
+    else { ret(100, 326, 51, 16, corSap); ret(149, 326, 51, 16, corSap); if (/tênis/.test(sap)) { ret(100, 337, 51, 5, /brancos/.test(sap) ? '#A5D22B' : '#F5F7FA'); ret(149, 337, 51, 5, /brancos/.test(sap) ? '#A5D22B' : '#F5F7FA'); } }
+  }
+  // tronco e braços
+  const mangas = /jaleco/.test(cima) ? '#F5F7FA' : corCima;
+  ret(72, 138, 28, 86, mangas); ret(200, 138, 28, 86, mangas);
+  ret(74, 224, 24, 22, pele); ret(202, 224, 24, 22, pele);
+  if (/colete/.test(cima)) { ret(100, 134, 100, 100, '#F5F7FA'); ret(100, 134, 36, 100, corCima); ret(164, 134, 36, 100, corCima); ret(104, 170, 24, 18, escurecerCor(corCima, .2)); ret(172, 170, 24, 18, escurecerCor(corCima, .2)); }
+  else ret(100, 134, 100, 100, corCima);
+  if (/vestido/.test(cima)) { g.fillStyle = corCima; g.beginPath(); g.moveTo(100, 226); g.lineTo(200, 226); g.lineTo(218, 292); g.lineTo(82, 292); g.closePath(); g.fill(); }
+  if (/jaleco/.test(cima)) { ret(100, 134, 100, 140, '#F5F7FA'); g.strokeStyle = '#b9bec7'; g.beginPath(); g.moveTo(150, 140); g.lineTo(150, 272); g.stroke(); }
+  if (/blazer/.test(cima)) { g.fillStyle = escurecerCor(corCima, .25); g.beginPath(); g.moveTo(130, 134); g.lineTo(150, 180); g.lineTo(170, 134); g.closePath(); g.fill(); ret(146, 140, 8, 30, '#F5F7FA'); }
+  if (/estrela/.test(cima)) estrela(g, 150, 178, 18, '#FFFFFF');
+  if (/gravatinha/.test(cima)) { ret(132, 134, 36, 10, '#F5F7FA'); g.fillStyle = '#E53935'; g.beginPath(); g.moveTo(144, 144); g.lineTo(156, 144); g.lineTo(150, 172); g.closePath(); g.fill(); }
+  if (/moletom/.test(cima)) { ret(122, 196, 56, 26, escurecerCor(corCima, .12)); ret(138, 136, 4, 30, '#222'); ret(158, 136, 4, 30, '#222'); }
+  if (/time/.test(cima)) { ret(100, 134, 100, 8, escurecerCor(corCima, .3)); ret(72, 214, 28, 10, escurecerCor(corCima, .3)); ret(200, 214, 28, 10, escurecerCor(corCima, .3)); }
+  if (/jaqueta/.test(cima)) { ret(100, 134, 18, 100, escurecerCor(JEANS, .15)); ret(182, 134, 18, 100, escurecerCor(JEANS, .15)); ret(118, 134, 64, 100, '#F5F7FA'); }
+  // cabeça
+  if (/capacete/.test(ac)) { g.fillStyle = 'rgba(200,235,255,.35)'; g.beginPath(); g.arc(150, 88, 68, 0, Math.PI * 2); g.fill(); }
+  if (/black power/.test(MB.cabelos[s.cabelo])) { g.fillStyle = corCab; g.beginPath(); g.arc(150, 74, 66, 0, Math.PI * 2); g.fill(); }
+  if (/cacheado/.test(MB.cabelos[s.cabelo])) { g.fillStyle = corCab; for (const [x, y, r] of [[102, 70, 18], [116, 44, 20], [140, 34, 20], [164, 34, 20], [186, 46, 20], [200, 70, 18], [104, 98, 14], [198, 98, 14]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); } }
+  ret(105, 40, 90, 92, pele);
+  if (versao === 'lobisomem') { g.fillStyle = pele; for (const x of [108, 172]) { g.beginPath(); g.moveTo(x, 44); g.lineTo(x + 10, 16); g.lineTo(x + 20, 44); g.fill(); } ret(132, 92, 36, 26, '#C9A27A'); }
+  cabelo(g, MB.cabelos[s.cabelo], corCab);
+  // rosto
+  const olhoCor = versao === 'robô' ? '#3DB4FF' : '#15161a';
+  if (versao === 'alien') { for (const x of [124, 150, 176]) { g.fillStyle = '#15161a'; g.beginPath(); g.ellipse(x, 80, 7, 10, 0, 0, Math.PI * 2); g.fill(); } }
+  else { g.fillStyle = olhoCor; g.beginPath(); g.ellipse(132, 80, 6.5, 10, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(168, 80, 6.5, 10, 0, 0, Math.PI * 2); g.fill(); }
+  if (versao === 'zumbi') { ret(124, 70, 16, 9, pele); ret(160, 70, 16, 9, pele); }
+  g.strokeStyle = '#15161a'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(121, 63); g.lineTo(141, 61); g.moveTo(159, 61); g.lineTo(179, 63); g.stroke();
+  g.lineWidth = 4; g.beginPath(); g.arc(150, 98, 16, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+  const rosto = MB.rosto[s.rosto];
+  if (/sardas/.test(rosto)) { g.fillStyle = '#a5603a'; for (const [x, y] of [[120, 96], [126, 100], [118, 102], [180, 96], [174, 100], [182, 102]]) { g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fill(); } }
+  if (/bochechas/.test(rosto)) { g.fillStyle = 'rgba(255,111,181,.45)'; g.beginPath(); g.arc(118, 100, 8, 0, 7); g.arc(182, 100, 8, 0, 7); g.fill(); }
+  if (/óculos/.test(rosto)) { g.strokeStyle = /vermelha/.test(rosto) ? '#E53935' : '#24252A'; g.lineWidth = 3.5; g.beginPath();
+    if (/redondos/.test(rosto)) { g.arc(132, 80, 15, 0, 7); g.moveTo(183, 80); g.arc(168, 80, 15, 0, 7); } else { g.rect(116, 68, 32, 24); g.rect(152, 68, 32, 24); }
+    g.moveTo(147, 78); g.lineTo(153, 78); g.stroke(); }
+  if (/curativo/.test(rosto)) { ret(140, 86, 20, 8, '#E8C9A0'); }
+  if (/dente/.test(rosto)) { ret(143, 106, 6, 7, '#fff'); ret(151, 106, 6, 7, '#fff'); }
+  if (/cílios/.test(rosto)) { g.strokeStyle = '#15161a'; g.lineWidth = 2; g.beginPath(); for (const x of [124, 128, 172, 176]) { g.moveTo(x, 71); g.lineTo(x - 2, 66); } g.stroke(); }
+  if (versao === 'vampiro') { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(140, 104); g.lineTo(145, 104); g.lineTo(142.5, 112); g.moveTo(155, 104); g.lineTo(160, 104); g.lineTo(157.5, 112); g.fill(); }
+  if (versao === 'super-herói') { g.fillStyle = 'rgba(20,20,30,.85)'; g.fillRect(112, 70, 76, 20); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(132, 80, 6, 6, 0, 0, 7); g.ellipse(168, 80, 6, 6, 0, 0, 7); g.fill(); }
+  if (versao === 'robô') { g.strokeStyle = '#8A8F98'; g.lineWidth = 4; g.beginPath(); g.moveTo(150, 40); g.lineTo(150, 20); g.stroke(); g.fillStyle = '#E53935'; g.beginPath(); g.arc(150, 17, 6, 0, 7); g.fill(); }
+  if (versao === 'alien') { g.strokeStyle = pele; g.lineWidth = 4; g.beginPath(); g.moveTo(128, 40); g.lineTo(118, 14); g.moveTo(172, 40); g.lineTo(182, 14); g.stroke(); g.fillStyle = pele; g.beginPath(); g.arc(118, 13, 6, 0, 7); g.arc(182, 13, 6, 0, 7); g.fill(); }
+  // acessórios
+  if (/mochila/.test(ac)) { ret(104, 134, 10, 70, corAc); ret(186, 134, 10, 70, corAc); ret(200, 150, 22, 60, corAc); }
+  if (/boné/.test(ac)) { ret(103, 32, 94, 20, corAc); ret(176, 38, 36, 10, escurecerCor(corAc, .2)); }
+  if (/fone/.test(ac)) { g.strokeStyle = '#24252A'; g.lineWidth = 6; g.beginPath(); g.arc(150, 62, 52, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); ret(94, 64, 14, 30, '#24252A'); ret(192, 64, 14, 30, '#24252A'); }
+  if (/relógio/.test(ac)) ret(72, 212, 28, 8, '#24252A');
+  if (/lanterna/.test(ac)) { g.fillStyle = 'rgba(255,224,102,.45)'; g.beginPath(); g.moveTo(236, 226); g.lineTo(296, 196); g.lineTo(296, 262); g.closePath(); g.fill(); ret(204, 222, 34, 12, '#FFD23F'); }
+  if (/lupa/.test(ac)) { g.strokeStyle = '#E53935'; g.lineWidth = 6; g.beginPath(); g.moveTo(214, 238); g.lineTo(230, 214); g.stroke(); g.strokeStyle = '#8A8F98'; g.lineWidth = 4; g.fillStyle = 'rgba(190,230,255,.6)'; g.beginPath(); g.arc(240, 198, 18, 0, 7); g.fill(); g.stroke(); }
+  if (/caderno/.test(ac)) { ret(204, 206, 30, 38, corAc); ret(206, 208, 4, 34, '#fff'); }
+  if (/skate/.test(ac)) { ret(228, 120, 14, 120, '#8E6CEF'); ret(226, 132, 18, 6, '#24252A'); ret(226, 222, 18, 6, '#24252A'); }
+  g.restore();
+}
+function estrela(g, cx, cy, r, c) {
+  g.fillStyle = c; g.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); }
+  g.closePath(); g.fill();
+}
+function cabelo(g, estilo, c) {
+  const ret = (x, y, w, hh) => { g.fillStyle = c; g.fillRect(x, y, w, hh); };
+  if (estilo === 'careca') return;
+  if (/moicano/.test(estilo)) { ret(140, 22, 20, 26); return; }
+  if (/black power|cacheado/.test(estilo)) { ret(105, 34, 90, 16); return; }
+  ret(103, 32, 94, 20); ret(103, 32, 10, 40); ret(187, 32, 10, 40);
+  if (/espetado/.test(estilo)) { g.fillStyle = c; g.beginPath(); for (const x of [104, 124, 144, 164, 182]) { g.moveTo(x, 36); g.lineTo(x + 8, 14); g.lineTo(x + 18, 36); } g.fill(); }
+  if (/franja/.test(estilo)) ret(105, 40, 90, 18);
+  if (/marias/.test(estilo)) { ret(82, 46, 22, 30); ret(196, 46, 22, 30); }
+  if (/rabo/.test(estilo)) { ret(194, 40, 18, 64); }
+  if (/coque/.test(estilo)) { ret(132, 8, 36, 28); if (/lápis/.test(estilo)) { g.save(); g.translate(150, 20); g.rotate(-0.5); g.fillStyle = '#FFD23F'; g.fillRect(-4, -34, 8, 52); g.restore(); } }
+  if (/trancinhas/.test(estilo)) { ret(94, 46, 12, 96); ret(194, 46, 12, 96); }
+  if (/liso/.test(estilo)) { ret(103, 32, 94, 14); }
+}
+
+// ---------- motor de movimento (o mesmo do ferramentas/movimento.py) ----------
+const P = D.padroes;
+const CHAVE_CURVA = {};
+for (const n of Object.keys(D.curvas)) CHAVE_CURVA[semAcento(n)] = n;
+const APELIDOS = { overshoot: 'passa e volta', elastico: 'elástico' };
+function bezierCss(x1, y1, x2, y2, u) {
+  let lo = 0, hi = 1, s = .5;
+  for (let i = 0; i < 40; i++) { s = (lo + hi) / 2; const x = 3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s * s * x2 + s ** 3; if (x < u) lo = s; else hi = s; }
+  s = (lo + hi) / 2; return 3 * (1 - s) ** 2 * s * y1 + 3 * (1 - s) * s * s * y2 + s ** 3;
+}
+function bez(nome, u) {
+  if (u <= 0) return 0;
+  if (u >= 1) return 1;
+  if (Array.isArray(nome) && nome.length === 4) return bezierCss(...nome, u);
+  const s = semAcento(String(nome).trim());
+  const m = s.match(/^cubic-bezier\((.*)\)$/);
+  if (m) { const p = m[1].split(',').map(Number); if (p.length === 4 && p.every(isFinite)) return bezierCss(...p, u); }
+  const n = CHAVE_CURVA[APELIDOS[s] ? semAcento(APELIDOS[s]) : s];
+  if (!n) return u;
+  const v = D.curvas[n], k = v.length - 1, x = u * k, i = Math.floor(x);
+  return i >= k ? v[k] : v[i] + (v[i + 1] - v[i]) * (x - i);
+}
+function valorNasChaves(chaves, prop, t, padrao) {
+  const ks = (chaves || []).filter(k => prop in k).sort((a, b) => a.t - b.t);
+  if (!ks.length) return padrao;
+  if (t <= ks[0].t) return ks[0][prop];
+  for (let i = 0; i < ks.length - 1; i++) {
+    const a = ks[i], b = ks[i + 1];
+    if (t < b.t) {
+      const nome = b.curva || 'easy ease';
+      if (String(nome).trim().toLowerCase() === 'segura') return a[prop];
+      return a[prop] + (b[prop] - a[prop]) * bez(nome, (t - a.t) / (b.t - a.t));
+    }
+  }
+  return ks[ks.length - 1][prop];
+}
+const cfgDe = (v, padrao) => (v && typeof v === 'object') ? Object.assign({}, padrao, v) : Object.assign({}, padrao);
+const uDe = (tl, ini, dur) => dur > 0 ? Math.min(Math.max((tl - ini) / dur, 0), 1) : (tl >= ini ? 1 : 0);
+const onda = u => Math.sin(Math.PI * Math.min(Math.max(u, 0), 1));
+function pulo(u, altura) {
+  if (u <= 0 || u >= 1) return [0, 1];
+  if (u < .18) return [0, 1 - .10 * bez('ease out', u / .18)];
+  if (u < .82) { const v = (u - .18) / .64; return [altura * 4 * v * (1 - v), v < .5 ? 1 + .08 * (1 - 2 * v) : 1 + .05 * (2 * v - 1)]; }
+  return [0, .88 + .12 * bez('passa e volta', (u - .82) / .18)];
+}
+function aleatorio(semente) {
+  let t = (semente * 2654435761 + 0x6D2B79F5) | 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function tremida(tl, forca) { const s = Math.floor(tl * 60); return [forca * (aleatorio(2 * s) * 2 - 1), forca * .7 * (aleatorio(2 * s + 1) * 2 - 1)]; }
+function deslocamento(para, k, x, altura) {
+  if (para === 'baixo') return [0, k * altura * 1.05];
+  if (para === 'esquerda') return [-k * (x + .45), 0];
+  if (para === 'direita') return [k * (1.45 - x), 0];
+  return [0, 0];
+}
+function pose(c, tl, batidas) {
+  const ch = c.chaves || [];
+  let x = valorNasChaves(ch, 'x', tl, c.x !== undefined ? c.x : .5);
+  const base = valorNasChaves(ch, 'base', tl, c.base !== undefined ? c.base : 1);
+  let altura = valorNasChaves(ch, 'altura', tl, c.altura !== undefined ? c.altura : .8);
+  let angulo = valorNasChaves(ch, 'angulo', tl, c.angulo || 0);
+  let esticar = 1, sobe = 0, lx = 1, dx = 0, dy = 0;
+  if (c.entra) {
+    const cfg = cfgDe(typeof c.entra === 'object' ? c.entra : { de: c.entra }, P.entra);
+    const k = bez(cfg.curva, uDe(tl, 0, cfg.duracao));
+    if (cfg.de === 'pulo') altura *= Math.max(k, .05);
+    else { const [ex, ey] = deslocamento(cfg.de, 1 - k, x, altura); dx += ex; dy += ey; }
+  }
+  for (const a of (c.acoes || []).slice().sort((p, q) => p.em - q.em)) {
+    const tipo = a.tipo;
+    if (!P[tipo] || ['entra', 'respira', 'balanca', 'fala'].includes(tipo)) continue;
+    const cfg = cfgDe(a, P[tipo]), u = uDe(tl, a.em, cfg.duracao);
+    if (tipo === 'pulo' || tipo === 'pulinho') { const [s, f] = pulo(u, cfg.altura); sobe += s; esticar *= f; }
+    else if (tipo === 'susto') {
+      const [s, f] = pulo(uDe(tl, a.em, cfg.duracao * .45), cfg.altura); sobe += s; esticar *= f;
+      if (u > 0 && u < 1) { const [tx, ty] = tremida(tl, cfg.forca * (1 - u)); dx += tx; dy += ty; }
+    } else if (tipo === 'treme') {
+      if (u > 0 && u < 1) { const [tx, ty] = tremida(tl, cfg.forca * (1 - u)); dx += tx; dy += ty; }
+    } else if (tipo === 'anda') {
+      x = x + (cfg.ate - x) * bez(cfg.curva, u);
+      if (u > 0 && u < 1) { const fase = (tl - a.em) * cfg.passos; sobe += .012 * Math.abs(Math.sin(Math.PI * fase)); angulo += 2.5 * Math.sin(Math.PI * fase); }
+    } else if (tipo === 'vira') lx *= Math.cos(Math.PI * bez('easy ease', u));
+    else if (tipo === 'sai') { const k = bez(cfg.curva, u); const [ex, ey] = deslocamento(cfg.para || 'baixo', k, x, altura); dx += ex; dy += ey; }
+  }
+  for (const tr of c.trocas || []) if (tr.pulinho && tl - tr.em >= 0 && tl - tr.em < .14) esticar *= 1 - .045 * onda((tl - tr.em) / .14);
+  if (c.respira) { const cfg = cfgDe(c.respira, P.respira); esticar *= 1 + cfg.forca * Math.sin(2 * Math.PI * tl / cfg.periodo); }
+  if (c.balanca) { const cfg = cfgDe(c.balanca, P.balanca); angulo += cfg.graus * Math.sin(2 * Math.PI * tl / cfg.periodo); }
+  if (c.fala) {
+    const cfg = cfgDe(c.fala, P.fala);
+    for (const b of batidas) if (tl - b >= 0 && tl - b < cfg.duracao) { const p = onda((tl - b) / cfg.duracao); esticar *= 1 + cfg.forca * p; sobe += cfg.forca * .25 * p; }
+  }
+  if (Math.abs(lx) < .05) lx = (lx < 0 ? -1 : 1) * .05;
+  return { x: x + dx, base: base + dy, altura, angulo, esticar, sobe, lx };
+}
+function pecasNoInstante(c, tl) {
+  let nome = c.peca, mistura = null;
+  for (const tr of (c.trocas || []).slice().sort((a, b) => a.em - b.em)) {
+    if (tl < tr.em) break;
+    const f = tr.funde || 0; mistura = null;
+    if (f && tl < tr.em + f) { const k = bez('easy ease', (tl - tr.em) / f); mistura = [[nome, 1 - k], [tr.peca, k]]; }
+    nome = tr.peca;
+  }
+  return mistura || [[nome, 1]];
+}
+function cameraNoInstante(pl, cam, tl, dur, indice) {
+  const u = Math.min(Math.max(tl / Math.max(dur, 1e-6), 0), 1);
+  let z0, z1;
+  if (pl.zoom) { z0 = pl.zoom[0]; z1 = pl.zoom[1]; } else { z0 = cam.zoom_base || 1; z1 = z0 * (1 + (cam.deriva_zoom || 0) * dur); }
+  const k = pl.curva_zoom ? bez(pl.curva_zoom, u) : u;
+  let z = z0 + (z1 - z0) * k;
+  let [cx, cy] = pl.centro || [.5, .5];
+  if (pl.centro_fim) { cx += (pl.centro_fim[0] - cx) * k; cy += (pl.centro_fim[1] - cy) * k; }
+  else if (cam.deriva_pan) cx += (indice % 2 === 0 ? 1 : -1) * cam.deriva_pan * dur * u;
+  const soco = pl.soco !== undefined ? pl.soco : (cam.soco || 0);
+  if (soco) z /= 1 + soco * (1 - bez('soco', tl / (cam.soco_duracao || .2)));
+  return [Math.max(z, 1), cx, cy];
+}
+function janelaDoZoom(w, hh, z, cx, cy) {
+  const ww = w / z, hz = hh / z;
+  return [Math.min(Math.max(cx * w - ww / 2, 0), w - ww), Math.min(Math.max(cy * hh - hz / 2, 0), hh - hz), ww, hz];
+}
+function distancia(p0, p1) {
+  const w = 2304, hh = 1296, alt = Math.max(p0.altura * p0.esticar, p1.altura * p1.esticar);
+  return Math.max(Math.abs(p1.x - p0.x) * w, Math.abs((p1.base - p1.sobe) - (p0.base - p0.sobe)) * hh,
+    Math.abs(p1.altura * p1.esticar - p0.altura * p0.esticar) * hh, Math.abs((p1.angulo - p0.angulo) * Math.PI / 180) * alt * hh,
+    Math.abs(p1.lx - p0.lx) * alt * hh * .4);
+}
+function posesDoQuadro(c, tl, batidas) {
+  const p = pose(c, tl, batidas), obt = c.obturador !== undefined ? c.obturador : D.obturador;
+  if (!obt) return [p];
+  const abre = tl - obt / 30;
+  const passo = distancia(pose(c, abre, batidas), p);
+  if (passo < 2) return [p];
+  const n = Math.min(10, Math.max(3, Math.ceil(passo / 4)));
+  return Array.from({ length: n }, (_, i) => pose(c, abre + (tl - abre) * i / (n - 1), batidas));
+}
+
+// ---------- montar cena (o palco) ----------
+const receitaCamera = clone(B.camera.find(c => c.id === 'receita').json.camera);
+const ENQUADRAMENTOS = [['busto', 'Busto (fala)', { x: .5, base: 1.05, altura: .92 }], ['corpo', 'Corpo inteiro', { x: .5, base: .95, altura: .72 }],
+  ['lado', 'Ao lado de um telão', { x: .82, base: 1.05, altura: .8 }]];
+const MOV = Object.fromEntries(B.movimentos.map(m => [m.id, m]));
+const CAM = Object.fromEntries(B.camera.map(m => [m.id, m]));
+const INS = Object.fromEntries(B.insercoes.map(m => [m.id, m]));
+const INSERCOES_NO_PALCO = ['tela-numero', 'tela-gabarito', 'carimbo', 'xis', 'nota', 'relogio', 'titulo', 'lembranca', 'legenda'];
+const ACOES = ['pulo', 'pulinho', 'susto', 'treme', 'anda', 'vira', 'sai'];
+const palco = (() => {
+  const W = 1152, H = 648, CW = 960, CH = 540;
+  const cv = $('#palco-canvas'), vctx = cv.getContext('2d');
+  const novo = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; };
+  const [off, octx] = novo(), [acc, actx] = novo(), [tmp, tctx] = novo();
+  const cache = {};
+  const imagem = url => { if (!url) return null; if (!cache[url]) { const i = new Image(); i.src = url; cache[url] = i; } return cache[url]; };
+  const pronta = i => i && i.complete && i.naturalWidth > 0;
+  const est = { plano: null, camera: clone(receitaCamera), dur: 2.4, legenda: false, textoLegenda: 'nesta cidade, quem tira *zero* vira *zumbi*' };
+  let t0 = performance.now(), tocando = true, aberto = false, raf = 0;
+  const peca = () => (est.plano.camadas || []).find(c => c.tipo === 'peca');
+  function fundoUrl(f) {
+    if (!f) return null;
+    const nome = String(f).split('/').pop();
+    for (const c of B.cenarios) if (c.arquivo && c.arquivo.split('/').pop() === nome) return urlDe(c.arquivo);
+    return null;
+  }
+  function palavras(dur) {
+    const passos = [.21, .34, .18, .27, .42, .2, .3, .24, .38, .19];
+    const ts = []; let t = .12, i = 0;
+    while (t < dur - .08) { ts.push(t); t += passos[i++ % passos.length]; }
+    return ts;
+  }
+  function batidas(ts) { const out = []; for (const x of ts) if (!out.length || x - out[out.length - 1] >= .28) out.push(x); return out; }
+  function paraPrevia(pl) {
+    const p = clone(pl);
+    for (const c of p.camadas || []) {
+      (c.trocas || []).forEach((tr, i) => { if (typeof tr.em !== 'number') tr.em = +(est.dur * (.38 + .24 * i)).toFixed(2); });
+      if (c.tipo !== 'peca') c._em = typeof c.quando === 'number' ? c.quando : (c.quando ? +(est.dur * .3).toFixed(2) : 0);
+      if (c.tipo === 'peca') (c.acoes || []).forEach(a => { if (typeof a.em !== 'number') a.em = 0; });
+    }
+    return p;
+  }
+  function desenharVazia(g, nome, p) {
+    const alt0 = p.altura * H, w = alt0 * .55 * Math.abs(p.lx) / p.esticar, hh = alt0 * p.esticar;
+    g.save(); g.translate(p.x * W, (p.base - p.sobe) * H); g.rotate(-p.angulo * Math.PI / 180);
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.strokeStyle = '#ffb454'; g.setLineDash([14, 10]); g.lineWidth = 5;
+    g.beginPath(); g.rect(-w / 2, -hh, w, hh); g.fill(); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#5a3a00'; g.font = '700 26px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(nome || 'peça', 0, -hh / 2);
+    g.restore();
+  }
+  function sombraNoChao(g, cx, chao, larg, alt, sobe) {
+    const f = 1 - Math.min(sobe / .25, .6), sw = larg * .62 * f, sh = alt * .05 * f;
+    g.save(); g.filter = 'blur(7px)'; g.fillStyle = `rgba(0,0,0,${(110 * f / 255).toFixed(3)})`;
+    g.beginPath(); g.ellipse(cx, chao - sh * .25, sw / 2, Math.max(sh / 2, 1), 0, 0, Math.PI * 2); g.fill(); g.restore();
+  }
+  function desenharPeca(g, c, nome, p) {
+    const img = imagem(D.pecas[nome]);
+    if (!pronta(img)) { desenharVazia(g, nome, p); return; }
+    const alt0 = p.altura * H, larg0 = img.naturalWidth * alt0 / img.naturalHeight;
+    const w = Math.max(2, larg0 * Math.abs(p.lx) / p.esticar), hh = Math.max(2, alt0 * p.esticar);
+    const cx = p.x * W, chao = p.base * H, pe = chao - p.sobe * H;
+    if (c.sombra) sombraNoChao(g, cx, chao, larg0, alt0, p.sobe);
+    g.save(); g.translate(cx, pe); g.rotate(-p.angulo * Math.PI / 180);
+    if ((p.lx < 0) !== !!c.espelhar) g.scale(-1, 1);
+    g.drawImage(img, -w / 2, -hh, w, hh); g.restore();
+  }
+  function desenharCamadaPeca(g, c, tl, bts) {
+    const poses = posesDoQuadro(c, tl, bts), mistura = pecasNoInstante(c, tl);
+    if (poses.length === 1 && mistura.length === 1) { desenharPeca(g, c, mistura[0][0], poses[0]); return; }
+    actx.clearRect(0, 0, W, H); let soma = 0;
+    for (const [nome, peso] of mistura) for (const p of poses) {
+      const w = peso / poses.length; if (w <= 0) continue; soma += w;
+      tctx.clearRect(0, 0, W, H); desenharPeca(tctx, c, nome, p);
+      actx.globalAlpha = w / soma; actx.drawImage(tmp, 0, 0);
+    }
+    actx.globalAlpha = 1; g.drawImage(acc, 0, 0);
+  }
+  function caixaArredondada(g, x, y, w, hh, r) {
+    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r);
+    g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function textoContorno(g, txt, x, y, tam, cor) {
+    g.font = `900 ${tam}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.lineWidth = tam * .18; g.strokeStyle = '#000'; g.strokeText(txt, x, y); g.fillStyle = cor; g.fillText(txt, x, y);
+  }
+  function desenharInsercao(g, c, tl) {
+    const em = c._em || 0; if (tl < em) return;
+    const pop = Math.max(bez('passa e volta', (tl - em) / .3), .001), batida = 1 + .6 * (1 - bez('soco', (tl - em) / .2));
+    g.save();
+    if (c.tipo === 'tela') {
+      const [x0, y0, x1, y1] = c.caixa || [.3, .1, .7, .45], X = x0 * W, Y = y0 * H, w = (x1 - x0) * W, hh = (y1 - y0) * H;
+      g.fillStyle = '#1b2440'; g.strokeStyle = '#0a0f1f'; g.lineWidth = 10; caixaArredondada(g, X, Y, w, hh, 16); g.fill(); g.stroke();
+      if (c.numero !== undefined) { g.translate(X + w / 2, Y + hh / 2); const k = c.pulo ? pop : 1; g.scale(k, k); textoContorno(g, String(c.numero), 0, 0, hh * .62, '#fff'); }
+      else if (c.gabarito) {
+        for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) {
+          g.beginPath(); g.arc(X + w * (.22 + .56 * j / 3), Y + hh * (.16 + .68 * i / 4), hh * .06, 0, Math.PI * 2);
+          g.fillStyle = (i * 3 + 1) % 4 === j ? '#7CFF8A' : 'rgba(255,255,255,.22)'; g.fill();
+        }
+      }
+    } else if (c.tipo === 'carimbo') {
+      const tam = (c.tamanho || .12) * H; g.translate((c.x || .5) * W, (c.y || .45) * H); g.rotate(-(c.angulo || 0) * Math.PI / 180); g.scale(batida, batida);
+      g.font = `900 ${tam}px Inter, system-ui, sans-serif`; const larg = g.measureText(c.texto || 'FALSO').width + tam * .6;
+      g.lineWidth = tam * .1; g.strokeStyle = '#EB2328'; caixaArredondada(g, -larg / 2, -tam * .72, larg, tam * 1.44, tam * .18); g.stroke();
+      g.fillStyle = '#EB2328'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.texto || 'FALSO', 0, tam * .04);
+    } else if (c.tipo === 'xis') {
+      const r = (c.tamanho || .3) * H / 2; g.translate((c.x || .5) * W, (c.y || .45) * H); g.scale(batida, batida); g.lineCap = 'round';
+      for (const [cor, larg] of [['#000', r * .34], ['#EB2328', r * .22]]) { g.strokeStyle = cor; g.lineWidth = larg; g.beginPath(); g.moveTo(-r, -r); g.lineTo(r, r); g.moveTo(r, -r); g.lineTo(-r, r); g.stroke(); }
+    } else if (c.tipo === 'nota') {
+      const r = (c.tamanho || .2) * H / 2; g.translate((c.x || .5) * W, (c.y || .4) * H); g.scale(batida, batida);
+      g.strokeStyle = '#EB2328'; g.lineWidth = r * .12; g.beginPath(); g.ellipse(0, 0, r * 1.1, r, -.15, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = '#EB2328'; g.font = `900 ${r * 1.4}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('0', 0, r * .06);
+    } else if (c.tipo === 'relogio') {
+      const r = (c.raio || .12) * H, X = (c.cx || .8) * W, Y = (c.cy || .25) * H;
+      const ini = (c.hora || 0) * 60 + (c.minuto || 0), fim = c.ate ? c.ate[0] * 60 + c.ate[1] : ini;
+      const min = ini + (fim - ini) * bez('easy ease', (tl - em) / (c.duracao || 1));
+      g.fillStyle = '#fff'; g.strokeStyle = '#1c1d21'; g.lineWidth = r * .1; g.beginPath(); g.arc(X, Y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+      const ponteiro = (ang, comp, larg) => { g.lineWidth = larg; g.lineCap = 'round'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + comp * Math.sin(ang), Y - comp * Math.cos(ang)); g.stroke(); };
+      ponteiro((min / 720) * Math.PI * 2, r * .5, r * .1); ponteiro(((min % 60) / 60) * Math.PI * 2, r * .78, r * .06);
+    } else if (c.tipo === 'titulo') {
+      g.translate(W / 2, (c.y || .2) * H); g.scale(pop, pop); textoContorno(g, c.texto || 'TÍTULO', 0, 0, (c.tamanho || .09) * H, '#fff');
+    }
+    g.restore();
+  }
+  function desenharLegenda(g, tl, ts) {
+    const pal = est.textoLegenda.split(/\s+/).filter(Boolean);
+    let i = -1; ts.forEach((t, j) => { if (tl >= t) i = j; });
+    if (i < 0) return;
+    const bruta = pal[i % pal.length], chave = /^\*.*\*$/.test(bruta.replace(/[^\w*À-ú-]/g, ''));
+    const txt = bruta.replace(/[^\wÀ-ú-]/g, '').toUpperCase();
+    const tam = .105 * CH; g.save(); g.font = `900 ${tam}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineJoin = 'round'; g.lineWidth = tam * .18; g.strokeStyle = '#000'; g.strokeText(txt, CW / 2, .82 * CH);
+    g.fillStyle = chave ? '#EB2328' : '#fff'; g.fillText(txt, CW / 2, .82 * CH); g.restore();
+  }
+  function quadro(tl) {
+    const pl = paraPrevia(est.plano), ts = palavras(est.dur), bts = batidas(ts);
+    octx.clearRect(0, 0, W, H);
+    const f = imagem(fundoUrl(pl.fundo));
+    if (pronta(f)) { if (pl.desfoque) octx.filter = `blur(${(pl.desfoque * W / 2304).toFixed(1)}px)`; octx.drawImage(f, -6, -6, W + 12, H + 12); octx.filter = 'none'; }
+    else { const gr = octx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#8fd3ff'); gr.addColorStop(.72, '#d8f1ff'); gr.addColorStop(.72, '#b9dfa4'); gr.addColorStop(1, '#9ccc85'); octx.fillStyle = gr; octx.fillRect(0, 0, W, H);
+      if (pl.fundo) { octx.fillStyle = 'rgba(0,0,0,.45)'; octx.font = '600 24px system-ui, sans-serif'; octx.textAlign = 'left'; octx.fillText('fundo: ' + pl.fundo, 24, 40); } }
+    if (pl.escurecer) { octx.fillStyle = `rgba(0,0,0,${pl.escurecer})`; octx.fillRect(0, 0, W, H); }
+    for (const c of pl.camadas || []) { if (c.tipo === 'peca') desenharCamadaPeca(octx, c, tl, bts); else desenharInsercao(octx, c, tl); }
+    const [z, cx, cy] = cameraNoInstante(pl, est.camera, tl, est.dur, 0);
+    const [x0, y0, w, hh] = janelaDoZoom(W, H, z, cx, cy);
+    let dx = 0, dy = 0;
+    if (pl.tremor && tl < pl.tremor) { const forca = 1 - tl / pl.tremor, s = Math.floor(tl * 30); dx = (aleatorio(7 * s) * 28 - 14) * forca * CW / 1920; dy = (aleatorio(7 * s + 3) * 20 - 10) * forca * CW / 1920; }
+    vctx.fillStyle = '#000'; vctx.fillRect(0, 0, CW, CH);
+    vctx.save(); if (pl.efeito === 'lembranca') vctx.filter = 'grayscale(.7) sepia(.35)';
+    vctx.drawImage(off, x0, y0, w, hh, dx, dy, CW, CH); vctx.restore();
+    if (pl.efeito === 'lembranca') { const gr = vctx.createRadialGradient(CW / 2, CH / 2, CH * .35, CW / 2, CH / 2, CW * .62); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(20,10,0,.6)'); vctx.fillStyle = gr; vctx.fillRect(0, 0, CW, CH); }
+    if (est.legenda) desenharLegenda(vctx, tl, ts);
+  }
+  function laco(agora) {
+    raf = 0;
+    if (!aberto) return;
+    const total = est.dur + .7;
+    if (tocando) {
+      let tl = ((agora - t0) / 1000) % total; if (tl > est.dur) tl = est.dur;
+      $('#palco-tempo').value = tl; $('#palco-rotulo').textContent = virgula(tl, 2) + ' s'; quadro(tl);
+      raf = requestAnimationFrame(laco);
+    }
+  }
+  function desenharAgora() { const tl = +$('#palco-tempo').value; $('#palco-rotulo').textContent = virgula(tl, 2) + ' s'; quadro(tl); }
+  function visivel(sim) { aberto = sim; if (sim && tocando && !raf) { t0 = performance.now() - (+$('#palco-tempo').value) * 1000; raf = requestAnimationFrame(laco); } if (sim && !tocando) desenharAgora(); }
+  // estado <-> controles
+  function temMov(id) {
+    const c = peca(); if (!c) return false;
+    const j = MOV[id].json;
+    if (j.entra) return !!c.entra && (typeof c.entra === 'object' ? c.entra.de : c.entra) === j.entra.de;
+    if (j.acoes) return (c.acoes || []).some(a => a.tipo === j.acoes[0].tipo);
+    if (id === 'troca-seca') return (c.trocas || []).some(t => !t.funde);
+    if (id === 'transformacao') return (c.trocas || []).some(t => t.funde);
+    if (id === 'desfoque') return (c.obturador !== undefined ? c.obturador : D.obturador) > 0;
+    if (id === 'balanca') return !!c.balanca;
+    const k = Object.keys(j)[0]; return c[k] !== undefined && c[k] !== false && !(Array.isArray(c[k]) && !c[k].length);
+  }
+  function ligarMov(id, sim) {
+    let c = peca();
+    if (!c) { c = Object.assign({ tipo: 'peca', peca: 'expressao-feliz' }, ENQUADRAMENTOS[0][2]); est.plano.camadas = (est.plano.camadas || []).concat([c]); }
+    const j = clone(MOV[id].json);
+    if (j.entra) { if (sim) c.entra = j.entra; else delete c.entra; }
+    else if (j.acoes) { const tipo = j.acoes[0].tipo; c.acoes = (c.acoes || []).filter(a => a.tipo !== tipo); if (sim) c.acoes.push(j.acoes[0]); if (!c.acoes.length) delete c.acoes; }
+    else if (id === 'troca-seca' || id === 'transformacao') {
+      const funde = id === 'transformacao'; c.trocas = (c.trocas || []).filter(t => !!t.funde !== funde);
+      if (sim) c.trocas = c.trocas.concat(j.trocas); if (!c.trocas.length) delete c.trocas;
+    } else if (id === 'desfoque') { if (sim) c.obturador = j.obturador; else c.obturador = 0; }
+    else if (id === 'balanca') { if (sim) Object.assign(c, j); else { delete c.balanca; delete c.zumbi; } }
+    else { for (const k of Object.keys(j)) { if (sim) c[k] = j[k]; else delete c[k]; } }
+  }
+  function temCam(id) { const j = CAM[id].json; if (id === 'receita') return igual(est.camera, j.camera); return Object.keys(j).every(k => igual(est.plano[k], j[k])); }
+  function ligarCam(id, sim) {
+    const j = clone(CAM[id].json);
+    if (id === 'receita') { est.camera = sim ? j.camera : {}; return; }
+    if (sim) {
+      if ('soco' in j) delete est.plano.soco;
+      if ('zoom' in j) for (const k of ['zoom', 'centro', 'centro_fim', 'curva_zoom']) delete est.plano[k];
+      Object.assign(est.plano, j);
+    } else for (const k of Object.keys(j)) delete est.plano[k];
+  }
+  const casaIns = (c, j) => c.tipo === j.tipo && (!('numero' in j) || 'numero' in c) && (!('gabarito' in j) || 'gabarito' in c);
+  function temIns(id) { const j = INS[id].json; if (id === 'legenda') return est.legenda; if (id === 'lembranca') return est.plano.efeito === 'lembranca'; return (est.plano.camadas || []).some(c => casaIns(c, j)); }
+  function ligarIns(id, sim) {
+    const j = clone(INS[id].json);
+    if (id === 'legenda') { est.legenda = sim; return; }
+    if (id === 'lembranca') { if (sim) est.plano.efeito = 'lembranca'; else delete est.plano.efeito; return; }
+    est.plano.camadas = (est.plano.camadas || []).filter(c => !casaIns(c, j));
+    if (sim) { if (j.tipo === 'tela') est.plano.camadas.unshift(j); else est.plano.camadas.push(j); }
+  }
+  function jsonDoPlano(pl) {
+    const linhas = Object.entries(pl).map(([k, v]) => k === 'camadas'
+      ? `  "camadas": [\n${v.map(c => '    ' + jsonCurto(c)).join(',\n')}\n  ]` : `  ${JSON.stringify(k)}: ${jsonCurto(v)}`);
+    return '{\n' + linhas.join(',\n') + '\n}';
+  }
+  const ctl = {};
+  function sincronizar(deFora) {
+    const c = peca();
+    ctl.fundo.value = B.cenarios.some(x => x.arquivo && x.arquivo === est.plano.fundo) ? est.plano.fundo : (est.plano.fundo ? '__outro' : '');
+    ctl.fundoOutro.textContent = est.plano.fundo && ctl.fundo.value === '__outro' ? 'outro: ' + est.plano.fundo : 'outro';
+    if (c && !D.pecas[c.peca] && !ctl.peca.querySelector(`option[value="${CSS.escape(c.peca)}"]`)) ctl.peca.append(h('option', { value: c.peca }, c.peca + ' (falta)'));
+    ctl.peca.value = c ? c.peca : '';
+    const enq = c ? ENQUADRAMENTOS.find(e => ['x', 'base', 'altura'].every(k => c[k] === e[2][k])) : null;
+    $$('button', ctl.enq).forEach(b => b.setAttribute('aria-pressed', String(!!enq && b.dataset.id === enq[0])));
+    $$('button', ctl.mov).forEach(b => b.setAttribute('aria-pressed', String(temMov(b.dataset.id))));
+    $$('button', ctl.cam).forEach(b => b.setAttribute('aria-pressed', String(temCam(b.dataset.id))));
+    $$('button', ctl.ins).forEach(b => b.setAttribute('aria-pressed', String(temIns(b.dataset.id))));
+    if (!deFora) $('#palco-json').value = jsonDoPlano(est.plano);
+    $('#palco-erro').textContent = '';
+    const notas = [];
+    if (c && c.zumbi) notas.push('"zumbi": true pinta a pele de verde no vídeo; na prévia, a cor não muda.');
+    if ((c && c.trocas || []).some(t => typeof t.quando === 'string')) notas.push('"quando" marca a palavra da narração; na prévia, a troca acontece num tempo de exemplo.');
+    if ((est.plano.camadas || []).some(x => x.tipo !== 'peca' && typeof x.quando === 'string')) notas.push('As inserções com "quando" aparecem na palavra; na prévia, num tempo de exemplo.');
+    if (est.plano.rebobinar || est.plano.megafone) notas.push('Rebobinar e megafone só aparecem no vídeo montado.');
+    if (est.legenda) notas.push('A legenda vale para o vídeo todo: vai em "legenda", no topo do montagem.json. Na prévia, as palavras entre *asteriscos* ficam vermelhas.');
+    $('#palco-nota').textContent = notas.join(' ');
+    if (!tocando || !raf) desenharAgora();
+  }
+  function carregar(pl) { est.plano = pl; sincronizar(); }
+  function planoBase() { return { fundo: ctl.fundo && ctl.fundo.value && ctl.fundo.value !== '__outro' ? ctl.fundo.value : (B.cenarios.find(c => c.arquivo) || {}).arquivo, camadas: [Object.assign({ tipo: 'peca', peca: 'expressao-feliz' }, ENQUADRAMENTOS[0][2], { respira: true, fala: true })] }; }
+  function chip(rotulo, id, titulo, ao) { return h('button', { type: 'button', 'data-id': id, title: titulo || null, 'aria-pressed': 'false', onclick: e => { ao(id, e.currentTarget.getAttribute('aria-pressed') !== 'true'); sincronizar(); } }, rotulo); }
+  function montarControles() {
+    const caixa = $('#cena-campos');
+    ctl.tipo = h('select', { onchange: e => { const pt = B.planos_tipo.find(p => p.id === e.target.value); if (pt) usarPlanoTipo(pt.id); } },
+      h('option', { value: '' }, 'livre (monte você mesmo)'), B.planos_tipo.map(p => h('option', { value: p.id }, p.nome)));
+    ctl.fundoOutro = h('option', { value: '__outro' }, 'outro');
+    ctl.fundo = h('select', { onchange: e => { if (e.target.value !== '__outro') { est.plano.fundo = e.target.value || 'CENARIO.jpg'; sincronizar(); } } },
+      h('option', { value: '' }, 'liso (sem imagem)'), B.cenarios.filter(c => urlDe(c.arquivo)).map(c => h('option', { value: c.arquivo }, c.nome + (c.status === 'provisorio' ? ' (provisório)' : ''))), ctl.fundoOutro);
+    ctl.peca = h('select', { onchange: e => { let c = peca(); if (!e.target.value) { est.plano.camadas = (est.plano.camadas || []).filter(x => x.tipo !== 'peca'); }
+        else { if (!c) { c = Object.assign({ tipo: 'peca' }, ENQUADRAMENTOS[0][2]); est.plano.camadas = (est.plano.camadas || []).concat([c]); } c.peca = e.target.value; } sincronizar(); } },
+      h('option', { value: '' }, 'sem personagem'),
+      h('optgroup', { label: 'Expressões' }, B.expressoes.filter(x => D.pecas[x.id]).map(x => h('option', { value: x.id }, x.nome))),
+      h('optgroup', { label: 'Poses' }, B.poses.filter(x => D.pecas[x.id]).map(x => h('option', { value: x.id }, x.nome))));
+    ctl.enq = h('div', { class: 'liga' }, ENQUADRAMENTOS.map(([id, rotulo, v]) => h('button', { type: 'button', 'data-id': id, 'aria-pressed': 'false',
+      onclick: () => { const c = peca(); if (c) { Object.assign(c, v); sincronizar(); } } }, rotulo)));
+    ctl.mov = h('div', { class: 'liga' }, B.movimentos.map(m => chip(m.nome, m.id, m.quando, ligarMov)));
+    ctl.cam = h('div', { class: 'liga' }, B.camera.map(m => chip(m.nome, m.id, m.quando, ligarCam)));
+    ctl.ins = h('div', { class: 'liga' }, INSERCOES_NO_PALCO.map(id => chip(INS[id].nome, id, INS[id].quando, ligarIns)));
+    const dur = h('input', { type: 'range', min: '1', max: '5', step: '0.1', value: String(est.dur), oninput: e => { est.dur = +e.target.value; $('#palco-tempo').max = est.dur; durRot.textContent = virgula(est.dur, 1) + ' s'; if (!tocando) desenharAgora(); } });
+    const durRot = h('span', {}, virgula(est.dur, 1) + ' s');
+    const leg = h('input', { type: 'text', oninput: e => { est.textoLegenda = e.target.value || ' '; if (!tocando) desenharAgora(); } }); leg.value = est.textoLegenda;
+    caixa.append(h('label', {}, 'Plano-tipo (receita pronta)', ctl.tipo), h('label', {}, 'Fundo', ctl.fundo), h('label', {}, 'Peça do Kromo', ctl.peca),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Enquadramento'), ctl.enq),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Movimentos do personagem'), ctl.mov),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Câmera'), ctl.cam),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Inserções'), ctl.ins),
+      h('label', {}, 'Texto da legenda de exemplo', leg),
+      h('div', {}, h('span', { class: 'campo-titulo' }, 'Duração do plano na prévia'), h('div', { class: 'controles' }, dur, durRot)),
+      h('button', { type: 'button', class: 'secundario', onclick: () => { ctl.tipo.value = ''; est.camera = clone(receitaCamera); est.legenda = false; carregar(planoBase()); } }, 'Começar de novo'));
+    $('#palco-tocar').addEventListener('click', e => { tocando = !tocando; e.currentTarget.textContent = tocando ? 'Pausar' : 'Tocar';
+      if (tocando) { t0 = performance.now() - (+$('#palco-tempo').value) * 1000; if (!raf && aberto) raf = requestAnimationFrame(laco); } });
+    $('#palco-tempo').max = est.dur;
+    $('#palco-tempo').addEventListener('input', () => { tocando = false; $('#palco-tocar').textContent = 'Tocar'; desenharAgora(); });
+    let espera = 0;
+    $('#palco-json').addEventListener('input', e => { clearTimeout(espera); espera = setTimeout(() => {
+      try { const p = JSON.parse(e.target.value); if (!p || typeof p !== 'object' || Array.isArray(p)) throw new Error('o plano é um objeto { ... }');
+        if (p.camadas && !Array.isArray(p.camadas)) throw new Error('"camadas" é uma lista [ ... ]'); est.plano = p; sincronizar(true); }
+      catch (err) { $('#palco-erro').textContent = 'O plano tem um erro: ' + err.message; } }, 350); });
+    $('#palco-copiar').addEventListener('click', e => copiar($('#palco-json').value, e.currentTarget));
+    $('#palco-copiar-camera').addEventListener('click', e => copiar('"camera": ' + jsonCurto(est.camera), e.currentTarget));
+    carregar(planoBase());
+    for (const c of B.cenarios) if (urlDe(c.arquivo)) imagem(urlDe(c.arquivo));
+  }
+  function usarPlanoTipo(id) {
+    const pt = B.planos_tipo.find(p => p.id === id), pl = clone(pt.json);
+    if (/^CEN/.test(pl.fundo || '') && ctl.fundo.value && ctl.fundo.value !== '__outro') pl.fundo = ctl.fundo.value;
+    ctl.tipo.value = id; carregar(pl);
+  }
+  // "Ver no palco": cada demonstração começa de um plano limpo (o Kromo no busto, a câmera padrão,
+  // sem legenda), para mostrar só aquele movimento, aquela câmera ou aquela inserção.
+  function verMovimento(tipo, id) {
+    irPara('cena');
+    ctl.tipo.value = ''; est.plano = planoBase(); est.camera = clone(receitaCamera); est.legenda = false;
+    if (tipo === 'mov') {
+      const c = peca();
+      delete c.fala; const demo = D.palco_demo[id]; if (demo) Object.assign(c, demo);
+      if (id === 'treme') c.peca = D.palco_demo[id] ? c.peca : 'expressao-bravo';
+      ligarMov(id, true);
+    } else if (tipo === 'cam') ligarCam(id, true);
+    else ligarIns(id, true);
+    sincronizar();
+  }
+  function verFundo(arquivo) { irPara('cena'); est.plano.fundo = arquivo; sincronizar(); }
+  return { montarControles, visivel, usarPlanoTipo: id => { irPara('cena'); usarPlanoTipo(id); }, verMovimento, verFundo };
+})();
+
+// ---------- kromo, personagens, cenários, objetos ----------
+function montarKromo() {
+  const ge = $('#grade-expressoes'), gp = $('#grade-poses');
+  for (const e of B.expressoes) {
+    const url = D.pecas[e.id], ped = e.pedido && D.pedidos[e.pedido];
+    const juntos = ped ? B.expressoes.filter(x => x.pedido === e.pedido && x.id !== e.id).map(x => x.nome) : [];
+    ge.append(cartao(e.id, [e.id, e.nome, e.quando, e.descricao || '', NOMES_STATUS[e.status], e.pedido || '', 'expressão kromo'].join(' '),
+      url ? h('div', { class: 'img-peca' }, h('img', { src: url, alt: 'Kromo ' + e.nome, loading: 'lazy' }))
+          : h('div', { class: 'img-peca vazia' }, e.descricao || e.nome),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, e.nome), selo(e.status)),
+      h('code', {}, e.id), h('p', { class: 'quando' }, e.quando),
+      ped ? h('p', { class: 'nota' }, `Pedido ${e.pedido}, junto com: ${juntos.join(', ') || '—'}. Arquivo: ${ped.arquivo}`) : null,
+      ped ? h('div', { class: 'acoes' }, botaoCopiar(ped.texto, 'Copiar o pedido ' + e.pedido)) : null));
+  }
+  for (const p of B.poses) {
+    const url = D.pecas[p.id];
+    gp.append(cartao(p.id, [p.id, p.nome, p.quando, NOMES_STATUS[p.status], 'pose kromo'].join(' '),
+      url ? h('div', { class: 'img-peca' }, h('img', { src: url, alt: 'Kromo ' + p.nome, loading: 'lazy' })) : h('div', { class: 'img-peca vazia' }, p.nome),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, p.nome), selo(p.status)), h('code', {}, p.id), h('p', { class: 'quando' }, p.quando)));
+  }
+}
+function montarPersonagens() {
+  const l = $('#lista-personagens');
+  for (const p of B.personagens) {
+    const url = p.id === 'kromo' ? D.pecas['pose-10-acenando'] : urlDe(p.arquivo);
+    const ehPeca = p.id === 'kromo';
+    l.append(cartao(p.id, [p.id, p.nome, p.papel || '', p.video || '', p.descricao || '', NOMES_STATUS[p.status], p.pedido || ''].join(' '),
+      url ? h('div', { class: ehPeca ? 'img-peca' : 'img-cena' }, h('img', { src: url, alt: p.nome, loading: 'lazy' }))
+          : h('div', { class: 'img-cena vazia' }, 'falta gerar'),
+      h('div', { class: 'linha-titulo' }, h('h3', {}, p.nome), selo(p.status)),
+      h('p', { class: 'quando' }, [p.papel, p.video ? 'vídeo ' + p.video : ''].filter(Boolean).join(' · ')),
+      p.descricao ? codigo(p.descricao, 'Copiar a descrição') : null,
+      p.pedido ? h('p', { class: 'nota', html: 'Pedido: ' + fmt(p.pedido) }) : null,
+      p.descricao && p.id !== 'kromo' ? h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario',
+        onclick: () => abrirPrompt('folha-personagem', null, { 'DESCRIÇÃO FIXA DO PERSONAGEM': p.descricao }) }, 'Usar no Montar prompt')) : null));
+  }
+}
+function montarCenarios() {
+  const l = $('#lista-cenarios');
+  for (const c of B.cenarios) {
+    const url = urlDe(c.arquivo);
+    l.append(cartao(c.id, [c.id, c.nome, c.tipo === 'cena' ? 'cena completa' : 'cenário vazio', c.tema, NOMES_STATUS[c.status], c.nota || '', c.pedido || ''].join(' '),
+      url ? h('div', { class: 'img-cena' }, h('img', { src: url, alt: c.nome, loading: 'lazy' })) : h('div', { class: 'img-cena vazia' }, 'falta gerar'),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, c.nome), selo(c.status)),
+      chips([c.tipo === 'cena' ? 'cena completa' : 'cenário vazio', 'tema: ' + c.tema]), h('code', {}, c.id),
+      c.nota ? h('p', { class: 'nota' }, c.nota) : null,
+      c.pedido ? h('p', { class: 'nota', html: 'Pedido: ' + fmt(c.pedido) }) : null,
+      url ? h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.verFundo(c.arquivo) }, 'Ver no palco')) : null));
+  }
+}
+function promptObjeto(o) {
+  const modelo = D.modelos.find(m => m.id === 'objeto');
+  return compor(modelo, null, { 'OBJETO': o.objeto, 'ÂNGULO': 'de três quartos, um pouco de cima', 'DETALHES': '' });
+}
+function montarObjetos() {
+  const l = $('#lista-objetos'), lm = $('#lista-materiais');
+  for (const o of B.objetos) {
+    const txt = promptObjeto(o);
+    l.append(cartao(o.id, [o.id, o.nome, o.objeto, (o.temas || []).join(' '), 'objeto'].join(' '),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, o.nome), h('code', {}, o.id)), h('p', {}, o.objeto), chips(o.temas),
+      h('details', {}, h('summary', {}, 'Ver o prompt'), h('pre', { style: 'white-space:pre-wrap;font-size:12.5px' }, txt)),
+      h('div', { class: 'acoes' }, botaoCopiar(txt, 'Copiar o prompt'),
+        h('button', { type: 'button', class: 'secundario', onclick: () => abrirPrompt('objeto', null, { 'OBJETO': o.objeto }) }, 'Ajustar'))));
+  }
+  for (const m of B.materiais) {
+    lm.append(cartao(m.id, [m.id, m.nome, m.texto, m.onde, 'material textura'].join(' '),
+      h('div', { class: 'linha-titulo' }, h('strong', {}, m.nome), h('code', {}, m.id)), codigo(m.texto, 'Copiar'), h('p', { class: 'nota' }, 'Onde: ' + m.onde)));
+  }
+}
+function montarMovimentos() {
+  const lm = $('#lista-movimentos'), lc = $('#lista-camera'), li = $('#lista-insercoes');
+  for (const m of B.movimentos) lm.append(cartao(m.id, [m.id, m.nome, m.quando, m.curva || '', jsonCurto(m.json), 'movimento'].join(' '),
+    h('div', { class: 'linha-titulo' }, h('strong', {}, m.nome), h('code', {}, m.id)), h('p', { class: 'quando' }, m.quando),
+    m.curva ? chips(['curva: ' + m.curva]) : null, codigo(jsonCurto(m.json), 'Copiar'),
+    h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.verMovimento('mov', m.id) }, 'Ver no palco'))));
+  for (const m of B.camera) lc.append(cartao(m.id, [m.id, m.nome, m.quando, jsonCurto(m.json), 'câmera camera'].join(' '),
+    h('div', { class: 'linha-titulo' }, h('strong', {}, m.nome), h('code', {}, m.id)), h('p', { class: 'quando' }, m.quando), codigo(jsonCurto(m.json), 'Copiar'),
+    h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.verMovimento('cam', m.id) }, 'Ver no palco'))));
+  for (const m of B.insercoes) li.append(cartao(m.id, [m.id, m.nome, m.quando, jsonCurto(m.json), 'inserção insercao efeito'].join(' '),
+    h('div', { class: 'linha-titulo' }, h('strong', {}, m.nome), h('code', {}, m.id)), h('p', { class: 'quando' }, m.quando), codigo(jsonCurto(m.json), 'Copiar'),
+    INSERCOES_NO_PALCO.includes(m.id) ? h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.verMovimento('ins', m.id) }, 'Ver no palco'))
+                                      : h('p', { class: 'nota' }, 'Aparece só no vídeo montado.')));
+  for (const [arq, legenda] of D.pranchas) $('#pranchas').append(h('figure', { class: 'prancha' }, h('a', { href: arq }, h('img', { src: arq, alt: legenda, loading: 'lazy' })), h('figcaption', {}, legenda)));
+}
+function montarPlanos() {
+  const l = $('#lista-planos');
+  const nomeMov = id => (MOV[id] ? MOV[id].nome : id);
+  for (const p of B.planos_tipo) {
+    const cb = p.combina || {};
+    const linhas = [['Expressão', cb.expressao], ['Pose', cb.pose], ['Peças', cb.pecas], ['Movimento', (cb.movimento || []).map(nomeMov).join(', ')],
+      ['Câmera', cb.camera], ['Inserção', cb.insercao], ['Som', cb.som]].filter(([, v]) => v);
+    l.append(cartao(p.id, [p.id, p.nome, p.quando, p.quanto, JSON.stringify(cb), (p.temas || []).join(' '), 'plano-tipo'].join(' '),
+      h('div', { class: 'linha-titulo' }, h('h3', {}, p.nome), h('span', { class: 'selo selo-pronto' }, p.quanto)),
+      h('code', {}, p.id), h('p', { class: 'quando' }, p.quando),
+      h('dl', { class: 'combina' }, linhas.map(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
+      p.temas ? chips(p.temas.map(t => 'tema: ' + t)) : null,
+      h('details', {}, h('summary', {}, 'Ver o plano'), codigo(JSON.stringify(p.json, null, 1), 'Copiar o plano')),
+      h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'secundario', onclick: () => palco.usarPlanoTipo(p.id) }, 'Ver no palco'))));
+  }
+}
+
+// ---------- curvas e cores ----------
+function montarCurvas() {
+  const lista = $('#lista-curvas'), grafico = $('#grafico'), ctx = grafico.getContext('2d'), bola = $('#bola');
+  let atual = Object.keys(D.curvas)[0], inicio = null;
+  const cor = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function desenhar(u) {
+    const w = grafico.width, hh = grafico.height, m = 44, ys = v => hh - m - (v + .2) * (hh - 2 * m) / 1.4;
+    ctx.clearRect(0, 0, w, hh); ctx.strokeStyle = cor('--linha'); ctx.lineWidth = 1;
+    [0, 1].forEach(v => { ctx.beginPath(); ctx.moveTo(m, ys(v)); ctx.lineTo(w - m, ys(v)); ctx.stroke(); });
+    ctx.fillStyle = cor('--suave'); ctx.font = '15px system-ui'; ctx.fillText('100%', 2, ys(1) + 5); ctx.fillText('0%', 12, ys(0) + 5);
+    ctx.strokeStyle = cor('--curva'); ctx.lineWidth = 3; ctx.beginPath();
+    const v = D.curvas[atual]; v.forEach((y, i) => { const x = m + i * (w - 2 * m) / (v.length - 1); if (i) ctx.lineTo(x, ys(y)); else ctx.moveTo(x, ys(y)); }); ctx.stroke();
+    if (u !== null) { ctx.fillStyle = cor('--curva'); ctx.beginPath(); ctx.arc(m + u * (w - 2 * m), ys(bez(atual, u)), 7, 0, 7); ctx.fill(); }
+    bola.style.left = ((bola.parentElement.clientWidth - 32) * (.08 + .76 * bez(atual, u === null ? 0 : u))) + 'px';
+  }
+  function quadroCurva(t) {
+    if (inicio === null) inicio = t;
+    const u = (t - inicio) / (parseFloat($('#duracao-curva').value) * 1000); desenhar(Math.min(u, 1));
+    if (u < 1.35) requestAnimationFrame(quadroCurva); else inicio = null;
+  }
+  for (const nome of Object.keys(D.curvas)) {
+    const b = h('button', { type: 'button', 'aria-pressed': String(nome === atual), onclick: () => { atual = nome; $$('button', lista).forEach(x => x.setAttribute('aria-pressed', String(x === b))); desenhar(null); } }, nome);
+    lista.append(b);
+  }
+  $('#tocar-curva').addEventListener('click', () => { inicio = null; requestAnimationFrame(quadroCurva); });
+  $('#duracao-curva').addEventListener('input', e => { $('#seg-curva').textContent = virgula(parseFloat(e.target.value), 1) + ' s'; });
+  desenhar(null);
+  window.addEventListener('resize', () => desenhar(null));
+}
+function montarCores() {
+  const caixa = $('#cores'), f = v => v === null ? '?' : virgula(v, 2);
+  for (const c of D.cores) caixa.append(h('div', {}, h('strong', {}, c.video), ' ', h('span', { class: 'nota' }, `saturação ${f(c.saturacao)} · brilho ${f(c.brilho)}`),
+    h('div', { class: 'barra-cores', role: 'img', 'aria-label': 'Paleta de ' + c.video }, c.paleta.map(([cor, p]) => h('span', { title: `${cor} ${p}%`, style: `background:${cor};flex:${p}` })))));
+}
+
+// ---------- início ----------
+montarAbas();
+function montarAbas() { const nav = $('#abas'); for (const [id, nome] of ABAS) nav.append(h('button', { type: 'button', 'data-ir': id, onclick: () => irPara(id) }, nome)); }
+montarComecar(); montarTemas(); montarErros(); montarCamposPrompt(); montarCamposPersonagem(); atualizarPersonagem();
+palco.montarControles(); montarKromo(); montarPersonagens(); montarCenarios(); montarObjetos(); montarMovimentos(); montarPlanos(); montarCurvas(); montarCores();
+$('#prompt-copiar').addEventListener('click', e => copiar($('#prompt-saida').textContent, e.currentTarget));
+$('#busca').addEventListener('input', aplicarBusca);
+irPara((location.hash || '').slice(1) || lembrar('aba') || 'comecar');
+if (document.fonts && document.fonts.load) document.fonts.load('900 40px Inter').then(() => palco.visivel(abaAtual === 'cena')).catch(() => {});
+</script>
+</body>
+</html>

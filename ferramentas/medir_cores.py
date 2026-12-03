@@ -5,7 +5,7 @@
 #       com o planos.csv do medir_movimento.py; a faixa da legenda fica de fora)
 #   python3 -I ferramentas/medir_cores.py PASTA_DE_IMAGENS   (cada imagem da pasta)
 # Serve para comparar as imagens do canal com os vídeos de referência: no Custki, a saturação
-# média é de 0,43 a 0,50 (biblioteca/estilo.md).
+# média é de 0,43 a 0,50 (cerebro/biblioteca/estilo.md).
 # Precisa do OpenCV: pip install opencv-python-headless
 import csv
 import os

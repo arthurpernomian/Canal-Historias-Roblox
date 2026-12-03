@@ -1,0 +1,49 @@
+# O cérebro do canal no ChatGPT
+
+O usuário gera as imagens no ChatGPT (decisão de 03/12/2026). Este pacote leva
+para lá o estilo do canal: as regras que nunca mudam, o Kromo e as imagens de
+referência. Assim, toda imagem sai no mesmo estilo, seja qual for o tema.
+[proposta]
+
+## Montar uma vez (uns 5 minutos)
+
+1. No ChatGPT, no menu do lado esquerdo, crie um **projeto** novo
+   ("Novo projeto"). Nome sugerido: "Kromo: imagens do canal".
+2. Nas **instruções do projeto**, cole o texto inteiro de
+   `cerebro/chatgpt/instrucoes.txt`.
+3. Nos **arquivos do projeto**, suba as 3 imagens de
+   `cerebro/chatgpt/referencias/`:
+   - `01-kromo-folha-4-vistas.jpg`: o Kromo de frente, de três quartos, de
+     perfil e de costas;
+   - `02-kromo-expressoes.jpg`: as 12 expressões oficiais;
+   - `03-kromo-poses.jpg`: as 10 poses oficiais.
+
+Se a sua conta não tiver projetos, crie um GPT próprio ("Explorar GPTs" →
+"Criar"): cole o mesmo texto nas instruções, suba as 3 imagens como
+conhecimento e deixe a geração de imagens ligada.
+
+## Usar em toda imagem
+
+1. Abra uma conversa nova **dentro do projeto**.
+2. Cole o prompt que o Claude mandar (ou copie da biblioteca visual,
+   `cerebro/biblioteca/biblioteca-visual.html`).
+3. Quando o prompt pedir, **anexe a imagem de referência na conversa**. Os
+   arquivos do projeto ajudam, mas o personagem só sai igual com a referência
+   anexada no pedido.
+4. Baixe em PNG, no maior tamanho que der, e mande no chat do Claude com o
+   nome que o prompt indicar.
+
+Se algo sair errado, a tabela "Quando o ChatGPT erra" de `cerebro/prompt.md`
+diz o que responder.
+
+## O que pedir primeiro
+
+A lista, com os prompts prontos, está em `cerebro/chatgpt/pedidos.md`.
+
+## Quando atualizar este pacote
+
+- O Kromo ganhou imagens oficiais novas (zumbi, expressões novas): refaça as
+  referências (`cerebro/biblioteca/LEIAME.md`, "Quando atualizar") e suba de
+  novo no projeto.
+- Mudou uma regra do estilo (`cerebro/regras.md`): mude o `instrucoes.txt` e
+  cole de novo nas instruções do projeto.

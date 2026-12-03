@@ -3,15 +3,16 @@
 O jeito de cada vídeo do canal, para todo vídeo novo sair igual sem criar tudo
 do zero. **Confira esta página antes de escrever prompts de imagem ou montar
 uma cena** (regra da skill `recriar-animacao`). O movimento está em
-`biblioteca/movimento.md`.
+`cerebro/biblioteca/movimento.md`.
 
 Marcas: **[usuário]** decidido pelo usuário; **[medido]**; **[deduzido]**;
 **[proposta]**, esperando o usuário.
 
 ## 1. O jeito de montar: personagem recortado por cima do cenário vazio
 
-O tutorial que virou o método do canal manda dizer o estilo com todas as
-letras: "personagens 2D em cima do cenário 3D". O nosso jeito [proposta,
+As regras que nunca mudam estão em `cerebro/regras.md`; o que muda com o
+tema, em `cerebro/temas.md`. O tutorial que virou o método do canal manda
+dizer o estilo com todas as letras: "personagens 2D em cima do cenário 3D". O nosso jeito [proposta,
 seguindo o tutorial]:
 
 - **Cenário vazio:** uma imagem do lugar, sem nenhum personagem, com o meio
@@ -102,41 +103,11 @@ Regras [medido no Custki]:
 
 ## 6. Modelos de prompt (para o usuário gerar no ChatGPT)
 
-O bloco de estilo, igual em todos:
-
-```
-Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
-```
-
-**Cenário vazio:**
-
-```
-[LUGAR], visto na altura dos olhos de uma criança, [DETALHES DO LUGAR]. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto. [HORA E LUZ].
-
-[BLOCO DE ESTILO, sem a parte dos personagens]
-```
-
-**Folha de personagem** (montador de personagem: o mesmo personagem em 4
-desenhos):
-
-```
-Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
-
-O personagem: [IDADE], com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; [CABELO], [ROSTO], [ROUPA], [SAPATOS].
-
-1. Em cima, à esquerda: [POSE E EXPRESSÃO].
-2. Em cima, à direita: [POSE E EXPRESSÃO].
-3. Embaixo, à esquerda: [POSE E EXPRESSÃO].
-4. Embaixo, à direita: [POSE E EXPRESSÃO].
-
-Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
-
-Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
-```
-
-Para uma transformação, os desenhos 1 a 3 ficam na mesma pose e no mesmo
-ângulo, mudando só o que transforma (exemplo: a folha da aluna, no
-`imagens.md` do vídeo 01).
+Os blocos de estilo e os modelos (cenário vazio, folha de personagem, folha de
+transformação, objeto recortado, cena completa, expressões e poses do Kromo)
+ficam num lugar só: `cerebro/prompt.md`. A linha de cada tema está em
+`cerebro/temas.md`. Na biblioteca visual, o montador de prompt junta as três
+partes e o prompt sai pronto para copiar.
 
 ## 7. Inserções gráficas
 

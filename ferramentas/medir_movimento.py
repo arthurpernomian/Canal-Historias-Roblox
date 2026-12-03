@@ -175,7 +175,7 @@ def resumir_planos(fps, linhas):
 
 
 def receita(fps, linhas):
-    """Os números que viram receita de montagem (biblioteca/movimento.md):
+    """Os números que viram receita de montagem (cerebro/biblioteca/movimento.md):
     - soco: o zoom dos primeiros 0,2 s de cada plano (o "soco" no corte);
     - deriva: a velocidade da câmera depois disso (zoom em fração por segundo; pan em fração da
       largura por segundo). Só entram planos de 1 s ou mais com a câmera bem medida;

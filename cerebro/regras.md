@@ -1,0 +1,114 @@
+# As regras fixas do canal (o DNA do estilo)
+
+O que **nunca muda**, seja qual for a ideia: escola, terror, curiosidade,
+mistério, espaço. O tema muda a luz, as cores de destaque, os cenários, a
+música e os efeitos (`cerebro/temas.md`); o resto fica igual em todos os
+vídeos. Se uma ideia nova parece pedir outro estilo, o tema se adapta a estas
+regras, nunca o contrário.
+
+Marcas: **[usuário]** decidido pelo usuário; **[medido]** nas referências;
+**[minha escolha]**; **[proposta]** espera o usuário; **[validado]** aprovado
+vendo um vídeo. Mudar uma regra é decisão do usuário: anote a data aqui e em
+`DECISOES.md`.
+
+## 1. Quem conta e para quem
+
+- Histórias animadas, inventadas e divertidas, em português do Brasil, para
+  crianças e jovens, mais meninos. [usuário]
+- O **Kromo** conta em primeira pessoa e é o protagonista [proposta; no vídeo
+  01 já é assim]. Extrovertido, jovem e bem-humorado [usuário]. Fala com quem
+  assiste ("você").
+- **Humor em todo bloco**, até nos temas de medo. [proposta, a partir do humor
+  da parte 1 do vídeo 01, que o usuário aprovou]
+- **Uma criança de 8 anos pode ver tudo:** sem sangue, sem feridas, sem armas,
+  sem morte mostrada, sem palavrão e sem susto que deixe medo de verdade. O
+  medo é "de brincadeira" (`temas.md`, parte 3). [proposta]
+- **Nada copiado:** história, falas, personagens, arte, música e voz são
+  nossas. Das referências, só números e jeitos de fazer. [usuário]
+
+## 2. O visual
+
+- **Render 3D de jogo de blocos, no visual do Roblox:** cabeça e corpo de
+  blocos, rosto 2D simples de desenho, plástico liso com facetas low-poly,
+  luz suave. [usuário pediu o estilo Roblox; as palavras são minhas]
+- **O bloco de estilo vai igual, palavra por palavra, em todo prompt de
+  imagem**, de qualquer tema (`cerebro/prompt.md`, parte 3). O tema entra numa
+  linha separada, antes dele. [minha escolha]
+- **Cores vivas:** saturação média de 0,40 ou mais [proposta; medido: Custki
+  de 0,43 a 0,50, Tenkai 0,73]. A noite e o terror também são coloridos (azul,
+  roxo, verde), nunca pretos e cinzentos.
+- **Formato:** horizontal 16:9, 1920 × 1080, 30 quadros por segundo.
+  [minha escolha]
+- **Nenhum texto nas imagens geradas.** Letras e números entram na edição
+  (legenda, telão, carimbo, nota). [minha escolha]
+- **Personagem recortado por cima do cenário vazio:** quem se mexe vem com
+  fundo transparente; a cena com gente desenhada dentro fica para quando
+  ninguém se mexe (multidão, plano de lugar). [proposta, do tutorial]
+- **O Kromo é sempre o mesmo** (`producao/avatar.md`): moletom verde-limão com
+  o capuz de zumbi e o curativo em X. Em qualquer tema ele pode segurar um
+  objeto (lanterna, lupa) e mudar de expressão, mas o capuz e a roupa ficam,
+  a não ser que a história peça (uma fantasia, uma transformação).
+  [usuário: o avatar; minha escolha: a regra da roupa]
+
+## 3. O movimento e a edição
+
+Os números e o jeito de fazer estão em `cerebro/biblioteca/movimento.md`.
+
+- **De 25 a 34 cortes por minuto**, um por frase ou meia frase. [medido no
+  Custki]
+- **A câmera nunca para:** deriva lenta em todo plano (zoom de 0,6% e pan de
+  1% da largura por segundo) e soco de 2,2% nos acentos. [proposta, medido no
+  Custki]
+- **Expressão nova a cada corte**; troca seca na palavra-chave; fusão só em
+  transformação. [medido no Custki]
+- **Curva em tudo o que se mexe** e desfoque de movimento ligado (obturador
+  0,32). [tutorial]
+- **Legenda de uma palavra por vez:** letra Inter Black branca, com contorno
+  preto, e as palavras-chave em vermelho (#EB2328), a 82% da altura da tela.
+  [minha escolha, nos testes]
+
+## 4. A voz e o som
+
+- **A voz do narrador é a voz 3** da ElevenLabs ("Kromo - narrador (voz 3)"),
+  em todo vídeo [usuário, 03/12/2026]. Ritmo de umas 230 palavras por minuto
+  (o Custki fala 237) [medido]; 215 se soar acelerado [proposta].
+- **Música o tempo todo**, uns 15 dB abaixo da voz e sem bateria; uma música
+  por bloco, trocando nas viradas; paradas de 2 a 6 s antes de piadas, de
+  momentos tristes e da revelação. [proposta, medido no Custki]
+- **2 a 3 efeitos sonoros por minuto**, com o som do que a narração diz.
+  [medido no Custki]
+- Música e efeitos com licença; nada tirado de outros canais. [usuário]
+
+## 5. A história
+
+- Vídeos longos, 3 por semana [usuário]; uns 25 minutos [história aprovada do
+  vídeo 01].
+- **Uma premissa absurda numa frase** ("Nesta CIDADE, quem tira ZERO vira
+  ZUMBI") e **uma pergunta que segura até o fim**. [proposta, do C do Custki]
+- **O esqueleto do C do Custki:** gancho de uns 30 s que abre no momento mais
+  forte, contexto, desenvolvimento, viradas, clímax, final e chamada
+  (`analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`, parte 4).
+  [usuário aprovou o formato do C]
+- Uma crush de leve, sem beijo, quando couber. [usuário, no vídeo 01]
+- Histórias soltas primeiro; séries depois. [usuário]
+
+## 6. A embalagem
+
+- **Título** com as palavras fortes em MAIÚSCULAS e sem prometer o que o vídeo
+  não mostra (como os de `ideias/banco-de-ideias.md`). [proposta]
+- **Thumbnail** com o Kromo de expressão exagerada (pedido 5 do avatar, ainda
+  por gerar). [proposta]
+
+## 7. Conferir antes de mostrar ao usuário
+
+Um vídeo, uma cena ou um prompt só sai se todas as respostas forem "sim":
+
+1. Todo prompt de imagem tem o bloco de estilo inteiro, sem mudar uma palavra?
+2. A linha do tema é a da tabela de `temas.md`?
+3. O Kromo é o de sempre (roupa, capuz, curativo)?
+4. Uma criança de 8 anos pode ver tudo, e cada bloco tem humor?
+5. Saturação média de 0,40 ou mais (`ferramentas/medir_cores.py`)?
+6. De 25 a 34 cortes por minuto, a câmera andando e soco nos acentos
+   (`ferramentas/medir_movimento.py`)?
+7. Nada copiado das referências (história, falas, personagens, arte, música,
+   voz)?

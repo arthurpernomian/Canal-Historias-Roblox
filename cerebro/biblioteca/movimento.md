@@ -77,7 +77,7 @@ O que vale para nós [deduzido]: o Custki é o modelo, porque é o mesmo estilo
 (Roblox) e o mesmo jeito de produzir que o nosso (imagens posadas, com
 personagens que se mexem pouco). A MSA mostra o teto: mais movimento segura
 mais, mas pede animação de verdade. O nosso caminho para subir o movimento é o
-personagem recortado por cima do cenário vazio (`biblioteca/estilo.md`).
+personagem recortado por cima do cenário vazio (`cerebro/biblioteca/estilo.md`).
 
 ## 3. A receita do canal [proposta]
 
@@ -127,7 +127,7 @@ vivas e saturadas".
 
 Todas estão em `ferramentas/movimento.py`, com os números do Editor de Curvas
 (https://claude.ai/artifact/H2ECMZMyxy2qruahwcCGYR). Veja o desenho de cada
-uma no catálogo (`biblioteca/catalogo.html`).
+uma no catálogo (`cerebro/biblioteca/biblioteca-visual.html`).
 
 | Curva | Como é | Use em |
 |---|---|---|
@@ -151,7 +151,7 @@ parece mais com ease out, linear e estalo (o soco seguido da deriva).
 
 ## 5. O que o motor sabe fazer (e o nome no `montagem.json`)
 
-Todos aparecem no vídeo `biblioteca/catalogo/movimentos.mp4`.
+Todos aparecem no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
 
 - Peça: `"entra"` (de baixo, da esquerda, da direita, ou pulando), `"acoes"`
   (`pulo`, `pulinho`, `susto`, `treme`, `anda` com `"ate"`, `vira`, `sai`),

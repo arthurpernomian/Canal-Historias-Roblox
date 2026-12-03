@@ -16,7 +16,7 @@ quem tira zero" e "vira zumbi:"). As cenas 1 (o meteoro) e 4 (o zumbi e o
 brócolis) saíram do gancho; no lugar delas entram as cenas **1A, 1B e 4B** e a
 **folha da aluna**, abaixo. A aluna vem recortada, com fundo transparente, para
 correr, tremer e virar zumbi por cima do cenário vazio (o jeito da
-`biblioteca/estilo.md`).
+`cerebro/biblioteca/estilo.md`).
 
 O vídeo teste do gancho (`producao/testes/2026-12-03-gancho/`) usou 8 imagens
 feitas no OpenArt antes desse pedido. Os prompts abaixo servem para refazer

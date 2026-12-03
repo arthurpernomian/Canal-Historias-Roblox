@@ -13,7 +13,7 @@
 ## O que foi feito
 
 Só a medição quadro a quadro do movimento e das cores (03/12/2026), para a
-biblioteca (`biblioteca/movimento.md`). Ainda sem transcrição e sem C.
+biblioteca (`cerebro/biblioteca/movimento.md`). Ainda sem transcrição e sem C.
 
 - `movimento/resumo.txt`: os números do vídeo todo, com a receita.
 - `movimento/planos.csv`: um plano por linha (câmera, curva, movimento).

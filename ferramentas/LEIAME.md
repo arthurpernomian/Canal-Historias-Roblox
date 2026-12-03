@@ -71,7 +71,7 @@ Na ordem em que são usadas:
 Precisam do OpenCV (`pip install opencv-python-headless`; não vem instalado).
 Fazem parte do método de animação (skill `recriar-animacao`); os resultados
 vão para `analises/<pasta>/movimento/` e para a tabela de
-`biblioteca/movimento.md`.
+`cerebro/biblioteca/movimento.md`.
 
 | Script | O que faz |
 |---|---|
@@ -195,13 +195,13 @@ duas versões do mesmo teste; a prévia vai para `PASTA/previa-NOME/`).
 
 O exemplo mais completo é `producao/testes/2026-12-03-movimento/montagem-v2.json`.
 As linhas contam a partir de 1, na ordem do bloco do roteiro. O que cada
-movimento faz, com o nome dele no json, está em `biblioteca/movimento.md`
-(parte 5) e no vídeo `biblioteca/catalogo/movimentos.mp4`.
+movimento faz, com o nome dele no json, está em `cerebro/biblioteca/movimento.md`
+(parte 5) e no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
 
 **Câmera e cor** (valem para todos os cortes):
 
 - `"camera": {"zoom_base", "deriva_zoom", "deriva_pan", "soco", "soco_duracao"}`:
-  a receita da câmera (`biblioteca/movimento.md`, parte 3). Os cortes sem
+  a receita da câmera (`cerebro/biblioteca/movimento.md`, parte 3). Os cortes sem
   `zoom` próprio deslizam devagar; `soco` é o tranco de zoom no começo do
   corte (cada corte pode ter o seu `"soco"`; 0 desliga). O zoom nunca fica
   abaixo de 1.
@@ -248,7 +248,7 @@ segundos de imagem e música depois da última palavra.
 
 | Tipo | O que faz | Campos |
 |---|---|---|
-| `peca` | uma peça (do Kromo ou de outro personagem recortado), com sombra no chão | `peca`, `x`, `base`, `altura`; `zumbi: true` pinta a pele do rosto de verde; `espelhar: true` vira a peça. Movimento: `entra`, `acoes`, `respira`, `balanca`, `fala`, `chaves`, `trocas` (com `funde` para transformação) e `obturador` (`biblioteca/movimento.md`, parte 5) |
+| `peca` | uma peça (do Kromo ou de outro personagem recortado), com sombra no chão | `peca`, `x`, `base`, `altura`; `zumbi: true` pinta a pele do rosto de verde; `espelhar: true` vira a peça. Movimento: `entra`, `acoes`, `respira`, `balanca`, `fala`, `chaves`, `trocas` (com `funde` para transformação) e `obturador` (`cerebro/biblioteca/movimento.md`, parte 5) |
 | `tela` | um número ou o gabarito dentro do telão | `caixa` [x0, y0, x1, y1], `centro`, `numero` ou `gabarito: true`; `mascara_escura: true` desenha só na parte escura do telão, sem cobrir quem está na frente; `pulo: true` faz o número entrar com um pulo |
 | `carimbo` | um texto carimbado, torto | `texto`, `x`, `y`, `tamanho`, `angulo` |
 | `xis` | um X vermelho, desenhado em dois riscos | `x`, `y`, `tamanho` |
@@ -279,11 +279,11 @@ Refaça os dois quando o motor de movimento ganhar ou mudar um movimento, uma
 curva ou uma peça, ou quando entrar uma referência nova:
 
 ```
-python3 -I ferramentas/catalogo_movimentos.py biblioteca/catalogo/movimentos.mp4 [--pecas PASTA]
-python3 -I ferramentas/catalogo_html.py [--pecas PASTA]
+python3 -I ferramentas/catalogo_movimentos.py cerebro/biblioteca/catalogo/movimentos.mp4 [--pecas PASTA]
+python3 -I ferramentas/biblioteca_visual.py [--pecas PASTA]
 ```
 
 O primeiro monta o vídeo com cada movimento do motor (a lista fica em `DEMOS`,
-no começo do script). O segundo monta o `biblioteca/catalogo.html`: o
+no começo do script). O segundo monta o `cerebro/biblioteca/biblioteca-visual.html`: o
 simulador das curvas, as peças do Kromo e as cores medidas (das pastas
 `analises/*/movimento/` e dos `cores.txt` dos testes).

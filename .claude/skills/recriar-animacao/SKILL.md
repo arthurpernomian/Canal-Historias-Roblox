@@ -16,8 +16,8 @@ em 03/12/2026 (`referencias/tutorial-animacao-labs.md`).
 
 ## Montar uma cena (o caminho de sempre)
 
-1. **Confira a biblioteca primeiro:** `biblioteca/LEIAME.md`,
-   `biblioteca/movimento.md` (a receita) e `biblioteca/estilo.md` (o jeito, os
+1. **Confira a biblioteca primeiro:** `cerebro/biblioteca/LEIAME.md`,
+   `cerebro/biblioteca/movimento.md` (a receita) e `cerebro/biblioteca/estilo.md` (o jeito, os
    personagens, as cores e os modelos de prompt). Use o que está [validado];
    o que está [proposta] serve, mas diga ao usuário que ainda não foi aprovado.
 2. **Imagens:** cenário vazio + personagem recortado com fundo transparente,
@@ -29,7 +29,7 @@ em 03/12/2026 (`referencias/tutorial-animacao-labs.md`).
    `montagem.json`: a `"camera"` da receita, a expressão da frase em cada
    plano, ações e trocas na proporção da receita, curva em tudo o que se mexe
    e o desfoque de movimento ligado. Os nomes de cada movimento estão em
-   `movimento.md`, parte 5, e no vídeo `biblioteca/catalogo/movimentos.mp4`.
+   `movimento.md`, parte 5, e no vídeo `cerebro/biblioteca/catalogo/movimentos.mp4`.
 4. **Teste (B'):** `python3 -I ferramentas/montar_teste.py PASTA --previa`
    para conferir os quadros; depois sem `--previa`.
 5. **Confira com números:** meça o B' com `ferramentas/medir_movimento.py` e
@@ -50,7 +50,7 @@ em 03/12/2026 (`referencias/tutorial-animacao-labs.md`).
    (`pip install opencv-python-headless`).
 2. Olhe os quadros de alguns planos de cada classe antes de confiar nos
    números (fundo animado e câmera 3D contam como "resto").
-3. Ponha a coluna nova na tabela de `biblioteca/movimento.md` e reveja "o que
+3. Ponha a coluna nova na tabela de `cerebro/biblioteca/movimento.md` e reveja "o que
    se repete e o que muda". **Um vídeo só não muda a receita:** mostre a
    comparação ao usuário; mudar a receita é decisão dele.
 4. Se o usuário quiser o C completo, siga o método B → C do `CLAUDE.md`.
@@ -59,11 +59,11 @@ em 03/12/2026 (`referencias/tutorial-animacao-labs.md`).
 
 | Preciso de | Onde |
 |---|---|
-| Números da câmera e dos personagens | `biblioteca/movimento.md`, partes 1 e 3 |
-| Qual curva usar | `biblioteca/movimento.md`, parte 4; simulador em `biblioteca/catalogo.html` |
-| Nome do movimento no json | `biblioteca/movimento.md`, parte 5 |
-| Prompt de cenário vazio ou folha de personagem | `biblioteca/estilo.md`, parte 6 |
-| Expressão para cada emoção | `biblioteca/estilo.md`, parte 3 |
+| Números da câmera e dos personagens | `cerebro/biblioteca/movimento.md`, partes 1 e 3 |
+| Qual curva usar | `cerebro/biblioteca/movimento.md`, parte 4; simulador em `cerebro/biblioteca/biblioteca-visual.html` |
+| Nome do movimento no json | `cerebro/biblioteca/movimento.md`, parte 5 |
+| Prompt de cenário vazio ou folha de personagem | `cerebro/biblioteca/estilo.md`, parte 6 |
+| Expressão para cada emoção | `cerebro/biblioteca/estilo.md`, parte 3 |
 | Peças do Kromo | `python3 -I ferramentas/avatar_pecas.py producao/avatar/oficial PASTA` |
 | Medidas de cada referência | `analises/<pasta>/movimento/` |
 

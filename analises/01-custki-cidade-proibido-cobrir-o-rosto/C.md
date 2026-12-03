@@ -223,7 +223,7 @@ Plantar → pagar neste vídeo: [observado]
     plano; nos outros 21%, mexem pouco. [medido] A frase antiga ("a câmera
     fica quase parada, com aproximações lentas em alguns planos") veio de uma
     amostra de 9 s e estava errada. Comparação com outro vídeo do canal e a
-    receita para os nossos vídeos: `biblioteca/movimento.md`.
+    receita para os nossos vídeos: `cerebro/biblioteca/movimento.md`.
 - **Imagem literal:** cada frase ganha uma imagem que mostra exatamente o que foi
   dito ("cereal" → a tigela; "caixa" → uma caixa de cereal "CHOCO-LINA" com o
   rosto dela). [observado]
