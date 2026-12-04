@@ -9,9 +9,9 @@ Regras dos Shorts [usuário, 04/12/2026]:
 - o formato é próprio: mais rápido, com menos tempo entre as cenas, muito
   movimento e muita expressão.
 
-A receita exata da montagem sai da medição dos Shorts de referência que o
-usuário vai pôr no Drive. Por isso, o ritmo desta narração é provisório: uma
-linha curta por corte, uns 45 cortes em 1 minuto, perto de 1,3 s por corte.
+Atualizado em 04/12/2026: o usuário pediu Shorts de 2 a 3 min, e a
+história cresceu para 2:53 (ver `roteiro.md`). O ritmo segue o modelo de
+Short proposto em `analises/03-custki-shorts/LEIAME.md`.
 
 ## Para aprovar
 
@@ -22,13 +22,26 @@ linha curta por corte, uns 45 cortes em 1 minuto, perto de 1,3 s por corte.
   2. O amigo põe a poção na garrafa errada, a da diretora.
   3. A poção dura 12 h. A diretora caça o Kromo pela escola, e ele foge.
   4. Ela o encurrala, vai beijá-lo, e o efeito acaba.
+  O que entrou na versão de 2 a 3 min [proposta]: as tentativas do Kromo com
+  a Bia (o bilhete, o "oi" ensaiado); o preço da poção (a mesada, o
+  videogame, o boné da sorte); a fama de brava da diretora; mais
+  perseguição (as notas viram dez, a serenata, a lata de lixo, a estátua, o
+  Juca vestido de Kromo); a barraca fechada ("Volto em doze horas"); um
+  contador de 12 horas na tela, como o placar do Custki; e o fim com a Bia
+  virando amiga e os óculos do Juca na cabeça dele.
   5. O comentário do fim: ela nunca mais foi a mesma com ele e sempre acha um
      motivo para chamá-lo à sala dela. Será que o efeito continua?
 - **Personagens novos, só deste Short** [proposta]. Pela regra do canal, só o
   Kromo se repete:
-  - **Diretora Gertrudes:** coque ruivo bem alto, óculos de gatinho
-    verde-água e salto vermelho. É bem diferente da Diretora Socorro do
-    vídeo 01.
+  - **Diretora Gertrudes:** elegante e bonita [usuário, 04/12/2026]. Mulher
+    adulta de uns 40 anos, bem mais alta que as crianças (uma vez e meia o
+    Kromo), com pernas e braços longos e ombros de adulta: é a altura e as
+    proporções que mostram a diferença entre ela e as crianças. Coque ruivo
+    alto e brilhante, óculos de gatinho verde-água com correntinha dourada,
+    maquiagem leve com batom vermelho, brincos de pérola, blazer verde-água
+    bem cortado com broche de maçã, saia lápis cinza até o joelho e salto
+    vermelho. As curvas não são realçadas, porque ela persegue um menino de
+    11 anos [minha escolha]. É bem diferente da Diretora Socorro do vídeo 01.
   - **Bia:** a crush. Cabelo cacheado com tiara amarela e aparelho colorido.
   - **Juca:** o amigo. Perdeu os óculos, e é por isso que erra a garrafa.
   - **O mercador:** capa roxa, rosto na sombra, um sorriso enorme e um colar
@@ -45,7 +58,7 @@ linha curta por corte, uns 45 cortes em 1 minuto, perto de 1,3 s por corte.
 
 - **Tema principal:** `escola`. **Tema de apoio:** `fantasia`, só no beco do
   mercador.
-- **Imagens:** 24, todas novas. Cenários e cenas em pé (9:16), com os blocos
+- **Imagens:** (lista da versão de 1 min; a de 2 a 3 min pede mais umas peças: o bilhete, o boletim, a placa da barraca, a lata de lixo e mais poses e expressões. A lista nova sai junto com os prompts, depois da aprovação da narração.) 24, todas novas. Cenários e cenas em pé (9:16), com os blocos
   `estilo-cenario-short` e `estilo-cena-short`; folhas e objetos com fundo
   transparente.
 - **Cenários vazios (7):**
@@ -81,4 +94,4 @@ linha curta por corte, uns 45 cortes em 1 minuto, perto de 1,3 s por corte.
   - texto nas imagens: o "12 h" e o título entram na edição;
   - uma poção com cara de bebida de adulto: é um frasco de coração, rosa e
     brilhante.
-- **Duração:** uns 60 s, em pé (1080 x 1920).
+- **Duração:** 2:53, em pé (1080 x 1920).

@@ -1,5 +1,12 @@
 # Short S01: as imagens
 
+> **Aviso (04/12/2026):** o Short passou para 2 a 3 min e a diretora ganhou
+> um visual novo (elegante, mais alta, com proporções de adulta). Os prompts
+> das folhas 8, 9 e 10 (a diretora) e da cena 24 (o encurralamento) já estão
+> com o visual novo. Se você já gerou essas 4 com o visual antigo, gere de
+> novo. As peças que a versão de 2 a 3 min pede a mais vêm num lote novo,
+> depois da aprovação da narração.
+
 Situação em 04/12/2026: **proposta, esperando a aprovação do usuário** (junto
 com a base e a narração). São 24 imagens, todas novas e só deste Short: nada
 vem do vídeo 01 [usuário: "Cada shorts vai precisa das próprias imagens"].
@@ -109,7 +116,7 @@ Salve como `imagens/diretora-poses.png`.
 ```
 Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
-O personagem: mulher adulta de uns 55 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo ruivo-alaranjado preso num coque redondo bem alto; óculos de gatinho verde-água com uma correntinha dourada; pele bege-rosada e batom vermelho; blazer verde-água com um broche dourado em forma de maçã e saia lápis cinza; sapatos de salto vermelhos.
+O personagem: mulher adulta de uns 40 anos, bonita e elegante, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox, com proporções de adulta: bem mais alta que as crianças (uma vez e meia a altura de um menino de 11 anos), pernas e braços longos e ombros de adulta; cabelo ruivo-acobreado, brilhante, preso num coque alto e caprichado; óculos de gatinho verde-água com uma correntinha dourada; maquiagem leve, cílios longos e batom vermelho; brincos de pérola; pele bege-rosada; blazer verde-água bem cortado, com um broche dourado em forma de maçã, e saia lápis cinza até o joelho; sapatos de salto vermelhos.
 
 1. Em cima, à esquerda: correndo muito rápido de salto alto, inclinada para a frente, segurando um buquê de rosas vermelhas, com corações saindo da cabeça.
 2. Em cima, à direita: de braços bem abertos para um abraço, apaixonada, com olhos em forma de coração.
@@ -128,7 +135,7 @@ Salve como `imagens/diretora-apaixonada.png`. Anexe a folha 8.
 ```
 Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
-O personagem: mulher adulta de uns 55 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo ruivo-alaranjado preso num coque redondo bem alto; óculos de gatinho verde-água com uma correntinha dourada; pele bege-rosada e batom vermelho; blazer verde-água com um broche dourado em forma de maçã e saia lápis cinza; sapatos de salto vermelhos. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+O personagem: mulher adulta de uns 40 anos, bonita e elegante, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox, com proporções de adulta: bem mais alta que as crianças (uma vez e meia a altura de um menino de 11 anos), pernas e braços longos e ombros de adulta; cabelo ruivo-acobreado, brilhante, preso num coque alto e caprichado; óculos de gatinho verde-água com uma correntinha dourada; maquiagem leve, cílios longos e batom vermelho; brincos de pérola; pele bege-rosada; blazer verde-água bem cortado, com um broche dourado em forma de maçã, e saia lápis cinza até o joelho; sapatos de salto vermelhos. Se houver uma imagem anexada, ele é exatamente o personagem dela.
 
 Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
 1. Em cima, à esquerda: olhos em forma de coração, vermelhos e enormes, sorriso bobo.
@@ -148,7 +155,7 @@ Salve como `imagens/diretora-normal.png`. Anexe a folha 8.
 ```
 Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
-O personagem: mulher adulta de uns 55 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo ruivo-alaranjado preso num coque redondo bem alto; óculos de gatinho verde-água com uma correntinha dourada; pele bege-rosada e batom vermelho; blazer verde-água com um broche dourado em forma de maçã e saia lápis cinza; sapatos de salto vermelhos. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+O personagem: mulher adulta de uns 40 anos, bonita e elegante, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox, com proporções de adulta: bem mais alta que as crianças (uma vez e meia a altura de um menino de 11 anos), pernas e braços longos e ombros de adulta; cabelo ruivo-acobreado, brilhante, preso num coque alto e caprichado; óculos de gatinho verde-água com uma correntinha dourada; maquiagem leve, cílios longos e batom vermelho; brincos de pérola; pele bege-rosada; blazer verde-água bem cortado, com um broche dourado em forma de maçã, e saia lápis cinza até o joelho; sapatos de salto vermelhos. Se houver uma imagem anexada, ele é exatamente o personagem dela.
 
 Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
 1. Em cima, à esquerda: séria, de braços cruzados.
@@ -331,7 +338,7 @@ Salve como `imagens/cena-encurralado.png`. Anexe a folha 14 e a folha 8.
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
 
-O fim de um corredor de escola, com uma parede de tijolinhos claros, visto de lado. Encostado na parede, à esquerda, o personagem da imagem anexada (o Kromo: menino de uns 11 anos, moletom verde-limão com o capuz de cabeça de zumbi e um curativo em X, calça jogger cinza-escura e tênis brancos de sola verde-limão), de braços abertos, apavorado, suando. À direita, chegando perto dele, a diretora: mulher adulta de uns 55 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo ruivo-alaranjado preso num coque redondo bem alto; óculos de gatinho verde-água com uma correntinha dourada; pele bege-rosada e batom vermelho; blazer verde-água com um broche dourado em forma de maçã e saia lápis cinza; sapatos de salto vermelhos; de olhos fechados e boca fazendo biquinho, inclinada para a frente, com o buquê de rosas vermelhas na mão. Corações pequenos flutuando entre os dois. Ainda há um bom espaço entre os dois: ninguém se encosta.
+O fim de um corredor de escola, com uma parede de tijolinhos claros, visto de lado. Encostado na parede, à esquerda, o personagem da imagem anexada (o Kromo: menino de uns 11 anos, moletom verde-limão com o capuz de cabeça de zumbi e um curativo em X, calça jogger cinza-escura e tênis brancos de sola verde-limão), de braços abertos, apavorado, suando. À direita, chegando perto dele, a diretora: mulher adulta de uns 40 anos, bonita e elegante, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox, com proporções de adulta: bem mais alta que as crianças (uma vez e meia a altura de um menino de 11 anos), pernas e braços longos e ombros de adulta; cabelo ruivo-acobreado, brilhante, preso num coque alto e caprichado; óculos de gatinho verde-água com uma correntinha dourada; maquiagem leve, cílios longos e batom vermelho; brincos de pérola; pele bege-rosada; blazer verde-água bem cortado, com um broche dourado em forma de maçã, e saia lápis cinza até o joelho; sapatos de salto vermelhos; de olhos fechados e boca fazendo biquinho, inclinada para a frente, com o buquê de rosas vermelhas na mão. Corações pequenos flutuando entre os dois. Ainda há um bom espaço entre os dois: ninguém se encosta.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato vertical 9:16. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
