@@ -725,8 +725,8 @@
        "tipo": "peca",
        "peca": "vitorio-bravo",
        "x": 0.5,
-       "base": 1.32,
-       "altura": 1.15,
+       "base": 1.1,
+       "altura": 0.88,
        "sombra": false,
        "respira": true,
        "balanca": {
@@ -1150,8 +1150,8 @@
        "tipo": "peca",
        "peca": "kaua-rindo",
        "x": 0.3,
-       "base": 1.32,
-       "altura": 1.15,
+       "base": 1.1,
+       "altura": 0.88,
        "sombra": false,
        "respira": true,
        "balanca": {

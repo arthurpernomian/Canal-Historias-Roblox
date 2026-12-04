@@ -444,8 +444,8 @@
      "tipo": "peca",
      "peca": "expressao-zumbi-pensativo",
      "x": 0.5,
-     "base": 1.32,
-     "altura": 1.15,
+     "base": 1.1,
+     "altura": 0.88,
      "sombra": false,
      "respira": true,
      "balanca": {
@@ -551,8 +551,8 @@
        "tipo": "peca",
        "peca": "duda-pensativa",
        "x": 0.7,
-       "base": 1.32,
-       "altura": 1.15,
+       "base": 1.1,
+       "altura": 0.88,
        "sombra": false,
        "respira": true,
        "balanca": {
@@ -1052,8 +1052,7 @@
        "quando": 0.05
       },
       {
-       "tipo": "sai",
-       "para": "baixo",
+       "tipo": "treme",
        "quando": "caderno"
       }
      ],
@@ -1083,8 +1082,8 @@
      "tipo": "peca",
      "peca": "duda-brava",
      "x": 0.7,
-     "base": 1.03,
-     "altura": 0.66,
+     "base": 1.1,
+     "altura": 0.88,
      "sombra": false,
      "respira": true,
      "balanca": {
@@ -1210,8 +1209,8 @@
      "tipo": "peca",
      "peca": "duda-seria",
      "x": 0.75,
-     "base": 1.32,
-     "altura": 1.15,
+     "base": 1.1,
+     "altura": 0.88,
      "sombra": false,
      "respira": true,
      "balanca": {
@@ -1377,20 +1376,25 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "objeto-caderno-plano",
+     "peca": "expressao-zumbi-pensativo",
      "x": 0.6,
-     "base": 1.03,
-     "altura": 0.66,
+     "base": 1.1,
+     "altura": 0.88,
      "sombra": false,
      "respira": true,
      "balanca": {
       "graus": 1.0,
       "periodo": 2.2
      },
+     "fala": true,
      "acoes": [
       {
        "tipo": "pulinho",
        "quando": 0.05
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "escrevi"
       }
      ]
     }
@@ -1640,8 +1644,8 @@
        "tipo": "peca",
        "peca": "duda-seria",
        "x": 0.7,
-       "base": 1.32,
-       "altura": 1.15,
+       "base": 1.1,
+       "altura": 0.88,
        "sombra": false,
        "respira": true,
        "balanca": {
@@ -1848,8 +1852,8 @@
      "tipo": "peca",
      "peca": "expressao-zumbi-feliz",
      "x": 0.5,
-     "base": 1.32,
-     "altura": 1.15,
+     "base": 1.1,
+     "altura": 0.88,
      "sombra": false,
      "respira": true,
      "balanca": {
