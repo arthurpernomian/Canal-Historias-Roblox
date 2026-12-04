@@ -4,3 +4,7 @@ __pycache__/
 producao/testes/*/musica*.mp3
 producao/testes/*/previa*/
 .claude/worktrees/
+# Shorts: a prévia é só para conferir; o vídeo pronto vai para o usuário pelo chat
+producao/shorts/*/previa*/
+producao/shorts/*/*.mp4
+producao/shorts/*/musica*.mp3

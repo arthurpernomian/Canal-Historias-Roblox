@@ -1,0 +1,12 @@
+{
+  "sobre": "A receita dos Shorts [proposta, 04/12/2026; o usuário pediu Shorts como trailer e Shorts de histórias de 1 minuto]: tudo da receita do canal (montagem-base.json), em pé, 1080 x 1920. Cada plano vira um recorte 9:16 da mesma imagem; o \"foco\" do plano (de 0 a 1, da esquerda para a direita) diz onde fica o meio do recorte. A legenda fica um pouco mais alta, a 72% da altura, para não ficar embaixo do título e dos botões do YouTube. A câmera anda 0,0019 (e não 0,006) de lado: o recorte em pé é 3,2 vezes mais estreito, e assim o pan continua andando 0,6% da largura da tela por segundo, como no modelo [medido: com 0,006 deu 1,9%].",
+  "base": "cerebro/modelo/montagem-base.json",
+  "formato": "vertical",
+  "legenda": {
+    "tamanho": 0.05,
+    "linha_de_base": 0.72
+  },
+  "camera": {
+    "deriva_pan": 0.0019
+  }
+}

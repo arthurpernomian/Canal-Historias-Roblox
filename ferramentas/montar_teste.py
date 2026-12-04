@@ -69,6 +69,7 @@ from roteiro_medir import ler_linhas  # noqa: E402
 from medir_voz import silabas  # noqa: E402
 
 W, H, QPS, SR = 1920, 1080, 30, 48000
+PROPORCAO = None  # None: o recorte tem a proporção da imagem (16:9); nos Shorts, 9/16
 TELA = (2304, 1296)  # cada plano é montado 20% maior que o vídeo, para o zoom não perder nitidez
 FONTE = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
 # As fontes que a legenda pode usar ("fonte" na parte "legenda" do montagem.json). A Montserrat
@@ -1282,6 +1283,8 @@ class Video:
         st = self.stills[k]
         a_zoom = a + (rb.get('duracao', 1.0) if rb else 0)
         cam = self.m.get('camera', {})
+        if PROPORCAO is not None and 'foco' in pl:  # Shorts: onde fica o meio do recorte vertical
+            pl = dict(pl, centro=(pl['foco'], pl.get('centro', (0.5, 0.5))[1]))
         z, cx, cy = camera_no_instante(pl, cam, t - a_zoom, b - a_zoom, k)
         if 'perto' in st:
             img = self.com_profundidade(k, st, t, (z, cx, cy),
@@ -1293,7 +1296,7 @@ class Video:
                 base = tela.convert('RGB')
             else:
                 base = st['parada']
-            img = base.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], z, cx, cy))
+            img = base.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], z, cx, cy, PROPORCAO))
         if pl.get('efeito') == 'lembranca':
             img = efeito_lembranca(img)
         tremor = pl.get('tremor')
@@ -1329,9 +1332,9 @@ class Video:
         if 'perto' in grupos:
             perto = perto.copy()
             self.desenhar_animadas(k, st, perto, t, 'perto')
-        img = fundo.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], *camera))
+        img = fundo.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], *camera, PROPORCAO))
         if perto.getbbox():
-            frente = perto.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], *camera_perto))
+            frente = perto.resize((W, H), Image.BICUBIC, box=janela_do_zoom(TELA[0], TELA[1], *camera_perto, PROPORCAO))
             img = Image.alpha_composite(img.convert('RGBA'), frente).convert('RGB')
         if 'depois' in grupos:
             self.desenhar_animadas(k, st, img, t, 'depois')
@@ -1486,9 +1489,14 @@ def main():
     pasta = os.path.abspath(a.pasta)
     with open(os.path.join(pasta, a.json), encoding='utf-8') as f:
         m = json.load(f)
-    if 'base' in m:  # a receita do canal (cerebro/modelo/montagem-base.json), com o vídeo por cima
-        with open(os.path.join(RAIZ, m['base']), encoding='utf-8') as f:
+    while 'base' in m:  # a receita do canal (cerebro/modelo/montagem-base.json), com o vídeo por cima
+        base = m.pop('base')  # a receita dos Shorts tem a do canal como base, e assim por diante
+        with open(os.path.join(RAIZ, base), encoding='utf-8') as f:
             m = juntar_com_base(json.load(f), m)
+    global W, H, PROPORCAO
+    if m.get('formato') == 'vertical':  # Shorts: 1080 x 1920, um recorte 9:16 de cada plano
+        W, H = 1080, 1920
+        PROPORCAO = W / H
     with open(os.path.join(RAIZ, m['roteiro']), encoding='utf-8') as f:
         linhas = linhas_dos_trechos(f.read(), m)
     if len(linhas) != len(m['planos']):

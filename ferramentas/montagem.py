@@ -221,10 +221,14 @@ def juntar_com_base(base, m):
             saida[k] = v
     return saida
 
-def janela_do_zoom(largura, altura, zoom, cx, cy):
+def janela_do_zoom(largura, altura, zoom, cx, cy, proporcao=None):
     """Recorte (x0, y0, x1, y1) de uma imagem com o zoom dado, centrado em (cx, cy)
-    (frações da imagem) e empurrado para dentro dela quando passa da borda."""
+    (frações da imagem) e empurrado para dentro dela quando passa da borda. Com proporcao
+    (largura / altura da saída, 9/16 nos Shorts), o recorte tem essa proporção: a altura toda
+    da imagem (dividida pelo zoom) e só uma faixa da largura."""
     w, h = largura / zoom, altura / zoom
+    if proporcao is not None:
+        w = min(h * proporcao, largura)
     x0 = min(max(cx * largura - w / 2, 0.0), largura - w)
     y0 = min(max(cy * altura - h / 2, 0.0), altura - h)
     return (x0, y0, x0 + w, y0 + h)

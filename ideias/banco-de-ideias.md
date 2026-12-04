@@ -231,7 +231,7 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 - **Pergunta:** quem é o vilão?
 - **Short:** "NÃO CONTE O SEGREDO DA PROFESSORA 🤫"
 
-### 20. A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️
+### 20. A menina que senta ATRÁS de mim é uma ESPIÃ 🕵️‍♀️
 
 - **Premissa:** ela precisa da ajuda dele numa missão dentro da escola.
 - **Pergunta:** qual é a missão, e quem é o alvo?

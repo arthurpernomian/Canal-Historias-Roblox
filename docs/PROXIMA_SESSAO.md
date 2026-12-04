@@ -42,9 +42,14 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    escrever só o que falta; e montar a parte 1 assim que o lote 3 chegar.
    **Toda imagem que chega é conferida** (medir, olhar ao lado das oficiais e
    testar o corte das folhas) e as erradas voltam para o usuário refazer.
-4. **Histórias 20 e 21 (04/12/2026):** a base da 20 foi aprovada; faltam as
-   perguntas 1, 2, 4 e 5 do fim de `roteiros/20-menina-espia/historia.md`
-   antes da narração. A 21 está reservada: o usuário quer outra história
+4. **Histórias 20 e 21 (04/12/2026):** a base da 20 foi aprovada e as
+   respostas do usuário já estão nela (vilão aluno, mistério resolvido no
+   fim, duto, "ATRÁS"); o próximo passo é a narração, para aprovar.
+   **Shorts:** o trailer 01, "NÃO TIRE ZERO AQUI 😭", está montado em
+   `producao/shorts/01-nao-tire-zero-aqui/` (passou no padrão; esperando
+   aprovação, junto com a receita vertical `cerebro/modelo/montagem-short.json`).
+   O Short normal 01 ("O dia em que a diretora se apaixonou por mim") tem
+   a base e a narração em `roteiros/s01-diretora-apaixonada/`, para aprovar. A 21 está reservada: o usuário quer outra história
    antes (propor uma, pela skill `cerebro-do-canal`; a próxima preferida do
    banco é a 22).
 5. **[usuário] Gerar no ChatGPT o lote 3** e mandar (zip funciona bem).
@@ -105,7 +110,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 | A narração completa do vídeo 01 | `roteiros/01-zero-vira-zumbi/roteiro.md` | Medida em 04/12/2026 com `roteiro_medir.py --ppm 167`: 25:21, 4.232 palavras, 37% em falas, 10,8 palavras por frase, 19 linhas e 3,1 efeitos por minuto. Nenhuma sequência de 6 palavras igual às transcrições do Custki e da MSA. Pelas notas da parte 5, os 22 itens de "Plantar e pagar" da história voltam todos. **Não aprovada** |
 | Os prompts das 15 folhas de personagem do vídeo 01 | `roteiros/01-zero-vira-zumbi/imagens.md`, parte "Folhas dos personagens (o resto do vídeo)" | O `test_cerebro.py` passa. Ainda não geradas |
 | A base da história 21 ("Fui OBRIGADO a ser GUARDA-COSTAS da filha do PREFEITO por 7 dias 🕶️") | `roteiros/21-guarda-costas/historia.md` | **Não aprovada** |
-| A base da história 20 ("A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️") | `roteiros/20-menina-espia/historia.md` | Revisada em 04/12/2026: 4.494 palavras, gancho de 0:31, o `test_cerebro.py` passa e o `--comparar` não acha trechos iguais aos do Custki e da MSA [medido pelo ajudante que a escreveu]. **Não aprovada** |
+| A base da história 20 ("A menina que senta ATRÁS de mim é uma ESPIÃ 🕵️‍♀️") | `roteiros/20-menina-espia/historia.md` | **Aprovada** em 04/12/2026, com as respostas aplicadas (o vilão virou um aluno do 9º ano) |
 | As imagens do vídeo 01 que já existem (16, todas do ChatGPT) | `roteiros/01-zero-vira-zumbi/imagens/`: cenas 1A, 1B, 2, 3, 4B, 5 (com balões), 5-faixa (guardada), 6 a 13 e a folha da aluna | Conferidas: no estilo, sem texto [observado] |
 | O Kromo oficial: 4 vistas, 12 expressões e 10 poses, mais o Kromo zumbi (andando e 8 expressões) | `producao/avatar/oficial/` (17 arquivos) | Conferido [observado] |
 | O cérebro do canal: regras, 9 temas, modelos de prompt, biblioteca e o pacote do ChatGPT | `cerebro/` (mapa em `cerebro/LEIAME.md`) | O teste com uma ideia de terror e uma de curiosidade passou (6 de 6 prompts no padrão). Ainda é [proposta]: o usuário não aprovou (parte 9 do `DECISOES.md`) |
@@ -354,13 +359,9 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-1. **As perguntas 1, 2, 4 e 5 da história 20** (fim do `historia.md`).
-2. **Qual história vem antes da 21** (proposta minha: a 22).
-3. **O formato dos Shorts** (o usuário decidiu fazer Shorts em 04/12/2026).
-   Proposta: Shorts como trailer de cada vídeo longo, como os do Custki; o
-   primeiro é o "NÃO TIRE ZERO AQUI 😭" (já aprovado como título), com o
-   gancho do vídeo 01. Vertical 9:16, a mesma voz e a mesma legenda;
-   precisa de uma receita vertical da montagem, que só entra com a aprovação.
+1. **O Short trailer 01 e a receita vertical**: aprovados?
+2. **O Short normal 01**: a base e a narração (`roteiros/s01-diretora-apaixonada/`).
+3. **Qual história vem antes da 21** (proposta minha: a 22).
 
 ## 7. O que mudou no fim da sessão
 
@@ -381,3 +382,7 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
   2; o lote 3 (55 prompts) foi escrito; as decisões do usuário (rede,
   textura no próximo vídeo, história 20 aprovada, 21 reservada, Shorts,
   prioridade no vídeo 01, conferir toda imagem) foram registradas.
+- 04/12/2026: a história 20 recebeu as respostas do usuário; o Short
+  trailer 01 foi montado em pé e passou no padrão (o `montar_teste.py`
+  ganhou o formato vertical e o "foco" de cada plano); a história do Short
+  normal 01 foi registrada.

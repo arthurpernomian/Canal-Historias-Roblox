@@ -1,0 +1,648 @@
+{
+ "roteiro": "roteiros/01-zero-vira-zumbi/roteiro.md",
+ "trechos": [
+  {
+   "bloco": "0:00 · Gancho do futuro",
+   "linhas": 17
+  }
+ ],
+ "sobre": "Short 01, trailer do vídeo 01 (\"NÃO TIRE ZERO AQUI 😭\", título aprovado pelo usuário): o gancho do vídeo modelo aprovado (as 17 linhas de 0:00 a 0:44), em pé, com a receita dos Shorts. Termina no \"eu preciso voltar pra segunda-feira\", que manda para o vídeo longo.",
+ "base": "cerebro/modelo/montagem-short.json",
+ "saida": "short-01-nao-tire-zero-aqui.mp4",
+ "folhas": [
+  "roteiros/01-zero-vira-zumbi/imagens"
+ ],
+ "narracao": {
+  "audio": [
+   "../../testes/2026-12-03-narrador-expressivo/t3-v2-contador/narracao-bruta.mp3"
+  ],
+  "alinhamento": [
+   "../../testes/2026-12-03-narrador-expressivo/t3-v2-contador/alinhamento.json"
+  ],
+  "silenciar": [
+   {
+    "gravacao": 1,
+    "de": 3.905,
+    "ate": 4.2,
+    "o_que": "antes de \"e LOUCO\": um respiro forte e um \"hum-ãh\" grave (uns 125 Hz; a voz fica em uns 171), que não estão no texto; o usuário ouviu e pediu para tirar (03/12/2026)"
+   },
+   {
+    "gravacao": 1,
+    "de": 5.552,
+    "ate": 5.835,
+    "o_que": "antes de \"E naquela\": um \"hum-é\" (de 110 a 190 Hz), que não está no texto"
+   },
+   {
+    "gravacao": 1,
+    "de": 22.305,
+    "ate": 22.583,
+    "o_que": "antes de \"bem devagar\": um \"hum\" grave (uns 110 Hz), que não está no texto"
+   }
+  ],
+  "voz": "Kromo - narrador (voz 3), versão E da voz tratada (escolha do usuário em 03/12/2026): o gancho é a take C do teste do narrador expressivo; as 4 linhas seguintes são uma gravação nova, com os mesmos ajustes (eleven_multilingual_v2, estilo 0,45, semente 11) e o fim do gancho como texto de antes; tratamento sem compressor, na velocidade em que a voz veio",
+  "pausas": {
+   "3": 0.45,
+   "11": 0.3,
+   "14": 0.3,
+   "15": 0.5,
+   "16": 0.45,
+   "17": 0.35
+  }
+ },
+ "legenda": {
+  "chaves": [
+   "ZERO",
+   "ZUMBI",
+   "FALSO",
+   "FESTA",
+   "DEZ",
+   "NOVE",
+   "FUI EU",
+   "OITO"
+  ]
+ },
+ "megafone": [
+  6,
+  7,
+  10,
+  13,
+  16
+ ],
+ "musicas": {
+  "tensa": {
+   "arquivo": "../../testes/2026-12-03-movimento/musica-tensa.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Snow%20Queen.mp3",
+   "credito": "\"The Snow Queen\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)",
+   "comeco": 0,
+   "tique_taque": true
+  },
+  "cidade": {
+   "arquivo": "../../testes/2026-12-03-movimento/musica-cidade.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+   "credito": "\"Monkeys Spinning Monkeys\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)",
+   "comeco": 0
+  }
+ },
+ "planos": [
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-1a.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "camadas": [
+    {
+     "tipo": "nota",
+     "x": 0.634,
+     "y": 0.526,
+     "tamanho": 0.23,
+     "grossura": 0.1,
+     "duracao": 0.35,
+     "angulo": -6,
+     "quando": "quem"
+    }
+   ],
+   "foco": 0.6
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-1b.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "aluna-gritando",
+     "x": 0.5,
+     "base": 0.672,
+     "altura": 0.2,
+     "sombra": true,
+     "chaves": [
+      {
+       "t": 0,
+       "altura": 0.2,
+       "base": 0.672
+      },
+      {
+       "t": 1.0,
+       "altura": 1.1,
+       "base": 1.446,
+       "curva": "Ease In"
+      }
+     ],
+     "balanca": {
+      "graus": 5,
+      "periodo": 0.3
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "em": 0,
+       "duracao": 1.0,
+       "forca": 0.008
+      }
+     ],
+     "trocas": [
+      {
+       "em": 0.22,
+       "peca": "aluna-virando-zumbi",
+       "funde": 0.15
+      },
+      {
+       "em": 0.5,
+       "peca": "aluna-zumbi",
+       "funde": 0.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-4b.png",
+   "saturacao": 1.3,
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "aluna-zumbi-andando",
+     "x": 0.12,
+     "base": 0.9,
+     "altura": 0.56,
+     "sombra": true,
+     "balanca": {
+      "graus": 2.5,
+      "periodo": 1.4
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "em": 0,
+       "ate": 0.38,
+       "duracao": 1.8,
+       "curva": "linear",
+       "passos": 1.5
+      }
+     ]
+    }
+   ],
+   "foco": 0.22
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+   "saturacao": 1.24,
+   "centro": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+   "saturacao": 1.24,
+   "desfoque": 14,
+   "escurecer": 0.15,
+   "centro": [
+    0.5,
+    0.45
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-envergonhado",
+     "x": 0.5,
+     "base": 1.06,
+     "altura": 0.95,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.3
+     },
+     "respira": true,
+     "fala": true
+    }
+   ]
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+   "saturacao": 1.15,
+   "centro": [
+    0.5,
+    0.42
+   ],
+   "camadas": [
+    {
+     "tipo": "tela",
+     "gabarito": true,
+     "caixa": [
+      0.361,
+      0.082,
+      0.901,
+      0.59
+     ],
+     "centro": [
+      0.65,
+      0.33
+     ],
+     "mascara_escura": true,
+     "limiar": 65
+    },
+    {
+     "tipo": "carimbo",
+     "texto": "FALSO",
+     "x": 0.65,
+     "y": 0.35,
+     "tamanho": 0.12,
+     "angulo": 14,
+     "quando": "falso"
+    }
+   ],
+   "divide": {
+    "em": "“Alguém",
+    "o_que": "antes da fala, a diretora com o megafone mais de perto, com o telão ainda apagado; a fala, no plano aberto, com o gabarito no telão e o carimbo",
+    "antes": {
+     "zoom": [
+      1.5,
+      1.55
+     ],
+     "centro": [
+      0.34,
+      0.42
+     ],
+     "camadas": []
+    }
+   },
+   "foco": 0.28
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "camadas": [
+    {
+     "tipo": "titulo",
+     "texto": "FESTA DE",
+     "y": 0.43,
+     "tamanho": 0.06
+    },
+    {
+     "tipo": "titulo",
+     "texto": "SÁBADO",
+     "y": 0.6,
+     "tamanho": 0.08
+    },
+    {
+     "tipo": "xis",
+     "x": 0.5,
+     "y": 0.52,
+     "tamanho": 0.62,
+     "quando": "não tem"
+    }
+   ],
+   "divide": {
+    "em": "ou não tem",
+    "o_que": "a ameaça da diretora com a reação do Kromo zumbi (surpreso), na frente dela desfocada; a festa cancelada, no plano aberto, com o X",
+    "antes": {
+     "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+     "saturacao": 1.15,
+     "desfoque": 14,
+     "escurecer": 0.15,
+     "centro": [
+      0.42,
+      0.42
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-surpreso",
+       "x": 0.64,
+       "base": 1.06,
+       "altura": 0.95,
+       "entra": {
+        "de": "baixo",
+        "duracao": 0.3
+       },
+       "respira": true
+      }
+     ],
+     "foco": 0.62
+    }
+   }
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "saturacao": 1.08,
+   "centro": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-07.png",
+   "zoom": [
+    1.35,
+    1.4
+   ],
+   "centro": [
+    0.505,
+    0.4
+   ],
+   "camadas": [
+    {
+     "tipo": "relogio",
+     "cx": 0.5048,
+     "cy": 0.1817,
+     "raio": 0.083,
+     "hora": 9,
+     "minuto": 0,
+     "ate": [
+      10,
+      15
+     ],
+     "duracao": 0.45,
+     "fundo": [
+      244,
+      232,
+      233
+     ],
+     "tinta": [
+      24,
+      23,
+      23
+     ],
+     "quando": "recreio"
+    }
+   ]
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+   "saturacao": 1.15,
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "centro": [
+    0.6,
+    0.36
+   ],
+   "camadas": [
+    {
+     "tipo": "tela",
+     "numero": "10",
+     "caixa": [
+      0.361,
+      0.082,
+      0.901,
+      0.59
+     ],
+     "centro": [
+      0.65,
+      0.33
+     ],
+     "mascara_escura": true,
+     "limiar": 65,
+     "pulo": true
+    }
+   ],
+   "foco": 0.655
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-08.png",
+   "centro": [
+    0.5,
+    0.45
+   ],
+   "divide": {
+    "em": "a única",
+    "o_que": "a Duda de perto; depois, o plano aberto com os zumbis em volta (\"a única que ainda era gente\")",
+    "antes": {
+     "zoom": [
+      1.6,
+      1.65
+     ],
+     "centro": [
+      0.69,
+      0.4
+     ]
+    }
+   },
+   "foco": 0.64
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-09.png",
+   "efeito": "lembranca",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "divide": {
+    "em": "com muita",
+    "o_que": "a aula no plano aberto; a piada (\"pouco resultado\") no Kromo babando, de perto",
+    "depois": {
+     "zoom": [
+      1.65,
+      1.72
+     ],
+     "centro": [
+      0.33,
+      0.47
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+   "saturacao": 1.15,
+   "zoom": [
+    1.12,
+    1.15
+   ],
+   "centro": [
+    0.6,
+    0.36
+   ],
+   "camadas": [
+    {
+     "tipo": "tela",
+     "numero": "9",
+     "caixa": [
+      0.361,
+      0.082,
+      0.901,
+      0.59
+     ],
+     "centro": [
+      0.65,
+      0.33
+     ],
+     "mascara_escura": true,
+     "limiar": 65,
+     "pulo": true
+    }
+   ],
+   "foco": 0.655
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "saturacao": 1.08,
+   "desfoque": 18,
+   "escurecer": 0.35,
+   "zoom": [
+    1.0,
+    1.25
+   ],
+   "centro": [
+    0.5,
+    0.4
+   ],
+   "curva_zoom": "Ease In",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-pensativo",
+     "x": 0.5,
+     "base": 1.08,
+     "altura": 0.95,
+     "respira": true,
+     "fala": {
+      "forca": 0.015
+     }
+    }
+   ],
+   "divide": {
+    "em": "aquele gabarito",
+    "o_que": "\"ela não fazia ideia\": a Duda sorrindo, de perto, na lembrança da aula; depois, o Kromo zumbi com a câmera entrando",
+    "antes": {
+     "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-09.png",
+     "efeito": "lembranca",
+     "saturacao": 1.0,
+     "desfoque": 0,
+     "escurecer": 0,
+     "zoom": [
+      1.8,
+      1.86
+     ],
+     "centro": [
+      0.7,
+      0.38
+     ],
+     "curva_zoom": null,
+     "camadas": []
+    }
+   }
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "saturacao": 1.08,
+   "desfoque": 18,
+   "escurecer": 0.45,
+   "zoom": [
+    1.12,
+    1.16
+   ],
+   "centro": [
+    0.5,
+    0.42
+   ],
+   "tremor": 0.25,
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-assustado",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 1.12,
+     "acoes": [
+      {
+       "tipo": "susto",
+       "em": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+   "saturacao": 1.15,
+   "zoom": [
+    1.25,
+    1.28
+   ],
+   "centro": [
+    0.6,
+    0.36
+   ],
+   "camadas": [
+    {
+     "tipo": "tela",
+     "numero": "8",
+     "caixa": [
+      0.361,
+      0.082,
+      0.901,
+      0.59
+     ],
+     "centro": [
+      0.65,
+      0.33
+     ],
+     "mascara_escura": true,
+     "limiar": 65,
+     "pulo": true
+    }
+   ],
+   "foco": 0.655
+  },
+  {
+   "fundo": "../../../roteiros/01-zero-vira-zumbi/imagens/cena-10.png",
+   "rebobinar": {
+    "duracao": 1.0,
+    "de": 6.0
+   },
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "camadas": [
+    {
+     "tipo": "titulo",
+     "texto": "SEGUNDA-FEIRA",
+     "y": 0.13,
+     "tamanho": 0.043,
+     "quando": "segunda-feira",
+     "atraso": 0.7
+    }
+   ],
+   "divide": {
+    "em": "eu preciso",
+    "o_que": "o rebobinar e a rua no plano aberto; depois, a escola de perto, com o título SEGUNDA-FEIRA",
+    "antes": {
+     "camadas": []
+    },
+    "depois": {
+     "zoom": [
+      1.5,
+      1.55
+     ],
+     "centro": [
+      0.5,
+      0.42
+     ],
+     "camadas": [
+      {
+       "tipo": "titulo",
+       "texto": "SEGUNDA-FEIRA",
+       "y": 0.16,
+       "tamanho": 0.032,
+       "quando": "segunda-feira",
+       "atraso": 0.7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

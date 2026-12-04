@@ -239,7 +239,7 @@ usuário]:
 
 - **21.** "Fui OBRIGADO a ser GUARDA-COSTAS da filha do PREFEITO por 7 dias
   🕶️": `roteiros/21-guarda-costas/historia.md` (03/12/2026).
-- **20.** "A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️":
+- **20.** "A menina que senta ATRÁS de mim é uma ESPIÃ 🕵️‍♀️":
   `roteiros/20-menina-espia/historia.md` (04/12/2026).
 
 A narração de cada uma só começa depois que o usuário aprovar a base.
@@ -611,17 +611,44 @@ Detalhes em `producao/som.md`.
   grade se dividem em 4 peças cada com o `ferramentas/avatar_pecas.py`, que
   ganhou os nomes delas. Nenhuma voltou para refazer.
 
+- **Quarta mensagem (04/12/2026)** [usuário]:
+  - **História 20, as respostas:** "O mistério é resolvido no fim" (quem é o
+    Locutor só se sabe no fim); "O vilão é um aluno" (o Edinho do Som virou
+    um aluno do 9º ano, o DJ do grêmio [minha escolha]); "Mantenha o duto"
+    (7 cenários); "Atrás vai em letras maiúscula" ("A menina que senta ATRÁS
+    de mim é uma ESPIÃ 🕵️‍♀️"). O disfarce fica na 20, porque a 21 está
+    reservada. Tudo aplicado em `roteiros/20-menina-espia/historia.md`.
+  - **Shorts, dois tipos:** "Crie shorts como trailer. Também crie shorts
+    normais. Histórias em 1 minuto de vídeo". O trailer sai do gancho de um
+    vídeo longo; o normal é uma história inteira em uns 60 s, com o Kromo
+    narrando.
+  - **O primeiro Short trailer** ficou pronto: "NÃO TIRE ZERO AQUI 😭", com
+    50 s e o gancho do vídeo 01, em pé (`producao/shorts/01-nao-tire-zero-aqui/`).
+    Passou no `conferir_padrao.py` [medido]. A receita vertical
+    (`cerebro/modelo/montagem-short.json`) é [proposta], esperando a
+    aprovação junto com o vídeo. Nela, o pan anda 0,0019 e não 0,006, porque o
+    recorte em pé é 3,2 vezes mais estreito; assim o pan continua em 0,6% da
+    largura da tela por segundo [medido: com 0,006 deu 1,9%, fora do alvo].
+  - **O primeiro Short normal:** "O dia em que a diretora se apaixonou por
+    mim". O Kromo compra uma poção do amor de um mercador suspeito da cidade
+    para dar à crush. O amigo põe a poção na garrafa errada, a da diretora.
+    A poção dura 12 h, e a diretora caça o Kromo pela escola. Quando ela o
+    encurrala e vai beijá-lo, o efeito acaba. No fim, ele comenta que ela
+    nunca mais foi a mesma com ele e sempre acha um motivo para chamá-lo à
+    sala dela: será que o efeito continua? A base e a narração passam pela
+    aprovação.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
-| História 20 aprovada: responder as perguntas 1, 2, 4 e 5 do fim de `roteiros/20-menina-espia/historia.md`. História 21 reservada; o usuário quer outra história antes (qual?) | usuário | `ideias/banco-de-ideias.md` |
+| História 21 reservada; o usuário quer outra história antes (qual? proposta: a 22). A 20 está aprovada e respondida; a narração dela passa pela aprovação | usuário | `ideias/banco-de-ideias.md` |
 | Gerar as 15 folhas de personagem do vídeo 01 (a aparência foi aprovada em 04/12/2026) e as imagens do resto do vídeo | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? Em 04/12/2026: "Ainda não aprovei" | usuário | `cerebro/testes/rodada-2-resposta.md` |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
-| O formato dos Shorts (o usuário decidiu fazer Shorts em 04/12/2026) | usuário | `referencias/analise-canais.md` |
+| Aprovar o Short trailer 01 ("NÃO TIRE ZERO AQUI 😭") e a receita vertical (`cerebro/modelo/montagem-short.json`); aprovar a base e a narração do Short normal 01 (a diretora apaixonada) | usuário | `producao/shorts/` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
@@ -802,3 +829,8 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   Shorts; terminar o vídeo 01 é a prioridade; regra nova: conferir toda
   imagem com a identidade visual e devolver as erradas [usuário]. As 38
   imagens dos lotes 1 e 2 passaram na conferência [observado].
+- 04/12/2026: história 20 respondida (vilão aluno, mistério resolvido no
+  fim, duto fica, ATRÁS em maiúsculas); Shorts como trailer e Shorts
+  normais de 1 minuto; a história do primeiro Short normal (a diretora
+  apaixonada) [usuário]. Short trailer 01 montado e conferido; receita
+  vertical [proposta].

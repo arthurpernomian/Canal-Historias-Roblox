@@ -1,7 +1,9 @@
-# Roteiro 20: "A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️"
+# Roteiro 20: "A menina que senta ATRÁS de mim é uma ESPIÃ 🕵️‍♀️"
 
-Situação em 04/12/2026: **proposta, esperando a aprovação do usuário;** a
-narração (`roteiro.md`) só começa depois. A premissa, a pergunta e o Short
+Situação em 04/12/2026: **base aprovada pelo usuário, com as respostas da
+parte "Para o usuário decidir" já aplicadas** (o vilão virou um aluno, o
+mistério se resolve no fim, o duto fica, "ATRÁS" em maiúsculas). Próximo
+passo: a narração (`roteiro.md`), que também passa pela aprovação. A premissa, a pergunta e o Short
 vêm da ideia 20 [aprovado]; o resto é proposta minha, pelo cérebro do canal
 e pelo esqueleto do C do Custki.
 
@@ -10,10 +12,10 @@ Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
 
 ## Para aprovar
 
-- **Título:** "A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️ | Animação de Roblox"
+- **Título:** "A menina que senta ATRÁS de mim é uma ESPIÃ 🕵️‍♀️ | Animação de Roblox"
 - **Premissa:** a menina que senta atrás do Kromo é uma espiã de verdade e precisa da ajuda dele numa missão dentro da escola [aprovado]. O problema: ele é a maior boca da escola.
 - **Pergunta:** a da ideia, "qual é a missão, e quem é o alvo?" [aprovado]; e a que segura até o fim: quem é o Locutor, e o Kromo guarda o segredo?
-- **Personagens:** o Kromo; a Clara, a espiã; o Téo, o amigo do cronômetro; a Dona Lurdinha, a bibliotecária do "shhh"; o Edinho do Som; o Moleza, o mascote.
+- **Personagens:** o Kromo; a Clara, a espiã; o Téo, o amigo do cronômetro; a Dona Lurdinha, a bibliotecária do "shhh"; o Edinho do Som, do 9º ano; o Moleza, o mascote.
 - **O que acontece:**
   1. Há um mês, uma voz misteriosa narra os micos do recreio pelo alto-falante.
   2. O Kromo descobre que a Clara é espiã, e ela recruta ele para achar o Locutor, com uma condição: ficar calado.
@@ -91,13 +93,15 @@ o lápis e a crush, leve e sem beijo.
 - **Téo, o melhor amigo.** Cronometra tudo; o recorde do Kromo no Desafio do
   Silêncio é de dois segundos. Magoado com o Kromo, continua cronometrando, e
   isso vira prova.
-- **Dona Lurdinha, a mentora.** A bibliotecária do "shhh". Há vinte anos, é a
+- **Dona Lurdinha, a mentora.** A bibliotecária do "shhh". Há dois anos, é a
   única ouvinte da Rádio Recreio, num radinho trancado na gaveta.
-- **Edinho do Som, o vilão.** O único careca da escola, com uma pinta de
-  feijão na nuca, e vinte anos de Rádio Recreio sem ouvintes. É o Locutor:
+- **Edinho do Som, o vilão** [usuário: "O vilão é um aluno"]. Do 9º ano, o
+  DJ do grêmio, o único aluno que pode mexer na mesa de som. O único de
+  cabeça raspada da escola, com um raio desenhado na nuca, e dois anos de
+  Rádio Recreio (a rádio do grêmio) sem ouvintes. É o Locutor:
   dentro do Moleza, com um microfone e um pato que muda a voz, deixando na
   mesa de som um Edinho de papelão. Tem ciúme do Kromo, que a escola parava
-  para ouvir. Vilão leve, que se arrepende.
+  para ouvir. Vilão leve, que se arrepende; por ser aluno, a escola dá a ele uma segunda chance no fim.
 - **Moleza, o mascote.** Bicho-preguiça gigante, com um sininho ("tlim").
   Quem paga mico vai abraçar o Moleza.
 
@@ -146,7 +150,7 @@ do Kromo; "fui eu". A contagem para no "sete" e volta em 16:40.
 Uma piada a cada 8 s: o recreio narrado ao vivo ("E o Juninho tropeça no
 cadarço! Que fase, minha gente!"); todo mundo anda olhando pro chão, para não
 virar notícia; o futebol em silêncio (teve gol, e nem o goleiro soube); a
-fila para abraçar o Moleza; o Edinho, o único careca da escola, vinte anos de
+fila para abraçar o Moleza; o Edinho, do 9º ano, o único de cabeça raspada da escola, dois anos de
 rádio e zero ouvintes, parado na mesa de som, sem piscar; o "shhh" da Dona
 Lurdinha; a gincana montada no pátio. Embaixo de toda fala da voz, um "tlim"
 baixinho.
@@ -188,7 +192,7 @@ maior erro da minha vida."
    recebendo ordens!" "Shhh."
 4. **Tocaia no pátio:** na lixeira verde, "o Edinho não pisca há vinte e três
    minutos". O Moleza abraça a lixeira, e pela costura aparece uma nuca
-   careca, de pinta de feijão. "O Moleza é careca por dentro?" A voz narra a
+   raspada, com um raio desenhado. "O Moleza tem corte na régua?" A voz narra a
    lixeira, e a Clara anota: a voz falou com o Kromo do lado dela.
 5. **O armário:** escondidos, ele percebe que gosta dela. "Pela primeira vez
    na vida, eu fiquei sem assunto." A porta abre, e os dois caem na frente da
@@ -234,13 +238,13 @@ de castigo para a biblioteca e, de tanto gritar, fica sem voz.
 ### 18:00–19:30 · Mentor com segredo
 
 Sexta. A Dona Lurdinha fala uma frase inteira e mostra o radinho: "Rádio
-Recreio. Vinte anos ouvindo. Acho que eu sou a única. E faz um mês que ela
+Recreio. Dois anos ouvindo. Acho que eu sou a única. E faz um mês que ela
 parou." Diz o tema. "Um minuto. Escuta." O relógio, um pombo, a gincana. E,
 pela janela: "tlim".
 
 ### 19:30–20:25 · A prova
 
-O "tlim" é o sininho do Moleza; a nuca careca; ninguém fica vinte e três
+O "tlim" é o sininho do Moleza; a nuca raspada com o raio; ninguém fica vinte e três
 minutos sem piscar, "a não ser que seja de papelão". O Téo, na janela: "Ainda
 tô bravo. Mas eu cronometrei: em toda voz, o Moleza estava no pátio." O Kromo
 bate o código da coruja no vidro e mostra um plano escrito; a Clara responde.
@@ -253,9 +257,9 @@ A Dona Lurdinha aponta para o duto.
 - O Moleza foge, "o bicho-preguiça mais rápido do mundo", pelo saco, pelo
   escorregador de sabão e pela piscina de bolinhas, até a Clara frear nele de
   tênis de rodinha: "a parede mais fofa da escola". A cabeça da fantasia fica
-  no fundo, e das bolinhas sai uma careca de pinta de feijão. "Em minha
+  no fundo, e das bolinhas sai uma cabeça raspada com um raio na nuca. "Em minha
   defesa, o Edinho de verdade também não se mexia muito."
-- O Edinho: "Vinte anos de rádio, e ninguém ouvia. Aí esse menino narrava o
+- O Edinho: "Dois anos de rádio, e ninguém ouvia. Aí esse menino narrava o
   recreio, e a escola parava pra ouvir ELE." E tenta: "A espiã é a..."
 - A voz do Kromo volta, e a primeira coisa que sai é: "Shhh." Quatrocentas
   pessoas: "SHHHHH!" A Dona Lurdinha: "Edinho. Eu ouvi todos os seus
@@ -298,7 +302,7 @@ O esqueleto pede pelo menos 10 [do C]; aqui são 11 (tempos aproximados).
 | O "tlim" (0:15) | O minuto de escuta (19:10); o Moleza congela (20:35) |
 | A pasta "alvo" (0:20) | A virada (12:55); a última página (23:15) |
 | O Moleza, que só abraça (1:15) | O erro (6:35); a nuca (9:40); a perseguição (21:10) |
-| O Edinho careca, que não pisca (1:25) | A nuca (9:40); o papelão (20:30); a careca nas bolinhas (21:30) |
+| O Edinho de cabeça raspada, que não pisca (1:25) | A nuca com o raio (9:40); o papelão (20:30); a cabeça raspada nas bolinhas (21:30) |
 | A rádio sem ouvintes (1:25) | O radinho (18:10); o motivo (22:00); o epílogo |
 | O "shhh" (1:35) | O duto (15:10); quatrocentos "shhh" (22:10); o epílogo |
 | O recorde de segredo e os dois segundos (2:05) | "Quatro horas" (6:50); "um minuto e doze" (22:50); o epílogo |
@@ -355,7 +359,7 @@ O "tlim" fica baixinho: quem prestar atenção resolve antes do Kromo.
 |---|---|---|
 | Regra do mundo | Proibido cobrir o rosto | Uma voz narra os micos do recreio |
 | O segredo que se vê | O rosto sob a peruca | Quem está dentro do mascote |
-| O vilão | Uma colega rival | O homem do som, com ciúme |
+| O vilão | Uma colega rival | O DJ do grêmio, do 9º ano, com ciúme da audiência (não da menina) |
 | A prova | Um vídeo no telão | Um sininho no silêncio |
 | O mentor | O relojoeiro, ladrão antigo | A bibliotecária, única ouvinte da rádio |
 | O fim | A menina tira a peruca porque quer | O menino que conta tudo fica calado porque quer |
@@ -412,14 +416,14 @@ bege-rosado ao marrom-escuro (ninguém com pele amarela)".
   verde-musgo, blusa branca e saia marrom; sapatos pretos". Poses: dedo nos
   lábios, lendo, abrindo a gaveta, apontando. Expressões: séria, desconfiada,
   surpresa, emocionada.
-- **Edinho do Som:** "homem de uns 45 anos, com cabeça e corpo de blocos e
-  rosto 2D simples de desenho, no visual do Roblox; careca, com bigode
-  castanho cheio e uma pinta marrom em forma de feijão na nuca; pele
-  marrom-clara, sorriso largo; camisa de flores laranja e bermuda jeans; tênis
-  vermelhos; fones grandes no pescoço". Poses: parado (serve para o papelão),
+- **Edinho do Som:** "menino de uns 14 anos, mais alto que os outros alunos,
+  com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do
+  Roblox; cabeça raspada, com um raio desenhado na nuca; pele marrom-clara,
+  sorriso largo; camisa de flores laranja e bermuda jeans; tênis vermelhos;
+  fones grandes no pescoço; crachá do grêmio sem texto". Poses: parado (serve para o papelão),
   de costas, na fantasia sem a cabeça, acenando. Expressões: sorriso de
   locutor, sem graça, envergonhado, chorando.
-- **Moleza:** "fantasia de mascote de bicho-preguiça, do tamanho de um adulto,
+- **Moleza:** "fantasia de mascote de bicho-preguiça, um pouco maior que um aluno do 9º ano,
   com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do
   Roblox; pelo marrom-acinzentado, mancha clara em volta dos olhos sonolentos,
   sorriso calmo; barriga cor de areia; braços compridos com garras de pano
@@ -440,16 +444,17 @@ Fofo, o radinho.
 alvo de uns 8 (`DECISOES.md`, parte 9). Se o B' ficar repetitivo, entram mais
 ângulos.
 
-## Para o usuário decidir
+## Respostas do usuário (04/12/2026)
 
-1. A pergunta aprovada se responde no meio; a que segura até o fim é "quem é
-   o Locutor?". Pode ser?
-2. O vilão é um adulto que ri dos micos das crianças; a história mostra que é
-   errado, e ele se arrepende. Ou prefere um aluno?
-3. O vídeo 21 também tem um disfarce com gente dentro: se os dois forem
-   aprovados, qual muda?
-4. Seis cenários; o duto pode sair.
-5. "ATRÁS" em maiúsculas no título?
+1. A pergunta que segura até o fim, "quem é o Locutor?", se resolve no fim:
+   "O mistério é resolvido no fim" [usuário].
+2. O vilão é um aluno: "O vilão é um aluno" [usuário]. O Edinho virou um
+   aluno do 9º ano, o DJ do grêmio [minha escolha, para a história mudar o
+   mínimo].
+3. O disfarce fica nesta história, porque a 21 foi reservada [usuário].
+4. "Mantenha o duto" [usuário]: os 7 cenários ficam.
+5. "Atrás vai em letras maiúscula" [usuário]: "A menina que senta ATRÁS de
+   mim é uma ESPIÃ 🕵️‍♀️".
 
 ## Amostra do tom: o gancho (0:00–0:31)
 

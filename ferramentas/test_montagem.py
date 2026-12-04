@@ -165,3 +165,13 @@ def test_juntar_com_base_o_video_vale_por_cima_da_receita():
     assert m['final'] == 1.5 and m['planos'] == [{'fundo': 'a.png'}] and m['sobre'] == 'o vídeo'
     assert 'base' not in m
     assert base['camera'] == {'soco': 0.025, 'profundidade': 1.5}     # a base não muda
+
+
+def test_janela_vertical_dos_shorts():
+    # Shorts: o recorte tem a proporção 9:16, a altura toda (dividida pelo zoom) e fica dentro da imagem
+    x0, y0, x1, y1 = janela_do_zoom(2304, 1296, 1.0, 0.5, 0.5, 9 / 16)
+    assert abs((x1 - x0) / (y1 - y0) - 9 / 16) < 1e-9 and y1 - y0 == 1296
+    assert abs((x0 + x1) / 2 - 1152) < 1e-9
+    x0, _, x1, _ = janela_do_zoom(2304, 1296, 1.0, 0.98, 0.5, 9 / 16)
+    assert x1 == 2304 and x0 > 0
+    assert janela_do_zoom(2304, 1296, 1.2, 0.3, 0.5) == janela_do_zoom(2304, 1296, 1.2, 0.3, 0.5, None)

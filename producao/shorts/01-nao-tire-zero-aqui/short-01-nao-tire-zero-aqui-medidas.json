@@ -1,0 +1,13 @@
+{
+  "video": "short-01-nao-tire-zero-aqui.mp4",
+  "duracao_s": 50.31,
+  "cortes": 23,
+  "cortes_por_minuto": 27.4,
+  "plano_mediano_s": 2.3,
+  "plano_mais_curto_s": 0.9,
+  "plano_mais_longo_s": 3.83,
+  "palavras_por_minuto": 165,
+  "ritmo_da_voz": 1.0,
+  "musica_abaixo_da_voz_db": 16.3,
+  "lufs": -14.0
+}

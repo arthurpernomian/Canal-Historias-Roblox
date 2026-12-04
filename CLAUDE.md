@@ -48,10 +48,10 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Começar pelas histórias soltas (só o Kromo se repete); séries depois.
   Escolha do usuário.
 - Ideias preferidas, nesta ordem: 01, 20, 21, 22, 18, 23
-  (`ideias/banco-de-ideias.md`). Escolha do usuário. Base da 20 aprovada; a
-  21 está reservada (o usuário quer outra história antes) (04/12/2026).
-- **Prioridade: terminar o vídeo 01.** Também: começar a fazer Shorts (o
-  formato ainda é proposta). Pedidos do usuário (04/12/2026).
+  (`ideias/banco-de-ideias.md`). Escolha do usuário. Base da 20 aprovada (vilão
+  aluno, "ATRÁS" no título); a 21 está reservada (outra história antes) (04/12/2026).
+- **Prioridade: terminar o vídeo 01.** Também: Shorts trailer (gancho de um vídeo
+  longo) e normais (história em 1 min), em `producao/shorts/`. Pedidos do usuário.
 - Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
   `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.
   Pedido do usuário: qualquer tema, até terror ou curiosidade, no mesmo estilo.
@@ -193,6 +193,7 @@ própria. Para a sessão seguinte começar com tudo:
   `roteiros/01-zero-vira-zumbi/narracao/`); as 38 imagens dos lotes 1 e 2
   chegaram e passaram na conferência. Próximo: o lote 3 de prompts (cenas e
   inserções da parte 1) e montar o vídeo em blocos.
-- Esperando o usuário: as perguntas 1, 2, 4 e 5 da história 20; qual
-  história vem antes da 21; o formato dos Shorts (proposta).
+- Esperando o usuário: aprovar o Short trailer 01 e a receita vertical;
+  aprovar a base e a narração do Short normal 01 (a diretora apaixonada);
+  qual história vem antes da 21.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.
