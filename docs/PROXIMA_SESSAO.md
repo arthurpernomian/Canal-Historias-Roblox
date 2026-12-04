@@ -105,15 +105,17 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
     `ferramentas/cenas_para_montagem.py producao/video-01/video.json` →
     `montar_teste.py` em cada `producao/video-01/blocos/NN/` (com
     `--pecas PASTA_DAS_PEÇAS`, cortadas pelo `avatar_pecas.py`) → emendar o
-    `primeiro-minuto.mp4` + os 20 blocos com `ffmpeg -f concat` (vídeo copiado,
-    áudio AAC 192k) em `producao/video-01/video-01.mp4` (fora do git; também
-    `video-01-720p.mp4`, mais leve). Medidas: de 23 a 31 cortes por minuto
-    por bloco (16 e 17 ficaram em 23), LUFS −14. As músicas ficam em
-    `producao/video-01/musicas/` (fora do git; baixar de novo pelo
-    `video.json`). **35 imagens ainda são substitutas:** o lote 4
-    (`roteiros/01-zero-vira-zumbi/lote-4-imagens.md`) foi mandado ao usuário.
-    Quando chegar: conferir, pôr os nomes novos das folhas no `FOLHAS` do
-    `avatar_pecas.py`, trocar as substitutas nas cenas e montar de novo.
+    `primeiro-minuto.mp4` + os 20 blocos com o `juntar_video.py` (vídeo copiado,
+    áudio AAC 192k, grava as medidas do vídeo inteiro) em `producao/video-01/video-01.mp4` (fora do git; também
+    `video-01-720p.mp4`, mais leve). Medidas (montagem com o lote 4): 26:54, 27,4 cortes por minuto
+    no vídeo inteiro (de 23 a 31,4 por bloco; 16 e 17 ficaram em 23), LUFS −14.
+    As músicas ficam em `producao/video-01/musicas/` (fora do git; baixar de
+    novo pelo `video.json`). O lote 4 (35 imagens) chegou, foi conferido,
+    entrou no `FOLHAS` do `avatar_pecas.py` e nas cenas, e o vídeo foi montado
+    de novo e mandado. Ainda sem peça própria: o Kromo pequeno rindo, correndo
+    e envergonhado (linhas 341, 362, 363), a mosca (127), a bibliotecária (214)
+    e o joinha do outdoor às 24:29 (fica para a edição). Se o usuário quiser,
+    um lote 5 pequeno com essas.
 12. **[usuário]** O que ainda falta decidir: `DECISOES.md`, parte 9 (o nome do
     canal, "conteúdo para crianças", Shorts, a música e os efeitos, o tamanho
     do gancho, a textura, se as duas histórias do teste do cérebro entram no
@@ -389,6 +391,8 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
   ajudantes, o `cenas_para_montagem.py`, a linha comprida vira dois cortes
   sozinha, a música toca desde o começo de cada bloco) e mandado; lote 4 de
   imagens (35) mandado.
+- 04/12/2026: o lote 4 chegou (4 zips), foi conferido e entrou nas cenas dos
+  20 blocos; o vídeo 01 foi montado de novo (`juntar_video.py`, novo) e mandado.
 
 - 04/12/2026: o `CLAUDE.md` foi reescrito (menos de 200 linhas), este
   arquivo foi criado e o método B → C foi para `docs/metodo-b-para-c.md`.

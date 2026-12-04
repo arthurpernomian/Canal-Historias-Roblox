@@ -191,9 +191,8 @@ própria. Para a sessão seguinte começar com tudo:
 
 ## Onde paramos
 
-- Vídeo 01: montado inteiro (`producao/video-01/video-01.mp4`, 26:54; fora do
-  git), mandado ao usuário em 04/12/2026; 35 imagens ainda são substitutas.
-  Próximo: o usuário gera o lote 4 (`roteiros/01-zero-vira-zumbi/lote-4-imagens.md`);
-  conferir, trocar nas cenas (`producao/video-01/cenas/`) e montar de novo.
-- Esperando o usuário: a opinião sobre o vídeo 01; o lote 4; qual história vem
+- Vídeo 01: montado de novo com o lote 4 (`producao/video-01/video-01.mp4`,
+  26:54; fora do git; `juntar_video.py`) e mandado em 04/12/2026. Faltam
+  peças do Kromo pequeno (3), da mosca e da bibliotecária (lote 5, se quiser).
+- Esperando o usuário: a opinião sobre o vídeo 01; qual história vem
   antes da 21. Detalhes em `docs/PROXIMA_SESSAO.md` (leia e atualize).

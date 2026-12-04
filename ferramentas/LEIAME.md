@@ -462,6 +462,17 @@ O `video.json` diz o roteiro, as imagens, a narração, as músicas (o nome do
 O formato de uma cena está no começo do programa. Testes:
 `ferramentas/test_cenas_para_montagem.py`.
 
+Com os blocos montados, o `juntar_video.py` emenda a abertura (`"abertura"` no
+`video.json`) e os blocos num vídeo só (`"video"`), sem recodificar a imagem, e
+grava o `VIDEO-medidas.json` do vídeo inteiro (cortes somados, o resto em média
+pesada pela duração, volume medido de novo), que o `conferir_padrao.py` lê.
+
+```
+python3 -I ferramentas/juntar_video.py producao/video-01/video.json
+```
+
+Testes: `ferramentas/test_juntar_video.py`.
+
 ## 9. Audição de vozes
 
 O `audicao_vozes.py` monta um vídeo para comparar vozes: para cada voz, um

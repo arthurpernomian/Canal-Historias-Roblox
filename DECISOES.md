@@ -934,3 +934,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   imagens que faltam mandado; toda linha de 9 palavras ou mais vira dois
   cortes sozinha (para chegar aos 25 a 34 cortes por minuto do padrão)
   [minha escolha].
+- 04/12/2026: lote 4 recebido (35 imagens, todas passaram na conferência) e
+  posto nas cenas; vídeo 01 montado de novo (26:54, 27,4 cortes por minuto) e
+  mandado; faltam peças do Kromo pequeno (3), da mosca e da bibliotecária
+  [observado].
