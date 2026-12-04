@@ -883,3 +883,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 04/12/2026: lote 3 (55 imagens) aprovado na conferência; prompts do S02 e
   do S03; o corpo ampulheta da diretora não foi aplicado (motivo no texto);
   começa a desconstrução dos Shorts de referência [usuário].
+- 04/12/2026: primeiro C de Short (#53 do Custki, "A CORRIDA MAIS LENTA") em
+  `analises/03-custki-shorts/`; o `medir_movimento.py` ganhou o `--vertical`
+  [minha escolha]. Achado para o usuário decidir: os Shorts de história do
+  Custki têm uns 2 min, e os mais longos têm mais visualizações.

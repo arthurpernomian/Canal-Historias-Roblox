@@ -3,7 +3,9 @@
 # os personagens se mexendo). Para cada plano, diz se a câmera anda, quanto, e com qual das curvas
 # do Editor de Curvas o caminho dela mais se parece.
 #
-# Uso: python3 -I ferramentas/medir_movimento.py VIDEO PASTA_SAIDA [--inicio S] [--fim S]
+# Uso: python3 -I ferramentas/medir_movimento.py VIDEO PASTA_SAIDA [--inicio S] [--fim S] [--vertical]
+#      --vertical: para Shorts (9:16): mede em pé (270 x 480) e tira da conta a legenda do meio
+#      da tela (a dos Shorts do Custki fica entre 60% e 76% da altura)
 #      python3 -I ferramentas/medir_movimento.py --resumir PASTA   (refaz o resumo.txt a partir
 #      do quadros.csv que já está na PASTA, sem medir o vídeo de novo)
 # Saídas, na PASTA_SAIDA: quadros.csv (um quadro por linha), planos.csv (um plano por linha) e
@@ -372,7 +374,12 @@ def main():
     ap.add_argument('pasta')
     ap.add_argument('--inicio', type=float, default=0.0)
     ap.add_argument('--fim', type=float, default=None)
+    ap.add_argument('--vertical', action='store_true')
     a = ap.parse_args()
+    if a.vertical:
+        global LARG, ALT, FAIXA_LEGENDA
+        LARG, ALT = 270, 480
+        FAIXA_LEGENDA = (0.60, 0.76, 0.1, 0.9)
     fps, linhas = medir(a.video, a.inicio, a.fim)
     escrever(a.pasta, fps, linhas, resumir_planos(fps, linhas))
 
