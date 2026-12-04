@@ -1,6 +1,6 @@
 # Próxima sessão: o estado exato do trabalho
 
-Atualizado em 04/12/2026, no fim da sessão que trabalhou de 02 a 04/12/2026.
+Atualizado em 04/12/2026, na sessão que começou em 04/12/2026 (a anterior trabalhou de 02 a 04/12/2026).
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
@@ -27,32 +27,24 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    fazer as perguntas da parte 6 ("A confirmar"), registrar as respostas no
    `DECISOES.md` (e no `CLAUDE.md`, se mudar algo de lá) e esperar o ok do
    usuário antes de continuar.
-2. **[usuário] Ver o vídeo modelo montado de novo:**
-   `producao/testes/2026-12-03-primeiro-minuto/primeiro-minuto.mp4` (62,5 s).
-   O usuário aprovou o modelo e, na mesma mensagem, pediu mudanças; o vídeo
-   com elas ainda não foi visto: a legenda como a do Custki, a
-   profundidade, o Kromo entrando acenando no plano da cidade e a cena 13
-   refeita. O vídeo já foi mandado pelo chat em 03/12/2026. Se o usuário
-   pedir mudança na receita, ela muda em `cerebro/modelo/montagem-base.json`, só com
-   a aprovação do usuário; depois, monte de novo e confira (parte 4, "Scripts").
-3. **[usuário] Ler e aprovar (ou corrigir) a narração do vídeo 01:**
-   `roteiros/01-zero-vira-zumbi/roteiro.md`, 5 partes, 25:21 e 4.232
-   palavras. No fim de cada parte, "Notas da parte N" lista o que mudou em
-   relação à história aprovada. O que mais mexe na história:
-   - parte 1: o Kauã virou zumbi porque dormiu em cima da prova, e "quase
-     ninguém" tirava zero ("o último zumbi era o Kauã"); a padaria vem antes
-     do aviso da diretora; no gancho, a diretora fica sem nome, e "Socorro"
-     entra como piada no gatilho;
-   - parte 2: quem ri do aviso da Duda é a **professora**, e não um professor
-     (a imagem dela já existe);
-   - parte 4: o Kauã não aparece na assembleia, porque está preso na gráfica
-     desde quinta;
-   - parte 5: três frases que são do Custki foram trocadas: "Esperem!" virou
-     "parem a música!"; "Me conta nos comentários" virou "Escreve aqui
-     embaixo, nos comentários, que eu quero saber"; "E se inscreve" virou
-     "Agora se inscreve no canal: com certeza, separado.";
-   - o script avisa: o gancho tem 6,2 efeitos por minuto, e o plano pede de 2
-     a 6 (dá para tirar algum na edição final).
+2. **Feito em 04/12/2026:** o usuário aprovou o vídeo modelo montado de novo
+   e a narração inteira do vídeo 01 (com a professora na parte 2). A voz do
+   vídeo 01 é a voz 3 com o tratamento E (`DECISOES.md`, "Decisões de
+   04/12/2026").
+3. **[eu] Prompts do resto do vídeo 01, em lotes** (pedido do usuário em
+   04/12/2026). Lote 1: as folhas 1 a 15. Lote 2 (pronto em 04/12/2026): as
+   folhas 16 e 17 da Duda, as 4 poses e 4 expressões novas do Kromo zumbi e
+   os 16 cenários vazios da parte 1. Cópia para copiar e colar:
+   `roteiros/01-zero-vira-zumbi/para-gerar-lotes-1-e-2.md`. **Próximo:** o
+   lote 3 (as cenas completas e as inserções da parte 1: a tia e o primo, o
+   juiz, a cidade verde, a foto antiga, o meteoro, os outdoors, a roda de
+   alunos, o DJ no pátio, a Duda corrigindo a placa, o homem de terno
+   dourado, o Kauã, o caderno do plano, o armário 23 etc.), depois os
+   outros ângulos dos lugares que voltam muito e os lotes das partes 2 a 5
+   (o "Para a produção" de cada parte do `roteiro.md`). Os personagens novos
+   (mãe, bibliotecária, zumbizinha, vigia, DJ, policial, Vitório zumbi,
+   Rimaldo menino, Kauã gente, avó, pomba de gorro, caracol) entram nos
+   lotes das partes onde aparecem.
 4. **[usuário] Ler e aprovar (ou corrigir) as bases das histórias 21 e 20:**
    `roteiros/21-guarda-costas/historia.md` e
    `roteiros/20-menina-espia/historia.md`. A narração (`roteiro.md`) de cada
@@ -65,18 +57,12 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    por imagem, e o alvo é uns 8; e dois títulos da MSA e o formato de um
    Short do Custki lembram os nossos (parte "Diferente do Custki e da MSA",
    "Cuidados").
-5. **[usuário] Gerar no ChatGPT as 15 folhas de personagem do vídeo 01**:
-   `roteiros/01-zero-vira-zumbi/imagens.md`, parte "Folhas dos personagens (o
-   resto do vídeo)". Gerar na ordem da tabela, anexar a imagem que cada uma
-   pede e salvar com o nome da tabela (`imagens/folha-vitorio-poses.png`
-   etc.). O usuário pode gerar já: são os 5 personagens principais (Vitório,
-   Rimaldo, Duda, diretora Socorro e Kauã), que não dependem dos detalhes da
-   narração. Quando chegarem: conferir o estilo, salvar no repositório e
-   recortar com `ferramentas/cerebro_assets.py personagem`. Cada imagem deve
-   vir pelo botão de baixar do ChatGPT, e não por print da tela: em 03/12/2026,
-   uma imagem mandada por print chegou com metade do tamanho e sem o fundo
-   transparente.
-6. **[eu, depois da narração aprovada] Escrever as folhas que faltam.** O
+5. **[usuário] Gerar no ChatGPT os lotes 1 e 2**, na ordem, anexando a imagem
+   que cada um pede. Quando chegarem: conferir o estilo, salvar no
+   repositório e recortar com `ferramentas/cerebro_assets.py personagem`
+   (folhas) ou `cenario`. Cada imagem deve vir pelo botão de baixar do
+   ChatGPT, e não por print da tela.
+6. **[eu, em andamento: as da Duda e do Kromo zumbi estão no lote 2] Escrever as folhas que faltam.** O
    roteiro pede expressões que as folhas ainda não têm:
    - a Duda assustada, concentrada, pálida, pensativa, orgulhosa,
      desconfiada e feliz, sorrindo sem rir (as folhas 8 e 9 têm: séria, brava,
@@ -95,7 +81,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    do roteiro diz quantos ângulos e quais lugares). Nenhuma imagem leva
    texto: placas, telão e notas entram na edição. Antes de mostrar:
    `python3 -I -m pytest -q ferramentas/test_cerebro.py`.
-8. **[usuário] A voz do vídeo 01** (`DECISOES.md`, parte 9). Os 3 caminhos:
+8. **Decidido em 04/12/2026: a voz 3 lendo o texto.** Falta o ok do gasto (passo 10). Os 3 caminhos que havia:
    - a voz 3 lendo o texto: uns **10.600 créditos** (24.190 caracteres de
      narração × 0,44) [calculado em 04/12/2026];
    - a gravação do usuário passada para a voz 3 no Voice Changer: uns 11 créditos
@@ -383,44 +369,28 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-Perguntas para o usuário no começo da sessão. Registre as respostas no
-`DECISOES.md`.
+Perguntas para o usuário. Registre as respostas no `DECISOES.md`. Respondidas
+em 04/12/2026: o vídeo modelo, a narração, a professora, a voz do vídeo 01,
+o `DECISOES.md` e o método B → C fora do `CLAUDE.md`, o projeto do ChatGPT,
+a aparência dos personagens e as histórias do teste do cérebro (ainda não
+aprovadas).
 
-1. **Créditos da ElevenLabs:** desde 03/12/2026, a conta tem gravações com o
-   modelo "eleven_v4", sem nome de voz, que esta sessão nunca usou: 10.682
-   créditos só entre 19:32 e 22:00 (UTC) de 03/12. Na mesma conta, e na mesma
-   hora que algumas delas, aparece a voz "Canal Filosófico - voz do criador".
-   É o seu outro projeto usando a mesma conta? Se for, os 131 mil créditos do
-   mês são divididos entre os dois canais.
-2. **A rede do ambiente da nuvem** está sem restrição desde algum momento de
-   03 ou 04/12/2026; antes, liberava só 14 endereços. Foi você que mudou? Fica
+1. **Créditos da ElevenLabs:** em 03/12/2026, entre 16h32 e 19h (Brasília),
+   saíram 10.682 créditos em gravações com o modelo "eleven_v4", sem nome de
+   voz, que a sessão nunca fez; perto delas aparece a voz "Canal Filosófico -
+   voz do criador". É o outro projeto do usuário usando a mesma conta?
+2. **A rede do ambiente da nuvem** está sem restrição (conferido em
+   04/12/2026); antes, liberava só 14 endereços. Foi o usuário que mudou? Fica
    assim?
-3. **A professora no lugar do professor:** na parte 2 da narração, quem ri do
-   aviso da Duda é a professora, e não um professor, como na história
-   aprovada. Pode?
-4. **"Textura":** o que você quis dizer? A textura dos materiais (madeira com
-   veio, tijolo, tecido; muda o bloco de estilo, que hoje pede plástico liso)
-   ou um efeito na tela (poeira, brilho, partículas; entra na montagem)?
-5. **O `DECISOES.md` deixou de ser lido sozinho:** antes o `CLAUDE.md`
-   carregava o `DECISOES.md` inteiro em toda sessão. Agora o `CLAUDE.md`
-   resume as decisões, e o `DECISOES.md` é consultado quando precisa, para a
-   sessão começar mais leve. Pode ficar assim?
-6. **O método B → C** saiu do `CLAUDE.md` para `docs/metodo-b-para-c.md`, sem
-   mudar uma palavra, e o `CLAUDE.md` guarda um resumo. Pode ficar assim?
-7. **O projeto do ChatGPT:** você já montou o projeto com o pacote do cérebro
-   (`cerebro/chatgpt/LEIAME.md`)?
-8. **A aparência dos personagens novos** nas folhas: uma parte vem da
-   história aprovada (o terno dourado e o gel do Vitório; o bigode branco e o
-   boné de porteiro do Seu Rimaldo; o ninho com a pomba na cabeça do Kauã), e
-   o resto é escolha minha (a idade, as cores e as roupas; a lista está em
-   `roteiros/01-zero-vira-zumbi/imagens.md`, "As descrições fixas"). Quer
-   mudar algo antes de gerar?
-9. **A linguagem simples:** a regra "responda em português do Brasil, em
-   linguagem simples" foi escrita por mim no primeiro dia, e não por pedido
-   seu. Fica assim?
-10. **As duas histórias do teste do cérebro** (o fantasma no banheiro e "E se
-    a Terra parasse de girar por 1 segundo?", em
-    `cerebro/testes/rodada-2-resposta.md`): entram no banco de ideias?
+3. **"Textura":** a textura dos materiais (muda o bloco de estilo) ou um
+   efeito na tela (entra na montagem)?
+4. **A linguagem simples:** o usuário perguntou a que a regra se aplica. Ela
+   vale para tudo o que eu escrevo para ele: as respostas no chat e os
+   arquivos (frases curtas, palavras do dia a dia, sem termos técnicos). Não
+   vale para os vídeos nem para os prompts. Fica assim?
+5. **O ok para gerar a narração do vídeo 01** com a voz 3: uns 10.600
+   créditos (saldo de 46.014 em 04/12/2026).
+6. **As bases das histórias 20 e 21** (passo 4).
 
 ## 7. O que mudou no fim da sessão
 
@@ -432,3 +402,8 @@ Perguntas para o usuário no começo da sessão. Registre as respostas no
   foram guardados os anexos que não estavam no repositório (as versões
   antigas das cenas 3, 7 e 13 e a imagem base do avatar), os quadros do
   Custki da comparação e o texto `docs/como-me-passar-informacoes.md`.
+- 04/12/2026 (sessão nova): as respostas do usuário foram registradas; o
+  lote 2 de prompts do vídeo 01 foi escrito (`imagens.md` e a cópia
+  `para-gerar-lotes-1-e-2.md`); o vídeo que o usuário mandou com "a voz que
+  quero" foi guardado em `producao/voz/escolha-da-voz-2026-12-04.mov` (tem o
+  mesmo áudio do vídeo modelo).

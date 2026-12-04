@@ -948,3 +948,293 @@ Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
+
+## Lote 2 (04/12/2026): as folhas que faltam e os cenários da parte 1
+
+A narração foi aprovada em 04/12/2026, e o usuário pediu os prompts do resto do vídeo [usuário]. Como são muitas imagens, elas vêm em lotes, na ordem em que o vídeo usa: primeiro as folhas 1 a 15 (acima), depois este lote 2 e, em seguida, o lote 3 (as cenas completas e as inserções da parte 1) e os lotes das partes 2 a 5. [minha escolha]
+
+Este lote tem: as 2 folhas de expressões da Duda que faltavam, as 4 poses e 4 expressões novas do Kromo zumbi e os 16 cenários vazios da parte 1. Os cenários vazios ficam na altura dos olhos, com o meio livre, porque os personagens entram recortados por cima. Os outros ângulos dos lugares que voltam muito (corredor, pátio, sala de aula, portão, rua do outdoor) vêm nos próximos lotes, anexando a imagem deste. [proposta]
+
+Gere na ordem, anexe a imagem que cada um pede e salve com o nome indicado. Os cenários são 16:9 e não têm fundo transparente; as folhas e o Kromo têm fundo transparente.
+
+### Folha 16. Duda: expressões 9 a 12
+
+Salve como `imagens/folha-duda-expressoes-3.png`. Anexe a `imagens/cena-08.png`. São as expressões que o roteiro pede e as folhas 8 e 9 não têm: assustada, concentrada, pálida e pensativa.
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo castanho-escuro preso num coque alto com um lápis amarelo espetado; pele bege-rosada e óculos redondos pretos; camisa azul-clara com gravatinha azul, uma caneta vermelha presa no bolso da camisa e saia azul-marinho. Se houver uma imagem anexada, ele é exatamente o personagem dela. Na imagem anexada, ela é a menina de óculos, que é gente, e não zumbi; o menino de capuz verde e o fundo não entram na folha.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: assustada, com os olhos arregalados, as sobrancelhas para cima, a boca aberta num grito mudo e as duas mãos fechadas na frente do peito.
+2. Em cima, à direita: concentrada, estudando, com os olhos apertados olhando para baixo, a ponta da língua para fora no canto da boca e um lápis na mão.
+3. Embaixo, à esquerda: pálida de susto, com o rosto bem mais claro, quase branco, os olhos parados e arregalados e a boca pequena e reta.
+4. Embaixo, à direita: pensativa, olhando para cima e para o lado, com um dedo no queixo e a boca torta para um lado.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Folha 17. Duda: expressões 13 a 16
+
+Salve como `imagens/folha-duda-expressoes-4.png`. Anexe a `imagens/cena-08.png`. Feliz (5 vezes no roteiro: sorrindo sem rir), orgulhosa, desconfiada e determinada (minha escolha, para as cenas de ação).
+
+```
+Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo castanho-escuro preso num coque alto com um lápis amarelo espetado; pele bege-rosada e óculos redondos pretos; camisa azul-clara com gravatinha azul, uma caneta vermelha presa no bolso da camisa e saia azul-marinho. Se houver uma imagem anexada, ele é exatamente o personagem dela. Na imagem anexada, ela é a menina de óculos, que é gente, e não zumbi; o menino de capuz verde e o fundo não entram na folha.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. Em cima, à esquerda: feliz, sorrindo de boca fechada, sem rir, com os olhos curvos de alegria e as bochechas coradas.
+2. Em cima, à direita: orgulhosa, de queixo erguido, com os olhos fechados, um sorriso satisfeito e as mãos na cintura.
+3. Embaixo, à esquerda: desconfiada, com os olhos apertados olhando de lado, uma sobrancelha levantada e os braços cruzados.
+4. Embaixo, à direita: determinada, com as sobrancelhas franzidas, um sorriso firme e um punho fechado erguido na altura do peito.
+
+Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### Kromo zumbi 1. Sentado
+
+Salve como `producao/avatar/oficial/pose-zumbi-sentado.png`. Numa conversa nova do ChatGPT, anexe a `producao/avatar/oficial/folha-4-vistas.png` e a `producao/avatar/oficial/pose-zumbi-andando.png`.
+
+```
+Use as imagens anexadas como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo. Ele é a versão zumbi: pele do rosto e das mãos verde-acinzentada clara, cor de sálvia (#98BF8C), olheiras verde-escuras leves e pálpebras um pouco caídas; o moletom verde-limão, o capuz, o cabelo preto, a calça e os tênis continuam iguais. Fofo e engraçado, nada assustador: sem sangue e sem feridas.
+
+O mesmo personagem de corpo inteiro, sentado no chão de pernas cruzadas, de frente, com os ombros caídos e um sorriso bobo. Fundo transparente, formato quadrado, o corpo inteiro dentro da imagem com uma pequena margem. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+```
+
+### Kromo zumbi 2. Caido
+
+Salve como `producao/avatar/oficial/pose-zumbi-caido.png`. Numa conversa nova do ChatGPT, anexe a `producao/avatar/oficial/folha-4-vistas.png` e a `producao/avatar/oficial/pose-zumbi-andando.png`.
+
+```
+Use as imagens anexadas como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo. Ele é a versão zumbi: pele do rosto e das mãos verde-acinzentada clara, cor de sálvia (#98BF8C), olheiras verde-escuras leves e pálpebras um pouco caídas; o moletom verde-limão, o capuz, o cabelo preto, a calça e os tênis continuam iguais. Fofo e engraçado, nada assustador: sem sangue e sem feridas.
+
+O mesmo personagem de corpo inteiro, caído de barriga para baixo no chão, de lado para a câmera, com os braços abertos e a língua de fora, tonto, com estrelinhas em volta da cabeça. Fundo transparente, formato quadrado, o corpo inteiro dentro da imagem com uma pequena margem. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+```
+
+### Kromo zumbi 3. Correndo
+
+Salve como `producao/avatar/oficial/pose-zumbi-correndo.png`. Numa conversa nova do ChatGPT, anexe a `producao/avatar/oficial/folha-4-vistas.png` e a `producao/avatar/oficial/pose-zumbi-andando.png`.
+
+```
+Use as imagens anexadas como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo. Ele é a versão zumbi: pele do rosto e das mãos verde-acinzentada clara, cor de sálvia (#98BF8C), olheiras verde-escuras leves e pálpebras um pouco caídas; o moletom verde-limão, o capuz, o cabelo preto, a calça e os tênis continuam iguais. Fofo e engraçado, nada assustador: sem sangue e sem feridas.
+
+O mesmo personagem de corpo inteiro, correndo desajeitado, de lado (três quartos), com os braços esticados para a frente, uma perna no alto e cara de pressa. Fundo transparente, formato quadrado, o corpo inteiro dentro da imagem com uma pequena margem. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+```
+
+### Kromo zumbi 4. Apontando
+
+Salve como `producao/avatar/oficial/pose-zumbi-apontando.png`. Numa conversa nova do ChatGPT, anexe a `producao/avatar/oficial/folha-4-vistas.png` e a `producao/avatar/oficial/pose-zumbi-andando.png`.
+
+```
+Use as imagens anexadas como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo. Ele é a versão zumbi: pele do rosto e das mãos verde-acinzentada clara, cor de sálvia (#98BF8C), olheiras verde-escuras leves e pálpebras um pouco caídas; o moletom verde-limão, o capuz, o cabelo preto, a calça e os tênis continuam iguais. Fofo e engraçado, nada assustador: sem sangue e sem feridas.
+
+O mesmo personagem de corpo inteiro, de frente, apontando com o braço esticado para o lado direito da imagem, com cara de surpresa e a boca aberta. Fundo transparente, formato quadrado, o corpo inteiro dentro da imagem com uma pequena margem. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+```
+
+### Kromo zumbi 5. Expressões: chorando, apaixonado, babando e dormindo
+
+Salve como `producao/avatar/oficial/expressoes-zumbi-chorando-apaixonado-babando-dormindo.png`. Na mesma conversa das poses zumbi, com as mesmas duas imagens anexadas.
+
+```
+Use as imagens anexadas como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo. Ele é a versão zumbi: pele do rosto e das mãos verde-acinzentada clara, cor de sálvia (#98BF8C), olheiras verde-escuras leves e pálpebras um pouco caídas; o moletom verde-limão, o capuz, o cabelo preto, a calça e os tênis continuam iguais. Fofo e engraçado, nada assustador: sem sangue e sem feridas.
+
+Faça 4 expressões do mesmo personagem numa grade 2x2, cada uma da cintura para cima, de frente, com espaço entre elas e fundo transparente. Muda só o rosto 2D (olhos, sobrancelhas e boca); a pele verde-acinzentada, as olheiras, o capuz, as cores e a roupa continuam iguais. Expressões: chorando, com lágrimas verde-claras grossas escorrendo devagar e a boca tremendo; apaixonado, com corações no lugar dos olhos e um sorriso bobo; babando, com a boca aberta e um fio de baba, olhando para baixo; dormindo em pé, com os olhos fechados e uma bolha saindo do nariz. Sem texto, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 1. Corredor com as duas faixas
+
+Salve como `imagens/cenario-corredor-faixas.png`. Anexe a `imagens/cena-1b.png`. Entra em: 1:01 a 1:04 ("as faixas do corredor"). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da escola. O mesmo corredor de escola da imagem anexada, visto de frente, na altura dos olhos de uma criança, com o ponto de fuga bem no meio: armários coloridos dos dois lados, portas das salas e luzes no teto. No chão, duas faixas largas pintadas ao longo do corredor, lado a lado: a da esquerda azul-clara, com setas brancas apontando para a frente; a da direita verde-musgo, com pegadas brancas arrastadas. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 2. Pista de corrida
+
+Salve como `imagens/cenario-pista.png`. Anexe a `imagens/cena-1b.png`. Entra em: 1:08 a 1:13 (a corrida dos zumbis). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da escola. A pista de corrida da escola, vista de lado, na altura dos olhos de uma criança: pista vermelha com raias brancas indo da esquerda para a direita, gramado verde no meio, uma arquibancada pequena de blocos coloridos e, no fundo, o prédio da escola e um placar grande apagado, todo preto, sem números. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 3. Rua com faixa de pedestres
+
+Salve como `imagens/cenario-faixa-de-pedestres.png`. Anexe a `imagens/cena-10.png`. Entra em: 1:20 a 1:25 (o zumbi atravessando). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da cidade. Uma rua da mesma cidade da imagem anexada, vista da calçada, na altura dos olhos de uma criança: uma faixa de pedestres larga atravessando a rua de um lado ao outro, um semáforo de blocos na esquina com as três luzes, um carro pequeno colorido parado antes da faixa, sem ninguém dentro, casas coloridas e árvores redondas no fundo. Sem placas e sem letreiros. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 4. Praça com banco
+
+Salve como `imagens/cenario-praca.png`. Anexe a `imagens/cena-10.png`. Entra em: 1:28 a 1:31 (o brócolis no banco). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da cidade. Uma pracinha da mesma cidade da imagem anexada, vista na altura dos olhos de uma criança: um banco de madeira de blocos bem no meio da imagem, de frente para a câmera, um poste de luz, canteiros de flores, árvores redondas e um chafariz pequeno no fundo. Sem placas. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 5. Sala de jantar da tia
+
+Salve como `imagens/cenario-sala-de-jantar.png`. Anexe a `imagens/cena-10.png`. Entra em: 1:31 a 1:37 (a tia e o primo zumbi). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo das casas da cidade. A sala de jantar de uma casa, vista na altura dos olhos de uma criança: uma mesa de madeira de blocos com toalha xadrez vermelha e branca, três cadeiras, uma travessa vazia no meio da mesa, um lustre, uma janela com cortina e quadros sem desenho nas paredes. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 6. Rua principal com o outdoor
+
+Salve como `imagens/cenario-rua-outdoor.png`. Anexe a `imagens/cena-10.png`. Entra em: 2:12, 3:23 e as partes 2 a 5 (a rua do outdoor, em vários ângulos). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da cidade. A rua principal da mesma cidade da imagem anexada, vista da calçada, na altura dos olhos de uma criança: lojas coloridas dos dois lados, sem letreiros, um ponto de ônibus, árvores redondas e, no alto, no terço direito da imagem, um outdoor gigante em cima de duas colunas, com a placa toda branca e lisa, sem nada desenhado (a arte entra na edição). O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 7. Portão da escola
+
+Salve como `imagens/cenario-portao.png`. Anexe a `imagens/cena-13.png`. Entra em: 2:28 a 2:39, 3:09, 3:13 e as partes 4 e 5 (o portão, em vários ângulos). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da escola. O mesmo portão de escola da imagem anexada, visto da calçada, de frente, na altura dos olhos de uma criança: o portão de grade aberto, uma guarita pequena de porteiro do lado esquerdo, o muro baixo pintado e, no fundo, o pátio e o prédio da escola. Sem placas. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 8. Frente da escola
+
+Salve como `imagens/cenario-frente-escola.png`. Anexe a `imagens/cena-12.png`. Entra em: 2:43 (o Kromo acenando) e as entradas na escola. É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da escola. A fachada da mesma escola da imagem anexada, vista de frente, do pátio de entrada, na altura dos olhos de uma criança: o prédio de dois andares com janelas coloridas, a porta principal no meio, uma escada curta, canteiros dos lados e o céu azul com sol, sem nuvem preta. Sem letreiro na fachada. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 9. Sala do som
+
+Salve como `imagens/cenario-sala-do-som.png`. Anexe a `imagens/cena-1b.png`. Entra em: 3:02 (o Kromo no microfone). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da escola. Uma salinha de som da escola, vista na altura dos olhos de uma criança: uma mesa com uma mesa de som cheia de botões coloridos, um microfone de pé com cabo, caixas de som, um armário com fitas e cabos, uma janelinha para o corredor e uma cadeira de rodinhas vazia. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 10. Pátio da escola
+
+Salve como `imagens/cenario-patio.png`. Anexe a `imagens/cena-1b.png`. Entra em: 3:14, 3:46, 4:14, 4:36 e as partes 3 a 5 (o pátio, em vários ângulos). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da escola. O pátio coberto da escola, visto na altura dos olhos de uma criança: piso de lajotas, mesas compridas com bancos de blocos coloridos, colunas pintadas, um quadro de avisos sem papéis escritos e, no fundo, a janela da cantina com o balcão. Do lado de fora das colunas, um pedaço do céu azul. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 11. Cantina
+
+Salve como `imagens/cenario-cantina.png`. Anexe a `imagens/cena-1b.png`. Entra em: 3:18 e 4:14 (a cantina cheia e a cantina vazia). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da escola. A cantina da escola, vista de frente, do lado dos alunos, na altura dos olhos de uma criança: um balcão comprido de blocos com vidro, bandejas com salgados e biscoitos, potes de suco coloridos, um cardápio na parede todo em branco, sem nada escrito, e prateleiras atrás do balcão. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 12. Sala de aula
+
+Salve como `imagens/cenario-sala-de-aula.png`. Anexe a `imagens/cena-1b.png`. Entra em: 3:56 a 4:07 e as partes 2 a 5 (a sala de aula, em vários ângulos). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da escola. Uma sala de aula, vista do fundo da sala, na altura dos olhos de uma criança: fileiras de carteiras de blocos coloridas, a lousa verde lá na frente, toda apagada, a mesa da professora, janelas grandes com luz do sol à esquerda, um armário com livros coloridos e um relógio de parede redondo sem números. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 13. Padaria
+
+Salve como `imagens/cenario-padaria.png`. Anexe a `imagens/cena-10.png`. Entra em: 4:24 a 4:33 (a fila da padaria). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da cidade. O lado de dentro de uma padaria pequena, vista na altura dos olhos de uma criança: um balcão de vidro com pães, bolos e sonhos, prateleiras de pães atrás, uma máquina de café, um caixa no canto e o piso xadrez. Sem preços e sem letreiros. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 14. Sala da xerox
+
+Salve como `imagens/cenario-xerox.png`. Anexe a `imagens/cena-10.png`. Entra em: 5:17 (as cópias saindo da máquina). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da cidade. O fundo de uma papelaria, vista na altura dos olhos de uma criança: uma máquina de xerox grande e cinza no meio da imagem, com a bandeja de saída vazia, pilhas de resmas de papel, prateleiras com cadernos e canetas coloridas e uma janela. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 15. Quarto do Kromo
+
+Salve como `imagens/cenario-quarto-kromo.png`. Anexe a `producao/avatar/oficial/folha-4-vistas.png`. Entra em: 5:58 (a escrivaninha) e as noites em casa. É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo do personagem (as cores do quarto combinam com o verde-limão do moletom). O quarto de um menino de 11 anos, visto na altura dos olhos de uma criança: uma escrivaninha de blocos com uma luminária e cadernos, uma cama com colcha verde-limão, pôsteres coloridos sem desenho nem letras na parede, um videogame no chão, uma janela com cortina e uma estante com brinquedos. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+### Cenário 16. Varal da casa da avó
+
+Salve como `imagens/cenario-varal.png`. Anexe a `imagens/cena-10.png`. Entra em: 3:35 (os seis moletons no varal). É o cenário vazio: os personagens entram recortados por cima.
+
+```
+Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
+
+Use a imagem anexada só como referência do estilo da cidade. O quintal de uma casa de vó, visto na altura dos olhos de uma criança: um varal comprido atravessando a imagem de um lado ao outro, sem roupas, com prendedores coloridos, um muro baixo com plantas, um vaso de flores, uma cadeira de balanço e a porta da cozinha da casa. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato horizontal 16:9. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```

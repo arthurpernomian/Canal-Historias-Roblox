@@ -48,8 +48,9 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
   `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.
   Pedido do usuário: qualquer tema, até terror ou curiosidade, no mesmo estilo.
-- Vídeo 01, "Nesta CIDADE, quem tira ZERO vira ZUMBI": história aprovada; a
-  Duda é a crush do Kromo, de leve, sem beijo. Escolhas do usuário.
+- Vídeo 01, "Nesta CIDADE, quem tira ZERO vira ZUMBI": história e narração
+  (`roteiro.md`, 25:21) aprovadas; a Duda é a crush do Kromo, de leve, sem
+  beijo. Escolhas do usuário (a narração, em 04/12/2026).
 
 **Visual**
 - O Kromo: uns 11 anos, moletom verde com o capuz de cabeça de zumbi, curativo
@@ -84,8 +85,10 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Narrador: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento
   E: pausa de 0,35 s entre os períodos e o começo deles mais alto, sem
   compressor, uns 167 palavras por minuto. Escolhas do usuário ("Voz 3", "Opção E").
-- O usuário também quer narrar (guia em `producao/voz/guia-de-narracao.md`); a voz
-  final dos vídeos ainda está em aberto.
+- Vídeo 01: a voz 3 lendo o texto (o usuário mandou o vídeo modelo como "a
+  voz que quero", 04/12/2026). Gerar ainda pede o ok do gasto (uns 10.600
+  créditos). Para os próximos vídeos, a voz ainda está em aberto (o usuário
+  também quer narrar; guia em `producao/voz/guia-de-narracao.md`).
 - Música o tempo todo, uns 15 dB abaixo da voz, com paradas antes de piadas e
   revelações. As músicas de hoje são provisórias (Kevin MacLeod, CC BY 4.0).
 
@@ -179,10 +182,11 @@ própria. Para a sessão seguinte começar com tudo:
 
 ## Onde paramos
 
-- Pronto para o usuário ver: o vídeo modelo montado de novo (legenda nova,
-  profundidade, o Kromo acenando, a cena 13 refeita); a narração inteira do
-  vídeo 01 (5 partes, uns 25 min); os prompts das 15 folhas de personagem do
-  vídeo 01; as bases das histórias 20 e 21.
-- Próximo passo: o usuário vê o vídeo modelo novo e aprova (ou corrige) a
-  narração do vídeo 01 e as bases das histórias 20 e 21.
+- Aprovados em 04/12/2026: o vídeo modelo montado de novo e a narração
+  inteira do vídeo 01. A aparência dos personagens das folhas fica.
+- Em andamento: os prompts das imagens do resto do vídeo 01, em lotes, em
+  `roteiros/01-zero-vira-zumbi/imagens.md`; o usuário gera no ChatGPT.
+- Esperando o usuário: as bases das histórias 20 e 21; o ok para gastar uns
+  10.600 créditos na narração; as perguntas que ficaram em aberto
+  (`docs/PROXIMA_SESSAO.md`, parte 6).
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

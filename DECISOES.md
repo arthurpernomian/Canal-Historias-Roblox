@@ -543,27 +543,49 @@ Detalhes em `producao/som.md`.
   narração completa pede expressões e personagens que as folhas ainda não
   têm; a lista está em `docs/PROXIMA_SESSAO.md`, passo 6.
 
+### Decisões de 04/12/2026 (respostas do usuário no começo da sessão)
+
+- **O vídeo modelo montado de novo está aprovado** [usuário]: "está aprovado"
+  (a legenda como a do Custki, a profundidade, o Kromo acenando e a cena 13
+  refeita).
+- **A narração inteira do vídeo 01 está aprovada** [usuário]: "narração
+  aprovada" (`roteiros/01-zero-vira-zumbi/roteiro.md`, 5 partes, 25:21).
+  Inclui a professora no lugar do professor na parte 2 ("3 - sim").
+- **A voz do vídeo 01:** o usuário mandou um vídeo "com a voz que quero"
+  (`producao/voz/escolha-da-voz-2026-12-04.mov`, 24,8 s). O áudio dele é
+  idêntico aos primeiros 24,8 s do vídeo modelo (correlação 1,0) [medido]: é
+  a voz 3 com o tratamento E. Então o caminho é a voz 3 lendo o texto, uns
+  10.600 créditos [usuário]. Gerar ainda pede o ok do gasto.
+- **A aparência dos personagens novos** (as descrições fixas de
+  `roteiros/01-zero-vira-zumbi/imagens.md`) fica como está [usuário]: "pode
+  manter".
+- **O projeto do ChatGPT** com o pacote do cérebro já está montado [usuário]:
+  "já".
+- **O `CLAUDE.md` mais curto** fica assim: o `DECISOES.md` é consultado
+  quando precisa, e o método B → C mora em `docs/metodo-b-para-c.md`
+  [usuário]: "sim" e "sim".
+- **As duas histórias do teste do cérebro** ainda não foram aprovadas e não
+  entram no banco de ideias por enquanto [usuário]: "Ainda não aprovei".
+- O usuário pediu os prompts para gerar as imagens do resto do vídeo 01
+  [usuário].
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
-| Ver o vídeo modelo montado de novo: a legenda como a do Custki, a profundidade, o Kromo acenando no plano da cidade e a cena 13 refeita | usuário | `producao/testes/2026-12-03-primeiro-minuto/LEIAME.md` |
-| Aprovar a narração inteira do vídeo 01 (5 partes; o humor da parte 1 já agradou). As "Notas da parte N" listam o que mudou em relação à história, como a professora no lugar do professor (parte 2) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
 | Aprovar as bases das histórias 20 e 21 | usuário | `roteiros/20-menina-espia/historia.md` e `roteiros/21-guarda-costas/historia.md` |
-| Gerar as 15 folhas de personagem do vídeo 01; antes, ver se quer mudar a aparência do Vitório, do Rimaldo e do Kauã | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md`, "As descrições fixas" |
+| Gerar as 15 folhas de personagem do vídeo 01 (a aparência foi aprovada em 04/12/2026) e as imagens do resto do vídeo | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | Os créditos da ElevenLabs gastos fora da sessão desde 03/12/2026 (modelo "eleven_v4", sem nome de voz): é o outro projeto do usuário (Canal Filosófico) usando a mesma conta? | usuário | parte 4 |
-| A linguagem simples nas respostas: foi escolha minha; fica assim? | usuário | parte 3 |
-| As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? | usuário | `cerebro/testes/rodada-2-resposta.md` |
+| A linguagem simples nas respostas: foi escolha minha; fica assim? Em 04/12/2026 o usuário perguntou a que a regra se aplica; expliquei e espero a resposta | usuário | parte 3 |
+| As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? Em 04/12/2026: "Ainda não aprovei" | usuário | `cerebro/testes/rodada-2-resposta.md` |
 | A rede do ambiente da nuvem, sem restrição em 04/12/2026: quem mudou, e se fica assim | usuário | parte 1 |
-| O `CLAUDE.md` mais curto: o `DECISOES.md` deixou de ser carregado sozinho em toda sessão, e o texto do método B → C foi para `docs/metodo-b-para-c.md` | usuário | `docs/PROXIMA_SESSAO.md`, parte 6 |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
-| A voz final dos vídeos: a voz do usuário, a voz do usuário trocada para a voz 3 (Voice Changer) ou a voz 3 lendo o texto. Com 3 vídeos de 25 min por semana, o plano de hoje não dá para os dois últimos em todos os vídeos (dá para uns 8 e uns 10 por mês) | usuário | `producao/voz/guia-de-narracao.md`, parte 5 |
+| A voz final dos vídeos: no vídeo 01 é a voz 3 lendo o texto (04/12/2026). Falta o ok para gastar uns 10.600 créditos e decidir se vale para os próximos vídeos (o plano de hoje não dá para 3 vídeos de 25 min por semana em todos) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
-| Montar o projeto do ChatGPT com o pacote do cérebro (uns 5 minutos) | usuário | `cerebro/chatgpt/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada. A comparação com o Custki mostra que é o mais urgente: no ritmo do primeiro minuto (uns 2 cortes por imagem), um vídeo de 25 min pediria umas 350 imagens; o alvo é uns 8 cortes por imagem, umas 80 imagens por vídeo | usuário | `cerebro/biblioteca/estilo.md`, parte 1, e `referencias/custki-e-nossa-producao.md`, parte 4 |
 | As propostas da comparação com o Custki que ainda não entraram: inserções novas na edição (celular, TV "URGENTE", câmera de segurança, confete) e o ritmo de cortes ao longo do vídeo. Os ângulos, a profundidade, a ação e a legenda o usuário pediu em 03/12/2026 e já entraram (parte 3) | usuário | `referencias/custki-e-nossa-producao.md`, parte 4 |
@@ -726,3 +748,9 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   e 13 e a imagem base do avatar), os quadros do Custki da comparação
   (`referencias/custki-quadros/`) e a resposta "Como eu entendo melhor as
   informações" (`docs/como-me-passar-informacoes.md`).
+- 04/12/2026: o vídeo modelo montado de novo e a narração inteira do vídeo 01
+  foram aprovados, com a professora na parte 2; a voz do vídeo 01 é a voz 3
+  com o tratamento E (o vídeo que o usuário mandou tem o mesmo áudio do
+  modelo); a aparência dos personagens novos fica; o projeto do ChatGPT está
+  montado; o `CLAUDE.md` curto e o método B → C em `docs/` ficam; as duas
+  histórias do teste do cérebro ainda não foram aprovadas [usuário].
