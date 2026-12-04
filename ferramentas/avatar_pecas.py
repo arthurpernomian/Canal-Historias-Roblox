@@ -30,6 +30,16 @@ from scipy import ndimage as ndi
 # O nome de cada peça de uma folha 2x2 (é o que vai em "peca" no montagem.json), na ordem de
 # leitura: em cima à esquerda, em cima à direita, embaixo à esquerda, embaixo à direita.
 FOLHAS = {
+    # lote 4 (04/12/2026): em cima à esquerda, em cima à direita, embaixo à esquerda, embaixo à direita
+    "folha-adultos-poses.png": ["vigia-lanterna", "dj-bracos-cruzados", "policial-bracos-cruzados", "avo-acenando"],
+    "folha-gente-de-novo-poses.png": ["kaua-gente-comemorando", "kaua-gente-rindo-caido", "duda-roxo-nervosa", "duda-roxo-andando"],
+    "folha-lembrancas-poses.png": ["kromo-pequeno-pensando", "duda-pequena-chorando", "rimaldo-menino-zumbi", "rimaldo-menino-gente"],
+    "folha-mae-expressoes.png": ["mae-chorando-feliz", "mae-desconfiada", "mae-chocada", "mae-orgulhosa"],
+    "folha-mae-poses.png": ["mae-telefone-chorando", "mae-brava", "mae-brocolis", "mae-pijama-susto"],
+    "folha-professora-poses.png": ["professora-lousa", "professora-provas-rindo", "professora-brava", "professora-corrigindo"],
+    "folha-vigia-poses.png": ["vigia-procurando", "vigia-andador", "vigia-sentado-cansado", "vigia-gritando"],
+    "folha-vitorio-zumbi-poses.png": ["vitorio-zumbi-panico", "vitorio-zumbi-babando", "vitorio-zumbi-andando", "vitorio-zumbi-caido"],
+    "folha-zumbizinha-poses.png": ["zumbizinha-assustada", "zumbizinha-triste", "zumbizinha-sentada", "zumbizinha-correndo"],
     "expressoes-apaixonado-piscando-pensativo-confiante.png":
         ["expressao-apaixonado", "expressao-piscando", "expressao-pensativo", "expressao-confiante"],
     "expressoes-bravo-triste-chorando-surpreso.png":

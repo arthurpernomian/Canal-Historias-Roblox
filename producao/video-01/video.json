@@ -196,5 +196,7 @@
   }
  ],
  "final": 0.35,
- "dividir_a_partir_de": 9
+ "dividir_a_partir_de": 9,
+ "abertura": "../testes/2026-12-03-primeiro-minuto/primeiro-minuto.mp4",
+ "video": "video-01.mp4"
 }
