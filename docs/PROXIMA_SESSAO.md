@@ -31,37 +31,23 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    e a narração inteira do vídeo 01 (com a professora na parte 2). A voz do
    vídeo 01 é a voz 3 com o tratamento E (`DECISOES.md`, "Decisões de
    04/12/2026").
-3. **[eu] Prompts do resto do vídeo 01, em lotes** (pedido do usuário em
-   04/12/2026). Lote 1: as folhas 1 a 15. Lote 2 (pronto em 04/12/2026): as
-   folhas 16 e 17 da Duda, as 4 poses e 4 expressões novas do Kromo zumbi e
-   os 16 cenários vazios da parte 1. Cópia para copiar e colar:
-   `roteiros/01-zero-vira-zumbi/para-gerar-lotes-1-e-2.md`. **Próximo:** o
-   lote 3 (as cenas completas e as inserções da parte 1: a tia e o primo, o
-   juiz, a cidade verde, a foto antiga, o meteoro, os outdoors, a roda de
-   alunos, o DJ no pátio, a Duda corrigindo a placa, o homem de terno
-   dourado, o Kauã, o caderno do plano, o armário 23 etc.), depois os
-   outros ângulos dos lugares que voltam muito e os lotes das partes 2 a 5
-   (o "Para a produção" de cada parte do `roteiro.md`). Os personagens novos
-   (mãe, bibliotecária, zumbizinha, vigia, DJ, policial, Vitório zumbi,
-   Rimaldo menino, Kauã gente, avó, pomba de gorro, caracol) entram nos
-   lotes das partes onde aparecem.
-4. **[usuário] Ler e aprovar (ou corrigir) as bases das histórias 21 e 20:**
-   `roteiros/21-guarda-costas/historia.md` e
-   `roteiros/20-menina-espia/historia.md`. A narração (`roteiro.md`) de cada
-   uma só começa depois da aprovação. A história 20 termina com 5 perguntas
-   ("Para o usuário decidir"): a pergunta aprovada da ideia pode ser
-   respondida no meio do vídeo? O vilão fica um adulto ou vira um aluno? A 21
-   também tem um disfarce com gente dentro: se as duas forem aprovadas, qual
-   muda? O duto pode sair (ficam 6 cenários)? "ATRÁS" vai em maiúsculas no
-   título? O arquivo também avisa: são 51 imagens para uns 650 cortes, uns 13
-   por imagem, e o alvo é uns 8; e dois títulos da MSA e o formato de um
-   Short do Custki lembram os nossos (parte "Diferente do Custki e da MSA",
-   "Cuidados").
-5. **[usuário] Gerar no ChatGPT os lotes 1 e 2**, na ordem, anexando a imagem
-   que cada um pede. Quando chegarem: conferir o estilo, salvar no
-   repositório e recortar com `ferramentas/cerebro_assets.py personagem`
-   (folhas) ou `cenario`. Cada imagem deve vir pelo botão de baixar do
-   ChatGPT, e não por print da tela.
+3. **Vídeo 01 = prioridade do usuário (04/12/2026). Prompts em lotes.**
+   Lotes 1 e 2: gerados pelo usuário e aprovados na conferência (38 imagens,
+   em `roteiros/01-zero-vira-zumbi/imagens/` e `producao/avatar/oficial/`;
+   as folhas são cortadas pelo `avatar_pecas.py`). Lote 3 (pronto em
+   04/12/2026; 55 imagens: o que falta da parte 1, de 1:01 a 6:12): cópia em
+   `roteiros/01-zero-vira-zumbi/para-gerar-lote-3.md`. **Próximos:** os
+   lotes 4 a 7, um por parte (2 a 5), do mesmo jeito: cruzar cada linha do
+   `roteiro.md` com o que já existe (cenário vazio + peça recortada) e
+   escrever só o que falta; e montar a parte 1 assim que o lote 3 chegar.
+   **Toda imagem que chega é conferida** (medir, olhar ao lado das oficiais e
+   testar o corte das folhas) e as erradas voltam para o usuário refazer.
+4. **Histórias 20 e 21 (04/12/2026):** a base da 20 foi aprovada; faltam as
+   perguntas 1, 2, 4 e 5 do fim de `roteiros/20-menina-espia/historia.md`
+   antes da narração. A 21 está reservada: o usuário quer outra história
+   antes (propor uma, pela skill `cerebro-do-canal`; a próxima preferida do
+   banco é a 22).
+5. **[usuário] Gerar no ChatGPT o lote 3** e mandar (zip funciona bem).
 6. **[eu, em andamento: as da Duda e do Kromo zumbi estão no lote 2] Escrever as folhas que faltam.** O
    roteiro pede expressões que as folhas ainda não têm:
    - a Duda assustada, concentrada, pálida, pensativa, orgulhosa,
@@ -368,19 +354,13 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-Perguntas para o usuário. Registre as respostas no `DECISOES.md`. Todas as
-perguntas de antes foram respondidas em 04/12/2026 (`DECISOES.md`, "Decisões
-de 04/12/2026"). Faltam:
-
-1. **A rede do ambiente da nuvem** (o usuário mudou para "sem restrição"):
-   fica assim? A diferença foi explicada a ele em 04/12/2026: sem restrição, a
-   sessão abre qualquer site; limitada, só a lista de endereços. As chaves da
-   ElevenLabs e da OpenAI só vão para os sites delas nos dois casos.
-2. **A textura dos materiais:** o usuário gera os dois prompts de
-   `producao/testes/2026-12-04-textura/LEIAME.md` e escolhe. Depois, testar
-   um efeito na tela (pedido dele).
-3. **As bases das histórias 20 e 21** (passo 4; os arquivos foram mandados no
-   chat em 04/12/2026).
+1. **As perguntas 1, 2, 4 e 5 da história 20** (fim do `historia.md`).
+2. **Qual história vem antes da 21** (proposta minha: a 22).
+3. **O formato dos Shorts** (o usuário decidiu fazer Shorts em 04/12/2026).
+   Proposta: Shorts como trailer de cada vídeo longo, como os do Custki; o
+   primeiro é o "NÃO TIRE ZERO AQUI 😭" (já aprovado como título), com o
+   gancho do vídeo 01. Vertical 9:16, a mesma voz e a mesma legenda;
+   precisa de uma receita vertical da montagem, que só entra com a aprovação.
 
 ## 7. O que mudou no fim da sessão
 
@@ -397,3 +377,7 @@ de 04/12/2026"). Faltam:
   `para-gerar-lotes-1-e-2.md`); o vídeo que o usuário mandou com "a voz que
   quero" foi guardado em `producao/voz/escolha-da-voz-2026-12-04.mov` (tem o
   mesmo áudio do vídeo modelo).
+- 04/12/2026: chegaram e passaram na conferência as 38 imagens dos lotes 1 e
+  2; o lote 3 (55 prompts) foi escrito; as decisões do usuário (rede,
+  textura no próximo vídeo, história 20 aprovada, 21 reservada, Shorts,
+  prioridade no vídeo 01, conferir toda imagem) foram registradas.
