@@ -50,8 +50,9 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Ideias preferidas, nesta ordem: 01, 20, 21, 22, 18, 23
   (`ideias/banco-de-ideias.md`). Escolha do usuário. Base da 20 aprovada (vilão
   aluno, "ATRÁS" no título); a 21 está reservada (outra história antes) (04/12/2026).
-- **Prioridade: terminar o vídeo 01.** Também: Shorts trailer (gancho de um vídeo
-  longo) e normais (história em 1 min), em `producao/shorts/`. Pedidos do usuário.
+- **Prioridade: terminar o vídeo 01.** Também: 3 Shorts de história de 1 min
+  (o 1º, a diretora). Shorts têm imagens próprias, em pé, nunca reaproveitadas,
+  e formato próprio (mais rápido, mais movimento e expressão), medido em Shorts.
 - Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
   `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.
   Pedido do usuário: qualquer tema, até terror ou curiosidade, no mesmo estilo.
@@ -193,7 +194,6 @@ própria. Para a sessão seguinte começar com tudo:
   `roteiros/01-zero-vira-zumbi/narracao/`); as 38 imagens dos lotes 1 e 2
   chegaram e passaram na conferência. Próximo: o lote 3 de prompts (cenas e
   inserções da parte 1) e montar o vídeo em blocos.
-- Esperando o usuário: aprovar o Short trailer 01 e a receita vertical;
-  aprovar a base e a narração do Short normal 01 (a diretora apaixonada);
-  qual história vem antes da 21.
+- Esperando o usuário: os Shorts de referência no Drive (para medir); aprovar
+  as bases e as narrações dos Shorts S01 a S03; qual história vem antes da 21.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

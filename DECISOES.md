@@ -638,6 +638,28 @@ Detalhes em `producao/som.md`.
     sala dela: será que o efeito continua? A base e a narração passam pela
     aprovação.
 
+- **Quinta mensagem (04/12/2026)** [usuário]:
+  - **O Short trailer 01 foi reprovado:** "O seu shorts teste não ficou bom.
+    A imagem ficou distorcida." [observado: cada quadro era um pedaço
+    estreito da imagem deitada (16:9), ampliado umas 3 vezes]. Cortar a
+    imagem dos vídeos longos para o formato em pé está descartado.
+  - **Regra nova:** "Cada shorts vai precisa das próprias imagens. Não
+    reaproveite imagens". Todo Short tem as suas imagens, feitas em pé
+    (9:16), e personagens próprios (só o Kromo se repete, com poses e
+    expressões novas, geradas para o Short).
+  - **Regra nova:** "O formato do shorts é diferente do formato do vídeo
+    longo. Estude shorts como shorts e vídeo longo como vídeo longo. Shorts é
+    mais dinâmico, menos tempo entre cenas, velocidade mais rápida, muito
+    movimento e expressão". A receita e os alvos dos Shorts saem da medição
+    de Shorts de referência, e não da receita do vídeo longo. O usuário vai
+    pôr Shorts no Drive para isso.
+  - **"Crie 3 shorts de histórias completas de um minuto. O primeiro será o
+    da diretora se apaixonando."** O trailer fica para depois.
+  - Os blocos de estilo das imagens em pé (`estilo-cena-short` e
+    `estilo-cenario-short`, em `cerebro/prompt.md`) são iguais aos do vídeo
+    longo, só com "Formato vertical 9:16" [minha escolha, para cumprir a
+    regra das imagens próprias sem mudar o estilo].
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -648,7 +670,7 @@ Detalhes em `producao/som.md`.
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
-| Aprovar o Short trailer 01 ("NÃO TIRE ZERO AQUI 😭") e a receita vertical (`cerebro/modelo/montagem-short.json`); aprovar a base e a narração do Short normal 01 (a diretora apaixonada) | usuário | `producao/shorts/` |
+| Os 3 Shorts de história: aprovar as bases e as narrações (S01 diretora, S02 e S03); depois, os prompts verticais. A receita de montagem dos Shorts sai da medição dos Shorts que o usuário vai pôr no Drive | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
@@ -834,3 +856,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   normais de 1 minuto; a história do primeiro Short normal (a diretora
   apaixonada) [usuário]. Short trailer 01 montado e conferido; receita
   vertical [proposta].
+- 04/12/2026: o Short trailer 01 foi reprovado (imagem distorcida); Shorts
+  têm imagens próprias, em pé, e um formato próprio, estudado em Shorts de
+  referência; criar 3 Shorts de história de 1 minuto, o primeiro o da
+  diretora [usuário].

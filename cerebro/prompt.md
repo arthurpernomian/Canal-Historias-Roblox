@@ -98,6 +98,22 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
+**Shorts: cena completa e cenário vazio em pé.** Cada Short tem as próprias imagens, feitas em pé
+[usuário, 04/12/2026: "Cada shorts vai precisa das próprias imagens"]. Os blocos são os de cima, palavra por
+palavra, só com "Formato vertical 9:16" no lugar de "Formato horizontal 16:9" [minha escolha]. Folhas e
+objetos (fundo transparente) usam os mesmos blocos do vídeo longo. O ChatGPT entrega 1024 x 1536 (2:3); a
+montagem corta só as beiradas para chegar a 9:16.
+
+<!-- bloco: estilo-cena-short -->
+```
+Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato vertical 9:16. Sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
+<!-- bloco: estilo-cenario-short -->
+```
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato vertical 9:16. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
+```
+
 ## 4. Os modelos
 
 O que está entre colchetes é para preencher. `[LINHA DO TEMA]` é a linha do

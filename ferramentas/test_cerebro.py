@@ -82,8 +82,12 @@ def prompts_de_imagem():
 
 # ---------- os blocos de estilo e os modelos ----------
 
-def test_os_quatro_blocos_de_estilo_existem(blocos):
-    assert sorted(blocos) == ['estilo-cena', 'estilo-cenario', 'estilo-folha', 'estilo-objeto']
+def test_os_blocos_de_estilo_existem(blocos):
+    assert sorted(blocos) == ['estilo-cena', 'estilo-cena-short', 'estilo-cenario', 'estilo-cenario-short',
+                              'estilo-folha', 'estilo-objeto']
+    # os blocos dos Shorts (imagens em pé) são os do vídeo longo, só com o formato trocado
+    for b in ('estilo-cena', 'estilo-cenario'):
+        assert blocos[b + '-short'] == blocos[b].replace('Formato horizontal 16:9', 'Formato vertical 9:16')
     for nome, texto in blocos.items():
         assert texto.startswith(COMECO_DO_BLOCO), nome
         assert '\n' not in texto, f'{nome}: o bloco é um parágrafo só'

@@ -45,11 +45,14 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 4. **Histórias 20 e 21 (04/12/2026):** a base da 20 foi aprovada e as
    respostas do usuário já estão nela (vilão aluno, mistério resolvido no
    fim, duto, "ATRÁS"); o próximo passo é a narração, para aprovar.
-   **Shorts:** o trailer 01, "NÃO TIRE ZERO AQUI 😭", está montado em
-   `producao/shorts/01-nao-tire-zero-aqui/` (passou no padrão; esperando
-   aprovação, junto com a receita vertical `cerebro/modelo/montagem-short.json`).
-   O Short normal 01 ("O dia em que a diretora se apaixonou por mim") tem
-   a base e a narração em `roteiros/s01-diretora-apaixonada/`, para aprovar. A 21 está reservada: o usuário quer outra história
+   **Shorts:** o trailer 01 (recorte da imagem deitada) foi reprovado:
+   "a imagem ficou distorcida". Regras novas: cada Short tem as próprias
+   imagens, em pé, e um formato próprio, medido em Shorts de referência
+   (o usuário vai pôr alguns no Drive; medir com os scripts de sempre e
+   escrever `cerebro/modelo/alvos-short.json` e a receita dos Shorts). Os 3
+   Shorts de história estão em `roteiros/s01-*`, `s02-*` e `s03-*`. A
+   montagem ainda não aceita imagens em pé (a tela de trabalho é 16:9):
+   isso precisa entrar no `montar_teste.py` antes de montar. A 21 está reservada: o usuário quer outra história
    antes (propor uma, pela skill `cerebro-do-canal`; a próxima preferida do
    banco é a 22).
 5. **[usuário] Gerar no ChatGPT o lote 3** e mandar (zip funciona bem).
@@ -359,8 +362,8 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-1. **O Short trailer 01 e a receita vertical**: aprovados?
-2. **O Short normal 01**: a base e a narração (`roteiros/s01-diretora-apaixonada/`).
+1. **Os Shorts de referência no Drive** (o usuário vai pôr).
+2. **Os Shorts S01 a S03**: as bases e as narrações.
 3. **Qual história vem antes da 21** (proposta minha: a 22).
 
 ## 7. O que mudou no fim da sessão
@@ -386,3 +389,5 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
   trailer 01 foi montado em pé e passou no padrão (o `montar_teste.py`
   ganhou o formato vertical e o "foco" de cada plano); a história do Short
   normal 01 foi registrada.
+- 04/12/2026: o trailer em pé foi reprovado; regras novas dos Shorts
+  (imagens próprias em pé, formato próprio); 3 Shorts de história.

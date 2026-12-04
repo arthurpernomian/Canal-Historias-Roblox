@@ -17,3 +17,8 @@ ZERO vira ZUMBI". Pedido do usuário: "Crie shorts como trailer". Status: [propo
   o repositório.
 - **Para publicar** [proposta]: o título é "NÃO TIRE ZERO AQUI 😭". Na descrição e no comentário fixado, vai o
   link do vídeo 01 quando ele sair.
+
+## Reprovado (04/12/2026)
+
+"O seu shorts teste não ficou bom. A imagem ficou distorcida." [usuário]. Cada quadro era um pedaço estreito da
+imagem deitada, ampliado umas 3 vezes [observado]. Regra nova: cada Short tem as próprias imagens, feitas em pé.
