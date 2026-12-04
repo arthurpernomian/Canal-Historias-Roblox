@@ -1,13 +1,13 @@
 {
   "video": "08-7-20-aproximacao.mp4",
   "duracao_s": 102.43,
-  "cortes": 42,
-  "cortes_por_minuto": 24.6,
-  "plano_mediano_s": 2.32,
-  "plano_mais_curto_s": 1.13,
-  "plano_mais_longo_s": 4.53,
+  "cortes": 47,
+  "cortes_por_minuto": 27.5,
+  "plano_mediano_s": 2.1,
+  "plano_mais_curto_s": 1.03,
+  "plano_mais_longo_s": 3.8,
   "palavras_por_minuto": 161,
   "ritmo_da_voz": 1.0,
-  "musica_abaixo_da_voz_db": 222.5,
+  "musica_abaixo_da_voz_db": 15.4,
   "lufs": -14.0
 }
