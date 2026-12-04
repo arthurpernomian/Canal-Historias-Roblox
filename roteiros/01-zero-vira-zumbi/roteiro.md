@@ -536,15 +536,15 @@ DUDUMBI, DOEU.
 
 | Tempo | Narração | Imagem | Som |
 |---|---|---|---|
-|  | Naquela noite, eu fiquei sozinho no portão da escola. | Portão, de longe: de noite, o Kromo zumbi (zumbi triste) sentado sozinho na calçada, debaixo do poste | música: mentor |
+|  | Naquela noite, fiquei sozinho no portão da escola. | Portão, de longe: de noite, o Kromo zumbi (zumbi triste) sentado sozinho na calçada, debaixo do poste | música: mentor |
 |  | Zumbi chora devagar: cada lágrima leva um minuto pra cair. | Portão, bem de perto: uma lágrima verde desce pelo rosto do Kromo zumbi (zumbi triste), bem devagar, e cai no chão | efeito: pingo |
-|  | Aí o Seu Rimaldo sentou do meu lado: | Portão, de frente: o Seu Rimaldo (sábio) sai da guarita balançando as chaves e se senta do lado dele | efeito: chaves balançando |
+|  | O Seu Rimaldo sentou do meu lado: | Portão, de frente: o Seu Rimaldo (sábio) sai da guarita balançando as chaves e se senta do lado dele | efeito: chaves balançando |
 |  | “Chorando verde no portão? Isso é dor de coração.” | Portão, por cima do ombro do Kromo zumbi: o Seu Rimaldo (sábio) fala, alisando o bigode | |
 |  | “Uuuh... o senhor... não entende...” | Portão, bem de perto: o Kromo zumbi (zumbi triste) fala e enxuga o rosto na manga | |
 |  | “Entendo, sim, menino, e vou te contar:” | Portão, de frente: o Seu Rimaldo (contente) fala, com o dedo para cima | |
 |  | “eu também já fui verde de assustar.” | Portão, bem de perto: enquanto o Seu Rimaldo fala, o Kromo zumbi (zumbi surpreso) leva um susto, de boca aberta | |
-|  | “Quando o meteoro caiu, eu tinha a sua idade.” | Quadra, de longe: a lembrança, em sépia, enquanto o Seu Rimaldo conta: o meteoro caindo na quadra, há cinquenta anos (a imagem da parte 1) | |
-|  | “Tirei zero e fui o primeiro zumbi da cidade.” | Quadra, de cima: a lembrança, enquanto o Seu Rimaldo conta: um menino magro e verde, sozinho no meio da quadra, com a prova na mão | |
+|  | “Quando o meteoro caiu, eu tinha a sua idade.” | Quadra, de longe: a lembrança, em sépia, enquanto o Seu Rimaldo conta: o meteoro caindo na quadra, há cinquenta anos; é a imagem da parte 1 | |
+|  | “Tirei zero e fui o primeiro zumbi da cidade.” | Quadra, de cima: a lembrança, enquanto o Seu Rimaldo conta: o Rimaldo menino, magro e verde, sozinho no meio da quadra, com a prova na mão | |
 |  | “Fiquei um ano inteiro verde, sem passar,” | Sala de aula, de longe: a lembrança, em sépia, enquanto o Seu Rimaldo conta: o Rimaldo menino, verde, dorme em cima do caderno e cai da carteira | |
 |  | “e professor nenhum conseguia me ensinar.” | Sala de aula, bem de perto: a lembrança, enquanto o Seu Rimaldo conta: o Rimaldo menino (confuso) olha uma conta enorme no quadro | |
 |  | “Até que eu notei, num dia qualquer:” | Portão, de frente: o Seu Rimaldo (sábio) fala, olhando as estrelas | |
@@ -555,15 +555,16 @@ DUDUMBI, DOEU.
 |  | “E você, no primeiro ano, neste portão chegou,” | Portão, de frente: o Seu Rimaldo (sábio) fala e aponta para o portão | |
 |  | “de capuz novinho, e me contou:” | Portão, de longe: a lembrança, enquanto o Seu Rimaldo fala: o Kromo pequeno entra correndo pelo portão, com um capuz de zumbi novinho e enorme | |
 |  | “É pra rirem de mim no lugar dela.” | Portão, bem de perto: a lembrança: o Kromo pequeno (envergonhado) fala, segurando o capuz enorme | |
-|  | Aí eu lembrei: a Duda pequena chorando, e eu pedindo um capuz de zumbi pra minha avó. | Cozinha, de frente: a lembrança: a avó costura o capuz de zumbi; o Kromo pequeno (pensativo) espera do lado dela | |
-|  | Só que ela faltou o resto da semana e nunca viu. | Pátio, de frente: a lembrança: o Kromo pequeno, de capuz, faz pose de zumbi, e todo mundo ri; no banco, o lugar da Duda está vazio | |
+|  | Aí eu lembrei: a Duda pequena chorando, | Pátio, de longe: a lembrança: a Duda pequena, verde, chora escondida atrás de uma árvore; é a imagem da parte 4 | |
+|  | e eu pedindo um capuz de zumbi pra minha avó. | Cozinha, de frente: a lembrança: a avó costura o capuz de zumbi; o Kromo pequeno (pensativo) espera do lado dela | |
+|  | Mas ela faltou o resto da semana e nunca viu. | Pátio, de frente: a lembrança: o Kromo pequeno, de capuz, faz pose de zumbi, e todo mundo ri; no banco, o lugar da Duda está vazio | |
 |  | Aí ele falou sem rimar, e até o poste piscou: | Portão, de cima: o Seu Rimaldo (sério) tira o boné; o poste em cima deles pisca, como se levasse um susto | efeito: poste piscando |
 |  | “Zero é só onde a conta começa.” | Portão, bem de perto: o Seu Rimaldo (sério) fala, com a mão no peito | |
 |  | “E cada um conta do seu jeito.” | Portão, por cima do ombro do Seu Rimaldo: ele fala, e o Kromo zumbi (zumbi pensativo) escuta | |
 |  | “E o que você faz melhor que ninguém?” | Portão, de frente: o Seu Rimaldo (sério) pergunta | |
-|  | “Uuuh... piada...” | Portão, bem de perto: o Kromo zumbi (zumbi pensativo) responde | |
+|  | “Uuuh... piada...” | Portão, bem de perto: o Kromo zumbi (zumbi pensativo) responde, e o capuz cai em cima dos olhos dele | |
 |  | “Então faz a matemática virar piada.” | Portão, de cima: o Seu Rimaldo (sério) fala, se levanta e põe o boné de volta | |
-|  | E foi embora rimando: “Boa noite, menino, e vai devagarinho.” | Portão, de longe: o Seu Rimaldo (piscando) sai andando e balançando as chaves | |
+|  | E foi embora rimando: “Boa noite, menino, e vai devagarinho.” | Portão, de longe: o Seu Rimaldo (piscando) fala e sai andando, balançando as chaves | |
 
 Legenda em vermelho: DEVAGAR, CORAÇÃO, VERDE, PRIMEIRO ZUMBI, RIMA, PRIMEIRO ANO, CAPUZ, ZERO,
 COMEÇA, PIADA.
@@ -577,108 +578,110 @@ COMEÇA, PIADA.
 |  | “Uuuh... cinco, seis... sete, oito!” | Cozinha, de baixo: o Kromo zumbi (zumbi feliz) canta e dança, contando nos dedos verdes | |
 |  | “Uuuh... sete vezes oito...” | Cozinha, bem de perto: o Kromo zumbi (zumbi feliz) canta e aponta o caderno: “7 × 8 = 56” | |
 |  | “Uuuh... cinquenta e seis!” | Cozinha, de cima: o Kromo zumbi (zumbi feliz) canta e gira na cadeira | |
-|  | A minha mãe apareceu: “Filho... você tá estudando?” | Cozinha, de frente: a mãe (surpresa) entra de pijama e leva um susto | |
-|  | “Uuuh... e aprendendo...” | Cozinha, bem de perto: o Kromo zumbi (zumbi feliz) responde, todo orgulhoso | |
+|  | A minha mãe apareceu: “Filho... você tá estudando?” | Cozinha, de frente: a mãe (surpresa) entra de pijama, leva um susto e pergunta | |
+|  | “Uuuh... e aprendendo... mãe...” | Cozinha, bem de perto: o Kromo zumbi (zumbi feliz) responde, todo orgulhoso | |
 |  | Era o Funk do Sete Vezes Oito, primo do Funk do Recreio. | Cozinha, de longe: a mãe (feliz) dança junto, sem querer, e os dois dançam devagar | |
-|  | Aí eu fui guardar o envelope amassado e vi aquele concerteza. | Cozinha, de cima: o Kromo zumbi tira o envelope amassado do fundo da mochila; a palavra “CONCERTEZA” bem grande | |
+|  | Guardando o envelope amassado, eu vi aquele concerteza. | Cozinha, de cima: o Kromo zumbi tira o envelope amassado do fundo da mochila; a palavra “CONCERTEZA” bem grande | |
 |  | E ouvi a Duda na minha cabeça: “Com certeza, separado.” | Cozinha, bem de perto: o Kromo zumbi (zumbi surpreso) leva um susto; num balão em cima dele, a Duda (séria) fala e risca o “CONCERTEZA” | efeito: caneta riscando |
 |  | “Uuuh... só o Vitório... escreve... assim...” | Rua do outdoor, de longe: de noite, os outdoors do Vitório pela cidade, todos com “CONCERTEZA”; a voz do Kromo zumbi fala | |
 |  | “Uuuh... a prova... tá... na letra.” | Cozinha, de frente: o Kromo zumbi (zumbi bravo) fala e bate o punho na mesa, e os cadernos pulam | |
-|  | No sábado, enquanto os outros faziam a recuperação, | Cursinho, fachada, de longe: de manhã, o Kromo zumbi (zumbi andando) entra escondido no cursinho | |
-|  | eu voltei no cursinho atrás das provas. | Gráfica do cursinho, de longe: o Kromo zumbi entra na gráfica, bem devagar | |
-|  | E achei o Kauã, parado na gráfica desde quinta. | Gráfica do cursinho, de frente: o Kauã zumbi (dormindo) de pé no meio da gráfica, com um casaco pendurado no braço | |
+|  | No sábado, na hora da recuperação, voltei no cursinho. | Cursinho, fachada, de longe: de manhã, o Kromo zumbi (zumbi andando) entra escondido no cursinho | |
+|  | E achei o Kauã, parado na gráfica desde quinta. | Gráfica do cursinho, de longe: o Kromo zumbi entra na gráfica; no meio dela, o Kauã zumbi (dormindo), de pé | |
 |  | O vigia tinha usado ele de cabide. | Gráfica do cursinho, bem de perto: o casaco do vigia pendurado no braço esticado do Kauã zumbi | |
 |  | E a pomba tinha botado ovo. | Gráfica do cursinho, de cima: o ninho na cabeça do Kauã zumbi, com três ovinhos; a pomba pula de alegria em volta | |
 |  | Ninguém tinha reparado que ele sumiu, nem ele. | Gráfica do cursinho, de frente: o Kauã zumbi (confuso) acorda e boceja, bem devagar | |
-|  | “Uuuh... já... acabou... a invasão?” | Gráfica do cursinho, bem de perto: o Kauã zumbi (confuso) pergunta, ainda abraçado à prova da semana que vem e aos envelopes | |
+|  | “Uuuh... já... acabou... a invasão?” | Gráfica do cursinho, bem de perto: o Kauã zumbi (confuso) pergunta | |
+|  | “Uuuh... faz... dois dias...” | Gráfica do cursinho, por cima do ombro do Kauã zumbi: o Kromo zumbi (zumbi bobo) responde, e a pomba sai voando do ninho | |
+|  | “Uuuh... mas eu... trouxe... lembrancinha...” | Gráfica do cursinho, de frente: o Kauã zumbi (orgulhoso) fala e mostra a prova da semana que vem, com o carimbo da escola, e a pilha de envelopes com “CONCERTEZA” | |
 
 Legenda em vermelho: PIADA, FUNK, SETE VEZES OITO, CINQUENTA E SEIS, CONCERTEZA, COM CERTEZA,
-SEPARADO, CABIDE, OVO, INVASÃO.
+SEPARADO, CABIDE, OVO, LEMBRANCINHA.
 
 ### 20:25 · Clímax público
 
 | Tempo | Narração | Imagem | Som |
 |---|---|---|---|
-|  | Sábado à noite, a quadra virou festa: balão, luz e telão. | Quadra, de longe: de noite, a festa: o meteoro iluminado, o telão, balões na grade e a faixa do patrocínio | música: festa |
+|  | Sábado à noite, a festa: balão, luz e telão. | Quadra, de longe: de noite, a festa: o meteoro iluminado, o telão, balões na grade e a faixa do patrocínio | música: festa |
 |  | Quem estudou com a Duda passou e entrou. | Quadra, de cima: os alunos que voltaram a ser gente entram dançando; a Duda (séria) confere uma lista | |
-|  | Quem pagou o cursinho ficou do lado de fora da grade: | Portão, de longe: do lado de fora da grade, uma fila de zumbis (tristes) olhando a festa, cada um com o recibo do cursinho | |
+|  | Quem pagou o cursinho ficou fora da grade: | Portão, de longe: do lado de fora da grade, uma fila de zumbis (tristes) olhando a festa, cada um com o recibo do cursinho | |
 |  | “Uuuh... pagou... e não... passou...” | Portão, bem de perto: um zumbi (triste) geme, com o rosto na grade, segurando um brócolis | |
 |  | E o Vitório, no microfone da Duda: | Quadra, de frente: o Vitório (sorrindo) toma o microfone da mão da Duda (brava) e sobe no palco correndo | |
 |  | “Zumbis lá fora, segunda-feira tem desconto: pagou, passou!” | Quadra, de baixo: o Vitório (sorrindo) fala de braços abertos, com o dente brilhando | |
-|  | Aí o Seu Rimaldo abriu o portão e rimou: | Portão, de frente: o Seu Rimaldo (contente) gira a chave e abre o portão | efeito: portão rangendo |
+|  | O Seu Rimaldo abriu o portão pra mim: | Portão, de frente: o Seu Rimaldo (contente) gira a chave e abre o portão | efeito: portão rangendo |
 |  | “Pode entrar, menino, que a festa é o seu destino.” | Portão, por cima do ombro do Seu Rimaldo: ele fala; lá fora, sozinho, o Kromo zumbi (zumbi bravo) levanta a cabeça | |
-|  | Foi a entrada mais dramática e mais lenta da história. | Quadra, de longe: o Kromo zumbi (zumbi andando) entra na festa em câmera lenta, com vento no capuz; a festa abre caminho | |
-|  | Deu tempo de o DJ tocar três músicas. | Quadra, de cima: o Kromo zumbi ainda no meio do caminho; o DJ (entediado) troca de música e boceja | |
+|  | Foi a entrada mais dramática e mais lenta da história: | Quadra, de longe: o Kromo zumbi (zumbi andando) entra na festa em câmera lenta, com vento no capuz; a festa abre caminho | |
+|  | deu tempo de tocar três músicas. | Quadra, de cima: o Kromo zumbi ainda no meio do caminho; o DJ (entediado) troca de música e boceja | |
 |  | O DJ me barrou: “Zumbi não sobe no palco.” | Quadra, de frente: o DJ (sério), de óculos escuros, fala e cruza os braços na frente da escada do palco | |
-|  | Então eu fiz a voz da diretora: | Quadra, bem de perto: o Kromo zumbi (zumbi feliz) põe a mão na boca, como um megafone | |
+|  | Então eu imitei a diretora: | Quadra, bem de perto: o Kromo zumbi (zumbi feliz) põe a mão na boca, como um megafone | |
 |  | “Uuuh... atenção... DJ... entrega... o microfone...” | Quadra, de baixo: o Kromo zumbi fala com a voz grossa da diretora; o DJ (assustado) leva um susto e entrega o microfone | |
-|  | E a diretora de verdade: “Ué, quando foi que eu falei isso?” | Quadra, de frente: a diretora (sem entender nada) fala, olhando para os lados | |
+|  | A diretora de verdade: “Ué, quando eu falei isso?” | Quadra, de frente: a diretora (sem entender nada) fala, olhando para os lados | |
 |  | “Uuuh... parem... a música!” | Quadra, de cima: o Kromo zumbi (zumbi bravo) fala no microfone, e a festa inteira para de dançar | música para 3 s |
-|  | “Uuuh... olhem... o telão...” | Quadra, bem de perto: o Kromo zumbi (zumbi bravo) fala e aponta para o telão | |
-|  | No telão, o concerteza do envelope e o do outdoor: | Quadra, de longe: o telão mostra, lado a lado, o “CONCERTEZA” do envelope e o do outdoor | |
-|  | a mesma letra, o mesmo erro. | Quadra, bem de perto: as duas palavras se sobrepõem no telão e batem certinho | |
-|  | Aí entrou o Kauã, com um carrinho: “Uuuh... entrega... do cursinho...” | Quadra, de frente: o Kauã zumbi (concentrado) entra empurrando um carrinho cheio de papel, bem devagar; a pomba vai na frente | |
-|  | Ele virou tudo no palco. | Quadra, de cima: o Kauã zumbi vira o carrinho, e uma montanha de envelopes cai no palco | efeito: papel caindo |
-|  | E a diretora pegou uma folha: “A prova da semana que vem?” | Quadra, bem de perto: a diretora (chocada) pega a prova com o carimbo da escola | |
+|  | “Uuuh... olhem... o telão...” | Quadra, bem de perto: o Kromo zumbi (zumbi bravo) fala, aponta para o telão e quase cai do palco | |
+|  | No telão, o envelope e o outdoor: | Quadra, de longe: o telão mostra, lado a lado, o “CONCERTEZA” do envelope e o do outdoor | |
+|  | “Uuuh... mesma letra... mesmo erro...” | Quadra, bem de perto: no telão, as duas palavras se sobrepõem e batem certinho; a voz do Kromo zumbi fala | |
+|  | Aí chegou o Kauã, com um carrinho: | Quadra, de frente: o Kauã zumbi (concentrado) entra empurrando um carrinho cheio de papel, bem devagar; a pomba vai na frente | |
+|  | “Uuuh... entrega... do cursinho...” | Quadra, de cima: o Kauã zumbi fala e vira o carrinho, e uma montanha de envelopes cai no palco | efeito: papel caindo |
+|  | A diretora leu: “A prova da semana que vem?” | Quadra, bem de perto: a diretora (chocada) pega uma folha com o carimbo da escola | |
 |  | “Ela só existe na gráfica do Vitório!” | Quadra, de frente: a diretora (desconfiada) fala e olha para o Vitório, que dá um pulo para trás | |
 |  | “Isso não prova nada! Qualquer um escreve concerteza!” | Quadra, de baixo: o Vitório (nervoso) fala, puxando a gola da camisa | |
 |  | “Uuuh... então... escreve... com certeza...” | Quadra, de frente: o Kromo zumbi (zumbi feliz) fala e estende uma caneta para ele | |
-|  | “Uuuh... aqui... pra gente... professor.” | Quadra, de longe: o Kromo zumbi (zumbi feliz) fala e aponta uma folha em branco no telão | |
+|  | “Uuuh... aqui... pra gente... professor.” | Quadra, de longe: o Kromo zumbi (zumbi feliz) fala e aponta uma folha em branco no telão; o Vitório (nervoso) tropeça para trás | |
 |  | E a festa inteira gritou: “Es-cre-ve! Es-cre-ve!” | Quadra, de cima: a festa inteira (animada) grita e bate o pé; lá fora, os zumbis batem na grade, devagar | música para 2 s |
 |  | Ele escreveu, todo orgulhoso: concerteza, tudo junto. | Quadra, bem de perto: a mão do Vitório escreve “CONCERTEZA” bem grande, com a língua de fora | |
-|  | A Duda subiu no palco com a caneta vermelha: | Quadra, de baixo: a Duda (brava) sobe correndo no palco e risca o “CONCERTEZA” | efeito: caneta riscando |
+|  | A Duda subiu com a caneta vermelha: | Quadra, de baixo: a Duda (brava) sobe correndo no palco e risca o “CONCERTEZA” | efeito: caneta riscando |
 |  | “Com certeza, separado.” | Quadra, bem de perto: a Duda (séria) fala e escreve “COM CERTEZA” por cima, separado | |
-|  | O Vitório correu pro portão, e o Seu Rimaldo rimou: | Portão, de frente: o Vitório (em pânico) corre para o portão; o Seu Rimaldo (piscando) abre o portão de uma vez | |
-|  | “Pode fugir, o portão tá aberto, mas o caminho não tá deserto!” | Portão, de longe: o Seu Rimaldo fala, e uma onda de zumbis entra pelo portão aberto, bem devagar | |
-|  | Foi o primeiro engarrafamento de zumbi da história. | Portão, de cima: o Vitório (em pânico) espremido no meio dos zumbis, que andam um passinho por minuto | |
-|  | E bem no portão, parado, tava o Kauã: “Uuuh... oi... professor...” | Portão, bem de perto: o Kauã zumbi (feliz) fala, parado no meio do portão, de braços abertos | |
+|  | A quadra inteira pulou, até os zumbis: dois centímetros. | Quadra, de longe: a festa (animada) pula e comemora; lá fora, os zumbis (felizes) pulam um tiquinho | efeito: festa comemorando |
+|  | O Vitório fugiu, e o Seu Rimaldo rimou: | Portão, de frente: o Vitório (em pânico) corre para o portão; o Seu Rimaldo (piscando) abre o portão de uma vez | |
+|  | “Pode fugir, o portão tá aberto,” | Portão, por cima do ombro do Seu Rimaldo: ele fala, de braços abertos, e o Vitório passa correndo | |
+|  | “mas o caminho não tá deserto!” | Portão, de longe: enquanto o Seu Rimaldo fala, uma onda de zumbis entra pelo portão aberto, bem devagar | |
+|  | Foi o primeiro engarrafamento de zumbi da cidade. | Portão, de cima: o Vitório (em pânico) espremido no meio dos zumbis, que andam um passinho por minuto | |
+|  | Ali, parado, tava o Kauã: “Uuuh... oi... professor...” | Portão, bem de perto: o Kauã zumbi (feliz) fala, parado no meio do portão, de braços abertos | |
 |  | Ninguém passa pelo Kauã, ainda mais com pressa. | Portão, de frente: o Vitório (em pânico) bate no Kauã zumbi e cai sentado; a pomba bica o cabelo de gel dele | |
-|  | E o Vitório confessou: “Tá bom, eu imprimia as provas da escola!” | Portão, de baixo: no chão, o Vitório (nervoso) fala; em volta dele, a diretora (brava), os pais e os alunos | |
+|  | Ele confessou: “Tá bom, eu imprimia as provas da escola!” | Portão, de baixo: no chão, o Vitório (nervoso) fala; em volta dele, a diretora (brava), os pais e os alunos | |
 |  | “Era só fazer um gabarito errado e esperar o cursinho encher!” | Portão, bem de perto: o Vitório (em pânico) fala, com o cabelo de gel todo arrepiado | |
-|  | “E escolhi a sua mochila porque você fala mais que todo mundo!” | Portão, por cima do ombro do Kromo zumbi: o Vitório (furioso) fala e aponta para ele | |
-|  | “E por causa do bigode!” | Portão, de frente: o Vitório (furioso) fala e aponta o próprio lábio, sem bigode | |
-|  | A diretora rasgou a minha suspensão, mas avisou: | Quadra, de frente: a diretora (satisfeita) rasga um papel escrito “SUSPENSO” | |
-|  | “Regra é regra: zumbi só volta a ser gente passando numa prova.” | Quadra, bem de perto: a diretora (séria) fala, de braços cruzados | |
+|  | “Escolhi a sua mochila porque você fala mais que todo mundo!” | Portão, por cima do ombro do Kromo zumbi: o Vitório (furioso) fala e aponta para ele | |
+|  | “E por causa do bigode!” | Portão, de frente: o Vitório (furioso) fala e aponta o próprio lábio; o Kromo zumbi (zumbi envergonhado) esconde o canetão atrás das costas | |
+|  | A diretora rasgou a minha suspensão: “Cancelada.” | Quadra, de frente: a diretora (satisfeita) fala e rasga um papel escrito “SUSPENSO” | |
+|  | “Mas regra é regra: zumbi só vira gente passando na prova.” | Quadra, bem de perto: a diretora (séria) fala, de braços cruzados | |
 |  | “Uuuh... então... me dá... dez minutos...” | Quadra, de baixo: o Kromo zumbi (zumbi feliz) fala e sobe correndo no palco, bem devagar | |
 |  | “Uuuh... cinco, seis... sete, oito!” | Quadra, de cima: o Kromo zumbi canta, de fone de DJ, e a festa inteira dança o Funk do Sete Vezes Oito, bem devagar | efeito: batida de funk |
-|  | O show de talentos que eu sonhei virou uma aula. | Quadra, de frente: gente e zumbis dançando juntos em câmera lenta; o Seu Rimaldo (rindo) também dança | |
-|  | E a diretora: “Três perguntas no telão, dez segundos cada, valendo!” | Quadra, de longe: a diretora (séria) fala; no telão, “7 × 8 = ?” e a contagem de 10 segundos | efeito: tique-taque |
+|  | O show de talentos que eu sonhei virou uma aula. | Quadra, de frente: gente e zumbis dançando juntos em câmera lenta; o Seu Rimaldo (rindo) entra dançando na roda | |
+|  | A diretora: “Três perguntas, dez segundos cada, valendo!” | Quadra, de longe: a diretora (séria) fala; no telão, “7 × 8 = ?” e a contagem de 10 segundos | efeito: tique-taque |
 |  | Os zumbis responderam juntos: “Uuuh... cinquenta... e seis...” | Quadra, de cima: os zumbis (concentrados) falam juntos e levantam plaquinhas com “56” | |
-|  | Depois, um silêncio comprido. | Quadra, de frente: a Duda (nervosa) aperta a caneta; o Kromo zumbi (zumbi assustado) fecha os olhos | música para 6 s |
+|  | A nota demorou mais que zumbi atravessando a rua. | Quadra, de frente: a Duda (nervosa) aperta a caneta; o Kromo zumbi (zumbi assustado) esconde o rosto no capuz | música para 6 s |
 |  | Dez. | Quadra, bem de perto: no telão, “KROMO: 10” | pausa 1,5 s; efeito: brilho do meteoro |
-|  | O primeiro dez da minha vida. | Quadra, de longe: o meteoro brilha verde, e o Kromo volta a ser gente no palco, numa fusão | |
+|  | O primeiro dez da minha vida. | Quadra, de longe: o meteoro brilha verde, e o Kromo volta a ser gente no palco, numa fusão; a Duda (surpresa) dá um pulo | |
 |  | E o único verde que sobrou foi o moletom. | Quadra, de frente: o Kromo (surpreso) olha as próprias mãos, de pele normal; o capuz de zumbi continua verde | |
 |  | Aí o meteoro brilhou de novo, | Quadra, de cima: uma onda de brilho atravessa a multidão | |
 |  | e todo mundo voltou a ser gente, em onda. | Quadra, de longe: os zumbis voltam a ser gente, um atrás do outro, pulando de alegria | |
 
-Legenda em vermelho: DESCONTO, DESTINO, MAIS LENTA, MICROFONE, PAREM, CONCERTEZA, MESMA LETRA,
+Legenda em vermelho: DESCONTO, DESTINO, MAIS LENTA, MICROFONE, PAREM, MESMA LETRA, ENTREGA,
 ESCREVE, COM CERTEZA, ENGARRAFAMENTO, BIGODE, PROVA, DEZ, MOLETOM.
 
 ### 23:00 · Resolução
 
 | Tempo | Narração | Imagem | Som |
 |---|---|---|---|
-|  | Atrás do palco, eu pedi desculpa: | Quadra, de longe: atrás do palco, o Kromo (envergonhado), de novo gente, chega perto da Duda (séria) | música: Duda |
-|  | “Duda, me desculpa pelo Dudumbi.” | Quadra, de frente: o Kromo (envergonhado) fala, com a mão no capuz | |
+|  | Atrás do palco, eu falei: “Duda, desculpa pelo Dudumbi.” | Quadra, de cima: atrás do palco, o Kromo (envergonhado), de novo gente, entra correndo atrás da Duda (séria) e fala | música: Duda |
 |  | “Eu nem lembrava, e isso é pior ainda.” | Quadra, bem de perto: o Kromo (triste) fala, olhando para o chão | |
 |  | “E esse moletom eu pedi pra minha avó” | Quadra, por cima do ombro da Duda: o Kromo (envergonhado) fala e mostra o capuz de zumbi | |
 |  | “pra rirem de mim no seu lugar.” | Quadra, de frente: a Duda (surpresa) leva um susto, enquanto o Kromo fala | |
 |  | “Só que você não voltou pra ver.” | Quadra, bem de perto: a Duda (triste) escuta, com os olhos cheios de lágrimas, enquanto o Kromo fala | |
-|  | No show de talentos, a Duda me chamou no palco | Quadra, de frente: no palco, a Duda (nervosa) fala no microfone; o Kromo (surpreso) entra correndo | |
+|  | No show de talentos, a Duda me chamou | Quadra, de frente: no palco, a Duda (nervosa) fala no microfone; o Kromo (surpreso) entra correndo | |
 |  | e cochichou, só pra mim: “Oi, zumbi.” | Quadra, bem de perto: a Duda (envergonhada) cochicha, tampando o microfone com a mão | |
 |  | “Eu não sou mais zumbi.” | Quadra, de frente: o Kromo (feliz) fala e mostra as mãos de gente | |
 |  | “Pra mim, é.” | Quadra, bem de perto: a Duda (envergonhada) fala e fica vermelha | |
-|  | E ela ficou da cor da caneta dela. | Quadra, de longe: o rosto da Duda, vermelho, ao lado da caneta vermelha (na edição); a plateia (surpresa) leva um susto | |
-|  | E eu contei uma piada sobre mim mesmo: | Quadra, de baixo: o Kromo (confiante) segura o microfone, debaixo do holofote | |
+|  | E ela ficou da cor da caneta dela. | Quadra, de longe: o rosto da Duda, vermelho, ao lado da caneta vermelha; a plateia (surpresa) leva um susto | |
+|  | E contei uma piada sobre mim mesmo: | Quadra, de baixo: o Kromo (confiante) segura o microfone, debaixo do holofote | |
 |  | “A pior parte de virar zumbi não foi ficar verde.” | Quadra, de frente: o Kromo (confiante) fala para a plateia | |
 |  | “Foi a minha mãe descobrir que eu como brócolis.” | Quadra, bem de perto: o Kromo (piscando) fala; na plateia, a mãe (orgulhosa) levanta um brócolis | música para 2 s |
 |  | E a Duda riu, pela primeira vez em cinco anos: | Quadra, de frente: a Duda (rindo) cai na gargalhada, de olhos fechados | |
-|  | uma risada escandalosa, com ronquinho e tudo. | Quadra, bem de perto: a Duda (rindo) tenta esconder a boca, desiste e ri mais alto | efeito: risada com ronquinho |
+|  | uma risada escandalosa, com ronquinho e tudo. | Quadra, bem de perto: a Duda (rindo) tampa a boca, desiste e ri mais alto | efeito: risada com ronquinho |
 |  | E a escola inteira riu junto. | Quadra, de longe: a festa inteira (rindo) ri junto; o Kauã, de novo gente, cai da cadeira de tanto rir | efeito: risada da plateia |
 |  | Piada boa é aquela em que ninguém sai chorando. | Quadra, bem de perto: o Kromo (feliz) e a Duda (rindo), lado a lado no palco | |
 
-Legenda em vermelho: DESCULPA, DUDUMBI, MOLETOM, NO SEU LUGAR, OI ZUMBI, PRA MIM É, BRÓCOLIS,
-RIU, NINGUÉM SAI CHORANDO.
+Legenda em vermelho: DUDUMBI, MOLETOM, NO SEU LUGAR, OI ZUMBI, PRA MIM É, BRÓCOLIS, RIU,
+NINGUÉM SAI CHORANDO.
 
 ### 23:50 · Pergunta ao público
 
@@ -693,30 +696,31 @@ Legenda em vermelho: QUAL MATÉRIA, COMENTÁRIOS.
 
 | Tempo | Narração | Imagem | Som |
 |---|---|---|---|
-|  | Na delegacia, o Vitório escreveu a confissão, | Delegacia, de longe: o Vitório (nervoso) escreve numa mesa; um policial (sério) espera, de braços cruzados | música: cidade |
-|  | com concerteza cinco vezes, e tirou zero. | Delegacia, bem de perto: a folha da confissão, com “CONCERTEZA” cinco vezes e um zero vermelho enorme | |
-|  | E, nesta cidade, zero é zero: “Uuuh... concerteza... não...” | Delegacia, de frente: o Vitório fica verde numa fusão, vira o Vitório zumbi (em pânico), fala e cai da cadeira | efeito: brilho do meteoro |
-|  | A Duda e eu abrimos o Reforço do Zumbi, de graça. | Biblioteca, de longe: a Duda (séria) e o Kromo (feliz) dão aula para uma sala lotada; na edição, a faixa “REFORÇO DO ZUMBI” | |
-|  | A primeira aluna foi a zumbizinha, e o pior aluno, o Vitório. | Biblioteca, de frente: a zumbizinha (feliz) entra correndo de mochila de unicórnio; no fundo, o Vitório zumbi (confuso) baba no caderno | |
-|  | O outdoor virou nosso, conferido pela Duda: | Rua do outdoor, de longe: o outdoor novo, com o Kromo e a Duda fazendo joinha; a Duda (séria) sobe a escada correndo, de caneta na mão | |
+|  | Na delegacia, o Vitório confessou tudo por escrito, | Delegacia, de longe: o Vitório (nervoso) escreve numa mesa; um policial (sério) espera, de braços cruzados | música: cidade |
+|  | com cinco concertezas, e tirou zero: | Delegacia, bem de perto: a folha da confissão, com “CONCERTEZA” cinco vezes e um zero vermelho enorme | |
+|  | “Uuuh... concerteza... não...” | Delegacia, de frente: o Vitório fica verde numa fusão, vira o Vitório zumbi (em pânico), fala e cai da cadeira | efeito: brilho do meteoro |
+|  | No nosso Reforço do Zumbi, de graça, | Biblioteca, de longe: a Duda (séria) e o Kromo (feliz) dão aula para uma sala lotada; na edição, a faixa “REFORÇO DO ZUMBI” | |
+|  | a Duda ensina com cor, e eu, com piada. | Biblioteca, de frente: a Duda (séria) mostra os cadernos coloridos; o Kromo (rindo) faz careta de zumbi, e um aluno cai da cadeira de rir | |
+|  | A primeira aluna foi a zumbizinha; o pior, o Vitório. | Biblioteca, de cima: a zumbizinha (feliz) entra correndo de mochila de unicórnio; no fundo, o Vitório zumbi (confuso) baba no caderno | |
+|  | O outdoor mudou, conferido pela Duda: | Rua do outdoor, de longe: o outdoor novo, com o Kromo e a Duda fazendo joinha; a Duda (séria) sobe a escada correndo, de caneta na mão | |
 |  | “Reforço do Zumbi, de graça, com certeza.” | Rua do outdoor, bem de perto: a Duda lê e confere cada letra; na edição, “REFORÇO DO ZUMBI. DE GRAÇA. COM CERTEZA.” | |
-|  | As provas agora saem da impressora da escola, que imprime torto. | Corredor, de frente: na secretaria, a impressora velha solta uma prova toda torta; a diretora (cansada) entorta a cabeça para ler | efeito: impressora engasgando |
+|  | A diretora: “Agora as provas saem daqui, tortas, mas honestas.” | Corredor, de frente: a diretora (satisfeita) fala; do lado, a impressora velha da secretaria solta uma prova toda torta | efeito: impressora engasgando |
 |  | O Vitório zumbi bateu um recorde: cem metros em duas horas. | Pista, de longe: o Vitório zumbi (cansado) cruza a linha de chegada; o placar marca “2 H”; um caracol chega antes dele | |
-|  | Regra nova: nenhuma festa fecha o portão pra zumbi. | Portão, de frente: o Seu Rimaldo (contente) prende o portão aberto com uma corrente de flores; os zumbis entram dançando | |
-|  | O Seu Rimaldo disse “bom dia” sem rimar, e três pessoas desmaiaram. | Portão, de longe: o Seu Rimaldo (cumprimentando) acena, e três pessoas caem desmaiadas na calçada | efeito: três tombos |
-|  | O Kauã passou e pediu pra refazer: “Quero meu zero de volta.” | Sala de aula, de frente: o Kauã (feliz), de pele normal e com a pomba, fala e levanta a mão; a professora (desconfiada) olha por cima dos óculos | |
-|  | A Duda contou a piada do livro triste e riu junto com todo mundo. | Biblioteca, de cima: a Duda (rindo) conta a piada, e a turma inteira (rindo) cai na risada | |
-|  | Em casa, a minha mãe ainda serve brócolis: “Por via das dúvidas.” | Cozinha, de frente: a mãe (desconfiada) fala e põe um prato enorme de brócolis na frente do Kromo (envergonhado) | |
-|  | “Mãe, eu sou gente de novo.” | Cozinha, bem de perto: o Kromo (bravo) responde, empurrando o prato | |
-|  | E, na segunda, a Duda chegou de moletom de zumbi, | Portão, de longe: a Duda (envergonhada) entra pelo portão com um moletom de zumbi roxo, de capuz | |
-|  | roxo, costurado pela minha avó: | Portão, bem de perto: o capuz roxo, com os pontos da costura; lá atrás, a avó (feliz) acena | |
-|  | “Pra ninguém rir de zumbi sozinho.” | Portão, de frente: a Duda (envergonhada) fala, ajeitando o capuz roxo | |
-|  | E eu fiquei mais vermelho que a caneta dela. | Portão, bem de perto: o Kromo (apaixonado), vermelho até as orelhas, do lado da caneta vermelha da Duda | |
+|  | Festa nenhuma fecha mais o portão pra zumbi. | Portão, de frente: o Seu Rimaldo (contente) prende o portão aberto com uma corrente de flores; os zumbis entram dançando | |
+|  | O Seu Rimaldo deu “bom dia” sem rimar, e três desmaiaram. | Portão, de longe: o Seu Rimaldo (cumprimentando) acena e fala, e três pessoas caem desmaiadas na calçada | efeito: três tombos |
+|  | O Kauã passou e pediu: “Quero meu zero de volta!” | Sala de aula, de frente: o Kauã (feliz), de novo gente e com a pomba, fala e levanta a mão; a professora (desconfiada) olha por cima dos óculos | |
+|  | A Duda contou: “Por que o livro de matemática estava triste?” | Pátio, de frente: em cima de um banco, a Duda (nervosa) conta a piada para a escola, lendo um cartãozinho | |
+|  | Riu a escola toda, não só a mãe dela. | Pátio, de longe: a escola inteira (rindo) cai na risada, e a Duda (rindo) ri mais alto que todo mundo | efeito: risada da plateia |
+|  | Minha mãe ainda serve brócolis: “Por via das dúvidas.” | Cozinha, de frente: a mãe (desconfiada) fala e põe um prato enorme de brócolis na frente do Kromo (envergonhado) | |
+|  | “Mãe, eu sou gente de novo.” | Cozinha, bem de perto: o Kromo (bravo) responde e empurra o prato, e um brócolis cai no chão | |
+|  | Na segunda, a Duda chegou de moletom de zumbi roxo, | Portão, de longe: a Duda (envergonhada) entra pelo portão com um moletom de zumbi roxo, de capuz | |
+|  | costurado pela minha avó: “Pra ninguém rir de zumbi sozinho.” | Portão, de frente: a Duda (envergonhada) fala e ajeita o capuz roxo; lá atrás, a avó (feliz) acena | |
+|  | Fiquei mais vermelho que a caneta dela. | Portão, bem de perto: o Kromo (apaixonado), vermelho até as orelhas, do lado da caneta vermelha da Duda | |
 |  | Zero é só onde a conta começa. | Portão, de longe: o Kromo (feliz) e a Duda (rindo) entram juntos na escola, de capuz verde e roxo | |
 |  | E a minha tinha acabado de começar. | Portão, de cima: os dois sobem a escada da escola pulando os degraus | |
 
-Legenda em vermelho: CONCERTEZA, ZERO, REFORÇO DO ZUMBI, DE GRAÇA, TORTO, DUAS HORAS, PORTÃO,
-BOM DIA, ZERO DE VOLTA, BRÓCOLIS, ROXO, SOZINHO, COMEÇAR.
+Legenda em vermelho: CONCERTEZA, ZERO, REFORÇO DO ZUMBI, DE GRAÇA, TORTAS, DUAS HORAS, PORTÃO,
+BOM DIA, ZERO DE VOLTA, LIVRO, BRÓCOLIS, ROXO, SOZINHO, COMEÇAR.
 
 ### 24:55 · Fim
 
