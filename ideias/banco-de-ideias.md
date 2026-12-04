@@ -55,7 +55,7 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 | 18 | A GAMER famosa é a menina nova | aprovada, preferida ⭐ |
 | 19 | Minha PROFESSORA é uma SUPER-HEROÍNA | não escolhida |
 | 20 | A menina de trás é uma ESPIÃ | aprovada, preferida ⭐ |
-| 21 | GUARDA-COSTAS da filha do PREFEITO | aprovada, preferida ⭐ |
+| 21 | GUARDA-COSTAS da filha do PREFEITO | aprovada, preferida ⭐, base da história proposta em 03/12/2026 (`roteiros/21-guarda-costas/historia.md`), esperando aprovação |
 | 22 | Preso no PARQUE com o meu RIVAL | aprovada, preferida ⭐ |
 | 23 | O ZELADOR é um NINJA | aprovada, preferida ⭐ |
 | 24 | O ARMÁRIO sem número | não escolhida |
