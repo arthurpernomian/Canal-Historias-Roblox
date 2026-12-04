@@ -293,14 +293,7 @@
      "entra": {
       "de": "direita",
       "duracao": 0.35
-     },
-     "acoes": [
-      {
-       "tipo": "sai",
-       "para": "direita",
-       "quando": "foi"
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -326,7 +319,57 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "O",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-padaria.png",
+     "centro": [
+      0.49,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "misterioso-indo-embora",
+       "x": 0.7,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "sai",
+         "para": "direita",
+         "quando": "foi"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "expressao-bravo",
+       "x": 0.28,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "fala": true
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
@@ -567,14 +610,45 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulo",
-       "quando": "concerteza"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "CEM",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "objeto-envelope",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "concerteza"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
@@ -712,15 +786,44 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "FEZ",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.62,
+      1.6848
+     ],
+     "camadas": [
       {
-       "tipo": "pulinho",
-       "quando": "ninho"
+       "tipo": "peca",
+       "peca": "kaua-dormindo",
+       "x": 0.5,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "ninho"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
@@ -762,10 +865,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "pulo",
-       "quando": "ouro"
       }
      ],
      "trocas": [
@@ -773,15 +872,65 @@
        "peca": "kaua-serio",
        "quando": "envelope",
        "pulinho": true
-      },
-      {
-       "peca": "kaua-olhos-arregalados",
-       "quando": "ouro",
-       "pulinho": true
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "DISSE",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+     "centro": [
+      0.48000000000000004,
+      0.5
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "objeto-envelope",
+       "x": 0.28,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "kaua-serio",
+       "x": 0.68,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "ouro"
+        }
+       ],
+       "trocas": [
+        {
+         "peca": "kaua-olhos-arregalados",
+         "quando": "ouro",
+         "pulinho": true
+        }
+       ]
+      }
+     ]
+    }
+   }
   }
  ],
  "final": 0.35

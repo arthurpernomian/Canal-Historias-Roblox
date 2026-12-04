@@ -536,10 +536,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "pulo",
-       "quando": "respondi"
       }
      ]
     },
@@ -566,7 +562,69 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "KROMO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
+     "centro": [
+      0.5066666666666667,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluna-gritando",
+       "x": 0.2,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-feliz",
+       "x": 0.5,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "respondi"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluno-perguntando",
+       "x": 0.82,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.8000000000000003
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
@@ -807,7 +865,50 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "VOU",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+     "centro": [
+      0.3,
+      0.5
+     ],
+     "zoom": [
+      1.62,
+      1.6848
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "objeto-brocolis",
+       "x": 0.146,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-feliz",
+       "x": 0.454,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "fala": true
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
@@ -1129,10 +1230,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "treme",
-       "quando": "semana"
       }
      ]
     },
@@ -1155,7 +1252,55 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "PASSAR",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+     "centro": [
+      0.25,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "vitorio-rindo",
+       "x": 0.075,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "semana"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluna-zumbi-brocolis",
+       "x": 0.371,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
@@ -1538,16 +1683,45 @@
        "tipo": "pulinho",
        "quando": "amarelo"
       }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "É DIVISÃO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "centro": [
+      0.75,
+      0.5
      ],
-     "trocas": [
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
       {
-       "peca": "duda-brava",
-       "quando": "erro",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "duda-seria",
+       "x": 0.8,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "trocas": [
+        {
+         "peca": "duda-brava",
+         "quando": "erro",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
@@ -1576,15 +1750,46 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "sai",
-       "para": "baixo",
-       "quando": "verde"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "MÃO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "centro": [
+      0.7,
+      0.5
+     ],
+     "zoom": [
+      1.62,
+      1.6848
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluno-zumbi-andando",
+       "x": 0.7,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "sai",
+         "para": "baixo",
+         "quando": "verde"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",

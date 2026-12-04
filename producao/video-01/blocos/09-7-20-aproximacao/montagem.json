@@ -212,15 +212,44 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "DA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
       {
-       "tipo": "treme",
-       "quando": "vergonha"
+       "tipo": "peca",
+       "peca": "duda-nervosa",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "vergonha"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
@@ -315,7 +344,50 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "UUUH",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+     "centro": [
+      0.615,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "pose-zumbi-correndo",
+       "x": 0.45,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "duda-triste",
+       "x": 0.78,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
@@ -420,14 +492,59 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "pulo",
-       "quando": "engraçado"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "ENSINA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+     "centro": [
+      0.39199999999999996,
+      0.5
+     ],
+     "zoom": [
+      1.56,
+      1.6224
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-pensativo",
+       "x": 0.204,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "duda-bracos-cruzados",
+       "x": 0.58,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "engraçado"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
@@ -628,7 +745,50 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "DUAS",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+     "centro": [
+      0.471,
+      0.5
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-feliz",
+       "x": 0.292,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "duda-seria",
+       "x": 0.65,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
@@ -1011,16 +1171,60 @@
        "tipo": "pulinho",
        "quando": 0.13
       }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "VEZES",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "centro": [
+      0.542,
+      0.5
      ],
-     "trocas": [
+     "zoom": [
+      1.56,
+      1.6224
+     ],
+     "camadas": [
       {
-       "peca": "expressao-zumbi-dormindo",
-       "quando": "uuuuh",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "duda-seria",
+       "x": 0.354,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "espelhar": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-bobo",
+       "x": 0.73,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "fala": true,
+       "trocas": [
+        {
+         "peca": "expressao-zumbi-dormindo",
+         "quando": "uuuuh",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
@@ -1050,10 +1254,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "treme",
-       "quando": "caderno"
       }
      ],
      "trocas": [
@@ -1064,7 +1264,43 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "VERDE",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "centro": [
+      0.6,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-babando",
+       "x": 0.6,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "caderno"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
@@ -1101,7 +1337,36 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "O",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "centro": [
+      0.7,
+      0.5
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "duda-brava",
+       "x": 0.7,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
@@ -1335,10 +1600,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulinho",
-       "quando": "dentro"
       }
      ]
     },
@@ -1361,7 +1622,56 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "UUUH",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "centro": [
+      0.515,
+      0.5
+     ],
+     "zoom": [
+      1.62,
+      1.6848
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-bobo",
+       "x": 0.315,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "dentro"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "duda-seria",
+       "x": 0.715,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
@@ -1930,7 +2240,50 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "PIADA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "centro": [
+      0.615,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "pose-zumbi-correndo",
+       "x": 0.45,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "duda-seria",
+       "x": 0.78,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   }
  ],
  "final": 0.35

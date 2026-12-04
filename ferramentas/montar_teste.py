@@ -623,8 +623,9 @@ def montar_som(pasta, m, linhas, voz, pal, inicios, tempos, total):
                     e = pos(e, nome)
                 ia = int(a * SR)
                 efeitos[ia:ia + len(e)] += e[:n - ia]
-    if not trocas:
-        trocas = [(0.0, next(iter(musicas)))]
+    if not trocas or min(t for t, _ in trocas) > 0:
+        # sem troca no começo, abre com a primeira música da lista (a que vinha tocando)
+        trocas.append((0.0, next(iter(musicas))))
 
     geral = m.get('musica_geral', m.get('musica', {}))
     mus = np.zeros((n, 2))

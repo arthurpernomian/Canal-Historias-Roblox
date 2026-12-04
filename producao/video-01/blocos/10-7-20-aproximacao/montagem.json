@@ -610,14 +610,46 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulinho",
-       "quando": "verde"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "AGORA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "centro": [
+      0.6,
+      0.5
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-triste",
+       "x": 0.6,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "verde"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
@@ -832,10 +864,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulinho",
-       "quando": "ronca"
       }
      ]
     },
@@ -859,7 +887,57 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "KROMO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "centro": [
+      0.6579999999999999,
+      0.5
+     ],
+     "zoom": [
+      1.56,
+      1.6224
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "duda-seria",
+       "x": 0.846,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "espelhar": true,
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "ronca"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-envergonhado",
+       "x": 0.47,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "fala": true
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
@@ -1221,10 +1299,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulinho",
-       "quando": "devagarinho"
       }
      ]
     },
@@ -1247,7 +1321,55 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "DIA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+     "centro": [
+      0.45799999999999996,
+      0.5
+     ],
+     "zoom": [
+      1.56,
+      1.6224
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluno-apontando",
+       "x": 0.29,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "devagarinho"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluna-zumbi-seria",
+       "x": 0.626,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
@@ -1529,14 +1651,45 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "susto",
-       "quando": "parada"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "PARADA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+     "centro": [
+      0.6,
+      0.5
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "duda-palida",
+       "x": 0.6,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "susto",
+         "quando": "parada"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
@@ -1756,24 +1909,68 @@
      "entra": {
       "de": "direita",
       "duracao": 0.35
-     },
-     "acoes": [
-      {
-       "tipo": "anda",
-       "ate": 0.365,
-       "quando": "sozinha",
-       "duracao": 1.0
-      }
+     }
+    }
+   ],
+   "divide": {
+    "em": "ZUMBIZINHA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+     "centro": [
+      0.335,
+      0.5
      ],
-     "trocas": [
+     "zoom": [
+      1.62,
+      1.6848
+     ],
+     "camadas": [
       {
-       "peca": "pose-zumbi-sentado",
-       "quando": "banco",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "aluna-zumbi-seria",
+       "x": 0.135,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "pose-zumbi-andando",
+       "x": 0.535,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "espelhar": true,
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.365,
+         "quando": "sozinha",
+         "duracao": 1.0
+        }
+       ],
+       "trocas": [
+        {
+         "peca": "pose-zumbi-sentado",
+         "quando": "banco",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",

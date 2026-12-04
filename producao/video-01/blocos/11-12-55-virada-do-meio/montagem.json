@@ -338,7 +338,36 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "DESCONTO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.69,
+      1.7576
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "vitorio-sorrindo",
+       "x": 0.5,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
@@ -1122,15 +1151,60 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "sai",
-       "para": "direita",
-       "quando": "acaso"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "ESBARROU",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-padaria.png",
+     "centro": [
+      0.47150000000000003,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "efeito": "lembranca",
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "objeto-mochila-envelope",
+       "x": 0.343,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "misterioso-esbarrando",
+       "x": 0.6,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "sai",
+         "para": "direita",
+         "quando": "acaso"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",

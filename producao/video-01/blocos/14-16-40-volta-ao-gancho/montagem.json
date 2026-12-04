@@ -307,7 +307,22 @@
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-07.png",
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "ZUMBIS",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-07.png",
+     "centro": [
+      0.62,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
@@ -336,16 +351,46 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "PIADA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
       {
-       "tipo": "sai",
-       "para": "baixo",
-       "quando": "salvar"
+       "tipo": "peca",
+       "peca": "expressao-zumbi-triste",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "sai",
+         "para": "baixo",
+         "quando": "salvar"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
@@ -386,13 +431,7 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
-      {
-       "tipo": "treme",
-       "quando": "tremendo"
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -413,7 +452,56 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "COCHICHOU",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-assustado",
+       "x": 0.3,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "tremendo"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "duda-nervosa",
+       "x": 0.7,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
@@ -671,7 +759,36 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "FORNECEDOR",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+     "centro": [
+      0.7,
+      0.5
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "vitorio-rindo",
+       "x": 0.7,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
@@ -769,15 +886,44 @@
      "entra": {
       "de": "direita",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "TERNO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+     "centro": [
+      0.72,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulo",
-       "quando": "terno"
+       "tipo": "peca",
+       "peca": "vitorio-discursando",
+       "x": 0.72,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "terno"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
@@ -923,16 +1069,46 @@
      "entra": {
       "de": "direita",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "SEM",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "sai",
-       "para": "esquerda",
-       "quando": "sem festa"
+       "tipo": "peca",
+       "peca": "pose-zumbi-andando",
+       "x": 0.5,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "sai",
+         "para": "esquerda",
+         "quando": "sem festa"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
@@ -1278,7 +1454,36 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "DE",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "centro": [
+      0.6,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "duda-triste",
+       "x": 0.6,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
@@ -1311,15 +1516,46 @@
       {
        "tipo": "vira",
        "quando": "nunca"
-      },
-      {
-       "tipo": "sai",
-       "para": "direita",
-       "quando": "piada"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "MAIS",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "duda-brava",
+       "x": 0.5,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "sai",
+         "para": "direita",
+         "quando": "piada"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",

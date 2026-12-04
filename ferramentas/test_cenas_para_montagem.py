@@ -24,3 +24,21 @@ def test_kromo_fala_e_palavra_errada_vira_aviso():
     assert k['fala'] and not k['sombra']
     assert k['acoes'][0]['tipo'] == 'pulinho'  # cenário igual: pulinho logo depois do corte
     assert erros and 'linha 7' in erros[0]
+
+
+def test_linha_comprida_vira_dois_cortes_e_as_acoes_vao_junto():
+    texto = 'Aí o Kauã chegou devagar, olhou o envelope e disse que aquilo era ouro puro'
+    cena = {'linha': 1, 'fundo': 'x', 'quem': [{'p': 'kaua-feliz', 'x': 0.4,
+                                                 'acao': [['pulo', 'chegou'], ['susto', 'ouro']]}]}
+    d = c.dividir_sozinho(cena, texto, 9)
+    k = c.posicao(texto, d['divide']['em'], 1)
+    assert 2 <= k < len(c.palavras_da_linha(texto)) - 1
+    assert d['quem'][0]['acao'] == [['pulo', 'chegou']]
+    q2 = d['divide']['depois']['quem'][0]
+    assert q2['acao'] == [['susto', 'ouro']] and q2['entra'] is False
+    assert d['divide']['depois']['zoom'] > 1
+
+
+def test_linha_curta_nao_divide():
+    cena = {'linha': 1, 'fundo': 'x'}
+    assert c.dividir_sozinho(cena, 'Eu ri muito', 9) is cena

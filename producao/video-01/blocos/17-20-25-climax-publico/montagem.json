@@ -196,7 +196,22 @@
     1.05,
     1.092
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "FESTA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05-faixa.png",
+     "centro": [
+      0.62,
+      0.5
+     ],
+     "zoom": [
+      1.31,
+      1.3624
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
@@ -550,14 +565,59 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "pulo",
-       "quando": "destino"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "FESTA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "centro": [
+      0.45749999999999996,
+      0.5
+     ],
+     "zoom": [
+      1.62,
+      1.6848
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "rimaldo-rimando",
+       "x": 0.215,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-bravo",
+       "x": 0.7,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "destino"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
@@ -596,7 +656,37 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "LENTA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "pose-zumbi-andando",
+       "x": 0.5,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
@@ -668,7 +758,37 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "ZUMBI",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+     "centro": [
+      0.4,
+      0.5
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-surpreso",
+       "x": 0.4,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
@@ -779,18 +899,49 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "vira",
-       "quando": "ué"
-      },
-      {
-       "tipo": "vira",
-       "quando": "falei"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "UÉ",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.44,
+      1.4976
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "diretora-confusa",
+       "x": 0.5,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "vira",
+         "quando": "ué"
+        },
+        {
+         "tipo": "vira",
+         "quando": "falei"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
@@ -1076,14 +1227,58 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "pulo",
-       "quando": "prova"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "PROVA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+     "centro": [
+      0.5569999999999999,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "diretora-chocada",
+       "x": 0.4,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-prova",
+       "x": 0.714,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "prova"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",

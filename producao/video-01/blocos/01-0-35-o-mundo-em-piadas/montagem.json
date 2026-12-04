@@ -205,17 +205,47 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "TEM",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-corredor-faixas.png",
+     "centro": [
+      0.3,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "anda",
-       "ate": 0.5,
-       "quando": "faixa",
-       "duracao": 1.5
+       "tipo": "peca",
+       "peca": "pose-01-andando",
+       "x": 0.3,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.5,
+         "quando": "faixa",
+         "duracao": 1.5
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-corredor-faixas.png",
@@ -254,7 +284,22 @@
     1.15,
     1.196
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "MEIA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-pista-largada.png",
+     "centro": [
+      0.5700000000000001,
+      0.6
+     ],
+     "zoom": [
+      1.44,
+      1.4976
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-pista-ultrapassagem.png",
@@ -427,7 +472,22 @@
     1.15,
     1.196
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "SAEM",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-motorista.png",
+     "centro": [
+      0.52,
+      0.5
+     ],
+     "zoom": [
+      1.44,
+      1.4976
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-praca.png",
@@ -570,7 +630,22 @@
     1.2,
     1.248
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "VIDA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-primo-brocolis.png",
+     "centro": [
+      0.62,
+      0.45
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-juiz.png",
@@ -595,7 +670,22 @@
     1.15,
     1.196
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "VIRAVA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-cidade-verde.png",
+     "centro": [
+      0.62,
+      0.55
+     ],
+     "zoom": [
+      1.44,
+      1.4976
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
@@ -624,15 +714,45 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "PENSANDO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.44,
+      1.4976
+     ],
+     "camadas": [
       {
-       "tipo": "pulo",
-       "quando": "acontece"
+       "tipo": "peca",
+       "peca": "expressao-pensativo",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "acontece"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-foto-antiga.png",
@@ -645,7 +765,23 @@
     1.1440000000000001
    ],
    "efeito": "lembranca",
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "DE",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-foto-antiga.png",
+     "centro": [
+      0.62,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "efeito": "lembranca",
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-caindo.png",
@@ -890,7 +1026,22 @@
     1.2,
     1.248
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "NOTA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/arte-outdoor.png",
+     "centro": [
+      0.43000000000000005,
+      0.4
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",

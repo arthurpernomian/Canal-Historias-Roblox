@@ -109,6 +109,68 @@ def camada(q, k, n, novo_cenario, narracao, erros, linha):
     return c
 
 
+def posicao(texto, q, desde=0):
+    """Onde a palavra (ou as palavras) q aparece pela primeira vez na linha, a partir de desde."""
+    alvo = [texto_da_legenda(p) for p in str(q).split()]
+    ps = palavras_da_linha(texto)
+    return next((i for i in range(desde, len(ps) - len(alvo) + 1) if ps[i:i + len(alvo)] == alvo), None)
+
+
+def dividir_sozinho(cena, texto, minimo):
+    """Uma linha comprida (minimo palavras ou mais) sem "divide" vira dois cortes, como manda o padrão
+    (linha com mais de 4 s numa imagem só vira dois cortes): no meio da linha, a câmera aproxima de
+    quem está em cena (ou de outra parte do fundo). As ações e trocas que caem depois do corte passam
+    para o segundo corte."""
+    ps = palavras_da_linha(texto)
+    if len(ps) < minimo:
+        return cena
+    meio = len(ps) // 2
+    em = None
+    for i in sorted(range(2, len(ps) - 1), key=lambda i: abs(i - meio)):
+        for n in (1, 2):
+            if posicao(texto, ' '.join(ps[i:i + n]), 1) == i:
+                em, k = ' '.join(ps[i:i + n]), i
+                break
+        if em:
+            break
+    if not em:
+        return cena
+    quem1, quem2 = [], []
+    for q in cena.get('quem', []):
+        a1, a2, t1, t2 = [], [], [], []
+        for a in q.get('acao', []):
+            w = a[2] if a[0] in ('anda', 'sai') and len(a) > 2 else (a[1] if a[0] not in ('anda', 'sai') and len(a) > 1 else 0)
+            pos = posicao(texto, w) if isinstance(w, str) else None
+            (a2 if pos is not None and pos >= k else a1).append(a)
+        peca = q['p']
+        for t in q.get('troca', []):
+            pos = posicao(texto, t[0]) if isinstance(t[0], str) else None
+            if pos is not None and pos >= k:
+                t2.append(t)
+            else:
+                t1.append(t)
+                peca = t[1]
+        if any(a[0] == 'sai' for a in a1):
+            q1 = dict(q, acao=a1, troca=t1)
+            quem1.append(q1)
+            continue  # saiu de cena no primeiro corte
+        quem1.append(dict(q, acao=a1, troca=t1))
+        x = next((a[1] for a in a1 if a[0] == 'anda'), q.get('x'))
+        q2 = dict(q, p=peca, acao=a2, troca=t2, entra=False)
+        if x is not None:
+            q2['x'] = x
+        quem2.append(q2)
+    zoom = float(cena.get('zoom', 1.0))
+    xs = [q['x'] for q in quem2 if q.get('x') is not None]
+    if xs:  # o meio entre quem está em cena (com duas pessoas, as duas ficam na tela)
+        foco = [min(max(sum(xs) / len(xs), 0.25), 0.75), 0.5]
+    else:
+        fx, fy = cena.get('foco', [0.5, 0.5])
+        foco = [min(max(fx + (0.12 if fx <= 0.5 else -0.12), 0.3), 0.7), fy]
+    depois = {'foco': foco, 'zoom': round(min(zoom * 1.25, 1.7), 2), 'quem': quem2}
+    return dict(cena, quem=quem1, divide={'em': em, 'depois': depois})
+
+
 def plano_da_cena(cena, narracao, anterior, pasta_imagens, saida, erros):
     pl = {'fundo': os.path.relpath(os.path.join(pasta_imagens, cena['fundo'] + '.png'), saida)}
     if not os.path.exists(os.path.join(pasta_imagens, cena['fundo'] + '.png')):
@@ -163,6 +225,8 @@ def main():
             if cena is None:
                 erros.append(f'{nome}: falta a cena da linha {n}')
                 cena = {'linha': n, 'fundo': anterior or cfg['fundo_padrao']}
+            if 'divide' not in cena and cfg.get('dividir_a_partir_de'):
+                cena = dividir_sozinho(cena, linhas[n - 1]['narracao'], cfg['dividir_a_partir_de'])
             pl = plano_da_cena(cena, linhas[n - 1]['narracao'], anterior, caminho(cfg['imagens']), saida, erros)
             if 'divide' in cena:
                 d = cena['divide']

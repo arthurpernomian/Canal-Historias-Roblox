@@ -332,13 +332,7 @@
      "entra": {
       "de": "direita",
       "duracao": 0.35
-     },
-     "acoes": [
-      {
-       "tipo": "pulo",
-       "quando": "salvador"
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -359,7 +353,55 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "ERA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+     "centro": [
+      0.4,
+      0.5
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluna-zumbi-brocolis",
+       "x": 0.6,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "salvador"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "vitorio-discursando",
+       "x": 0.2,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05-faixa.png",
@@ -379,15 +421,7 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
-      {
-       "tipo": "anda",
-       "ate": 0.4,
-       "quando": "festa",
-       "duracao": 1.0
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -405,15 +439,67 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "sai",
-       "para": "baixo",
-       "quando": "tudo"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "FESTA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05-faixa.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluno-zumbi-andando",
+       "x": 0.2,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.4,
+         "quando": "festa",
+         "duracao": 1.0
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluna-zumbi-andando",
+       "x": 0.8,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "sai",
+         "para": "baixo",
+         "quando": "tudo"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05-faixa.png",
@@ -453,15 +539,7 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
-      {
-       "tipo": "anda",
-       "ate": 0.5,
-       "quando": "subindo",
-       "duracao": 1.0
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -483,7 +561,58 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "SUBINDO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05-faixa.png",
+     "centro": [
+      0.565,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "duda-corrigindo",
+       "x": 0.35,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.5,
+         "quando": "subindo",
+         "duracao": 1.0
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "diretora-brava",
+       "x": 0.78,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "espelhar": true
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-hoje.png",
@@ -721,15 +850,45 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "ESCOLA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+     "centro": [
+      0.55,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "treme",
-       "quando": "moletom"
+       "tipo": "peca",
+       "peca": "expressao-zumbi-assustado",
+       "x": 0.55,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "moletom"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
@@ -940,15 +1099,45 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "SE",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "vira",
-       "quando": "xingamento"
+       "tipo": "peca",
+       "peca": "expressao-zumbi-pensativo",
+       "x": 0.5,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "vira",
+         "quando": "xingamento"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-hoje.png",
@@ -994,15 +1183,59 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "sai",
-       "para": "baixo",
-       "quando": "ninguém"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "EU",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-hoje.png",
+     "centro": [
+      0.6000000000000001,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "diretora-cansada",
+       "x": 0.4,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluno-zumbi-andando",
+       "x": 0.8,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "sai",
+         "para": "baixo",
+         "quando": "ninguém"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",

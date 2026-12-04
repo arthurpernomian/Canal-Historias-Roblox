@@ -499,10 +499,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "susto",
-       "quando": "zero"
       }
      ]
     },
@@ -529,7 +525,55 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "ZERO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-corredor-faixas.png",
+     "centro": [
+      0.281,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluno-apontando",
+       "x": 0.156,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "susto",
+         "quando": "zero"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluna-gritando",
+       "x": 0.406,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-hoje.png",
@@ -723,14 +767,59 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "pulo",
-       "quando": "clube"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "ZUMBI UUUH",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-corredor-faixas.png",
+     "centro": [
+      0.478,
+      0.5
+     ],
+     "zoom": [
+      1.56,
+      1.6224
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-envergonhado",
+       "x": 0.33,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "kaua-feliz",
+       "x": 0.626,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "clube"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-corredor-faixas.png",
