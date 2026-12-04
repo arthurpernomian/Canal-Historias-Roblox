@@ -1901,3 +1901,7 @@ Use as imagens anexadas como referência exata do lugar e dos personagens que ap
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato horizontal 16:9. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
+
+## Lote 4 (04/12/2026)
+
+As 35 imagens que faltaram na montagem do vídeo inteiro (11 cenários vazios, 9 folhas, 2 poses do Kromo e 13 objetos) estão em `lote-4-imagens.md`, com os prompts prontos.
