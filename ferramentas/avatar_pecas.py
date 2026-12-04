@@ -45,6 +45,43 @@ FOLHAS = {
     # a aluna do zero, do vídeo 01 (roteiros/01-zero-vira-zumbi/imagens/folha-aluna.png)
     "folha-aluna.png":
         ["aluna-gritando", "aluna-virando-zumbi", "aluna-zumbi", "aluna-zumbi-andando"],
+    # as folhas do vídeo 01 (lotes 1 e 2, geradas no ChatGPT e conferidas em 04/12/2026)
+    "expressoes-zumbi-chorando-apaixonado-babando-dormindo.png":
+        ["expressao-zumbi-chorando", "expressao-zumbi-apaixonado", "expressao-zumbi-babando", "expressao-zumbi-dormindo"],
+    "folha-vitorio-poses.png":
+        ["vitorio-andando", "vitorio-apontando", "vitorio-discursando", "vitorio-fugindo"],
+    "folha-vitorio-expressoes-1.png":
+        ["vitorio-sorrindo", "vitorio-bravo", "vitorio-desconfiado", "vitorio-ganancioso"],
+    "folha-vitorio-expressoes-2.png":
+        ["vitorio-simpatico", "vitorio-nervoso", "vitorio-rindo", "vitorio-em-panico"],
+    "folha-rimaldo-poses.png":
+        ["rimaldo-relogio", "rimaldo-rimando", "rimaldo-sentado", "rimaldo-andando"],
+    "folha-rimaldo-expressoes-1.png":
+        ["rimaldo-rimando-contente", "rimaldo-bronca", "rimaldo-sabio", "rimaldo-triste"],
+    "folha-rimaldo-expressoes-2.png":
+        ["rimaldo-serio", "rimaldo-rindo", "rimaldo-acenando", "rimaldo-piscando"],
+    "folha-duda-poses.png":
+        ["duda-andando", "duda-microfone", "duda-bracos-cruzados", "duda-corrigindo"],
+    "folha-duda-expressoes-1.png":
+        ["duda-seria", "duda-brava", "duda-surpresa", "duda-triste"],
+    "folha-duda-expressoes-2.png":
+        ["duda-nervosa", "duda-quase-rindo", "duda-envergonhada", "duda-rindo"],
+    "folha-duda-expressoes-3.png":
+        ["duda-assustada", "duda-concentrada", "duda-palida", "duda-pensativa"],
+    "folha-duda-expressoes-4.png":
+        ["duda-feliz", "duda-orgulhosa", "duda-desconfiada", "duda-determinada"],
+    "folha-diretora-poses.png":
+        ["diretora-megafone", "diretora-acusando", "diretora-andando", "diretora-susto"],
+    "folha-diretora-expressoes-1.png":
+        ["diretora-brava", "diretora-desconfiada", "diretora-chocada", "diretora-confusa"],
+    "folha-diretora-expressoes-2.png":
+        ["diretora-seria", "diretora-cansada", "diretora-ofendida", "diretora-satisfeita"],
+    "folha-kaua-poses.png":
+        ["kaua-andando", "kaua-dormindo-em-pe", "kaua-envelopes", "kaua-barreira"],
+    "folha-kaua-expressoes-1.png":
+        ["kaua-feliz", "kaua-olhos-arregalados", "kaua-rindo", "kaua-dormindo"],
+    "folha-kaua-expressoes-2.png":
+        ["kaua-orgulhoso", "kaua-confuso", "kaua-explicando", "kaua-serio"],
 }
 BORDA = 3    # px de borda suave mantidos em volta do personagem
 MARGEM = 20  # px de folga em volta de cada expressão cortada

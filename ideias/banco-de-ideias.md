@@ -35,7 +35,7 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 
 | Nº | Título | Status |
 |---|---|---|
-| 01 | Nesta CIDADE, quem tira ZERO vira ZUMBI | aprovada, preferida ⭐, história aprovada, narração completa em 04/12/2026 (`roteiros/01-zero-vira-zumbi/roteiro.md`), esperando aprovação |
+| 01 | Nesta CIDADE, quem tira ZERO vira ZUMBI | aprovada, preferida ⭐, história e narração aprovadas, voz gravada em 04/12/2026; **em produção (prioridade)** |
 | 02 | Nesta CIDADE, a sua SOMBRA conta os seus SEGREDOS | aprovada |
 | 03 | Nesta CIDADE, quem faz um GOL ganha um SUPERPODER | não escolhida |
 | 04 | Nesta CIDADE, os ADULTOS dormem às 8 e as CRIANÇAS mandam | não escolhida |
@@ -54,8 +54,8 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 | 17 | Descobri que tinha 3 NAMORADAS (sua ideia) | aprovada |
 | 18 | A GAMER famosa é a menina nova | aprovada, preferida ⭐ |
 | 19 | Minha PROFESSORA é uma SUPER-HEROÍNA | não escolhida |
-| 20 | A menina de trás é uma ESPIÃ | aprovada, preferida ⭐, base da história proposta em 04/12/2026 (`roteiros/20-menina-espia/historia.md`), esperando aprovação |
-| 21 | GUARDA-COSTAS da filha do PREFEITO | aprovada, preferida ⭐, base da história proposta em 03/12/2026 (`roteiros/21-guarda-costas/historia.md`), esperando aprovação |
+| 20 | A menina de trás é uma ESPIÃ | aprovada, preferida ⭐, base da história aprovada em 04/12/2026 (`roteiros/20-menina-espia/historia.md`); falta responder 4 perguntas do fim do arquivo antes da narração |
+| 21 | GUARDA-COSTAS da filha do PREFEITO | aprovada, preferida ⭐, base da história proposta em 03/12/2026 (`roteiros/21-guarda-costas/historia.md`), **reservada** pelo usuário em 04/12/2026: ele quer outra história antes |
 | 22 | Preso no PARQUE com o meu RIVAL | aprovada, preferida ⭐ |
 | 23 | O ZELADOR é um NINJA | aprovada, preferida ⭐ |
 | 24 | O ARMÁRIO sem número | não escolhida |

@@ -30,6 +30,10 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - **Imagens:** eu escrevo o prompt completo; o usuário gera no ChatGPT e manda. Nunca
   gerar imagens pela ElevenLabs; evitar o OpenArt; imagens feitas por código
   foram descartadas pelo usuário (não propor de novo).
+- **Toda imagem que chega é conferida** com a identidade visual e o padrão
+  (medir e olhar ao lado das imagens oficiais e das cenas que já existem); as
+  erradas voltam para o usuário refazer, com o pedido pronto. Regra do
+  usuário (04/12/2026).
 - **Créditos da ElevenLabs** só para a narração (nada de separar áudio).
 - **Nada se perde entre sessões:** decisão nova vai no mesmo dia para o
   `DECISOES.md` (com a data e uma linha no "Registro") e, se mudar algo deste
@@ -44,7 +48,10 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Começar pelas histórias soltas (só o Kromo se repete); séries depois.
   Escolha do usuário.
 - Ideias preferidas, nesta ordem: 01, 20, 21, 22, 18, 23
-  (`ideias/banco-de-ideias.md`). Escolha do usuário.
+  (`ideias/banco-de-ideias.md`). Escolha do usuário. Base da 20 aprovada; a
+  21 está reservada (o usuário quer outra história antes) (04/12/2026).
+- **Prioridade: terminar o vídeo 01.** Também: começar a fazer Shorts (o
+  formato ainda é proposta). Pedidos do usuário (04/12/2026).
 - Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
   `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.
   Pedido do usuário: qualquer tema, até terror ou curiosidade, no mesmo estilo.
@@ -182,11 +189,10 @@ própria. Para a sessão seguinte começar com tudo:
 
 ## Onde paramos
 
-- Aprovados em 04/12/2026: o vídeo modelo montado de novo e a narração
-  inteira do vídeo 01. A aparência dos personagens das folhas fica.
-- Em andamento: os prompts das imagens do resto do vídeo 01, em lotes, em
-  `roteiros/01-zero-vira-zumbi/imagens.md`; o usuário gera no ChatGPT.
-- Esperando o usuário: as bases das histórias 20 e 21; o ok para gastar uns
-  10.600 créditos na narração; as perguntas que ficaram em aberto
-  (`docs/PROXIMA_SESSAO.md`, parte 6).
+- Vídeo 01 (prioridade): narração aprovada e gravada (20 blocos em
+  `roteiros/01-zero-vira-zumbi/narracao/`); as 38 imagens dos lotes 1 e 2
+  chegaram e passaram na conferência. Próximo: o lote 3 de prompts (cenas e
+  inserções da parte 1) e montar o vídeo em blocos.
+- Esperando o usuário: as perguntas 1, 2, 4 e 5 da história 20; qual
+  história vem antes da 21; o formato dos Shorts (proposta).
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

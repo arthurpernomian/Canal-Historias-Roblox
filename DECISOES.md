@@ -587,18 +587,41 @@ Detalhes em `producao/som.md`.
     `roteiros/01-zero-vira-zumbi/narracao/` (23.206 caracteres, uns 10.211
     créditos).
 
+- **Respostas da terceira mensagem de 04/12/2026** [usuário]:
+  - a rede do ambiente fica sem restrição ("A rede fica sem restrição");
+  - o teste da textura fica para o próximo vídeo; o vídeo 01 continua liso;
+  - a base da história 20 (a espiã) está aprovada. As perguntas do fim do
+    arquivo ainda valem, menos a 3: com a 21 reservada, o disfarce fica na 20;
+  - a base da história 21 (guarda-costas) fica reservada: "Quero outra
+    história antes";
+  - começar a produzir Shorts ("Vamos começar a produzir shorts"). O formato
+    ainda é [proposta];
+  - **terminar o vídeo 01 é a prioridade**;
+  - **regra nova:** "Sempre confira se as imagens estão adequadas com a
+    identidade visual e padrão. Sempre devolva as erradas para eu refazer".
+    Toda imagem que chega é medida (tamanho, fundo transparente, cores) e
+    olhada ao lado das imagens oficiais do personagem e das cenas que já
+    existem; as erradas voltam para o usuário com o pedido de refazer pronto
+    para colar no ChatGPT.
+- **As 38 imagens dos lotes 1 e 2** chegaram e passaram na conferência
+  [observado e medido em 04/12/2026]: 16 cenários (1672 x 941, no estilo, sem
+  texto, sem pessoas), 17 folhas de personagem e 5 imagens do Kromo zumbi
+  (fundo transparente, personagens iguais aos das cenas 3 e 8 e às imagens
+  oficiais, as expressões e as poses que os prompts pedem). As 18 folhas em
+  grade se dividem em 4 peças cada com o `ferramentas/avatar_pecas.py`, que
+  ganhou os nomes delas. Nenhuma voltou para refazer.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
-| Aprovar as bases das histórias 20 e 21 | usuário | `roteiros/20-menina-espia/historia.md` e `roteiros/21-guarda-costas/historia.md` |
+| História 20 aprovada: responder as perguntas 1, 2, 4 e 5 do fim de `roteiros/20-menina-espia/historia.md`. História 21 reservada; o usuário quer outra história antes (qual?) | usuário | `ideias/banco-de-ideias.md` |
 | Gerar as 15 folhas de personagem do vídeo 01 (a aparência foi aprovada em 04/12/2026) e as imagens do resto do vídeo | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? Em 04/12/2026: "Ainda não aprovei" | usuário | `cerebro/testes/rodada-2-resposta.md` |
-| A rede do ambiente da nuvem, sem restrição (o usuário mudou): fica assim? A diferença foi explicada em 04/12/2026 | usuário | parte 1 |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
-| Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
+| O formato dos Shorts (o usuário decidiu fazer Shorts em 04/12/2026) | usuário | `referencias/analise-canais.md` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
@@ -606,7 +629,7 @@ Detalhes em `producao/som.md`.
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada. A comparação com o Custki mostra que é o mais urgente: no ritmo do primeiro minuto (uns 2 cortes por imagem), um vídeo de 25 min pediria umas 350 imagens; o alvo é uns 8 cortes por imagem, umas 80 imagens por vídeo | usuário | `cerebro/biblioteca/estilo.md`, parte 1, e `referencias/custki-e-nossa-producao.md`, parte 4 |
 | As propostas da comparação com o Custki que ainda não entraram: inserções novas na edição (celular, TV "URGENTE", câmera de segurança, confete) e o ritmo de cortes ao longo do vídeo. Os ângulos, a profundidade, a ação e a legenda o usuário pediu em 03/12/2026 e já entraram (parte 3) | usuário | `referencias/custki-e-nossa-producao.md`, parte 4 |
 | Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim; as cenas 11, 12 e 13, a 13 já refeita, com as mães de pele variada) | usuário | `cerebro/biblioteca/LEIAME.md` |
-| A textura dos materiais: o liso de hoje ou o bloco de estilo com textura? Teste com dois prompts do mesmo cenário. Depois, testar um efeito na tela | usuário gera as duas imagens e escolhe | `producao/testes/2026-12-04-textura/LEIAME.md` |
+| A textura dos materiais: teste no próximo vídeo (o vídeo 01 fica liso); depois, o efeito na tela | usuário | `producao/testes/2026-12-04-textura/LEIAME.md` |
 | Versão para thumbnail do avatar (pedido 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
 | As 14 expressões novas do Kromo, para os temas novos (pedidos A1 a A4) | usuário gera no ChatGPT | `cerebro/chatgpt/pedidos.md` |
 | Quando começar as séries, e com quais personagens | usuário | — |
@@ -774,3 +797,8 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   do ambiente; "textura" é a dos materiais (teste proposto); a linguagem
   simples fica; o ok para gerar a narração do vídeo 01 (uns 10.211 créditos)
   [usuário].
+- 04/12/2026: a rede fica sem restrição; a textura fica para o próximo vídeo;
+  base da história 20 aprovada; 21 reservada (outra história antes); fazer
+  Shorts; terminar o vídeo 01 é a prioridade; regra nova: conferir toda
+  imagem com a identidade visual e devolver as erradas [usuário]. As 38
+  imagens dos lotes 1 e 2 passaram na conferência [observado].
