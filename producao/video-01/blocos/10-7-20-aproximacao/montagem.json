@@ -792,9 +792,8 @@
        "quando": 0.05
       },
       {
-       "tipo": "sai",
-       "para": "baixo",
-       "quando": 0.6
+       "tipo": "treme",
+       "quando": 0.2
       }
      ]
     },

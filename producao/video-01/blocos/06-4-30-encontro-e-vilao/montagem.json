@@ -1304,7 +1304,7 @@
     "depois": {
      "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
      "centro": [
-      0.35,
+      0.4,
       0.5
      ],
      "zoom": [
@@ -1334,9 +1334,9 @@
       {
        "tipo": "peca",
        "peca": "objeto-pomba",
-       "x": 0.55,
-       "base": 1.03,
-       "altura": 0.66,
+       "x": 0.6,
+       "base": 0.98,
+       "altura": 0.45,
        "sombra": false,
        "respira": true,
        "balanca": {
