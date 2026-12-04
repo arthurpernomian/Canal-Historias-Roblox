@@ -191,10 +191,9 @@ própria. Para a sessão seguinte começar com tudo:
 
 ## Onde paramos
 
-- Vídeo 01 (prioridade): narração aprovada e gravada (20 blocos em
-  `roteiros/01-zero-vira-zumbi/narracao/`); as 38 imagens dos lotes 1 e 2
-  chegaram e passaram na conferência. Próximo: o lote 3 de prompts (cenas e
-  inserções da parte 1) e montar o vídeo em blocos.
-- Esperando o usuário: os Shorts de referência no Drive (para medir); aprovar
-  as bases e as narrações dos Shorts S01 a S03; qual história vem antes da 21.
-- Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.
+- Vídeo 01: montado inteiro (`producao/video-01/video-01.mp4`, 26:54; fora do
+  git), mandado ao usuário em 04/12/2026; 35 imagens ainda são substitutas.
+  Próximo: o usuário gera o lote 4 (`roteiros/01-zero-vira-zumbi/lote-4-imagens.md`);
+  conferir, trocar nas cenas (`producao/video-01/cenas/`) e montar de novo.
+- Esperando o usuário: a opinião sobre o vídeo 01; o lote 4; qual história vem
+  antes da 21. Detalhes em `docs/PROXIMA_SESSAO.md` (leia e atualize).

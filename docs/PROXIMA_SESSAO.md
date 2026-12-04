@@ -99,10 +99,21 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
     `roteiros/01-zero-vira-zumbi/narracao/` (10.212 créditos; LEIAME lá).
     Falta ouvir os 87 pontos de `narracao/sons-fora-do-texto.txt` e pôr os
     que forem "hum" no `"silenciar"` da montagem.
-11. **[eu] Montar o vídeo 01 inteiro**, bloco por bloco, com
-    `ferramentas/montar_teste.py` e um `montagem.json` que começa com
-    `"base": "cerebro/modelo/montagem-base.json"`. Passe cada bloco e o vídeo
-    inteiro em `ferramentas/conferir_padrao.py` antes de mostrar.
+11. **Feito em 04/12/2026: o vídeo 01 foi montado inteiro** (26:54) e
+    mandado ao usuário. Como: uma lista de cenas por bloco
+    (`producao/video-01/cenas/NN.jsonl`, uma cena por linha do roteiro) →
+    `ferramentas/cenas_para_montagem.py producao/video-01/video.json` →
+    `montar_teste.py` em cada `producao/video-01/blocos/NN/` (com
+    `--pecas PASTA_DAS_PEÇAS`, cortadas pelo `avatar_pecas.py`) → emendar o
+    `primeiro-minuto.mp4` + os 20 blocos com `ffmpeg -f concat` (vídeo copiado,
+    áudio AAC 192k) em `producao/video-01/video-01.mp4` (fora do git; também
+    `video-01-720p.mp4`, mais leve). Medidas: de 23 a 31 cortes por minuto
+    por bloco (16 e 17 ficaram em 23), LUFS −14. As músicas ficam em
+    `producao/video-01/musicas/` (fora do git; baixar de novo pelo
+    `video.json`). **35 imagens ainda são substitutas:** o lote 4
+    (`roteiros/01-zero-vira-zumbi/lote-4-imagens.md`) foi mandado ao usuário.
+    Quando chegar: conferir, pôr os nomes novos das folhas no `FOLHAS` do
+    `avatar_pecas.py`, trocar as substitutas nas cenas e montar de novo.
 12. **[usuário]** O que ainda falta decidir: `DECISOES.md`, parte 9 (o nome do
     canal, "conteúdo para crianças", Shorts, a música e os efeitos, o tamanho
     do gancho, a textura, se as duas histórias do teste do cérebro entram no
@@ -373,6 +384,11 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 3. **Qual história vem antes da 21** (proposta minha: a 22).
 
 ## 7. O que mudou no fim da sessão
+
+- 04/12/2026: o vídeo 01 foi montado inteiro (467 cenas escritas por
+  ajudantes, o `cenas_para_montagem.py`, a linha comprida vira dois cortes
+  sozinha, a música toca desde o começo de cada bloco) e mandado; lote 4 de
+  imagens (35) mandado.
 
 - 04/12/2026: o `CLAUDE.md` foi reescrito (menos de 200 linhas), este
   arquivo foi criado e o método B → C foi para `docs/metodo-b-para-c.md`.

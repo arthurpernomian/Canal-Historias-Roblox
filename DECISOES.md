@@ -930,3 +930,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   `montagem-short.json`); análise dos gráficos de movimento dos Shorts;
   narrações de 2 a 3 min do S01 a S03 aprovadas; Roblox Studio em aberto
   [usuário].
+- 04/12/2026: vídeo 01 montado inteiro (26:54) e mandado; lote 4 com as 35
+  imagens que faltam mandado; toda linha de 9 palavras ou mais vira dois
+  cortes sozinha (para chegar aos 25 a 34 cortes por minuto do padrão)
+  [minha escolha].
