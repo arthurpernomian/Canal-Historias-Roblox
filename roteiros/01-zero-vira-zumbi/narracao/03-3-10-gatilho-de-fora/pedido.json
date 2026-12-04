@@ -1,0 +1,15 @@
+{
+ "voz": "Kromo - narrador (voz 3)",
+ "voice_id": "UrwlBwt9ZeZjLAezplhj",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.45,
+  "use_speaker_boost": true
+ },
+ "seed": 11,
+ "previous_text": "ma: a DUDA. Era a melhor aluna da escola e nunca tirou menos que dez. Tinha um caderno de cada cor e uma caneta vermelha pra corrigir o erro dos outros, até nas placas da rua. No recreio, ela dava reforço de graça, e a fila era maior que a da cantina. Ela não falava comigo, e eu nunca soube por quê.",
+ "text": "Segunda-feira de manhã, eu tava na fila da padaria, pensando na vida. Aí um homem de chapéu, óculos escuros e terno dourado esbarrou em mim. Nem pediu desculpa: só ajeitou o terno e foi embora. Na escola, a diretora Socorro chamou todo mundo no pátio, e sim, o nome dela é Socorro. “Amanhã tem a PROVA de matemática mais difícil do ano, e sábado tem FESTA.” “E ZUMBI não entra na festa.” Eu abri a mochila pra pegar o lanche e achei um envelope escrito: “GABARITO da prova de amanhã, cem por cento certo, CONCERTEZA.” Aí chegou o Kauã, o meu melhor amigo, zumbi há dois meses. Dormiu em cima da prova, tirou zero e adorou ser zumbi. Tão lento que uma pomba fez ninho na cabeça dele. Ele olhou o envelope e disse: “Uuuh... isso... é... OURO.”",
+ "next_text": "E foi aí que eu fiz a maior BESTEIRA da minha vida. Fui na papelaria e tirei cópia da folha de respostas. Muitas CÓPIAS. O envelope ficou no fundo da mochila, todo amassado. Do outro lado da rua, um homem lia jornal, com dois furinhos bem na altura dos olhos. Achei normal. Mas eu não podia vender aq"
+}

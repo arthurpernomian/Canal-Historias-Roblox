@@ -569,28 +569,44 @@ Detalhes em `producao/som.md`.
 - O usuário pediu os prompts para gerar as imagens do resto do vídeo 01
   [usuário].
 
+- **Respostas da segunda mensagem de 04/12/2026** [usuário]:
+  - os créditos da ElevenLabs gastos fora da sessão em 03/12 (modelo
+    "eleven_v4") foram do usuário: "fui eu". Em 04/12/2026, a conta mostra o
+    limite do mês em 241.000 créditos, com 84.986 usados [observado];
+  - a rede do ambiente sem restrição: "fui" (o usuário mudou). Pediu a
+    explicação da diferença; se fica assim, ainda vai responder;
+  - "textura" é a textura dos materiais (madeira, tijolo, tecido); depois o
+    usuário quer testar também um efeito na tela. O teste com o mesmo cenário
+    liso e com textura está em `producao/testes/2026-12-04-textura/LEIAME.md`;
+    trocar o bloco de estilo é [proposta] até o usuário escolher;
+  - a regra da linguagem simples fica ("pode");
+  - gerar a narração do vídeo 01 com a voz 3: "Pode". O gancho e as 4 linhas
+    seguintes reaproveitam as gravações do vídeo modelo aprovado (o texto é
+    igual, palavra por palavra) [minha escolha]; o resto foi gerado em 20
+    blocos, com `ferramentas/narracao_blocos.py`, em
+    `roteiros/01-zero-vira-zumbi/narracao/` (23.206 caracteres, uns 10.211
+    créditos).
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
 | Aprovar as bases das histórias 20 e 21 | usuário | `roteiros/20-menina-espia/historia.md` e `roteiros/21-guarda-costas/historia.md` |
 | Gerar as 15 folhas de personagem do vídeo 01 (a aparência foi aprovada em 04/12/2026) e as imagens do resto do vídeo | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
-| Os créditos da ElevenLabs gastos fora da sessão desde 03/12/2026 (modelo "eleven_v4", sem nome de voz): é o outro projeto do usuário (Canal Filosófico) usando a mesma conta? | usuário | parte 4 |
-| A linguagem simples nas respostas: foi escolha minha; fica assim? Em 04/12/2026 o usuário perguntou a que a regra se aplica; expliquei e espero a resposta | usuário | parte 3 |
 | As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? Em 04/12/2026: "Ainda não aprovei" | usuário | `cerebro/testes/rodada-2-resposta.md` |
-| A rede do ambiente da nuvem, sem restrição em 04/12/2026: quem mudou, e se fica assim | usuário | parte 1 |
+| A rede do ambiente da nuvem, sem restrição (o usuário mudou): fica assim? A diferença foi explicada em 04/12/2026 | usuário | parte 1 |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Fazer Shorts desde o começo (minha recomendação: sim) | usuário | `referencias/analise-canais.md` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
-| A voz final dos vídeos: no vídeo 01 é a voz 3 lendo o texto (04/12/2026). Falta o ok para gastar uns 10.600 créditos e decidir se vale para os próximos vídeos (o plano de hoje não dá para 3 vídeos de 25 min por semana em todos) | usuário | `producao/voz.md` |
+| A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
 | De onde vêm a música e os efeitos | usuário | `producao/som.md` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada. A comparação com o Custki mostra que é o mais urgente: no ritmo do primeiro minuto (uns 2 cortes por imagem), um vídeo de 25 min pediria umas 350 imagens; o alvo é uns 8 cortes por imagem, umas 80 imagens por vídeo | usuário | `cerebro/biblioteca/estilo.md`, parte 1, e `referencias/custki-e-nossa-producao.md`, parte 4 |
 | As propostas da comparação com o Custki que ainda não entraram: inserções novas na edição (celular, TV "URGENTE", câmera de segurança, confete) e o ritmo de cortes ao longo do vídeo. Os ângulos, a profundidade, a ação e a legenda o usuário pediu em 03/12/2026 e já entraram (parte 3) | usuário | `referencias/custki-e-nossa-producao.md`, parte 4 |
 | Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim; as cenas 11, 12 e 13, a 13 já refeita, com as mães de pele variada) | usuário | `cerebro/biblioteca/LEIAME.md` |
-| O que é "textura" para você? Medi o detalhe fino dos quadros: o vídeo modelo tem tanto quanto o Custki (mediana de 4,8; o Custki tem de 2,9 a 6,6; nos nossos planos de perto, de 2,2 a 3,4). Se for a textura dos materiais (madeira com veio, tijolo, tecido), ela muda o bloco de estilo, que hoje pede plástico liso; se for poeira, brilho ou partículas na tela, entra na montagem | usuário | — |
+| A textura dos materiais: o liso de hoje ou o bloco de estilo com textura? Teste com dois prompts do mesmo cenário. Depois, testar um efeito na tela | usuário gera as duas imagens e escolhe | `producao/testes/2026-12-04-textura/LEIAME.md` |
 | Versão para thumbnail do avatar (pedido 5) | usuário gera no ChatGPT | `producao/avatar/prompts-chatgpt.md` |
 | As 14 expressões novas do Kromo, para os temas novos (pedidos A1 a A4) | usuário gera no ChatGPT | `cerebro/chatgpt/pedidos.md` |
 | Quando começar as séries, e com quais personagens | usuário | — |
@@ -754,3 +770,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   modelo); a aparência dos personagens novos fica; o projeto do ChatGPT está
   montado; o `CLAUDE.md` curto e o método B → C em `docs/` ficam; as duas
   histórias do teste do cérebro ainda não foram aprovadas [usuário].
+- 04/12/2026: os créditos de 03/12 foram do usuário; o usuário mudou a rede
+  do ambiente; "textura" é a dos materiais (teste proposto); a linguagem
+  simples fica; o ok para gerar a narração do vídeo 01 (uns 10.211 créditos)
+  [usuário].

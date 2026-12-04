@@ -81,7 +81,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    do roteiro diz quantos ângulos e quais lugares). Nenhuma imagem leva
    texto: placas, telão e notas entram na edição. Antes de mostrar:
    `python3 -I -m pytest -q ferramentas/test_cerebro.py`.
-8. **Decidido em 04/12/2026: a voz 3 lendo o texto.** Falta o ok do gasto (passo 10). Os 3 caminhos que havia:
+8. **Decidido em 04/12/2026: a voz 3 lendo o texto, e o gasto foi liberado** (passo 10). Os 3 caminhos que havia:
    - a voz 3 lendo o texto: uns **10.600 créditos** (24.190 caracteres de
      narração × 0,44) [calculado em 04/12/2026];
    - a gravação do usuário passada para a voz 3 no Voice Changer: uns 11 créditos
@@ -369,28 +369,19 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-Perguntas para o usuário. Registre as respostas no `DECISOES.md`. Respondidas
-em 04/12/2026: o vídeo modelo, a narração, a professora, a voz do vídeo 01,
-o `DECISOES.md` e o método B → C fora do `CLAUDE.md`, o projeto do ChatGPT,
-a aparência dos personagens e as histórias do teste do cérebro (ainda não
-aprovadas).
+Perguntas para o usuário. Registre as respostas no `DECISOES.md`. Todas as
+perguntas de antes foram respondidas em 04/12/2026 (`DECISOES.md`, "Decisões
+de 04/12/2026"). Faltam:
 
-1. **Créditos da ElevenLabs:** em 03/12/2026, entre 16h32 e 19h (Brasília),
-   saíram 10.682 créditos em gravações com o modelo "eleven_v4", sem nome de
-   voz, que a sessão nunca fez; perto delas aparece a voz "Canal Filosófico -
-   voz do criador". É o outro projeto do usuário usando a mesma conta?
-2. **A rede do ambiente da nuvem** está sem restrição (conferido em
-   04/12/2026); antes, liberava só 14 endereços. Foi o usuário que mudou? Fica
-   assim?
-3. **"Textura":** a textura dos materiais (muda o bloco de estilo) ou um
-   efeito na tela (entra na montagem)?
-4. **A linguagem simples:** o usuário perguntou a que a regra se aplica. Ela
-   vale para tudo o que eu escrevo para ele: as respostas no chat e os
-   arquivos (frases curtas, palavras do dia a dia, sem termos técnicos). Não
-   vale para os vídeos nem para os prompts. Fica assim?
-5. **O ok para gerar a narração do vídeo 01** com a voz 3: uns 10.600
-   créditos (saldo de 46.014 em 04/12/2026).
-6. **As bases das histórias 20 e 21** (passo 4).
+1. **A rede do ambiente da nuvem** (o usuário mudou para "sem restrição"):
+   fica assim? A diferença foi explicada a ele em 04/12/2026: sem restrição, a
+   sessão abre qualquer site; limitada, só a lista de endereços. As chaves da
+   ElevenLabs e da OpenAI só vão para os sites delas nos dois casos.
+2. **A textura dos materiais:** o usuário gera os dois prompts de
+   `producao/testes/2026-12-04-textura/LEIAME.md` e escolhe. Depois, testar
+   um efeito na tela (pedido dele).
+3. **As bases das histórias 20 e 21** (passo 4; os arquivos foram mandados no
+   chat em 04/12/2026).
 
 ## 7. O que mudou no fim da sessão
 

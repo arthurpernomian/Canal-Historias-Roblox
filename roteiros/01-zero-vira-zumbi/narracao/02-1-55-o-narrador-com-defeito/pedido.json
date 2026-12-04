@@ -1,0 +1,15 @@
+{
+ "voz": "Kromo - narrador (voz 3)",
+ "voice_id": "UrwlBwt9ZeZjLAezplhj",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.45,
+  "use_speaker_boost": true
+ },
+ "seed": 11,
+ "previous_text": "ta Dez, você volta CONCERTEZA!” Na época, eu achava esse outdoor perfeito. E tem o Seu Rimaldo, o porteiro da escola há quarenta anos, que só fala RIMANDO: “Chegou atrasado de novo, menino? Corre pra sala, que já bateu o sino.” Ninguém sabe por quê. Uma vez alguém perguntou, e ele respondeu rimando.",
+ "text": "Ah, eu sou o KROMO, prazer: onze anos, sexto ano e o pior aluno da sala. Minha média era UM E MEIO, e o meio ponto foi por escrever o NOME certo. Mas eu tinha um talento: fazer qualquer pessoa rir, até zumbi. A risada só chegava no dia seguinte, mas chegava. Uma vez, eu imitei a voz da diretora no ALTO-FALANTE da escola: “Atenção, alunos: a aula acabou, podem ir pra casa.” Eram nove da manhã, e a escola inteira foi embora, até a merendeira. Eu também inventei o FUNK do Recreio, que a escola inteira canta: “Tocou o sinal, é hora do recreio! Quem chegar por último fica sem recheio!” E desenhei um BIGODE no outdoor do Professor Vitório, que, cá entre nós, ficou melhor. E tinha o meu MOLETOM de zumbi, que a minha avó costurou pra mim no primeiro ano. Desde então, ela faz um maior todo ano, e o zumbi cresce comigo. Por que de zumbi? Sinceramente... não lembro. Numa cidade onde todo mundo morre de medo de virar zumbi, eu era o único que se vestia de zumbi de propósito, e todo mundo ria. Meu sonho era contar piada no show de talentos da festa da escola. Quase todo mundo ria das minhas piadas. Tinha uma pessoa que NUNCA, nunca riu de nenhuma: a DUDA. Era a melhor aluna da escola e nunca tirou menos que dez. Tinha um caderno de cada cor e uma caneta vermelha pra corrigir o erro dos outros, até nas placas da rua. No recreio, ela dava reforço de graça, e a fila era maior que a da cantina. Ela não falava comigo, e eu nunca soube por quê.",
+ "next_text": "Segunda-feira de manhã, eu tava na fila da padaria, pensando na vida. Aí um homem de chapéu, óculos escuros e terno dourado esbarrou em mim. Nem pediu desculpa: só ajeitou o terno e foi embora. Na escola, a diretora Socorro chamou todo mundo no pátio, e sim, o nome dela é Socorro. “Amanhã tem a PROV"
+}

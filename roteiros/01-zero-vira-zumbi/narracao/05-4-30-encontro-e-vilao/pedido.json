@@ -1,0 +1,15 @@
+{
+ "voz": "Kromo - narrador (voz 3)",
+ "voice_id": "UrwlBwt9ZeZjLAezplhj",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.45,
+  "use_speaker_boost": true
+ },
+ "seed": 11,
+ "previous_text": " ou seja, NINGUÉM vigiava. No fim do dia, eu tinha quarenta e sete coxinhas, e cada cópia passou de mão em mão até a escola inteira ter o gabarito. Eu era o cara mais FAMOSO da escola, só que ninguém sabia que era eu. Só o Kauã sabia, e o Kauã demora tanto pra falar que nunca conta nada pra ninguém.",
+ "text": "Na última aula daquela segunda, era só cochicho: “Você comprou do FORNECEDOR?” “Comprei, e dizem que ele é do nono ano.” “Que nada, é um adulto disfarçado.” “Eu ouvi dizer que é um cachorro muito inteligente.” E o cachorro inteligente tava na terceira fila, com o caderno de cabeça pra baixo. Aí a Duda se levantou: “Quem usar esse gabarito vai se ARREPENDER.” Lá do fundo, alguém respondeu: “Relaxa, Duda, o Fornecedor nunca erra.” Ela foi direto na professora: “Professora, tem um gabarito rodando nesta sala.” E a professora riu: “Impossível. As provas vêm LACRADAS da GRÁFICA do Cursinho Nota Dez.” E eu, pra me exibir, falei: “E aí, Duda, não vai querer o gabarito do Fornecedor?” Ela nem olhou pro papel: “Eu não preciso disso. E você também não ia precisar, se abrisse um livro.” Primeira frase que ela me disse no ano, e foi pra me chamar de PREGUIÇOSO. E eu ainda mandei: “Relaxa, Dona Caneta Vermelha, rir não tira ponto.” A sala inteira caiu na risada, menos a Duda.",
+ "next_text": "Pois é: nesse dia, o chato da história fui eu. Na saída, adivinha quem tava numa escada, no outdoor do Vitório? A Duda, riscando o “concerteza” com a caneta vermelha. “Uuuh... ela... tá... pichando...” “Não, Kauã, ela tá corrigindo.” Em cima, bem grande: “COM CERTEZA”, separado. Aí freou um carro do"
+}

@@ -1,0 +1,15 @@
+{
+ "voz": "Kromo - narrador (voz 3)",
+ "voice_id": "UrwlBwt9ZeZjLAezplhj",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.45,
+  "use_speaker_boost": true
+ },
+ "seed": 11,
+ "previous_text": "la falou primeiro: “Kromo, eu contei a piada no ensaio!” “Do jeitinho que você ensinou!” “E DUAS pessoas riram, duas!” “Tá, uma era a minha mãe, mas conta!” “Uuuh... Duda... eu... preciso... te contar...” “Me contar o quê, Kromo?” Ela tava feliz. E eu gostava dela feliz. “Uuuh... QUE BOM... Duda...”",
+ "text": "E foi assim que eu cheguei naquela sexta-feira, lá do começo. “OITO... SETE...” No palco, o Vitório sorria pra mim. Eu tentei uma piada, pra ganhar tempo: “Uuuh... dá pra... contar... MAIS DEVAGAR?” Ninguém riu, nem os zumbis, nem no dia seguinte. Pela primeira vez, uma piada não ia me salvar. “Seis... cinco... quatro...” Do meu lado, a Duda cochichou: “Kromo, você tá tremendo.” “Uuuh... é... frio...” “Três... dois... um...” “Uuuh... FUI EU!” “Uuuh... eu sou... o FORNECEDOR...” A contagem parou no um. Cento e onze zumbis viraram a cabeça pra mim, bem devagar. E a Duda, que tinha me defendido, deixou cair as canetas coloridas. O Vitório riu: “O Fornecedor era ele, que surpresa!” “Uuuh... o gabarito... tava... na mochila...” “Uuuh... alguém... colocou...” “Claro, e esse meu terno também caiu do céu!” Ninguém acreditou, e a diretora nem pensou: “Kromo, você está SUSPENSO.” “E aluno suspenso não faz a recuperação.” Ou seja: zumbi pra sempre, sem festa e sem show. No portão, a Duda me alcançou: “Você não mudou nada desde o PRIMEIRO ANO.” “Uuuh... primeiro... ano?” “No primeiro ano, eu esqueci de escrever o meu nome na prova.” “Tirei ZERO e virei zumbi.” “E você me chamou de DUDUMBI.” “A escola inteira riu de mim por um ano.” “Por isso eu nunca mais ri de piada sua.” Eu fiz tanta piada na vida que esqueci justamente a que mais DOEU.",
+ "next_text": "Naquela noite, fiquei sozinho no portão da escola. Zumbi chora DEVAGAR: cada lágrima leva um minuto pra cair. O Seu Rimaldo sentou do meu lado: “Chorando VERDE no portão? Isso é dor de CORAÇÃO.” “Uuuh... o senhor... não entende...” “Entendo, sim, menino, e vou te contar:” “eu também já fui verde de "
+}

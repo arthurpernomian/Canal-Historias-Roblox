@@ -1,0 +1,15 @@
+{
+ "voz": "Kromo - narrador (voz 3)",
+ "voice_id": "UrwlBwt9ZeZjLAezplhj",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.8,
+  "style": 0.45,
+  "use_speaker_boost": true
+ },
+ "seed": 11,
+ "previous_text": " “Uuuh... primeiro... ano?” “No primeiro ano, eu esqueci de escrever o meu nome na prova.” “Tirei ZERO e virei zumbi.” “E você me chamou de DUDUMBI.” “A escola inteira riu de mim por um ano.” “Por isso eu nunca mais ri de piada sua.” Eu fiz tanta piada na vida que esqueci justamente a que mais DOEU.",
+ "text": "Naquela noite, fiquei sozinho no portão da escola. Zumbi chora DEVAGAR: cada lágrima leva um minuto pra cair. O Seu Rimaldo sentou do meu lado: “Chorando VERDE no portão? Isso é dor de CORAÇÃO.” “Uuuh... o senhor... não entende...” “Entendo, sim, menino, e vou te contar:” “eu também já fui verde de assustar.” “Quando o meteoro caiu, eu tinha a sua idade.” “Tirei ZERO e fui o PRIMEIRO ZUMBI da cidade.” “Fiquei um ano inteiro verde, sem passar,” “e professor nenhum conseguia me ensinar.” “Até que eu notei, num dia qualquer:” “o que RIMA, eu não esqueço, nem se eu quiser.” “Fiz a conta rimar e passei na hora.” “A rima grudou e nunca mais foi embora.” Cinquenta anos rimando, e a gente achando que era mania. “E você, no PRIMEIRO ANO, neste portão chegou,” “de CAPUZ novinho, e me contou:” “É pra rirem de mim no lugar dela.” Aí eu lembrei: a Duda pequena chorando, e eu pedindo um capuz de zumbi pra minha avó. Mas ela faltou o resto da semana e nunca viu. Aí ele falou sem rimar, e até o poste piscou: “Zero é só onde a conta COMEÇA.” “E cada um conta do seu jeito.” “E o que você faz melhor que ninguém?” “Uuuh... PIADA...” “Então faz a matemática virar piada.” E foi embora rimando: “Boa noite, menino, e vai devagarinho.”",
+ "next_text": "Em casa, eu fiz a matemática virar PIADA, e a tabuada do sete virou FUNK: “Uuuh... cinco, seis... sete, oito!” “Uuuh... SETE VEZES OITO...” “Uuuh... CINQUENTA E SEIS!” A minha mãe apareceu: “Filho... você tá estudando?” “Uuuh... e aprendendo... mãe...” Era o Funk do Sete Vezes Oito, primo do Funk do"
+}
