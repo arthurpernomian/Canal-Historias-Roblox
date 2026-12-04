@@ -8,3 +8,8 @@ producao/testes/*/previa*/
 producao/shorts/*/previa*/
 producao/shorts/*/*.mp4
 producao/shorts/*/musica*.mp3
+# vídeo 01 inteiro: as músicas são baixadas do incompetech; os blocos e o vídeo vão para o usuário pelo chat
+producao/video-01/musicas/*.mp3
+producao/video-01/blocos/*/previa*/
+producao/video-01/blocos/*/*.mp4
+producao/video-01/*.mp4

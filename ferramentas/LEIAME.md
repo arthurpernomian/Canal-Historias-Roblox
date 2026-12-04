@@ -440,6 +440,28 @@ Duas versões na mesma pasta: `--json NOME` monta a partir de `PASTA/NOME`, e o
 `montagem-cortes.json` do primeiro minuto do vídeo 01). Ao fim, o script lista
 cada corte com a linha de onde ele saiu.
 
+### Um vídeo inteiro, bloco a bloco (`cenas_para_montagem.py`)
+
+Para um vídeo de 25 min, escrever cada `montagem.json` à mão não dá. As cenas
+ficam numa lista curta (um `.jsonl` por gravação da narração, uma linha do
+roteiro por linha do arquivo: o cenário, quem aparece, o tamanho, as trocas de
+expressão e as ações em palavras da linha), e o programa escreve os
+`montagem.json`, com o movimento que falta: toda peça respira e balança; o
+Kromo pula de leve nas palavras; a primeira peça de um cenário novo entra na
+tela e as outras dão um pulinho logo depois do corte (como nos gráficos de
+movimento dos Shorts do Custki). Também confere se as palavras das ações estão
+na narração e se as imagens existem.
+
+```
+python3 -I ferramentas/cenas_para_montagem.py producao/video-01/video.json
+python3 -I ferramentas/montar_teste.py producao/video-01/blocos/BLOCO [--previa]
+```
+
+O `video.json` diz o roteiro, as imagens, a narração, as músicas (o nome do
+"música: X" do roteiro e o arquivo) e os blocos (`linhas_do_roteiro`: de, até).
+O formato de uma cena está no começo do programa. Testes:
+`ferramentas/test_cenas_para_montagem.py`.
+
 ## 9. Audição de vozes
 
 O `audicao_vozes.py` monta um vídeo para comparar vozes: para cada voz, um

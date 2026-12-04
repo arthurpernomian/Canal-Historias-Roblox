@@ -1469,8 +1469,11 @@ def linhas_dos_trechos(texto, m):
     """As linhas do roteiro que o teste monta, na ordem: as `linhas` primeiras de cada bloco de
     m['trechos'] ([{"bloco": "0:00 · Gancho do futuro", "linhas": 17}, ...]), para um trecho que
     pega mais de um bloco, ou as de m['bloco'] (o jeito de um bloco só)."""
-    trechos = m.get('trechos') or [{'bloco': m['bloco'], 'linhas': m['linhas']}]
     todas, saida = ler_linhas(texto), []
+    if m.get('linhas_do_roteiro'):  # [de, até], contando do 1 no roteiro inteiro (um bloco da narração)
+        de, ate = m['linhas_do_roteiro']
+        return todas[de - 1:ate]
+    trechos = m.get('trechos') or [{'bloco': m['bloco'], 'linhas': m['linhas']}]
     for t in trechos:
         do_bloco = [x for x in todas if x['bloco'] == t['bloco']]
         if len(do_bloco) < t['linhas']:
