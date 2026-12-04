@@ -874,9 +874,9 @@
     {
      "tipo": "peca",
      "peca": "objeto-grilo",
-     "x": 0.32,
-     "base": 1.03,
-     "altura": 0.66,
+     "x": 0.3,
+     "base": 0.98,
+     "altura": 0.45,
      "sombra": false,
      "respira": true,
      "balanca": {
@@ -940,7 +940,7 @@
     "depois": {
      "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
-      0.5753333333333334,
+      0.5686666666666667,
       0.5
      ],
      "zoom": [
@@ -951,9 +951,9 @@
       {
        "tipo": "peca",
        "peca": "objeto-grilo",
-       "x": 0.32,
-       "base": 1.03,
-       "altura": 0.66,
+       "x": 0.3,
+       "base": 0.98,
+       "altura": 0.45,
        "sombra": false,
        "respira": true,
        "balanca": {

@@ -1334,7 +1334,7 @@
       {
        "tipo": "peca",
        "peca": "objeto-pomba",
-       "x": 0.5,
+       "x": 0.55,
        "base": 1.03,
        "altura": 0.66,
        "sombra": false,
@@ -1347,7 +1347,7 @@
         {
          "tipo": "sai",
          "para": "direita",
-         "quando": "rápida"
+         "quando": "vida"
         }
        ]
       }

@@ -695,8 +695,8 @@
        "tipo": "peca",
        "peca": "objeto-grilo",
        "x": 0.4,
-       "base": 1.03,
-       "altura": 0.66,
+       "base": 0.98,
+       "altura": 0.45,
        "sombra": false,
        "respira": true,
        "balanca": {
