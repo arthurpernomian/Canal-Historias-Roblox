@@ -4,7 +4,7 @@ Atualizado em 04/12/2026, no fim da sessão que trabalhou de 02 a 04/12/2026.
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
-detalhes, no `DECISOES.md`. Marcas: [usuário] ele decidiu; [minha escolha];
+detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolha];
 [proposta] espera resposta; [medido] ou [observado].
 
 ## 0. Como começar
@@ -21,20 +21,20 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] ele decidiu; [minha escolha];
 
 ## 1. Próximos passos, em ordem
 
-**[usuário]** = depende dele. **[eu]** = a sessão faz.
+**[usuário]** = depende do usuário. **[eu]** = a sessão faz.
 
 1. **[eu] Primeira ação:** resumir ao usuário onde paramos (até 8 linhas),
    fazer as perguntas da parte 6 ("A confirmar"), registrar as respostas no
-   `DECISOES.md` (e no `CLAUDE.md`, se mudar algo de lá) e esperar o ok dele
-   antes de continuar.
+   `DECISOES.md` (e no `CLAUDE.md`, se mudar algo de lá) e esperar o ok do
+   usuário antes de continuar.
 2. **[usuário] Ver o vídeo modelo montado de novo:**
    `producao/testes/2026-12-03-primeiro-minuto/primeiro-minuto.mp4` (62,5 s).
-   Ele aprovou o modelo e, na mesma mensagem, pediu mudanças; o vídeo com
-   elas ainda não foi visto por ele: a legenda como a do Custki, a
+   O usuário aprovou o modelo e, na mesma mensagem, pediu mudanças; o vídeo
+   com elas ainda não foi visto: a legenda como a do Custki, a
    profundidade, o Kromo entrando acenando no plano da cidade e a cena 13
-   refeita. O vídeo já foi mandado pelo chat em 03/12/2026. Se ele pedir
-   mudança na receita, ela muda em `cerebro/modelo/montagem-base.json`, só com
-   a aprovação dele; depois, monte de novo e confira (parte 4, "Scripts").
+   refeita. O vídeo já foi mandado pelo chat em 03/12/2026. Se o usuário
+   pedir mudança na receita, ela muda em `cerebro/modelo/montagem-base.json`, só com
+   a aprovação do usuário; depois, monte de novo e confira (parte 4, "Scripts").
 3. **[usuário] Ler e aprovar (ou corrigir) a narração do vídeo 01:**
    `roteiros/01-zero-vira-zumbi/roteiro.md`, 5 partes, 25:21 e 4.232
    palavras. No fim de cada parte, "Notas da parte N" lista o que mudou em
@@ -61,7 +61,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] ele decidiu; [minha escolha];
    `roteiros/01-zero-vira-zumbi/imagens.md`, parte "Folhas dos personagens (o
    resto do vídeo)". Gerar na ordem da tabela, anexar a imagem que cada uma
    pede e salvar com o nome da tabela (`imagens/folha-vitorio-poses.png`
-   etc.). Ele pode gerar já: são os 5 personagens principais (Vitório,
+   etc.). O usuário pode gerar já: são os 5 personagens principais (Vitório,
    Rimaldo, Duda, diretora Socorro e Kauã), que não dependem dos detalhes da
    narração. Quando chegarem: conferir o estilo, salvar no repositório e
    recortar com `ferramentas/cerebro_assets.py personagem`.
@@ -87,13 +87,13 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] ele decidiu; [minha escolha];
 8. **[usuário] A voz do vídeo 01** (`DECISOES.md`, parte 9). Os 3 caminhos:
    - a voz 3 lendo o texto: uns **10.600 créditos** (24.190 caracteres de
      narração × 0,44) [calculado em 04/12/2026];
-   - a gravação dele passada para a voz 3 no Voice Changer: uns 11 créditos
+   - a gravação do usuário passada para a voz 3 no Voice Changer: uns 11 créditos
      por segundo, uns **16.700** para 25:21;
-   - a voz dele, sem créditos. Nesse caso, o guia de narração precisa das
+   - a voz do usuário, sem créditos. Nesse caso, o guia de narração precisa das
      partes 2 a 5: hoje tem só a parte 1 (passo 9).
    Saldo em 04/12/2026: **46.014 créditos**, até a renovação em 11/12/2026,
    18:38 (UTC).
-9. **[eu] Se ele narrar:** atualizar o guia (`producao/voz/guia-de-narracao.md`
+9. **[eu] Se o usuário narrar:** atualizar o guia (`producao/voz/guia-de-narracao.md`
    e a página do celular) com `ferramentas/guia_narracao.py`; as dicas de
    cada bloco ficam em `roteiros/01-zero-vira-zumbi/narracao-dicas.json`, que
    hoje cobre só a parte 1.
@@ -119,7 +119,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] ele decidiu; [minha escolha];
 |---|---|---|
 | O vídeo modelo (o primeiro minuto do vídeo 01, 62,5 s): legenda nova, profundidade, o Kromo acenando e a cena 13 refeita | `producao/testes/2026-12-03-primeiro-minuto/` (`primeiro-minuto.mp4`, `montagem.json`, `conferencia.txt` e o LEIAME, parte "O vídeo modelo, depois da aprovação") | Passou na conferência [medido]: 25,9 cortes por minuto, plano mediano de 2,37 s, soco de 2,9% em 100% dos planos, deriva de 1,93% e pan de 0,60% por segundo, saturação de 0,47, brilho de 0,62, −14 LUFS, música 16,1 dB abaixo da voz e 167 palavras por minuto. Só a meta de ação ficou abaixo: 7% dos planos, e a meta é 15%. O usuário ainda não viu esta versão |
 | A receita da montagem e os alvos do padrão | `cerebro/modelo/montagem-base.json` e `cerebro/modelo/alvos.json` | O minuto montado pela base saiu igual, byte por byte, ao montado com a receita escrita no próprio `montagem.json` [medido] |
-| A narração completa do vídeo 01 | `roteiros/01-zero-vira-zumbi/roteiro.md` | Medida em 04/12/2026 com `roteiro_medir.py --ppm 167`: 25:21, 4.232 palavras, 37% em falas, 10,8 palavras por frase, 19 linhas e 3,1 efeitos por minuto. Nenhuma sequência de 6 palavras igual às transcrições do Custki e da MSA. Os 22 itens de "Plantar e pagar" da história voltam todos. **Não aprovada** |
+| A narração completa do vídeo 01 | `roteiros/01-zero-vira-zumbi/roteiro.md` | Medida em 04/12/2026 com `roteiro_medir.py --ppm 167`: 25:21, 4.232 palavras, 37% em falas, 10,8 palavras por frase, 19 linhas e 3,1 efeitos por minuto. Nenhuma sequência de 6 palavras igual às transcrições do Custki e da MSA. Pelas notas da parte 5, os 22 itens de "Plantar e pagar" da história voltam todos. **Não aprovada** |
 | Os prompts das 15 folhas de personagem do vídeo 01 | `roteiros/01-zero-vira-zumbi/imagens.md`, parte "Folhas dos personagens (o resto do vídeo)" | O `test_cerebro.py` passa. Ainda não geradas |
 | A base da história 21 ("Fui OBRIGADO a ser GUARDA-COSTAS da filha do PREFEITO por 7 dias 🕶️") | `roteiros/21-guarda-costas/historia.md` | **Não aprovada** |
 | A base da história 20 ("A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️") | `roteiros/20-menina-espia/historia.md` | **Não aprovada** (ver "Pela metade") |

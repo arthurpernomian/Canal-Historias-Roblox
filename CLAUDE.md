@@ -19,37 +19,37 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 
 ## Regras e preferências do usuário
 
-- **"Você me dá as ideias e eu aprovo."** Eu proponho; ele aprova ou pede mudança.
-- **Só com a aprovação dele:** a base da história (`historia.md`) antes da
+- **"Você me dá as ideias e eu aprovo."** Eu proponho; o usuário aprova ou pede mudança.
+- **Só com a aprovação do usuário:** a base da história (`historia.md`) antes da
   narração; a narração (`roteiro.md`) antes de gravar a voz e montar; qualquer
   gasto de créditos da ElevenLabs (diga quanto antes); qualquer mudança no
   ambiente da nuvem; mudar a receita da montagem ou um alvo do padrão
   (`cerebro/modelo/`); tema novo ou regra nova no cérebro.
 - **Não copiar:** história, falas, personagens, arte, música e voz dos canais de
   referência nunca são reaproveitados.
-- **Imagens:** eu escrevo o prompt completo; ele gera no ChatGPT e manda. Nunca
+- **Imagens:** eu escrevo o prompt completo; o usuário gera no ChatGPT e manda. Nunca
   gerar imagens pela ElevenLabs; evitar o OpenArt; imagens feitas por código
-  foram descartadas por ele (não propor de novo).
+  foram descartadas pelo usuário (não propor de novo).
 - **Créditos da ElevenLabs** só para a narração (nada de separar áudio).
 - **Nada se perde entre sessões:** decisão nova vai no mesmo dia para o
   `DECISOES.md` (com a data e uma linha no "Registro") e, se mudar algo deste
-  arquivo, para cá também. Arquivos que ele manda pelo chat vão para o
+  arquivo, para cá também. Arquivos que o usuário manda pelo chat vão para o
   repositório.
-- Marque cada coisa: [usuário] ele decidiu; [minha escolha]; [proposta] espera
+- Marque cada coisa: [usuário] o usuário decidiu; [minha escolha]; [proposta] espera
   resposta; [medido] ou [observado].
 
 ## Decisões (o porquê em uma linha; detalhes e datas no `DECISOES.md`)
 
 **Histórias**
 - Começar pelas histórias soltas (só o Kromo se repete); séries depois.
-  Escolha dele.
+  Escolha do usuário.
 - Ideias preferidas, nesta ordem: 01, 20, 21, 22, 18, 23
-  (`ideias/banco-de-ideias.md`). Escolha dele.
+  (`ideias/banco-de-ideias.md`). Escolha do usuário.
 - Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
-  `cerebro-do-canal`): ficha de estilo e base da história para ele aprovar.
-  Pedido dele: qualquer tema, até terror ou curiosidade, no mesmo estilo.
+  `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.
+  Pedido do usuário: qualquer tema, até terror ou curiosidade, no mesmo estilo.
 - Vídeo 01, "Nesta CIDADE, quem tira ZERO vira ZUMBI": história aprovada; a
-  Duda é a crush do Kromo, de leve, sem beijo. Escolhas dele.
+  Duda é a crush do Kromo, de leve, sem beijo. Escolhas do usuário.
 
 **Visual**
 - O Kromo: uns 11 anos, moletom verde com o capuz de cabeça de zumbi, curativo
@@ -64,27 +64,27 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   e expressões): um cenário serve para muitos cortes, e o personagem se mexe.
 
 **Montagem: o vídeo modelo** (`producao/testes/2026-12-03-primeiro-minuto/`)
-- Ele aprovou o primeiro minuto do vídeo 01 como modelo e pediu para preservar
+- O usuário aprovou o primeiro minuto do vídeo 01 como modelo e pediu para preservar
   o estilo. A receita mora em `cerebro/modelo/montagem-base.json`; todo
   `montagem.json` começa com `"base"` e não repete os números dela.
 - Todo vídeo passa em `ferramentas/conferir_padrao.py` (alvos em
-  `cerebro/modelo/alvos.json`) antes de ir para ele.
+  `cerebro/modelo/alvos.json`) antes de ir para o usuário.
 - Câmera: zoom base 1,06; aproxima 2% e anda 0,6% da tela por segundo; soco de
   2,5% em todo corte; profundidade 1,5. Medido no Custki; o soco em todo corte
-  ele aprovou ("Dá ritmo").
+  o usuário aprovou ("Dá ritmo").
 - De 25 a 34 cortes por minuto; linha com mais de 4 s numa imagem só vira dois
-  cortes. Ele escolheu a versão com mais cortes.
+  cortes. O usuário escolheu a versão com mais cortes.
 - Legenda como a do Custki: minúsculas, Montserrat Black, 7,6% da altura da
   tela, contorno preto, palavras-chave em vermelho, pé das letras a 90% da
-  altura. Pedido dele.
+  altura. Pedido do usuário.
 - Meta: personagem se mexendo em 15% dos planos (o modelo tem 7%; o Custki, de
   17% a 18%). Por isso as folhas de personagem com poses de ação.
 
 **Voz e som**
 - Narrador: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento
   E: pausa de 0,35 s entre os períodos e o começo deles mais alto, sem
-  compressor, uns 167 palavras por minuto. Escolhas dele ("Voz 3", "Opção E").
-- Ele também quer narrar (guia em `producao/voz/guia-de-narracao.md`); a voz
+  compressor, uns 167 palavras por minuto. Escolhas do usuário ("Voz 3", "Opção E").
+- O usuário também quer narrar (guia em `producao/voz/guia-de-narracao.md`); a voz
   final dos vídeos ainda está em aberto.
 - Música o tempo todo, uns 15 dB abaixo da voz, com paradas antes de piadas e
   revelações. As músicas de hoje são provisórias (Kevin MacLeod, CC BY 4.0).
@@ -93,9 +93,9 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - O método de animação do tutorial da LABS é o padrão (skill
   `recriar-animacao`; `referencias/tutorial-animacao-labs.md`): medir as
   referências quadro a quadro, guardar na biblioteca, montar a partir dela e
-  testar; nunca mandar a IA "fazer igual". Pedido dele.
-- Método B → C para estudar um vídeo pronto (resumo abaixo). Pedido dele.
-- Editar pelo Roblox Studio fica para o futuro. Pedido dele.
+  testar; nunca mandar a IA "fazer igual". Pedido do usuário.
+- Método B → C para estudar um vídeo pronto (resumo abaixo). Pedido do usuário.
+- Editar pelo Roblox Studio fica para o futuro. Pedido do usuário.
 
 ## Método B → C (resumo; o texto inteiro está em `docs/metodo-b-para-c.md`)
 
@@ -171,7 +171,7 @@ própria. Para a sessão seguinte começar com tudo:
   Nunca salve chaves no repositório.
 - YouTube: daqui não dá para baixar vídeos; dados, comentários e thumbnails
   saem com `yt-dlp --js-runtimes node`. Os vídeos de referência chegam como
-  arquivos do usuário ou pela pasta do Google Drive dele.
+  arquivos do usuário ou pelas pastas do Google Drive do usuário.
 - IDs, links, nomes exatos e parâmetros: `docs/PROXIMA_SESSAO.md`, parte 4.
 
 ## Onde paramos
