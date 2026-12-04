@@ -93,7 +93,9 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 
 ## 3. Como trabalhamos
 
-- Respostas em português do Brasil, em linguagem simples. [usuário]
+- Respostas em português do Brasil, em linguagem simples. [minha escolha: o
+  usuário escreve em português e quer o público do Brasil, mas a linguagem
+  simples não foi pedida em nenhuma mensagem; a confirmar]
 - **Não copiar.** Entender estilo, edição, narração, público, tipos de
   história e padrões dos canais de referência; os roteiros são nossos.
   História, falas, personagens, arte, música e voz deles nunca são
@@ -195,7 +197,7 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 
 | Ferramenta | Para quê | O que foi decidido |
 |---|---|---|
-| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026, às 18:38 (UTC); 73.917 usados em 03/12/2026, depois da narração do primeiro minuto, e 84.986 em 04/12/2026 (sobram 46.014). Uns 11 mil desses créditos saíram em 03/12/2026, entre 20:12 e 20:16 e entre 21:56 e 22:00 (UTC), com o modelo "eleven_v4" e sem nome de voz; nenhuma chamada da sessão fez isso [observado no histórico da conta; a confirmar com o usuário]. Custo, conferido no histórico da conta: 0,44 crédito por caractere do texto, nos modelos v3 e v2, e uns 11 créditos por segundo de gravação no Voice Changer; o texto de antes e o de depois, que ajudam a voz a continuar a gravação anterior, não são cobrados [observado]. Com 3 vídeos de 25 min por semana (uns 13 por mês), o plano não dá para todos: a voz 3 lendo o texto gasta uns 12,5 mil créditos por vídeo, e o Voice Changer, uns 16 mil [conta]. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
+| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026, às 18:38 (UTC); 73.917 usados em 03/12/2026, depois da narração do primeiro minuto, e 84.986 em 04/12/2026 (sobram 46.014). Desde 03/12/2026, o histórico da conta tem gravações com o modelo "eleven_v4" e sem nome de voz, que a sessão nunca usou (às 00:34, de 05:59 a 06:53, às 19:32, de 20:11 a 20:16 e de 21:56 a 22:00, UTC): só entre 19:32 e 22:00, 10.682 créditos (de 73.917 para 84.599). Às 00:34, junto com elas, aparece a voz "Canal Filosófico - voz do criador", de outro projeto do usuário: parece ser esse projeto usando a mesma conta, e aí os créditos do mês são divididos entre os dois canais. Depois das 22:00, mais 387 créditos saíram sem aparecer no histórico [observado em 04/12/2026; a confirmar com o usuário]. Custo, conferido no histórico da conta: 0,44 crédito por caractere do texto, nos modelos v3 e v2, e uns 11 créditos por segundo de gravação no Voice Changer; o texto de antes e o de depois, que ajudam a voz a continuar a gravação anterior, não são cobrados [observado]. Com 3 vídeos de 25 min por semana (uns 13 por mês), o plano não dá para todos: a voz 3 lendo o texto gasta uns 12,5 mil créditos por vídeo, e o Voice Changer, uns 16 mil [conta]. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
 | OpenArt | imagens e vídeo | Evitar [usuário, 03/12/2026]. Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 03/12/2026: 562 créditos (plano Starter), depois do vídeo teste do gancho. |
 | ChatGPT | avatar e todas as imagens | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário], e as imagens dos vídeos, com os prompts de `roteiros/<vídeo>/imagens.md` [usuário, 03/12/2026], confirmado depois do teste das imagens por código ("Vou gerar pelo chat gpt"). Para o estilo sair igual, um projeto no ChatGPT com as instruções e as 4 imagens de referência do cérebro: `cerebro/chatgpt/LEIAME.md` [proposta]. A 4ª, com os lugares e as pessoas do fundo, entrou a pedido do usuário, para o ChatGPT não fugir do estilo [usuário, 03/12/2026]. |
 | Demucs | separar voz, música e efeitos | Endereço do modelo liberado na rede [usuário]. |
@@ -360,7 +362,8 @@ Detalhes em `producao/som.md`.
   atrasado está com a cabeça virada só até a metade. [observado e medido] A
   cena 5 veio com balões na grade, no lugar da faixa, e **ficam os balões**
   ("Ficam os balões") [usuário, 03/12/2026]; a faixa ficou guardada em
-  `imagens/cena-05-faixa.png`. Na terceira leva, o usuário mandou as cenas
+  `imagens/cena-05-faixa.png` (e as primeiras versões das cenas 3, 7 e 13, em
+  `imagens/antigas/`, desde 04/12/2026). Na terceira leva, o usuário mandou as cenas
   11, 12 e 13, as do primeiro minuto ("Elas estão adequadas com a identidade
   visual?"). As três estão no estilo: nenhuma tem texto, a saturação vai de
   0,47 a 0,53, e a escola, o relógio e o meteoro são os mesmos nas cenas 11
@@ -548,7 +551,9 @@ Detalhes em `producao/som.md`.
 | Aprovar a narração inteira do vídeo 01 (5 partes; o humor da parte 1 já agradou). As "Notas da parte N" listam o que mudou em relação à história, como a professora no lugar do professor (parte 2) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
 | Aprovar as bases das histórias 20 e 21 | usuário | `roteiros/20-menina-espia/historia.md` e `roteiros/21-guarda-costas/historia.md` |
 | Gerar as 15 folhas de personagem do vídeo 01; antes, ver se quer mudar a aparência do Vitório, do Rimaldo e do Kauã | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md`, "As descrições fixas" |
-| Os 11 mil créditos da ElevenLabs gastos em 03/12/2026 fora da sessão (modelo "eleven_v4"): foi o usuário? | usuário | parte 4 |
+| Os créditos da ElevenLabs gastos fora da sessão desde 03/12/2026 (modelo "eleven_v4", sem nome de voz): é o outro projeto do usuário (Canal Filosófico) usando a mesma conta? | usuário | parte 4 |
+| A linguagem simples nas respostas: foi escolha minha; fica assim? | usuário | parte 3 |
+| As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? | usuário | `cerebro/testes/rodada-2-resposta.md` |
 | A rede do ambiente da nuvem, sem restrição em 04/12/2026: quem mudou, e se fica assim | usuário | parte 1 |
 | O `CLAUDE.md` mais curto: o `DECISOES.md` deixou de ser carregado sozinho em toda sessão, e o texto do método B → C foi para `docs/metodo-b-para-c.md` | usuário | `docs/PROXIMA_SESSAO.md`, parte 6 |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
@@ -713,6 +718,11 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   do usuário, a passagem para uma sessão nova: o `CLAUDE.md` foi reescrito
   com menos de 200 linhas, o estado exato do trabalho foi para
   `docs/PROXIMA_SESSAO.md` e o texto do método B → C, para
-  `docs/metodo-b-para-c.md`. Os ajudantes não gastaram créditos; o saldo da
-  ElevenLabs mostrou uns 11 mil gastos fora da sessão em 03/12/2026 (a
-  confirmar).
+  `docs/metodo-b-para-c.md`. Os ajudantes não gastaram créditos; o histórico da
+  ElevenLabs mostra gravações de fora da sessão desde 03/12/2026, que parecem
+  ser do outro projeto do usuário (a confirmar). Um ajudante leu o histórico
+  inteiro da sessão: o que faltava foi registrado, e foram guardados os
+  anexos que não estavam no repositório (as primeiras versões das cenas 3, 7
+  e 13 e a imagem base do avatar), os quadros do Custki da comparação
+  (`referencias/custki-quadros/`) e a resposta "Como eu entendo melhor as
+  informações" (`docs/como-me-passar-informacoes.md`).

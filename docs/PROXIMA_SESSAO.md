@@ -52,11 +52,19 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      embaixo, nos comentários, que eu quero saber"; "E se inscreve" virou
      "Agora se inscreve no canal: com certeza, separado.";
    - o script avisa: o gancho tem 6,2 efeitos por minuto, e o plano pede de 2
-     a 6.
+     a 6 (dá para tirar algum na edição final).
 4. **[usuário] Ler e aprovar (ou corrigir) as bases das histórias 21 e 20:**
    `roteiros/21-guarda-costas/historia.md` e
    `roteiros/20-menina-espia/historia.md`. A narração (`roteiro.md`) de cada
-   uma só começa depois da aprovação.
+   uma só começa depois da aprovação. A história 20 termina com 5 perguntas
+   ("Para o usuário decidir"): a pergunta aprovada da ideia pode ser
+   respondida no meio do vídeo? O vilão fica um adulto ou vira um aluno? A 21
+   também tem um disfarce com gente dentro: se as duas forem aprovadas, qual
+   muda? O duto pode sair (ficam 6 cenários)? "ATRÁS" vai em maiúsculas no
+   título? O arquivo também avisa: são 51 imagens para uns 650 cortes, uns 13
+   por imagem, e o alvo é uns 8; e dois títulos da MSA e o formato de um
+   Short do Custki lembram os nossos (parte "Diferente do Custki e da MSA",
+   "Cuidados").
 5. **[usuário] Gerar no ChatGPT as 15 folhas de personagem do vídeo 01**:
    `roteiros/01-zero-vira-zumbi/imagens.md`, parte "Folhas dos personagens (o
    resto do vídeo)". Gerar na ordem da tabela, anexar a imagem que cada uma
@@ -64,7 +72,10 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    etc.). O usuário pode gerar já: são os 5 personagens principais (Vitório,
    Rimaldo, Duda, diretora Socorro e Kauã), que não dependem dos detalhes da
    narração. Quando chegarem: conferir o estilo, salvar no repositório e
-   recortar com `ferramentas/cerebro_assets.py personagem`.
+   recortar com `ferramentas/cerebro_assets.py personagem`. Cada imagem deve
+   vir pelo botão de baixar do ChatGPT, e não por print da tela: em 03/12/2026,
+   uma imagem mandada por print chegou com metade do tamanho e sem o fundo
+   transparente.
 6. **[eu, depois da narração aprovada] Escrever as folhas que faltam.** O
    roteiro pede expressões que as folhas ainda não têm:
    - a Duda assustada, concentrada, pálida, pensativa, orgulhosa,
@@ -109,7 +120,8 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
     inteiro em `ferramentas/conferir_padrao.py` antes de mostrar.
 12. **[usuário]** O que ainda falta decidir: `DECISOES.md`, parte 9 (o nome do
     canal, "conteúdo para crianças", Shorts, a música e os efeitos, o tamanho
-    do gancho, a textura e outros).
+    do gancho, a textura, se as duas histórias do teste do cérebro entram no
+    banco de ideias e outros).
 
 ## 2. O que está pronto, pela metade e testado
 
@@ -122,7 +134,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 | A narração completa do vídeo 01 | `roteiros/01-zero-vira-zumbi/roteiro.md` | Medida em 04/12/2026 com `roteiro_medir.py --ppm 167`: 25:21, 4.232 palavras, 37% em falas, 10,8 palavras por frase, 19 linhas e 3,1 efeitos por minuto. Nenhuma sequência de 6 palavras igual às transcrições do Custki e da MSA. Pelas notas da parte 5, os 22 itens de "Plantar e pagar" da história voltam todos. **Não aprovada** |
 | Os prompts das 15 folhas de personagem do vídeo 01 | `roteiros/01-zero-vira-zumbi/imagens.md`, parte "Folhas dos personagens (o resto do vídeo)" | O `test_cerebro.py` passa. Ainda não geradas |
 | A base da história 21 ("Fui OBRIGADO a ser GUARDA-COSTAS da filha do PREFEITO por 7 dias 🕶️") | `roteiros/21-guarda-costas/historia.md` | **Não aprovada** |
-| A base da história 20 ("A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️") | `roteiros/20-menina-espia/historia.md` | **Não aprovada** (ver "Pela metade") |
+| A base da história 20 ("A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️") | `roteiros/20-menina-espia/historia.md` | Revisada em 04/12/2026: 4.494 palavras, gancho de 0:31, o `test_cerebro.py` passa e o `--comparar` não acha trechos iguais aos do Custki e da MSA [medido pelo ajudante que a escreveu]. **Não aprovada** |
 | As imagens do vídeo 01 que já existem (16, todas do ChatGPT) | `roteiros/01-zero-vira-zumbi/imagens/`: cenas 1A, 1B, 2, 3, 4B, 5 (com balões), 5-faixa (guardada), 6 a 13 e a folha da aluna | Conferidas: no estilo, sem texto [observado] |
 | O Kromo oficial: 4 vistas, 12 expressões e 10 poses, mais o Kromo zumbi (andando e 8 expressões) | `producao/avatar/oficial/` (17 arquivos) | Conferido [observado] |
 | O cérebro do canal: regras, 9 temas, modelos de prompt, biblioteca e o pacote do ChatGPT | `cerebro/` (mapa em `cerebro/LEIAME.md`) | O teste com uma ideia de terror e uma de curiosidade passou (6 de 6 prompts no padrão). Ainda é [proposta]: o usuário não aprovou (parte 9 do `DECISOES.md`) |
@@ -130,8 +142,6 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 ### Pela metade
 
-- **A história 20:** um ajudante estava revisando a base quando a sessão
-  acabou; o resultado está na parte 7, no fim deste arquivo.
 - **As imagens do vídeo 01:** só existem as do gancho e as do primeiro
   minuto. Do resto do vídeo, só os prompts das 15 folhas (passos 5 a 7).
 - **A voz do vídeo 01:** só o primeiro minuto está gravado (o gancho e as 4
@@ -153,6 +163,9 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
   Montar por blocos é o caminho mais seguro.
 - As 15 folhas no ChatGPT: o fundo transparente funcionou uma vez, na folha
   da aluna.
+- Observado em 03/12/2026, na versão do minuto com mais cortes: nos cortes
+  de perto, a imagem fica um pouco menos nítida, porque o corte amplia um
+  pedaço da imagem. Tem a ver com a pergunta da textura (parte 6).
 
 ## 3. O que foi tentado e descartado, e por quê
 
@@ -254,9 +267,15 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   (`cerebro/modelo/montagem-base.json`, `"narracao"`).
 - Acesso: o conector "ElevenLabs" (por exemplo, `account_get_usage` para o
   saldo) e a API pelo proxy (`ferramentas/narrar.py`).
-- **A confirmar:** uns 11 mil créditos foram gastos em 03/12/2026, entre
-  20:12 e 20:16 e entre 21:56 e 22:00 (UTC), com o modelo "eleven_v4" e sem
-  nome de voz. Nenhuma chamada desta sessão fez isso.
+- **A confirmar:** desde 03/12/2026, o histórico da conta tem gravações com o
+  modelo "eleven_v4" e sem nome de voz, que esta sessão nunca usou: às 00:34,
+  de 05:59 a 06:53, às 19:32, de 20:11 a 20:16 e de 21:56 a 22:00 (UTC). Só
+  entre 19:32 e 22:00 foram 10.682 créditos (de 73.917 para 84.599). Às
+  00:34, junto com elas, aparece a voz "Canal Filosófico - voz do criador",
+  de outro projeto do usuário. Parece ser esse projeto usando a mesma conta;
+  se for, os 131 mil créditos do mês são divididos entre os dois canais.
+  Depois das 22:00 de 03/12, saíram mais 387 créditos que não aparecem no
+  histórico (de 84.599 para 84.986) [observado em 04/12/2026].
 
 ### Páginas publicadas (Artifacts)
 
@@ -276,7 +295,14 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   referência): `cerebro/chatgpt/LEIAME.md`.
 - OpenArt: evitar. Projeto "Personal Project", pasta "Canal-Historia-Roblox";
   562 créditos em 03/12/2026 (plano Starter).
-- API da OpenAI: sem créditos; parada.
+- API da OpenAI: sem créditos; parada. O saldo é separado da assinatura do
+  ChatGPT e entra em platform.openai.com/settings/organization/billing. Preço
+  por imagem estimado por terceiros, não conferido na página oficial: de
+  poucos centavos a uns 20 centavos de dólar. Fontes:
+  https://dev.to/tokenmixai/gpt-image-2-api-developer-guide-pricing-thinking-mode-and-production-integration-2026-28p5,
+  https://openrouter.ai/openai/gpt-image-2/api,
+  https://community.openai.com/t/openai-must-document-the-input-image-pricing-of-gpt-image-2-so-i-did/1382940
+  e https://www.aipricing.guru/models/gpt-image-2/.
 
 ### Referências, música e fontes
 
@@ -289,7 +315,11 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   no `drive.usercontent.google.com`). Em 04/12/2026, o conector do Google
   Drive estava pedindo autorização.
 - YouTube: daqui não dá para baixar vídeos. Dados, comentários e thumbnails:
-  `yt-dlp --js-runtimes node`.
+  `yt-dlp --js-runtimes node`. Legendas costumam ser bloqueadas por excesso
+  de pedidos: não insista, transcreva a partir do arquivo de vídeo. Os dados
+  do `yt-dlp` trazem o gráfico de partes mais repetidas do vídeo (`heatmap`).
+  Ele mostra o que o público volta para ver; não mostra onde as pessoas saem
+  do vídeo.
 - Música provisória: Kevin MacLeod (incompetech.com, CC BY 4.0), "Monkeys
   Spinning Monkeys" (a cidade) e "The Snow Queen" (os momentos tensos). O
   `montar_teste.py` baixa sozinho; não fica no repositório.
@@ -347,15 +377,21 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 | A música e os efeitos | `producao/som.md` |
 | As ideias e os nomes do canal | `ideias/banco-de-ideias.md` e `ideias/nomes-do-canal.md` |
 | A comparação com o Custki e as propostas de melhoria | `referencias/custki-e-nossa-producao.md` |
+| Os quadros do Custki usados na comparação | `referencias/custki-quadros/` |
+| Como passar as informações para o Claude (a resposta de 02/12/2026) | `docs/como-me-passar-informacoes.md` |
+| As versões antigas das cenas 3, 7 e 13 e a imagem base do avatar (Pinterest) | `roteiros/01-zero-vira-zumbi/imagens/antigas/` e `producao/avatar/referencia/imagem-base-pinterest.jpg` |
 
 ## 6. A confirmar
 
 Perguntas para o usuário no começo da sessão. Registre as respostas no
 `DECISOES.md`.
 
-1. **Créditos da ElevenLabs:** uns 11 mil créditos saíram em 03/12/2026, entre
-   20:12 e 20:16 e entre 21:56 e 22:00 (UTC), com o modelo "eleven_v4" e sem
-   nome de voz. Não foi a sessão. Foi você, pelo site?
+1. **Créditos da ElevenLabs:** desde 03/12/2026, a conta tem gravações com o
+   modelo "eleven_v4", sem nome de voz, que esta sessão nunca usou: 10.682
+   créditos só entre 19:32 e 22:00 (UTC) de 03/12. Na mesma conta, e na mesma
+   hora que algumas delas, aparece a voz "Canal Filosófico - voz do criador".
+   É o seu outro projeto usando a mesma conta? Se for, os 131 mil créditos do
+   mês são divididos entre os dois canais.
 2. **A rede do ambiente da nuvem** está sem restrição desde algum momento de
    03 ou 04/12/2026; antes, liberava só 14 endereços. Foi você que mudou? Fica
    assim?
@@ -379,8 +415,20 @@ Perguntas para o usuário no começo da sessão. Registre as respostas no
    o resto é escolha minha (a idade, as cores e as roupas; a lista está em
    `roteiros/01-zero-vira-zumbi/imagens.md`, "As descrições fixas"). Quer
    mudar algo antes de gerar?
+9. **A linguagem simples:** a regra "responda em português do Brasil, em
+   linguagem simples" foi escrita por mim no primeiro dia, e não por pedido
+   seu. Fica assim?
+10. **As duas histórias do teste do cérebro** (o fantasma no banheiro e "E se
+    a Terra parasse de girar por 1 segundo?", em
+    `cerebro/testes/rodada-2-resposta.md`): entram no banco de ideias?
 
 ## 7. O que mudou no fim da sessão
 
-- 04/12/2026: o `CLAUDE.md` foi reescrito (185 linhas), este arquivo foi
-  criado e o método B → C foi para `docs/metodo-b-para-c.md`.
+- 04/12/2026: o `CLAUDE.md` foi reescrito (menos de 200 linhas), este
+  arquivo foi criado e o método B → C foi para `docs/metodo-b-para-c.md`.
+- 04/12/2026: a base da história 20 foi revisada (4.494 palavras) e salva.
+- 04/12/2026: um ajudante leu o histórico inteiro da sessão (47 mensagens do
+  usuário). O que faltava entrou aqui, no `CLAUDE.md` e no `DECISOES.md`, e
+  foram guardados os anexos que não estavam no repositório (as versões
+  antigas das cenas 3, 7 e 13 e a imagem base do avatar), os quadros do
+  Custki da comparação e o texto `docs/como-me-passar-informacoes.md`.

@@ -144,8 +144,8 @@ do Kromo; "fui eu". A contagem para no "sete" e volta em 16:40.
 ### 0:35–1:55 · O mundo em piadas
 
 Uma piada a cada 8 s: o recreio narrado ao vivo ("E o Juninho tropeça no
-cadarço! Que fase, minha gente!"); todo mundo anda olhando pro chão, igual em
-museu; o futebol em silêncio (teve gol, e nem o goleiro ficou sabendo); a
+cadarço! Que fase, minha gente!"); todo mundo anda olhando pro chão, para não
+virar notícia; o futebol em silêncio (teve gol, e nem o goleiro soube); a
 fila para abraçar o Moleza; o Edinho, o único careca da escola, vinte anos de
 rádio e zero ouvintes, parado na mesa de som, sem piscar; o "shhh" da Dona
 Lurdinha; a gincana montada no pátio. Embaixo de toda fala da voz, um "tlim"
@@ -183,8 +183,7 @@ maior erro da minha vida."
 1. **O treino**, na base, um armário de vassouras com telas: espião não fala
    (ele dura dois segundos); espião escuta. O cumprimento: "toc, toc-toc,
    toc".
-2. **Os aparelhos:** os óculos que só funcionam de dia; os tênis que só freiam
-   na parede. Pof.
+2. **Os aparelhos**, cada um com o seu defeito. Pof.
 3. **Tocaia na biblioteca:** a Dona Lurdinha tira um fone da gaveta. "Ela tá
    recebendo ordens!" "Shhh."
 4. **Tocaia no pátio:** na lixeira verde, "o Edinho não pisca há vinte e três
@@ -330,7 +329,8 @@ O "tlim" fica baixinho: quem prestar atenção resolve antes do Kromo.
   alvo vermelho; balão "ELA É ESPIÃ?!". A fórmula do Custki [do C]; precisa
   do Kromo para thumbnail (pedido 5).
 - **Descrição:** "A menina que senta atrás de mim é uma espiã 🕵️‍♀️ E eu sou
-  a maior boca da escola... Assista até o final! #Roblox #AnimaçãoDeRoblox"
+  a maior boca da escola... Será que eu consigo ficar calado? Assista até o
+  final! #Roblox #AnimaçãoDeRoblox #HistóriasDeRoblox"
 - **Short** [aprovado]: o encontro (3:35 a 4:30), da mochila errada ao
   apagador do almoço.
 
@@ -365,7 +365,7 @@ Cuidados: dos outros vídeos, vi só os títulos. Dois da MSA lembram a virada
 ela inocenta ele no segundo dia, e a crush é dele. Do Custki: por "There are
 NO secrets in this town…", a voz não conta segredos; por "FULL CAPYBARA PT",
 o mascote não é capivara; "DON'T LOOK AT HER SECRET 😭" tem a forma do nosso
-Short. A amostra passou no `--comparar` do `roteiro_medir.py`.
+Short. A amostra passou no `--comparar`.
 
 ## O que a produção vai precisar [proposta]
 

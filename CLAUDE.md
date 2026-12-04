@@ -170,7 +170,10 @@ própria. Para a sessão seguinte começar com tudo:
   pelo proxy. Se um script pedir a variável da chave, use `proxy-injected`.
   Nunca salve chaves no repositório.
 - YouTube: daqui não dá para baixar vídeos; dados, comentários e thumbnails
-  saem com `yt-dlp --js-runtimes node`. Os vídeos de referência chegam como
+  saem com `yt-dlp --js-runtimes node`. Legendas costumam ser bloqueadas por
+  excesso de pedidos: não insista, transcreva a partir do arquivo de vídeo. O
+  `heatmap` do `yt-dlp` mostra o que o público volta para ver, e não onde as
+  pessoas saem do vídeo. Os vídeos de referência chegam como
   arquivos do usuário ou pelas pastas do Google Drive do usuário.
 - IDs, links, nomes exatos e parâmetros: `docs/PROXIMA_SESSAO.md`, parte 4.
 

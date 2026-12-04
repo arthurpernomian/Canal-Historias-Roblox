@@ -18,6 +18,9 @@ versão zumbi chegou em 03/12/2026 (3 imagens, também em
 - **Como foi feito:** a imagem do Pinterest serviu só de referência de estilo.
   As versões foram criadas do zero, por descrição, para o avatar ser nosso e
   não uma edição da arte de outra pessoa.
+- **O arquivo:** `producao/avatar/referencia/imagem-base-pinterest.jpg`,
+  guardado em 04/12/2026, só como registro do pedido. É arte de outra pessoa:
+  não entra em vídeo nem em prompt.
 
 ## As versões
 
