@@ -187,7 +187,7 @@
  },
  "planos": [
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.6
@@ -246,7 +246,7 @@
    "divide": {
     "em": "duda",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
      "centro": [
       0.5,
       0.5
@@ -288,7 +288,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.4,
     0.5
@@ -328,7 +328,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.6,
     0.55
@@ -378,7 +378,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.5
@@ -434,7 +434,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.55,
     0.45
@@ -470,7 +470,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.5
@@ -493,11 +493,11 @@
       "periodo": 2.2
      },
      "fala": true,
-     "entra": {
-      "de": "esquerda",
-      "duracao": 0.35
-     },
      "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
       {
        "tipo": "anda",
        "ate": 0.4,
@@ -528,7 +528,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.6,
     0.5
@@ -564,7 +564,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.45,
     0.55
@@ -614,7 +614,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.45
@@ -650,7 +650,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-palco.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.5
@@ -663,7 +663,7 @@
     {
      "tipo": "peca",
      "peca": "duda-envergonhada",
-     "x": 0.8,
+     "x": 0.35,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -672,9 +672,28 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "entra": {
-      "de": "baixo",
-      "duracao": 0.35
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "treme",
+       "quando": "cor"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "objeto-caneta-vermelha",
+     "x": 0.62,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
      },
      "acoes": [
       {
@@ -682,11 +701,30 @@
        "quando": "caneta"
       }
      ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "aluna-gritando",
+     "x": 0.85,
+     "base": 0.9,
+     "altura": 0.42,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.8000000000000003
+     },
+     "acoes": [
+      {
+       "tipo": "susto",
+       "quando": "dela"
+      }
+     ]
     }
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.605
@@ -709,11 +747,11 @@
       "periodo": 2.2
      },
      "fala": true,
-     "entra": {
-      "de": "direita",
-      "duracao": 0.35
-     },
      "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
       {
        "tipo": "pulinho",
        "quando": "piada"
@@ -723,7 +761,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.4,
     0.5
@@ -757,7 +795,7 @@
    "divide": {
     "em": "ZUMBI",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
      "centro": [
       0.5,
       0.5
@@ -792,7 +830,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.5
@@ -824,14 +862,14 @@
     },
     {
      "tipo": "peca",
-     "peca": "objeto-brocolis",
+     "peca": "mae-brocolis",
      "x": 0.755,
-     "base": 1.03,
-     "altura": 0.66,
-     "sombra": false,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.5
      },
      "entra": {
@@ -843,7 +881,7 @@
    "divide": {
     "em": "DESCOBRIR",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
      "centro": [
       0.5525,
       0.5
@@ -876,14 +914,14 @@
       },
       {
        "tipo": "peca",
-       "peca": "objeto-brocolis",
+       "peca": "mae-brocolis",
        "x": 0.755,
-       "base": 1.03,
-       "altura": 0.66,
-       "sombra": false,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
        "respira": true,
        "balanca": {
-        "graus": 1.0,
+        "graus": 1.5,
         "periodo": 2.5
        },
        "acoes": [
@@ -898,7 +936,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.6,
     0.55
@@ -935,7 +973,7 @@
    "divide": {
     "em": "PRIMEIRA",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
      "centro": [
       0.5,
       0.5
@@ -963,7 +1001,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.5
@@ -1018,32 +1056,31 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "kaua-rindo",
+     "peca": "kaua-gente-rindo-caido",
      "x": 0.85,
-     "base": 1.03,
-     "altura": 0.66,
-     "sombra": false,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
      "entra": {
-      "de": "baixo",
+      "de": "direita",
       "duracao": 0.35
      },
      "acoes": [
       {
-       "tipo": "sai",
-       "para": "baixo",
-       "quando": "junto"
+       "tipo": "susto",
+       "quando": "riu"
       }
      ]
     }
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.5
@@ -1094,7 +1131,7 @@
    "divide": {
     "em": "EM",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
      "centro": [
       0.5,
       0.5
@@ -1142,7 +1179,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.55
@@ -1165,16 +1202,18 @@
       "periodo": 2.2
      },
      "fala": true,
-     "entra": {
-      "de": "direita",
-      "duracao": 0.35
-     }
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      }
+     ]
     }
    ],
    "divide": {
     "em": "MATÉRIA",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
      "centro": [
       0.5,
       0.5
@@ -1209,7 +1248,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
    "centro": [
     0.5,
     0.5
@@ -1247,7 +1286,7 @@
    "divide": {
     "em": "comentários",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
      "centro": [
       0.5,
       0.6

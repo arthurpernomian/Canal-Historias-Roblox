@@ -261,6 +261,30 @@
        "duracao": 3.0
       }
      ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "objeto-caracol",
+     "x": 0.3,
+     "base": 0.98,
+     "altura": 0.45,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "sai",
+       "para": "direita",
+       "quando": "quarteirões"
+      }
+     ]
     }
    ],
    "divide": {
@@ -630,7 +654,7 @@
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
    "centro": [
     0.55,
-    0.4
+    0.45
    ],
    "zoom": [
     1.4,
@@ -639,21 +663,24 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "expressao-zumbi-bobo",
+     "peca": "professora-brava",
      "x": 0.55,
-     "base": 1.1,
-     "altura": 0.88,
-     "sombra": false,
+     "base": 1.22,
+     "altura": 1.0,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
-     "fala": true,
      "acoes": [
       {
        "tipo": "pulinho",
        "quando": 0.05
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "óculos"
       }
      ]
     }
@@ -718,10 +745,10 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
    "centro": [
     0.5,
-    0.55
+    0.6
    ],
    "zoom": [
     1.1,
@@ -731,7 +758,7 @@
     {
      "tipo": "peca",
      "peca": "pose-zumbi-sentado",
-     "x": 0.427,
+     "x": 0.4,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -749,7 +776,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-brocolis",
-     "x": 0.636,
+     "x": 0.62,
      "base": 0.98,
      "altura": 0.45,
      "sombra": false,
@@ -773,20 +800,20 @@
    "divide": {
     "em": "minha",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
      "centro": [
-      0.5,
-      0.55
+      0.55,
+      0.5
      ],
      "zoom": [
-      1.5,
-      1.56
+      1.4,
+      1.456
      ],
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "expressao-zumbi-feliz",
-       "x": 0.5,
+       "peca": "mae-chorando-feliz",
+       "x": 0.55,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -795,14 +822,13 @@
         "graus": 1.0,
         "periodo": 2.2
        },
-       "fala": true,
        "acoes": [
         {
          "tipo": "pulinho",
          "quando": 0.05
         },
         {
-         "tipo": "pulinho",
+         "tipo": "treme",
          "quando": "choro"
         }
        ]
@@ -812,10 +838,10 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
    "centro": [
     0.3,
-    0.4
+    0.45
    ],
    "zoom": [
     1.3,
@@ -824,14 +850,14 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "objeto-brocolis",
-     "x": 0.146,
-     "base": 1.03,
-     "altura": 0.66,
-     "sombra": false,
+     "peca": "mae-telefone-chorando",
+     "x": 0.32,
+     "base": 1.22,
+     "altura": 1.0,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
      "acoes": [
@@ -844,34 +870,14 @@
        "quando": "verdura"
       }
      ]
-    },
-    {
-     "tipo": "peca",
-     "peca": "expressao-zumbi-feliz",
-     "x": 0.454,
-     "base": 1.03,
-     "altura": 0.66,
-     "sombra": false,
-     "respira": true,
-     "balanca": {
-      "graus": 1.0,
-      "periodo": 2.5
-     },
-     "fala": true,
-     "acoes": [
-      {
-       "tipo": "pulinho",
-       "quando": 0.13
-      }
-     ]
     }
    ],
    "divide": {
     "em": "VOU",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
      "centro": [
-      0.3,
+      0.32,
       0.5
      ],
      "zoom": [
@@ -881,37 +887,29 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "objeto-brocolis",
-       "x": 0.146,
-       "base": 1.03,
-       "altura": 0.66,
-       "sombra": false,
+       "peca": "mae-telefone-chorando",
+       "x": 0.32,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
        "respira": true,
        "balanca": {
-        "graus": 1.0,
+        "graus": 1.5,
         "periodo": 2.2
-       }
-      },
-      {
-       "tipo": "peca",
-       "peca": "expressao-zumbi-feliz",
-       "x": 0.454,
-       "base": 1.03,
-       "altura": 0.66,
-       "sombra": false,
-       "respira": true,
-       "balanca": {
-        "graus": 1.0,
-        "periodo": 2.5
        },
-       "fala": true
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "avó"
+        }
+       ]
       }
      ]
     }
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
    "centro": [
     0.5,
     0.5
@@ -924,7 +922,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-envergonhado",
-     "x": 0.5,
+     "x": 0.3,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -944,24 +942,47 @@
        "quando": "mãe"
       }
      ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "mae-telefone-chorando",
+     "x": 0.72,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "brócolis"
+      }
+     ]
     }
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cursinho.png",
    "centro": [
-    0.15,
-    0.55
+    0.5,
+    0.6
    ],
    "zoom": [
-    1.35,
-    1.4040000000000001
+    1.1,
+    1.1440000000000001
    ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.02,
+     "x": 0.25,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -978,7 +999,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-zumbi-andando",
-     "x": 0.187,
+     "x": 0.4,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -997,7 +1018,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.372,
+     "x": 0.55,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -1017,7 +1038,7 @@
    "divide": {
     "em": "dava",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cursinho.png",
      "centro": [
       0.5,
       0.5
@@ -1030,7 +1051,7 @@
       {
        "tipo": "peca",
        "peca": "aluna-zumbi-andando",
-       "x": 0.7,
+       "x": 0.85,
        "base": 0.9,
        "altura": 0.42,
        "sombra": true,
@@ -1046,7 +1067,7 @@
         },
         {
          "tipo": "anda",
-         "ate": 0.45,
+         "ate": 0.65,
          "quando": "quarteirões",
          "duracao": 3.0
         }
@@ -1057,20 +1078,20 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cursinho.png",
    "centro": [
-    0.13,
+    0.5,
     0.5
    ],
    "zoom": [
-    1.6,
-    1.6640000000000001
+    1.5,
+    1.56
    ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.13,
+     "x": 0.5,
      "base": 1.22,
      "altura": 1.0,
      "sombra": true,
@@ -1093,20 +1114,20 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cursinho.png",
    "centro": [
-    0.13,
+    0.5,
     0.55
    ],
    "zoom": [
-    1.5,
-    1.56
+    1.2,
+    1.248
    ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "vitorio-discursando",
-     "x": 0.13,
+     "x": 0.5,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -1130,20 +1151,20 @@
    "divide": {
     "em": "novecentos",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cursinho.png",
      "centro": [
-      0.1,
+      0.5,
       0.45
      ],
      "zoom": [
-      1.7,
-      1.768
+      1.6,
+      1.6640000000000001
      ],
      "camadas": [
       {
        "tipo": "peca",
        "peca": "vitorio-ganancioso",
-       "x": 0.1,
+       "x": 0.5,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -1168,9 +1189,9 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cursinho.png",
    "centro": [
-    0.2,
+    0.42,
     0.5
    ],
    "zoom": [
@@ -1181,7 +1202,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-zumbi-brocolis",
-     "x": 0.2,
+     "x": 0.42,
      "base": 1.22,
      "altura": 1.0,
      "sombra": true,
@@ -1204,20 +1225,20 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cursinho.png",
    "centro": [
-    0.13,
+    0.5,
     0.55
    ],
    "zoom": [
-    1.45,
-    1.508
+    1.3,
+    1.352
    ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "vitorio-rindo",
-     "x": 0.075,
+     "x": 0.36,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1236,7 +1257,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-zumbi-brocolis",
-     "x": 0.371,
+     "x": 0.68,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -1256,20 +1277,20 @@
    "divide": {
     "em": "PASSAR",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cursinho.png",
      "centro": [
-      0.25,
+      0.52,
       0.5
      ],
      "zoom": [
-      1.7,
-      1.768
+      1.62,
+      1.6848
      ],
      "camadas": [
       {
        "tipo": "peca",
        "peca": "vitorio-rindo",
-       "x": 0.075,
+       "x": 0.36,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -1288,7 +1309,7 @@
       {
        "tipo": "peca",
        "peca": "aluna-zumbi-brocolis",
-       "x": 0.371,
+       "x": 0.68,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -1303,7 +1324,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
    "centro": [
     0.5,
     0.55
@@ -1315,29 +1336,48 @@
    "camadas": [
     {
      "tipo": "peca",
+     "peca": "mae-brava",
+     "x": 0.32,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     }
+    },
+    {
+     "tipo": "peca",
      "peca": "expressao-zumbi-triste",
-     "x": 0.591,
+     "x": 0.68,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
      "respira": true,
      "balanca": {
       "graus": 1.0,
-      "periodo": 2.2
+      "periodo": 2.5
      },
      "fala": true,
-     "entra": {
-      "de": "baixo",
-      "duracao": 0.35
-     }
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      }
+     ]
     }
    ],
    "divide": {
     "em": "nem",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
      "centro": [
-      0.3,
+      0.35,
       0.45
      ],
      "zoom": [
@@ -1347,24 +1387,23 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "expressao-zumbi-triste",
-       "x": 0.371,
-       "base": 1.32,
-       "altura": 1.15,
-       "sombra": false,
+       "peca": "mae-brava",
+       "x": 0.35,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
        "respira": true,
        "balanca": {
-        "graus": 1.0,
+        "graus": 1.5,
         "periodo": 2.2
        },
-       "fala": true,
        "acoes": [
         {
          "tipo": "pulinho",
          "quando": 0.05
         },
         {
-         "tipo": "treme",
+         "tipo": "pulinho",
          "quando": "vaca"
         }
        ]
@@ -1374,37 +1413,38 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
    "centro": [
-    0.15,
-    0.4
+    0.5,
+    0.5
    ],
    "zoom": [
-    1.5,
-    1.56
+    1.15,
+    1.196
    ],
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "expressao-zumbi-surpreso",
-     "x": 0.35,
-     "base": 1.1,
-     "altura": 0.88,
+     "peca": "objeto-vaca",
+     "x": 0.2,
+     "base": 0.98,
+     "altura": 0.45,
      "sombra": false,
      "respira": true,
      "balanca": {
       "graus": 1.0,
       "periodo": 2.2
      },
-     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
      "acoes": [
       {
-       "tipo": "pulinho",
-       "quando": 0.05
-      },
-      {
-       "tipo": "susto",
-       "quando": "tossindo"
+       "tipo": "anda",
+       "ate": 0.75,
+       "quando": "tossindo",
+       "duracao": 1.0
       }
      ]
     }
@@ -1412,33 +1452,36 @@
    "divide": {
     "em": "frente",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
      "centro": [
       0.5,
-      0.5
+      0.45
      ],
      "zoom": [
-      1.1,
-      1.1440000000000001
+      1.4,
+      1.456
      ],
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "expressao-zumbi-bobo",
+       "peca": "mae-chocada",
        "x": 0.5,
-       "base": 1.03,
-       "altura": 0.66,
+       "base": 1.1,
+       "altura": 0.88,
        "sombra": false,
        "respira": true,
        "balanca": {
         "graus": 1.0,
         "periodo": 2.2
        },
-       "fala": true,
        "acoes": [
         {
          "tipo": "pulinho",
          "quando": 0.05
+        },
+        {
+         "tipo": "susto",
+         "quando": "janela"
         }
        ]
       }
@@ -1447,9 +1490,9 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
    "centro": [
-    0.15,
+    0.5,
     0.4
    ],
    "zoom": [
@@ -1459,8 +1502,8 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "expressao-zumbi-triste",
-     "x": 0.227,
+     "peca": "mae-desconfiada",
+     "x": 0.5,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1469,14 +1512,13 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "fala": true,
      "acoes": [
       {
        "tipo": "pulinho",
        "quando": 0.05
       },
       {
-       "tipo": "treme",
+       "tipo": "vira",
        "quando": "não"
       }
      ]
@@ -1484,7 +1526,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.75,
     0.5
@@ -1541,7 +1583,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.6,
     0.5
@@ -1580,7 +1622,7 @@
    "divide": {
     "em": "lotada",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.7,
       0.55
@@ -1652,7 +1694,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.8,
     0.45
@@ -1689,7 +1731,7 @@
    "divide": {
     "em": "É DIVISÃO",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.75,
       0.5
@@ -1724,7 +1766,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.7,
     0.55
@@ -1757,7 +1799,7 @@
    "divide": {
     "em": "MÃO",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.7,
       0.5
@@ -1792,7 +1834,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.7,
     0.5
@@ -1847,7 +1889,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.5,
     0.5
@@ -1894,7 +1936,7 @@
    "divide": {
     "em": "mas",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.55,
       0.5
@@ -1946,7 +1988,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.6,
     0.5
@@ -1983,7 +2025,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.7,
     0.5
@@ -2019,7 +2061,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.5,
     0.5
@@ -2059,7 +2101,7 @@
    "divide": {
     "em": "raiva",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.5,
       0.45
@@ -2099,7 +2141,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
    "centro": [
     0.5,
     0.5
@@ -2138,7 +2180,7 @@
    "divide": {
     "em": "apresentar",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
      "centro": [
       0.5,
       0.55
@@ -2172,7 +2214,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
    "centro": [
     0.5,
     0.6
@@ -2209,7 +2251,7 @@
    "divide": {
     "em": "porque",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
      "centro": [
       0.5,
       0.5

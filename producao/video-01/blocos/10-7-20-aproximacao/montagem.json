@@ -187,7 +187,7 @@
  },
  "planos": [
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.6,
     0.5
@@ -224,7 +224,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.6,
     0.4
@@ -280,7 +280,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.5,
     0.5
@@ -344,7 +344,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.7,
     0.45
@@ -377,7 +377,7 @@
    "divide": {
     "em": "canto",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.7,
       0.45
@@ -415,7 +415,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.55,
     0.5
@@ -472,7 +472,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.65,
     0.5
@@ -505,7 +505,7 @@
    "divide": {
     "em": "que",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.7,
       0.45
@@ -543,7 +543,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.55,
     0.45
@@ -583,7 +583,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.6,
     0.5
@@ -617,7 +617,7 @@
    "divide": {
     "em": "AGORA",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.6,
       0.5
@@ -652,7 +652,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.5,
     0.5
@@ -724,7 +724,7 @@
    "divide": {
     "em": "estômago",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.6,
       0.5
@@ -763,9 +763,9 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
-    0.7,
+    0.55,
     0.45
    ],
    "zoom": [
@@ -776,6 +776,30 @@
    "camadas": [
     {
      "tipo": "peca",
+     "peca": "objeto-livros-caindo",
+     "x": 0.3,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "sai",
+       "para": "baixo",
+       "quando": 0.6
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
      "peca": "expressao-zumbi-assustado",
      "x": 0.7,
      "base": 1.1,
@@ -784,13 +808,13 @@
      "respira": true,
      "balanca": {
       "graus": 1.0,
-      "periodo": 2.2
+      "periodo": 2.5
      },
      "fala": true,
      "acoes": [
       {
        "tipo": "pulinho",
-       "quando": 0.05
+       "quando": 0.13
       },
       {
        "tipo": "treme",
@@ -801,7 +825,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.65,
     0.5
@@ -837,7 +861,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.55,
     0.5
@@ -849,28 +873,31 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "duda-seria",
-     "x": 0.846,
-     "base": 1.1,
-     "altura": 0.88,
+     "peca": "objeto-grilo",
+     "x": 0.32,
+     "base": 1.03,
+     "altura": 0.66,
      "sombra": false,
      "respira": true,
      "balanca": {
       "graus": 1.0,
       "periodo": 2.2
      },
-     "espelhar": true,
      "acoes": [
       {
        "tipo": "pulinho",
        "quando": 0.05
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "grilo"
       }
      ]
     },
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-envergonhado",
-     "x": 0.47,
+     "x": 0.56,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -886,14 +913,34 @@
        "quando": 0.13
       }
      ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-seria",
+     "x": 0.846,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.8000000000000003
+     },
+     "espelhar": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.21000000000000002
+      }
+     ]
     }
    ],
    "divide": {
     "em": "KROMO",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
-      0.6579999999999999,
+      0.5753333333333334,
       0.5
      ],
      "zoom": [
@@ -901,6 +948,33 @@
       1.6224
      ],
      "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "objeto-grilo",
+       "x": 0.32,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-envergonhado",
+       "x": 0.56,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "fala": true
+      },
       {
        "tipo": "peca",
        "peca": "duda-seria",
@@ -911,7 +985,7 @@
        "respira": true,
        "balanca": {
         "graus": 1.0,
-        "periodo": 2.2
+        "periodo": 2.8000000000000003
        },
        "espelhar": true,
        "acoes": [
@@ -920,27 +994,13 @@
          "quando": "ronca"
         }
        ]
-      },
-      {
-       "tipo": "peca",
-       "peca": "expressao-zumbi-envergonhado",
-       "x": 0.47,
-       "base": 1.03,
-       "altura": 0.66,
-       "sombra": false,
-       "respira": true,
-       "balanca": {
-        "graus": 1.0,
-        "periodo": 2.5
-       },
-       "fala": true
       }
      ]
     }
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.6,
     0.5
@@ -1002,7 +1062,7 @@
    "divide": {
     "em": "aqui",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.5,
       0.5
@@ -1195,7 +1255,7 @@
     },
     {
      "tipo": "peca",
-     "peca": "aluna-zumbi",
+     "peca": "zumbizinha-assustada",
      "x": 0.52,
      "base": 0.9,
      "altura": 0.42,
@@ -1209,6 +1269,10 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
+      },
+      {
+       "tipo": "susto",
+       "quando": "alunos"
       }
      ]
     },
@@ -1247,7 +1311,7 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "aluna-zumbi",
+       "peca": "zumbizinha-assustada",
        "x": 0.5,
        "base": 0.96,
        "altura": 0.68,
@@ -1304,7 +1368,7 @@
     },
     {
      "tipo": "peca",
-     "peca": "aluna-zumbi-seria",
+     "peca": "zumbizinha-assustada",
      "x": 0.626,
      "base": 0.96,
      "altura": 0.68,
@@ -1356,7 +1420,7 @@
       },
       {
        "tipo": "peca",
-       "peca": "aluna-zumbi-seria",
+       "peca": "zumbizinha-assustada",
        "x": 0.626,
        "base": 0.96,
        "altura": 0.68,
@@ -1384,7 +1448,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluna-zumbi-seria",
+     "peca": "zumbizinha-triste",
      "x": 0.55,
      "base": 1.22,
      "altura": 1.0,
@@ -1565,7 +1629,7 @@
     },
     {
      "tipo": "peca",
-     "peca": "aluna-zumbi-seria",
+     "peca": "zumbizinha-triste",
      "x": 0.8,
      "base": 0.9,
      "altura": 0.42,
@@ -1875,7 +1939,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluna-zumbi-seria",
+     "peca": "zumbizinha-sentada",
      "x": 0.135,
      "base": 0.96,
      "altura": 0.68,
@@ -1927,7 +1991,7 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "aluna-zumbi-seria",
+       "peca": "zumbizinha-sentada",
        "x": 0.135,
        "base": 0.96,
        "altura": 0.68,
@@ -2009,7 +2073,7 @@
     },
     {
      "tipo": "peca",
-     "peca": "aluna-zumbi-seria",
+     "peca": "zumbizinha-sentada",
      "x": 0.513,
      "base": 0.96,
      "altura": 0.68,
@@ -2122,7 +2186,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluna-zumbi",
+     "peca": "zumbizinha-sentada",
      "x": 0.3,
      "base": 0.96,
      "altura": 0.68,
@@ -2218,7 +2282,7 @@
       },
       {
        "tipo": "peca",
-       "peca": "aluna-zumbi",
+       "peca": "zumbizinha-sentada",
        "x": 0.482,
        "base": 0.96,
        "altura": 0.68,
@@ -2240,7 +2304,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.5,
     0.5
@@ -2297,7 +2361,7 @@
    "divide": {
     "em": "oi",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.65,
       0.5
@@ -2335,7 +2399,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-xerox.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.55,
     0.45

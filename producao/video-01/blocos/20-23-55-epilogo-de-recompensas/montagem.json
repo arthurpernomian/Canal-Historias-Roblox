@@ -187,7 +187,7 @@
  },
  "planos": [
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-delegacia.png",
    "centro": [
     0.5,
     0.55
@@ -219,11 +219,24 @@
        "quando": "confessou"
       }
      ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "policial-bracos-cruzados",
+     "x": 0.75,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     }
     }
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-delegacia.png",
    "centro": [
     0.5,
     0.565
@@ -259,7 +272,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-delegacia.png",
    "centro": [
     0.45,
     0.5
@@ -272,7 +285,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "vitorio-em-panico",
+     "peca": "vitorio-nervoso",
      "x": 0.5,
      "base": 1.03,
      "altura": 0.66,
@@ -290,18 +303,25 @@
       {
        "tipo": "treme",
        "quando": "concerteza"
+      }
+     ],
+     "trocas": [
+      {
+       "peca": "vitorio-zumbi-panico",
+       "quando": "concerteza",
+       "pulinho": true
       },
       {
-       "tipo": "sai",
-       "para": "baixo",
-       "quando": "não"
+       "peca": "vitorio-zumbi-caido",
+       "quando": "não",
+       "pulinho": true
       }
      ]
     }
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.7,
     0.5
@@ -323,12 +343,10 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "acoes": [
-      {
-       "tipo": "pulinho",
-       "quando": 0.05
-      }
-     ]
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     }
     },
     {
      "tipo": "peca",
@@ -376,7 +394,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.5,
     0.55
@@ -442,7 +460,7 @@
    "divide": {
     "em": "COR",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.5573333333333333,
       0.5
@@ -510,7 +528,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
     0.4,
     0.5
@@ -522,7 +540,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluna-zumbi-andando",
+     "peca": "zumbizinha-correndo",
      "x": 0.115,
      "base": 0.9,
      "altura": 0.42,
@@ -549,7 +567,7 @@
    "divide": {
     "em": "pior",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
      "centro": [
       0.6,
       0.5
@@ -561,14 +579,14 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "vitorio-desconfiado",
+       "peca": "vitorio-zumbi-babando",
        "x": 0.55,
-       "base": 1.03,
-       "altura": 0.66,
-       "sombra": false,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
        "respira": true,
        "balanca": {
-        "graus": 1.0,
+        "graus": 1.5,
         "periodo": 2.2
        },
        "acoes": [
@@ -689,6 +707,19 @@
        "quando": "agora"
       }
      ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "objeto-impressora-velha",
+     "x": 0.75,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     }
     }
    ],
    "divide": {
@@ -706,15 +737,34 @@
      "camadas": [
       {
        "tipo": "peca",
+       "peca": "objeto-impressora-velha",
+       "x": 0.45,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "tortas"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
        "peca": "objeto-prova",
-       "x": 0.6,
+       "x": 0.72,
        "base": 0.98,
        "altura": 0.45,
        "sombra": false,
        "respira": true,
        "balanca": {
         "graus": 1.0,
-        "periodo": 2.2
+        "periodo": 2.5
        },
        "entra": {
         "de": "baixo",
@@ -744,7 +794,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "vitorio-andando",
+     "peca": "vitorio-zumbi-andando",
      "x": 0.15,
      "base": 0.9,
      "altura": 0.42,
@@ -766,6 +816,31 @@
        "duracao": 3.0
       }
      ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "objeto-caracol",
+     "x": 0.3,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      },
+      {
+       "tipo": "anda",
+       "ate": 0.75,
+       "quando": "recorde",
+       "duracao": 1.5
+      }
+     ]
     }
    ],
    "divide": {
@@ -783,14 +858,14 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "vitorio-nervoso",
+       "peca": "vitorio-zumbi-caido",
        "x": 0.5,
-       "base": 1.1,
-       "altura": 0.88,
-       "sombra": false,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
        "respira": true,
        "balanca": {
-        "graus": 1.0,
+        "graus": 1.5,
         "periodo": 2.2
        },
        "acoes": [
@@ -805,10 +880,10 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-portao-festa.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
    "centro": [
     0.5,
-    0.5
+    0.55
    ],
    "zoom": [
     1.05,
@@ -818,7 +893,7 @@
     {
      "tipo": "peca",
      "peca": "rimaldo-rimando-contente",
-     "x": 0.18,
+     "x": 0.22,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -835,6 +910,48 @@
       {
        "tipo": "pulinho",
        "quando": "portão"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "objeto-flor",
+     "x": 0.5,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "fecha"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "aluno-zumbi-andando",
+     "x": 0.8,
+     "base": 0.9,
+     "altura": 0.42,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.8000000000000003
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "zumbi"
       }
      ]
     }
@@ -863,11 +980,11 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "entra": {
-      "de": "baixo",
-      "duracao": 0.35
-     },
      "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
       {
        "tipo": "vira",
        "quando": "bom dia"
@@ -965,19 +1082,32 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "kaua-feliz",
-     "x": 0.4,
-     "base": 1.03,
-     "altura": 0.66,
-     "sombra": false,
+     "peca": "kaua-gente-comemorando",
+     "x": 0.35,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "professora-brava",
+     "x": 0.75,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
      }
     }
    ],
@@ -986,7 +1116,7 @@
     "depois": {
      "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
      "centro": [
-      0.4,
+      0.55,
       0.5
      ],
      "zoom": [
@@ -996,20 +1126,39 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "kaua-feliz",
-       "x": 0.4,
-       "base": 1.03,
-       "altura": 0.66,
-       "sombra": false,
+       "peca": "kaua-gente-comemorando",
+       "x": 0.35,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
        "respira": true,
        "balanca": {
-        "graus": 1.0,
+        "graus": 1.5,
         "periodo": 2.2
        },
        "acoes": [
         {
          "tipo": "pulo",
          "quando": "quero"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "professora-brava",
+       "x": 0.75,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "vira",
+         "quando": "volta"
         }
        ]
       }
@@ -1214,7 +1363,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
    "centro": [
     0.5,
     0.55
@@ -1227,7 +1376,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-envergonhado",
-     "x": 0.28,
+     "x": 0.25,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -1245,7 +1394,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-brocolis",
-     "x": 0.62,
+     "x": 0.5,
      "base": 0.98,
      "altura": 0.45,
      "sombra": false,
@@ -1258,14 +1407,31 @@
       "de": "pulo",
       "duracao": 0.35
      }
+    },
+    {
+     "tipo": "peca",
+     "peca": "mae-desconfiada",
+     "x": 0.75,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.8000000000000003
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     }
     }
    ],
    "divide": {
     "em": "BRÓCOLIS",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
      "centro": [
-      0.45,
+      0.5,
       0.5
      ],
      "zoom": [
@@ -1276,7 +1442,7 @@
       {
        "tipo": "peca",
        "peca": "expressao-envergonhado",
-       "x": 0.28,
+       "x": 0.25,
        "base": 1.03,
        "altura": 0.66,
        "sombra": false,
@@ -1290,7 +1456,7 @@
       {
        "tipo": "peca",
        "peca": "objeto-brocolis",
-       "x": 0.62,
+       "x": 0.5,
        "base": 0.98,
        "altura": 0.45,
        "sombra": false,
@@ -1305,13 +1471,26 @@
          "quando": "dúvidas"
         }
        ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "mae-desconfiada",
+       "x": 0.75,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.8000000000000003
+       }
       }
      ]
     }
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
    "centro": [
     0.5,
     0.5
@@ -1376,7 +1555,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "duda-andando",
+     "peca": "duda-roxo-andando",
      "x": 0.15,
      "base": 0.9,
      "altura": 0.42,
@@ -1407,7 +1586,7 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "duda-andando",
+       "peca": "duda-roxo-andando",
        "x": 0.15,
        "base": 0.9,
        "altura": 0.42,
@@ -1443,14 +1622,14 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "duda-envergonhada",
+     "peca": "duda-roxo-nervosa",
      "x": 0.4,
-     "base": 1.03,
-     "altura": 0.66,
-     "sombra": false,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
      "acoes": [
@@ -1461,6 +1640,25 @@
       {
        "tipo": "vira",
        "quando": "costurado"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "avo-acenando",
+     "x": 0.72,
+     "base": 0.9,
+     "altura": 0.42,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "avó"
       }
      ]
     }
@@ -1480,14 +1678,14 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "duda-envergonhada",
+       "peca": "duda-roxo-nervosa",
        "x": 0.55,
-       "base": 1.1,
-       "altura": 0.88,
-       "sombra": false,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
        "respira": true,
        "balanca": {
-        "graus": 1.0,
+        "graus": 1.5,
         "periodo": 2.2
        },
        "acoes": [
@@ -1515,7 +1713,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-apaixonado",
-     "x": 0.5,
+     "x": 0.38,
      "base": 1.32,
      "altura": 1.15,
      "sombra": false,
@@ -1533,6 +1731,25 @@
       {
        "tipo": "treme",
        "quando": "vermelho"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "objeto-caneta-vermelha",
+     "x": 0.72,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "caneta"
       }
      ]
     }
@@ -1577,7 +1794,7 @@
     },
     {
      "tipo": "peca",
-     "peca": "duda-andando",
+     "peca": "duda-roxo-andando",
      "x": 0.45,
      "base": 0.9,
      "altura": 0.42,
@@ -1639,7 +1856,7 @@
     },
     {
      "tipo": "peca",
-     "peca": "duda-andando",
+     "peca": "duda-roxo-andando",
      "x": 0.65,
      "base": 0.96,
      "altura": 0.68,
@@ -1675,14 +1892,14 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "expressao-piscando",
+     "peca": "pose-14-joinha",
      "x": 0.35,
-     "base": 1.03,
-     "altura": 0.66,
-     "sombra": false,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
      "fala": true,
