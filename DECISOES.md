@@ -679,6 +679,21 @@ Detalhes em `producao/som.md`.
   - "Os exemplos de shorts já estão no Drive. Use todo o nosso passo a passo
     ... para fazer a desconstrução completa e análise de todos os elementos
     dos shorts": o método B → C, aplicado aos Shorts.
+- **Sétima mensagem (04/12/2026)** [usuário]:
+  - "Deixe a diretora elegante e bonita. O corpo ampulheta não ficaria
+    sensual. Ajuda a representar a diferença entre a criança e o adulto. Se
+    conseguir faça alteração no corpo. Se não conseguir, faça o visual que
+    você mesmo sugeriu." Aplicado [minha escolha, dentro do que o usuário
+    deixou]: a diferença de adulta para criança vem da altura (uma vez e meia
+    a do Kromo), das pernas e dos braços longos e dos ombros de adulta, mais o
+    visual elegante (coque brilhante, maquiagem leve, brincos de pérola,
+    blazer bem cortado, saia lápis até o joelho, salto). As curvas não foram
+    realçadas, porque ela persegue um menino de 11 anos nesse enredo.
+  - "Faça shorts com 2 a 3 minutos de duração." Os 3 Shorts passam para
+    2 a 3 min; as narrações de 1 min (a do S02 e a do S03 estavam aprovadas)
+    serão reescritas e voltam para aprovação.
+  - "O formato de estudo está bom. Vou conferir com os resultados gerados a
+    partir dele": o C do #53 aprovado como formato; seguem o #62 e o #23.
 
 ## 9. O que falta decidir
 
@@ -690,7 +705,7 @@ Detalhes em `producao/som.md`.
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
-| Os 3 Shorts de história: aprovar as bases e as narrações (S01 diretora, S02 e S03); depois, os prompts verticais. A receita de montagem dos Shorts sai da medição dos Shorts que o usuário vai pôr no Drive | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
+| Os 3 Shorts de história, agora de 2 a 3 min: aprovar as bases e as narrações novas (S01 diretora, S02 e S03) e os prompts verticais; aprovar o modelo de Short que sai dos 3 Cs (#53, #62 e #23) e da medição dos 63 Shorts | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
@@ -887,3 +902,6 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   `analises/03-custki-shorts/`; o `medir_movimento.py` ganhou o `--vertical`
   [minha escolha]. Achado para o usuário decidir: os Shorts de história do
   Custki têm uns 2 min, e os mais longos têm mais visualizações.
+- 04/12/2026: Shorts de 2 a 3 min; formato do C de Short aprovado; a
+  diretora fica elegante, mais alta e com proporções de adulta, sem realçar
+  as curvas [usuário e minha escolha].

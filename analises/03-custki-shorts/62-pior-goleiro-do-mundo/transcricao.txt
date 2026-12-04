@@ -1,0 +1,74 @@
+# Short #62 do Custki. Transcrito com o faster-whisper (modelo small). O tempo conta do comeco do Short.
+   0.0  eu defendi um gol de um goleiro
+   1.8  mano, você me fez perder, eu estava ganhando
+   4.3  cara, eu te salvei
+   5.8  ele apontou pro placar, por isso, o juiz apitou
+   8.3  e me mostrou um cartão que dizia
+   9.7  defesa, senhor, esta é a copa do mundo
+  11.9  do pior goleiro, ganha quem tomar mais
+  14.0  gols, olhei o campo, sem traves
+  15.8  e sem goleiros deixando passar tudo
+  17.7  e quanto ganha quem vence? 1 milhão
+  19.7  e eu precisava desse milhão, no domingo ia
+  21.7  transformar o campinho do meu bairro num estacionamento
+  23.9  me inscrevi na mesma hora, e o meu melhor amigo
+  26.1  se inscreveu comigo, as regras apareciam
+  28.0  no telão, não pode defender, não pode
+  30.1  desviar, não pode tocar na bola
+  32.0  achei que era dinheiro fácil, eu nunca defendi
+  34.1  nada na minha vida, então eu conheci os outros
+  36.0  um senhor que dormia numa rede pendurada
+  38.0  no travessão, um goleiro tão baixinho que
+  39.9  as bolas passavam por cima dele, e uma avó
+  41.9  tricotando um cachicol na frente do
+  44.0  gol dela, deixa elas passarem, querido
+  46.0  o campeão era um senhor gigante, que
+  47.8  chamavam de peneira, fazia anos que ele
+  49.8  não defendia uma única bola, tinha uma estante
+  51.7  cheia das bolas que tinham feito nele, o apito
+  53.8  suou, os canhões começaram a disparar
+  55.9  eu saí da frente, gol, outro gol, outro
+  58.2  gol, isso estava facilimo, mas
+  59.9  então eu vi a vovó, uma bola ia direto
+  62.0  no cachicol dela, e eu não me aguentei
+  63.8  corri até o gol dela e defendi com o corpo
+  65.7  inteiro, defendeu, apito, a vovó
+  68.1  eliminada, e o meu cachicol estava ficando
+  70.2  tão bonito, o estádio me vaio, o
+  72.0  narrador gritou, o novato está ajudando
+  73.9  todo mundo, prometi para o meu amigo
+  75.8  que não ia mais ajudar ninguém, cinco
+  77.6  minutos depois, uma bola ia direto na rede
+  79.7  do senhor que dormia, defendi com um pulo
+  81.7  para ele não acordar, apito, eliminado
+  83.8  depois eu vi o goleiro baixinho, pulando
+  85.7  para conseguir ver o jogo, coloquei ele nos meus
+  87.6  ombros, e a bola quicou na cabeça dele
+  89.6  apito, eliminado, ninguém mais gostava
+  92.0  de mim, no telão aparecia a minha cara
+  93.7  com uma placa, o vilão, e então o meu melhor
+  95.8  amigo me traiu, ele passou cola nas minhas
+  97.8  luvas, todas as bolas grudavam em mim
+  99.7  foi mal amigo, um milhão é um milhão
+ 101.6  mas o juiz viu tudo, cola proibido
+ 103.7  as minhas defesas não contaram, e o
+ 105.4  eliminado foi ele, e sobramos só o
+ 107.1  peneira e eu, um último chute para cada um
+ 109.4  o meu primeiro, o canhão disparou, fechei
+ 111.4  os olhos, não me mexi, não ajudei ninguém
+ 113.5  go, agora era a vez do peneira, e bem nessa
+ 116.0  hora, o balão de um menino da arquibancada
+ 117.8  escapou, vou direto para o gol do peneira
+ 119.9  o menino começou a chorar, eu tapei os olhos
+ 122.1  segurei a vontade de ajudar, mas o peneira
+ 124.2  não se segurou, pulou no balão
+ 125.8  para devolver para o menino, e a bola ficou
+ 127.4  grudada no balão, defendeu
+ 129.0  ano sem defender nada, e defendeu
+ 131.4  por ajudar alguém, ele me olhou, agora
+ 133.1  eu entendo que você sentiu, apito
+ 135.0  vencedor, com o milhão a gente salvou
+ 137.1  o campinho do bairro, e no dia da inauguração
+ 139.1  alguém ia tomar o primeiro gol do campinho
+ 141.2  e eu, sem pensar, me joguei para defender
+ 143.5  mano, você me fez perder

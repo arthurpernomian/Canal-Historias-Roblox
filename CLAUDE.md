@@ -50,8 +50,8 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Ideias preferidas, nesta ordem: 01, 20, 21, 22, 18, 23
   (`ideias/banco-de-ideias.md`). Escolha do usuário. Base da 20 aprovada (vilão
   aluno, "ATRÁS" no título); a 21 está reservada (outra história antes) (04/12/2026).
-- **Prioridade: terminar o vídeo 01.** Também: 3 Shorts de história de 1 min
-  (o 1º, a diretora). Shorts têm imagens próprias, em pé, nunca reaproveitadas,
+- **Prioridade: terminar o vídeo 01.** Também: 3 Shorts de história de 2 a
+  3 min (o 1º, a diretora). Shorts têm imagens próprias, em pé, nunca reaproveitadas,
   e formato próprio (mais rápido, mais movimento e expressão), medido em Shorts.
 - Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
   `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.

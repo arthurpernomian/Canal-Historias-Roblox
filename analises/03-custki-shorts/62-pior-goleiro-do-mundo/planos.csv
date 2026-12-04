@@ -1,0 +1,76 @@
+plano,inicio,fim,duracao,enquadramento,camera,personagens_resto,narracao
+1,0.0,0.2,0.2,corpo inteiro,parada,0.0,eu
+2,0.2,1.77,1.57,aberto,pan,0.0122,"defendi um gol de um goleiro mano,"
+3,1.77,4.53,2.77,meio corpo,pan,0.0053,"você me fez perder, eu estava ganhando cara,"
+4,4.53,6.0,1.47,meio corpo,pan,0.0073,eu te salvei ele apontou
+5,6.0,7.53,1.53,placa com texto,zoom+pan,0.0053,"pro placar, por isso,"
+6,7.53,8.9,1.37,corpo inteiro,pan,0.0156,o juiz apitou e me mostrou um cartão
+7,8.9,10.47,1.57,corpo inteiro,pan,0.0157,"que dizia defesa,"
+8,10.47,14.5,4.03,corpo inteiro,zoom+pan,0.0094,"senhor, esta é a copa do mundo do pior goleiro, ganha quem tomar mais gols, olhei"
+9,14.5,15.77,1.27,corpo inteiro,zoom+pan,0.0282,"o campo, sem traves"
+10,15.77,15.8,0.03,corpo inteiro,parada,0.0,e
+11,15.8,16.67,0.87,corpo inteiro,zoom+pan,0.0624,sem goleiros
+12,16.67,16.7,0.03,corpo inteiro,parada,0.0,
+13,16.7,17.97,1.27,corpo inteiro,zoom+pan,0.0126,deixando passar tudo e quanto
+14,17.97,19.3,1.33,corpo inteiro,parada,0.0001,ganha quem vence? 1
+15,19.3,21.3,2.0,placa com texto,zoom+pan,0.011,"milhão e eu precisava desse milhão, no domingo"
+16,21.3,24.13,2.83,aberto,zoom+pan,0.012,ia transformar o campinho do meu bairro num estacionamento me
+17,24.13,27.07,2.93,corpo inteiro,pan,0.0048,"inscrevi na mesma hora, e o meu melhor amigo se inscreveu comigo, as"
+18,27.07,32.13,5.07,placa com texto,zoom+pan,0.0048,"regras apareciam no telão, não pode defender, não pode desviar, não pode tocar na bola achei"
+19,32.13,34.93,2.8,meio corpo,pan,0.002,"que era dinheiro fácil, eu nunca defendi nada na minha vida, então"
+20,34.93,36.23,1.3,meio corpo,parada,0.0007,eu conheci os outros um
+21,36.23,38.7,2.47,corpo inteiro,zoom+pan,0.0001,"senhor que dormia numa rede pendurada no travessão,"
+22,38.7,41.6,2.9,corpo inteiro,zoom+pan,0.0344,"um goleiro tão baixinho que as bolas passavam por cima dele, e uma"
+23,41.6,44.5,2.9,corpo inteiro,zoom+pan,0.001,"avó tricotando um cachicol na frente do gol dela,"
+24,44.5,46.33,1.83,meio corpo,pan,0.0005,"deixa elas passarem, querido o campeão"
+25,46.33,48.9,2.57,meio corpo,zoom+pan,0.0055,"era um senhor gigante, que chamavam de peneira, fazia"
+26,48.9,51.13,2.23,corpo inteiro,zoom+pan,0.0072,"anos que ele não defendia uma única bola,"
+27,51.13,53.6,2.47,corpo inteiro,zoom+pan,0.0042,"tinha uma estante cheia das bolas que tinham feito nele, o"
+28,53.6,54.47,0.87,corpo inteiro,parada,0.0,"apito suou, os"
+29,54.47,56.1,1.63,aberto,pan,0.0007,canhões começaram a disparar eu saí
+30,56.1,58.63,2.53,aberto,zoom+pan,0.0026,"da frente, gol, outro gol, outro gol, isso"
+31,58.63,59.83,1.2,meio corpo,parada,0.0005,"estava facilimo, mas"
+32,59.83,61.07,1.23,corpo inteiro,parada,0.0034,"então eu vi a vovó, uma"
+33,61.07,62.83,1.77,corpo inteiro,zoom+pan,0.0,"bola ia direto no cachicol dela,"
+34,62.83,66.27,3.43,corpo inteiro,pan,0.0379,"e eu não me aguentei corri até o gol dela e defendi com o corpo inteiro, defendeu,"
+35,66.27,67.0,0.73,aberto,parada,0.0,
+36,67.0,69.07,2.07,corpo inteiro,pan,0.0041,"apito, a vovó eliminada,"
+37,69.07,70.97,1.9,meio corpo,zoom+pan,0.0342,"e o meu cachicol estava ficando tão bonito,"
+38,70.97,72.03,1.07,corpo inteiro,zoom+pan,0.0031,"o estádio me vaio, o"
+39,72.03,74.93,2.9,placa com texto,zoom+pan,0.0068,"narrador gritou, o novato está ajudando todo mundo, prometi"
+40,74.93,77.37,2.43,corpo inteiro,parada,0.0007,"para o meu amigo que não ia mais ajudar ninguém, cinco"
+41,77.37,80.83,3.47,corpo inteiro,zoom+pan,0.0043,"minutos depois, uma bola ia direto na rede do senhor que dormia, defendi"
+42,80.83,82.67,1.83,corpo inteiro,zoom+pan,0.027,"com um pulo para ele não acordar, apito,"
+43,82.67,84.1,1.43,aberto,pan,0.0014,eliminado depois
+44,84.1,87.0,2.9,corpo inteiro,zoom+pan,0.0177,"eu vi o goleiro baixinho, pulando para conseguir ver o jogo, coloquei"
+45,87.0,91.17,4.17,corpo inteiro,zoom+pan,0.0093,"ele nos meus ombros, e a bola quicou na cabeça dele apito, eliminado, ninguém"
+46,91.17,92.8,1.63,meio corpo,pan,0.015,"mais gostava de mim, no telão aparecia"
+47,92.8,92.83,0.03,placa com texto,parada,0.0,
+48,92.83,95.07,2.23,placa com texto,zoom+pan,0.0167,"a minha cara com uma placa, o vilão, e"
+49,95.07,96.73,1.67,corpo inteiro,pan,0.0046,"então o meu melhor amigo me traiu,"
+50,96.73,98.33,1.6,meio corpo,pan,0.0003,"ele passou cola nas minhas luvas, todas"
+51,98.33,99.97,1.63,corpo inteiro,parada,0.0232,as bolas grudavam em mim foi mal
+52,99.97,101.7,1.73,meio corpo,pan,0.0002,"amigo, um milhão é um milhão mas"
+53,101.7,102.83,1.13,corpo inteiro,pan,0.017,"o juiz viu tudo, cola"
+54,102.83,103.83,1.0,meio corpo,parada,0.0008,proibido as
+55,103.83,106.4,2.57,corpo inteiro,pan,0.008,"minhas defesas não contaram, e o eliminado foi ele, e"
+56,106.4,109.57,3.17,corpo inteiro,pan,0.0,"sobramos só o peneira e eu, um último chute para cada um o meu"
+57,109.57,110.07,0.5,meio corpo,parada,0.0003,"primeiro,"
+58,110.07,111.1,1.03,corpo inteiro,zoom+pan,0.0099,"o canhão disparou, fechei"
+59,111.1,112.8,1.7,meio corpo,pan,0.0067,"os olhos, não me mexi, não"
+60,112.8,114.23,1.43,aberto,pan,0.0055,"ajudei ninguém go, agora"
+61,114.23,115.47,1.23,meio corpo,parada,0.0,"era a vez do peneira,"
+62,115.47,118.43,2.97,aberto,pan,0.0052,"e bem nessa hora, o balão de um menino da arquibancada escapou, vou"
+63,118.43,120.13,1.7,corpo inteiro,zoom+pan,0.0006,direto para o gol do peneira o
+64,120.13,121.57,1.43,meio corpo,parada,0.0,"menino começou a chorar, eu tapei"
+65,121.57,123.63,2.07,meio corpo,pan,0.0066,"os olhos segurei a vontade de ajudar, mas"
+66,123.63,125.23,1.6,meio corpo,parada,0.0033,"o peneira não se segurou, pulou"
+67,125.23,126.93,1.7,meio corpo,zoom+pan,0.0257,"no balão para devolver para o menino, e"
+68,126.93,128.63,1.7,meio corpo,zoom+pan,0.0021,"a bola ficou grudada no balão, defendeu"
+69,128.63,129.33,0.7,corpo inteiro,parada,0.0,ano
+70,129.33,132.2,2.87,aberto,zoom+pan,0.0088,"sem defender nada, e defendeu por ajudar alguém,"
+71,132.2,134.57,2.37,corpo inteiro,zoom+pan,0.0009,"ele me olhou, agora eu entendo que você sentiu, apito"
+72,134.57,136.1,1.53,corpo inteiro,parada,0.0023,"vencedor, com o milhão"
+73,136.1,138.03,1.93,aberto,zoom+pan,0.0317,"a gente salvou o campinho do bairro, e"
+74,138.03,143.7,5.67,aberto,zoom+pan,0.0027,"no dia da inauguração alguém ia tomar o primeiro gol do campinho e eu, sem pensar, me joguei para defender mano,"
+75,143.7,145.0,1.3,corpo inteiro,pan,0.0053,você me fez perder

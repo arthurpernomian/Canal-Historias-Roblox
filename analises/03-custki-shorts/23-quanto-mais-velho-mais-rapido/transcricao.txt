@@ -1,0 +1,70 @@
+# Short #23 do Custki. Transcrito com o faster-whisper (modelo small). O tempo conta do comeco do Short.
+   0.0  Nesta cidade, quanto mais velho você é, mais rápido você se move.
+   3.7  Os bebês engatinham um centímetro por hora.
+   5.9  As crianças andam normal.
+   7.4  Os pais já andam um pouquinho apressados, mas as avós, as avós quebram a barreira do
+  11.8  som.
+  12.3  Elas fazem as compras da semana inteira em dois segundos.
+  15.2  A polícia só dá multa de velocidade para quem tem 90 anos.
+  18.4  Quando os vovôs dão comida para os pombos, os pombos nem conseguem ver o pão.
+  21.9  E na corrida da cidade, as crianças ainda estão amarrando os cadarços, e os vovôs
+  25.7  já chegaram na linha de chegada.
+  27.2  Mas tem uma regra que todo mundo conhece.
+  29.1  Quando você faz 100 anos, fica tão rápido que desaparece.
+  32.2  Ninguém que faz 100 anos é visto de novo.
+  34.3  E amanhã, a minha avó faz 100 anos.
+  36.3  Ela é a minha melhor amiga.
+  37.4  Ela me busca na escola, e a gente chega em casa antes de eu terminar de colocar o cinto.
+  41.1  Ela faz panquecas.
+  42.1  E elas já estão no meu prato antes de eu dizer, estou com fome.
+  44.9  E ela me ensinou a jogar do menor.
+  46.2  Mas eu nunca ganhei dela, nenhuma vez.
+  48.2  Não fica triste, pequeno, ela me disse.
+  50.0  Eu não vou alugar nenhum, mas eu não acreditei.
+  52.0  Então, naquela noite, eu fiz um plano.
+  53.7  Amarrei ela na poltrona com todas as luzes de natal da casa.
+  56.7  Escondi todos os sapatos dela.
+  58.1  Enchi o chão de bolinhas de gude, para elas corregar se tentar se correr.
+  61.3  Coloquei 5 despertadores para meia-noite.
+  63.5  E sentei no colo dela, abraçando ela bem forte.
+  66.2  11.58, 11.59, eu te amo, pequena.
+  69.0  Meia-noite.
+  69.7  Os 5 despertadores tocaram ao mesmo tempo.
+  72.0  Viu!
+  72.5  As luzes de natal caíram no chão.
+  74.1  As bolinhas giravam sozinhas.
+  75.7  A poltrona vazia, e ela não estava mais lá.
+  78.0  Por uma semana inteira, eu não saí do meu quarto.
+  80.0  A minha mãe dizia que a vovó estava em um lugar melhor.
+  82.2  Mas eu não parava de olhar o relógio.
+  83.7  E então começaram a acontecer coisas estranhas.
+  85.9  Toda manhã, a minha cama já estava arrumada.
+  88.2  Os meus cadarços se amarravam sozinhos antes de eu calçar o tênis.
+  91.2  A minha lição aparecia feita, com uma letra muito antiga e muito elegante.
+  95.1  E no café da manhã, as panquecas já estavam no meu prato.
+  97.7  Antes de eu dizer, estou com fome.
+  99.4  Na escola, um menino que sempre me fazia tropeçar colocou o pé no corredor.
+ 103.1  Fiu!
+ 103.9  De repente, os cadarços deles estavam amarrados um o outro.
+ 106.6  E ele caiu de cara na frente de todo mundo.
+ 108.7  Toda vez que sumia um bolinho da cantina, ele aparecia na minha mochila.
+ 111.9  Quando chovia, eu chegava seco em casa, mesmo sem guarda-chuva.
+ 115.0  E no jogo de futebol, a bola entrou sozinha no gol.
+ 117.6  E a rede ainda balançava quando ninguém tinha chutado.
+ 120.2  Foi aí que eu entendi.
+ 121.3  Eles não desaparecem.
+ 122.4  Eles só ficam tão rápidos que a gente não consegue mais ver.
+ 125.2  Então no domingo, eu sentei na mesa da cozinha com o dominó velho dela.
+ 128.5  Distribui as peças.
+ 129.5  Umas para mim e outras para a cadeira vazia.
+ 131.4  Muito bem, vovó.
+ 132.2  Eu disse, vamos jogar.
+ 133.4  Olhei as minhas peças.
+ 134.4  Quando eu levantei os olhos, a vez dela já estava jogada.
+ 137.0  E ela tinha ganhado de mim.
+ 138.2  Olhei embaixo da mesa.
+ 139.3  Todas as buchas estavam escondidas embaixo da cadeira dela.
+ 142.2  Então agora eu sei.
+ 143.3  A minha avó nunca foi embora.
+ 144.5  Ela está em cada jogo, em cada aniversário, em cada jantar.
+ 147.9  E com 100 anos, ela continua roubando no dominó.

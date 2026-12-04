@@ -1,0 +1,145 @@
+plano,inicio,fim,duracao,enquadramento,camera,personagens_resto,narracao
+1,0.0,0.73,0.73,aberto,zoom,0.0371,"Nesta cidade,"
+2,0.73,0.77,0.03,aberto,parada,0.0,
+3,0.77,0.87,0.1,aberto,parada,0.1198,quanto
+4,0.87,2.27,1.4,plano medio,zoom+pan,0.0156,"mais velho você é, mais"
+5,2.27,2.73,0.47,rosto de perto,zoom,0.009,rápido
+6,2.73,3.6,0.87,plano medio,pan,0.0397,você se move.
+7,3.6,4.7,1.1,plano medio,zoom+pan,0.0232,Os bebês engatinham um
+8,4.7,5.83,1.13,plano medio,zoom,0.0236,centímetro por hora.
+9,5.83,7.27,1.43,aberto,zoom+pan,0.0032,As crianças andam normal.
+10,7.27,9.37,2.1,plano medio,zoom+pan,0.0261,"Os pais já andam um pouquinho apressados,"
+11,9.37,10.33,0.97,rosto de perto,zoom+pan,0.0178,"mas as avós,"
+12,10.33,12.2,1.87,aberto,zoom+pan,0.0419,as avós quebram a barreira do som.
+13,12.2,13.8,1.6,plano medio,zoom+pan,0.0652,Elas fazem as compras da semana inteira
+14,13.8,15.13,1.33,plano medio,zoom,0.0392,em dois segundos.
+15,15.13,15.67,0.53,plano medio,zoom,0.0062,A polícia só
+16,15.67,16.3,0.63,plano medio,pan,0.0581,dá multa de
+17,16.3,18.3,2.0,plano medio,zoom,0.015,velocidade para quem tem 90 anos.
+18,18.3,20.13,1.83,plano medio,zoom,0.0025,"Quando os vovôs dão comida para os pombos,"
+19,20.13,21.7,1.57,objeto de perto,zoom+pan,0.014,os pombos nem conseguem ver o pão.
+20,21.7,22.73,1.03,aberto,zoom,0.0026,"E na corrida da cidade,"
+21,22.73,24.1,1.37,rosto de perto,zoom+pan,0.0043,as crianças ainda estão amarrando
+22,24.1,24.13,0.03,plano medio,parada,0.0,
+23,24.13,24.17,0.03,plano medio,parada,0.0,
+24,24.17,24.2,0.03,plano medio,parada,0.0,
+25,24.2,24.27,0.07,plano medio,parada,0.2155,
+26,24.27,24.3,0.03,rosto de perto,parada,0.0,
+27,24.3,25.0,0.7,plano medio,parada,0.0567,"os cadarços,"
+28,25.0,27.0,2.0,aberto,zoom+pan,0.0206,e os vovôs já chegaram na linha de chegada.
+29,27.0,29.13,2.13,aberto,pan,0.0082,Mas tem uma regra que todo mundo conhece. Quando
+30,29.13,30.47,1.33,rosto de perto,zoom,0.0016,"você faz 100 anos, fica"
+31,30.47,32.07,1.6,aberto,zoom,0.017,tão rápido que desaparece.
+32,32.07,34.2,2.13,aberto,zoom+pan,0.0004,Ninguém que faz 100 anos é visto de novo.
+33,34.2,35.77,1.57,placa com texto,zoom,0.0,"E amanhã, a minha avó faz 100"
+34,35.77,35.8,0.03,placa com texto,parada,0.0,
+35,35.8,35.83,0.03,placa com texto,parada,0.0,
+36,35.83,35.87,0.03,placa com texto,parada,0.0,anos.
+37,35.87,35.9,0.03,placa com texto,parada,0.0,
+38,35.9,35.93,0.03,placa com texto,parada,0.0,
+39,35.93,36.17,0.23,placa com texto,zoom,0.1208,
+40,36.17,37.37,1.2,plano medio,zoom,0.0052,Ela é a minha melhor amiga.
+41,37.37,38.37,1.0,aberto,zoom,0.0,"Ela me busca na escola,"
+42,38.37,39.1,0.73,aberto,zoom,0.0235,e a gente chega em
+43,39.1,41.0,1.9,aberto,pan,0.0212,casa antes de eu terminar de colocar o cinto.
+44,41.0,43.2,2.2,plano medio,zoom+pan,0.0026,Ela faz panquecas. E elas já estão no meu prato antes
+45,43.2,44.8,1.6,rosto de perto,zoom,0.0002,"de eu dizer, estou com fome."
+46,44.8,46.0,1.2,plano medio,zoom,0.004,E ela me ensinou a jogar do menor.
+47,46.0,47.43,1.43,plano medio,zoom,0.0066,"Mas eu nunca ganhei dela, nenhuma"
+48,47.43,48.13,0.7,plano medio,zoom,0.0295,vez.
+49,48.13,49.9,1.77,rosto de perto,zoom,0.0,"Não fica triste, pequeno, ela me disse."
+50,49.9,50.93,1.03,rosto de perto,zoom,0.0,"Eu não vou alugar nenhum,"
+51,50.93,51.97,1.03,rosto de perto,zoom,0.0004,mas eu não acreditei.
+52,51.97,52.87,0.9,plano medio,zoom,0.0201,"Então, naquela noite,"
+53,52.87,53.63,0.77,rosto de perto,zoom,0.0013,eu fiz um plano.
+54,53.63,55.07,1.43,plano medio,zoom,0.041,Amarrei ela na poltrona com todas
+55,55.07,56.53,1.47,plano medio,zoom+pan,0.0054,as luzes de natal da casa.
+56,56.53,56.6,0.07,plano medio,parada,0.2459,
+57,56.6,57.6,1.0,plano medio,parada,0.0195,Escondi todos os sapatos
+58,57.6,57.63,0.03,plano medio,parada,0.0,
+59,57.63,58.17,0.53,plano medio,parada,0.0166,dela. Enchi
+60,58.17,59.37,1.2,plano medio,zoom,0.0129,o chão de bolinhas de
+61,59.37,61.27,1.9,plano medio,zoom+pan,0.0205,"gude, para elas corregar se tentar se correr."
+62,61.27,62.47,1.2,plano medio,zoom,0.0169,Coloquei 5 despertadores
+63,62.47,63.47,1.0,plano medio,zoom+pan,0.0,para meia -noite.
+64,63.47,66.0,2.53,plano medio,zoom+pan,0.0186,"E sentei no colo dela, abraçando ela bem forte."
+65,66.0,67.07,1.07,objeto de perto,zoom+pan,0.0,"11 .58,"
+66,67.07,67.57,0.5,objeto de perto,parada,0.0002,"11 .59,"
+67,67.57,68.13,0.57,plano medio,zoom,0.0054,
+68,68.13,68.93,0.8,plano medio,zoom,0.0036,"eu te amo, pequena."
+69,68.93,69.43,0.5,objeto de perto,zoom+pan,0.0049,Meia -noite.
+70,69.43,70.47,1.03,plano medio,zoom,0.0802,Os 5 despertadores
+71,70.47,71.83,1.37,plano medio,zoom+pan,0.0598,tocaram ao mesmo tempo.
+72,71.83,71.9,0.07,plano medio,parada,0.0372,
+73,71.9,72.47,0.57,plano medio,parada,0.1065,Viu!
+74,72.47,74.07,1.6,plano medio,zoom+pan,0.0478,As luzes de natal caíram no chão.
+75,74.07,75.63,1.57,plano medio,zoom+pan,0.0463,As bolinhas giravam sozinhas.
+76,75.63,76.8,1.17,plano medio,zoom+pan,0.0013,"A poltrona vazia,"
+77,76.8,77.93,1.13,plano medio,zoom,0.0016,e ela não estava mais lá.
+78,77.93,78.23,0.3,plano medio,parada,0.0,Por uma
+79,78.23,78.37,0.13,plano medio,parada,0.0,semana
+80,78.37,78.47,0.1,plano medio,parada,0.0,
+81,78.47,78.57,0.1,plano medio,parada,0.0,"inteira,"
+82,78.57,78.7,0.13,plano medio,parada,0.0,
+83,78.7,78.93,0.23,plano medio,parada,0.0,
+84,78.93,79.37,0.43,rosto de perto,zoom,0.0052,eu não saí do
+85,79.37,81.13,1.77,plano medio,zoom,0.0,meu quarto. A minha mãe dizia que a vovó estava
+86,81.13,82.2,1.07,rosto de perto,zoom,0.0006,em um lugar melhor.
+87,82.2,83.07,0.87,rosto de perto,zoom,0.0011,Mas eu não parava de olhar
+88,83.07,83.7,0.63,objeto de perto,zoom,0.0297,o relógio.
+89,83.7,84.83,1.13,plano medio,zoom,0.0164,E então começaram a acontecer
+90,84.83,86.0,1.17,rosto de perto,zoom,0.0064,coisas estranhas. Toda
+91,86.0,88.17,2.17,plano medio,zoom,0.0094,"manhã, a minha cama já estava arrumada."
+92,88.17,89.8,1.63,objeto de perto,zoom,0.0122,Os meus cadarços se amarravam sozinhos
+93,89.8,91.13,1.33,plano medio,zoom,0.0,antes de eu calçar o tênis.
+94,91.13,92.6,1.47,plano medio,zoom,0.0053,"A minha lição aparecia feita,"
+95,92.6,94.07,1.47,placa com texto,zoom+pan,0.0,com uma letra muito antiga
+96,94.07,95.1,1.03,plano medio,zoom,0.0,e muito elegante.
+97,95.1,96.57,1.47,plano medio,zoom,0.0,"E no café da manhã, as panquecas já"
+98,96.57,97.63,1.07,rosto de perto,zoom,0.0143,estavam no meu prato.
+99,97.63,99.4,1.77,plano medio,parada,0.0003,"Antes de eu dizer, estou com fome."
+100,99.4,100.5,1.1,aberto,zoom,0.0001,"Na escola, um menino que"
+101,100.5,101.77,1.27,rosto de perto,zoom,0.0032,sempre me fazia tropeçar colocou
+102,101.77,103.07,1.3,plano medio,zoom,0.0003,o pé no corredor.
+103,103.07,103.87,0.8,aberto,zoom,0.017,Fiu!
+104,103.87,105.2,1.33,objeto de perto,zoom,0.0002,"De repente, os cadarços deles"
+105,105.2,106.57,1.37,plano medio,zoom,0.0297,estavam amarrados um o outro.
+106,106.57,107.63,1.07,plano medio,zoom+pan,0.0447,E ele caiu de cara na frente
+107,107.63,108.6,0.97,plano medio,zoom,0.0001,de todo mundo.
+108,108.6,109.47,0.87,objeto de perto,parada,0.025,Toda vez que sumia
+109,109.47,110.8,1.33,plano medio,zoom,0.0003,"um bolinho da cantina, ele aparecia"
+110,110.8,111.9,1.1,objeto de perto,zoom,0.0022,na minha mochila. Quando
+111,111.9,113.07,1.17,aberto,zoom+pan,0.0747,"chovia, eu chegava seco"
+112,113.07,113.77,0.7,aberto,pan,0.0537,"em casa,"
+113,113.77,114.97,1.2,aberto,zoom+pan,0.0348,mesmo sem guarda -chuva. E
+114,114.97,115.97,1.0,aberto,zoom+pan,0.0007,"no jogo de futebol,"
+115,115.97,116.9,0.93,aberto,pan,0.039,a bola entrou sozinha
+116,116.9,117.57,0.67,aberto,zoom,0.0078,no gol.
+117,117.57,118.8,1.23,aberto,zoom,0.0,E a rede ainda balançava quando
+118,118.8,120.1,1.3,aberto,zoom,0.0,ninguém tinha chutado.
+119,120.1,122.4,2.3,rosto de perto,zoom+pan,0.0018,Foi aí que eu entendi. Eles não desaparecem.
+120,122.4,123.7,1.3,plano medio,zoom,0.0586,Eles só ficam tão rápidos que
+121,123.7,125.1,1.4,rosto de perto,zoom+pan,0.0585,a gente não consegue mais ver.
+122,125.1,126.03,0.93,plano medio,pan,0.0167,"Então no domingo, eu"
+123,126.03,127.3,1.27,plano medio,zoom,0.0021,sentei na mesa da cozinha com
+124,127.3,128.4,1.1,objeto de perto,zoom,0.0,o dominó velho dela.
+125,128.4,129.43,1.03,plano medio,zoom,0.0147,Distribui as peças.
+126,129.43,130.03,0.6,rosto de perto,zoom,0.0,Umas para mim e
+127,130.03,131.4,1.37,plano medio,pan,0.0001,outras para a cadeira vazia.
+128,131.4,132.73,1.33,rosto de perto,zoom,0.0,"Muito bem, vovó. Eu disse,"
+129,132.73,133.4,0.67,rosto de perto,zoom,0.0006,vamos jogar.
+130,133.4,134.4,1.0,objeto de perto,parada,0.0001,Olhei as minhas peças.
+131,134.4,135.4,1.0,rosto de perto,parada,0.0012,"Quando eu levantei os olhos,"
+132,135.4,137.0,1.6,plano medio,zoom,0.0049,a vez dela já estava jogada.
+133,137.0,138.13,1.13,rosto de perto,zoom+pan,0.0013,E ela tinha ganhado de mim.
+134,138.13,139.27,1.13,plano medio,zoom+pan,0.0269,Olhei embaixo da mesa.
+135,139.27,140.4,1.13,objeto de perto,zoom,0.0023,Todas as buchas estavam escondidas
+136,140.4,142.13,1.73,plano medio,zoom,0.0,embaixo da cadeira dela.
+137,142.13,143.27,1.13,rosto de perto,zoom+pan,0.0008,Então agora eu sei. A
+138,143.27,143.8,0.53,plano medio,zoom+pan,0.0003,minha avó nunca
+139,143.8,144.67,0.87,rosto de perto,zoom,0.0004,foi embora. Ela
+140,144.67,145.83,1.17,aberto,zoom+pan,0.016,"está em cada jogo,"
+141,145.83,147.0,1.17,plano medio,zoom,0.0019,"em cada aniversário,"
+142,147.0,147.9,0.9,plano medio,zoom,0.004,em cada jantar.
+143,147.9,149.6,1.7,plano medio,zoom+pan,0.001,"E com 100 anos, ela continua roubando"
+144,149.6,150.5,0.9,rosto de perto,zoom+pan,0.0218,no dominó.
