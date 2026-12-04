@@ -1,0 +1,1107 @@
+{
+ "sobre": "Vídeo 01, bloco 19-23-00-resolucao (linhas 447 a 465 do roteiro), montado a partir das cenas em cenas/19-23-00-resolucao.jsonl pelo ferramentas/cenas_para_montagem.py. Não edite à mão: mude a cena e rode o programa de novo.",
+ "base": "cerebro/modelo/montagem-base.json",
+ "roteiro": "roteiros/01-zero-vira-zumbi/roteiro.md",
+ "linhas_do_roteiro": [
+  447,
+  465
+ ],
+ "saida": "19-23-00-resolucao.mp4",
+ "folhas": [
+  "roteiros/01-zero-vira-zumbi/imagens"
+ ],
+ "narracao": {
+  "audio": "../../../../roteiros/01-zero-vira-zumbi/narracao/19-23-00-resolucao/narracao-bruta.mp3",
+  "alinhamento": "../../../../roteiros/01-zero-vira-zumbi/narracao/19-23-00-resolucao/alinhamento.json",
+  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)"
+ },
+ "legenda": {
+  "chaves": [
+   "ZERO",
+   "ZUMBI",
+   "FALSO",
+   "FESTA",
+   "DEZ",
+   "NOVE",
+   "FUI EU",
+   "OITO",
+   "BOLETIM",
+   "BRÓCOLIS",
+   "PROIBIDA",
+   "METEORO",
+   "CONCERTEZA",
+   "RIMANDO",
+   "KROMO",
+   "UM E MEIO",
+   "NOME",
+   "ALTO-FALANTE",
+   "FUNK",
+   "BIGODE",
+   "MOLETOM",
+   "NUNCA",
+   "DUDA",
+   "PROVA",
+   "GABARITO",
+   "OURO",
+   "BESTEIRA",
+   "CÓPIAS",
+   "FORNECEDOR",
+   "COXINHA",
+   "FAMOSO",
+   "NINGUÉM",
+   "ARREPENDER",
+   "LACRADAS",
+   "GRÁFICA",
+   "PREGUIÇOSO",
+   "COM CERTEZA",
+   "VANDALISMO",
+   "UM MAIS UM",
+   "ONZE",
+   "EU AVISEI",
+   "SÁBADO",
+   "999 REAIS",
+   "VACA",
+   "VOCÊ NÃO",
+   "PROBLEMAS",
+   "MATEMÁTICA",
+   "RIR",
+   "OI ZUMBI",
+   "OI CANETA",
+   "SEPARADO",
+   "GOSTAVA",
+   "BARRIGA",
+   "BOM DIA",
+   "AULÃO",
+   "MATRICULE",
+   "ZERO POR CENTO",
+   "MOCHILA",
+   "ESBARRÃO",
+   "ESCOLHEU",
+   "SALVADOR",
+   "PATROCÍNIO",
+   "PAPELARIA",
+   "MOLETOM DE ZUMBI",
+   "JORNAL",
+   "PLANO A",
+   "INVASÃO",
+   "PRÓXIMA MOCHILA",
+   "PARADOS",
+   "PLANO B",
+   "CHUTE",
+   "PLANO C",
+   "DUAS",
+   "QUE BOM",
+   "SETE",
+   "MAIS DEVAGAR",
+   "SUSPENSO",
+   "PRIMEIRO ANO",
+   "DUDUMBI",
+   "DOEU",
+   "DEVAGAR",
+   "CORAÇÃO",
+   "VERDE",
+   "PRIMEIRO ZUMBI",
+   "RIMA",
+   "CAPUZ",
+   "COMEÇA",
+   "PIADA",
+   "SETE VEZES OITO",
+   "CINQUENTA E SEIS",
+   "CABIDE",
+   "OVO",
+   "LEMBRANCINHA",
+   "DESCONTO",
+   "DESTINO",
+   "MAIS LENTA",
+   "MICROFONE",
+   "PAREM",
+   "MESMA LETRA",
+   "ENTREGA",
+   "ESCREVE",
+   "ENGARRAFAMENTO",
+   "NO SEU LUGAR",
+   "PRA MIM É",
+   "RIU",
+   "NINGUÉM SAI CHORANDO",
+   "QUAL MATÉRIA",
+   "COMENTÁRIOS",
+   "REFORÇO DO ZUMBI",
+   "DE GRAÇA",
+   "TORTAS",
+   "DUAS HORAS",
+   "PORTÃO",
+   "ZERO DE VOLTA",
+   "LIVRO",
+   "ROXO",
+   "SOZINHO",
+   "COMEÇAR",
+   "SE INSCREVE"
+  ]
+ },
+ "musicas": {
+  "festa": {
+   "arquivo": "../../musicas/fluffing-a-duck.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3",
+   "credito": "\"Fluffing a Duck\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "tens": {
+   "arquivo": "../../musicas/tensa.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Snow%20Queen.mp3",
+   "credito": "\"The Snow Queen\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "cidade": {
+   "arquivo": "../../musicas/cidade.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+   "credito": "\"Monkeys Spinning Monkeys\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "Duda": {
+   "arquivo": "../../musicas/wholesome.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3",
+   "credito": "\"Wholesome\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "zumbi": {
+   "arquivo": "../../musicas/spazzmatica-polka.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Spazzmatica%20Polka.mp3",
+   "credito": "\"Spazzmatica Polka\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "escola": {
+   "arquivo": "../../musicas/carefree.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+   "credito": "\"Carefree\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "mistério": {
+   "arquivo": "../../musicas/sneaky-snitch.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+   "credito": "\"Sneaky Snitch\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "mentor": {
+   "arquivo": "../../musicas/heartwarming.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3",
+   "credito": "\"Heartwarming\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "esperança": {
+   "arquivo": "../../musicas/inspired.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inspired.mp3",
+   "credito": "\"Inspired\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  }
+ },
+ "planos": [
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "centro": [
+    0.5,
+    0.6
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-02-correndo",
+     "x": 0.15,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "ate": 0.4,
+       "quando": "palco",
+       "duracao": 0.6
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-andando",
+     "x": 0.72,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "duda",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-envergonhado",
+       "x": 0.3,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "duda-seria",
+       "x": 0.72,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "centro": [
+    0.4,
+    0.5
+   ],
+   "zoom": [
+    1.45,
+    1.508
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-triste",
+     "x": 0.5,
+     "base": 1.32,
+     "altura": 1.15,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      }
+     ],
+     "trocas": [
+      {
+       "peca": "expressao-envergonhado",
+       "quando": "pior",
+       "pulinho": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "centro": [
+    0.6,
+    0.55
+   ],
+   "zoom": [
+    1.25,
+    1.3
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "duda-seria",
+     "x": 0.15,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "expressao-envergonhado",
+     "x": 0.68,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "moletom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-triste",
+     "x": 0.3,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-surpresa",
+     "x": 0.7,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      },
+      {
+       "tipo": "susto",
+       "quando": "rirem"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "centro": [
+    0.55,
+    0.45
+   ],
+   "zoom": [
+    1.5,
+    1.56
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "duda-triste",
+     "x": 0.5,
+     "base": 1.32,
+     "altura": 1.15,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "treme",
+       "quando": "voltou"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-02-correndo",
+     "x": 0.12,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "ate": 0.4,
+       "quando": "chamou",
+       "duracao": 0.6
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-microfone",
+     "x": 0.72,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.6,
+    0.5
+   ],
+   "zoom": [
+    1.45,
+    1.508
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "duda-envergonhada",
+     "x": 0.5,
+     "base": 1.32,
+     "altura": 1.15,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "zumbi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.45,
+    0.55
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-10-acenando",
+     "x": 0.38,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "pulo",
+       "quando": "mais"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-envergonhada",
+     "x": 0.75,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     }
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.5,
+    1.56
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "duda-envergonhada",
+     "x": 0.45,
+     "base": 1.32,
+     "altura": 1.15,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "treme",
+       "quando": "é"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-palco.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "duda-envergonhada",
+     "x": 0.8,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "caneta"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.5,
+    0.65
+   ],
+   "zoom": [
+    1.3,
+    1.352
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-13-microfone",
+     "x": 0.5,
+     "base": 1.22,
+     "altura": 1.0,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "piada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.4,
+    0.5
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-confiante",
+     "x": 0.5,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "verde"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.45,
+    1.508
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-confiante",
+     "x": 0.35,
+     "base": 1.32,
+     "altura": 1.15,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      }
+     ],
+     "trocas": [
+      {
+       "peca": "expressao-piscando",
+       "quando": "brócolis",
+       "pulinho": true
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "objeto-brocolis",
+     "x": 0.8,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "brócolis"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.6,
+    0.55
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "duda-rindo",
+     "x": 0.5,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "pulo",
+       "quando": "riu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.5,
+    1.56
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "duda-quase-rindo",
+     "x": 0.5,
+     "base": 1.32,
+     "altura": 1.15,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "treme",
+       "quando": "ronquinho"
+      }
+     ],
+     "trocas": [
+      {
+       "peca": "duda-rindo",
+       "quando": "escandalosa",
+       "pulinho": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-roda-risada.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.05,
+    1.092
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "kaua-rindo",
+     "x": 0.85,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "sai",
+       "para": "baixo",
+       "quando": "junto"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.3,
+    1.352
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-feliz",
+     "x": 0.3,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-rindo",
+     "x": 0.7,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "chorando"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+   "centro": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-08-pensando",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "vira",
+       "quando": "matéria"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.4,
+    1.456
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-confiante",
+     "x": 0.5,
+     "base": 1.32,
+     "altura": 1.15,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "pulo",
+       "quando": "escreve"
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "comentários",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png",
+     "centro": [
+      0.5,
+      0.6
+     ],
+     "zoom": [
+      1.15,
+      1.196
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "pose-04-apontando",
+       "x": 0.45,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "saber"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "final": 0.35
+}

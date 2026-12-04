@@ -1,0 +1,243 @@
+{
+ "sobre": "Vídeo 01, bloco 07-6-35-a-prova-e-o-zumbiamento (linhas 132 a 144 do roteiro), montado a partir das cenas em cenas/07-6-35-a-prova-e-o-zumbiamento.jsonl pelo ferramentas/cenas_para_montagem.py. Não edite à mão: mude a cena e rode o programa de novo.",
+ "base": "cerebro/modelo/montagem-base.json",
+ "roteiro": "roteiros/01-zero-vira-zumbi/roteiro.md",
+ "linhas_do_roteiro": [
+  132,
+  144
+ ],
+ "saida": "07-6-35-a-prova-e-o-zumbiamento.mp4",
+ "folhas": [
+  "roteiros/01-zero-vira-zumbi/imagens"
+ ],
+ "narracao": {
+  "audio": "../../../../roteiros/01-zero-vira-zumbi/narracao/07-6-35-a-prova-e-o-zumbiamento/narracao-bruta.mp3",
+  "alinhamento": "../../../../roteiros/01-zero-vira-zumbi/narracao/07-6-35-a-prova-e-o-zumbiamento/alinhamento.json",
+  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)"
+ },
+ "legenda": {
+  "chaves": [
+   "ZERO",
+   "ZUMBI",
+   "FALSO",
+   "FESTA",
+   "DEZ",
+   "NOVE",
+   "FUI EU",
+   "OITO",
+   "BOLETIM",
+   "BRÓCOLIS",
+   "PROIBIDA",
+   "METEORO",
+   "CONCERTEZA",
+   "RIMANDO",
+   "KROMO",
+   "UM E MEIO",
+   "NOME",
+   "ALTO-FALANTE",
+   "FUNK",
+   "BIGODE",
+   "MOLETOM",
+   "NUNCA",
+   "DUDA",
+   "PROVA",
+   "GABARITO",
+   "OURO",
+   "BESTEIRA",
+   "CÓPIAS",
+   "FORNECEDOR",
+   "COXINHA",
+   "FAMOSO",
+   "NINGUÉM",
+   "ARREPENDER",
+   "LACRADAS",
+   "GRÁFICA",
+   "PREGUIÇOSO",
+   "COM CERTEZA",
+   "VANDALISMO",
+   "UM MAIS UM",
+   "ONZE",
+   "EU AVISEI",
+   "SÁBADO",
+   "999 REAIS",
+   "VACA",
+   "VOCÊ NÃO",
+   "PROBLEMAS",
+   "MATEMÁTICA",
+   "RIR",
+   "OI ZUMBI",
+   "OI CANETA",
+   "SEPARADO",
+   "GOSTAVA",
+   "BARRIGA",
+   "BOM DIA",
+   "AULÃO",
+   "MATRICULE",
+   "ZERO POR CENTO",
+   "MOCHILA",
+   "ESBARRÃO",
+   "ESCOLHEU",
+   "SALVADOR",
+   "PATROCÍNIO",
+   "PAPELARIA",
+   "MOLETOM DE ZUMBI",
+   "JORNAL",
+   "PLANO A",
+   "INVASÃO",
+   "PRÓXIMA MOCHILA",
+   "PARADOS",
+   "PLANO B",
+   "CHUTE",
+   "PLANO C",
+   "DUAS",
+   "QUE BOM",
+   "SETE",
+   "MAIS DEVAGAR",
+   "SUSPENSO",
+   "PRIMEIRO ANO",
+   "DUDUMBI",
+   "DOEU",
+   "DEVAGAR",
+   "CORAÇÃO",
+   "VERDE",
+   "PRIMEIRO ZUMBI",
+   "RIMA",
+   "CAPUZ",
+   "COMEÇA",
+   "PIADA",
+   "SETE VEZES OITO",
+   "CINQUENTA E SEIS",
+   "CABIDE",
+   "OVO",
+   "LEMBRANCINHA",
+   "DESCONTO",
+   "DESTINO",
+   "MAIS LENTA",
+   "MICROFONE",
+   "PAREM",
+   "MESMA LETRA",
+   "ENTREGA",
+   "ESCREVE",
+   "ENGARRAFAMENTO",
+   "NO SEU LUGAR",
+   "PRA MIM É",
+   "RIU",
+   "NINGUÉM SAI CHORANDO",
+   "QUAL MATÉRIA",
+   "COMENTÁRIOS",
+   "REFORÇO DO ZUMBI",
+   "DE GRAÇA",
+   "TORTAS",
+   "DUAS HORAS",
+   "PORTÃO",
+   "ZERO DE VOLTA",
+   "LIVRO",
+   "ROXO",
+   "SOZINHO",
+   "COMEÇAR",
+   "SE INSCREVE"
+  ]
+ },
+ "musicas": {
+  "escola": {
+   "arquivo": "../../musicas/carefree.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+   "credito": "\"Carefree\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "tens": {
+   "arquivo": "../../musicas/tensa.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Snow%20Queen.mp3",
+   "credito": "\"The Snow Queen\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "cidade": {
+   "arquivo": "../../musicas/cidade.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+   "credito": "\"Monkeys Spinning Monkeys\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "Duda": {
+   "arquivo": "../../musicas/wholesome.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3",
+   "credito": "\"Wholesome\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "zumbi": {
+   "arquivo": "../../musicas/spazzmatica-polka.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Spazzmatica%20Polka.mp3",
+   "credito": "\"Spazzmatica Polka\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "mistério": {
+   "arquivo": "../../musicas/sneaky-snitch.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+   "credito": "\"Sneaky Snitch\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "mentor": {
+   "arquivo": "../../musicas/heartwarming.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3",
+   "credito": "\"Heartwarming\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "festa": {
+   "arquivo": "../../musicas/fluffing-a-duck.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3",
+   "credito": "\"Fluffing a Duck\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "esperança": {
+   "arquivo": "../../musicas/inspired.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inspired.mp3",
+   "credito": "\"Inspired\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  }
+ },
+ "planos": [
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "camadas": []
+  }
+ ],
+ "final": 0.35
+}
