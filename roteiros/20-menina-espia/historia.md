@@ -1,9 +1,9 @@
 # Roteiro 20: "A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️"
 
-Situação em 04/12/2026: **proposta, esperando a aprovação do usuário.** A
+Situação em 04/12/2026: **proposta, esperando a aprovação do usuário;** a
 narração (`roteiro.md`) só começa depois. A premissa, a pergunta e o Short
-vêm da ideia 20, aprovada entre as preferidas; o resto é proposta minha, com
-o cérebro do canal e as funções do esqueleto do C do Custki (item 4).
+vêm da ideia 20 [aprovado]; o resto é proposta minha, pelo cérebro do canal
+e pelo esqueleto do C do Custki.
 
 Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
 **[proposta]** escolha minha, que pode ser trocada.
@@ -12,7 +12,7 @@ Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
 
 - **Título:** "A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️ | Animação de Roblox"
 - **Premissa:** a menina que senta atrás do Kromo é uma espiã de verdade e precisa da ajuda dele numa missão dentro da escola [aprovado]. O problema: ele é a maior boca da escola.
-- **Pergunta:** a da ideia, "qual é a missão, e quem é o alvo?" [aprovado]; e a que segura até o fim: quem é o Locutor, e ele guarda o segredo?
+- **Pergunta:** a da ideia, "qual é a missão, e quem é o alvo?" [aprovado]; e a que segura até o fim: quem é o Locutor, e o Kromo guarda o segredo?
 - **Personagens:** o Kromo; a Clara, a espiã; o Téo, o amigo do cronômetro; a Dona Lurdinha, a bibliotecária do "shhh"; o Edinho do Som; o Moleza, o mascote.
 - **O que acontece:**
   1. Há um mês, uma voz misteriosa narra os micos do recreio pelo alto-falante.
@@ -40,7 +40,7 @@ Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
 - **Criaturas:** nenhuma; o Moleza é uma fantasia.
 - **O Kromo:** o de sempre | na mão: o lápis e o microfone | especial: na
   lixeira verde, só com o capuz aparecendo.
-- **Música:** da escola e de espião saltitante, sem bateria | **efeitos:**
+- **Música:** da escola, de espião e doce, sem bateria | **efeitos:**
   "tlim", bip, cronômetro, "toc, toc-toc, toc", "shhh", "pof", rebobinar.
 - **Câmera:** a receita; `aproximacao` na pasta; `pan-de-pista` nos
   suspeitos; `tremor` nas quedas; `correria` na perseguição.
@@ -60,9 +60,10 @@ Quando descobre que ela é espiã, os dois caçam juntos o Locutor Fantasma, e
 ele se apaixona, até achar a pasta da missão: o suspeito é ele. Sem voz e de
 castigo, ele é obrigado a escutar, e é escutando que resolve o mistério.
 
-A missão é achar o Locutor, e o alvo é o Kromo: o espectador sabe desde o
-gancho; ele, só no meio. Seguram até o fim: quem é o Locutor, o segredo, o
-lápis (o "segredo que se vê" [do C]) e a crush, leve e sem beijo.
+A missão é achar o Locutor; o alvo é o Kromo (o espectador sabe desde o
+gancho; ele, só no meio). Seguram até o fim: quem é o Locutor (o "segredo que
+se vê" [do C], escondido no Moleza), se o Kromo guarda o segredo, quem deixa
+o lápis e a crush, leve e sem beijo.
 
 ## As regras do mundo [proposta]
 
@@ -210,9 +211,10 @@ pela primeira vez na vida, calado.
 
 ### 13:55–14:55 · Tudo piora
 
-A voz: "Tem uma ESPIÃ nesta escola! Amanhã eu narro o nome dela. Quem me
-contou? Um passarinho verde." Todo mundo olha para o moletom verde. "Só
-contei pro Moleza! E o Moleza não fala!" "Missão encerrada, Papagaio."
+A voz, que nunca contou segredo: "Tem uma ESPIÃ nesta escola! Amanhã eu
+narro o nome dela. Quem me contou? Um passarinho verde." Todo mundo olha para
+o moletom verde. "Só contei pro Moleza! E o Moleza não fala!" "Missão
+encerrada, Papagaio."
 
 ### 14:55–16:40 · Três tentativas
 
@@ -318,13 +320,11 @@ A receita de sempre (`cerebro/regras.md`, parte 4).
 | Armário, picolé, lápis, resolução | Doce | 3 s quando ele fica sem assunto |
 | Mentor e prova | Lenta, depois esperança | **6 s no minuto de escuta** |
 
-O "tlim" baixinho embaixo de toda fala do Locutor segura o mistério: quem
-prestar atenção resolve antes do Kromo.
+O "tlim" fica baixinho: quem prestar atenção resolve antes do Kromo.
 
 ## Embalagem [proposta]
 
-- **Título:** o da ideia, com "| Animação de Roblox". Opção: "ATRÁS" também
-  em maiúsculas.
+- **Título:** o da ideia, com "| Animação de Roblox".
 - **Thumbnail:** o Kromo chocado com a mochila roxa aberta, os aparelhos
   voando; atrás, a Clara com o dedo nos lábios; a pasta com a foto dele e um
   alvo vermelho; balão "ELA É ESPIÃ?!". A fórmula do Custki [do C]; precisa
@@ -365,8 +365,7 @@ Cuidados: dos outros vídeos, vi só os títulos. Dois da MSA lembram a virada
 ela inocenta ele no segundo dia, e a crush é dele. Do Custki: por "There are
 NO secrets in this town…", a voz não conta segredos; por "FULL CAPYBARA PT",
 o mascote não é capivara; "DON'T LOOK AT HER SECRET 😭" tem a forma do nosso
-Short. A amostra passou no `--comparar` do `roteiro_medir.py`. O vídeo 21
-também tem um disfarce com gente dentro.
+Short. A amostra passou no `--comparar` do `roteiro_medir.py`.
 
 ## O que a produção vai precisar [proposta]
 
@@ -445,8 +444,8 @@ alvo de uns 8 (`DECISOES.md`, parte 9). Se o B' ficar repetitivo, entram mais
 
 1. A pergunta aprovada se responde no meio; a que segura até o fim é "quem é
    o Locutor?". Pode ser?
-2. O vilão é um adulto da escola que ri dos micos das crianças; a história
-   mostra que é errado, e ele se arrepende. Ou prefere um aluno?
+2. O vilão é um adulto que ri dos micos das crianças; a história mostra que é
+   errado, e ele se arrepende. Ou prefere um aluno?
 3. O vídeo 21 também tem um disfarce com gente dentro: se os dois forem
    aprovados, qual muda?
 4. Seis cenários; o duto pode sair.
