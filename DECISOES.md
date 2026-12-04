@@ -1,10 +1,12 @@
 # Decisões do projeto
 
-Este é o lugar único com tudo o que já foi definido no projeto. O `CLAUDE.md`
-manda toda sessão ler este arquivo antes de começar. Os detalhes ficam nos
-arquivos indicados em cada parte.
+Este é o lugar único com tudo o que já foi definido no projeto, com a data e
+os detalhes de cada decisão. O `CLAUDE.md`, que toda sessão lê sozinha,
+resume as decisões e aponta para cá; o estado do trabalho e os próximos
+passos ficam em `docs/PROXIMA_SESSAO.md`. Os detalhes ficam nos arquivos
+indicados em cada parte.
 
-Atualizado em 03/12/2026.
+Atualizado em 04/12/2026.
 
 ## Regras deste arquivo
 
@@ -45,7 +47,11 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   e que antes eram instaladas à mão em cada sessão: soundfile e scipy (a
   montagem dos vídeos), librosa (medir a voz) e opencv (medir o movimento)
   [o usuário aprovou no cartão do ambiente]. O script rodou sem erro nesta
-  sessão; numa sessão nova, ainda não foi visto [observado].
+  sessão; numa sessão nova, ainda não foi visto [observado]. Em 04/12/2026,
+  a rede do ambiente estava **sem restrição**; antes, liberava só os
+  registros de pacotes, os servidores MCP e 14 endereços (a lista está em
+  `docs/PROXIMA_SESSAO.md`, parte 4). Quem mudou e se fica assim: a confirmar
+  com o usuário [observado].
 
 ## 2. O canal
 
@@ -94,8 +100,11 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
   reaproveitados. [usuário]
 - **"Você me dá as ideias e eu aprovo."** Eu proponho; o usuário aprova ou
   pede mudança. [usuário]
-- **Método B → C** para estudar vídeos prontos, descrito no `CLAUDE.md`.
-  [usuário pediu para salvar no `CLAUDE.md`]
+- **Método B → C** para estudar vídeos prontos. [usuário pediu para salvar no
+  `CLAUDE.md`] Em 04/12/2026, o texto inteiro foi para
+  `docs/metodo-b-para-c.md`, sem mudar uma palavra, e o `CLAUDE.md` ficou com
+  um resumo, para caber em menos de 200 linhas, como o usuário pediu na
+  passagem para a sessão nova [minha escolha; a confirmar com o usuário].
 - **Formato do C aprovado** ("Deixe o C assim mesmo"). O C do Custki é o
   modelo dos próximos. [usuário]
 - **Ambiente da nuvem:** perguntar antes de salvar qualquer mudança. [usuário]
@@ -186,7 +195,7 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 
 | Ferramenta | Para quê | O que foi decidido |
 |---|---|---|
-| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026; 73.917 usados em 03/12/2026, no fim do dia, depois da narração do primeiro minuto. Custo, conferido no histórico da conta: 0,44 crédito por caractere do texto, nos modelos v3 e v2, e uns 11 créditos por segundo de gravação no Voice Changer; o texto de antes e o de depois, que ajudam a voz a continuar a gravação anterior, não são cobrados [observado]. Com 3 vídeos de 25 min por semana (uns 13 por mês), o plano não dá para todos: a voz 3 lendo o texto gasta uns 12,5 mil créditos por vídeo, e o Voice Changer, uns 16 mil [conta]. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
+| ElevenLabs | narração | Os créditos ficam para a narração; nada de usar para separar áudio nem para gerar imagens [usuário]. Perguntar antes de gastar [minha escolha]. Plano Creator: 131 mil créditos por mês; o ciclo recomeça em 11/12/2026, às 18:38 (UTC); 73.917 usados em 03/12/2026, depois da narração do primeiro minuto, e 84.986 em 04/12/2026 (sobram 46.014). Uns 11 mil desses créditos saíram em 03/12/2026, entre 20:12 e 20:16 e entre 21:56 e 22:00 (UTC), com o modelo "eleven_v4" e sem nome de voz; nenhuma chamada da sessão fez isso [observado no histórico da conta; a confirmar com o usuário]. Custo, conferido no histórico da conta: 0,44 crédito por caractere do texto, nos modelos v3 e v2, e uns 11 créditos por segundo de gravação no Voice Changer; o texto de antes e o de depois, que ajudam a voz a continuar a gravação anterior, não são cobrados [observado]. Com 3 vídeos de 25 min por semana (uns 13 por mês), o plano não dá para todos: a voz 3 lendo o texto gasta uns 12,5 mil créditos por vídeo, e o Voice Changer, uns 16 mil [conta]. A voz "Cicero" saiu ("Troque a voz do narrador") [usuário, 03/12/2026]. **A voz do narrador é a voz 3**, a "Criada 3", feita para o canal no Voice Design (modelo eleven_v3) e salva na conta como "Kromo - narrador (voz 3)" ("Voz 3", a resposta do usuário à audição) [usuário, 03/12/2026]. A ElevenLabs não cria voz de criança nem de adolescente [observado]. Detalhes em `producao/voz.md`. |
 | OpenArt | imagens e vídeo | Evitar [usuário, 03/12/2026]. Projeto "Personal Project", pasta "Canal-Historia-Roblox" [usuário]. Saldo em 03/12/2026: 562 créditos (plano Starter), depois do vídeo teste do gancho. |
 | ChatGPT | avatar e todas as imagens | O usuário gera o avatar lá, com os prompts de `producao/avatar/prompts-chatgpt.md` [usuário], e as imagens dos vídeos, com os prompts de `roteiros/<vídeo>/imagens.md` [usuário, 03/12/2026], confirmado depois do teste das imagens por código ("Vou gerar pelo chat gpt"). Para o estilo sair igual, um projeto no ChatGPT com as instruções e as 4 imagens de referência do cérebro: `cerebro/chatgpt/LEIAME.md` [proposta]. A 4ª, com os lugares e as pessoas do fundo, entrou a pedido do usuário, para o ChatGPT não fugir do estilo [usuário, 03/12/2026]. |
 | Demucs | separar voz, música e efeitos | Endereço do modelo liberado na rede [usuário]. |
@@ -220,6 +229,18 @@ escreveu [usuário]:
 - **17.** Descobri que tinha 3 NAMORADAS
 
 As outras 16 ficaram como "não escolhida" e podem voltar depois.
+
+**As bases das próximas histórias**, do pedido "Agora vamos ficar em terminar
+essa história e criar outras" [usuário, 03/12/2026], feitas com o cérebro do
+canal e as funções do esqueleto do C do Custki [proposta, esperando o
+usuário]:
+
+- **21.** "Fui OBRIGADO a ser GUARDA-COSTAS da filha do PREFEITO por 7 dias
+  🕶️": `roteiros/21-guarda-costas/historia.md` (03/12/2026).
+- **20.** "A menina que senta atrás de mim é uma ESPIÃ 🕵️‍♀️":
+  `roteiros/20-menina-espia/historia.md` (04/12/2026).
+
+A narração de cada uma só começa depois que o usuário aprovar a base.
 
 ## 6. Avatar
 
@@ -291,8 +312,16 @@ Detalhes em `producao/som.md`.
   gabarito, assinada "o Fornecedor"; o porteiro Seu Rimaldo, que fala rimando
   e é o mentor; o tema "Zero é só onde a conta começa".
 - **Narração completa:** `roteiros/01-zero-vira-zumbi/roteiro.md`, escrita em 5
-  partes. O usuário vê a parte 1 antes de eu escrever as outras. Como escrevo
-  e confiro: `roteiros/01-zero-vira-zumbi/plano.md`. [minha escolha]
+  partes. Como escrevo e confiro: `roteiros/01-zero-vira-zumbi/plano.md`.
+  [minha escolha] O plano era o usuário ver a parte 1 antes das outras; com o
+  pedido de terminar a história ("Agora vamos ficar em terminar essa história
+  e criar outras") [usuário, 03/12/2026], vieram as partes 2 a 5. As 5 estão
+  prontas desde 04/12/2026: 25:21 na velocidade da voz E e 4.232 palavras,
+  sem nenhuma sequência de 6 palavras igual às transcrições do Custki e da MSA
+  [medido]. No fim de cada parte, as "Notas da parte N" listam o que mudou em
+  relação à história aprovada, como a professora no lugar do professor (parte
+  2) e as frases do Custki que foram trocadas (parte 5). Espera a aprovação do
+  usuário [proposta].
 - **Vídeo teste de 20 s** (o B', a pedido do usuário):
   `producao/testes/2026-12-03-teste-20s/`, do "Ah, eu sou o Kromo" até "até a
   merendeira". Voz, música e imagens provisórias. O que ele mostrou está no
@@ -500,12 +529,28 @@ Detalhes em `producao/som.md`.
   faltam personagens recortados com poses de ação: as folhas de personagem
   do `imagens.md`, que o usuário gera no ChatGPT [proposta]. Detalhes no
   LEIAME do teste, "O vídeo modelo, depois da aprovação".
+- **As folhas dos personagens do vídeo 01** (03/12/2026), para a ação e as
+  expressões que o usuário pediu: 15 prompts, 3 folhas para cada um dos 5
+  personagens que mais voltam (o Professor Vitório, o Seu Rimaldo, a Duda, a
+  diretora Socorro e o Kauã), uma com 4 poses de ação e duas com 8
+  expressões, todas com fundo transparente. Estão em
+  `roteiros/01-zero-vira-zumbi/imagens.md`, "Folhas dos personagens (o resto
+  do vídeo)" [proposta]. A aparência do Vitório, do Rimaldo e do Kauã é em
+  parte da história e em parte escolha minha. O usuário gera no ChatGPT. A
+  narração completa pede expressões e personagens que as folhas ainda não
+  têm; a lista está em `docs/PROXIMA_SESSAO.md`, passo 6.
 
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
-| Aprovar a parte 1 da narração do vídeo 01 (o humor já agradou) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
+| Ver o vídeo modelo montado de novo: a legenda como a do Custki, a profundidade, o Kromo acenando no plano da cidade e a cena 13 refeita | usuário | `producao/testes/2026-12-03-primeiro-minuto/LEIAME.md` |
+| Aprovar a narração inteira do vídeo 01 (5 partes; o humor da parte 1 já agradou). As "Notas da parte N" listam o que mudou em relação à história, como a professora no lugar do professor (parte 2) | usuário | `roteiros/01-zero-vira-zumbi/roteiro.md` |
+| Aprovar as bases das histórias 20 e 21 | usuário | `roteiros/20-menina-espia/historia.md` e `roteiros/21-guarda-costas/historia.md` |
+| Gerar as 15 folhas de personagem do vídeo 01; antes, ver se quer mudar a aparência do Vitório, do Rimaldo e do Kauã | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md`, "As descrições fixas" |
+| Os 11 mil créditos da ElevenLabs gastos em 03/12/2026 fora da sessão (modelo "eleven_v4"): foi o usuário? | usuário | parte 4 |
+| A rede do ambiente da nuvem, sem restrição em 04/12/2026: quem mudou, e se fica assim | usuário | parte 1 |
+| O `CLAUDE.md` mais curto: o `DECISOES.md` deixou de ser carregado sozinho em toda sessão, e o texto do método B → C foi para `docs/metodo-b-para-c.md` | usuário | `docs/PROXIMA_SESSAO.md`, parte 6 |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
@@ -661,3 +706,13 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   Kromo acenando e a cena 13 refeita, e passou na conferência; a meta de
   ação ainda não. A biblioteca visual foi publicada de novo. Gasto: nenhum
   crédito.
+- 03/12/2026: os prompts das 15 folhas de personagem do vídeo 01 e a base da
+  história 21 [proposta].
+- 04/12/2026: as 5 partes da narração do vídeo 01 ficaram prontas (25:21,
+  4.232 palavras), e a base da história 20 foi proposta [proposta]. A pedido
+  do usuário, a passagem para uma sessão nova: o `CLAUDE.md` foi reescrito
+  com menos de 200 linhas, o estado exato do trabalho foi para
+  `docs/PROXIMA_SESSAO.md` e o texto do método B → C, para
+  `docs/metodo-b-para-c.md`. Os ajudantes não gastaram créditos; o saldo da
+  ElevenLabs mostrou uns 11 mil gastos fora da sessão em 03/12/2026 (a
+  confirmar).

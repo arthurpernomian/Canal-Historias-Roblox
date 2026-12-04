@@ -55,7 +55,7 @@ em 03/12/2026 (`referencias/tutorial-animacao-labs.md`).
 3. Ponha a coluna nova na tabela de `cerebro/biblioteca/movimento.md` e reveja "o que
    se repete e o que muda". **Um vídeo só não muda a receita:** mostre a
    comparação ao usuário; mudar a receita é decisão dele.
-4. Se o usuário quiser o C completo, siga o método B → C do `CLAUDE.md`.
+4. Se o usuário quiser o C completo, siga o método B → C (`docs/metodo-b-para-c.md`).
 
 ## Referência rápida
 
