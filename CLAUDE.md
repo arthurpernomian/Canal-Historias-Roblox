@@ -52,7 +52,8 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   aluno, "ATRÁS" no título); a 21 está reservada (outra história antes) (04/12/2026).
 - **Prioridade: terminar o vídeo 01.** Também: 3 Shorts de história de 2 a
   3 min (o 1º, a diretora). Shorts têm imagens próprias, em pé, nunca reaproveitadas,
-  e formato próprio (mais rápido, mais movimento e expressão), medido em Shorts.
+  e formato próprio (alvos em `cerebro/modelo/alvos-short.json`, aprovados; o
+  máximo de movimento possível). Narrações dos 3 aprovadas (04/12/2026).
 - Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
   `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.
   Pedido do usuário: qualquer tema, até terror ou curiosidade, no mesmo estilo.
@@ -106,7 +107,7 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   referências quadro a quadro, guardar na biblioteca, montar a partir dela e
   testar; nunca mandar a IA "fazer igual". Pedido do usuário.
 - Método B → C para estudar um vídeo pronto (resumo abaixo). Pedido do usuário.
-- Editar pelo Roblox Studio fica para o futuro. Pedido do usuário.
+- Editar e animar em 3D no Roblox Studio: em aberto, para o futuro. Pedido do usuário.
 
 ## Método B → C (resumo; o texto inteiro está em `docs/metodo-b-para-c.md`)
 

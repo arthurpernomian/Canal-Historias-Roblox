@@ -17,11 +17,24 @@ import gzip
 import json
 import os
 import shutil
+import subprocess
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 ALVOS = os.path.join(RAIZ, 'cerebro', 'modelo', 'alvos.json')
+ALVOS_SHORT = os.path.join(RAIZ, 'cerebro', 'modelo', 'alvos-short.json')  # vídeo em pé (Shorts)
+
+
+def eh_vertical(video):
+    """True quando o vídeo é mais alto que largo (um Short)."""
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                        'stream=width,height', '-of', 'csv=p=0', video], capture_output=True, text=True)
+    try:
+        w, h = (int(x) for x in r.stdout.strip().split(',')[:2])
+    except ValueError:
+        return False
+    return h > w
 sys.path.insert(0, AQUI)
 import medir_cores  # noqa: E402
 import medir_movimento  # noqa: E402
@@ -111,8 +124,14 @@ def main():
     ap.add_argument('video')
     ap.add_argument('--movimento', help='pasta das medidas do movimento (padrão: "movimento" ao lado do vídeo)')
     ap.add_argument('--sem-medir', action='store_true', help='usa o quadros.csv(.gz) que já está na pasta')
+    ap.add_argument('--alvos', help='o arquivo dos alvos (padrão: alvos.json; num vídeo em pé, alvos-short.json)')
     a = ap.parse_args()
     video = os.path.abspath(a.video)
+    vertical = eh_vertical(video)
+    arq_alvos = os.path.abspath(a.alvos) if a.alvos else (ALVOS_SHORT if vertical else ALVOS)
+    if vertical:  # mede em pé, com a legenda do meio da tela fora da conta (como o --vertical)
+        medir_movimento.LARG, medir_movimento.ALT = 270, 480
+        medir_movimento.FAIXA_LEGENDA = (0.60, 0.76, 0.1, 0.9)
     pasta_mov = os.path.abspath(a.movimento or os.path.join(os.path.dirname(video), 'movimento'))
     medidas = {}
     da_montagem = os.path.splitext(video)[0] + '-medidas.json'
@@ -122,10 +141,10 @@ def main():
         print('aviso: sem', os.path.basename(da_montagem), '(o montar_teste.py grava ao montar): '
               'cortes, plano mediano, música, volume e palavras por minuto ficam sem medida')
     medidas.update(medir_video(video, pasta_mov, a.sem_medir))
-    alvos = json.load(open(ALVOS, encoding='utf-8'))['alvos']
+    alvos = json.load(open(arq_alvos, encoding='utf-8'))['alvos']
     linhas, passou = conferir(medidas, alvos)
     texto = [f'Conferência do padrão do canal: {os.path.relpath(video, RAIZ)}',
-             f'(alvos: {os.path.relpath(ALVOS, RAIZ)})', '']
+             f'(alvos: {os.path.relpath(arq_alvos, RAIZ)})', '']
     largura = max(len(l['nome']) for l in linhas)
     for l in linhas:
         v = '—' if l['valor'] is None else f"{l['valor']:g}"

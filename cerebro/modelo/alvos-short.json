@@ -1,0 +1,33 @@
+{
+  "sobre": "Os números que todo Short do canal precisa ter. Aprovados pelo usuário em 04/12/2026 (\"Aprovo os alvos do modelo de Shorts. Quero o máximo de movimento possível com o que temos\"), a partir dos 3 Cs e da medição dos 63 Shorts de história do Custki (analises/03-custki-shorts/LEIAME.md). Quem confere: ferramentas/conferir_padrao.py, que usa este arquivo sozinho quando o vídeo é em pé. \"regra\": fora da faixa, o Short não sai (corrija a montagem, não o número). \"meta\": onde queremos chegar; fora dela, só avisa. Mudar uma faixa é decisão do usuário.",
+  "alvos": [
+    {"medida": "duracao_s", "nome": "duração (s)", "min": 120, "max": 180, "tipo": "regra",
+     "de_onde": "pedido do usuário: Shorts de 2 a 3 min; Custki: 92 a 156 s, os mais vistos acima de 130 s"},
+    {"medida": "cortes_por_minuto", "nome": "cortes por minuto", "min": 35, "max": 45, "tipo": "regra",
+     "de_onde": "Custki: mediana 40 (31 a 52) nos 63 Shorts"},
+    {"medida": "plano_mediano_s", "nome": "plano mediano (s)", "min": 1.1, "max": 1.7, "tipo": "regra",
+     "de_onde": "Custki: mediana 1,4 s (1,07 a 1,8)"},
+    {"medida": "plano_mais_longo_s", "nome": "plano mais longo (s)", "max": 3.0, "tipo": "regra",
+     "de_onde": "nos 3 Cs, 90% dos planos têm até 3 s"},
+    {"medida": "soco_pct", "nome": "soco no corte (%)", "min": 2.0, "max": 4.0, "tipo": "regra",
+     "de_onde": "Custki: 2,7% (mediana dos 63); vídeo modelo: 2,5%"},
+    {"medida": "planos_com_soco_pct", "nome": "planos com soco (%)", "min": 70, "tipo": "regra",
+     "de_onde": "Custki: 73% dos planos"},
+    {"medida": "deriva_zoom_pct_s", "nome": "deriva do zoom (% por s)", "min": 0.8, "max": 2.6, "tipo": "regra",
+     "de_onde": "Custki: 1,2% por s (mediana dos 63)"},
+    {"medida": "deriva_pan_pct_s", "nome": "deriva do pan (% da largura por s)", "min": 1.0, "max": 2.5, "tipo": "regra",
+     "de_onde": "Custki: 1,6% por s (mediana dos 63)"},
+    {"medida": "saturacao", "nome": "saturação média", "min": 0.40, "max": 0.65, "tipo": "regra",
+     "de_onde": "a faixa do canal, um pouco mais aberta para as cores dos Shorts"},
+    {"medida": "brilho", "nome": "brilho médio", "min": 0.52, "max": 0.75, "tipo": "regra",
+     "de_onde": "a faixa do canal"},
+    {"medida": "lufs", "nome": "volume (LUFS)", "min": -15.0, "max": -13.0, "tipo": "regra",
+     "de_onde": "Custki: -14,0 (mediana dos 63)"},
+    {"medida": "musica_abaixo_da_voz_db", "nome": "música abaixo da voz (dB)", "min": 22, "max": 34, "tipo": "regra",
+     "de_onde": "os 3 Cs: 25, 26 e 33 dB"},
+    {"medida": "palavras_por_minuto", "nome": "palavras por minuto da voz", "min": 200, "max": 235, "tipo": "regra",
+     "de_onde": "os 3 Cs: 210, 222 e 232, sem pausas"},
+    {"medida": "personagens_mexendo_pct", "nome": "planos com personagem se mexendo (%)", "min": 30, "tipo": "meta",
+     "de_onde": "Custki: uns 50% (animação 3D); o usuário quer o máximo de movimento possível com imagens"}
+  ]
+}

@@ -694,6 +694,26 @@ Detalhes em `producao/som.md`.
     serão reescritas e voltam para aprovação.
   - "O formato de estudo está bom. Vou conferir com os resultados gerados a
     partir dele": o C do #53 aprovado como formato; seguem o #62 e o #23.
+- **Oitava mensagem (04/12/2026)** [usuário]:
+  - "Aprovo os alvos do modelo de Shorts. Quero o máximo de movimento possível
+    com o que temos." Os alvos foram para `cerebro/modelo/alvos-short.json` e
+    a receita para `cerebro/modelo/montagem-short.json` (a de antes, do
+    trailer descartado, foi trocada). O `conferir_padrao.py` usa os alvos dos
+    Shorts sozinho quando o vídeo é em pé.
+  - "Não se esqueça de analisar os gráficos de movimentos." [medido nos
+    3.555 planos de 1 s ou mais dos 63 Shorts, tempo de cada plano de 0 a 1]:
+    o zoom sobe 2,5% nos primeiros 10% do plano (o soco) e depois mais 2%
+    até o fim, devagar e quase reto; o pan anda em linha quase reta, só um
+    pouco mais devagar no começo e no fim; os personagens se mexem mais no
+    primeiro terço do plano (a ação vem logo depois do corte) e ficam quase
+    parados na última metade. Isso entrou na receita dos Shorts (soco,
+    deriva) e vale para as nossas peças: a ação (entrar, pular, trocar de
+    expressão) vai no começo de cada plano.
+  - "Deixe em aberto a ideia de começar a usar o roblox studio e animar em
+    3D." Fica na parte 9, em aberto.
+  - "Termine o vídeo 1 do kromo e me mande para eu ver."
+  - "Aprovo as 3 narrações": as narrações de 2 a 3 min do S01, do S02 e do
+    S03. Próximo: os prompts das peças novas.
 
 ## 9. O que falta decidir
 
@@ -705,7 +725,8 @@ Detalhes em `producao/som.md`.
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
-| Os 3 Shorts de história, agora de 2 a 3 min: aprovar as bases e as narrações novas (S01 diretora, S02 e S03) e os prompts verticais; aprovar o modelo de Short que sai dos 3 Cs (#53, #62 e #23) e da medição dos 63 Shorts | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
+| Os 3 Shorts de história (2 a 3 min): narrações e modelo aprovados em 04/12/2026; falta o usuário gerar as imagens com os prompts novos |
+| Animar em 3D no Roblox Studio: em aberto, para o futuro (04/12/2026) | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
@@ -905,3 +926,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 04/12/2026: Shorts de 2 a 3 min; formato do C de Short aprovado; a
   diretora fica elegante, mais alta e com proporções de adulta, sem realçar
   as curvas [usuário e minha escolha].
+- 04/12/2026: alvos e receita dos Shorts aprovados (`alvos-short.json`,
+  `montagem-short.json`); análise dos gráficos de movimento dos Shorts;
+  narrações de 2 a 3 min do S01 a S03 aprovadas; Roblox Studio em aberto
+  [usuário].
