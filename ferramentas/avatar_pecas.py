@@ -82,6 +82,12 @@ FOLHAS = {
         ["kaua-feliz", "kaua-olhos-arregalados", "kaua-rindo", "kaua-dormindo"],
     "folha-kaua-expressoes-2.png":
         ["kaua-orgulhoso", "kaua-confuso", "kaua-explicando", "kaua-serio"],
+    "folha-alunos-zumbis.png":
+        ["aluno-zumbi-andando", "aluna-zumbi-seria", "aluno-zumbi-gargalhando", "aluna-zumbi-brocolis"],
+    "folha-alunos-gente.png":
+        ["aluno-apontando", "aluna-rindo", "aluno-perguntando", "aluna-coxinhas"],
+    "folha-homem-misterioso.png":
+        ["misterioso-esbarrando", "misterioso-indo-embora", "misterioso-jornal", "misterioso-ponta-dos-pes"],
 }
 BORDA = 3    # px de borda suave mantidos em volta do personagem
 MARGEM = 20  # px de folga em volta de cada expressão cortada

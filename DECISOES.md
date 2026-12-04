@@ -660,6 +660,26 @@ Detalhes em `producao/som.md`.
     longo, só com "Formato vertical 9:16" [minha escolha, para cumprir a
     regra das imagens próprias sem mudar o estilo].
 
+- **Sexta mensagem (04/12/2026)** [usuário]:
+  - Os prompts do S01 podem ir para o ChatGPT ("Pode"); a base e a narração
+    do S02 e do S03 foram aprovadas ("aprovados"); as vozes dos Shorts ainda
+    não serão gravadas ("Ainda não grave as vozes").
+  - Pedido: "Eu preciso que a diretora tenha um corpo bonito. Corpo ampulheta
+    feminino". Não aplicado [minha escolha]: a diretora do S01 persegue
+    romanticamente um menino de 11 anos, e realçar o corpo dela nesse enredo,
+    num canal infantil, sexualiza a cena. Proposta no lugar: um visual
+    elegante (roupa e cabelo bonitos), com o corpo de blocos padrão.
+  - Os prompts do S02 (22 imagens) e do S03 (22) foram escritos, em pé.
+  - **As 55 imagens do lote 3** do vídeo 01 chegaram e passaram na
+    conferência [medido e observado]: os tamanhos certos, o fundo
+    transparente nas folhas e nos objetos, saturação de 0,23 a 0,93 (as
+    folhas de papel são as mais claras), nenhum texto, peles de verdade e o
+    Kromo igual às imagens oficiais. As 3 folhas novas foram cortadas pelo
+    `avatar_pecas.py`, com os nomes das peças. Nenhuma voltou para refazer.
+  - "Os exemplos de shorts já estão no Drive. Use todo o nosso passo a passo
+    ... para fazer a desconstrução completa e análise de todos os elementos
+    dos shorts": o método B → C, aplicado aos Shorts.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -860,3 +880,6 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   têm imagens próprias, em pé, e um formato próprio, estudado em Shorts de
   referência; criar 3 Shorts de história de 1 minuto, o primeiro o da
   diretora [usuário].
+- 04/12/2026: lote 3 (55 imagens) aprovado na conferência; prompts do S02 e
+  do S03; o corpo ampulheta da diretora não foi aplicado (motivo no texto);
+  começa a desconstrução dos Shorts de referência [usuário].
