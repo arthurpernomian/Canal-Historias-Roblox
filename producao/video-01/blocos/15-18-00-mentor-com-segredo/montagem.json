@@ -187,7 +187,7 @@
  },
  "planos": [
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.6
@@ -224,7 +224,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.45,
     0.55
@@ -265,7 +265,7 @@
    "divide": {
     "em": "LEVA",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
      "centro": [
       0.5,
       0.5
@@ -294,7 +294,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.35,
     0.55
@@ -352,7 +352,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.55
@@ -399,7 +399,7 @@
    "divide": {
     "em": "ISSO",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
      "centro": [
       0.4215,
       0.5
@@ -447,7 +447,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.55,
     0.5
@@ -484,7 +484,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.4,
     0.55
@@ -520,7 +520,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.6,
     0.5
@@ -598,7 +598,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluno-zumbi-andando",
+     "peca": "rimaldo-menino-zumbi",
      "x": 0.4,
      "base": 0.96,
      "altura": 0.68,
@@ -636,7 +636,7 @@
      "camadas": [
       {
        "tipo": "peca",
-       "peca": "aluno-zumbi-andando",
+       "peca": "rimaldo-menino-zumbi",
        "x": 0.4,
        "base": 0.96,
        "altura": 0.68,
@@ -657,7 +657,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluno-zumbi-andando",
+     "peca": "rimaldo-menino-zumbi",
      "x": 0.5,
      "base": 0.96,
      "altura": 0.68,
@@ -695,7 +695,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluno-zumbi-andando",
+     "peca": "rimaldo-menino-zumbi",
      "x": 0.3,
      "base": 1.22,
      "altura": 1.0,
@@ -719,7 +719,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.45
@@ -755,7 +755,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.6
@@ -812,7 +812,7 @@
    "divide": {
     "em": "ESQUEÇO",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
      "centro": [
       0.44999999999999996,
       0.5
@@ -867,7 +867,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluno-zumbi-andando",
+     "peca": "rimaldo-menino-zumbi",
      "x": 0.5,
      "base": 0.96,
      "altura": 0.68,
@@ -889,7 +889,7 @@
      ],
      "trocas": [
       {
-       "peca": "aluno-perguntando",
+       "peca": "rimaldo-menino-gente",
        "quando": "passei",
        "pulinho": true
       }
@@ -898,7 +898,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.5
@@ -934,7 +934,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -979,7 +979,7 @@
    "divide": {
     "em": "GENTE",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
      "centro": [
       0.5,
       0.5
@@ -1034,7 +1034,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.55,
     0.5
@@ -1153,7 +1153,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluna-zumbi-seria",
+     "peca": "duda-pequena-chorando",
      "x": 0.7,
      "base": 0.96,
      "altura": 0.68,
@@ -1177,23 +1177,64 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-foto-avo.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
    "centro": [
     0.5,
-    0.5
+    0.6
    ],
    "zoom": [
     1.1,
     1.1440000000000001
    ],
    "efeito": "lembranca",
-   "camadas": [],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "avo-acenando",
+     "x": 0.35,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "kromo-pequeno-pensando",
+     "x": 0.65,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "capuz"
+      }
+     ]
+    }
+   ],
    "divide": {
     "em": "DE",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-foto-avo.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png",
      "centro": [
-      0.62,
+      0.5,
       0.5
      ],
      "zoom": [
@@ -1201,7 +1242,34 @@
       1.4352
      ],
      "efeito": "lembranca",
-     "camadas": []
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "avo-acenando",
+       "x": 0.35,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "kromo-pequeno-pensando",
+       "x": 0.65,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       }
+      }
+     ]
     }
    }
   },
@@ -1299,7 +1367,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.5
@@ -1336,7 +1404,7 @@
    "divide": {
     "em": "E",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
      "centro": [
       0.5,
       0.5
@@ -1364,7 +1432,7 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.5
@@ -1400,7 +1468,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.55
@@ -1450,7 +1518,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.45,
     0.5
@@ -1486,7 +1554,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.5
@@ -1523,7 +1591,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.6
@@ -1582,7 +1650,7 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
    "centro": [
     0.5,
     0.55
@@ -1641,7 +1709,7 @@
    "divide": {
     "em": "NOITE",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
      "centro": [
       0.5,
       0.5

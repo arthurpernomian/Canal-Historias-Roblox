@@ -187,12 +187,20 @@
  },
  "planos": [
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.04
+   ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "vitorio-discursando",
-     "x": 0.72,
+     "x": 0.6,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -225,7 +233,7 @@
       },
       {
        "tipo": "anda",
-       "ate": 0.35,
+       "ate": 0.32,
        "quando": "vitório",
        "duracao": 1.0
       }
@@ -235,9 +243,9 @@
    "divide": {
     "em": "aulão",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
      "centro": [
-      0.6,
+      0.55,
       0.4
      ],
      "zoom": [
@@ -269,14 +277,14 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
    "centro": [
     0.5,
-    0.6
+    0.5
    ],
    "zoom": [
-    1.0,
-    1.04
+    1.1,
+    1.1440000000000001
    ],
    "camadas": [
     {
@@ -291,11 +299,11 @@
       "graus": 1.5,
       "periodo": 2.2
      },
-     "entra": {
-      "de": "direita",
-      "duracao": 0.35
-     },
      "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
       {
        "tipo": "pulo",
        "quando": "matricule"
@@ -305,14 +313,14 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
    "centro": [
     0.5,
-    0.45
+    0.4
    ],
    "zoom": [
-    1.35,
-    1.4040000000000001
+    1.4,
+    1.456
    ],
    "camadas": [
     {
@@ -342,14 +350,14 @@
    "divide": {
     "em": "DESCONTO",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
      "centro": [
       0.5,
       0.5
      ],
      "zoom": [
-      1.69,
-      1.7576
+      1.7,
+      1.768
      ],
      "camadas": [
       {
@@ -370,14 +378,14 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
    "centro": [
     0.5,
-    0.55
+    0.45
    ],
    "zoom": [
-    1.1,
-    1.1440000000000001
+    1.15,
+    1.196
    ],
    "camadas": [
     {
@@ -482,9 +490,9 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
    "centro": [
-    0.5,
+    0.45,
     0.4
    ],
    "zoom": [
@@ -624,7 +632,11 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
+   "centro": [
+    0.5,
+    0.45
+   ],
    "zoom": [
     1.1,
     1.1440000000000001
@@ -688,7 +700,7 @@
    "divide": {
     "em": "meio",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
      "centro": [
       0.3,
       0.45
@@ -723,10 +735,10 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
    "centro": [
-    0.6,
-    0.4
+    0.55,
+    0.38
    ],
    "zoom": [
     1.5,
@@ -761,7 +773,7 @@
    "divide": {
     "em": "que esse",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
      "centro": [
       0.5,
       0.5
@@ -795,10 +807,10 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
    "centro": [
     0.55,
-    0.35
+    0.45
    ],
    "zoom": [
     1.2,
@@ -818,11 +830,11 @@
       "graus": 1.5,
       "periodo": 2.2
      },
-     "entra": {
-      "de": "direita",
-      "duracao": 0.35
-     },
      "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
       {
        "tipo": "susto",
        "quando": "gabarito"
@@ -1014,12 +1026,20 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-hoje.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
+   "centro": [
+    0.4,
+    0.6
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "kaua-confuso",
-     "x": 0.45,
+     "x": 0.4,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -1046,10 +1066,10 @@
    ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
    "centro": [
-    0.4,
-    0.45
+    0.45,
+    0.42
    ],
    "zoom": [
     1.4,
@@ -1069,11 +1089,11 @@
       "periodo": 2.2
      },
      "fala": true,
-     "entra": {
-      "de": "esquerda",
-      "duracao": 0.35
-     },
      "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
       {
        "tipo": "susto",
        "quando": "envelope"
@@ -1207,7 +1227,11 @@
    }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
+   "centro": [
+    0.5,
+    0.48
+   ],
    "zoom": [
     1.05,
     1.092
@@ -1260,7 +1284,7 @@
    "divide": {
     "em": "fala",
     "depois": {
-     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png",
      "centro": [
       0.7,
       0.45
