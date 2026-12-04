@@ -88,18 +88,17 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      por segundo, uns **16.700** para 25:21;
    - a voz do usuário, sem créditos. Nesse caso, o guia de narração precisa das
      partes 2 a 5: hoje tem só a parte 1 (passo 9).
-   Saldo em 04/12/2026: **46.014 créditos**, até a renovação em 11/12/2026,
-   18:38 (UTC).
+   Em 04/12/2026, depois da narração: 95.198 usados de 241.000 (o limite
+   subiu); renova em 11/12/2026, 18:38 (UTC).
 9. **[eu] Se o usuário narrar:** atualizar o guia (`producao/voz/guia-de-narracao.md`
    e a página do celular) com `ferramentas/guia_narracao.py`; as dicas de
    cada bloco ficam em `roteiros/01-zero-vira-zumbi/narracao-dicas.json`, que
    hoje cobre só a parte 1.
-10. **[eu, só com o ok do gasto, dizendo o valor antes] Gerar a narração**,
-    um bloco por vez: um `pedido.json` por bloco, com os ajustes da voz 3
-    (parte 4, "ElevenLabs") e o texto de antes e de depois. Rode
-    `narrar.py PASTA` (mostra os caracteres; não gasta), diga o custo
-    (caracteres × 0,44) e só então rode com `--confirmar`. Depois, procure
-    sons fora do texto com `ferramentas/sons_fora_do_texto.py`.
+10. **Feito em 04/12/2026: a narração do vídeo 01 foi gerada.** O começo
+    reaproveita as gravações do vídeo modelo; o resto são 20 blocos em
+    `roteiros/01-zero-vira-zumbi/narracao/` (10.212 créditos; LEIAME lá).
+    Falta ouvir os 87 pontos de `narracao/sons-fora-do-texto.txt` e pôr os
+    que forem "hum" no `"silenciar"` da montagem.
 11. **[eu] Montar o vídeo 01 inteiro**, bloco por bloco, com
     `ferramentas/montar_teste.py` e um `montagem.json` que começa com
     `"base": "cerebro/modelo/montagem-base.json"`. Passe cada bloco e o vídeo

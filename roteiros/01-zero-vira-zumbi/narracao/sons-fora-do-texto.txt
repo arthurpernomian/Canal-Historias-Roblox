@@ -1,0 +1,384 @@
+=== 01-0-35-o-mundo-em-piadas
+285 palavras; tom normal da voz: 149 Hz; vãos com voz grave: 1
+
+  "rua" | "leva": voz grave por 50 ms, de 20.62 a 20.67 s (tom 0.72 do normal)
+    [20.60] 888776666777n.....................nnnn66666 [20.92]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 20.596, "ate": 20.921} (ajuste pelo volume e pelos formantes)
+=== 02-1-55-o-narrador-com-defeito
+280 palavras; tom normal da voz: 165 Hz; vãos com voz grave: 10
+
+  "E" | "desenhei": voz grave por 50 ms, de 41.56 a 41.61 s (tom 0.71 do normal)
+    [41.54] ..nn7777776766787778 [41.63]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 41.541, "ate": 41.634} (ajuste pelo volume e pelos formantes)
+
+  "zumbi?" | "Sinceramente...": voz grave por 140 ms, de 56.09 a 56.23 s (tom 0.75 do normal)
+    [55.70] 6.......................................nnnn77777777777777776nnnnn [56.26]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 55.705, "ate": 56.262} (ajuste pelo volume e pelos formantes)
+
+  "Sinceramente..." | "não": voz grave por 130 ms, de 57.15 a 57.28 s (tom 0.77 do normal)
+    [56.90] 99999999n...................nn77777777777778888899999999999999999999999 [57.50]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 56.901, "ate": 57.504} (ajuste pelo volume e pelos formantes)
+
+  "cidade" | "onde": voz grave por 80 ms, de 59.46 a 59.54 s (tom 0.76 do normal)
+    [59.44] 7777777777777778889999999999999 [59.65]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 59.443, "ate": 59.652} (ajuste pelo volume e pelos formantes)
+
+  "o" | "único": voz grave por 70 ms, de 62.88 a 62.95 s (tom 0.74 do normal)
+    [62.86] 9988877777777777888999 [62.97]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 62.857, "ate": 62.973} (ajuste pelo volume e pelos formantes)
+
+  "que" | "NUNCA,": voz grave por 80 ms, de 74.54 a 74.75 s (tom 0.71 do normal)
+    [74.50] 999999888777n...........n6777777777777 [74.78]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 74.501, "ate": 74.780} (ajuste pelo volume e pelos formantes)
+
+  "NUNCA," | "nunca": voz grave por 70 ms, de 75.71 a 75.78 s (tom 0.73 do normal)
+    [75.43] 66n............................n8777777777777777 [75.80]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 75.430, "ate": 75.802} (ajuste pelo volume e pelos formantes)
+
+  "a" | "DUDA.": voz grave por 110 ms, de 77.61 a 77.72 s (tom 0.62 do normal)
+    [77.59] n666666666666666666666655n [77.74]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 77.589, "ate": 77.740} (ajuste pelo volume e pelos formantes)
+
+  "a" | "melhor": voz grave por 50 ms, de 78.94 a 79.00 s (tom 0.74 do normal)
+    [78.92] nnnn7777777777767766 [79.02]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 78.925, "ate": 79.017} (ajuste pelo volume e pelos formantes)
+
+  "escola" | "e": voz grave por 60 ms, de 80.14 a 80.20 s (tom 0.65 do normal)
+    [80.12] 77n7666666666nnn.......... [80.27]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 80.120, "ate": 80.271} (ajuste pelo volume e pelos formantes)
+=== 03-3-10-gatilho-de-fora
+138 palavras; tom normal da voz: 160 Hz; vãos com voz grave: 2
+
+  "chapéu," | "óculos": voz grave por 70 ms, de 5.54 a 5.61 s (tom 0.67 do normal)
+    [5.12] 7777nnn....................................nnnn666666777778888 [5.63]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 5.120, "ate": 5.631} (ajuste pelo volume e pelos formantes)
+
+  "há" | "dois": voz grave por 50 ms, de 39.85 a 39.90 s (tom 0.66 do normal)
+    [39.83] 777776666666666666nn [39.93]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 39.834, "ate": 39.927} (ajuste pelo volume e pelos formantes)
+=== 04-3-35-o-erro
+182 palavras; tom normal da voz: 164 Hz; vãos com voz grave: 2
+
+  "dos" | "olhos.": voz grave por 50 ms, de 15.62 a 15.67 s (tom 0.72 do normal)
+    [15.60] 88nnnn77777666667776 [15.70]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 15.604, "ate": 15.697} (ajuste pelo volume e pelos formantes)
+
+  "a" | "gente": voz grave por 50 ms, de 40.24 a 40.29 s (tom 0.62 do normal)
+    [40.22] 5666666666666555nnn6 [40.31]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 40.217, "ate": 40.310} (ajuste pelo volume e pelos formantes)
+=== 05-4-30-encontro-e-vilao
+172 palavras; tom normal da voz: 153 Hz; vãos com voz grave: 2
+
+  "é" | "um": voz grave por 50 ms, de 9.38 a 9.43 s (tom 0.69 do normal)
+    [9.36] 66666666667777888999 [9.45]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 9.358, "ate": 9.451} (ajuste pelo volume e pelos formantes)
+
+  "levantou:" | "“Quem": voz grave por 140 ms, de 21.04 a 21.58 s (tom 0.76 do normal)
+    [20.85] 9nnnnnn...............nn77777777888888888899999999999999nn...99nn9999888777666nnn................................nn [21.90]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 20.852, "ate": 21.897} (ajuste pelo volume e pelos formantes)
+=== 06-4-30-encontro-e-vilao
+161 palavras; tom normal da voz: 154 Hz; vãos com voz grave: 3
+
+  "Duda," | "riscando": voz grave por 100 ms, de 7.29 a 7.39 s (tom 0.68 do normal)
+    [7.12] 99999nnnnnnnnnnnnnnn8877666666666666789 [7.41]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 7.117, "ate": 7.407} (ajuste pelo volume e pelos formantes)
+
+  "Kauã," | "todo": voz grave por 80 ms, de 40.52 a 40.60 s (tom 0.74 do normal)
+    [40.37] 9999999999999998998877777777nnnnn.......... [40.69]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 40.368, "ate": 40.693} (ajuste pelo volume e pelos formantes)
+
+  "“O" | "bigode": voz grave por 50 ms, de 55.85 a 55.90 s (tom 0.75 do normal)
+    [55.83] .nn77777777777888888 [55.92]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 55.832, "ate": 55.925} (ajuste pelo volume e pelos formantes)
+=== 07-6-35-a-prova-e-o-zumbiamento
+148 palavras; tom normal da voz: 167 Hz; vãos com voz grave: 3
+
+  "alta:" | "“ZERO,": voz grave por 100 ms, de 16.40 a 16.50 s (tom 0.66 do normal)
+    [16.11] 5...............................nn6666666666nnnnnnnn [16.53]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 16.114, "ate": 16.532} (ajuste pelo volume e pelos formantes)
+
+  "A" | "diretora": voz grave por 50 ms, de 33.12 a 33.17 s (tom 0.76 do normal)
+    [33.10] 77888877777777nn8999 [33.19]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 33.100, "ate": 33.193} (ajuste pelo volume e pelos formantes)
+
+  "AVISEI.”" | "“De": voz grave por 210 ms, de 44.62 a 45.52 s (tom 0.72 do normal)
+    [44.50] n.......n.......n777777788999999999999999999999999999999999999999999999999999999999999999988877776666666555n.............9877 [45.65]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 44.501, "ate": 45.650} (ajuste pelo volume e pelos formantes)
+=== 08-7-20-aproximacao
+274 palavras; tom normal da voz: 158 Hz; vãos com voz grave: 4
+
+  "levava" | "duas": voz grave por 50 ms, de 6.02 a 6.07 s (tom 0.78 do normal)
+    [6.00] 99998877777777778999 [6.09]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 6.002, "ate": 6.095} (ajuste pelo volume e pelos formantes)
+
+  "passou!”" | "“Uuuh...": voz grave por 70 ms, de 61.42 a 61.49 s (tom 0.63 do normal)
+    [61.24] 9998nnnn...............666666667778889 [61.52]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 61.243, "ate": 61.521} (ajuste pelo volume e pelos formantes)
+
+  "“Uuuh..." | "justo...”": voz grave por 80 ms, de 94.41 a 94.49 s (tom 0.67 do normal)
+    [94.02] 9999999nnn.................................n6666666666666666 [94.52]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 94.017, "ate": 94.516} (ajuste pelo volume e pelos formantes)
+
+  "a" | "Duda": voz grave por 50 ms, de 109.33 a 109.38 s (tom 0.75 do normal)
+    [109.31] nnn88887777777777899 [109.40]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 109.307, "ate": 109.400} (ajuste pelo volume e pelos formantes)
+=== 09-7-20-aproximacao
+262 palavras; tom normal da voz: 160 Hz; vãos com voz grave: 6
+
+  "“Uuuh..." | "você...": voz grave por 130 ms, de 10.50 a 11.72 s (tom 0.77 do normal)
+    [10.48] 55555555nnnnnnnn...................................................................................................nn777777777776nnnnnnnn88888777 [11.83]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 10.484, "ate": 11.831} (ajuste pelo volume e pelos formantes)
+
+  "você..." | "é...": voz grave por 80 ms, de 36.44 a 36.52 s (tom 0.73 do normal)
+    [35.73] 99999999999n...............................................................nn7777777777777777 [36.55]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 35.725, "ate": 36.549} (ajuste pelo volume e pelos formantes)
+
+  "a" | "vinte": voz grave por 50 ms, de 52.93 a 52.98 s (tom 0.67 do normal)
+    [52.91] 99887776666666666788 [53.00]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 52.907, "ate": 53.000} (ajuste pelo volume e pelos formantes)
+
+  "dormi" | "e": voz grave por 50 ms, de 68.39 a 68.44 s (tom 0.72 do normal)
+    [68.35] 89999988877767nn.......... [68.50]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 68.348, "ate": 68.499} (ajuste pelo volume e pelos formantes)
+
+  "“Uuuh..." | "por": voz grave por 130 ms, de 86.18 a 86.35 s (tom 0.73 do normal)
+    [85.95] 6555nnnnnnnnnnn..........nnn45677777788887777nnnnn.......................nn [86.60]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 85.948, "ate": 86.598} (ajuste pelo volume e pelos formantes)
+
+  "é," | "junto": voz grave por 50 ms, de 101.37 a 101.42 s (tom 0.69 do normal)
+    [101.31] 6666nnnnnnn5667777766666 [101.45]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 101.308, "ate": 101.447} (ajuste pelo volume e pelos formantes)
+=== 10-7-20-aproximacao
+258 palavras; tom normal da voz: 170 Hz; vãos com voz grave: 8
+
+  "“Uuuh..." | "por": voz grave por 80 ms, de 0.47 a 0.55 s (tom 0.68 do normal)
+    [0.33] 999nnnnnnnnnnnnnn8877766666nn....... [0.58]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 0.325, "ate": 0.580} (ajuste pelo volume e pelos formantes)
+
+  "prova..." | "já...": voz grave por 70 ms, de 6.63 a 6.70 s (tom 0.66 do normal)
+    [6.26] 99999n...................................n6666665555nnnn6 [6.72]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 6.258, "ate": 6.722} (ajuste pelo volume e pelos formantes)
+
+  "A" | "Duda": voz grave por 50 ms, de 32.64 a 32.69 s (tom 0.72 do normal)
+    [32.60] 999999nnn77766666666n7 [32.72]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 32.601, "ate": 32.717} (ajuste pelo volume e pelos formantes)
+
+  "E" | "a": voz grave por 100 ms, de 45.17 a 45.27 s (tom 0.74 do normal)
+    [45.12] 7777777888777777777777777777 [45.29]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 45.117, "ate": 45.291} (ajuste pelo volume e pelos formantes)
+
+  "a" | "bibliotecária": voz grave por 70 ms, de 45.43 a 45.50 s (tom 0.63 do normal)
+    [45.41] 77777766666666666666nn [45.52]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 45.407, "ate": 45.523} (ajuste pelo volume e pelos formantes)
+
+  "piada...”" | "No": voz grave por 110 ms, de 93.43 a 93.54 s (tom 0.69 do normal)
+    [93.23] n.......................n6666667777788888n.....................................................................n66 [94.26]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 93.230, "ate": 94.263} (ajuste pelo volume e pelos formantes)
+
+  "a" | "Duda": voz grave por 70 ms, de 116.02 a 116.09 s (tom 0.69 do normal)
+    [116.00] 7777777766776666667888 [116.11]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 115.997, "ate": 116.113} (ajuste pelo volume e pelos formantes)
+
+  "eu" | "nem": voz grave por 70 ms, de 117.03 a 117.10 s (tom 0.70 do normal)
+    [117.01] 7888777777766666777788 [117.12]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 117.007, "ate": 117.123} (ajuste pelo volume e pelos formantes)
+=== 11-12-55-virada-do-meio
+158 palavras; tom normal da voz: 157 Hz; vãos com voz grave: 1
+
+  "só..." | "você...": voz grave por 100 ms, de 59.69 a 60.52 s (tom 0.74 do normal)
+    [59.62] 999n9999nnnn77777799999n....................................nn....nnn99999999999999999nnnnn555555666667 [60.55]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 59.617, "ate": 60.546} (ajuste pelo volume e pelos formantes)
+=== 12-13-55-tudo-piora
+171 palavras; tom normal da voz: 162 Hz; vãos com voz grave: 3
+
+  "A" | "Duda": voz grave por 50 ms, de 16.54 a 16.59 s (tom 0.58 do normal)
+    [16.52] nn656666555666666788 [16.61]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 16.521, "ate": 16.614} (ajuste pelo volume e pelos formantes)
+
+  "eu" | "vi": voz grave por 50 ms, de 24.83 a 24.88 s (tom 0.65 do normal)
+    [24.81] 99988777666665555667 [24.90]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 24.810, "ate": 24.903} (ajuste pelo volume e pelos formantes)
+
+  "cedo," | "o": voz grave por 60 ms, de 60.18 a 60.24 s (tom 0.63 do normal)
+    [60.16] 99877666666666nnnnnnn [60.27]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 60.163, "ate": 60.267} (ajuste pelo volume e pelos formantes)
+=== 13-14-55-tres-tentativas
+264 palavras; tom normal da voz: 160 Hz; vãos com voz grave: 7
+
+  "mais" | "lenta": voz grave por 70 ms, de 17.29 a 17.37 s (tom 0.76 do normal)
+    [17.27] 8777777777777777777888 [17.39]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 17.275, "ate": 17.391} (ajuste pelo volume e pelos formantes)
+
+  "ainda..." | "é...": voz grave por 170 ms, de 33.90 a 34.07 s (tom 0.73 do normal)
+    [32.88] 9999999n................................................................................................nnn6777777777777777777777777 [34.10]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 32.879, "ate": 34.098} (ajuste pelo volume e pelos formantes)
+
+  "por" | "dois": voz grave por 70 ms, de 68.58 a 68.65 s (tom 0.65 do normal)
+    [68.56] 8888877666666666666nnn [68.67]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 68.557, "ate": 68.673} (ajuste pelo volume e pelos formantes)
+
+  "B:" | "na": voz grave por 130 ms, de 75.83 a 75.96 s (tom 0.62 do normal)
+    [75.81] 88777777666666666665n......n77777 [76.03]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 75.813, "ate": 76.034} (ajuste pelo volume e pelos formantes)
+
+  "falou..." | "mochila...”": voz grave por 110 ms, de 84.44 a 84.72 s (tom 0.77 do normal)
+    [84.17] 99999999nn...............nnnnnnn66777777778888888888888888878888899999 [84.77]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 84.173, "ate": 84.765} (ajuste pelo volume e pelos formantes)
+
+  "foi..." | "CHUTE...?”": voz grave por 80 ms, de 93.22 a 93.76 s (tom 0.71 do normal)
+    [93.20] 888888877n..........................................nn677766nnnnnnnnnnnn [93.82]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 93.205, "ate": 93.820} (ajuste pelo volume e pelos formantes)
+
+  "“Uuuh..." | "QUE": voz grave por 100 ms, de 118.89 a 119.00 s (tom 0.58 do normal)
+    [118.88] 66666666665555555nnnnnnnnnnnnnnnnnnn.........................nnn [119.41]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 118.875, "ate": 119.409} (ajuste pelo volume e pelos formantes)
+=== 14-16-40-volta-ao-gancho
+232 palavras; tom normal da voz: 167 Hz; vãos com voz grave: 10
+
+  "“Uuuh..." | "dá": voz grave por 90 ms, de 12.62 a 12.71 s (tom 0.60 do normal)
+    [12.60] 6666666555555666nnnn..............................................n77777 [13.21]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 12.597, "ate": 13.212} (ajuste pelo volume e pelos formantes)
+
+  "zumbis," | "nem": voz grave por 100 ms, de 19.54 a 19.64 s (tom 0.67 do normal)
+    [19.40] nnnnnn..........nnn66666667778899999999999999999999nn......................nn788899 [20.12]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 19.400, "ate": 20.120} (ajuste pelo volume e pelos formantes)
+
+  "seguinte." | "Pela": voz grave por 80 ms, de 21.35 a 21.43 s (tom 0.72 do normal)
+    [21.07] n...............................n77777766nn..n7666nn [21.49]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 21.072, "ate": 21.490} (ajuste pelo volume e pelos formantes)
+
+  "cochichou:" | "“Kromo,": voz grave por 90 ms, de 29.57 a 29.66 s (tom 0.68 do normal)
+    [29.47] 7777777nn...nnn777666665n.nnnnnn88888888n999999nnnn.......n [29.95]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 29.467, "ate": 29.954} (ajuste pelo volume e pelos formantes)
+
+  "a" | "Duda,": voz grave por 50 ms, de 51.24 a 51.29 s (tom 0.68 do normal)
+    [51.22] 99999877766666678888 [51.32]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 51.223, "ate": 51.316} (ajuste pelo volume e pelos formantes)
+
+  "“E" | "aluno": voz grave por 50 ms, de 76.44 a 76.49 s (tom 0.77 do normal)
+    [76.42] 77777777777766666666 [76.51]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 76.418, "ate": 76.510} (ajuste pelo volume e pelos formantes)
+
+  "a" | "Duda": voz grave por 50 ms, de 83.74 a 83.79 s (tom 0.71 do normal)
+    [83.72] nnnnnn67776666666nn8 [83.81]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 83.720, "ate": 83.813} (ajuste pelo volume e pelos formantes)
+
+  "“Uuuh..." | "primeiro...": voz grave por 50 ms, de 88.69 a 88.74 s (tom 0.69 do normal)
+    [88.58] 99999999999999877666n......................................................nnnn [89.27]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 88.585, "ate": 89.270} (ajuste pelo volume e pelos formantes)
+
+  "“Tirei" | "ZERO": voz grave por 50 ms, de 94.85 a 94.90 s (tom 0.69 do normal)
+    [94.81] 99999999877666667nnnnn [94.92]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 94.807, "ate": 94.924} (ajuste pelo volume e pelos formantes)
+
+  "de" | "DUDUMBI.”": voz grave por 50 ms, de 97.13 a 97.18 s (tom 0.74 do normal)
+    [97.11] 999888777766666666n8 [97.20]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 97.106, "ate": 97.199} (ajuste pelo volume e pelos formantes)
+=== 15-18-00-mentor-com-segredo
+226 palavras; tom normal da voz: 167 Hz; vãos com voz grave: 3
+
+  "esqueço," | "nem": voz grave por 70 ms, de 38.09 a 38.16 s (tom 0.61 do normal)
+    [37.90] n.....................nnn566666666666666 [38.19]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 37.895, "ate": 38.186} (ajuste pelo volume e pelos formantes)
+
+  "“A" | "rima": voz grave por 70 ms, de 42.43 a 42.50 s (tom 0.61 do normal)
+    [42.41] 6666666666655555666777 [42.53]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 42.412, "ate": 42.528} (ajuste pelo volume e pelos formantes)
+
+  "PIADA...”" | "“Então": voz grave por 140 ms, de 77.56 a 77.70 s (tom 0.59 do normal)
+    [77.54] 777666666666555555555n...................................................................................................................................n [78.98]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 77.543, "ate": 78.983} (ajuste pelo volume e pelos formantes)
+=== 16-19-30-a-prova
+135 palavras; tom normal da voz: 157 Hz; vãos com voz grave: 1
+
+  "escreve..." | "assim...”": voz grave por 80 ms, de 37.19 a 37.27 s (tom 0.59 do normal)
+    [36.99] ......nnn.........nnnnnnn6665555555555666 [37.29]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 36.990, "ate": 37.292} (ajuste pelo volume e pelos formantes)
+=== 17-20-25-climax-publico
+193 palavras; tom normal da voz: 171 Hz; vãos com voz grave: 10
+
+  "e" | "não...": voz grave por 60 ms, de 14.36 a 14.42 s (tom 0.75 do normal)
+    [14.33] 9999999877777766666666 [14.44]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 14.326, "ate": 14.442} (ajuste pelo volume e pelos formantes)
+
+  "festa" | "é": voz grave por 80 ms, de 30.47 a 30.55 s (tom 0.73 do normal)
+    [30.45] 99988877777777777778899 [30.58]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 30.453, "ate": 30.580} (ajuste pelo volume e pelos formantes)
+
+  "entrada" | "MAIS": voz grave por 70 ms, de 32.68 a 32.75 s (tom 0.62 do normal)
+    [32.66] 8887766666665554555666 [32.77]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 32.659, "ate": 32.775} (ajuste pelo volume e pelos formantes)
+
+  "DJ..." | "ENTREGA...": voz grave por 60 ms, de 45.02 a 45.08 s (tom 0.78 do normal)
+    [45.00] 77777777777778n................................................................................. [45.86]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 45.000, "ate": 45.859} (ajuste pelo volume e pelos formantes)
+
+  "verdade:" | "“Ué,": voz grave por 80 ms, de 52.14 a 52.22 s (tom 0.75 do normal)
+    [51.85] ................................nn77777777888999999999999999999999999999999999999999nn........9999999999 [52.79]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 51.850, "ate": 52.790} (ajuste pelo volume e pelos formantes)
+
+  "“Ué," | "quando": voz grave por 120 ms, de 53.03 a 53.15 s (tom 0.74 do normal)
+    [53.01] 99888877777777777778889999999n..........nnn [53.34]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 53.011, "ate": 53.336} (ajuste pelo volume e pelos formantes)
+
+  "PAREM..." | "a": voz grave por 60 ms, de 57.07 a 57.13 s (tom 0.70 do normal)
+    [57.04] 99999988777666n.........................................................n9999 [57.70]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 57.040, "ate": 57.701} (ajuste pelo volume e pelos formantes)
+
+  "entrega..." | "do": voz grave por 140 ms, de 72.85 a 72.99 s (tom 0.79 do normal)
+    [72.82] 8888887877777777777777nn..................8888888888 [73.24]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 72.818, "ate": 73.236} (ajuste pelo volume e pelos formantes)
+
+  "gente..." | "professor.”": voz grave por 520 ms, de 90.21 a 90.95 s (tom 0.65 do normal)
+    [90.19] nnn999n7n......nn76666666nnnnnnnnnnnnn6666666666666666666667777777777777766666666nn.....nnn [90.99]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 90.186, "ate": 90.988} (ajuste pelo volume e pelos formantes)
+
+  "A" | "Duda": voz grave por 70 ms, de 101.58 a 101.65 s (tom 0.73 do normal)
+    [101.55] 77788888777777777778888 [101.68]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 101.553, "ate": 101.681} (ajuste pelo volume e pelos formantes)
+=== 18-20-25-climax-publico
+188 palavras; tom normal da voz: 162 Hz; vãos com voz grave: 2
+
+  "dá..." | "DEZ": voz grave por 270 ms, de 45.94 a 46.52 s (tom 0.74 do normal)
+    [45.92] 888877777777777777777778888888777776....................n99n7777777777666 [46.54]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 45.917, "ate": 46.544} (ajuste pelo volume e pelos formantes)
+
+  "O" | "show": voz grave por 50 ms, de 54.51 a 54.55 s (tom 0.69 do normal)
+    [54.48] nn7777777666nnnnnnnnnnn [54.61]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 54.485, "ate": 54.613} (ajuste pelo volume e pelos formantes)
+=== 19-23-00-resolucao
+146 palavras; tom normal da voz: 163 Hz; vãos com voz grave: 5
+
+  "lembrava," | "e": voz grave por 130 ms, de 5.04 a 5.17 s (tom 0.70 do normal)
+    [5.02] 88877776666667777777nnnnnnnnn88888999nn.........nn [5.41]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 5.016, "ate": 5.410} (ajuste pelo volume e pelos formantes)
+
+  "a" | "Duda": voz grave por 70 ms, de 16.22 a 16.29 s (tom 0.67 do normal)
+    [16.20] 8888877766666666666667 [16.31]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 16.196, "ate": 16.312} (ajuste pelo volume e pelos formantes)
+
+  "zumbi.”" | "“Pra": voz grave por 120 ms, de 21.67 a 21.79 s (tom 0.68 do normal)
+    [21.41] 9999n..............nnnnnn9nnnn877766666666788899999999nn.....................nnnnnnn... [22.18]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 21.409, "ate": 22.175} (ajuste pelo volume e pelos formantes)
+
+  "E" | "ela": voz grave por 70 ms, de 23.69 a 23.76 s (tom 0.68 do normal)
+    [23.67] 666666666666677788899n [23.79]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 23.673, "ate": 23.789} (ajuste pelo volume e pelos formantes)
+
+  "anos:" | "uma": voz grave por 80 ms, de 39.30 a 39.38 s (tom 0.67 do normal)
+    [38.94] nnnnnnnnn...............................n666666778899999nn.n999999 [39.50]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 38.940, "ate": 39.498} (ajuste pelo volume e pelos formantes)
+=== 20-23-55-epilogo-de-recompensas
+189 palavras; tom normal da voz: 159 Hz; vãos com voz grave: 3
+
+  "ZERO:" | "“Uuuh...": voz grave por 90 ms, de 5.05 a 5.14 s (tom 0.69 do normal)
+    [4.89] 99nnnnnnn.....nnnnn88777766665nnnnnn................................nnn7788 [5.54]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 4.888, "ate": 5.538} (ajuste pelo volume e pelos formantes)
+
+  "A" | "diretora:": voz grave por 50 ms, de 23.34 a 23.39 s (tom 0.72 do normal)
+    [23.32] n6667777777777777788 [23.42]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 23.324, "ate": 23.417} (ajuste pelo volume e pelos formantes)
+
+  "A" | "Duda": voz grave por 50 ms, de 43.24 a 43.29 s (tom 0.66 do normal)
+    [43.22] nnn66666666666678889 [43.32]
+    se for mesmo um som fora do texto: {"gravacao": 1, "de": 43.224, "ate": 43.317} (ajuste pelo volume e pelos formantes)
