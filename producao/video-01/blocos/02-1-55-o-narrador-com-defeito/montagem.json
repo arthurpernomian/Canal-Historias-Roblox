@@ -995,6 +995,25 @@
        "quando": 0.25
       }
      ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "objeto-grilo",
+     "x": 0.8,
+     "base": 0.98,
+     "altura": 0.45,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.4
+      }
+     ]
     }
    ]
   },
@@ -1098,7 +1117,7 @@
       {
        "tipo": "peca",
        "peca": "duda-corrigindo",
-       "x": 0.5,
+       "x": 0.35,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -1115,6 +1134,29 @@
         {
          "tipo": "pulo",
          "quando": "corrigir"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-caneta-vermelha",
+       "x": 0.7,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "entra": {
+        "de": "direita",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "vermelha"
         }
        ]
       }

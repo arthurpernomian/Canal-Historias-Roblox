@@ -1056,19 +1056,19 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "expressao-confiante",
+     "peca": "pose-14-joinha",
      "x": 0.52,
-     "base": 1.1,
-     "altura": 0.88,
-     "sombra": false,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
      "fala": true,
      "entra": {
-      "de": "baixo",
+      "de": "direita",
       "duracao": 0.35
      },
      "acoes": [

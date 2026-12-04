@@ -195,25 +195,21 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "aluno-perguntando",
-     "x": 0.25,
-     "base": 0.96,
-     "altura": 0.68,
+     "peca": "professora-lousa",
+     "x": 0.45,
+     "base": 0.9,
+     "altura": 0.42,
      "sombra": true,
      "respira": true,
      "balanca": {
       "graus": 1.5,
       "periodo": 2.2
-     },
-     "entra": {
-      "de": "esquerda",
-      "duracao": 0.35
      }
     },
     {
      "tipo": "peca",
-     "peca": "aluna-rindo",
-     "x": 0.75,
+     "peca": "aluno-perguntando",
+     "x": 0.2,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -226,6 +222,25 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "aluna-rindo",
+     "x": 0.8,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.8000000000000003
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.21000000000000002
       }
      ]
     }
@@ -362,7 +377,7 @@
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
    "centro": [
-    0.3,
+    0.45,
     0.55
    ],
    "zoom": [
@@ -373,7 +388,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-apontando",
-     "x": 0.45,
+     "x": 0.3,
      "base": 1.22,
      "altura": 1.0,
      "sombra": true,
@@ -388,6 +403,23 @@
        "quando": 0.05
       }
      ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "objeto-desenho-cachorro",
+     "x": 0.62,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
     }
    ],
    "divide": {
@@ -395,7 +427,7 @@
     "depois": {
      "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
      "centro": [
-      0.45,
+      0.45999999999999996,
       0.5
      ],
      "zoom": [
@@ -406,7 +438,7 @@
       {
        "tipo": "peca",
        "peca": "aluno-apontando",
-       "x": 0.45,
+       "x": 0.3,
        "base": 1.22,
        "altura": 1.0,
        "sombra": true,
@@ -419,6 +451,25 @@
         {
          "tipo": "pulo",
          "quando": "cachorro"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-desenho-cachorro",
+       "x": 0.62,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "inteligente"
         }
        ]
       }
@@ -656,8 +707,8 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "duda-andando",
-     "x": 0.72,
+     "peca": "professora-corrigindo",
+     "x": 0.25,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -665,15 +716,29 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.2
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-andando",
+     "x": 0.74,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
      },
+     "espelhar": true,
      "acoes": [
       {
        "tipo": "pulinho",
-       "quando": 0.05
+       "quando": 0.13
       },
       {
        "tipo": "anda",
-       "ate": 0.4,
+       "ate": 0.55,
        "quando": "direto",
        "duracao": 1.2
       }
@@ -685,26 +750,45 @@
     "depois": {
      "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
      "centro": [
-      0.35,
-      0.4
+      0.4,
+      0.45
      ],
      "zoom": [
-      1.35,
-      1.4040000000000001
+      1.3,
+      1.352
      ],
      "camadas": [
       {
        "tipo": "peca",
+       "peca": "professora-corrigindo",
+       "x": 0.25,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
        "peca": "duda-seria",
-       "x": 0.5,
+       "x": 0.62,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
        "respira": true,
        "balanca": {
         "graus": 1.0,
-        "periodo": 2.2
-       }
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "gabarito"
+        }
+       ]
       }
      ]
     }
@@ -723,14 +807,14 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "objeto-prova",
-     "x": 0.5,
-     "base": 1.1,
-     "altura": 0.88,
-     "sombra": false,
+     "peca": "professora-provas-rindo",
+     "x": 0.38,
+     "base": 1.22,
+     "altura": 1.0,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
      "acoes": [
@@ -1053,6 +1137,29 @@
         {
          "tipo": "pulinho",
          "quando": "ponto"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-caneta-vermelha",
+       "x": 0.72,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "entra": {
+        "de": "direita",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "tira"
         }
        ]
       }
