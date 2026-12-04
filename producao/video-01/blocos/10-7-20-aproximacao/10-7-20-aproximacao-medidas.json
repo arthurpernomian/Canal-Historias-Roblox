@@ -1,0 +1,13 @@
+{
+  "video": "10-7-20-aproximacao.mp4",
+  "duracao_s": 106.62,
+  "cortes": 42,
+  "cortes_por_minuto": 23.6,
+  "plano_mediano_s": 2.4,
+  "plano_mais_curto_s": 1.1,
+  "plano_mais_longo_s": 5.9,
+  "palavras_por_minuto": 146,
+  "ritmo_da_voz": 1.0,
+  "musica_abaixo_da_voz_db": 17.3,
+  "lufs": -14.0
+}
