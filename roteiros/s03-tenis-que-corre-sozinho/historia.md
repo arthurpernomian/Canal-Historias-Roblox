@@ -4,6 +4,15 @@ Situação em 04/12/2026: **proposta, esperando a aprovação do usuário** (a
 ideia, a base e a narração, em `roteiro.md`). Os prompts das imagens vêm
 depois da aprovação, todos novos e em pé, como os do S01.
 
+
+**Atualizado em 04/12/2026:** o usuário pediu Shorts de 2 a 3 min. A base
+aprovada continua; a narração cresceu para 2:10 e volta para aprovação
+(`roteiro.md`). Entram as 3 regras do avô (não mande correr, não molhe a sola,
+peça por favor), o prazo de 8 minutos, a gincana com um rival, **o Diego do
+sexto ano** (alto, convencido, faixa na testa), o shopping, o mar e o
+surfista, e o segredo do avô: um jornal antigo mostra que ele também corria
+com o tênis [proposta].
+
 ## Para aprovar
 
 - **Título:** "Meu TÊNIS novo CORRE SOZINHO 👟".

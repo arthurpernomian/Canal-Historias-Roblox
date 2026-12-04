@@ -47,10 +47,16 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    fim, duto, "ATRÁS"); o próximo passo é a narração, para aprovar.
    **Shorts:** o trailer 01 (recorte da imagem deitada) foi reprovado:
    "a imagem ficou distorcida". Regras novas: cada Short tem as próprias
-   imagens, em pé, e um formato próprio, medido em Shorts de referência
-   (o usuário vai pôr alguns no Drive; medir com os scripts de sempre e
-   escrever `cerebro/modelo/alvos-short.json` e a receita dos Shorts). Os 3
-   Shorts de história estão em `roteiros/s01-*`, `s02-*` e `s03-*`. A
+   imagens, em pé, e um formato próprio. Os Shorts de referência (63 do
+   Custki, no Drive) foram medidos: 3 Cs (#53, #62, #23; formato aprovado),
+   as medidas dos 63 e o modelo de Short proposto estão em
+   `analises/03-custki-shorts/` (o LEIAME tem a tabela de alvos). Se o
+   usuário aprovar, os alvos vão para `cerebro/modelo/alvos-short.json` e
+   para a receita dos Shorts. Os Shorts agora têm de 2 a 3 min [usuário];
+   os 3 estão em `roteiros/s01-*` (2:53), `s02-*` (2:24) e `s03-*` (2:10),
+   com as narrações novas esperando aprovação; depois, os prompts das peças
+   novas. A diretora do S01 ficou elegante, mais alta e com proporções de
+   adulta (os prompts 8, 9, 10 e 24 já foram trocados). A
    montagem ainda não aceita imagens em pé (a tela de trabalho é 16:9):
    isso precisa entrar no `montar_teste.py` antes de montar. A 21 está reservada: o usuário quer outra história
    antes (propor uma, pela skill `cerebro-do-canal`; a próxima preferida do
@@ -362,8 +368,8 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-1. **Os Shorts de referência no Drive** (o usuário vai pôr).
-2. **Os Shorts S01 a S03**: as bases e as narrações.
+1. **O modelo de Short** (`analises/03-custki-shorts/LEIAME.md`): aprovar os alvos.
+2. **Os Shorts S01 a S03**: as narrações de 2 a 3 min.
 3. **Qual história vem antes da 21** (proposta minha: a 22).
 
 ## 7. O que mudou no fim da sessão
@@ -391,3 +397,6 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
   normal 01 foi registrada.
 - 04/12/2026: o trailer em pé foi reprovado; regras novas dos Shorts
   (imagens próprias em pé, formato próprio); 3 Shorts de história.
+- 04/12/2026: desconstrução dos Shorts do Custki (3 Cs, medidas dos 63,
+  modelo proposto); `medir_movimento.py --vertical`; Shorts de 2 a 3 min e
+  as narrações novas do S01, S02 e S03; a diretora elegante.

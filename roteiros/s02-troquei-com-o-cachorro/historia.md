@@ -4,6 +4,15 @@ Situação em 04/12/2026: **proposta, esperando a aprovação do usuário** (a
 ideia, a base e a narração, em `roteiro.md`). Os prompts das imagens vêm
 depois da aprovação, todos novos e em pé, como os do S01.
 
+
+**Atualizado em 04/12/2026:** o usuário pediu Shorts de 2 a 3 min. A base
+aprovada continua; a narração cresceu para 2:24 e volta para aprovação
+(`roteiro.md`). Entram a nota mínima (menos de seis = um mês sem videogame),
+o relógio da cozinha com 30 min para a prova, a corrida do Kromo-cachorro até
+a escola e um personagem novo, só deste Short: **o seu Tonhão**, o zelador
+grandão de macacão e vassoura, que persegue o cachorro e depois o leva para
+casa coçando a barriga dele [proposta].
+
 ## Para aprovar
 
 - **Título:** "Troquei de CORPO com o meu CACHORRO no dia da PROVA 🐶".
