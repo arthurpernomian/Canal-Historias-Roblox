@@ -915,7 +915,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-surpreso",
-     "x": 0.72,
+     "x": 0.713,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -948,7 +948,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-olhos-arregalados",
-     "x": 0.15,
+     "x": 0.323,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1054,9 +1054,9 @@
     {
      "tipo": "peca",
      "peca": "vitorio-simpatico",
-     "x": 0.78,
-     "base": 0.98,
-     "altura": 0.45,
+     "x": 0.657,
+     "base": 1.03,
+     "altura": 0.66,
      "sombra": false,
      "respira": true,
      "balanca": {
@@ -1081,7 +1081,7 @@
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-padaria.png",
    "centro": [
     0.6,
-    0.6
+    0.577
    ],
    "zoom": [
     1.4,
@@ -1092,7 +1092,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-mochila-envelope",
-     "x": 0.3,
+     "x": 0.343,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,

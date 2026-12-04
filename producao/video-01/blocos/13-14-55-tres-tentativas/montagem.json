@@ -300,7 +300,7 @@
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
    "centro": [
     0.4,
-    0.6
+    0.527
    ],
    "zoom": [
     1.4,
@@ -346,7 +346,7 @@
     {
      "tipo": "peca",
      "peca": "pose-zumbi-andando",
-     "x": 0.25,
+     "x": 0.287,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -372,7 +372,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-andando",
-     "x": 0.12,
+     "x": 0.287,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -388,7 +388,7 @@
       },
       {
        "tipo": "anda",
-       "ate": 0.18,
+       "ate": 0.287,
        "quando": "invasão",
        "duracao": 3.0
       }
@@ -586,7 +586,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-andando",
-     "x": 0.08,
+     "x": 0.14,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -743,7 +743,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-explicando",
-     "x": 0.75,
+     "x": 0.74,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -969,7 +969,7 @@
       },
       {
        "tipo": "anda",
-       "ate": 0.9,
+       "ate": 0.86,
        "quando": "perseguição",
        "duracao": 3.0
       }
@@ -1058,7 +1058,7 @@
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
    "centro": [
     0.4,
-    0.6
+    0.565
    ],
    "zoom": [
     1.45,
@@ -1085,7 +1085,7 @@
       },
       {
        "tipo": "anda",
-       "ate": 0.7,
+       "ate": 0.648,
        "quando": "achando",
        "duracao": 3.0
       }
@@ -1252,7 +1252,7 @@
     {
      "tipo": "peca",
      "peca": "diretora-seria",
-     "x": 0.78,
+     "x": 0.713,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -1817,7 +1817,7 @@
     {
      "tipo": "peca",
      "peca": "duda-feliz",
-     "x": 0.85,
+     "x": 0.677,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,

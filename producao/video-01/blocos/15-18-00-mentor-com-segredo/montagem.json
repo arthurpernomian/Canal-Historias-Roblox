@@ -302,7 +302,7 @@
     {
      "tipo": "peca",
      "peca": "pose-zumbi-sentado",
-     "x": 0.72,
+     "x": 0.677,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -335,7 +335,7 @@
     {
      "tipo": "peca",
      "peca": "pose-zumbi-sentado",
-     "x": 0.15,
+     "x": 0.223,
      "base": 1.22,
      "altura": 1.0,
      "sombra": true,
@@ -896,7 +896,7 @@
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
    "centro": [
     0.5,
-    0.55
+    0.515
    ],
    "zoom": [
     1.45,
@@ -1115,7 +1115,7 @@
     {
      "tipo": "peca",
      "peca": "rimaldo-serio",
-     "x": 0.85,
+     "x": 0.8,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,

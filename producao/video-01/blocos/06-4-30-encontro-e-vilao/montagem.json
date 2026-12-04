@@ -297,7 +297,7 @@
       {
        "tipo": "peca",
        "peca": "duda-corrigindo",
-       "x": 0.55,
+       "x": 0.783,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -329,7 +329,7 @@
     {
      "tipo": "peca",
      "peca": "duda-corrigindo",
-     "x": 0.4,
+     "x": 0.676,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -366,7 +366,7 @@
       {
        "tipo": "peca",
        "peca": "kaua-confuso",
-       "x": 0.5,
+       "x": 0.6,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -390,7 +390,7 @@
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
    "centro": [
     0.4,
-    0.6
+    0.5
    ],
    "zoom": [
     1.4,
@@ -400,7 +400,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-surpreso",
-     "x": 0.38,
+     "x": 0.314,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -420,7 +420,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-confuso",
-     "x": 0.8,
+     "x": 0.614,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -453,7 +453,7 @@
       {
        "tipo": "peca",
        "peca": "duda-corrigindo",
-       "x": 0.82,
+       "x": 0.791,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -548,7 +548,7 @@
     {
      "tipo": "peca",
      "peca": "vitorio-sorrindo",
-     "x": 0.5,
+     "x": 0.6,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -596,7 +596,7 @@
     {
      "tipo": "peca",
      "peca": "vitorio-apontando",
-     "x": 0.3,
+     "x": 0.333,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -619,7 +619,7 @@
     {
      "tipo": "peca",
      "peca": "duda-seria",
-     "x": 0.75,
+     "x": 0.708,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -652,7 +652,7 @@
       {
        "tipo": "peca",
        "peca": "duda-seria",
-       "x": 0.5,
+       "x": 0.7,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -687,7 +687,7 @@
     {
      "tipo": "peca",
      "peca": "vitorio-bravo",
-     "x": 0.5,
+     "x": 0.55,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -758,7 +758,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-feliz",
-     "x": 0.5,
+     "x": 0.3,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -797,7 +797,7 @@
     {
      "tipo": "peca",
      "peca": "vitorio-discursando",
-     "x": 0.5,
+     "x": 0.13,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -830,7 +830,7 @@
       {
        "tipo": "peca",
        "peca": "vitorio-nervoso",
-       "x": 0.5,
+       "x": 0.1,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -865,7 +865,7 @@
     {
      "tipo": "peca",
      "peca": "vitorio-apontando",
-     "x": 0.3,
+     "x": 0.326,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -884,7 +884,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-assustado",
-     "x": 0.75,
+     "x": 0.717,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -921,7 +921,7 @@
     {
      "tipo": "peca",
      "peca": "vitorio-desconfiado",
-     "x": 0.5,
+     "x": 0.4,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -954,7 +954,7 @@
       {
        "tipo": "peca",
        "peca": "vitorio-desconfiado",
-       "x": 0.82,
+       "x": 0.791,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -992,7 +992,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-confiante",
-     "x": 0.4,
+     "x": 0.423,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1016,7 +1016,7 @@
     {
      "tipo": "peca",
      "peca": "vitorio-bravo",
-     "x": 0.92,
+     "x": 0.785,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1149,7 +1149,7 @@
       {
        "tipo": "peca",
        "peca": "kaua-rindo",
-       "x": 0.5,
+       "x": 0.3,
        "base": 1.32,
        "altura": 1.15,
        "sombra": false,

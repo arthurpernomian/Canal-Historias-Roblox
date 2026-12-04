@@ -226,7 +226,7 @@
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
    "centro": [
     0.5,
-    0.7
+    0.565
    ],
    "zoom": [
     1.45,
@@ -314,7 +314,7 @@
     {
      "tipo": "peca",
      "peca": "duda-seria",
-     "x": 0.25,
+     "x": 0.33,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -426,7 +426,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-rindo",
-     "x": 0.88,
+     "x": 0.822,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -463,7 +463,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-zumbi-andando",
-     "x": 0.1,
+     "x": 0.115,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -714,7 +714,7 @@
      "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
      "centro": [
       0.5,
-      0.7
+      0.577
      ],
      "zoom": [
       1.4,
@@ -831,7 +831,7 @@
       {
        "tipo": "peca",
        "peca": "aluna-rindo",
-       "x": 0.2,
+       "x": 0.215,
        "base": 0.9,
        "altura": 0.42,
        "sombra": true,
@@ -871,7 +871,7 @@
       {
        "tipo": "peca",
        "peca": "aluna-gritando",
-       "x": 0.8,
+       "x": 0.785,
        "base": 0.9,
        "altura": 0.42,
        "sombra": true,
@@ -1156,7 +1156,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-brocolis",
-     "x": 0.78,
+     "x": 0.764,
      "base": 0.98,
      "altura": 0.45,
      "sombra": false,

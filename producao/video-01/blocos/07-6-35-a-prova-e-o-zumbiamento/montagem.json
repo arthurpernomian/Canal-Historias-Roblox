@@ -200,7 +200,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-perguntando",
-     "x": 0.3,
+     "x": 0.318,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -217,7 +217,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-rindo",
-     "x": 0.72,
+     "x": 0.7,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -254,7 +254,7 @@
       {
        "tipo": "peca",
        "peca": "expressao-pensativo",
-       "x": 0.5,
+       "x": 0.4,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -427,7 +427,7 @@
       {
        "tipo": "peca",
        "peca": "aluna-gritando",
-       "x": 0.4,
+       "x": 0.426,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -443,7 +443,7 @@
        "acoes": [
         {
          "tipo": "anda",
-         "ate": 0.65,
+         "ate": 0.611,
          "quando": "mural",
          "duracao": 1.0
         }
@@ -452,7 +452,7 @@
       {
        "tipo": "peca",
        "peca": "aluno-perguntando",
-       "x": 0.82,
+       "x": 0.737,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -486,7 +486,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-apontando",
-     "x": 0.35,
+     "x": 0.156,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -509,7 +509,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-gritando",
-     "x": 0.75,
+     "x": 0.406,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -690,7 +690,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-envergonhado",
-     "x": 0.35,
+     "x": 0.33,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -710,7 +710,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-feliz",
-     "x": 0.72,
+     "x": 0.626,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -747,7 +747,7 @@
     {
      "tipo": "peca",
      "peca": "diretora-andando",
-     "x": 0.3,
+     "x": 0.318,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -824,7 +824,7 @@
     {
      "tipo": "peca",
      "peca": "diretora-seria",
-     "x": 0.1,
+     "x": 0.265,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -844,7 +844,7 @@
     {
      "tipo": "peca",
      "peca": "duda-bracos-cruzados",
-     "x": 0.62,
+     "x": 0.642,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -877,7 +877,7 @@
       {
        "tipo": "peca",
        "peca": "duda-seria",
-       "x": 0.5,
+       "x": 0.6,
        "base": 1.32,
        "altura": 1.15,
        "sombra": false,
@@ -989,7 +989,7 @@
       {
        "tipo": "peca",
        "peca": "expressao-zumbi-envergonhado",
-       "x": 0.35,
+       "x": 0.493,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -1009,7 +1009,7 @@
       {
        "tipo": "peca",
        "peca": "aluna-zumbi",
-       "x": 0.75,
+       "x": 0.779,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -1048,7 +1048,7 @@
     {
      "tipo": "peca",
      "peca": "diretora-seria",
-     "x": 0.4,
+     "x": 0.223,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1085,7 +1085,7 @@
       {
        "tipo": "peca",
        "peca": "diretora-acusando",
-       "x": 0.3,
+       "x": 0.31,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -1105,7 +1105,7 @@
       {
        "tipo": "peca",
        "peca": "pose-zumbi-andando",
-       "x": 0.75,
+       "x": 0.738,
        "base": 0.9,
        "altura": 0.42,
        "sombra": true,
@@ -1144,7 +1144,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-assustado",
-     "x": 0.5,
+     "x": 0.4,
      "base": 1.32,
      "altura": 1.15,
      "sombra": false,

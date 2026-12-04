@@ -239,7 +239,7 @@
     {
      "tipo": "peca",
      "peca": "pose-zumbi-andando",
-     "x": 0.35,
+     "x": 0.48,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -256,7 +256,7 @@
       },
       {
        "tipo": "anda",
-       "ate": 0.5,
+       "ate": 0.6,
        "quando": "três",
        "duracao": 3.0
       }
@@ -314,7 +314,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-andando",
-     "x": 0.3,
+     "x": 0.318,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -334,7 +334,7 @@
     {
      "tipo": "peca",
      "peca": "pose-zumbi-andando",
-     "x": 0.62,
+     "x": 0.609,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -368,7 +368,7 @@
       {
        "tipo": "peca",
        "peca": "kaua-explicando",
-       "x": 0.5,
+       "x": 0.4,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -406,7 +406,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-serio",
-     "x": 0.5,
+     "x": 0.3,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -443,7 +443,7 @@
     {
      "tipo": "peca",
      "peca": "kaua-dormindo",
-     "x": 0.4,
+     "x": 0.517,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -469,7 +469,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-brocolis",
-     "x": 0.78,
+     "x": 0.833,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -582,7 +582,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-bobo",
-     "x": 0.5,
+     "x": 0.55,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -616,7 +616,7 @@
       {
        "tipo": "peca",
        "peca": "aluno-perguntando",
-       "x": 0.3,
+       "x": 0.333,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -635,7 +635,7 @@
       {
        "tipo": "peca",
        "peca": "aluna-rindo",
-       "x": 0.7,
+       "x": 0.667,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -673,7 +673,7 @@
     {
      "tipo": "peca",
      "peca": "pose-zumbi-sentado",
-     "x": 0.42,
+     "x": 0.427,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -691,7 +691,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-brocolis",
-     "x": 0.65,
+     "x": 0.636,
      "base": 0.98,
      "altura": 0.45,
      "sombra": false,
@@ -767,7 +767,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-brocolis",
-     "x": 0.3,
+     "x": 0.146,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -790,7 +790,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-feliz",
-     "x": 0.7,
+     "x": 0.454,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -860,7 +860,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.3,
+     "x": 0.02,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -877,7 +877,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-zumbi-andando",
-     "x": 0.55,
+     "x": 0.187,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -896,7 +896,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.8,
+     "x": 0.372,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -959,7 +959,7 @@
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
    "centro": [
     0.13,
-    0.55
+    0.5
    ],
    "zoom": [
     1.6,
@@ -969,7 +969,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.5,
+     "x": 0.13,
      "base": 1.22,
      "altura": 1.0,
      "sombra": true,
@@ -1005,7 +1005,7 @@
     {
      "tipo": "peca",
      "peca": "vitorio-discursando",
-     "x": 0.5,
+     "x": 0.13,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -1042,7 +1042,7 @@
       {
        "tipo": "peca",
        "peca": "vitorio-ganancioso",
-       "x": 0.5,
+       "x": 0.1,
        "base": 1.32,
        "altura": 1.15,
        "sombra": false,
@@ -1070,17 +1070,17 @@
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
    "centro": [
     0.2,
-    0.6
+    0.5
    ],
    "zoom": [
-    1.6,
-    1.6640000000000001
+    1.5,
+    1.56
    ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "aluna-zumbi-brocolis",
-     "x": 0.5,
+     "x": 0.2,
      "base": 1.22,
      "altura": 1.0,
      "sombra": true,
@@ -1116,7 +1116,7 @@
     {
      "tipo": "peca",
      "peca": "vitorio-rindo",
-     "x": 0.42,
+     "x": 0.075,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1139,7 +1139,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-zumbi-brocolis",
-     "x": 0.85,
+     "x": 0.371,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -1171,7 +1171,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-triste",
-     "x": 0.6,
+     "x": 0.591,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -1203,7 +1203,7 @@
       {
        "tipo": "peca",
        "peca": "expressao-zumbi-triste",
-       "x": 0.6,
+       "x": 0.371,
        "base": 1.32,
        "altura": 1.15,
        "sombra": false,
@@ -1242,7 +1242,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-surpreso",
-     "x": 0.8,
+     "x": 0.35,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1315,7 +1315,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-triste",
-     "x": 0.6,
+     "x": 0.227,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1352,7 +1352,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.3,
+     "x": 0.583,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -1362,13 +1362,13 @@
       "periodo": 2.2
      },
      "entra": {
-      "de": "esquerda",
+      "de": "direita",
       "duracao": 0.35
      },
      "acoes": [
       {
        "tipo": "anda",
-       "ate": 0.6,
+       "ate": 0.833,
        "quando": "reforço",
        "duracao": 2.0
       }
@@ -1377,7 +1377,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-zumbi-andando",
-     "x": 0.75,
+     "x": 0.958,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -1409,7 +1409,7 @@
     {
      "tipo": "peca",
      "peca": "duda-andando",
-     "x": 0.6,
+     "x": 0.691,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -1425,7 +1425,7 @@
      "acoes": [
       {
        "tipo": "anda",
-       "ate": 0.4,
+       "ate": 0.509,
        "quando": "aula",
        "duracao": 1.0
       }
@@ -1448,7 +1448,7 @@
       {
        "tipo": "peca",
        "peca": "aluna-zumbi-seria",
-       "x": 0.3,
+       "x": 0.546,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -1467,7 +1467,7 @@
       {
        "tipo": "peca",
        "peca": "aluno-zumbi-andando",
-       "x": 0.55,
+       "x": 0.738,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -1486,7 +1486,7 @@
       {
        "tipo": "peca",
        "peca": "kaua-serio",
-       "x": 0.8,
+       "x": 0.931,
        "base": 1.03,
        "altura": 0.66,
        "sombra": false,
@@ -1520,7 +1520,7 @@
     {
      "tipo": "peca",
      "peca": "duda-seria",
-     "x": 0.5,
+     "x": 0.8,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -1563,7 +1563,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.5,
+     "x": 0.7,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -1600,7 +1600,7 @@
     {
      "tipo": "peca",
      "peca": "duda-corrigindo",
-     "x": 0.35,
+     "x": 0.58,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -1623,7 +1623,7 @@
     {
      "tipo": "peca",
      "peca": "aluna-zumbi-seria",
-     "x": 0.8,
+     "x": 0.94,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -1655,7 +1655,7 @@
     {
      "tipo": "peca",
      "peca": "pose-zumbi-andando",
-     "x": 0.25,
+     "x": 0.273,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -1672,7 +1672,7 @@
      "acoes": [
       {
        "tipo": "anda",
-       "ate": 0.45,
+       "ate": 0.455,
        "quando": "entrei",
        "duracao": 1.0
       }
@@ -1702,7 +1702,7 @@
       {
        "tipo": "peca",
        "peca": "pose-zumbi-sentado",
-       "x": 0.35,
+       "x": 0.439,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -1716,7 +1716,7 @@
       {
        "tipo": "peca",
        "peca": "duda-brava",
-       "x": 0.72,
+       "x": 0.713,
        "base": 1.03,
        "altura": 0.66,
        "sombra": false,
@@ -1754,7 +1754,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-surpreso",
-     "x": 0.5,
+     "x": 0.6,
      "base": 1.32,
      "altura": 1.15,
      "sombra": false,
@@ -1791,7 +1791,7 @@
     {
      "tipo": "peca",
      "peca": "duda-brava",
-     "x": 0.5,
+     "x": 0.7,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -2010,8 +2010,8 @@
       0.5
      ],
      "zoom": [
-      1.6,
-      1.6640000000000001
+      1.5,
+      1.56
      ],
      "camadas": [
       {
