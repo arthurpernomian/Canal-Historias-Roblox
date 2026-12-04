@@ -187,10 +187,10 @@
  },
  "planos": [
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-palco.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05-faixa.png",
    "centro": [
     0.5,
-    0.45
+    0.5
    ],
    "zoom": [
     1.05,
@@ -833,18 +833,18 @@
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
    "centro": [
-    0.75,
-    0.4
+    0.65,
+    0.45
    ],
    "zoom": [
-    1.45,
-    1.508
+    1.4,
+    1.456
    ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "pose-zumbi-apontando",
-     "x": 0.35,
+     "x": 0.4,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -870,30 +870,37 @@
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
    "centro": [
-    0.8,
-    0.35
+    0.7,
+    0.4
    ],
    "zoom": [
-    1.3,
-    1.352
+    1.15,
+    1.196
    ],
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "objeto-envelope",
-     "x": 0.6,
-     "base": 0.98,
-     "altura": 0.45,
-     "sombra": false,
+     "peca": "pose-zumbi-apontando",
+     "x": 0.35,
+     "base": 0.9,
+     "altura": 0.42,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
-     "entra": {
-      "de": "pulo",
-      "duracao": 0.35
-     }
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "envelope"
+      }
+     ]
     }
    ]
   },
@@ -911,9 +918,9 @@
     {
      "tipo": "peca",
      "peca": "objeto-envelope",
-     "x": 0.25,
-     "base": 1.1,
-     "altura": 0.88,
+     "x": 0.15,
+     "base": 0.98,
+     "altura": 0.45,
      "sombra": false,
      "respira": true,
      "balanca": {
@@ -927,7 +934,7 @@
      "acoes": [
       {
        "tipo": "anda",
-       "ate": 0.5,
+       "ate": 0.3,
        "quando": "mesmo",
        "duracao": 0.6
       }
@@ -1056,9 +1063,9 @@
     {
      "tipo": "peca",
      "peca": "objeto-prova",
-     "x": 0.8,
-     "base": 1.03,
-     "altura": 0.66,
+     "x": 0.74,
+     "base": 0.98,
+     "altura": 0.45,
      "sombra": false,
      "respira": true,
      "balanca": {
@@ -1328,9 +1335,9 @@
     {
      "tipo": "peca",
      "peca": "objeto-prova",
-     "x": 0.8,
-     "base": 1.03,
-     "altura": 0.66,
+     "x": 0.76,
+     "base": 0.98,
+     "altura": 0.45,
      "sombra": false,
      "respira": true,
      "balanca": {

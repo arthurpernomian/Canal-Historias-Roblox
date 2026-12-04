@@ -187,136 +187,1200 @@
  },
  "planos": [
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+   "camadas": [],
+   "divide": {
+    "em": "naquela",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+     "centro": [
+      0.6,
+      0.3
+     ],
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "camadas": []
+    }
+   }
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
    "camadas": []
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+   "centro": [
+    0.6,
+    0.5
+   ],
+   "zoom": [
+    1.3,
+    1.352
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "vitorio-sorrindo",
+     "x": 0.75,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "sorria"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "centro": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-bobo",
+     "x": 0.35,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "piada"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-nervosa",
+     "x": 0.72,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-08.png",
    "camadas": []
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-07.png",
    "camadas": []
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.4,
+    1.456
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-triste",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "sai",
+       "para": "baixo",
+       "quando": "salvar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+   "centro": [
+    0.35,
+    0.5
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
    "camadas": []
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "centro": [
+    0.5,
+    0.6
+   ],
+   "zoom": [
+    1.2,
+    1.248
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-assustado",
+     "x": 0.3,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "tremendo"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-nervosa",
+     "x": 0.7,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "centro": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.5,
+    1.56
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-envergonhado",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "treme",
+       "quando": "frio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+   "centro": [
+    0.6,
+    0.4
+   ],
+   "zoom": [
+    1.35,
+    1.4040000000000001
+   ],
    "camadas": []
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "tremor": 0.5,
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-bravo",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "fui eu"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.5,
+    1.56
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-triste",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "fornecedor"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+   "centro": [
+    0.3,
+    0.6
+   ],
+   "zoom": [
+    1.3,
+    1.352
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "diretora-chocada",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "susto",
+       "quando": "parou"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "camadas": [],
+   "divide": {
+    "em": "a cabeça",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+     "centro": [
+      0.5,
+      0.6
+     ],
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "camadas": []
+    }
+   }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-08.png",
+   "centro": [
+    0.75,
+    0.6
+   ],
+   "zoom": [
+    1.4,
+    1.456
+   ],
+   "camadas": [],
+   "divide": {
+    "em": "deixou",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "duda-surpresa",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "baixo",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "canetas"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+   "centro": [
+    0.65,
+    0.5
+   ],
+   "zoom": [
+    1.2,
+    1.248
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "vitorio-rindo",
+     "x": 0.7,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "riu"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "centro": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-zumbi-apontando",
+     "x": 0.35,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "gabarito"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-06.png",
+   "centro": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.45,
+    1.508
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-bravo",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "treme",
+       "quando": "colocou"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-03.png",
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "vitorio-discursando",
+     "x": 0.72,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "terno"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-02.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "aluna-rindo",
+     "x": 0.2,
+     "base": 0.9,
+     "altura": 0.42,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "ninguém"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-triste",
+     "x": 0.55,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      },
+      {
+       "tipo": "sai",
+       "para": "baixo",
+       "quando": "nem pensou"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-hoje.png",
+   "centro": [
+    0.4,
+    0.6
+   ],
+   "zoom": [
+    1.2,
+    1.248
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "diretora-seria",
+     "x": 0.45,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "suspenso"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-hoje.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.5,
+    1.56
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "diretora-acusando",
+     "x": 0.4,
+     "base": 1.22,
+     "altura": 1.0,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "pulo",
+       "quando": "recuperação"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-05.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-zumbi-andando",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "sai",
+       "para": "esquerda",
+       "quando": "sem festa"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-zumbi-andando",
+     "x": 0.42,
+     "base": 0.9,
+     "altura": 0.42,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-andando",
+     "x": 0.85,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "ate": 0.62,
+       "quando": "alcançou",
+       "duracao": 1.0
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "centro": [
+    0.55,
+    0.5
+   ],
+   "zoom": [
+    1.25,
+    1.3
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-triste",
+     "x": 0.25,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-brava",
+     "x": 0.62,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      },
+      {
+       "tipo": "pulinho",
+       "quando": "nada"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "centro": [
+    0.4,
+    0.5
+   ],
+   "zoom": [
+    1.5,
+    1.56
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-surpreso",
+     "x": 0.45,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "susto",
+       "quando": "primeiro"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "centro": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.2,
+    1.248
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-surpreso",
+     "x": 0.15,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true
+    },
+    {
+     "tipo": "peca",
+     "peca": "duda-triste",
+     "x": 0.65,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "escrever",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "centro": [
+      0.6,
+      0.45
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "duda-triste",
+       "x": 0.55,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "prova"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "efeito": "lembranca",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "aluna-zumbi-seria",
+     "x": 0.6,
+     "base": 0.9,
+     "altura": 0.42,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "ate": 0.85,
+       "quando": "zumbi",
+       "duracao": 1.0
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png",
+   "centro": [
+    0.4,
+    0.6
+   ],
+   "zoom": [
+    1.3,
+    1.352
+   ],
+   "efeito": "lembranca",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-rindo",
+     "x": 0.4,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "pulo",
+       "quando": "dudumbi"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "aluna-rindo",
+     "x": 0.78,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "centro": [
+    0.6,
+    0.6
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "duda-triste",
+     "x": 0.6,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "vira",
+       "quando": "riu"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.45,
+    1.508
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "duda-brava",
+     "x": 0.5,
+     "base": 1.32,
+     "altura": 1.15,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      },
+      {
+       "tipo": "vira",
+       "quando": "nunca"
+      },
+      {
+       "tipo": "sai",
+       "para": "direita",
+       "quando": "piada"
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
-  },
-  {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
-  },
-  {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
-  },
-  {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
-  },
-  {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
-  },
-  {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
-  },
-  {
-   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png",
-   "camadas": []
+   "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-zumbi-triste",
+     "x": 0.45,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.05
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "esqueci",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao.png",
+     "centro": [
+      0.5,
+      0.55
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-chorando",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "doeu"
+        }
+       ]
+      }
+     ]
+    }
+   }
   }
  ],
  "final": 0.35

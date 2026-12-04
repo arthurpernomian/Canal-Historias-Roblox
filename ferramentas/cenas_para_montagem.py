@@ -171,6 +171,8 @@ def main():
                 dep = dict(cena, **d.get('depois', {}))
                 dep.pop('divide', None)
                 p2 = plano_da_cena(dep, linhas[n - 1]['narracao'], cena['fundo'], caminho(cfg['imagens']), saida, erros)
+                if pl.get('efeito') and not p2.get('efeito'):
+                    p2['efeito'] = None  # o "depois" sem lembrança: o efeito não continua no segundo corte
                 pl['divide'] = {'em': d['em'], 'depois': {k: v for k, v in p2.items() if k != 'tremor'}}
             planos.append(pl)
             anterior = cena['fundo']

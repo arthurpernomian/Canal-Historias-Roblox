@@ -218,7 +218,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-envelope",
-     "x": 0.8,
+     "x": 0.7,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,

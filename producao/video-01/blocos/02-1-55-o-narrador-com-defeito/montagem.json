@@ -288,8 +288,8 @@
     0.6
    ],
    "zoom": [
-    1.5,
-    1.56
+    1.35,
+    1.4040000000000001
    ],
    "camadas": [
     {
@@ -314,7 +314,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-confiante",
-     "x": 0.82,
+     "x": 0.75,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -575,7 +575,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-piscando",
-     "x": 0.85,
+     "x": 0.8,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,

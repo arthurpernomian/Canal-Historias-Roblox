@@ -271,18 +271,18 @@
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-pista.png",
    "centro": [
-    0.75,
-    0.35
+    0.65,
+    0.45
    ],
    "zoom": [
-    1.45,
-    1.508
+    1.3,
+    1.352
    ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.3,
+     "x": 0.5,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -292,13 +292,13 @@
       "periodo": 2.2
      },
      "entra": {
-      "de": "esquerda",
+      "de": "direita",
       "duracao": 0.35
      },
      "acoes": [
       {
        "tipo": "anda",
-       "ate": 0.42,
+       "ate": 0.6,
        "quando": "recorde",
        "duracao": 3.0
       }
@@ -397,7 +397,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-zumbi-andando",
-     "x": 0.2,
+     "x": 0.3,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -409,7 +409,7 @@
      "acoes": [
       {
        "tipo": "anda",
-       "ate": 0.42,
+       "ate": 0.5,
        "quando": "leva",
        "duracao": 2.5
       }
@@ -658,7 +658,22 @@
     1.196
    ],
    "tremor": 0.5,
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "meio",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-caindo.png",
+     "centro": [
+      0.4,
+      0.65
+     ],
+     "zoom": [
+      1.45,
+      1.508
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-cratera.png",
@@ -768,7 +783,7 @@
       {
        "tipo": "peca",
        "peca": "aluna-zumbi",
-       "x": 0.22,
+       "x": 0.45,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -891,7 +906,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-confiante",
-     "x": 0.3,
+     "x": 0.52,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -902,7 +917,7 @@
      },
      "fala": true,
      "entra": {
-      "de": "esquerda",
+      "de": "baixo",
       "duracao": 0.35
      },
      "acoes": [

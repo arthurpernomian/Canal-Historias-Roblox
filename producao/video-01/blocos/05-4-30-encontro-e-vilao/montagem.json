@@ -282,7 +282,7 @@
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
    "centro": [
-    0.7,
+    0.55,
     0.6
    ],
    "zoom": [
@@ -293,7 +293,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-apontando",
-     "x": 0.3,
+     "x": 0.35,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -533,18 +533,18 @@
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png",
    "centro": [
-    0.75,
-    0.4
+    0.6,
+    0.45
    ],
    "zoom": [
-    1.4,
-    1.456
+    1.3,
+    1.352
    ],
    "camadas": [
     {
      "tipo": "peca",
      "peca": "duda-seria",
-     "x": 0.15,
+     "x": 0.36,
      "base": 1.1,
      "altura": 0.88,
      "sombra": false,
@@ -557,7 +557,7 @@
     {
      "tipo": "peca",
      "peca": "aluno-apontando",
-     "x": 0.7,
+     "x": 0.75,
      "base": 0.9,
      "altura": 0.42,
      "sombra": true,
@@ -626,7 +626,7 @@
     {
      "tipo": "peca",
      "peca": "duda-andando",
-     "x": 0.8,
+     "x": 0.72,
      "base": 0.96,
      "altura": 0.68,
      "sombra": true,
@@ -642,7 +642,7 @@
       },
       {
        "tipo": "anda",
-       "ate": 0.45,
+       "ate": 0.4,
        "quando": "direto",
        "duracao": 1.2
       }

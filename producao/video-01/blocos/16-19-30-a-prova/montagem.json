@@ -310,12 +310,12 @@
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
    "centro": [
-    0.6,
+    0.5,
     0.5
    ],
    "zoom": [
-    1.5,
-    1.56
+    1.45,
+    1.508
    ],
    "camadas": [
     {
@@ -345,7 +345,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-caderno-plano",
-     "x": 0.78,
+     "x": 0.75,
      "base": 0.98,
      "altura": 0.45,
      "sombra": false,
@@ -588,8 +588,8 @@
      "tipo": "peca",
      "peca": "objeto-envelope",
      "x": 0.72,
-     "base": 1.03,
-     "altura": 0.66,
+     "base": 0.98,
+     "altura": 0.45,
      "sombra": false,
      "respira": true,
      "balanca": {
@@ -612,12 +612,12 @@
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-jantar.png",
    "centro": [
-    0.4,
+    0.5,
     0.5
    ],
    "zoom": [
-    1.5,
-    1.56
+    1.35,
+    1.4040000000000001
    ],
    "tremor": 0.5,
    "camadas": [
@@ -1050,7 +1050,7 @@
     {
      "tipo": "peca",
      "peca": "objeto-prova",
-     "x": 0.74,
+     "x": 0.8,
      "base": 0.98,
      "altura": 0.45,
      "sombra": false,

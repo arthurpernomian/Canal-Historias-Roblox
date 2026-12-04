@@ -1,0 +1,29 @@
+{"linha": 345, "fundo": "cenario-portao", "foco": [0.5, 0.6], "zoom": 1.0, "quem": [{"p": "pose-zumbi-sentado", "x": 0.45, "tam": "medio", "acao": [["pulinho", "sozinho"]]}]}
+{"linha": 346, "fundo": "cenario-portao", "foco": [0.45, 0.55], "zoom": 1.5, "quem": [{"p": "expressao-zumbi-triste", "x": 0.5, "tam": "perto", "troca": [["chora", "expressao-zumbi-chorando"]]}]}
+{"linha": 347, "fundo": "cenario-portao", "foco": [0.35, 0.55], "zoom": 1.1, "quem": [{"p": "rimaldo-andando", "x": 0.2, "tam": "medio", "entra": "esquerda", "acao": [["anda", 0.5, "sentou"]]}, {"p": "pose-zumbi-sentado", "x": 0.72, "tam": "medio"}]}
+{"linha": 348, "fundo": "cenario-portao", "foco": [0.5, 0.55], "zoom": 1.3, "quem": [{"p": "pose-zumbi-sentado", "x": 0.15, "tam": "perto", "entra": false}, {"p": "rimaldo-sabio", "x": 0.62, "tam": "medio", "acao": [["pulinho", "coração"]]}]}
+{"linha": 349, "fundo": "cenario-portao", "foco": [0.55, 0.5], "zoom": 1.5, "quem": [{"p": "expressao-zumbi-triste", "x": 0.5, "tam": "perto", "acao": [["vira", "entende"]]}]}
+{"linha": 350, "fundo": "cenario-portao", "foco": [0.4, 0.55], "zoom": 1.2, "quem": [{"p": "rimaldo-rimando-contente", "x": 0.45, "tam": "medio", "acao": [["pulo", "contar"]]}]}
+{"linha": 351, "fundo": "cenario-portao", "foco": [0.6, 0.5], "zoom": 1.45, "quem": [{"p": "expressao-zumbi-triste", "x": 0.5, "tam": "perto", "troca": [["verde", "expressao-zumbi-surpreso"]], "acao": [["susto", "verde"]]}]}
+{"linha": 352, "fundo": "cena-meteoro-caindo", "quem": [], "efeito": "lembranca"}
+{"linha": 353, "fundo": "cena-meteoro-hoje", "foco": [0.5, 0.6], "zoom": 1.1, "quem": [{"p": "aluno-zumbi-andando", "x": 0.4, "tam": "medio", "acao": [["pulinho", "zero"]]}], "efeito": "lembranca"}
+{"linha": 354, "fundo": "cenario-sala-de-aula", "quem": [{"p": "aluno-zumbi-andando", "x": 0.5, "tam": "medio", "acao": [["sai", "baixo", "sem passar"]]}], "efeito": "lembranca"}
+{"linha": 355, "fundo": "cenario-sala-de-aula", "foco": [0.5, 0.4], "zoom": 1.4, "quem": [{"p": "aluno-zumbi-andando", "x": 0.3, "tam": "perto", "acao": [["vira", "ensinar"]]}], "efeito": "lembranca"}
+{"linha": 356, "fundo": "cenario-portao", "foco": [0.5, 0.45], "zoom": 1.15, "quem": [{"p": "rimaldo-sabio", "x": 0.55, "tam": "medio", "acao": [["pulinho", "notei"]]}]}
+{"linha": 357, "fundo": "cenario-portao", "foco": [0.5, 0.6], "zoom": 1.0, "quem": [{"p": "pose-zumbi-sentado", "x": 0.3, "tam": "longe"}, {"p": "rimaldo-rimando", "x": 0.6, "tam": "medio", "acao": [["pulo", "rima"]]}]}
+{"linha": 358, "fundo": "cenario-sala-de-aula", "foco": [0.5, 0.6], "zoom": 1.1, "quem": [{"p": "aluno-zumbi-andando", "x": 0.5, "tam": "medio", "troca": [["passei", "aluno-perguntando"]], "acao": [["pulo", "passei"]]}], "efeito": "lembranca"}
+{"linha": 359, "fundo": "cenario-portao", "foco": [0.5, 0.5], "zoom": 1.5, "quem": [{"p": "rimaldo-piscando", "x": 0.5, "tam": "rosto", "acao": [["pulinho", "grudou"]]}]}
+{"linha": 360, "fundo": "cenario-portao", "quem": [{"p": "pose-zumbi-sentado", "x": 0.35, "tam": "medio", "troca": [["mania", "pose-zumbi-caido"]], "acao": [["susto", "mania"]]}, {"p": "rimaldo-sentado", "x": 0.65, "tam": "medio"}]}
+{"linha": 361, "fundo": "cenario-portao", "foco": [0.55, 0.5], "zoom": 1.2, "quem": [{"p": "rimaldo-acenando", "x": 0.4, "tam": "medio", "acao": [["pulinho", "portão"]]}]}
+{"linha": 362, "fundo": "cenario-portao", "quem": [{"p": "pose-02-correndo", "x": 0.2, "tam": "medio", "entra": "esquerda", "acao": [["anda", 0.6, "capuz"]]}], "efeito": "lembranca"}
+{"linha": 363, "fundo": "cenario-portao", "foco": [0.5, 0.55], "zoom": 1.45, "quem": [{"p": "expressao-envergonhado", "x": 0.5, "tam": "rosto", "acao": [["pulinho", "rirem"]]}], "efeito": "lembranca"}
+{"linha": 364, "fundo": "cenario-patio", "foco": [0.6, 0.55], "zoom": 1.15, "quem": [{"p": "aluna-zumbi-seria", "x": 0.7, "tam": "medio", "acao": [["treme", "chorando"]]}], "efeito": "lembranca"}
+{"linha": 365, "fundo": "cena-foto-avo", "foco": [0.5, 0.5], "zoom": 1.1, "quem": [], "efeito": "lembranca"}
+{"linha": 366, "fundo": "cenario-patio", "quem": [{"p": "pose-06-pulando", "x": 0.35, "tam": "medio", "acao": [["pulo", "faltou"]]}, {"p": "aluna-rindo", "x": 0.75, "tam": "longe"}], "efeito": "lembranca"}
+{"linha": 367, "fundo": "cenario-portao", "foco": [0.5, 0.5], "zoom": 1.0, "quem": [{"p": "rimaldo-serio", "x": 0.5, "tam": "medio", "acao": [["pulinho", "rimar"]]}]}
+{"linha": 368, "fundo": "cenario-portao", "foco": [0.5, 0.5], "zoom": 1.45, "quem": [{"p": "rimaldo-serio", "x": 0.5, "tam": "rosto", "acao": [["pulinho", "zero"]]}]}
+{"linha": 369, "fundo": "cenario-portao", "foco": [0.5, 0.55], "zoom": 1.2, "quem": [{"p": "rimaldo-serio", "x": 0.85, "tam": "perto", "entra": false}, {"p": "expressao-zumbi-pensativo", "x": 0.35, "tam": "medio", "acao": [["vira", "jeito"]]}]}
+{"linha": 370, "fundo": "cenario-portao", "foco": [0.45, 0.5], "zoom": 1.15, "quem": [{"p": "rimaldo-serio", "x": 0.5, "tam": "medio", "acao": [["pulinho", "ninguém"]]}]}
+{"linha": 371, "fundo": "cenario-portao", "foco": [0.5, 0.5], "zoom": 1.5, "quem": [{"p": "expressao-zumbi-pensativo", "x": 0.5, "tam": "perto", "acao": [["treme", "piada"]]}]}
+{"linha": 372, "fundo": "cenario-portao", "foco": [0.5, 0.6], "zoom": 1.0, "quem": [{"p": "pose-zumbi-sentado", "x": 0.25, "tam": "longe"}, {"p": "rimaldo-sentado", "x": 0.6, "tam": "medio", "troca": [["matemática", "rimaldo-relogio"]]}]}
+{"linha": 373, "fundo": "cenario-portao", "foco": [0.5, 0.55], "zoom": 1.05, "quem": [{"p": "pose-zumbi-sentado", "x": 0.2, "tam": "longe"}, {"p": "rimaldo-andando", "x": 0.5, "tam": "medio", "acao": [["anda", 0.8, "embora", 2.5], ["sai", "direita", "devagarinho"]]}]}
