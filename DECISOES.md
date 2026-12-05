@@ -824,6 +824,31 @@ Detalhes em `producao/som.md`.
 6. **Os créditos da ElevenLabs** [usuário]: "Fui eu". Foi o usuário quem
    comprou os créditos extras (o limite subiu de 131.000 para 241.000).
 
+### O que foi feito depois das respostas (05/12/2026)
+
+- **Vídeo 01 em 1080p60 para postar** [usuário: "Gere o arquivo completo do
+  vídeo 1 em na qualidade de 1080p60 para eu postar"]. O `montar_teste.py`
+  ganhou `--qps` (quadros por segundo; padrão 30) e `--crf` (qualidade;
+  padrão 20). A versão de postar usa `--qps 60 --crf 18`, montada a partir de
+  `producao/testes/2026-12-03-primeiro-minuto/montagem-1080p60.json` (a
+  abertura) e `producao/video-01/video-1080p60.json` (o vídeo). O tremor e o
+  chiado de fita continuam mudando 30 vezes por segundo, como no vídeo
+  aprovado. A receita (`montagem-base.json`) não mudou.
+- **Os 6 efeitos que faltavam no vídeo 01** [usuário autorizou; escolha
+  minha]: do Mixkit. Impressora, xerox e impressora engasgando: "Vintage dot
+  printing" (1371); ronco de estômago: "Monster hungry belly sounds" (305).
+  O Mixkit não tem batida de funk nem freada de carro: no lugar, arranhões de
+  disco de DJ ("Vinyl forward and back fast scratch", 703, e "Vinyl stop fast
+  scratch", 704). A amostra foi mandada ao usuário
+  (`producao/efeitos/amostra/efeitos-novos-video-01.mp3`); se ele não gostar
+  de algum, sai e os blocos 02, 04, 06, 10, 13, 16, 18 e 20 são montados de novo.
+- **Shorts com imagens em pé de verdade** [usuário autorizou]:
+  `"imagens_em_pe": true` na `cerebro/modelo/montagem-short.json`. A imagem
+  de cena entra inteira; de 2:3 (o que o ChatGPT entrega) para 9:16 só saem
+  uns 8% de cada lado, sem esticar. O trailer antigo
+  (`producao/shorts/01-nao-tire-zero-aqui/`) ficou com `false`. Os vídeos
+  longos não mudaram.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -1076,3 +1101,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   aprovado como fonte dos efeitos; nos Shorts o Kromo usa as imagens
   oficiais e só as cenas são novas e em pé; rede "sem restrição" fica; os
   créditos extras da ElevenLabs foram comprados pelo usuário [usuário].
+- 05/12/2026: vídeo 01 em 1080p60 para postar (`--qps 60`); os 6 efeitos que
+  faltavam entraram (Mixkit; arranhão de disco no lugar do funk e da freada)
+  [minha escolha, autorizada]; Shorts com imagens em pé de verdade
+  (`"imagens_em_pe"`) [autorizado pelo usuário].
