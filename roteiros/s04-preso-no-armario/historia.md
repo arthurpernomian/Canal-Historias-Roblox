@@ -125,6 +125,10 @@ em todo prompt.
   frente. É o "fantasma" das 3 h.
 - **As mães:** a do Kromo e a da Nina, uma folha só, as duas juntas (de
   costas uma para a outra; no portão). Sem nome no Short.
+  A mãe da Nina combina com a Nina nova [usuário: "A mãe da Nina também
+  muda", 05/12/2026]: pele bege-clara com sardas, cabelo preto liso com
+  franja, rabo de cavalo baixo com lenço vermelho, blusa laranja, jeans e
+  sandálias vermelhas.
 
 Cortei da base longa a diretora, a professora Vera (vira só "a professora",
 de costas, com a pizza), o laboratório, a biblioteca, a briga e o campeonato

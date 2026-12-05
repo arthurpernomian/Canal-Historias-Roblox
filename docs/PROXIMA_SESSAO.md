@@ -38,13 +38,15 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 3. **Shorts S01 e S04: as imagens estão chegando.** A montagem já aceita
    imagens em pé (`"imagens_em_pe": true` na `montagem-short.json`) e os
    prompts das cenas do S04 estão prontos (`roteiros/s04-preso-no-armario/imagens.md`).
-   - Chegaram e foram conferidas em 05/12/2026: **S01, 25 de 29** (faltam a
-     advertência 31, a folha 33 e as cenas 35 e 36); **S04, 30 de 50**
-     (faltam as 8 folhas da Nina nova, o caderno aberto 29b e as 17 cenas).
-     As folhas novas estão no `FOLHAS` do `avatar_pecas.py` e se recortam
-     bem (agora o recorte junta corações e notinhas soltas ao desenho do
-     seu quarto). As da Nina antiga ficam em `s04-.../imagens/antigas/` e
-     **não se usam** [usuário].
+   - Conferidas em 05/12/2026: **S01 completo, 29 de 29**; **S04, 47 de
+     50**. Faltam no S04: as mães 11 → 12 → cena 50 (nesta ordem) e o
+     caderno aberto 29b. **A mãe da Nina mudou** [usuário] para combinar
+     com a Nina nova (pele bege-clara com sardas, cabelo preto liso com
+     franja, rabo de cavalo com lenço vermelho); as versões antigas estão em
+     `imagens/antigas/` (`-mae-antiga`) e não se usam. Todas as folhas
+     estão no `FOLHAS` do `avatar_pecas.py` (o recorte junta corações e
+     notinhas soltas ao desenho do seu quarto). A Nina antiga (cabelo
+     crespo) também fica em `antigas/` e **não se usa** [usuário].
    - **[usuário]** gerar as que faltam; **[eu]** conferir cada uma, depois
      escrever o `montagem.json` de cada Short (base `montagem-short.json`,
      Kromo pelas peças oficiais) e passar no `conferir_padrao.py` com os
@@ -52,9 +54,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    - **[usuário]** a voz dos Shorts: "Ainda não grave as vozes". Calcular o
      custo com `narrar.py PASTA` e pedir o ok antes.
 4. **[usuário] Respostas que faltam:** a narração da história 20 (proposta
-   em `roteiros/20-menina-espia/roteiro.md`); se a mãe da Nina muda para
-   combinar com a Nina nova (a folha que chegou tem a mãe de cabelo crespo);
-   se o prefeito e a Vó Dita da história 21 mudam por causa da Malu; o que
+   em `roteiros/20-menina-espia/roteiro.md`); se o prefeito e a Vó Dita da história 21 mudam por causa da Malu; o que
    ele achou dos 6 efeitos novos do vídeo 01 (se algum sair, montar de novo
    os blocos 02, 04, 06, 10, 13, 16, 18 e 20); o nome da pop star.
 5. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`).
@@ -369,6 +369,8 @@ ainda falta decidir está no `DECISOES.md`, parte 9.
   mandadas); 55 imagens dos Shorts S01 e S04 conferidas e guardadas; o
   `avatar_pecas.py` junta as partes soltas de cada quarto; prompt 29b (o
   caderno com a Nina nova). Parte 1 reescrita.
+- 05/12/2026 (noite): 6 zips conferidos (S01 completo; S04 47 de 50); a
+  mãe da Nina muda [usuário]; prompts 11, 12 e 50 refeitos e mandados.
 
 - 05/12/2026 (sessão seguinte, começo): as respostas da parte 6 registradas;
   partes 1, 4 e 6 atualizadas.

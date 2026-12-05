@@ -1,12 +1,11 @@
 # Short S01: as imagens (lote único, em pé, para a narração de 2:53)
 
-> **Chegaram em 05/12/2026 (conferidas):** 25 das 29 imagens: as 11
-> folhas de personagem, os 8 cenários e 6 objetos (a poção, a garrafinha, o
-> buquê, o boletim, os sapatos e os relógios) [observado]. A garrafinha veio
-> com a maçã dourada ao lado, e não colada nela: serve assim (a maçã entra
-> por cima na edição, se precisar). As folhas já estão na lista `FOLHAS` do
-> `avatar_pecas.py` e se recortam em 48 peças `s01-...`. **Faltam 4:** a
-> advertência (31), a folha de objetos da escola (33) e as 2 cenas (35 e 36).
+> **Chegaram em 05/12/2026 (conferidas): as 29 imagens, completo.** As 11
+> folhas de personagem, os 8 cenários, os 8 objetos (a garrafinha veio com
+> a maçã dourada ao lado, e não colada nela: serve assim) e as 2 cenas
+> [observado]. A `diretora-poses-1` foi trocada pela versão do zip. Todas as
+> folhas estão na lista `FOLHAS` do `avatar_pecas.py` e se recortam em 52
+> peças `s01-...` [medido]. Próximo passo: o `montagem.json`.
 
 > **Mudou de novo (05/12/2026): o Kromo não ganha folhas novas.** O usuário
 > decidiu: "Use as imagens que já temos. O que precisa ser adaptado são as

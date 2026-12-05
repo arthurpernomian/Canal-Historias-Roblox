@@ -196,9 +196,9 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 - Vídeo 01 pronto para postar em 1080p60 (`--qps 60 --crf 18`), mandado ao
   usuário em 4 partes (o chat aceita até 400 MB) e compactado.
-- Shorts: chegaram 25 das 29 imagens do S01 e 30 das 50 do S04, já
-  conferidas e no `FOLHAS`; a Nina antiga (cabelo crespo) não se usa.
-  Faltam as 8 folhas da Nina nova, o caderno 29b e as cenas.
-- Esperando o usuário: a narração da história 20, a mãe da Nina, o prefeito
+- Shorts: o S01 está completo (29 imagens); o S04 tem 47 de 50, já
+  conferidas e no `FOLHAS`. A Nina antiga e a mãe antiga dela não se usam
+  (`imagens/antigas/`). Faltam as mães (11, 12), a cena 50 e o caderno 29b.
+- Esperando o usuário: a narração da história 20, o prefeito
   e a Vó Dita (história 21), os efeitos novos e o nome da pop star.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

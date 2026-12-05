@@ -1,16 +1,17 @@
 # Short S04: as imagens (lote único, em pé, para a narração de 2:48)
 
-> **Chegaram em 05/12/2026 (conferidas):** 30 das 50 imagens: as 4 folhas
-> do Seu Gervásio e das mães, os 14 cenários, os 7 objetos (com a folha 29
-> valendo só nos desenhos 1, 3 e 4) [observado]. **Faltam 21:** as 8 folhas
-> da Nina nova (as que chegaram com a Nina antiga, de cabelo crespo, foram
-> para `imagens/antigas/` e não se usam [usuário: "Não use as imagens
-> referentes a caracterização antiga da nina"]), o caderno aberto (29b) e
-> as 17 cenas. Ordem: Nina 1 a 8 → 29b → cenas 34 a 50. Os 6 cenários que
-> vieram em 1024 x 1536 perdem uns 80 px de cada lado na montagem; nada
-> importante sai (só a beirada das tabelas da quadra e da cama do quarto)
-> [medido]. A mãe da Nina saiu de cabelo crespo e faixa roxa: espera a
-> resposta do usuário se ela muda para combinar com a Nina nova.
+> **Chegaram em 05/12/2026 (conferidas):** 47 das 50 imagens: a folha do
+> Seu Gervásio (2), os 14 cenários, os 7 objetos (a folha 29 vale só nos
+> desenhos 1, 3 e 4), as 8 folhas da Nina nova e 16 das 17 cenas
+> [observado]. A Nina antiga (cabelo crespo) foi para `imagens/antigas/` e
+> não se usa [usuário: "Não use as imagens referentes a caracterização
+> antiga da nina"]. **A mãe da Nina também muda** [usuário, 05/12/2026]:
+> agora pele bege-clara com sardas, cabelo preto liso com franja, rabo de
+> cavalo baixo com lenço vermelho. As folhas 11 e 12 e a cena 50 antigas
+> foram para `imagens/antigas/` (`-mae-antiga`). **Faltam 4:** 11 → 12 →
+> 50 (nesta ordem, uma anexa a outra) e o caderno aberto (29b). Os 6
+> cenários em 1024 x 1536 perdem uns 80 px de cada lado; nada importante
+> sai [medido].
 
 Situação em 05/12/2026: a base (`historia.md`) e a narração (`roteiro.md`,
 2:48) foram **aprovadas pelo usuário** ("Aprovo. Preso no armário com a
@@ -283,12 +284,14 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de 
 
 ### 11. As mães: no quintal
 
-Salve como `roteiros/s04-preso-no-armario/imagens/maes-quintal.png`. Não anexe nada. Entra em: 0:59 (de costas uma para a outra) e 1:02 (tranquilas). São duas personagens, duas em cada linha da grade.
+Salve como `roteiros/s04-preso-no-armario/imagens/maes-quintal.png`. Anexe `roteiros/s04-preso-no-armario/imagens/antigas/maes-quintal-mae-antiga.png` (só para a mãe do Kromo ficar igual; **a mãe da Nina muda**, para combinar com a Nina nova). Entra em: 0:59 (de costas uma para a outra) e 1:02 (tranquilas). São duas personagens, duas em cada linha da grade.
 
 ```
 Folha de personagem com 4 desenhos de duas personagens, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta, sem um encostar no outro. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
-As personagens: à esquerda (em cima e embaixo), a mãe do Kromo: mulher de uns 38 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; pele morena clara, cabelo preto ondulado até os ombros, preso com uma faixa verde-limão; brincos de argola pequenos; camiseta amarela, avental verde-limão liso, calça jeans e chinelos; à direita (em cima e embaixo), a mãe da Nina: mulher de uns 38 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; pele marrom-média, cabelo crespo castanho-escuro preso num coque volumoso com um lenço roxo; brincos de bolinha dourados; blusa laranja, calça jeans e sandálias roxas.
+A mãe do Kromo é exatamente a mulher da esquerda da imagem anexada. A mulher da direita da imagem anexada NÃO serve: a mãe da Nina é outra, descrita abaixo.
+
+As personagens: à esquerda (em cima e embaixo), a mãe do Kromo: mulher de uns 38 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; pele morena clara, cabelo preto ondulado até os ombros, preso com uma faixa verde-limão; brincos de argola pequenos; camiseta amarela, avental verde-limão liso, calça jeans e chinelos; à direita (em cima e embaixo), a mãe da Nina: mulher de uns 38 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; pele bege-clara, com sardas marrons pequenas nas bochechas e no nariz (iguais às da filha); cabelo preto, liso e comprido, com uma franja reta e lisa, preso num rabo de cavalo baixo com um lenço vermelho; sobrancelhas pretas grossas; brincos de bolinha dourados; blusa laranja, calça jeans e sandálias vermelhas. Nada de cabelo crespo, nada de coque e nada de roxo nela.
 
 1. Em cima, à esquerda: a mãe do Kromo, de lado, virada para a esquerda, de braços cruzados e nariz empinado, emburrada.
 2. Em cima, à direita: a mãe da Nina, de lado, virada para a direita, de braços cruzados e nariz empinado, emburrada.
@@ -307,7 +310,7 @@ Salve como `roteiros/s04-preso-no-armario/imagens/maes-portao.png`. Anexe `rotei
 ```
 Folha de personagem com 4 desenhos de duas personagens, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta, sem um encostar no outro. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
-As personagens: as duas da imagem anexada, exatamente iguais: à esquerda (em cima e embaixo), a mãe do Kromo: mulher de uns 38 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; pele morena clara, cabelo preto ondulado até os ombros, preso com uma faixa verde-limão; brincos de argola pequenos; camiseta amarela, avental verde-limão liso, calça jeans e chinelos; à direita (em cima e embaixo), a mãe da Nina: mulher de uns 38 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; pele marrom-média, cabelo crespo castanho-escuro preso num coque volumoso com um lenço roxo; brincos de bolinha dourados; blusa laranja, calça jeans e sandálias roxas.
+As personagens: as duas da imagem anexada, exatamente iguais: à esquerda (em cima e embaixo), a mãe do Kromo: mulher de uns 38 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; pele morena clara, cabelo preto ondulado até os ombros, preso com uma faixa verde-limão; brincos de argola pequenos; camiseta amarela, avental verde-limão liso, calça jeans e chinelos; à direita (em cima e embaixo), a mãe da Nina: mulher de uns 38 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; pele bege-clara, com sardas marrons pequenas nas bochechas e no nariz (iguais às da filha); cabelo preto, liso e comprido, com uma franja reta e lisa, preso num rabo de cavalo baixo com um lenço vermelho; sobrancelhas pretas grossas; brincos de bolinha dourados; blusa laranja, calça jeans e sandálias vermelhas. Nada de cabelo crespo, nada de coque e nada de roxo nela.
 
 1. Em cima, à esquerda: a mãe do Kromo, de frente, com as mãos na cintura e uma sobrancelha levantada, perguntando, curiosa e sorridente.
 2. Em cima, à direita: a mãe da Nina, de frente, com as mãos na cintura e uma sobrancelha levantada, perguntando, curiosa e sorridente.
@@ -843,7 +846,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeç
 
 ### 50. Cada um no seu portão
 
-Salve como `roteiros/s04-preso-no-armario/imagens/cena-portoes.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`, `roteiros/s04-preso-no-armario/imagens/nina-poses-1.png`, `roteiros/s04-preso-no-armario/imagens/c-portoes.png` e `roteiros/s04-preso-no-armario/imagens/maes-portao.png`. Entra em: 2:43 (o 3º corte).
+Salve como `roteiros/s04-preso-no-armario/imagens/cena-portoes.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`, `roteiros/s04-preso-no-armario/imagens/nina-poses-1.png`, `roteiros/s04-preso-no-armario/imagens/c-portoes.png` e `roteiros/s04-preso-no-armario/imagens/maes-portao.png`. Entra em: 2:43 (o 3º corte). **Refazer (05/12/2026):** a que chegou tem a mãe antiga da Nina (coque e blusa roxa); gere depois da folha 12 nova.
 
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
