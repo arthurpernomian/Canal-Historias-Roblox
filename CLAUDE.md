@@ -34,7 +34,8 @@ As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no 
   o OpenArt; imagens feitas por código foram descartadas (não propor de novo).
 - **Toda imagem que chega é conferida** (medir e olhar ao lado das oficiais e
   das cenas que já existem); as erradas voltam com o pedido pronto (04/12/2026).
-- **Créditos da ElevenLabs** só para a narração (nada de separar áudio).
+- **Créditos da ElevenLabs** só para a narração (nada de separar áudio). O
+  uso da conta é livre entre os projetos do usuário (05/12/2026).
 - **Nada se perde entre sessões:** decisão nova vai no mesmo dia para o
   `DECISOES.md` (com a data e uma linha no "Registro") e, se mudar algo deste
   arquivo, para cá também. Arquivos que o usuário manda pelo chat vão para o
@@ -70,10 +71,15 @@ As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no 
   classificação do canal do cutski").
 - Toda postagem segue `cerebro/postagem.md` ("Aplique sempre ao postar os
   vídeos"): privado com agendamento (o "não listado 30 min" não ajuda), o
-  título, a descrição, as hashtags e os campos da API. Horários e thumbnail
-  (`cerebro/thumbnail.md`) ainda são [proposta].
+  título, a descrição, as hashtags e os campos da API. Horários aprovados
+  (longos ter e qui 17h, dom 10h; Shorts seg, qua e sex 18h; nas férias, os
+  longos às 14h) e nada de "Roblox" no título (05/12/2026). A thumbnail
+  (`cerebro/thumbnail.md`) ainda é [proposta].
+- **O vídeo 01 ainda não é postado** ("Não posta ainda", 05/12/2026). O título
+  dele vai mudar: 4 opções de 45 a 60 caracteres esperam a escolha.
 - Um projeto do Google Cloud serve para todos os canais, com uma autorização
-  por canal (`docs/postagem/tutorial-google-cloud.md`). As chaves ficam só
+  por canal (`docs/postagem/tutorial-google-cloud.md`). Todos os canais ficam
+  na mesma conta Google. Projeto criado: `postagem-canais-516815`. As chaves ficam só
   nas variáveis do ambiente, postas pelo usuário.
 - O usuário faz os ajustes pequenos no YouTube Studio (tela final, fixar
   comentário, "Testar e comparar"): "Eu mesmo mudo essas pequenas coisas".
@@ -190,10 +196,15 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 ## Onde paramos
 
-- Vídeo 01 pronto para postar (`producao/video-01/video-01-1080p60.mp4`,
-  fora do git), já com o grito novo. O canal Kromoverso existe; falta o
-  Google Cloud (o tutorial está pronto e ainda não foi mandado ao usuário).
+- Vídeo 01 pronto (`producao/video-01/video-01-1080p60.mp4`, fora do git),
+  com o grito novo aprovado; **não postar ainda** [usuário]. O canal
+  Kromoverso existe; o usuário está seguindo o tutorial do Google Cloud (já
+  mandado); projeto `postagem-canais-516815` criado.
 - Imagens dos Shorts S01 e S04 completas e conferidas.
-- Próximo passo: perguntar o "A confirmar"; depois `postar_youtube.py`,
-  `thumbnail.py` e o `montagem.json` dos 2 Shorts.
+- O "A confirmar" foi respondido em 05/12/2026 (`DECISOES.md`, parte 8, fim).
+  Faltam: o padrão de thumbnail, o título do vídeo 01 (4 opções), "Neon" ou
+  "Kiara Neon", e o banheiro e os balões do S04.
+- Próximo passo, depois do ok do usuário: `postar_youtube.py`,
+  `thumbnail.py`, o `montagem.json` dos 2 Shorts e mais falas na narração
+  da história 20.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

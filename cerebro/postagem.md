@@ -13,7 +13,7 @@ do cutski"]. Os longos são animação para todos, com crush e humor de 11 a 15
 anos. Por isso nunca escrever "para crianças" nem usar linguagem de criança
 pequena.
 
-## 1. Dias e horários [proposta, horário de Brasília]
+## 1. Dias e horários [usuário: aprovados em 05/12/2026; horário de Brasília]
 
 | O quê | Quando | Por quê |
 |---|---|---|

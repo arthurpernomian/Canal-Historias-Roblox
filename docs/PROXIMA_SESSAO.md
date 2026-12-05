@@ -37,9 +37,11 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    abre os caminhos do repositório).
 2. **Postagem automática no YouTube** (canal **Kromoverso**,
    https://youtube.com/@kromoverso, criado pelo usuário em 05/12/2026).
-   - **[eu]** Mandar ao usuário, como arquivo, o
-     `docs/postagem/tutorial-google-cloud.md`, o `cerebro/postagem.md` e o
-     `cerebro/thumbnail.md`: ainda **não foram mandados**.
+   - O tutorial, o `cerebro/postagem.md` e o `cerebro/thumbnail.md` foram
+     mandados em 05/12/2026. O usuário está seguindo o tutorial: projeto
+     "Postagem-Canais" criado (ID `postagem-canais-516815`, na organização
+     "arthur77atendimento-org"). Todos os canais ficam na mesma conta Google
+     [usuário].
    - **[usuário]** Seguir o tutorial e pôr no ambiente as variáveis `YT_CLIENT_ID`, `YT_CLIENT_SECRET`
      e `YT_TOKEN_KROMOVERSO`. Elas só valem numa sessão aberta depois.
    - **[usuário]** Verificar o canal pelo celular (YouTube Studio →
@@ -78,12 +80,11 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      (`cerebro/modelo/alvos-short.json`).
    - **[usuário]** A voz dos Shorts: "Ainda não grave as vozes". Calcular o
      custo com `python3 -I ferramentas/narrar.py PASTA` e pedir o ok antes.
-4. **[usuário] Respostas que faltam de antes:**
-   - a narração da história 20 (proposta em `roteiros/20-menina-espia/roteiro.md`);
-   - se o prefeito e a Vó Dita da história 21 mudam por causa da Malu;
-   - o que ele achou dos 6 efeitos novos do vídeo 01 (se algum sair, montar
-     de novo os blocos 02, 04, 06, 10, 13, 16, 18 e 20);
-   - o nome da pop star.
+4. **História 20:** o usuário quer mais falas na narração (estão em 39%; o
+   padrão pede de 45% a 60%) [usuário, 05/12/2026]. **[eu]** Reescrever
+   `roteiros/20-menina-espia/roteiro.md` com mais falas e mandar para aprovar.
+   Respondidos em 05/12/2026: o prefeito e a Vó Dita da 21 não mudam; os 6
+   efeitos do vídeo 01 aprovados; a pop star se chama "Neon".
 5. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`).
    Quando chegar:
    - conferir e pôr os nomes no `FOLHAS` do `avatar_pecas.py`;
@@ -97,8 +98,9 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      de 400 MB cada) e a versão compactada (`video-01-1080p60-postar.mp4`,
      374 MB).
    - A compactada nova e um trecho de 8 s (`inicio-grito-novo.mp4`) já foram
-     mandados ao usuário. **As 4 partes novas não foram mandadas**: as que
-     ele tem ainda têm o grito antigo.
+     mandados ao usuário. As 4 partes novas não precisam ser mandadas
+     [usuário]. O grito novo "ficou bom" [usuário].
+   - **"Não posta ainda"** [usuário, 05/12/2026].
 7. **[usuário]** O resto de `DECISOES.md`, parte 9. O Short trailer fica
    para depois, com a identidade dos Shorts e imagens novas.
 
@@ -263,7 +265,9 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   (`cerebro/modelo/montagem-base.json`, `"narracao"`).
 - Acesso: o conector "ElevenLabs" (por exemplo, `account_get_usage` para o
   saldo) e a API pelo proxy (`ferramentas/narrar.py`).
-- **A confirmar:** desde 03/12/2026, o histórico da conta tem gravações com o
+- **Respondido em 05/12/2026:** o uso da conta é livre entre os projetos do
+  usuário ("Não. O uso é livre") [usuário]. O registro antigo, só para
+  consulta: desde 03/12/2026, o histórico da conta tem gravações com o
   modelo "eleven_v4" e sem nome de voz, que esta sessão nunca usou: às 00:34,
   de 05:59 a 06:53, às 19:32, de 20:11 a 20:16 e de 21:56 a 22:00 (UTC). Só
   entre 19:32 e 22:00 foram 10.682 créditos (de 73.917 para 84.599). Às
@@ -277,8 +281,12 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 
 - Canal: **Kromoverso**, https://youtube.com/@kromoverso. Não é "conteúdo
   para crianças" [usuário]. O usuário está criando outros canais também.
-- Google Cloud: o usuário criou a conta em 05/12/2026. O projeto, a tela de
-  autorização e o cliente ainda não foram feitos. Seguir o tutorial
+- Google Cloud: o usuário criou a conta em 05/12/2026 e o projeto
+  "Postagem-Canais" (ID `postagem-canais-516815`, organização
+  "arthur77atendimento-org"). A tela de autorização e o cliente ainda estavam
+  sendo feitos. O Google Auth Platform se acha pela barra de pesquisa, ou em
+  `console.cloud.google.com/auth/overview?project=postagem-canais-516815`.
+  A API certa é a YouTube Data API v3 (não a Analytics). Seguir o tutorial
   `docs/postagem/tutorial-google-cloud.md`:
   - projeto `postagem-canais`;
   - YouTube Data API v3;
@@ -436,52 +444,25 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-Perguntar ao usuário logo no começo, uma por linha; registrar as respostas
-no `DECISOES.md`.
+As 12 perguntas de 05/12/2026 foram respondidas (`DECISOES.md`, parte 8,
+"Respostas do A confirmar"). Ficaram:
 
-1. **Os horários** [proposta]:
-   - longos terça 17h, quinta 17h e domingo 10h;
-   - Shorts segunda, quarta e sexta 18h;
-   - nas férias (de 20/12 ao começo de fevereiro), os longos às 14h.
-
-   Aprova? (`cerebro/postagem.md`, parte 1)
-2. **O padrão de thumbnail** [proposta]:
-   - o Kromo sempre à esquerda, grande, com emoção forte; à direita o
-     conflito e um objeto;
-   - de 0 a 3 palavras, postas na edição;
-   - 3 versões por longo.
-
-   Aprova? E o prompt da thumbnail do vídeo 01? (`cerebro/thumbnail.md`)
-3. **Sem "Roblox" no título** (só "estilo Roblox" na descrição) [proposta].
-   Aprova? Observação: os exemplos de título do começo do projeto tinham
-   "Roblox" ("Minha namorada do Roblox é uma zumbi??!").
-4. **O título do vídeo 01** fica "Nesta CIDADE, quem tira ZERO vira ZUMBI"
-   (39 caracteres; a regra nova pede de 45 a 60)? Ou propor um mais longo?
-5. **O grito novo** (menina, uns 600 Hz) ficou bom, ou sobe menos o tom?
-6. **As 4 partes do vídeo 01** com o grito novo: quer recebê-las de novo? As
-   que ele tem ainda têm o grito antigo.
-7. **Postar o vídeo 01 já**, com as 3 peças substitutas do lote 5, ou
-   esperar o lote 5?
-8. **Os canais novos:** ficam todos na mesma conta Google (canais de marca)?
-   Isso decide se uma autorização por canal pelo OAuth Playground basta,
-   escolhendo o canal na tela.
-9. **A mãe nova da Nina:** os detalhes (rabo de cavalo, lenço vermelho,
-   sandálias vermelhas) foram minha escolha, e as imagens já foram geradas
-   assim. Está ok?
-10. **De antes, ainda sem resposta:**
-    - a narração da história 20 (ofereci aumentar as falas: estão em 39%, o
-      padrão pede de 45% a 60%);
-    - o prefeito Leopoldo e a Vó Dita (história 21) mudam por causa da Malu?
-    - o nome da pop star (sugestões: Lunna, Kiara Neon, Bella Star);
-    - os 6 efeitos novos do vídeo 01 (a amostra).
-11. **A ElevenLabs:** o histórico tem gravações "eleven_v4" de outro projeto
-    (o Canal Filosófico?) na mesma conta (parte 4). Os créditos são
-    divididos entre os dois canais?
-12. **O S04:** as perguntas b a e da base (a Nina como crush, as mães que não
-    descobrem, a piada do banheiro, os balões) foram dadas como aprovadas
-    junto com o "Aprovo. Preso no armário com a crush". Confirmar.
+1. **O padrão de thumbnail e o prompt da thumbnail do vídeo 01**
+   (`cerebro/thumbnail.md`): a resposta veio em branco.
+2. **O título do vídeo 01**, entre 4 opções [proposta]:
+   1. "Nesta cidade, quem tira ZERO vira ZUMBI. Eu tirei 🧟" (51)
+   2. "Nesta cidade, quem tira ZERO vira ZUMBI... e 112 tiraram" (56)
+   3. "Vendi um gabarito FALSO e a escola inteira virou ZUMBI" (54)
+   4. "Tirei ZERO e virei ZUMBI. Só a CDF da sala pode me salvar" (57)
+3. **A pop star:** só "Neon" ou "Kiara Neon"?
+4. **S04:** a piada do banheiro (1:28) e os balões (0:33 e 2:17) ficam? O
+   texto e as imagens foram mandados pelo chat em 05/12/2026.
 
 ## 7. O que mudou no fim da sessão
+
+- 05/12/2026 (sessão seguinte): respostas do "A confirmar" registradas;
+  tutorial, postagem e thumbnail mandados; projeto do Google Cloud criado.
+  Partes 1, 4, 6 e 7 atualizadas.
 
 - 05/12/2026 (fim): o canal Kromoverso foi criado [usuário]; não é para
   crianças, como o Custki [usuário]; tutorial do Google Cloud; pesquisa de

@@ -964,7 +964,7 @@ perguntar ao usuário].
 - **"Não listado 30 min e depois público": não ajuda** (FAQ do YouTube; Rene
   Ritchie, nov/2025). No lugar: privado com agendamento, 2 horas ou mais antes
   da hora [fonte].
-- **Horários [proposta]:**
+- **Horários [usuário: aprovados em 05/12/2026]:**
   - longos terça 17h, quinta 17h e domingo 10h;
   - Shorts segunda, quarta e sexta 18h;
   - nas férias, os longos às 14h.
@@ -979,16 +979,62 @@ perguntar ao usuário].
   - De 0 a 3 palavras, postas na edição.
   - 3 versões por longo, para o "Testar e comparar".
   - O prompt da thumbnail do vídeo 01 está pronto no mesmo arquivo.
-- **Sem "Roblox" no título [proposta]:** a marca Roblox não deixa sugerir que
+- **Sem "Roblox" no título [usuário: aprovado em 05/12/2026]:** a marca Roblox não deixa sugerir que
   ela apoia o canal, e o vídeo não é gravado no Roblox.
 - **Achado [observado]:** o Custki publica títulos e thumbnails em português
   para o Brasil.
+
+### Respostas do "A confirmar" (05/12/2026, sessão seguinte)
+
+- [usuário] **Horários aprovados:** longos terça 17h, quinta 17h e domingo
+  10h; Shorts segunda, quarta e sexta 18h; nas férias (de 20/12 ao começo de
+  fevereiro), os longos às 14h.
+- **Padrão de thumbnail e o prompt da thumbnail do vídeo 01:** a resposta veio
+  em branco; continua [proposta] e foi perguntado de novo.
+- [usuário] **Sem "Roblox" no título** (só "estilo Roblox" na descrição):
+  aprovado.
+- [usuário] **Título do vídeo 01:** "Proponha ideias" (o de 39 caracteres fica
+  abaixo dos 45 a 60 da regra). 4 opções propostas no chat [proposta]:
+  1. "Nesta cidade, quem tira ZERO vira ZUMBI. Eu tirei 🧟" (51)
+  2. "Nesta cidade, quem tira ZERO vira ZUMBI... e 112 tiraram" (56)
+  3. "Vendi um gabarito FALSO e a escola inteira virou ZUMBI" (54)
+  4. "Tirei ZERO e virei ZUMBI. Só a CDF da sala pode me salvar" (57)
+- [usuário] **O grito novo** (menina, Mixkit 2205, +4 semitons): "ficou bom".
+- [usuário] **As 4 partes do vídeo 01 com o grito novo:** não precisa mandar.
+- [usuário] **Vídeo 01: "Não posta ainda".** Espera (o lote 5 e o resto da
+  postagem).
+- [usuário] **Os canais novos ficam todos na mesma conta Google** (a mesma do
+  Google Cloud). Basta uma autorização por canal pelo OAuth Playground,
+  escolhendo o canal na tela.
+- [usuário] **A mãe nova da Nina** (rabo de cavalo, lenço vermelho, sandálias
+  vermelhas): aprovada.
+- [usuário] **História 20:** pode aumentar as falas na narração (estão em 39%;
+  o padrão pede de 45% a 60%).
+- [usuário] **História 21:** o prefeito Leopoldo e a Vó Dita **não** mudam por
+  causa da Malu.
+- [usuário] **O nome da pop star: "Neon".** (Perguntado se é só "Neon" ou
+  "Kiara Neon".)
+- [usuário] **Os 6 efeitos novos do vídeo 01:** aprovados.
+- [usuário] **ElevenLabs:** os créditos não são divididos por canal: "O uso é
+  livre". As gravações "eleven_v4" de outro projeto deixam de ser assunto.
+- **S04:** [usuário] a Nina como crush, sim; as mães que não descobrem, sim.
+  A piada do banheiro e os balões o usuário ainda não tinha visto: o texto da
+  narração (1:25 a 1:30, 0:29 a 0:39 e 2:15 a 2:26) e as 4 imagens dos balões
+  foram mandados pelo chat; esperam a resposta.
+- No Google Cloud, o projeto foi criado como "Postagem-Canais", ID
+  `postagem-canais-516815`, na organização "arthur77atendimento-org" (que veio
+  com a conta) [observado na foto do usuário]. O aviso de pré-pagamento do
+  teste gratuito pode ser ignorado: a API do YouTube não cobra [minha
+  orientação].
+- [usuário] O repositório SPOPFDS (atividades da faculdade) veio ligado à
+  sessão por engano: não se mexe nele. As sessões do canal devem começar no
+  Canal-Historias-Roblox.
 
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
-| A postagem: aprovar os horários, o padrão de thumbnail e o "sem Roblox no título" (propostas de 05/12/2026); seguir o tutorial do Google Cloud e pôr as 3 variáveis no ambiente; gerar a thumbnail do vídeo 01 | usuário | `cerebro/postagem.md`, `cerebro/thumbnail.md`, `docs/postagem/tutorial-google-cloud.md` |
+| A postagem: aprovar o padrão de thumbnail e escolher o título do vídeo 01 (os horários e o "sem Roblox no título" foram aprovados em 05/12/2026); seguir o tutorial do Google Cloud e pôr as 3 variáveis no ambiente; gerar a thumbnail do vídeo 01 | usuário | `cerebro/postagem.md`, `cerebro/thumbnail.md`, `docs/postagem/tutorial-google-cloud.md` |
 | A narração da história 20 (a espiã), que vem depois dos 2 Shorts (05/12/2026): escrever e aprovar | usuário aprova | `roteiros/20-menina-espia/` |
 | Gerar as 15 folhas de personagem do vídeo 01 (a aparência foi aprovada em 04/12/2026) e as imagens do resto do vídeo | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? Em 04/12/2026: "Ainda não aprovei" | usuário | `cerebro/testes/rodada-2-resposta.md` |
@@ -1245,3 +1291,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026: S01 completo (29 imagens); S04 com 47 de 50; a mãe da Nina muda para combinar com a Nina nova [usuário]; 11, 12 e 50 voltam para gerar.
 - 05/12/2026: S04 completo; o grito da aluna do vídeo 01 virou grito de menina (Mixkit 2205, +4 semitons) [usuário]; vídeo 01 refeito.
 - 05/12/2026: canal criado (Kromoverso) [usuário]; não é para crianças, como o Custki [usuário]; tutorial do Google Cloud; `cerebro/postagem.md` e `cerebro/thumbnail.md` (horários e thumbnail em proposta).
+- 05/12/2026 (sessão seguinte): respostas do "A confirmar": horários e "sem Roblox no título" aprovados; título do vídeo 01, propor ideias; grito ok; partes do vídeo 01 não precisam; não postar ainda; canais na mesma conta Google; mãe da Nina ok; história 20 com mais falas; Leopoldo e Vó Dita não mudam; pop star "Neon"; 6 efeitos aprovados; ElevenLabs de uso livre; S04: Nina e mães ok, banheiro e balões mandados para ver [usuário]. Projeto do Google Cloud criado (`postagem-canais-516815`).

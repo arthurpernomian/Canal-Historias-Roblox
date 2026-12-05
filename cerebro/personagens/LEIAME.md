@@ -12,7 +12,7 @@ feminino que for uma pop star ou celebridade". Referência:
 dela só saem o jeito e as cores, nunca o desenho; o "ROBLOX" escrito no alto
 não entra: nenhuma imagem do canal leva texto nem marca).
 
-Nome: a decidir com a história (sugestões: Lunna, Kiara Neon, Bella Star).
+Nome: **Neon** [usuário, 05/12/2026] (perguntado se é só "Neon" ou "Kiara Neon").
 
 **Descrição fixa:** cantora jovem de uns 17 anos, com cabeça e corpo de blocos
 e rosto 2D simples de desenho, no visual do Roblox; cabelo preto, liso e bem
