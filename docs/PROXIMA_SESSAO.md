@@ -59,8 +59,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      **[eu] Primeira coisa da próxima sessão:** conferir se as 3 existem
      (`env`, sem imprimir os valores) e chamar `channels.list?part=snippet&mine=true`
      (1 unidade da cota, só leitura) para ver se o token é do Kromoverso.
-     Confirmar com o usuário que o app está "Em produção" (em "Testando", o
-     token vence em 7 dias).
+     O app está "Em produção" (confirmado em 05/12/2026).
    - Outros canais: o mesmo Client ID e o mesmo secret; a Parte 5 de novo,
      escolhendo o outro canal, e uma variável `YT_TOKEN_<NOME>` por canal.
    - **[usuário]** Verificar o canal pelo celular (YouTube Studio →
@@ -179,8 +178,6 @@ nossos vídeos"].
 - Nenhum Short de história foi montado ainda (a montagem com imagens em pé está pronta e testada).
 - Nada foi postado no YouTube; a API ainda não foi chamada (as variáveis só
   valem numa sessão aberta depois de salvas).
-- Não confirmado: se o app do Google ficou "Em produção" (o usuário não
-  disse depois de preencher o Branding).
 - A textura dos materiais: fica para o próximo vídeo [usuário].
 
 ## 3. O que foi tentado e descartado, e por quê
@@ -334,8 +331,8 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
     nome "Postagem dos canais", público **Externo**; Branding com a página
     inicial `https://arthurpernomian.github.io/`, a política
     `https://arthurpernomian.github.io/privacidade.html`, os Termos vazios e o
-    domínio autorizado `arthurpernomian.github.io`; "Em produção": **a
-    confirmar**;
+    domínio autorizado `arthurpernomian.github.io`; **"Em produção"**
+    (confirmado pelo usuário com foto em 05/12/2026);
   - escopos: `https://www.googleapis.com/auth/youtube.upload`,
     `https://www.googleapis.com/auth/youtube.force-ssl` e
     `https://www.googleapis.com/auth/yt-analytics.readonly`;
@@ -525,8 +522,9 @@ Ficaram:
    (render de cinema e olhos maiores, só nelas) aprovados; **a prova fica
    com "F"** (o "0" saía parecendo a letra "o"; prompts e regras já mudados);
    o canal está verificado e marcado "Não é para crianças".
-3. **O app do Google:** a resposta veio cortada ("ficou l"). Ficou "Em
-   produção"? Perguntado de novo.
+3. **O app do Google está "Em produção"**, público Externo [usuário e
+   observado na foto `docs/postagem/fotos/2026-12-05-publico-alvo-em-producao.jpg`,
+   05/12/2026].
 4. **A API do YouTube: resolvida** [medido, 05/12/2026]. O usuário ligou a
    YouTube Data API v3; o `channels.list?mine=true` respondeu certo para os 5
    tokens: Kromoverso (@kromoverso), GeoHistory (@geohistory11), Histórias em
