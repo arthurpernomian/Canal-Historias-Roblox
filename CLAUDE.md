@@ -205,9 +205,12 @@ própria. Para a sessão seguinte começar com tudo:
 
 ## Onde paramos
 
-- Vídeo 01: montado inteiro com os lotes 1 a 4 (26:54; fora do git; montar
-  de novo: `docs/PROXIMA_SESSAO.md`, parte 2), passou no padrão e foi mandado
-  ao usuário (720p) em 05/12/2026. Esperando a opinião dele.
-- Próximo: o que o usuário pedir no vídeo 01; depois os ajustes do vídeo 01,
-  os prompts e a montagem em pé dos Shorts e a narração da história 20.
+- Vídeo 01: montado de novo com os ajustes de 05/12/2026 (26:52; fora do
+  git; montar de novo: `docs/PROXIMA_SESSAO.md`, parte 2), passou no padrão
+  e foi mandado ao usuário (720p). Esperando a opinião dele. Faltam o lote 5
+  (o usuário gera) e 6 efeitos sonoros.
+- Esperando o usuário: a identidade dos Shorts, a base e a narração do Short
+  S04 (armário), as imagens do S01 (prompts prontos).
+- Próximo: o que o usuário pedir no vídeo 01; a montagem com imagens em pé
+  para os Shorts; a narração da história 20.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

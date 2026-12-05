@@ -17,3 +17,4 @@ producao/video-01/blocos/*/log.txt
 # efeitos sonoros do Mixkit: baixados pelo montar_teste.py (a licença não deixa redistribuir o arquivo)
 producao/efeitos/cache/
 producao/video-01/juntar-log.txt
+producao/video-01/conferir-log.txt
