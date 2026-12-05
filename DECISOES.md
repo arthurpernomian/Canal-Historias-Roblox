@@ -849,6 +849,21 @@ Detalhes em `producao/som.md`.
   (`producao/shorts/01-nao-tire-zero-aqui/`) ficou com `false`. Os vídeos
   longos não mudaram.
 
+### A Nina nova (05/12/2026)
+
+[usuário] "Troque a caracterização dessa personagem. Substitua a cor do
+cabelo, deixe ela com cabelo liso, substitua a cor da pele, coloque sardas nas
+bochechas dela e faça ela usar um boné vermelho para trás", com um avatar de
+referência (`roteiros/s04-preso-no-armario/referencias/nina-nova-avatar-do-usuario.jpg`).
+A primeira Nina gerada (cabelo crespo em dois coques, pele marrom-média) ficou
+em `roteiros/s04-preso-no-armario/imagens/antigas/`. A nova: cabelo preto,
+liso, até os ombros, com franja; boné vermelho liso virado para trás; pele
+bege-clara; sardas nas bochechas e no nariz; a mesma roupa. Trocado nos 23
+prompts em que ela aparece (`imagens.md`) e na `historia.md`; os 23 prompts
+estão juntos em `roteiros/s04-preso-no-armario/nina-nova-prompts.md`. A mãe
+da Nina ficou como estava (pele marrom-média, cabelo crespo) [minha escolha;
+perguntar ao usuário].
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -1105,3 +1120,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   faltavam entraram (Mixkit; arranhão de disco no lugar do funk e da freada)
   [minha escolha, autorizada]; Shorts com imagens em pé de verdade
   (`"imagens_em_pe"`) [autorizado pelo usuário].
+- 05/12/2026: a Nina do S04 trocou de aparência (cabelo preto liso, boné vermelho para trás, pele bege-clara, sardas) [usuário].

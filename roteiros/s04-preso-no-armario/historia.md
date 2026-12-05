@@ -113,9 +113,7 @@ em todo prompt.
   a lanterna embaixo do queixo, abraçado à Nina de medo, escorregando de meia,
   deitado olhando o céu, dormindo na carteira, de mochila na fila.
 - **Nina, a vizinha (a crush):** "menina de uns 11 anos, com cabeça e corpo
-  de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo crespo
-  castanho-escuro preso em dois coques no alto da cabeça, com elásticos
-  amarelos; pele marrom-média; sobrancelhas grossas e sorriso travesso;
+  de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo preto, liso e comprido, solto até os ombros, com franja reta, saindo por baixo de um boné vermelho liso virado para trás; pele bege-clara; sardas marrons nas bochechas e no nariz; sobrancelhas pretas grossas e sorriso travesso [usuário, 05/12/2026];
   camiseta laranja, jardineira jeans curta, meias listradas amarelas e roxas,
   tênis de cano alto roxos e joelheiras de skate azuis" (a mesma da base
   longa). Rainha das trolagens, filha de marceneiro, calma no perigo, morre de
