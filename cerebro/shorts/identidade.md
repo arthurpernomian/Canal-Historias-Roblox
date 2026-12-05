@@ -1,9 +1,9 @@
-# A identidade dos Shorts [proposta, 05/12/2026]
+# A identidade dos Shorts [usuário: aprovada em 05/12/2026]
 
 Pedido do usuário (05/12/2026): "Shorts tem que ser analisado como shorts.
 Crie uma identidade visual e de conteúdo separada das de vídeos longos."
 
-**Tudo aqui é [proposta] e espera o ok do usuário.** Continua valendo o que o
+**Aprovada pelo usuário em 05/12/2026 ("aprovo").** O Kromo usa as imagens oficiais (`producao/avatar/oficial/`); as imagens de cena são de cada Short, em pé [usuário, 05/12/2026]. Continua valendo o que o
 canal já decidiu: o Kromo, o bloco de estilo de `cerebro/prompt.md`, nenhum
 texto nas imagens, pele de gente de verdade, nada copiado, tudo próprio para
 uma criança de 8 anos, a voz 3 e as imagens geradas pelo usuário no ChatGPT.
@@ -132,6 +132,6 @@ só na descrição e no comentário fixado. [proposta]
 - [ ] Algo plantado até 40% volta no fim; acaba na última palavra.
 - [ ] Nada importante embaixo (80–100%) nem na faixa da direita.
 - [ ] Legenda de uma palavra a 68%; no máximo 2 emojis.
-- [ ] Imagens só deste Short, em pé, conferidas com as oficiais.
+- [ ] Cenas só deste Short, em pé, conferidas com as oficiais; o Kromo vem das imagens oficiais.
 - [ ] Passou no `conferir_padrao.py` (alvos de Short).
 - [ ] Uma criança de 8 anos pode ver tudo; nada copiado.

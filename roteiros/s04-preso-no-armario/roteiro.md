@@ -17,9 +17,8 @@ aos 2:35 (92%) e o "Normal." aos 2:48 (o fim).
 Nada copiado [medido com `--comparar`]: nenhum trecho igual à transcrição do
 C do Custki, à da MSA nem às dos 3 Shorts do Custki (23, 53 e 62).
 
-Situação em 05/12/2026: **proposta, esperando a aprovação do usuário** (junto
-com a base, em `historia.md`). A ideia é do usuário [usuário, 05/12/2026]; o
-texto é proposta minha. Nada de voz gravada: pedir o ok e dizer o custo antes
+Situação em 05/12/2026: **aprovada pelo usuário** (junto com a base, em
+`historia.md`). A ideia é do usuário [usuário, 05/12/2026]. Nada de voz gravada: pedir o ok e dizer o custo antes
 (× 0,44 crédito por caractere, `ferramentas/narrar.py`).
 
 Feita com a identidade dos Shorts (`cerebro/shorts/identidade.md`) e o que

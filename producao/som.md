@@ -162,7 +162,7 @@ decide.
 - **O segundo vídeo do Custki:** confirmar se o loop de 2 minutos, as trocas
   nas viradas e as paradas se repetem.
 
-## Atualização de 05/12/2026: efeitos sonoros do Mixkit (provisórios)
+## Atualização de 05/12/2026: efeitos sonoros do Mixkit (aprovados pelo usuário: "Sim.")
 
 - O vídeo 01 usa 45 efeitos do Mixkit (licença gratuita do Mixkit), por
   catálogo: `producao/efeitos.json`. O `montar_teste.py` baixa cada um para

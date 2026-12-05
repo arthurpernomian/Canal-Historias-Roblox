@@ -1,7 +1,8 @@
 # Short S04: "PRESO NO ARMÁRIO COM A CRUSH 🔒"
 
-Situação em 05/12/2026: **proposta, esperando a aprovação do usuário** (a
-base, aqui, e a narração, em `roteiro.md`). Os prompts das imagens vêm depois
+Situação em 05/12/2026: **aprovada pelo usuário** ("Aprovo. Preso no armário
+com a crush"), com a narração, em `roteiro.md`. As perguntas do fim ficam
+como foram propostas (a Nina, as mães sem descobrir, o banheiro, os balões). Os prompts das imagens vêm depois
 da aprovação, todos novos e em pé, como os dos outros Shorts.
 
 A ideia é do usuário [usuário, 05/12/2026]: "preso no armário com a minha

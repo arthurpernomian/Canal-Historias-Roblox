@@ -31,11 +31,10 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    `DECISOES.md` (e no `CLAUDE.md` e aqui, se mudar algo) e esperar o ok do
    usuário antes de continuar. Arquivos que ele precisa ler ou ouvir vão
    pelo chat, como arquivo (ele não abre os caminhos do repositório).
-2. **[usuário] As respostas sobre o que foi mandado em 05/12/2026:** a
-   identidade dos Shorts (`cerebro/shorts/identidade.md`), a base e a
-   narração do Short S04 (`roteiros/s04-preso-no-armario/historia.md` e
-   `roteiro.md`, com 5 perguntas no fim da base) e a amostra dos efeitos
-   (`producao/efeitos/amostra/efeitos-do-video-01.mp3`).
+2. **Feito (05/12/2026):** as respostas da parte 6 vieram e estão no
+   `DECISOES.md` ("Respostas de 05/12/2026 (terceira rodada)"): identidade
+   dos Shorts e S04 aprovados; Mixkit aprovado; o Kromo dos Shorts usa as
+   imagens oficiais e só as cenas são novas, em pé; a rede fica sem restrição.
 3. **[eu] Short S01 (a diretora) e S04:** fazer o `montar_teste.py` aceitar
    imagens em pé (9:16) de verdade; hoje ele só recorta 9:16 de uma tela
    16:9, o jeito reprovado no trailer ("a imagem ficou distorcida"). Usar
@@ -43,8 +42,9 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    - **[usuário]** gerar as 36 imagens do S01
      (`roteiros/s01-diretora-apaixonada/imagens.md`). Cada imagem que chegar
      é conferida.
-   - **[eu]** depois da aprovação do S04, escrever os prompts dele, com
-     todas as imagens que o padrão pede [usuário, 05/12/2026].
+   - **[eu]** o S04 está aprovado: escrever os prompts das cenas dele, em
+     pé, com todas as imagens que o padrão pede; o Kromo vem das imagens
+     oficiais, sem folhas novas [usuário, 05/12/2026].
    - **[usuário]** a voz dos Shorts: "Ainda não grave as vozes". Calcular o
      custo com `narrar.py PASTA` e pedir o ok antes.
 4. **[eu] A narração da história 20, a da espiã** (a próxima longa, depois
@@ -57,7 +57,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    de novo só os blocos 06, 10, 14 e 15 e juntar.
 6. **[eu] Os 6 efeitos mudos do vídeo 01** (batida de funk, impressora,
    impressora engasgando, xerox, ronco de estômago, freada): achar sons com
-   licença e pôr em `producao/efeitos.json`, se o usuário aprovar o Mixkit.
+   licença e pôr em `producao/efeitos.json` (o Mixkit foi aprovado em 05/12/2026).
 7. **[usuário]** O resto de `DECISOES.md`, parte 9 (o nome do canal,
    "conteúdo para crianças", a voz dos próximos vídeos e outros). O Short
    trailer fica para depois, com a identidade dos Shorts e imagens novas.
@@ -163,7 +163,7 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   www.youtube.com, i.ytimg.com, commons.wikimedia.org, upload.wikimedia.org,
   images.pexels.com, images.unsplash.com, mixkit.co, assets.mixkit.co,
   incompetech.com, drive.google.com, drive.usercontent.google.com e
-  dl.fbaipublicfiles.com. Quem mudou e quando: "A confirmar" (parte 6).
+  dl.fbaipublicfiles.com. O usuário mudou e mantém ("Fui eu"/"Sim. Pode", 05/12/2026).
 - Variável: `LANG`.
 - Network secrets (só os nomes; os valores ninguém vê): `api.elevenlabs.io`
   (cabeçalho `xi-api-key`) e `api.openai.com` (cabeçalho `Authorization`).
@@ -186,7 +186,7 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 
 - Plano Creator. Em 05/12/2026 a conta mostrava [observado]: 120.628 usados
   de 241.000 (o limite era 131.000 até 04/12/2026; subiu), 6 vozes salvas.
-  Renova em 11/12/2026, 18:38 (UTC). Por que subiu o limite: "A confirmar".
+  Renova em 11/12/2026, 18:38 (UTC). O limite subiu porque o usuário comprou créditos extras ("Fui eu", 05/12/2026).
 - Custo [observado no histórico da conta]: 0,44 crédito por caractere do
   texto (o texto de antes e o de depois não são cobrados); Voice Changer: uns
   11 créditos por segundo de gravação.
@@ -353,30 +353,14 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-1. **A identidade dos Shorts** (mandada pelo chat em 05/12/2026): aprova?
-2. **O Short S04 do armário** (base e narração mandadas pelo chat): aprova?
-   E as 5 perguntas do fim da base:
-   - o título: "PRESO NO ARMÁRIO COM A CRUSH 🔒" ou "NÃO SE ESCONDA NO
-     ARMÁRIO 😭"?
-   - a crush é a Nina, a vizinha de muro?
-   - as mães não descobrem nada, ou descobrem no fim e acham graça?
-   - a piadinha do banheiro pode ficar?
-   - os mil balões na sala dos professores servem como a trolagem?
-3. **Os efeitos do Mixkit** (amostra mandada pelo chat): podem ficar como a
-   fonte dos efeitos?
-4. **O Kromo nos Shorts:** cada Short tem as próprias imagens [usuário]. Isso
-   vale também para as folhas do Kromo (gerar folhas em pé novas para cada
-   Short), ou o Kromo pode usar as folhas oficiais de `producao/avatar/oficial/`?
-   A resposta de 05/12/2026 ("Sempre mande a quantidade de imagens que forem
-   necessárias") não respondeu esse ponto.
-5. **A rede do ambiente** mudou para "sem restrição" em 04/12/2026: quem
-   mudou e se fica assim (parte 4).
-6. **Os créditos da ElevenLabs:** o usuário comprou extras ("comprei extras")
-   e sabe de onde vieram os gastos de outro projeto ("Sei da onde foi"). O
-   saldo de hoje não foi conferido.
+Nada pendente desta lista: as 6 perguntas de 05/12/2026 foram respondidas e
+estão no `DECISOES.md` ("Respostas de 05/12/2026 (terceira rodada)"). O que
+ainda falta decidir está no `DECISOES.md`, parte 9.
 
 ## 7. O que mudou no fim da sessão
 
+- 05/12/2026 (sessão seguinte, começo): as respostas da parte 6 registradas;
+  partes 1, 4 e 6 atualizadas.
 - 05/12/2026 (fim): vídeo 01 aprovado; a fila (S01, S04, depois a história
   20); a regra do número de imagens; a amostra dos efeitos; arquivos para o
   usuário vão pelo chat. Partes 1, 2, 3, 4 e 6 reescritas.

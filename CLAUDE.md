@@ -56,8 +56,10 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - **A fila:** 2 Shorts, o da diretora (S01) e o "preso no armário com a
   minha crush" (S04, a ideia 31 virou Short); depois, **a história 20, da
   espiã** ("A história da espiã", 05/12/2026); a 21 fica reservada.
-- Shorts de 2 a 3 min (S01 a S03 com narração aprovada em 04/12/2026; S04
-  proposto): imagens próprias, em pé, nunca reaproveitadas; alvos em
+- Shorts de 2 a 3 min (S01 a S03 com narração aprovada em 04/12/2026; S04,
+  "PRESO NO ARMÁRIO COM A CRUSH 🔒", aprovado em 05/12/2026): cenas próprias,
+  em pé, nunca reaproveitadas; o Kromo usa as imagens oficiais ("Use as
+  imagens que já temos", 05/12/2026); alvos em
   `cerebro/modelo/alvos-short.json` (aprovados); o máximo de movimento.
 - Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
   `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.
@@ -72,7 +74,7 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   sempre nos nossos vídeos"): `cerebro/retencao.md` e `docs/manual-de-producao.md`.
 - **Shorts têm identidade visual e de conteúdo própria**, separada dos longos
   ("Shorts tem que ser analisado como shorts"): `cerebro/shorts/identidade.md`.
-  O Short trailer fica para depois e, quando vier, usa essa identidade e
+  Aprovada ("aprovo", 05/12/2026). O Short trailer fica para depois e, quando vier, usa essa identidade e
   imagens novas.
 - O manual de produção (`docs/manual-de-producao.md`) é o PDF do usuário
   ("Bases_Criação_Canal_do_0") preenchido com o que o projeto já decidiu.
@@ -115,7 +117,8 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   (o usuário também quer narrar; `producao/voz/guia-de-narracao.md`).
 - Música o tempo todo, uns 15 dB abaixo da voz, com paradas antes de piadas e
   revelações; provisória (Kevin MacLeod, CC BY 4.0). Efeitos sonoros do
-  Mixkit, provisórios, por catálogo (`producao/efeitos.json`).
+  Mixkit, aprovados como a fonte ("Sim.", 05/12/2026), por catálogo
+  (`producao/efeitos.json`).
 
 **Método**
 - O método de animação do tutorial da LABS é o padrão (skill
@@ -191,9 +194,9 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 ## Onde paramos
 
-- Vídeo 01 aprovado pelo usuário (05/12/2026). Mandados para ele analisar:
-  a identidade dos Shorts, a base e a narração do S04 e os efeitos sonoros
-  do Mixkit (`producao/efeitos/amostra/`). Esperando as respostas.
-- Próximo: as respostas dele (parte 6 do PROXIMA_SESSAO); a montagem com
-  imagens em pé para os Shorts; a narração da história 20 (a espiã).
+- Vídeo 01 aprovado (05/12/2026). Respondido em 05/12/2026: identidade dos
+  Shorts e S04 aprovados; Mixkit aprovado; Kromo dos Shorts com as imagens
+  oficiais; rede "sem restrição" fica.
+- Próximo: a montagem com imagens em pé para os Shorts; os prompts das cenas
+  do S04; os 6 efeitos mudos do vídeo 01; a narração da história 20 (a espiã).
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

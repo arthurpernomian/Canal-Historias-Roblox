@@ -800,6 +800,30 @@ Detalhes em `producao/som.md`.
 6. **Depois dos 2 Shorts** [usuário]: "A história da espiã", a história 20
    ("A menina que senta ATRÁS de mim é uma ESPIÃ 🕵️‍♀️", base aprovada).
 
+### Respostas de 05/12/2026 (terceira rodada, começo da sessão seguinte)
+
+1. **A identidade dos Shorts** [usuário]: "aprovo". `cerebro/shorts/identidade.md`
+   deixa de ser proposta e vale para todo Short.
+2. **O Short S04** [usuário]: "Aprovo. Preso no armário com a crush". A base
+   e a narração estão aprovadas. Título: "PRESO NO ARMÁRIO COM A CRUSH 🔒".
+   As outras 4 perguntas da base ficam como foram propostas, porque o
+   usuário aprovou a base sem pedir mudança [minha leitura]: a crush é a
+   Nina, a vizinha de muro; as mães não descobrem nada (o "Normal." no fim);
+   a piadinha do banheiro fica; a trolagem são os mil balões na sala dos
+   professores.
+3. **Efeitos do Mixkit** [usuário]: "Sim." O Mixkit é a fonte dos efeitos
+   sonoros do canal (licença gratuita do Mixkit), não mais provisória. Os 6
+   efeitos mudos do vídeo 01 vêm de lá.
+4. **O Kromo nos Shorts** [usuário]: "Use as imagens que já temos. O que
+   precisa ser adaptado são as imagens da cena de forma que fiquem adaptadas
+   para o uso nos shorts". O Kromo usa as imagens oficiais
+   (`producao/avatar/oficial/`), sem folhas novas por Short. As imagens de
+   cena de cada Short continuam próprias e feitas em pé (9:16).
+5. **A rede do ambiente** [usuário]: "Sim. Pode". O ambiente fica "sem
+   restrição", como está desde 04/12/2026.
+6. **Os créditos da ElevenLabs** [usuário]: "Fui eu". Foi o usuário quem
+   comprou os créditos extras (o limite subiu de 131.000 para 241.000).
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -811,14 +835,12 @@ Detalhes em `producao/som.md`.
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Os Shorts de história (2 a 3 min): narrações S01 a S03 e modelo aprovados em 04/12/2026; os prompts do S01 (36 imagens) estão prontos para o usuário gerar; faltam os do S02, S03 e S04 | usuário gera no ChatGPT | `roteiros/s0*/imagens.md` |
-| A identidade dos Shorts (05/12/2026; o arquivo foi mandado pelo chat) | usuário | `cerebro/shorts/identidade.md` |
-| A base e a narração do Short S04, "PRESO NO ARMÁRIO COM A CRUSH 🔒", com as 5 perguntas do fim da base (05/12/2026) | usuário | `roteiros/s04-preso-no-armario/` |
 | O lote 5 do vídeo 01 (2 folhas e a mosca) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/lote-5-imagens.md` |
 | Animar em 3D no Roblox Studio: em aberto, para o futuro (04/12/2026) | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
-| De onde vêm a música e os efeitos (hoje: músicas do Kevin MacLeod e efeitos do Mixkit, provisórios; faltam 6 efeitos; a amostra dos efeitos foi mandada para ele ouvir em 05/12/2026) | usuário | `producao/som.md` e `producao/efeitos.json` |
+| De onde vem a música (hoje, provisória: Kevin MacLeod). Os efeitos do Mixkit foram aprovados em 05/12/2026; faltam 6 efeitos do vídeo 01 | usuário | `producao/som.md` e `producao/efeitos.json` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada. A comparação com o Custki mostra que é o mais urgente: no ritmo do primeiro minuto (uns 2 cortes por imagem), um vídeo de 25 min pediria umas 350 imagens; o alvo é uns 8 cortes por imagem, umas 80 imagens por vídeo | usuário | `cerebro/biblioteca/estilo.md`, parte 1, e `referencias/custki-e-nossa-producao.md`, parte 4 |
 | As propostas da comparação com o Custki que ainda não entraram: inserções novas na edição (celular, TV "URGENTE", câmera de segurança, confete) e o ritmo de cortes ao longo do vídeo. Os ângulos, a profundidade, a ação e a legenda o usuário pediu em 03/12/2026 e já entraram (parte 3) | usuário | `referencias/custki-e-nossa-producao.md`, parte 4 |
 | Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim; as cenas 11, 12 e 13, a 13 já refeita, com as mães de pele variada) | usuário | `cerebro/biblioteca/LEIAME.md` |
@@ -1049,3 +1071,8 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   Shorts vem a história 20, a da espiã [usuário]; sempre o número de imagens
   que o padrão pede [usuário]; a identidade dos Shorts, a base e a narração
   do S04 e a amostra dos efeitos foram mandadas pelo chat para ele analisar.
+- 05/12/2026 (terceira rodada): identidade dos Shorts aprovada; S04 aprovado
+  (título "PRESO NO ARMÁRIO COM A CRUSH 🔒", o resto como proposto); Mixkit
+  aprovado como fonte dos efeitos; nos Shorts o Kromo usa as imagens
+  oficiais e só as cenas são novas e em pé; rede "sem restrição" fica; os
+  créditos extras da ElevenLabs foram comprados pelo usuário [usuário].
