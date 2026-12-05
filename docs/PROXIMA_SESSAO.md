@@ -527,13 +527,14 @@ Ficaram:
    o canal está verificado e marcado "Não é para crianças".
 3. **O app do Google:** a resposta veio cortada ("ficou l"). Ficou "Em
    produção"? Perguntado de novo.
-4. **A API do YouTube** [observado em 05/12/2026]: o token é trocado sem
-   erro, mas o `channels.list` dá 403 ("YouTube Data API v3 has not been used
-   in project 812398757668"). O usuário precisa ligar a YouTube Data API v3
-   (e a Analytics) no projeto 812398757668 ou dizer se o cliente foi criado em
-   outro projeto. O token do Kromoverso veio sem `yt-analytics.readonly`.
-   Também há no ambiente `YT_TOKEN_GEOHISTORY`, `_KUBO`,
-   `_HISTORIASEMVIDEO` e `_QUADROOCULTO` (outros canais; mesmo erro).
+4. **A API do YouTube: resolvida** [medido, 05/12/2026]. O usuário ligou a
+   YouTube Data API v3; o `channels.list?mine=true` respondeu certo para os 5
+   tokens: Kromoverso (@kromoverso), GeoHistory (@geohistory11), Histórias em
+   Vídeo (@historiasemvideo11), KuBo (@o_kubo11) e Quadro Oculto
+   (@canal_quadrooculto). **Falta:** os 5 tokens vieram sem o escopo
+   `yt-analytics.readonly` (só `youtube.upload` e `youtube.force-ssl`); para
+   ler as estatísticas, gerar cada token de novo com os 3 escopos. Postar já
+   funciona sem ele.
 
 ## 7. O que mudou no fim da sessão
 

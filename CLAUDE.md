@@ -192,8 +192,8 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 - Vídeo 01 pronto (`producao/video-01/video-01-1080p60.mp4`, fora do git);
   **não postar ainda** [usuário]. Google Cloud feito pelo usuário; as 3
-  variáveis funcionam, mas a YouTube Data API v3 não está ligada no projeto
-  do cliente (403; o usuário liga).
+  variáveis funcionam e o token abre o Kromoverso (testado em 05/12/2026);
+  os tokens ainda estão sem o escopo de estatísticas.
 - Thumbnails do vídeo 01: 6 da rodada 1 guardadas; prompts da rodada 2
   (com "F") e plano do teste A/B aprovados; o usuário gera a rodada 2.
 - Imagens dos Shorts S01 e S04 completas e conferidas; falta montar.
