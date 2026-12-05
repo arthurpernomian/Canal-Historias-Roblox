@@ -71,6 +71,7 @@ from medir_voz import silabas  # noqa: E402
 W, H, QPS, SR = 1920, 1080, 30, 48000
 PROPORCAO = None  # None: o recorte tem a proporção da imagem (16:9); nos Shorts, 9/16
 TELA = (2304, 1296)  # cada plano é montado 20% maior que o vídeo, para o zoom não perder nitidez
+TELA_EM_PE = (1296, 2304)  # nos Shorts com imagens em pé: 20% maior que 1080 x 1920
 FONTE = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
 # As fontes que a legenda pode usar ("fonte" na parte "legenda" do montagem.json). A Montserrat
 # Black (licença SIL OFL, em ferramentas/fontes/) é a do vídeo modelo: redonda e larga, como a
@@ -721,11 +722,31 @@ def fonte(tamanho):
     return ImageFont.truetype(FONTE, max(8, round(tamanho)))
 
 
+def cobrir(im, tamanho):
+    """A imagem no `tamanho` sem distorcer: se a proporção for outra (uma imagem deitada num
+    Short em pé, por exemplo), corta o excesso das bordas, pelo meio, antes de redimensionar."""
+    w, h = im.size
+    alvo = tamanho[0] / tamanho[1]
+    if abs(w / h - alvo) > 0.02 * alvo:
+        if w / h > alvo:
+            nw = round(h * alvo)
+            im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+        else:
+            nh = round(w / alvo)
+            im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    return im.resize(tamanho, Image.LANCZOS) if im.size != tuple(tamanho) else im
+
+
 def carregar_fundo(pasta, arq):
     im = Image.open(os.path.join(pasta, arq)).convert('RGB')
-    if im.size != TELA:
-        im = im.resize(TELA, Image.LANCZOS)
-    return im.convert('RGBA')
+    if TELA != TELA_EM_PE:  # vídeos longos: como sempre foi (a imagem é esticada até 16:9)
+        return (im.resize(TELA, Image.LANCZOS) if im.size != TELA else im).convert('RGBA')
+    # Shorts em pé: nunca esticar. O ChatGPT entrega 1024 x 1536 (2:3); para 9:16 saem uns 8%
+    # de cada lado, por isso os prompts pedem o importante longe das bordas da esquerda e da direita
+    w, h = im.size
+    if abs(w / h - TELA[0] / TELA[1]) > 0.02 * TELA[0] / TELA[1]:
+        print(f'aviso: {arq} tem {w}x{h}; para ficar 9:16, cortei as bordas pelo meio')
+    return cobrir(im, TELA).convert('RGBA')
 
 
 def montar_cartao(fundo, c):
@@ -1541,10 +1562,13 @@ def main():
         base = m.pop('base')  # a receita dos Shorts tem a do canal como base, e assim por diante
         with open(os.path.join(RAIZ, base), encoding='utf-8') as f:
             m = juntar_com_base(json.load(f), m)
-    global W, H, PROPORCAO
-    if m.get('formato') == 'vertical':  # Shorts: 1080 x 1920, um recorte 9:16 de cada plano
+    global W, H, PROPORCAO, TELA
+    if m.get('formato') == 'vertical':  # Shorts: 1080 x 1920
         W, H = 1080, 1920
-        PROPORCAO = W / H
+        if m.get('imagens_em_pe'):  # as imagens já vêm em pé (9:16) e entram inteiras, sem recorte
+            TELA = TELA_EM_PE
+        else:  # o jeito antigo: um recorte 9:16 de cada imagem deitada (reprovado no trailer)
+            PROPORCAO = W / H
     with open(os.path.join(RAIZ, m['roteiro']), encoding='utf-8') as f:
         linhas = linhas_dos_trechos(f.read(), m)
     if len(linhas) != len(m['planos']):

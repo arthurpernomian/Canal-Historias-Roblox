@@ -406,3 +406,31 @@ def test_profundidade_o_personagem_anda_mais_que_o_cenario(tmp_path):
     assert abs(x1b - x1a) > 10                               # a deriva anda uns 20 px
     assert abs(x15b - x15a) == pytest.approx(1.5 * abs(x1b - x1a), rel=0.15)
     assert (l15b / l15a - 1) == pytest.approx(1.5 * (l1b / l1a - 1), rel=0.25)
+
+
+def test_short_em_pe_nao_estica_a_imagem_deitada(tmp_path, monkeypatch):
+    import montar_teste as mt
+    monkeypatch.setattr(mt, 'TELA', mt.TELA_EM_PE)
+    # uma imagem 2:3 (o que o ChatGPT entrega em pé): metade esquerda preta, metade direita branca
+    im = Image.new('RGB', (1024, 1536), (0, 0, 0))
+    im.paste((255, 255, 255), (512, 0, 1024, 1536))
+    im.save(tmp_path / 'em-pe.png')
+    f = mt.carregar_fundo(str(tmp_path), 'em-pe.png')
+    assert f.size == mt.TELA_EM_PE
+    a = np.asarray(f.convert('L')).astype(int)
+    meio = mt.TELA_EM_PE[0] // 2
+    # cortou as bordas pelo meio: a divisa preto/branco continua no centro, sem esticar
+    assert a[:, meio - 20].mean() < 10 and a[:, meio + 20].mean() > 245
+
+
+def test_video_longo_continua_esticando_como_antes(tmp_path):
+    import montar_teste as mt
+    Image.new('RGB', (1536, 1024), (10, 20, 30)).save(tmp_path / 'deitada.png')
+    f = mt.carregar_fundo(str(tmp_path), 'deitada.png')
+    assert f.size == mt.TELA
+
+
+def test_cobrir_corta_a_imagem_alta_demais_por_cima_e_por_baixo():
+    import montar_teste as mt
+    im = Image.new('RGB', (900, 2400), (0, 0, 0))
+    assert mt.cobrir(im, (1296, 2304)).size == (1296, 2304)

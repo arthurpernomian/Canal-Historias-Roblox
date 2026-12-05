@@ -8,6 +8,7 @@
  ],
  "sobre": "Short 01, trailer do vídeo 01 (\"NÃO TIRE ZERO AQUI 😭\", título aprovado pelo usuário): o gancho do vídeo modelo aprovado (as 17 linhas de 0:00 a 0:44), em pé, com a receita dos Shorts. Termina no \"eu preciso voltar pra segunda-feira\", que manda para o vídeo longo.",
  "base": "cerebro/modelo/montagem-short.json",
+ "imagens_em_pe": false,
  "saida": "short-01-nao-tire-zero-aqui.mp4",
  "folhas": [
   "roteiros/01-zero-vira-zumbi/imagens"
