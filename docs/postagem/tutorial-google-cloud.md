@@ -45,7 +45,14 @@ por canal).
    playlists. A terceira só lê as estatísticas (visualizações, retenção),
    para melhorar os próximos vídeos; precisa da YouTube Analytics API ligada.
    Não marque mais nada [usuário, 05/12/2026].
-4. **Audience** (em português, **Público-alvo**) → no quadro "Status da
+4. Antes de publicar, o Google pede, em **Branding**: a **página inicial**
+   `https://arthurpernomian.github.io/`, a **política de privacidade**
+   `https://arthurpernomian.github.io/privacidade.html` (o campo dos Termos de
+   Serviço fica vazio) e, em **Domínios autorizados**, `arthurpernomian.github.io`
+   (sem `https://`). As duas páginas estão no repositório público
+   `arthurpernomian/arthurpernomian.github.io` (GitHub Pages, branch `main`),
+   criado pelo usuário em 05/12/2026. Salve.
+5. **Audience** (em português, **Público-alvo**) → no quadro "Status da
    publicação", **Publish app** (**Publicar app**) → **Confirm**. O app passa de "Testing" para
    **"In production"**. **Este passo é importante:** em "Testing", a
    autorização vence a cada 7 dias. Como o app é só seu, ele não precisa da

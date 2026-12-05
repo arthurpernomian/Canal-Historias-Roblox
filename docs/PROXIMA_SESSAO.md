@@ -286,7 +286,13 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   "arthur77atendimento-org"). A tela de autorização e o cliente ainda estavam
   sendo feitos. O Google Auth Platform se acha pela barra de pesquisa, ou em
   `console.cloud.google.com/auth/overview?project=postagem-canais-516815`.
-  A API certa é a YouTube Data API v3 (não a Analytics). Seguir o tutorial
+  A API certa é a YouTube Data API v3 (não a Analytics).
+  Escopos: `youtube.upload`, `youtube.force-ssl` e `yt-analytics.readonly`.
+  Página inicial e política de privacidade (exigidas para publicar o app):
+  `https://arthurpernomian.github.io/` e `.../privacidade.html`, no
+  repositório público `arthurpernomian/arthurpernomian.github.io` (GitHub
+  Pages, branch `main`; a API de Pages é bloqueada pelo proxy, mas o site
+  publica sozinho no push). Seguir o tutorial
   `docs/postagem/tutorial-google-cloud.md`:
   - projeto `postagem-canais`;
   - YouTube Data API v3;
