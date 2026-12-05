@@ -1,5 +1,15 @@
 # Short S01: as imagens (lote único, em pé, para a narração de 2:53)
 
+> **Mudou de novo (05/12/2026): o Kromo não ganha folhas novas.** O usuário
+> decidiu: "Use as imagens que já temos. O que precisa ser adaptado são as
+> imagens da cena de forma que fiquem adaptadas para o uso nos shorts". Por
+> isso as 7 folhas do Kromo (a parte 2, imagens 6 a 12) **não serão
+> geradas**: os prompts ficam guardados só como registro. Na tabela da
+> montagem, o Kromo agora usa as peças oficiais de `producao/avatar/oficial/`
+> (`pose-...` e `expressao-...`), e a cena do encurralamento (35) anexa a
+> folha de 4 vistas oficial no lugar da `kromo-poses-1`. O lote caiu de 36
+> para **29 imagens**.
+
 > **O que mudou (05/12/2026).** Esta página substitui os 24 prompts da versão
 > de 1 min. Agora é um lote único e completo para a narração de 2:53, feito
 > com a identidade visual dos Shorts (`cerebro/shorts/identidade.md`): o
@@ -31,24 +41,29 @@ Situação em 05/12/2026: **[proposta], depende da aprovação da identidade dos
 Shorts** (`cerebro/shorts/identidade.md`). A narração (`roteiro.md`, 2:53) foi
 aprovada pelo usuário. Nenhuma imagem do S01 foi gerada ainda.
 
-São **36 imagens**, todas novas e só deste Short; nada vem do vídeo 01
-[usuário: "Cada shorts vai precisa das próprias imagens"]:
+São **29 imagens para gerar** (eram 36; as 7 folhas do Kromo saíram), todas
+novas e só deste Short; nada vem do vídeo 01 [usuário: "Cada shorts vai
+precisa das próprias imagens"]. O Kromo vem das imagens oficiais [usuário,
+05/12/2026: "Use as imagens que já temos"]:
 
 | Tipo | Quantas | Quais |
 |---|---|---|
-| Folhas de personagem (fundo transparente) | 18 | a diretora 5, o Kromo 7, a Bia 2, o Juca 2, o mercador 1, os alunos 1 |
+| Folhas de personagem (fundo transparente) | 11 | a diretora 5, a Bia 2, o Juca 2, o mercador 1, os alunos 1 (as 7 do Kromo não se geram: parte 2) |
 | Cenários vazios (em pé) | 8 | corredor, sala de aula, cantina, pátio, sala da diretora, fim do corredor de noite, beco e beco com a barraca fechada |
 | Objetos (fundo transparente) | 8 | 6 sozinhos (os que aparecem bem de perto) e 2 folhas de 4 objetos |
 | Cenas completas (em pé) | 2 | o encurralamento e o pátio cheio de alunos olhando |
+| O Kromo | 0 | as peças oficiais de `producao/avatar/oficial/` (poses e expressões do Kromo gente) |
 
 **Quantos cortes** [medido no `roteiro.md`]: são 97 linhas em 2:53. As 20
 linhas de 3 s ou mais viram dois cortes, como manda o alvo (nenhum plano
 acima de 3 s): **117 cortes, uns 40 por minuto** (o alvo é de 35 a 45), com
 planos de 1,5 s em média. Com cenário vazio e personagem recortado, os 8
-cenários servem para 56 dos 117 cortes, e as 18 folhas dão 72 peças de
-personagem: quase todo corte tem uma pose ou uma expressão diferente. Pela
-tabela do fim, 46 cortes (39%) têm uma pose de ação; a meta é 30% ou mais
-[medido na tabela].
+cenários servem para 56 dos 117 cortes; as 11 folhas dão 44 peças dos
+outros personagens, e o Kromo tem as 26 peças oficiais (12 expressões e 14
+poses): quase todo corte tem uma pose ou uma expressão diferente. Pela
+tabela do fim, com as peças oficiais do Kromo, 40 cortes (34%) têm uma pose
+de ação (eram 46 com as folhas novas); a meta é 30% ou mais [medido na
+tabela].
 
 ## Como gerar
 
@@ -182,9 +197,16 @@ Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-## Parte 2. O Kromo (anexe `producao/avatar/oficial/folha-4-vistas.png` em todas)
+## Parte 2. O Kromo (NÃO GERAR: use as peças oficiais)
 
-### 6. Kromo: poses 1 (a fuga)
+> **Não gere as imagens 6 a 12** [usuário, 05/12/2026: "Use as imagens que já
+> temos"]. O Kromo dos Shorts usa as imagens oficiais de
+> `producao/avatar/oficial/` (as poses `pose-...` e as expressões
+> `expressao-...`, recortadas pelo `ferramentas/avatar_pecas.py`), sem folhas
+> novas. Os 7 prompts abaixo ficam só como registro. A tabela da montagem, no
+> fim, já aponta a peça oficial mais parecida para cada corte.
+
+### 6. Kromo: poses 1 (a fuga) (não gerar)
 
 Salve como `roteiros/s01-diretora-apaixonada/imagens/kromo-poses-1.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
 Entra em: 1:17 e 1:49 (correndo), 1:23 (pulando a janela), 2:11 (sem
@@ -207,7 +229,7 @@ Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-### 7. Kromo: poses 2 (o preço da poção)
+### 7. Kromo: poses 2 (o preço da poção) (não gerar)
 
 Salve como `roteiros/s01-diretora-apaixonada/imagens/kromo-poses-2.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
 Entra em: 0:35 (as moedas), 0:37 (o videogame), 0:38 (o boné) e 0:39
@@ -230,7 +252,7 @@ Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-### 8. Kromo: poses 3 (a Bia e o plano)
+### 8. Kromo: poses 3 (a Bia e o plano) (não gerar)
 
 Salve como `roteiros/s01-diretora-apaixonada/imagens/kromo-poses-3.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
 Entra em: 0:07 (acenando), 0:12 (ensaiando), 0:40 (cochichando) e 0:46
@@ -253,7 +275,7 @@ Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-### 9. Kromo: poses 4 (os esconderijos e o fim)
+### 9. Kromo: poses 4 (os esconderijos e o fim) (não gerar)
 
 Salve como `roteiros/s01-diretora-apaixonada/imagens/kromo-poses-4.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
 Entra em: 1:57 (na lata de lixo), 1:59 (estátua), 2:27 e 2:46 (sentado na
@@ -276,7 +298,7 @@ Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-### 10. Kromo: expressões 1 (a Bia e o desespero)
+### 10. Kromo: expressões 1 (a Bia e o desespero) (não gerar)
 
 Salve como `roteiros/s01-diretora-apaixonada/imagens/kromo-expr-1.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
 Entra em: 0:02 (sem graça), 0:04 e 2:35 (apaixonado), 0:15 (envergonhado) e
@@ -300,7 +322,7 @@ Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-### 11. Kromo: expressões 2 (as reações)
+### 11. Kromo: expressões 2 (as reações) (não gerar)
 
 Salve como `roteiros/s01-diretora-apaixonada/imagens/kromo-expr-2.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
 Entra em: 0:49, 1:36 e 2:49 (desconfiado), 0:59 e 2:15 (boquiaberto), 1:15
@@ -324,7 +346,7 @@ Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-### 12. Kromo: expressões 3 (a meia-noite e o fim)
+### 12. Kromo: expressões 3 (a meia-noite e o fim) (não gerar)
 
 Salve como `roteiros/s01-diretora-apaixonada/imagens/kromo-expr-3.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
 Entra em: 1:56 (chorando), 2:19 (esperando, de olhos fechados), 2:23
@@ -694,7 +716,8 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, supe
 
 ### 35. O encurralamento
 
-Salve como `roteiros/s01-diretora-apaixonada/imagens/cena-encurralado.png`. Anexe `roteiros/s01-diretora-apaixonada/imagens/kromo-poses-1.png`,
+Salve como `roteiros/s01-diretora-apaixonada/imagens/cena-encurralado.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png` (o Kromo oficial; a
+folha `kromo-poses-1` não vai ser gerada),
 `roteiros/s01-diretora-apaixonada/imagens/diretora-apaixonada.png` e `roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png`. Entra em: 2:14 ("E
 ela me encurralou.").
 
@@ -723,32 +746,34 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeç
 
 1. Conferir cada imagem com a identidade visual dos Shorts e com as oficiais
    do Kromo (medir e olhar lado a lado); a errada volta com o pedido pronto.
-2. Pôr as 20 folhas (as 18 de personagem e as 2 de objetos) na lista
+2. Pôr as 13 folhas (as 11 de personagem e as 2 de objetos) na lista
    `FOLHAS` do `ferramentas/avatar_pecas.py`, na ordem da grade (em cima à
    esquerda, em cima à direita, embaixo à esquerda, embaixo à direita), com
    o prefixo `s01-` (por exemplo, `s01-diretora-correndo`).
-3. Montar com o `montagem.json` em pé (base `montagem-short.json`) e passar
-   no `conferir_padrao.py` com os alvos de Short.
+3. Montar com o `montagem.json` em pé (base `montagem-short.json`), com as
+   peças oficiais do Kromo, e passar no `conferir_padrao.py` com os alvos de
+   Short.
 
 ## A montagem: linha do roteiro → imagem
 
 Folhas: o número depois do nome é o desenho da grade (1 em cima à esquerda,
 2 em cima à direita, 3 embaixo à esquerda, 4 embaixo à direita). "+" quer
-dizer recortado por cima do cenário. As linhas de 3 s ou mais têm dois cortes
+dizer recortado por cima do cenário. As peças do Kromo (`pose-...` e
+`expressao-...`) são as oficiais de `producao/avatar/oficial/` (05/12/2026). As linhas de 3 s ou mais têm dois cortes
 (a coluna "2º corte"); o resto é um corte só. Total: 117 cortes.
 
 | # | Tempo | Linha (começo) | Imagem (1º corte) | 2º corte |
 |---|---|---|---|---|
 | 1 | 0:00 | A diretora da minha escola se apaixonou... | `c-corredor` + `diretora-apaixonada` 1, vindo para a câmera | |
-| 2 | 0:02 | E a culpa foi toda minha. | `kromo-expr-1` 1, close | |
-| 3 | 0:04 | Eu era apaixonado pela Bia. | `c-patio` + `bia-poses` 1 andando + `kromo-expr-1` 2 no canto de baixo à esquerda | |
+| 2 | 0:02 | E a culpa foi toda minha. | `expressao-envergonhado`, close | |
+| 3 | 0:04 | Eu era apaixonado pela Bia. | `c-patio` + `bia-poses` 1 andando + `expressao-apaixonado` no canto de baixo à esquerda | |
 | 4 | 0:05 | A menina mais legal da sala. | `bia-expr` 1, close | |
-| 5 | 0:07 | Ela nem sabia que eu existia. | `c-patio` + `bia-poses` 1 passando + `kromo-poses-3` 1 acenando | |
+| 5 | 0:07 | Ela nem sabia que eu existia. | `c-patio` + `bia-poses` 1 passando + `pose-10-acenando` | |
 | 6 | 0:08 | Eu deixei um bilhete na mesa dela. | `c-sala` (perto de uma carteira) + `objetos-escola` 2 | |
 | 7 | 0:10 | Ela usou pra jogar o chiclete fora. | `c-sala` + `bia-poses` 2 | |
-| 8 | 0:12 | Treinei um "oi" na frente do espelho... | `objetos-escola` 4 com `kromo-poses-3` 2 dentro | `kromo-poses-3` 2, close |
-| 9 | 0:15 | Na hora, saiu "oi, Bia, bom dia, boa noite". | `kromo-expr-1` 3 | `bia-expr` 3 (curiosa, sem entender) |
-| 10 | 0:18 | Eu estava desesperado. | `kromo-expr-1` 4, soco forte | |
+| 8 | 0:12 | Treinei um "oi" na frente do espelho... | `objetos-escola` 4 com `expressao-confiante` dentro | `pose-14-joinha`, close |
+| 9 | 0:15 | Na hora, saiu "oi, Bia, bom dia, boa noite". | `expressao-assustado` | `bia-expr` 3 (curiosa, sem entender) |
+| 10 | 0:18 | Eu estava desesperado. | `expressao-chorando`, soco forte | |
 | 11 | 0:18 | Foi aí que, num beco da cidade, um mercador me chamou. | `c-beco` vazio, a câmera avança | `c-beco` + `mercador` 4 chamando |
 | 12 | 0:22 | Capa roxa, sorriso enorme... | `c-beco` + `mercador` 2 | |
 | 13 | 0:24 | "Psiu. Problema com o coração, garoto?" | `mercador` 4, close | |
@@ -756,20 +781,20 @@ dizer recortado por cima do cenário. As linhas de 3 s ou mais têm dois cortes
 | 15 | 0:29 | "Poção do amor. Um gole..." | `c-beco` + `mercador` 1 + `pocao` | `mercador` 3 contando moedas (de olho no Kromo) |
 | 16 | 0:33 | "O efeito dura doze horas." | `pocao` girando; contador "12:00:00" (edição) | |
 | 17 | 0:34 | "E não tem devolução." | `mercador` 2, close | |
-| 18 | 0:35 | Custou a minha mesada inteira. | `c-beco` + `kromo-poses-2` 1 | |
-| 19 | 0:37 | E o meu videogame. | `c-beco` + `kromo-poses-2` 2 | |
-| 20 | 0:38 | E o meu boné da sorte. | `c-beco` + `kromo-poses-2` 3 | |
-| 21 | 0:39 | Valeu cada centavo. | `kromo-poses-2` 4 | |
-| 22 | 0:40 | O plano era perfeito. | `c-sala` + `kromo-poses-3` 3 + `juca-poses-1` 4 | |
+| 18 | 0:35 | Custou a minha mesada inteira. | `c-beco` + `expressao-surpreso` | |
+| 19 | 0:37 | E o meu videogame. | `c-beco` + `expressao-triste` | |
+| 20 | 0:38 | E o meu boné da sorte. | `c-beco` + `expressao-chorando` | |
+| 21 | 0:39 | Valeu cada centavo. | `expressao-apaixonado` + `pocao` | |
+| 22 | 0:40 | O plano era perfeito. | `c-sala` + `pose-08-pensando` + `juca-poses-1` 4 | |
 | 23 | 0:41 | Na hora do almoço, o Juca... | `c-sala` + `juca-poses-2` 1 | `objetos-escola` 1 na mesa, a câmera aproxima |
-| 24 | 0:46 | Quando ela voltasse, eu ia estar bem na frente dela. | `c-sala` + `kromo-poses-3` 4 | `kromo-expr-1` 2 |
-| 25 | 0:49 | Só tinha um problema. | `kromo-expr-2` 1 | |
+| 24 | 0:46 | Quando ela voltasse, eu ia estar bem na frente dela. | `c-sala` + `pose-05-bracos-cruzados` | `expressao-piscando` |
+| 25 | 0:49 | Só tinha um problema. | `expressao-pensativo` | |
 | 26 | 0:50 | O Juca tinha perdido os óculos... | `c-corredor` + `juca-poses-1` 1 | |
 | 27 | 0:52 | Sem óculos, ele não enxerga nem a própria mão. | `juca-poses-1` 2 | `juca-poses-1` 2, close no rosto |
 | 28 | 0:55 | Ele entrou na sala apertando os olhos... | `c-sala` + `juca-poses-1` 1 atravessando | |
 | 29 | 0:57 | achou uma garrafinha... | `c-sala` (mesa da professora) + `garrafa-diretora` | |
 | 30 | 0:58 | e despejou a poção inteira. | `juca-poses-1` 3 | |
-| 31 | 0:59 | Só que não era a garrafinha da Bia. | `kromo-expr-2` 2 | |
+| 31 | 0:59 | Só que não era a garrafinha da Bia. | `expressao-surpreso` | |
 | 32 | 1:01 | Era a garrafinha da DIRETORA. | `garrafa-diretora`, soco forte | |
 | 33 | 1:03 | A Diretora Gertrudes. | `c-corredor` + `diretora-poses-1` 1 | |
 | 34 | 1:03 | A mulher mais brava da escola. | `diretora-normal` 1, close | |
@@ -777,62 +802,62 @@ dizer recortado por cima do cenário. As linhas de 3 s ou mais têm dois cortes
 | 36 | 1:08 | Ela pegou a garrafinha e deu um gole... | `c-corredor` + `diretora-poses-1` 3 | `diretora-poses-1` 3, close |
 | 37 | 1:11 | Os olhos dela viraram dois corações. | `diretora-normal` 1 troca para `diretora-apaixonada` 1 | |
 | 38 | 1:13 | E a primeira pessoa que ela viu... | `diretora-apaixonada` 1, a câmera aproxima | |
-| 39 | 1:15 | fui eu. | `kromo-expr-2` 3, soco forte | |
+| 39 | 1:15 | fui eu. | `expressao-assustado`, soco forte | |
 | 40 | 1:15 | "KROMO! MEU DOCINHO DE COCO!" | `c-corredor` + `diretora-poses-1` 4, tremor | |
-| 41 | 1:17 | Eu corri. | `c-corredor` + `kromo-poses-1` 1 atravessa a tela | |
+| 41 | 1:17 | Eu corri. | `c-corredor` + `pose-02-correndo` atravessa a tela | |
 | 42 | 1:17 | Ela correu atrás. | `c-corredor` + `diretora-poses-2` 1 atravessa a tela | |
-| 43 | 1:18 | Me escondi no armário do corredor. | `c-corredor` + `kromo-poses-1` 4 | |
+| 43 | 1:18 | Me escondi no armário do corredor. | `c-corredor` + `expressao-assustado` (espiando por trás de um armário) | |
 | 44 | 1:20 | Ela abriu a porta e suspirou... | `c-corredor` + `diretora-apaixonada` 3 | `diretora-apaixonada` 3, bem de perto |
-| 45 | 1:23 | Pulei pela janela da cantina. | `c-cantina` + `kromo-poses-1` 2 | |
+| 45 | 1:23 | Pulei pela janela da cantina. | `c-cantina` + `pose-06-pulando` | |
 | 46 | 1:24 | Ela pulou também. | `c-cantina` + `diretora-poses-2` 2 | |
 | 47 | 1:25 | De salto alto. | `sapatos`, de perto | |
 | 48 | 1:26 | E caiu em pé, sem desarrumar o coque. | `c-cantina` + `diretora-poses-2` 3 | |
-| 49 | 1:28 | No meio da aula de matemática... buquê | `c-sala` + `diretora-poses-2` 4 entrando | `kromo-expr-2` 2 |
+| 49 | 1:28 | No meio da aula de matemática... buquê | `c-sala` + `diretora-poses-2` 4 entrando | `expressao-surpreso` |
 | 50 | 1:32 | E colocou em cima do meu boletim. | `boletim` + `buque` caindo em cima | |
 | 51 | 1:34 | Todas as minhas notas viraram dez. | `boletim` de perto (os dez na edição) | |
-| 52 | 1:36 | Até a de educação física... | `kromo-expr-2` 1 | |
+| 52 | 1:36 | Até a de educação física... | `expressao-pensativo` | |
 | 53 | 1:38 | Na hora da saída, ela cantou no alto-falante... | `c-patio` (o alto-falante) | `c-patio` + `diretora-poses-3` 1 |
 | 54 | 1:41 | Uma música inteira com o meu nome. | `c-patio` + `alunos` 2 e 3 | |
 | 55 | 1:43 | Rimando Kromo com "meu amor de cromo". | `diretora-poses-3` 1, close | |
 | 56 | 1:45 | A escola inteira parou pra olhar pra mim. | `cena-patio-alunos` | |
 | 57 | 1:47 | Inclusive a Bia. | `bia-expr` 2 | |
-| 58 | 1:48 | Eu tinha que desfazer aquilo. | `kromo-expr-2` 4 | |
-| 59 | 1:49 | Corri até o beco do mercador. | `c-beco` + `kromo-poses-1` 1 | |
+| 58 | 1:48 | Eu tinha que desfazer aquilo. | `expressao-confiante` | |
+| 59 | 1:49 | Corri até o beco do mercador. | `c-beco` + `pose-02-correndo` | |
 | 60 | 1:51 | A barraca estava fechada. | `c-beco-fechado` | |
 | 61 | 1:52 | Tinha uma placa: "Volto em doze horas." | `c-beco-fechado` + `objetos-escola` 3 (texto na edição) | |
 | 62 | 1:54 | O relógio da praça marcava seis da tarde. | `relogios` 1; contador "06:00:00" | |
-| 63 | 1:56 | Seis horas fugindo. | `kromo-expr-3` 1 | |
-| 64 | 1:57 | Me escondi na lata de lixo. | `c-patio` + `kromo-poses-4` 1 | |
+| 63 | 1:56 | Seis horas fugindo. | `expressao-chorando` | |
+| 64 | 1:57 | Me escondi na lata de lixo. | `c-patio` + `pose-03-sentado` (escondido atrás de um banco) | |
 | 65 | 1:59 | Ela achou. | `c-patio` + `diretora-poses-3` 2 | |
-| 66 | 1:59 | Me fingi de estátua no pátio. | `c-patio` + `kromo-poses-4` 2 | |
-| 67 | 2:01 | Ela deu um abraço na estátua. | `c-patio` + `kromo-poses-4` 2 + `diretora-poses-3` 3 | |
+| 66 | 1:59 | Me fingi de estátua no pátio. | `c-patio` + `pose-04-apontando`, parado e duro como estátua | |
+| 67 | 2:01 | Ela deu um abraço na estátua. | `c-patio` + `pose-04-apontando` + `diretora-poses-3` 3 | |
 | 68 | 2:03 | O Juca tentou ajudar... | `c-patio` + `juca-poses-2` 2 atravessa a tela | `juca-poses-2` 2, close no capuz de sapo |
 | 69 | 2:06 | Ela nem olhou pra ele. | `diretora-normal` 1 | |
 | 70 | 2:08 | "Esse aí tem o capuz errado." | `diretora-normal` 4 | |
 | 71 | 2:09 | Onze e meia da noite. | `relogios` 2; contador "00:30:00" | |
-| 72 | 2:11 | Sem fôlego, eu fui parar no fim do corredor. | `c-fim-corredor` vazio | `c-fim-corredor` + `kromo-poses-1` 3 |
+| 72 | 2:11 | Sem fôlego, eu fui parar no fim do corredor. | `c-fim-corredor` vazio | `c-fim-corredor` + `pose-09-caido` |
 | 73 | 2:14 | E ela me encurralou. | `cena-encurralado` | |
-| 74 | 2:15 | Sem saída. | `kromo-expr-2` 2 | |
+| 74 | 2:15 | Sem saída. | `expressao-surpreso` | |
 | 75 | 2:15 | Ela fechou os olhos... | `c-fim-corredor` + `diretora-apaixonada` 2, a câmera aproxima | |
 | 76 | 2:17 | fez biquinho... | `diretora-apaixonada` 2, mais perto | |
-| 77 | 2:17 | chegou mais perto... | `kromo-expr-2` 3, tremendo | |
+| 77 | 2:17 | chegou mais perto... | `expressao-assustado`, tremendo | |
 | 78 | 2:18 | Eu olhei pro relógio. | `relogios` 3; contador "00:01:00" | |
-| 79 | 2:19 | Onze e cinquenta e nove. | `kromo-expr-3` 2 | |
+| 79 | 2:19 | Onze e cinquenta e nove. | `expressao-triste` | |
 | 80 | 2:20 | E bateu meia-noite. | `relogios` 4, soco forte; contador "00:00:00" | |
 | 81 | 2:21 | Ela piscou. | `diretora-apaixonada` 4 | |
 | 82 | 2:22 | Ajeitou os óculos. | `c-fim-corredor` + `diretora-poses-3` 4 | |
-| 83 | 2:23 | "Kromo? O que você está fazendo...?" | `diretora-normal` 4 | `kromo-expr-3` 3 |
+| 83 | 2:23 | "Kromo? O que você está fazendo...?" | `diretora-normal` 4 | `expressao-feliz` |
 | 84 | 2:26 | "Pra minha sala. AGORA." | `diretora-normal` 2, soco | |
-| 85 | 2:27 | Levei uma advertência... | `c-sala-diretora` + `kromo-poses-4` 3 | `kromo-poses-4` 3, close |
+| 85 | 2:27 | Levei uma advertência... | `c-sala-diretora` + `pose-03-sentado` | `expressao-triste`, close |
 | 86 | 2:30 | Mas no dia seguinte, a Bia sentou do meu lado. | `c-sala` + `bia-poses` 3 | |
-| 87 | 2:32 | "Você é o menino que pulou a janela...?" | `bia-expr` 3 | `kromo-expr-3` 4 |
-| 88 | 2:35 | "Foi a coisa mais corajosa que eu já vi." | `bia-expr` 4 | `kromo-expr-1` 2 |
-| 89 | 2:38 | Hoje a Bia é minha amiga. | `c-patio` + `bia-poses` 4 + `kromo-poses-4` 4 | |
+| 87 | 2:32 | "Você é o menino que pulou a janela...?" | `bia-expr` 3 | `expressao-envergonhado` |
+| 88 | 2:35 | "Foi a coisa mais corajosa que eu já vi." | `bia-expr` 4 | `expressao-apaixonado` |
+| 89 | 2:38 | Hoje a Bia é minha amiga. | `c-patio` + `bia-poses` 4 + `expressao-rindo` | |
 | 90 | 2:39 | E o Juca achou os óculos. | `c-patio` + `juca-poses-2` 3 | |
 | 91 | 2:41 | Estavam na cabeça dele o tempo todo. | `juca-poses-2` 4, de perto | |
 | 92 | 2:43 | E a diretora... | `c-sala-diretora` vazia | |
 | 93 | 2:44 | nunca mais foi a mesma comigo. | `c-sala-diretora` + `diretora-normal` 3 | |
-| 94 | 2:46 | Toda semana, ela acha um motivo... | `c-sala-diretora` + `kromo-poses-4` 3 | `diretora-normal` 3, close |
-| 95 | 2:49 | E ontem... | `kromo-expr-2` 1 | |
+| 94 | 2:46 | Toda semana, ela acha um motivo... | `c-sala-diretora` + `pose-03-sentado` | `diretora-normal` 3, close |
+| 95 | 2:49 | E ontem... | `expressao-pensativo` | |
 | 96 | 2:49 | a minha advertência veio com um coraçãozinho. | `advertencia`, bem de perto | |
 | 97 | 2:51 | Será que o efeito passou mesmo? | `diretora-normal` 4; os olhos brilham em rosa por um quadro (edição) | |
