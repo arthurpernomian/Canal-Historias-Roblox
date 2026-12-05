@@ -34,14 +34,19 @@ por canal).
    - **Contact information:** o seu e-mail → **Next**
    - Marque "I agree to the Google API Services: User Data Policy" →
      **Continue** → **Create**.
-3. **Data Access** → **Add or remove scopes**. Na busca, marque estas duas e
-   clique em **Update** e depois em **Save**:
-   - `.../auth/youtube.upload`
-   - `.../auth/youtube.force-ssl`
+3. **Data Access** → **Add or remove scopes**. Marque estas três (se não
+   aparecerem na tabela, cole as linhas inteiras em **Manually add scopes** e
+   clique em **Add to table**), depois **Update** e **Save**:
+   - `https://www.googleapis.com/auth/youtube.upload`
+   - `https://www.googleapis.com/auth/youtube.force-ssl`
+   - `https://www.googleapis.com/auth/yt-analytics.readonly`
 
    A primeira sobe os vídeos. A segunda troca a thumbnail, as legendas e as
-   playlists.
-4. **Audience** → **Publish app** → **Confirm**. O app passa de "Testing" para
+   playlists. A terceira só lê as estatísticas (visualizações, retenção),
+   para melhorar os próximos vídeos; precisa da YouTube Analytics API ligada.
+   Não marque mais nada [usuário, 05/12/2026].
+4. **Audience** (em português, **Público-alvo**) → no quadro "Status da
+   publicação", **Publish app** (**Publicar app**) → **Confirm**. O app passa de "Testing" para
    **"In production"**. **Este passo é importante:** em "Testing", a
    autorização vence a cada 7 dias. Como o app é só seu, ele não precisa da
    verificação do Google. Na hora de autorizar, vai aparecer um aviso "app não
@@ -65,7 +70,7 @@ por canal).
    own OAuth credentials** → cole o **Client ID** e o **Client secret** →
    feche a janelinha.
 3. À esquerda, no campo "Input your own scopes", cole:
-   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly`
    e clique em **Authorize APIs**.
 4. Escolha a sua conta e **escolha o canal** (por exemplo, Kromoverso). No
    aviso "app não verificado", clique em **Avançado** e depois em **Acessar
