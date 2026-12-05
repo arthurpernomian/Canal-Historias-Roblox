@@ -1085,6 +1085,13 @@ perguntar ao usuário].
   `desempenho_youtube.py`, com 10 testes sem rede (155 no total); o pacote do
   vídeo 01 (`roteiros/01-zero-vira-zumbi/postagem.json`, `"aprovado": false`)
   [proposta]; a thumb-3 em JPG 1280x720 (304 KB).
+- [usuário] **Conferência semanal automática do desempenho dos canais:**
+  "Ok". Tarefa agendada "Desempenho semanal dos canais do YouTube"
+  (`trig_0176RFxxUg7uN1mEso7Ah58D`), toda segunda às 7h47 de Brasília, numa
+  sessão nova, com aviso no celular; só lê. Ela não tem conectores (não
+  precisa: usa as variáveis do ambiente).
+- [usuário] **O pacote de postagem pronto para cada Short e cada longo,
+  depois do vídeo 01:** "Ok" (`cerebro/postagem.md`, parte 8).
 - [observado] O vídeo 01 em 1080p60 não está nesta máquina (a máquina da
   nuvem foi trocada; o arquivo fica fora do git). Para postar, montar de novo
   (umas 2 a 3 h) ou o usuário manda o arquivo.
@@ -1362,3 +1369,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026 (sessão "Canal Kromo 05"): o usuário ligou a YouTube Data API v3; o `channels.list` funcionou: `YT_TOKEN_KROMOVERSO` abre o Kromoverso, e os outros 4 tokens abrem GeoHistory, Histórias em Vídeo, KuBo e Quadro Oculto [medido]. Os 5 estão sem `yt-analytics.readonly` [medido].
 - 05/12/2026 (sessão "Canal Kromo 05"): o app do Google ("Postagem dos canais") está "Em produção", público Externo [usuário, com foto em `docs/postagem/fotos/2026-12-05-publico-alvo-em-producao.jpg`].
 - 05/12/2026 (sessão "Canal Kromo 05"): teste dos títulos com "Roblox" e uns 90 caracteres; o melhor vira o padrão [usuário]; programa de postagem e de desempenho escritos; pacote do vídeo 01 [proposta].
+- 05/12/2026 (sessão "Canal Kromo 05"): conferência semanal automática do desempenho (toda segunda, 7h47) e o pacote de postagem pronto para cada Short e longo [usuário].

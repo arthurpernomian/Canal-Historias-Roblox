@@ -69,6 +69,11 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      depois a versão `--qps 60 --crf 18`. Também falta a legenda .srt (a
      montagem não grava os tempos das palavras; `youtube.srt_de_palavras`
      está pronto) e os capítulos.
+   - **Automação** [usuário, 05/12/2026]: todo Short e longo sai com o
+     `postagem.json` pronto; a tarefa agendada "Desempenho semanal dos canais
+     do YouTube" (`trig_0176RFxxUg7uN1mEso7Ah58D`, segunda 7h47 de Brasília,
+     sessão nova, aviso no celular) roda o `desempenho_youtube.py` e grava em
+     `referencias/dados/desempenho/`. Primeira vez: 07/12/2026.
    - **Teste dos títulos** [usuário]: com "| Animação Roblox" e uns 90
      caracteres; o melhor vira o padrão (`cerebro/postagem.md`, parte 3).
    - **Thumbnails do vídeo 01:** a rodada 1 (6 imagens geradas pelo

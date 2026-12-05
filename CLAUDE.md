@@ -91,6 +91,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   em `roteiros/01-zero-vira-zumbi/postagem.json`, esperando aprovação.
 - Postar: `ferramentas/postar_youtube.py PACOTE` (confere) e `--confirmar`
   (envia, só com `"aprovado": true`); desempenho: `desempenho_youtube.py CANAL`.
+  Todo Short e todo longo sai da montagem com o `postagem.json` pronto; toda
+  segunda às 7h47 uma tarefa agendada confere o desempenho dos canais
+  (`cerebro/postagem.md`, parte 8) [usuário, 05/12/2026].
 - Um projeto do Google Cloud serve para todos os canais, com uma autorização
   por canal (`docs/postagem/tutorial-google-cloud.md`). Todos os canais ficam
   na mesma conta Google. Projeto criado: `postagem-canais-516815`. As chaves ficam só
@@ -195,8 +198,8 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 ## Onde paramos
 
 - Vídeo 01 pronto (`producao/video-01/video-01-1080p60.mp4`, fora do git);
-  **não postar ainda** [usuário]. Google Cloud feito pelo usuário; as 3
-  os 5 tokens abrem o canal certo, com os 3 escopos; falta ligar a YouTube
+  **não postar ainda** [usuário]. Google Cloud feito pelo usuário; os 5
+  tokens abrem o canal certo, com os 3 escopos; falta ligar a YouTube
   Analytics API. O arquivo do vídeo 01 não está na máquina nova: montar de novo.
 - Thumbnails do vídeo 01: 6 da rodada 1 guardadas; prompts da rodada 2
   (com "F") e plano do teste A/B aprovados; o usuário gera a rodada 2.

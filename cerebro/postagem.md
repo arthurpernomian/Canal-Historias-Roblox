@@ -145,3 +145,14 @@ versões**, para o "Testar e comparar".
 
 Título, descrição, as 3 thumbnails, a data e a hora, e o comentário para
 fixar. Ele aprova, e o programa agenda.
+
+**Todo Short e todo longo sai da montagem com o pacote pronto** [usuário,
+05/12/2026: "o mesmo pacote pronto para cada Short e cada vídeo longo - Ok"]:
+um `postagem.json` na pasta do roteiro, no modelo de
+`roteiros/01-zero-vira-zumbi/postagem.json` (Short com `"tipo": "short"`),
+com `"aprovado": false` até o ok do usuário.
+
+**Conferência semanal automática** [usuário, 05/12/2026]: toda segunda às
+7h47 (Brasília), uma tarefa agendada abre uma sessão nova, roda o
+`desempenho_youtube.py` nos canais com `YT_TOKEN_*`, grava o resumo em
+`referencias/dados/desempenho/` e avisa no celular. Só lê; nunca posta.
