@@ -87,8 +87,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   e o render de cinema com olhos maiores (só nas thumbs) aprovados; a prova
   fica com "F" ("o 0 saía parecendo a letra o").
 - **O vídeo 01 ainda não é postado** ("Não posta ainda"). Títulos: 3 do
-  usuário para o teste (`DECISOES.md`, "Título do vídeo 01"). Pacote pronto
-  em `roteiros/01-zero-vira-zumbi/postagem.json`, esperando aprovação.
+  usuário para o teste (`DECISOES.md`, "Título do vídeo 01"). Pacote em
+  `roteiros/01-zero-vira-zumbi/postagem.json` **aprovado** [usuário, 05/12/2026].
 - Postar: `ferramentas/postar_youtube.py PACOTE` (confere) e `--confirmar`
   (envia, só com `"aprovado": true`); desempenho: `desempenho_youtube.py CANAL`.
   Todo Short e todo longo sai da montagem com o `postagem.json` pronto; toda
@@ -198,13 +198,14 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 ## Onde paramos
 
 - Vídeo 01 pronto (`producao/video-01/video-01-1080p60.mp4`, fora do git);
-  **não postar ainda** [usuário]. Google Cloud feito pelo usuário; os 5
-  tokens abrem o canal certo, com os 3 escopos; falta ligar a YouTube
-  Analytics API. O arquivo do vídeo 01 não está na máquina nova: montar de novo.
+  **não postar ainda** [usuário]. Google Cloud completo: os 5 tokens abrem
+  o canal certo, com os 3 escopos, e a YouTube Analytics API responde 200
+  [medido, 05/12/2026]. O arquivo do vídeo 01 não está na máquina nova: montar de novo.
 - Thumbnails do vídeo 01: 6 da rodada 1 guardadas; prompts da rodada 2
   (com "F") e plano do teste A/B aprovados; o usuário gera a rodada 2.
 - Imagens dos Shorts S01 e S04 completas e conferidas; falta montar.
-- Próximo passo: o usuário aprova o pacote do vídeo 01 e liga a Analytics
-  API; eu monto o vídeo 01 de novo, depois os 2 Shorts e a narração da
+- Pacote de postagem do vídeo 01 aprovado [usuário, 05/12/2026].
+- Próximo passo: eu monto o vídeo 01 de novo (depois, o envio, com o ok do
+  usuário para postar), depois os 2 Shorts e a narração da
   história 20 com mais falas.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

@@ -1083,8 +1083,13 @@ perguntar ao usuário].
 - [usuário] "Vamos preparar para postar sozinho e automação de conteúdo."
   Feito: `ferramentas/youtube.py`, `postar_youtube.py` e
   `desempenho_youtube.py`, com 10 testes sem rede (155 no total); o pacote do
-  vídeo 01 (`roteiros/01-zero-vira-zumbi/postagem.json`, `"aprovado": false`)
-  [proposta]; a thumb-3 em JPG 1280x720 (304 KB).
+  vídeo 01 (`roteiros/01-zero-vira-zumbi/postagem.json`) e a thumb-3 em JPG
+  1280x720 (304 KB). **Pacote aprovado** ("Aprovado o pacote de postagem",
+  05/12/2026) [usuário]: `"aprovado": true`. O envio ainda espera o vídeo
+  montado de novo e o ok para postar ("Não posta ainda" continua).
+- [usuário] Ligou a YouTube Analytics API no projeto `postagem-canais-516815`
+  (foto: `docs/postagem/fotos/2026-12-05-youtube-analytics-api-ativada.jpg`).
+  O `reports` do Kromoverso respondeu 200 [medido]. Google Cloud completo.
 - [usuário] **Conferência semanal automática do desempenho dos canais:**
   "Ok". Tarefa agendada "Desempenho semanal dos canais do YouTube"
   (`trig_0176RFxxUg7uN1mEso7Ah58D`), toda segunda às 7h47 de Brasília, numa
@@ -1371,3 +1376,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026 (sessão "Canal Kromo 05"): teste dos títulos com "Roblox" e até 90 caracteres; o melhor vira o padrão [usuário]; programa de postagem e de desempenho escritos; pacote do vídeo 01 [proposta].
 - 05/12/2026 (sessão "Canal Kromo 05"): conferência semanal automática do desempenho (toda segunda, 7h47) e o pacote de postagem pronto para cada Short e longo [usuário].
 - 05/12/2026 (sessão "Canal Kromo 05"): títulos com **no máximo 90 caracteres** ("Limite de 90") [usuário]; o `postar_youtube.py` recusa acima disso.
+- 05/12/2026: YouTube Analytics API ligada pelo usuário e testada (200) [medido]; Google Cloud completo; pacote de postagem do vídeo 01 aprovado (`"aprovado": true`) [usuário]; o envio espera o vídeo montado de novo e o ok para postar.
