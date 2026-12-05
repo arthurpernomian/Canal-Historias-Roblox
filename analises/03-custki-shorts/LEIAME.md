@@ -20,6 +20,7 @@ Legenda: **[observado]**, **[deduzido]**, **[chute]**, **[proposta]**.
 | `53-corrida-natacao-mais-lenta/C.md` | C do #53, "A CORRIDA MAIS LENTA 😭" (14 milhões). Formato aprovado pelo usuário |
 | `62-pior-goleiro-do-mundo/C.md` | C do #62, "NÃO PARE O GOL 😭" (10,4 milhões) |
 | `23-quanto-mais-velho-mais-rapido/C.md` | C do #23, "NÃO FAÇA 100 ANOS! 😭🎂" (10,8 milhões) |
+| `retencao-shorts.md` | 12 Shorts olhados quadro a quadro (1º segundo, composição em pé, cor, legenda, contador, fim e loop) e a retenção (1ª frase, viradas, virada principal, final). Base da identidade dos Shorts (`cerebro/shorts/identidade.md`) |
 
 Como refazer: `medir_movimento.py VIDEO PASTA --vertical` (a câmera, os
 cortes e os personagens), Demucs + `som_niveis.py` + `som_trocas.py` (o som),

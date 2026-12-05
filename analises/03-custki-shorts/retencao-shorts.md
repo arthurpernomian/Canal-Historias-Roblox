@@ -154,24 +154,135 @@ O que se repete:
 
 ### A7. O último quadro e o loop [observado]
 
-| Short | Últimos 5 s | O último quadro emenda no primeiro? |
-|---|---|---|
-| #53 | O protagonista nadando, depois o rosto de perto, assustado, e a piada final | Sim: termina na mesma piscina, de lado, como o 1º quadro |
-| #7 | Sala de aula; o contador de um colega no "1 m"; o protagonista de perto, com cara de esperto | Não, mas termina num contador, como começou |
-| #62 | O campinho; o goleiro defende; a menina diz "mano, você me fez..." | **Sim, de propósito:** a última fala para na metade e o 1º quadro completa ("...perder") |
-| #21 | O protagonista olha para baixo: ele está fora do círculo; rosto de perto, boca em "O" | Não: termina num susto (fica a pergunta) |
-| #12 | "RECORDE: 12 SEG"; o irmão de capa de super-herói | Não |
-| #32 | Garoto correndo, depois 1 s quase preto ("eu vou te buscar") | Não: fim que abre outra história |
-| #22 | Noite, porta; o vizinho com "1" no skate, sorrindo | Não: deixa uma dúvida |
-| #42 | A janela; alguém igualzinho a ele espiando; 😱 | Não: deixa uma dúvida |
-| #10 | O jantar da família; a vovó com a placa "NÃO TEM PREÇO" | Não: fim de coração |
-| #15 | O protagonista desenhando o mapa à noite; a rua | Não |
-| #26 | Andando com o novo amigo; a loja de balões | Sim: termina na loja de balões, onde começou |
-| #6 | Pôr do sol, os dois andando juntos | Não: fim de coração |
+| Short | Últimos 5 s (imagem) | Última fala | Emenda no começo? |
+|---|---|---|---|
+| #53 | Nadando de cima; o rosto de perto, assustado; a piscina de lado | "...eu nado muito mal de verdade, demorei três dias" (piada) | Quase: a última imagem é a piscina de lado, como a primeira |
+| #7 | Sala de aula; o colega com "1 m" (vermelho); o protagonista de perto, com cara de esperto | "...e o único que estava a 1 metro dele era eu" | Não: uma revelação que abre outra história |
+| #62 | O campinho; o goleiro se joga; a menina de braços abertos | "mano, você me fez perder" | **Sim:** é a mesma fala e o mesmo gesto do começo |
+| #21 | O protagonista olha para baixo; rosto de perto, boca em "O" | "...eu estava de pé fora do círculo" | Não: susto final |
+| #12 | "RECORDE: 12 SEG" (texto na tela); o irmão em casa | "...ele diz que agora o super-herói é ele" | Não: volta a uma fala do meio (o "super-herói" dos 52 s) |
+| #32 | O garoto correndo; 1 s quase preto | "...eu vou te buscar!" | Não: promessa |
+| #22 | Noite, a porta; o menino do skate com "1" | "...agora quem tinha um dia só era ele" | Não: a regra passa para outro |
+| #42 | A janela acesa; um sósia espiando; 😱 | "...alguém igualzinho a mim" | Não: susto final |
+| #10 | O jantar com 30 pratos; a vovó com a placa "NÃO TEM PREÇO" | "...a minha avó nunca mais vai ficar sozinha" | Não: volta aos "dois pratos" dos 21 s |
+| #15 | O protagonista desenhando o mapa; a rua de noite | "...continuo desenhando a cidade inteira, por via das dúvidas" | Não: piada pequena |
+| #26 | Andando com o irmão; a loja de balões | "...mas ninguém lembra quem era o dono da loja de balões" | Quase: a loja do 1º quadro |
+| #6 | Pôr do sol; os dois andando | "...o que mais te envergonha é justamente o que salva alguém" | Não: a moral |
 
-- Só 3 de 12 emendam o último quadro no primeiro. O que se repete é outra
-  coisa: **o último plano mostra o mesmo objeto ou lugar do começo** (o
-  contador, a loja, a piscina) em 7 de 12.
-- **O último quadro é um rosto de perto ou uma revelação** (o sósia, o "1",
-  fora do círculo) em 6 de 12. Não há tela final, logotipo nem pedido de
-  inscrição na imagem em nenhum.
+- **Loop de verdade só em 1 de 12** (#62). Mas **o fim sempre volta a algo do
+  começo ou do meio** (a fala, o lugar, o objeto, o número) em 9 de 12.
+- **Três jeitos de terminar:** a regra passa para outra pessoa ou aparece um
+  perigo novo (#7, #21, #22, #32, #42: 5 de 12); o fim de coração que paga
+  algo plantado (#10, #12, #6, #26: 4); a piada (#53, #62, #15: 3).
+- A última palavra fica a menos de 0,5 s do fim do Short. Não há pausa, tela
+  final, logotipo ou pedido de inscrição na imagem.
+- Cuidado com o `medidas-63.csv`: nas "últimas palavras" de 5 Shorts aparece
+  "Nesta cidade..." ou "A minha...", mas é o começo do Short seguinte da
+  coletânea, não um loop.
+
+## B. A retenção de um Short
+
+Base: o texto de 8 Shorts (#7, #22, #10, #21, #12 transcritos hoje; #53, #62
+e #23 dos Cs) e as primeiras e últimas palavras dos outros (`medidas-63.csv`).
+
+### B1. A primeira frase [observado]
+
+| Short | 1ª frase (resumida, só para medir) | Palavras | Segundos |
+|---|---|---|---|
+| #12 | a regra: correr transforma em ouro | 6 | 2,6 |
+| #10 | a regra: todo mundo tem um preço na cabeça | 11 | 2,8 |
+| #22 | a regra: dá para ver quantos dias cada um tem | 12 | 4,1 |
+| #21 | a regra: um círculo vermelho apareceu em volta de cada casa | 16 | 4,3 |
+| #62 | o fim da história: defendi um gol e o outro reclamou | 13 | 4,3 |
+| #53 | o fim da história: ajudei um nadador e ele reclamou | 18 | 4,4 |
+| #7 | a regra: um contador mostra a distância até o perigo | 21 | 4,7 |
+
+- **De 6 a 21 palavras, de 2,6 a 4,7 s.** Em todos, a premissa está clara
+  antes dos 5 s. É o mesmo tempo em que a curva de partes mais vistas cai
+  para um terço (#53: 1,00 → 0,39 aos 2 s → 0,23 aos 3 s; #23: 0,35 aos 3 s).
+- Dois jeitos: **a regra do mundo** ("Nesta cidade...", 38 de 63) ou **a
+  contradição** (fiz uma coisa boa e me xingaram: #53, #62). As duas
+  carregam uma pergunta sem resposta: "e aí, o que acontece?".
+- A 2ª frase já explica o preço da regra (o que acontece se...), e de 2 a 5
+  exemplos engraçados vêm logo depois, até uns 10% a 20% do Short.
+- **O "eu" entra cedo:** o problema passa a ser do narrador entre 3% e 21%
+  do Short (#22 aos 4 s; #10 aos 15 s; #21 aos 28 s; #7 aos 27 s; #12 aos
+  34 s). [observado]
+
+### B2. O gancho visual do 1º segundo [observado; ver A1]
+A regra está **desenhada** no 1º quadro (o número em cima da cabeça, as
+pernas de ouro) e muda na frente do espectador (o número desce, a casa
+racha). O título não aparece na tela.
+
+### B3. O título: promessa e entrega [observado]
+- Os títulos são a regra ou uma ordem, em maiúsculas, com 1 ou 2 emojis: "A
+  CORRIDA MAIS LENTA 😭", "NÃO PARE O GOL 😭", "NÃO FAÇA 100 ANOS! 😭🎂",
+  "DON'T SNEEZE HERE! 😭" e "THE DANGEROUS COUNTER ⚠️" (na lista em inglês do
+  YouTube; os outros 7 aparecem só com o nome de produção).
+- **A promessa é entregue nos primeiros 5 a 15 s** (a regra explicada) e
+  **nunca entrega a virada**: o título diz o mundo, não o que acontece nele.
+  [observado nos 5; "nunca" é deduzido]
+
+### B4. As viradas [observado; contado à mão no texto]
+
+| Short | Duração | Viradas | Uma a cada | Virada principal | Segunda revelação |
+|---|---|---|---|---|---|
+| #7 | 139 s | 8 | 17 s | 60% (alguém escondido no carro) | 97% (o colega com 1 m) |
+| #22 | 119 s | 9 | 13 s | 63% ("não era azar, era uma troca") | 92% (o menino do skate) |
+| #10 | 132 s | 9 | 15 s | 64% (a cidade inteira chega) | 93% (o preço do vilão) |
+| #21 | 146 s | 10 | 15 s | 57% (os círculos levam para a caverna) | 98% (fora do círculo) |
+| #12 | 158 s | 10 | 16 s | 61% ("então eu corri") | 87% (a regra era outra: fugir, não correr) |
+| #53 | 163 s | 9 | 18 s | 56% (o jato da piscina) | 85% (a pizza) |
+
+- **Uma virada a cada 13 a 18 s** (8 a 10 por Short).
+- **A virada principal fica entre 56% e 64%** do Short; uma **segunda
+  revelação entre 85% e 98%**, quase colada no fim.
+- As palavras de virada são poucas: "mas", "aí", "então", "até que", "de
+  repente" somam de 1,5 a 4,4 por minuto. **A virada vem marcada pelo tempo**
+  ("até aquela terça", "na sexta", "no meio da noite", "no domingo") e por um
+  **número que muda** (o contador, o preço, os metros): de 8 a 24 números
+  falados por Short.
+- **Escadas e listas** em todos: os dias da semana com o preço subindo (#10),
+  as rodadas (#21), as tentativas (#53), "6 metros, 4, 2, 1" (#7).
+- **Plantar e pagar dentro do Short:** o que é plantado entre 15% e 40% volta
+  entre 85% e 100%: os "dois pratos" (21 s → 126 s, #10), o dentista e o
+  "super-herói" (52-62 s → 116-156 s, #12), "mano, você me fez perder" (#62).
+
+### B5. Como termina [observado; ver A7]
+- A última fala é a revelação, a piada ou a volta de algo plantado, e o
+  Short acaba **na hora** (menos de 0,5 s depois).
+- No #23, os últimos 3 s são a parte **mais vista** do Short (sobe de 0,03
+  para 1,00). [observado] Quem chega ao fim revê o fim ou deixa recomeçar.
+  [deduzido]
+- **Nenhum dos 8 textos pede inscrição, curtida ou comentário.** Nenhum diz o
+  nome do canal. [observado]
+
+### B6. Os comentários [observado nos Cs; os de hoje foram bloqueados]
+As crianças citam as piadas visuais, explicam a história umas às outras,
+apontam furos ("por que a vovó não foi desclassificada") e brincam com a
+regra. [observado em #53 e #23] **A regra absurda e o furo puxam
+comentário.** [deduzido]
+
+### B7. O que muda de um Short para um vídeo longo [deduzido, comparando com
+o C de "cobrir o rosto" e o vídeo 01]
+
+| | Vídeo longo | Short |
+|---|---|---|
+| Começo | gancho + promessa do que vem ("no fim, você vai ver...") | só a regra ou a contradição, sem promessa do futuro |
+| Contexto | apresenta o narrador, a cidade, a escola | nada: o mundo se explica pelos exemplos |
+| Personagens | muitos, com nome e história | 1 a 3; o resto é "o vizinho", "a moça do café" |
+| Plantar e pagar | ao longo de 25 min, muitos | 1 ou 2, plantados até 40% e pagos no fim |
+| Viradas | uma por bloco, com respiro | uma a cada 13-18 s, sem respiro |
+| Voz | 167 ppm, com pausas de 0,35 s | 210 a 232 ppm, quase sem pausas |
+| Legenda | frase embaixo | uma palavra no meio |
+| Fim | fecha e chama o próximo | corta na última palavra; o fim volta ao começo |
+| Pedido de inscrição | pode ter | não tem |
+
+### B8. Cuidados para nós [observado no conteúdo; a regra é do canal]
+- O #7 tem morte (atropelamento, infarto) e um invasor no armário; o #21
+  usa um YouTuber de verdade como personagem; o #22 fala de "último dia".
+  Nada disso entra no nosso canal (`regras.md`: uma criança de 8 anos pode
+  ver tudo; nunca personagem famoso). Dá para usar só a **mecânica** (um
+  número que desce, uma regra que muda de dono), com perigos de brincadeira.
+- Nunca reaproveitar as regras, as falas ou os personagens destes Shorts:
+  aqui só ficam medidas e jeitos de fazer.
