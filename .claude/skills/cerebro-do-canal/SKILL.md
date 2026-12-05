@@ -13,7 +13,8 @@ efeitos. **O estilo não muda.** Tudo o que garante isso está em `cerebro/`
 
 ## O caminho, na ordem
 
-1. **Leia** `cerebro/regras.md`, `cerebro/temas.md`, `cerebro/prompt.md` e
+1. **Leia** `cerebro/regras.md`, `cerebro/retencao.md` (Shorts:
+   `cerebro/shorts/identidade.md`), `cerebro/temas.md`, `cerebro/prompt.md` e
    `cerebro/biblioteca/LEIAME.md`; para escolher peças, cenários, objetos e
    planos, a `cerebro/biblioteca/biblioteca.json` (ou as pranchas).
 2. **Ficha de estilo + base da história** (`temas.md`, parte 6; o modelo da
@@ -86,4 +87,6 @@ o Kromo sem a descrição fixa ou sem a imagem de referência.
 - `python3 -I -m pytest -q ferramentas/test_cerebro.py`: confere os prompts
   das `imagens.md`.
 - As 7 perguntas de `regras.md`, parte 7. Todas "sim".
+- As 10 perguntas de `retencao.md`, parte 4 (Shorts: a lista de
+  `shorts/identidade.md`). Todas "sim" ou explicadas ao usuário.
 - Prompts que vão só no chat (sem `imagens.md`) seguem a mesma receita.

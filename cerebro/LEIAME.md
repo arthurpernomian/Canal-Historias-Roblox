@@ -36,6 +36,7 @@ ficha de estilo e a base da história; só depois da aprovação, o roteiro, a
 
 | Arquivo ou pasta | O quê |
 |---|---|
+| `retencao.md` | Como prender a atenção, gerar curiosidade e segurar até o fim nos vídeos longos (análise dos vídeos do Drive, 05/12/2026), com a conferência de 10 perguntas de todo roteiro |
 | `regras.md` | O DNA: o vídeo modelo aprovado (parte 0), o que nunca muda (quem conta, o visual, o movimento, a voz, a história, a embalagem) e a lista de conferir antes de mostrar |
 | `modelo/montagem-base.json` | A receita da montagem do vídeo modelo (câmera, cor, legenda, tratamento da voz, música). Todo `montagem.json` começa com `"base"` apontando para ela |
 | `modelo/alvos.json` | Os números que todo vídeo precisa ter (cortes, câmera, cores, volume, música, ritmo da voz). Quem confere: `ferramentas/conferir_padrao.py` |
