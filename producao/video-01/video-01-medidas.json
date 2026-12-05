@@ -1,0 +1,12 @@
+{
+ "video": "video-01.mp4",
+ "duracao_s": 1613.77,
+ "cortes": 738,
+ "cortes_por_minuto": 27.4,
+ "plano_mais_curto_s": 0.7,
+ "plano_mais_longo_s": 6.43,
+ "plano_mediano_s": 2.07,
+ "palavras_por_minuto": 158.22,
+ "musica_abaixo_da_voz_db": 16.56,
+ "lufs": -14.0
+}

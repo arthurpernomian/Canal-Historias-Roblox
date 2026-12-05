@@ -1,2 +1,2 @@
-imagens medidas: 373 | saturação média 0.55 (quartis 0.50–0.60) | brilho médio 0.70
-paleta: #F0C033 14%, #C6AB8E 13%, #595E2A 12%, #2A261E 11%, #858076 11%, #70B2E9 10%, #96BC18 8%, #E1D9D5 7%, #CF7A1E 7%, #2B64B3 7%
+imagens medidas: 372 | saturação média 0.55 (quartis 0.50–0.62) | brilho médio 0.68
+paleta: #968E8E 13%, #5F5E36 13%, #2B291F 13%, #E0B574 11%, #3154AA 10%, #EEB31D 10%, #5DADE9 8%, #DBD3D0 8%, #BB6E2B 7%, #94B71A 7%

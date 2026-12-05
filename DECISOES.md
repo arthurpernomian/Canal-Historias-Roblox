@@ -6,7 +6,7 @@ resume as decisões e aponta para cá; o estado do trabalho e os próximos
 passos ficam em `docs/PROXIMA_SESSAO.md`. Os detalhes ficam nos arquivos
 indicados em cada parte.
 
-Atualizado em 04/12/2026.
+Atualizado em 05/12/2026.
 
 ## Regras deste arquivo
 
@@ -930,11 +930,15 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   `montagem-short.json`); análise dos gráficos de movimento dos Shorts;
   narrações de 2 a 3 min do S01 a S03 aprovadas; Roblox Studio em aberto
   [usuário].
-- 04/12/2026: vídeo 01 montado inteiro (26:54) e mandado; lote 4 com as 35
+- 04/12/2026: vídeo 01 montado inteiro (26:54; ainda não mandado); lote 4 com as 35
   imagens que faltam mandado; toda linha de 9 palavras ou mais vira dois
   cortes sozinha (para chegar aos 25 a 34 cortes por minuto do padrão)
   [minha escolha].
 - 04/12/2026: lote 4 recebido (35 imagens, todas passaram na conferência) e
-  posto nas cenas; vídeo 01 montado de novo (26:54, 27,4 cortes por minuto) e
-  mandado; faltam peças do Kromo pequeno (3), da mosca e da bibliotecária
+  posto nas cenas; vídeo 01 montado de novo (26:54, 27,4 cortes por minuto) (mandado em 05/12);
+  faltam peças do Kromo pequeno (3), da mosca e da bibliotecária
   [observado].
+- 05/12/2026: o vídeo 01 inteiro passou em todas as regras do padrão
+  (27,4 cortes por minuto; personagem se mexendo em 40% dos planos) e foi
+  mandado ao usuário em 720p [medido]. Os blocos 16 e 17 ficaram em 23
+  cortes por minuto, abaixo de 25 [medido].

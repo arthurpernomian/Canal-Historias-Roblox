@@ -1,6 +1,6 @@
 # Projeto: canal de histórias animadas no estilo Roblox
 
-Atualizado em 04/12/2026.
+Atualizado em 05/12/2026.
 
 O Claude Code lê este arquivo sozinho no começo de toda sessão. As sessões não
 lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
@@ -95,8 +95,8 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   E: pausa de 0,35 s entre os períodos e o começo deles mais alto, sem
   compressor, uns 167 palavras por minuto. Escolhas do usuário ("Voz 3", "Opção E").
 - Vídeo 01: a voz 3 lendo o texto (o usuário mandou o vídeo modelo como "a
-  voz que quero", 04/12/2026). Gerar ainda pede o ok do gasto (uns 10.600
-  créditos). Para os próximos vídeos, a voz ainda está em aberto (o usuário
+  voz que quero", 04/12/2026); gerada em 04/12/2026 (10.212 créditos). Shorts:
+  "Ainda não grave as vozes" (pedir o ok e o custo antes). Para os próximos vídeos, a voz ainda está em aberto (o usuário
   também quer narrar; guia em `producao/voz/guia-de-narracao.md`).
 - Música o tempo todo, uns 15 dB abaixo da voz, com paradas antes de piadas e
   revelações. As músicas de hoje são provisórias (Kevin MacLeod, CC BY 4.0).
@@ -143,7 +143,7 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 Rode o Python sempre com `-I`. Os comandos mais usados:
 
 ```
-python3 -I -m pytest -q ferramentas/                  # os testes (132 passavam em 04/12/2026)
+python3 -I -m pytest -q ferramentas/                  # os testes (139 passavam em 05/12/2026)
 python3 -I ferramentas/roteiro_medir.py roteiros/PASTA/roteiro.md --preencher
 python3 -I ferramentas/narrar.py PASTA                # mostra os caracteres (custo: × 0,44 crédito); não gasta
 python3 -I ferramentas/narrar.py PASTA --confirmar    # gera a voz: gasta créditos, pergunte antes
@@ -191,8 +191,9 @@ própria. Para a sessão seguinte começar com tudo:
 
 ## Onde paramos
 
-- Vídeo 01: montado de novo com o lote 4 (`producao/video-01/video-01.mp4`,
-  26:54; fora do git; `juntar_video.py`) e mandado em 04/12/2026. Faltam
-  peças do Kromo pequeno (3), da mosca e da bibliotecária (lote 5, se quiser).
-- Esperando o usuário: a opinião sobre o vídeo 01; qual história vem
-  antes da 21. Detalhes em `docs/PROXIMA_SESSAO.md` (leia e atualize).
+- Vídeo 01: montado inteiro com os lotes 1 a 4 (26:54; fora do git; montar
+  de novo: `docs/PROXIMA_SESSAO.md`, parte 2), passou no padrão e foi mandado
+  ao usuário (720p) em 05/12/2026. Esperando a opinião dele.
+- Próximo: o que o usuário pedir no vídeo 01; depois os ajustes do vídeo 01,
+  os prompts e a montagem em pé dos Shorts e a narração da história 20.
+- Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

@@ -1,6 +1,6 @@
 # Próxima sessão: o estado exato do trabalho
 
-Atualizado em 04/12/2026, na sessão que começou em 04/12/2026 (a anterior trabalhou de 02 a 04/12/2026).
+Atualizado em 05/12/2026, no fim da sessão de 04/12/2026 (passou da meia-noite).
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
@@ -10,12 +10,15 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 ## 0. Como começar
 
 - Ambiente da nuvem: **"Canal-Hist-rias-Stickerman"**.
-- Branch: **`claude/cloud-environment-setup-sj2adr`**, a única do
-  repositório. Se a sessão começar em outra:
+- Branch principal: **`claude/cloud-environment-setup-sj2adr`**. Todo o
+  trabalho está nela. Cada sessão também tem uma branch própria (a de
+  04/12/2026 foi `claude/epic-bell-a21ofl`, com o mesmo conteúdo). Se a
+  sessão começar em outra:
   `git fetch origin claude/cloud-environment-setup-sj2adr && git checkout claude/cloud-environment-setup-sj2adr`.
-- Confira as ferramentas: `python3 -I -m pytest -q ferramentas/` (132 testes
-  passavam em 04/12/2026). Se faltar alguma biblioteca, o script do ambiente
-  não rodou (parte 4).
+  Como salvar: `CLAUDE.md`, "Como salvar o trabalho".
+- Confira as ferramentas: `python3 -I -m pytest -q ferramentas/` (**139
+  testes passavam em 05/12/2026**). Se faltar alguma biblioteca, o script do
+  ambiente não rodou (parte 4).
 - Responda em português do Brasil, em linguagem simples. O usuário gosta de
   propostas prontas para aprovar ("Você me dá as ideias e eu aprovo").
 
@@ -27,99 +30,50 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    fazer as perguntas da parte 6 ("A confirmar"), registrar as respostas no
    `DECISOES.md` (e no `CLAUDE.md`, se mudar algo de lá) e esperar o ok do
    usuário antes de continuar.
-2. **Feito em 04/12/2026:** o usuário aprovou o vídeo modelo montado de novo
-   e a narração inteira do vídeo 01 (com a professora na parte 2). A voz do
-   vídeo 01 é a voz 3 com o tratamento E (`DECISOES.md`, "Decisões de
-   04/12/2026").
-3. **Vídeo 01 = prioridade do usuário (04/12/2026). Prompts em lotes.**
-   Lotes 1 e 2: gerados pelo usuário e aprovados na conferência (38 imagens,
-   em `roteiros/01-zero-vira-zumbi/imagens/` e `producao/avatar/oficial/`;
-   as folhas são cortadas pelo `avatar_pecas.py`). Lote 3 (pronto em
-   04/12/2026; 55 imagens: o que falta da parte 1, de 1:01 a 6:12): cópia em
-   `roteiros/01-zero-vira-zumbi/para-gerar-lote-3.md`. **Próximos:** os
-   lotes 4 a 7, um por parte (2 a 5), do mesmo jeito: cruzar cada linha do
-   `roteiro.md` com o que já existe (cenário vazio + peça recortada) e
-   escrever só o que falta; e montar a parte 1 assim que o lote 3 chegar.
-   **Toda imagem que chega é conferida** (medir, olhar ao lado das oficiais e
-   testar o corte das folhas) e as erradas voltam para o usuário refazer.
-4. **Histórias 20 e 21 (04/12/2026):** a base da 20 foi aprovada e as
-   respostas do usuário já estão nela (vilão aluno, mistério resolvido no
-   fim, duto, "ATRÁS"); o próximo passo é a narração, para aprovar.
-   **Shorts:** o trailer 01 (recorte da imagem deitada) foi reprovado:
-   "a imagem ficou distorcida". Regras novas: cada Short tem as próprias
-   imagens, em pé, e um formato próprio. Os Shorts de referência (63 do
-   Custki, no Drive) foram medidos: 3 Cs (#53, #62, #23; formato aprovado),
-   as medidas dos 63 e o modelo de Short proposto estão em
-   `analises/03-custki-shorts/` (o LEIAME tem a tabela de alvos). Se o
-   usuário aprovar, os alvos vão para `cerebro/modelo/alvos-short.json` e
-   para a receita dos Shorts. Os Shorts agora têm de 2 a 3 min [usuário];
-   os 3 estão em `roteiros/s01-*` (2:53), `s02-*` (2:24) e `s03-*` (2:10),
-   com as narrações novas esperando aprovação; depois, os prompts das peças
-   novas. A diretora do S01 ficou elegante, mais alta e com proporções de
-   adulta (os prompts 8, 9, 10 e 24 já foram trocados). A
-   montagem ainda não aceita imagens em pé (a tela de trabalho é 16:9):
-   isso precisa entrar no `montar_teste.py` antes de montar. A 21 está reservada: o usuário quer outra história
-   antes (propor uma, pela skill `cerebro-do-canal`; a próxima preferida do
-   banco é a 22).
-5. **[usuário] Gerar no ChatGPT o lote 3** e mandar (zip funciona bem).
-6. **[eu, em andamento: as da Duda e do Kromo zumbi estão no lote 2] Escrever as folhas que faltam.** O
-   roteiro pede expressões que as folhas ainda não têm:
-   - a Duda assustada, concentrada, pálida, pensativa, orgulhosa,
-     desconfiada e feliz, sorrindo sem rir (as folhas 8 e 9 têm: séria, brava,
-     surpresa, triste, nervosa, quase rindo, envergonhada e rindo);
-   - o Kromo zumbi sentado, caído, chorando, apaixonado, correndo e apontando
-     (hoje só existem a pose andando e 8 expressões). Os prompts entram no
-     pedido 6 de `producao/avatar/prompts-chatgpt.md`;
-   - os personagens novos, com a lista de expressões em "Para a produção" de
-     cada parte do roteiro: a mãe, a bibliotecária, a zumbizinha do primeiro
-     ano, o vigia de andador, o DJ, o policial, o Vitório zumbi, o Rimaldo
-     menino, o Kauã de novo gente, a avó, a pomba de gorro preto, o caracol,
-     entre outros.
-7. **[eu, depois da narração aprovada] Os prompts do resto das imagens do
-   vídeo 01**, pela skill `cerebro-do-canal`: cenários vazios em vários
-   ângulos, personagens novos e inserções (o "Para a produção" de cada parte
-   do roteiro diz quantos ângulos e quais lugares). Nenhuma imagem leva
-   texto: placas, telão e notas entram na edição. Antes de mostrar:
-   `python3 -I -m pytest -q ferramentas/test_cerebro.py`.
-8. **Decidido em 04/12/2026: a voz 3 lendo o texto, e o gasto foi liberado** (passo 10). Os 3 caminhos que havia:
-   - a voz 3 lendo o texto: uns **10.600 créditos** (24.190 caracteres de
-     narração × 0,44) [calculado em 04/12/2026];
-   - a gravação do usuário passada para a voz 3 no Voice Changer: uns 11 créditos
-     por segundo, uns **16.700** para 25:21;
-   - a voz do usuário, sem créditos. Nesse caso, o guia de narração precisa das
-     partes 2 a 5: hoje tem só a parte 1 (passo 9).
-   Em 04/12/2026, depois da narração: 95.198 usados de 241.000 (o limite
-   subiu); renova em 11/12/2026, 18:38 (UTC).
-9. **[eu] Se o usuário narrar:** atualizar o guia (`producao/voz/guia-de-narracao.md`
-   e a página do celular) com `ferramentas/guia_narracao.py`; as dicas de
-   cada bloco ficam em `roteiros/01-zero-vira-zumbi/narracao-dicas.json`, que
-   hoje cobre só a parte 1.
-10. **Feito em 04/12/2026: a narração do vídeo 01 foi gerada.** O começo
-    reaproveita as gravações do vídeo modelo; o resto são 20 blocos em
-    `roteiros/01-zero-vira-zumbi/narracao/` (10.212 créditos; LEIAME lá).
-    Falta ouvir os 87 pontos de `narracao/sons-fora-do-texto.txt` e pôr os
-    que forem "hum" no `"silenciar"` da montagem.
-11. **Feito em 04/12/2026: o vídeo 01 foi montado inteiro** (26:54) e
-    mandado ao usuário. Como: uma lista de cenas por bloco
-    (`producao/video-01/cenas/NN.jsonl`, uma cena por linha do roteiro) →
-    `ferramentas/cenas_para_montagem.py producao/video-01/video.json` →
-    `montar_teste.py` em cada `producao/video-01/blocos/NN/` (com
-    `--pecas PASTA_DAS_PEÇAS`, cortadas pelo `avatar_pecas.py`) → emendar o
-    `primeiro-minuto.mp4` + os 20 blocos com o `juntar_video.py` (vídeo copiado,
-    áudio AAC 192k, grava as medidas do vídeo inteiro) em `producao/video-01/video-01.mp4` (fora do git; também
-    `video-01-720p.mp4`, mais leve). Medidas (montagem com o lote 4): 26:54, 27,4 cortes por minuto
-    no vídeo inteiro (de 23 a 31,4 por bloco; 16 e 17 ficaram em 23), LUFS −14.
-    As músicas ficam em `producao/video-01/musicas/` (fora do git; baixar de
-    novo pelo `video.json`). O lote 4 (35 imagens) chegou, foi conferido,
-    entrou no `FOLHAS` do `avatar_pecas.py` e nas cenas, e o vídeo foi montado
-    de novo e mandado. Ainda sem peça própria: o Kromo pequeno rindo, correndo
-    e envergonhado (linhas 341, 362, 363), a mosca (127), a bibliotecária (214)
-    e o joinha do outdoor às 24:29 (fica para a edição). Se o usuário quiser,
-    um lote 5 pequeno com essas.
-12. **[usuário]** O que ainda falta decidir: `DECISOES.md`, parte 9 (o nome do
-    canal, "conteúdo para crianças", Shorts, a música e os efeitos, o tamanho
-    do gancho, a textura, se as duas histórias do teste do cérebro entram no
-    banco de ideias e outros).
+2. **[usuário] A opinião sobre o vídeo 01.** O vídeo inteiro, montado de
+   novo com o lote 4, foi mandado ao usuário em 05/12/2026, de madrugada
+   (a cópia leve, `producao/video-01/video-01-720p.mp4`). O que ele pedir de
+   mudança vem antes de tudo (o vídeo 01 é a prioridade dele).
+3. **[eu] Melhorias no vídeo 01 que não dependem do usuário** (propor e
+   fazer, se ele não pedir outra coisa):
+   - Os blocos 16 (23,4) e 17 (23,0) ficaram abaixo de 25 cortes por minuto
+     (o vídeo inteiro dá 27,4 e passa). Dá para dividir mais linhas nas cenas
+     (`producao/video-01/cenas/16-*.jsonl` e `17-*.jsonl`) e montar de novo
+     só esses blocos.
+   - Os 87 pontos de `roteiros/01-zero-vira-zumbi/narracao/sons-fora-do-texto.txt`
+     ainda não foram ouvidos: nenhum `montagem.json` dos blocos usa o
+     `"silenciar"`. Ouvir e silenciar os que forem "hum" de verdade.
+   - Efeitos sonoros que não têm som pronto (o esbarrão, o portão, a pomba e
+     outros) ficaram mudos. De onde vêm os efeitos ainda está em aberto
+     (`producao/som.md`).
+   - Peças que faltam (ficaram com substitutas): o Kromo pequeno rindo sem
+     capuz, correndo e envergonhado (linhas 341, 362 e 363 do roteiro), a
+     mosca (127) e a bibliotecária (214). Se o usuário quiser, escrever um
+     lote 5 pequeno, no mesmo formato do `roteiros/01-zero-vira-zumbi/lote-4-imagens.md`.
+     O joinha do outdoor às 24:29 fica para a edição (a peça não fica no
+     alto do cenário). Às 10:59 o Kromo já é zumbi; a pose de joinha é do
+     Kromo normal, por isso entrou o zumbi feliz.
+4. **[eu] Os Shorts S01 a S03** (alvos e receita aprovados em
+   `cerebro/modelo/alvos-short.json` e `montagem-short.json`; narrações de 2
+   a 3 min aprovadas; "o máximo de movimento possível"):
+   - Os `roteiros/s0*/imagens.md` foram escritos para as versões de 1 min
+     (24, 22 e 22 imagens). Falta escrever os prompts das peças que as
+     narrações de 2 a 3 min pedem a mais, em pé (9:16), só deste Short
+     (nunca reaproveitar imagens do vídeo 01).
+   - A montagem ainda não usa imagens em pé de verdade: o `montar_teste.py`
+     só faz um recorte 9:16 da tela de 16:9 (o jeito do trailer reprovado,
+     "a imagem ficou distorcida"). Fazer a montagem aceitar imagens 9:16
+     antes de montar qualquer Short.
+   - **[usuário]** A voz dos Shorts: "Ainda não grave as vozes". Antes de
+     gravar, calcular o custo com `narrar.py PASTA` e pedir o ok.
+5. **[eu] A narração da história 20** (`roteiros/20-menina-espia/historia.md`,
+   base aprovada): escrever o `roteiro.md` e mandar para aprovar, pela skill
+   `cerebro-do-canal`.
+6. **[usuário] Qual história vem antes da 21** (a 21 está reservada).
+   Proposta: a 22, "Preso no PARQUE com o meu RIVAL" (`ideias/banco-de-ideias.md`).
+7. **[usuário]** O que ainda falta decidir: `DECISOES.md`, parte 9 (o nome do
+   canal, "conteúdo para crianças", a música e os efeitos, o tamanho do
+   gancho, o cérebro, a voz dos próximos vídeos e outros).
 
 ## 2. O que está pronto, pela metade e testado
 
@@ -127,43 +81,37 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 | O quê | Onde | Testado? |
 |---|---|---|
-| O vídeo modelo (o primeiro minuto do vídeo 01, 62,5 s): legenda nova, profundidade, o Kromo acenando e a cena 13 refeita | `producao/testes/2026-12-03-primeiro-minuto/` (`primeiro-minuto.mp4`, `montagem.json`, `conferencia.txt` e o LEIAME, parte "O vídeo modelo, depois da aprovação") | Passou na conferência [medido]: 25,9 cortes por minuto, plano mediano de 2,37 s, soco de 2,9% em 100% dos planos, deriva de 1,93% e pan de 0,60% por segundo, saturação de 0,47, brilho de 0,62, −14 LUFS, música 16,1 dB abaixo da voz e 167 palavras por minuto. Só a meta de ação ficou abaixo: 7% dos planos, e a meta é 15%. O usuário ainda não viu esta versão |
-| A receita da montagem e os alvos do padrão | `cerebro/modelo/montagem-base.json` e `cerebro/modelo/alvos.json` | O minuto montado pela base saiu igual, byte por byte, ao montado com a receita escrita no próprio `montagem.json` [medido] |
-| A narração completa do vídeo 01 | `roteiros/01-zero-vira-zumbi/roteiro.md` | Medida em 04/12/2026 com `roteiro_medir.py --ppm 167`: 25:21, 4.232 palavras, 37% em falas, 10,8 palavras por frase, 19 linhas e 3,1 efeitos por minuto. Nenhuma sequência de 6 palavras igual às transcrições do Custki e da MSA. Pelas notas da parte 5, os 22 itens de "Plantar e pagar" da história voltam todos. **Não aprovada** |
-| Os prompts das 15 folhas de personagem do vídeo 01 | `roteiros/01-zero-vira-zumbi/imagens.md`, parte "Folhas dos personagens (o resto do vídeo)" | O `test_cerebro.py` passa. Ainda não geradas |
-| A base da história 21 ("Fui OBRIGADO a ser GUARDA-COSTAS da filha do PREFEITO por 7 dias 🕶️") | `roteiros/21-guarda-costas/historia.md` | **Não aprovada** |
-| A base da história 20 ("A menina que senta ATRÁS de mim é uma ESPIÃ 🕵️‍♀️") | `roteiros/20-menina-espia/historia.md` | **Aprovada** em 04/12/2026, com as respostas aplicadas (o vilão virou um aluno do 9º ano) |
-| As imagens do vídeo 01 que já existem (16, todas do ChatGPT) | `roteiros/01-zero-vira-zumbi/imagens/`: cenas 1A, 1B, 2, 3, 4B, 5 (com balões), 5-faixa (guardada), 6 a 13 e a folha da aluna | Conferidas: no estilo, sem texto [observado] |
-| O Kromo oficial: 4 vistas, 12 expressões e 10 poses, mais o Kromo zumbi (andando e 8 expressões) | `producao/avatar/oficial/` (17 arquivos) | Conferido [observado] |
-| O cérebro do canal: regras, 9 temas, modelos de prompt, biblioteca e o pacote do ChatGPT | `cerebro/` (mapa em `cerebro/LEIAME.md`) | O teste com uma ideia de terror e uma de curiosidade passou (6 de 6 prompts no padrão). Ainda é [proposta]: o usuário não aprovou (parte 9 do `DECISOES.md`) |
-| A biblioteca visual, versão 7 | `cerebro/biblioteca/biblioteca-visual.html` e https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp | Publicada em 03/12/2026, com a base e a profundidade |
+| **O vídeo 01 inteiro** (26:54), com os lotes 1 a 4 de imagens | `producao/video-01/video-01.mp4` e `video-01-720p.mp4` (fora do git; montar de novo com os comandos abaixo) | Passou em todas as regras do `conferir_padrao.py` em 05/12/2026 [medido]: 27,4 cortes por minuto, plano mediano de 2,07 s, soco de 2,9% em 94% dos planos, deriva de 1,93% e pan de 0,64% por segundo, saturação de 0,55, brilho de 0,68, −14 LUFS, música 16,56 dB abaixo da voz, 158 palavras por minuto e personagem se mexendo em 40% dos planos (a meta é 15%). Medidas em `producao/video-01/video-01-medidas.json` e `producao/video-01/movimento/` |
+| A linha de montagem do vídeo inteiro | cenas em `producao/video-01/cenas/NN-*.jsonl` (uma cena por linha do roteiro) → `python3 -I ferramentas/cenas_para_montagem.py producao/video-01/video.json` → `python3 -I ferramentas/montar_teste.py producao/video-01/blocos/BLOCO --pecas PASTA_DAS_PEÇAS` para cada um dos 20 blocos → `python3 -I ferramentas/juntar_video.py producao/video-01/video.json` → `python3 -I ferramentas/conferir_padrao.py producao/video-01/video-01.mp4` | As peças saem de `python3 -I ferramentas/avatar_pecas.py roteiros/01-zero-vira-zumbi/imagens PASTA` e de `... producao/avatar/oficial PASTA` (a mesma pasta). Cada bloco leva uns 3 min por minuto de vídeo; 3 blocos ao mesmo tempo cabem nos 4 processadores. O `conferir_padrao.py` no vídeo inteiro leva mais de 10 min: rode em segundo plano. A música fica em `producao/video-01/musicas/` (fora do git; baixada pelo `video.json`) |
+| Os lotes 1 a 4 de imagens do vídeo 01 (128 imagens) | `roteiros/01-zero-vira-zumbi/imagens/` e `producao/avatar/oficial/`; prompts em `imagens.md`, `para-gerar-lote-3.md` e `lote-4-imagens.md` | Todas conferidas [observado]. As folhas são cortadas pelo `avatar_pecas.py` (a lista `FOLHAS` diz o nome de cada peça, na ordem: em cima à esquerda, em cima à direita, embaixo à esquerda, embaixo à direita) |
+| A narração gravada do vídeo 01 | o começo reaproveita o vídeo modelo; o resto, 20 blocos em `roteiros/01-zero-vira-zumbi/narracao/` | Gerada em 04/12/2026 (10.212 créditos) |
+| O vídeo modelo (o primeiro minuto do vídeo 01, 62,5 s) | `producao/testes/2026-12-03-primeiro-minuto/` | Aprovado pelo usuário; é a abertura do vídeo inteiro |
+| A receita e os alvos do padrão | `cerebro/modelo/montagem-base.json` e `alvos.json` | — |
+| A receita e os alvos dos Shorts | `cerebro/modelo/montagem-short.json` e `alvos-short.json`; análise em `analises/03-custki-shorts/` | Aprovados pelo usuário em 04/12/2026 |
+| As bases e narrações dos Shorts S01 (2:53), S02 (2:24) e S03 (2:10) | `roteiros/s01-diretora-apaixonada/`, `s02-troquei-com-o-cachorro/`, `s03-tenis-que-corre-sozinho/` | Aprovadas; imagens ainda não geradas; voz não gravada |
+| A base da história 20 | `roteiros/20-menina-espia/historia.md` | Aprovada (vilão aluno do 9º ano, mistério resolvido no fim, duto, "ATRÁS" em maiúsculas) |
+| A base da história 21 | `roteiros/21-guarda-costas/historia.md` | Reservada pelo usuário |
+| O Kromo oficial e o Kromo zumbi | `producao/avatar/oficial/` | Conferido |
+| O cérebro do canal | `cerebro/` (mapa em `cerebro/LEIAME.md`) | Ainda [proposta] |
+| A biblioteca visual, versão 7 | `cerebro/biblioteca/biblioteca-visual.html` e https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp | Publicada em 03/12/2026 |
 
 ### Pela metade
 
-- **As imagens do vídeo 01:** só existem as do gancho e as do primeiro
-  minuto. Do resto do vídeo, só os prompts das 15 folhas (passos 5 a 7).
-- **A voz do vídeo 01:** só o primeiro minuto está gravado (o gancho e as 4
-  linhas seguintes).
-- **O guia de narração:** só a parte 1 (passo 9).
-- **A meta de ação:** 7% dos planos com personagem se mexendo, e a meta é
-  15%. Chega lá com as folhas de poses (passos 5 e 6).
-- **Dois efeitos do gancho faltam:** o grito e a caneta riscando. De onde
-  vêm os efeitos ainda está em aberto (`producao/som.md`).
+- **Vídeo 01:** os 3 ajustes da parte 1, passo 3 (blocos 16 e 17, sons fora
+  do texto, efeitos mudos, 5 peças que faltam).
+- **Shorts:** prompts das peças a mais (versões de 2 a 3 min) e a montagem
+  com imagens em pé (parte 1, passo 4).
+- **O guia de narração:** só a parte 1 (`producao/voz/guia-de-narracao.md`),
+  para o caso de o usuário narrar os próximos vídeos.
 - **O avatar:** faltam a versão para thumbnail (pedido 5, em
   `producao/avatar/prompts-chatgpt.md`) e as 14 expressões novas dos temas
   (pedidos A1 a A4, em `cerebro/chatgpt/pedidos.md`). O usuário gera.
 
 ### Não testado
 
-- O script do ambiente numa sessão nova (rodou nesta sessão, sem erro).
-- Montar um vídeo de 25 min: o mais longo montado tem 62,5 s. O tempo de
-  montagem e o tamanho do arquivo de um vídeo inteiro são desconhecidos.
-  Montar por blocos é o caminho mais seguro.
-- As 15 folhas no ChatGPT: o fundo transparente funcionou uma vez, na folha
-  da aluna.
-- Observado em 03/12/2026, na versão do minuto com mais cortes: nos cortes
-  de perto, a imagem fica um pouco menos nítida, porque o corte amplia um
-  pedaço da imagem. Tem a ver com a pergunta da textura (parte 6).
+- O vídeo 01 inteiro ainda não foi visto pelo usuário (mandado em 05/12/2026).
+- Nenhum Short de história foi montado (falta a montagem com imagens em pé).
+- A textura dos materiais: fica para o próximo vídeo [usuário].
 
 ## 3. O que foi tentado e descartado, e por quê
 
@@ -235,8 +183,9 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 
 ### ElevenLabs (a narração)
 
-- Plano Creator: 131.000 créditos por mês. Usados: 84.986 em 04/12/2026
-  (sobram 46.014). Renova em 11/12/2026, 18:38 (UTC). 4 vozes salvas na conta.
+- Plano Creator. Em 05/12/2026 a conta mostrava [observado]: 120.628 usados
+  de 241.000 (o limite era 131.000 até 04/12/2026; subiu), 6 vozes salvas.
+  Renova em 11/12/2026, 18:38 (UTC). Por que subiu o limite: "A confirmar".
 - Custo [observado no histórico da conta]: 0,44 crédito por caractere do
   texto (o texto de antes e o de depois não são cobrados); Voice Changer: uns
   11 créditos por segundo de gravação.
@@ -381,42 +330,33 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-1. **O modelo de Short** (`analises/03-custki-shorts/LEIAME.md`): aprovar os alvos.
-2. **Os Shorts S01 a S03**: as narrações de 2 a 3 min.
-3. **Qual história vem antes da 21** (proposta minha: a 22).
+1. **O que achou do vídeo 01?** O que mudar?
+2. **Qual história vem antes da 21?** (proposta: a 22, "Preso no PARQUE com o meu RIVAL")
+3. **Quer um lote 5 pequeno** com as peças que faltam no vídeo 01 (o Kromo
+   pequeno rindo, correndo e envergonhado; a mosca; a bibliotecária)?
+4. **Os créditos da ElevenLabs:** em 05/12/2026 a conta mostrava 120.628
+   usados de 241.000 (renova em 11/12/2026). Depois da narração do vídeo 01,
+   eram 95.198. Esta sessão não gerou voz depois disso: uns 25 mil créditos
+   saíram por outro uso da mesma conta (talvez o projeto Canal Filosófico;
+   ver parte 4). O usuário sabe?
+5. **O Short trailer** (o recorte da imagem deitada foi reprovado): fica
+   para depois ou sai?
+6. **O limite da ElevenLabs** subiu de 131.000 para 241.000 créditos em
+   04/12/2026. O plano mudou, ou foram créditos extras?
 
 ## 7. O que mudou no fim da sessão
 
-- 04/12/2026: o vídeo 01 foi montado inteiro (467 cenas escritas por
-  ajudantes, o `cenas_para_montagem.py`, a linha comprida vira dois cortes
-  sozinha, a música toca desde o começo de cada bloco) e mandado; lote 4 de
-  imagens (35) mandado.
-- 04/12/2026: o lote 4 chegou (4 zips), foi conferido e entrou nas cenas dos
-  20 blocos; o vídeo 01 foi montado de novo (`juntar_video.py`, novo) e mandado.
-
-- 04/12/2026: o `CLAUDE.md` foi reescrito (menos de 200 linhas), este
-  arquivo foi criado e o método B → C foi para `docs/metodo-b-para-c.md`.
-- 04/12/2026: a base da história 20 foi revisada (4.494 palavras) e salva.
-- 04/12/2026: um ajudante leu o histórico inteiro da sessão (47 mensagens do
-  usuário). O que faltava entrou aqui, no `CLAUDE.md` e no `DECISOES.md`, e
-  foram guardados os anexos que não estavam no repositório (as versões
-  antigas das cenas 3, 7 e 13 e a imagem base do avatar), os quadros do
-  Custki da comparação e o texto `docs/como-me-passar-informacoes.md`.
-- 04/12/2026 (sessão nova): as respostas do usuário foram registradas; o
-  lote 2 de prompts do vídeo 01 foi escrito (`imagens.md` e a cópia
-  `para-gerar-lotes-1-e-2.md`); o vídeo que o usuário mandou com "a voz que
-  quero" foi guardado em `producao/voz/escolha-da-voz-2026-12-04.mov` (tem o
-  mesmo áudio do vídeo modelo).
-- 04/12/2026: chegaram e passaram na conferência as 38 imagens dos lotes 1 e
-  2; o lote 3 (55 prompts) foi escrito; as decisões do usuário (rede,
-  textura no próximo vídeo, história 20 aprovada, 21 reservada, Shorts,
-  prioridade no vídeo 01, conferir toda imagem) foram registradas.
-- 04/12/2026: a história 20 recebeu as respostas do usuário; o Short
-  trailer 01 foi montado em pé e passou no padrão (o `montar_teste.py`
-  ganhou o formato vertical e o "foco" de cada plano); a história do Short
-  normal 01 foi registrada.
-- 04/12/2026: o trailer em pé foi reprovado; regras novas dos Shorts
-  (imagens próprias em pé, formato próprio); 3 Shorts de história.
-- 04/12/2026: desconstrução dos Shorts do Custki (3 Cs, medidas dos 63,
-  modelo proposto); `medir_movimento.py --vertical`; Shorts de 2 a 3 min e
-  as narrações novas do S01, S02 e S03; a diretora elegante.
+- 05/12/2026 (madrugada): o vídeo 01 montado de novo com o lote 4 passou no
+  padrão e foi mandado ao usuário (720p). Novo: `ferramentas/juntar_video.py`
+  (emenda a abertura e os blocos e grava as medidas do vídeo inteiro). Este
+  arquivo foi reescrito nas partes 0, 1, 2, 6 e 7.
+- 04/12/2026: lote 4 (35 imagens) chegou, conferido e posto nas cenas dos 20
+  blocos; o `FOLHAS` do `avatar_pecas.py` ganhou 9 folhas novas.
+- 04/12/2026: o vídeo 01 foi montado inteiro pela primeira vez (467 cenas
+  escritas por ajudantes; a linha de 9 palavras ou mais vira dois cortes
+  sozinha; a música toca desde o começo de cada bloco).
+- 04/12/2026: Shorts de 2 a 3 min, alvos e receita aprovados; narrações dos 3
+  aprovadas; Roblox Studio em aberto; a diretora elegante.
+- 04/12/2026: a história 20 aprovada e respondida; a 21 reservada; rede sem
+  restrição; textura no próximo vídeo; conferir toda imagem e devolver as
+  erradas.
