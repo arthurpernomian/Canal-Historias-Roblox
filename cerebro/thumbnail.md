@@ -56,6 +56,30 @@ Estudado em 45 thumbnails do Custki e de 4 canais brasileiros do nicho
 9. **Shorts:** o YouTube não testa thumbnails de Short. Uma imagem só, em pé
    (1080x1920), com o mesmo jeito.
 
+## O estilo base e o teste [usuário, 05/12/2026]
+
+- **O padrão sai dos números, não da opinião:** "as informações são mais
+  importantes que minha opinião. Vamos analisar o desempenho das thumbs para
+  poder decidir o padrão do canal" [usuário]. Todo vídeo longo vai com o
+  "Testar e comparar" (até 3 por vez); os resultados ficam no
+  `teste-ab.md` de cada vídeo e, juntos, decidem este padrão.
+- **Estilo base provisório:** a thumbnail que o usuário mandou
+  (`referencias/thumbnails/estilo-base-do-usuario.jpg`); a análise em
+  `referencias/thumbnails/estilo-base-analise.md`. Dela entram [proposta]: a
+  câmera baixa e inclinada, as 3 camadas de profundidade, a luz de contorno,
+  o azul contra o laranja, o clima (chuva, reflexos, poeira) e o render mais
+  cinematográfico, só nas thumbs.
+- **Mais expressão** [usuário: "Aumente a expressividade das reações nas
+  nossas thumbs"]: sobrancelhas para cima no meio (medo, nunca raiva), os
+  olhos pretos ovais bem maiores e redondos, a boca aberta ao máximo, as
+  mãos e o corpo reagindo, gotas e linhas de susto. O outro personagem
+  perto do Kromo, não lá no fundo.
+- **Nada de letra nem número na imagem:** na rodada 1, o ChatGPT pôs um "F"
+  e contas na prova. O prompt pede a folha lisa, e o que é letra entra na
+  edição.
+- A preferida do usuário na rodada 1: "ZUMBI" em letras brancas, na versão
+  de noite (`roteiros/01-zero-vira-zumbi/thumbnail/thumb-3-noite-zumbi-branco.png`).
+
 ## O prompt (modelo)
 
 A linha do tema da história vem no começo. Depois, a descrição: "Thumbnail de

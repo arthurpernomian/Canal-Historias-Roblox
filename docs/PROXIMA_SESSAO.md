@@ -461,8 +461,10 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 As 12 perguntas de 05/12/2026 foram respondidas (`DECISOES.md`, parte 8,
 "Respostas do A confirmar"). Ficaram:
 
-1. **O padrão de thumbnail e o prompt da thumbnail do vídeo 01**
-   (`cerebro/thumbnail.md`): a resposta veio em branco.
+1. **Thumbnails do vídeo 01:** 6 da rodada 1 chegaram (o padrão sai do
+   teste A/B [usuário]). Esperam resposta: o plano do teste em rodadas de 3
+   (`roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md`), trocar o "F" por
+   "0" na edição e os 3 prompts da rodada 2 (`prompts-v2.md`).
 2. **O título do vídeo 01**, entre 4 opções [proposta]:
    1. "Nesta cidade, quem tira ZERO vira ZUMBI. Eu tirei 🧟" (51)
    2. "Nesta cidade, quem tira ZERO vira ZUMBI... e 112 tiraram" (56)
