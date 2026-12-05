@@ -1,0 +1,13 @@
+{
+  "video": "primeiro-minuto-1080p60.mp4",
+  "duracao_s": 62.53,
+  "cortes": 27,
+  "cortes_por_minuto": 25.9,
+  "plano_mediano_s": 2.37,
+  "plano_mais_curto_s": 0.87,
+  "plano_mais_longo_s": 3.8,
+  "palavras_por_minuto": 167,
+  "ritmo_da_voz": 1.0,
+  "musica_abaixo_da_voz_db": 16.2,
+  "lufs": -14.0
+}
