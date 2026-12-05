@@ -71,3 +71,20 @@ A lista, com os prompts prontos, está em `cerebro/chatgpt/pedidos.md`.
   novo no projeto.
 - Mudou uma regra do estilo (`cerebro/regras.md`): mude o `instrucoes.txt` e
   cole de novo nas instruções do projeto.
+
+## As 50 referências visuais (05/12/2026)
+
+Pedido do usuário: "crie um arquivo com as 50 referências visuais mais
+importantes do canal... para ele usar como base de referência visual na
+criação das novas imagens". O arquivo é
+`cerebro/chatgpt/referencias-visuais-do-canal.pdf` (51 páginas): na primeira,
+as regras do estilo e do Kromo (tiradas do `instrucoes.txt`); depois, uma
+imagem aprovada por página, com o que copiar dela, as cores principais
+medidas e a saturação. São 10 do Kromo, 10 de outras pessoas, 12 cenários, 13
+cenas e 5 objetos, todas do vídeo 01 e do avatar oficial. Fixe o PDF na
+conversa (ou nos arquivos do projeto) do ChatGPT; a referência do personagem
+continua anexada em cada pedido que mandar anexar.
+
+Para trocar uma imagem ou uma nota: edite
+`cerebro/chatgpt/referencias-visuais.json` e rode
+`python3 -I ferramentas/referencias_visuais.py`.

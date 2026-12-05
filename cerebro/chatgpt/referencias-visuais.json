@@ -1,0 +1,130 @@
+{
+ "sobre": "As 50 referências visuais do canal, pedidas pelo usuário em 05/12/2026 para fixar na conversa do ChatGPT (\"crie um arquivo com as 50 referências visuais mais importantes do canal... para ele usar como base de referência visual na criação das novas imagens\"). O PDF sai com: python3 -I ferramentas/referencias_visuais.py. As cores de cada imagem são medidas pelo script; as notas são escritas aqui.",
+ "grupos": [
+  {
+   "titulo": "Parte A. O Kromo, o narrador (nunca muda)",
+   "itens": [
+    {"arquivo": "producao/avatar/oficial/folha-4-vistas.png", "titulo": "O Kromo de frente, de três quartos, de perfil e de costas", "tipo": "Folha oficial do protagonista",
+     "notas": ["Esta é a referência principal do Kromo: copie cada detalhe dela em toda imagem em que ele aparece.", "Cabeça em cubo, rosto 2D simples: olhos pretos ovais, sobrancelhas pretas grossas, sorriso grande. Pele morena clara (#DF9550).", "Capuz SEMPRE levantado, em forma de cabeça de zumbi fofo: um olho grande de pálpebra caída, o outro coberto por curativo bege em X, costuras verde-escuras, remendo rasgado na lateral, dentes brancos tortos em volta do rosto.", "Moletom verde-limão (#A5D22B) com punhos verde-escuros, bolso canguru e cordões pretos; calça jogger cinza-escura; tênis brancos com sola verde-limão.", "Corpo de bloco, proporção de criança de uns 11 anos: cabeça grande, pernas curtas."]},
+    {"arquivo": "producao/avatar/oficial/expressoes-feliz-rindo-assustado-envergonhado.png", "titulo": "Expressões do Kromo: feliz, rindo, assustado, envergonhado", "tipo": "Folha oficial de expressões",
+     "notas": ["Só o rosto muda; capuz, moletom e cores ficam idênticos.", "As expressões são feitas com sobrancelhas, olhos e boca 2D, como um emoji: nada de rosto realista, íris ou cílios.", "A vergonha aparece com bochechas rosadas; o susto, com olhos arregalados e boca aberta."]},
+    {"arquivo": "producao/avatar/oficial/expressoes-bravo-triste-chorando-surpreso.png", "titulo": "Expressões do Kromo: bravo, triste, chorando, surpreso", "tipo": "Folha oficial de expressões",
+     "notas": ["O choro é de desenho: lágrimas azuis grossas, sem drama realista.", "A raiva é engraçada (sobrancelhas em V, bochecha vermelha), nunca assustadora.", "Mesma luz suave e mesmo enquadramento do busto em todas."]},
+    {"arquivo": "producao/avatar/oficial/expressoes-apaixonado-piscando-pensativo-confiante.png", "titulo": "Expressões do Kromo: apaixonado, piscando, pensativo, confiante", "tipo": "Folha oficial de expressões",
+     "notas": ["A paixão é de leve, de desenho: olhos de coração ou bochechas rosadas, nunca beijo.", "O 'confiante' tem meio sorriso e sobrancelha levantada: é a cara de quem tem um plano."]},
+    {"arquivo": "producao/avatar/oficial/expressoes-zumbi-bobo-surpreso-triste-bravo.png", "titulo": "O Kromo zumbi: bobo, surpreso, triste, bravo", "tipo": "Folha oficial de expressões (zumbi)",
+     "notas": ["Quando vira zumbi, SÓ a pele muda: verde-acinzentado, com olheiras; roupa, capuz e cabelo continuam iguais.", "O zumbi do canal é bobo e fofo, nunca nojento: sem sangue, sem feridas, sem pele caindo."]},
+    {"arquivo": "producao/avatar/oficial/pose-02-correndo.png", "titulo": "O Kromo correndo", "tipo": "Pose oficial de ação",
+     "notas": ["Pose de ação bem exagerada, de desenho: braços e pernas abertos, corpo inclinado para a frente.", "As poses de ação são as mais importantes do canal: o personagem precisa se mexer na tela.", "Fundo transparente, corpo inteiro, sem sombra no chão."]},
+    {"arquivo": "producao/avatar/oficial/pose-06-pulando.png", "titulo": "O Kromo pulando de alegria", "tipo": "Pose oficial de ação",
+     "notas": ["Braços para cima, pernas dobradas no ar: energia de criança.", "Mesmo com o corpo esticado, as proporções de bloco não mudam (mãos de bloco, sem dedos detalhados)."]},
+    {"arquivo": "producao/avatar/oficial/pose-04-apontando.png", "titulo": "O Kromo apontando para quem assiste", "tipo": "Pose oficial",
+     "notas": ["Pose de narrador: olha para a câmera e aponta, como quem conversa com quem assiste.", "Bom modelo para cenas em que o Kromo explica algo."]},
+    {"arquivo": "producao/avatar/oficial/pose-09-caido.png", "titulo": "O Kromo caído (tombo engraçado)", "tipo": "Pose oficial de ação",
+     "notas": ["O tombo é cômico: corpo deitado de lado, pernas para o alto, sem machucado.", "Mostra como o canal faz o 'deu tudo errado': exagero de desenho, nunca dor de verdade."]},
+    {"arquivo": "producao/avatar/oficial/pose-zumbi-andando.png", "titulo": "O Kromo zumbi andando", "tipo": "Pose oficial (zumbi)",
+     "notas": ["O andar de zumbi: braços esticados para a frente, olhar perdido, mas engraçado.", "A pele verde-acinzentada é só do zumbi; gente normal nunca fica verde."]}
+   ]
+  },
+  {
+   "titulo": "Parte B. As outras pessoas (o jeito de fazer gente)",
+   "itens": [
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-duda-poses.png", "titulo": "A Duda (colega e crush do Kromo): poses", "tipo": "Folha de personagem",
+     "notas": ["Modelo de menina do canal: cabeça em bloco, rosto 2D simples, óculos, coque com franja, uniforme da escola (camisa clara e saia azul-marinho).", "Folha 2x2, corpo inteiro, fundo transparente, os 4 do mesmo tamanho e com a mesma luz.", "Poses de ação variadas: andando com livro, correndo, apontando."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-duda-expressoes-1.png", "titulo": "A Duda: expressões", "tipo": "Folha de expressões",
+     "notas": ["Como mudar a expressão sem mudar o personagem: só sobrancelhas, olhos e boca.", "Rosto 2D de desenho mesmo nas meninas: nada de cílios, íris ou nariz realista."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-diretora-poses.png", "titulo": "A diretora: poses", "tipo": "Folha de personagem (adulta)",
+     "notas": ["Modelo de adulto do canal: corpo de bloco um pouco mais alto que o das crianças, cabelo grisalho em coque alto, terninho roxo.", "Adultos bravos são engraçados (megafone, dedo em riste), nunca assustadores."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-kaua-poses.png", "titulo": "O Kauã: poses (gente e zumbi)", "tipo": "Folha de personagem",
+     "notas": ["Mostra o mesmo menino como gente e como zumbi: a roupa (camiseta laranja) e o cabelo ficam iguais; só a pele vira verde-acinzentada.", "Pose de zumbi: braços para a frente, andar desengonçado."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-mae-poses.png", "titulo": "A mãe do Kromo: poses", "tipo": "Folha de personagem (adulta)",
+     "notas": ["Mãe de pele morena, cabelo cacheado preso por tiara, roupa verde: uma família brasileira de verdade.", "Mostra ações de casa (segurando brócolis, de pijama) no mesmo estilo de bloco."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-alunos-gente.png", "titulo": "Alunos da escola (gente)", "tipo": "Folha de figurantes",
+     "notas": ["Figurantes com tons de pele variados, do bege-rosado ao marrom-escuro: NUNCA a pele amarela do Roblox clássico.", "Roupas coloridas e simples, cabelos em blocos de vários tipos (cacheado, liso, rabo de cavalo)."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-alunos-zumbis.png", "titulo": "Alunos zumbis", "tipo": "Folha de figurantes (zumbis)",
+     "notas": ["O zumbi do canal: pele verde-acinzentada, roupa normal de criança, cara de sono ou boba.", "Nada de sangue, roupa rasgada nojenta ou dentes afiados."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-professora-poses.png", "titulo": "A professora: poses", "tipo": "Folha de personagem (adulta)",
+     "notas": ["Senhora de cabelo cinza curto, pele marrom, cardigã verde-água: adultos têm idades e jeitos variados.", "Uma pose sentada à mesa mostra como objetos entram na folha sem cenário."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-vitorio-poses.png", "titulo": "O Professor Vitório: poses", "tipo": "Folha de personagem (vilão engraçado)",
+     "notas": ["Modelo de vilão do canal: terno dourado chamativo, bigode, poses exageradas de vendedor.", "O vilão é cômico e exagerado, nunca ameaçador de verdade."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/folha-adultos-poses.png", "titulo": "Adultos do bairro: vigia, motorista, guarda e avó", "tipo": "Folha de figurantes (adultos)",
+     "notas": ["Cada figurante adulto tem uma roupa que diz quem ele é (uniforme, boné, vestido florido).", "Tons de pele variados também nos adultos."]}
+   ]
+  },
+  {
+   "titulo": "Parte C. Os lugares vazios (o personagem entra depois)",
+   "itens": [
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-frente-escola.png", "titulo": "A frente da escola, de dia", "tipo": "Cenário vazio (16:9)",
+     "notas": ["A escola do canal: prédio amarelo com faixas azuis, telhado azul, árvores de blocos, céu azul com nuvens brancas.", "Visto na altura dos olhos de uma criança; o meio da imagem fica livre do chão até o céu.", "Paleta-base do canal: amarelo-ovo, azul-royal, verde-folha e céu azul-claro."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-corredor-faixas.png", "titulo": "O corredor dos armários", "tipo": "Cenário vazio (16:9)",
+     "notas": ["Perspectiva central, com o ponto de fuga no meio: armários azuis dos dois lados, chão com faixas coloridas.", "Teto com luzes retangulares; tudo limpo, brilhante e sem pessoas."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-sala-de-aula.png", "titulo": "A sala de aula", "tipo": "Cenário vazio (16:9)",
+     "notas": ["Lousa verde SEM nada escrito, carteiras amarelas, paredes amarelas e azuis, janela com sol.", "Sem letras em lugar nenhum (cartazes e livros sem título)."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-cantina.png", "titulo": "A cantina", "tipo": "Cenário vazio (16:9)",
+     "notas": ["Balcão com comida de blocos, mesas azuis, chão claro: o lugar parece de brinquedo.", "Cores quentes e luz de dia entrando."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png", "titulo": "A biblioteca", "tipo": "Cenário vazio (16:9)",
+     "notas": ["Estantes cheias de livros coloridos sem título, mesas azuis, janelões com a escola lá fora.", "Mostra o nível de detalhe certo: muitos objetos, mas organizados e legíveis."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-patio.png", "titulo": "O pátio coberto", "tipo": "Cenário vazio (16:9)",
+     "notas": ["Colunas amarelas e azuis, bancos, chão cinza-claro: o mesmo prédio da escola, por dentro.", "Os lugares de um mesmo vídeo repetem as mesmas cores e materiais."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-quadra.png", "titulo": "A quadra", "tipo": "Cenário vazio (16:9)",
+     "notas": ["Piso azul com linhas brancas, palco e telão PRETO (sem nada na tela), árvores de blocos atrás.", "Telas, placas e outdoors ficam lisos: o que aparece neles entra na edição."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor.png", "titulo": "A rua do outdoor, de dia", "tipo": "Cenário vazio (16:9)",
+     "notas": ["A cidade do canal: rua larga, calçada com lojas de toldo, ponto de ônibus, outdoor branco liso.", "Perspectiva de rua com ponto de fuga; muito céu azul."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-rua-outdoor-noite.png", "titulo": "A mesma rua, de noite", "tipo": "Cenário vazio (16:9), noite",
+     "notas": ["A NOITE DO CANAL É COLORIDA: céu azul-arroxeado com lua e estrelas, postes com luz quente amarela.", "Nunca preto e cinza: a noite muda só a luz, não o estilo.", "Compare com a versão de dia: o lugar é o mesmo, só a luz muda."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png", "titulo": "O portão da escola, de noite", "tipo": "Cenário vazio (16:9), noite",
+     "notas": ["Outro exemplo de noite viva: azul profundo, janelas acesas, lampião amarelo.", "Clima de mistério sem medo de verdade."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-quarto-kromo.png", "titulo": "O quarto do Kromo", "tipo": "Cenário vazio (16:9)",
+     "notas": ["Casa do canal: paredes azul e amarela, cama verde-limão (a cor do Kromo), escrivaninha e estante.", "Objetos de criança de verdade (videogame, mochila), todos em blocos."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cenario-cozinha.png", "titulo": "A cozinha da casa", "tipo": "Cenário vazio (16:9)",
+     "notas": ["Toalha xadrez, armários de madeira clara, geladeira com ímãs: uma casa brasileira em blocos.", "Luz quente de dia entrando pela janela."]}
+   ]
+  },
+  {
+   "titulo": "Parte D. As cenas completas (personagens dentro)",
+   "itens": [
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-08.png", "titulo": "O Kromo zumbi e a Duda no pátio", "tipo": "Cena completa (16:9)",
+     "notas": ["Modelo de cena com dois personagens principais em primeiro plano e a escola atrás.", "O Kromo zumbi continua com o capuz e o moletom iguais aos da folha oficial.", "Figurantes ao fundo com tons de pele variados."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-09.png", "titulo": "Estudando juntos na biblioteca", "tipo": "Cena completa (16:9)",
+     "notas": ["Cena calma, de perto: os dois personagens debruçados sobre um livro aberto (sem letras legíveis).", "Mesmo nas cenas paradas, as cores continuam vivas."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-11.png", "titulo": "A cidade vista de cima", "tipo": "Cena completa (16:9), plano geral",
+     "notas": ["Plano de longe, de cima: o bairro inteiro em blocos, telhados vermelhos, árvores redondas, praça com chafariz.", "Bom para abrir a história ou mostrar o lugar."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-13.png", "titulo": "As mães na fila da escola", "tipo": "Cena completa (16:9)",
+     "notas": ["A cena que criou a regra da pele: cada pessoa com um tom de pele de verdade, do bege-rosado ao marrom-escuro.", "Fila longa em perspectiva, com o portão da escola ao fundo."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-corrida-cantina.png", "titulo": "Todo mundo correndo para a cantina", "tipo": "Cena completa (16:9), ação",
+     "notas": ["Movimento de multidão: muitas crianças correndo na mesma direção, poses variadas.", "Mostra que a ação vem das poses exageradas, não de borrão."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-esbarrao.png", "titulo": "O esbarrão na padaria", "tipo": "Cena completa (16:9), ação",
+     "notas": ["Momento de comédia física: o Kromo trombando com o homem misterioso de chapéu e sobretudo.", "Personagens grandes no quadro, de corpo quase inteiro."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-festa-patio.png", "titulo": "A festa no pátio", "tipo": "Cena completa (16:9), multidão",
+     "notas": ["Festa com balões, bandeirinhas e dezenas de crianças dançando: cheio, mas organizado.", "Gente e zumbis juntos, todos no mesmo estilo."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-foto-avo.png", "titulo": "O Kromo zumbi e a avó", "tipo": "Cena completa (16:9)",
+     "notas": ["Cena afetiva em casa: poltrona, tapete redondo, luz quente.", "A avó tem cabelo branco em coque e óculos, em blocos, com rosto 2D."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-roda-risada.png", "titulo": "A turma rindo em roda", "tipo": "Cena completa (16:9)",
+     "notas": ["Expressões fortes e diferentes em cada figurante (rindo, apontando).", "O Kromo no centro, sempre reconhecível pelo capuz verde."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-palco.png", "titulo": "O show no palco", "tipo": "Cena completa (16:9), luz de show",
+     "notas": ["Luz de show colorida (holofotes verdes e amarelos) sem perder o estilo de blocos.", "A plateia de costas, em primeiro plano, dá profundidade."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-saida-portao.png", "titulo": "A saída da escola", "tipo": "Cena completa (16:9)",
+     "notas": ["Crianças saindo pelo portão, de frente para a câmera, com mochilas coloridas.", "A escola amarela e azul de sempre ao fundo."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-cartaz-fornecedor.png", "titulo": "O Kromo zumbi posando na cidade, de noite", "tipo": "Cena completa (16:9), noite dramática",
+     "notas": ["Momento dramático no estilo do canal: céu roxo, fumaça e brilho verde, mas nada assustador.", "O personagem posando de frente, como num cartaz."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/cena-meteoro-caindo.png", "titulo": "O meteoro verde caindo", "tipo": "Cena completa (16:9), efeito mágico",
+     "notas": ["Como o canal desenha magia e efeitos: rastro verde-neon brilhante, faíscas de blocos.", "A plateia reage com poses exageradas."]}
+   ]
+  },
+  {
+   "titulo": "Parte E. Os objetos (fundo transparente)",
+   "itens": [
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/objeto-coxinha.png", "titulo": "A coxinha", "tipo": "Objeto recortado",
+     "notas": ["Comida do canal: forma simples e reconhecível, facetas low-poly, cores quentes e apetitosas.", "Objeto sozinho, inteiro, centralizado, fundo transparente."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/objeto-mochila-envelope.png", "titulo": "A mochila de zumbi com o envelope", "tipo": "Objeto recortado",
+     "notas": ["Os objetos podem ter personalidade: a mochila tem o mesmo rosto de zumbi fofo do capuz do Kromo.", "Verde-limão do Kromo e detalhes de costura e curativo."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/objeto-carro-dourado.png", "titulo": "O carro dourado do vilão", "tipo": "Objeto recortado",
+     "notas": ["Veículos do canal: lisos, brilhantes, sem marca, sem placa e sem letras.", "Visto de três quartos, inteiro."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/objeto-vaca.png", "titulo": "A vaca tossindo", "tipo": "Objeto recortado (bicho)",
+     "notas": ["Bichos do canal: de blocos, com rosto 2D expressivo e engraçado.", "Pequenos traços de desenho (linhas de tosse) são permitidos; letras não."]},
+    {"arquivo": "roteiros/01-zero-vira-zumbi/imagens/objeto-impressora-velha.png", "titulo": "A impressora velha", "tipo": "Objeto recortado",
+     "notas": ["Objeto 'velho' no estilo do canal: fita adesiva, papel saindo torto, mas limpo e colorido.", "Detalhes que contam a história sem precisar de texto."]}
+   ]
+  }
+ ]
+}
