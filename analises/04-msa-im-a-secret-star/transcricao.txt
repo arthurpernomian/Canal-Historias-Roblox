@@ -1,0 +1,537 @@
+# Transcrição local (faster-whisper "small", inglês, 05/12/2026). Uma frase por linha, com o tempo de início [mm:ss].
+# Sem separação de vozes: narradora e personagens estão juntos. Erros de reconhecimento possíveis (nomes próprios).
+[00:00] Hi, quick warning before I start.
+[00:02] All names have been changed to predict the guilty, the dramatic, and the people who would definitely sue me.
+[00:08] Hi again.
+[00:09] My name is Mara Bulkren.
+[00:11] I'm not sure where I'm originally from because I got lost when I was six and never found my way back to my parents.
+[00:17] My adoptive parents found me and raised me as their own.
+[00:21] The only things I had with me were a golden necklace I still wear to this day.
+[00:25] The tiny engraving of me as a baby on the pendant and the sketch of my mom that the police drew based on what I remembered.
+[00:32] My adoptive parents were super wealthy and by the time I was 16 I'd become a huge YouTube star.
+[00:38] I posted videos of my outfits, my mansion, my vacations, and my ridiculous rich girl life.
+[00:45] People were obsessed with me.
+[00:47] I was popular at school too, which should have been amazing.
+[00:50] Except for one tiny problem.
+[00:53] Morgan.
+[00:54] Morgan was my sister and she was only a couple of months older than me, which meant we were stuck in the same grade and since we were always in the same classes, teachers loved comparing us.
+[01:06] Once in the third grade, a substitute teacher actually mistook Morgan for a boy.
+[01:12] We walked into class that morning holding hands and the teacher smiled at us.
+[01:15] Aww, aren't you too adorable?
+[01:18] Oh, you're such a lucky little boy, Morgan.
+[01:20] Do I look like a boy to you, lady?
+[01:22] And with that, she lifted her skirt to show everyone the Elsa pajama shorts she was still wearing underneath.
+[01:29] Well, honey, this is a very accepting school.
+[01:32] What is wrong with you?
+[01:33] She was about to lunge at the poor woman, but I grabbed her just in time.
+[01:38] It's okay, Morgan.
+[01:39] Let it go.
+[01:40] You let it go!
+[01:42] This is all your fault!
+[01:43] You just had to be pretty and cute.
+[01:46] Then she shoved me and that was the beginning of my sister hating me.
+[01:51] We looked completely different and people always noticed me first.
+[01:55] But when I became famous on YouTube, Morgan hated me even more.
+[02:00] Even though fame came with hate comments, creepy messages and actual threats, but Morgan didn't care about the scary part.
+[02:08] She only saw a chance to ruin me.
+[02:11] One day, she posted our school's name online and suddenly random strangers started showing up outside the gate waiting for me with cameras and signs.
+[02:21] Then one afternoon, a guy in a hoodie grabbed my arm and tried to pull me toward his car.
+[02:27] Thank God some seniors walked by at that exact moment and scared him off.
+[02:32] That was when my parents stopped calling it drama and started calling it danger.
+[02:36] And they grounded Morgan for a month.
+[02:39] Whatever!
+[02:39] The charity case already stole my life.
+[02:42] She's pretty rich, famous, and now she gets to be in danger too.
+[02:46] Must be nice.
+[02:47] How is being stalked nice, you psycho?
+[02:50] Because even your trauma gets more attention than me.
+[02:53] I knew Morgan was a dumb bully, but that one hit.
+[02:57] The day I got lost wasn't just some story she could throw at me whenever she felt jealous.
+[03:02] It still hurt.
+[03:04] Not knowing who my real parents were felt like walking around with a missing piece of myself.
+[03:09] But at least my adoptive parents were amazing, so I couldn't really complain.
+[03:14] After that, they hired private tutors to homeschool me, which somehow made Morgan even more insane.
+[03:21] She said I was getting celebrity princess treatment while she had to suffer through actual school like a peasant.
+[03:28] So she made it her life's mission to chase every tutor away.
+[03:32] Like this one time, my parents hired an old teacher who had hearing problems and wore hearing aids.
+[03:38] Morgan brought in a massive guide dog in the middle of our session and the thing started barking so loudly the poor man jumped out of his chair and ran for his life.
+[03:48] What?
+[03:49] It's a guide dog.
+[03:50] Don't deaf people need those to bark directions at them?
+[03:53] That's for blind people, you moron.
+[03:56] After that, I begged my parents to send me to another private school, but they refused.
+[04:02] They said it was too dangerous and that people would recognize me anywhere.
+[04:06] Not if I don't go as Mara, I could disguise myself.
+[04:10] New hair, new clothes, fake glasses, different makeup.
+[04:13] I'll use a different name.
+[04:15] No one would ever know it's me.
+[04:16] After way too much arguing, they finally gave in.
+[04:20] And a few weeks later, I walked into my new school as Mira, a totally normal, totally boring girl who definitely didn't have millions of followers online.
+[04:30] At least that was the plan.
+[04:33] I walked into the school hallway and no one even recognized me, which felt weird.
+[04:39] Then I saw a bunch of girls filming a YouTube short using my trending sound.
+[04:43] And just as they hit the course, a tall, insanely hot guy snatched the phone right out of this one girl's hand.
+[04:51] Seriously?
+[04:52] You're dancing to this?
+[04:54] Mara is literally the most overrated rich girl on the planet.
+[04:58] What does she even contribute to humanity besides being spoiled and having good lighting?
+[05:04] Okay, ouch, that was harsh.
+[05:06] And also, why did my first tater at the school have to be hot?
+[05:10] Dude, tone it down a notch, will ya?
+[05:13] That's a messed up way to talk about a girl.
+[05:15] I turned around and saw another cute guy standing by the lockers.
+[05:19] He had soft eyes, messy hair and major nerd vibes.
+[05:23] He noticed me staring, so I immediately looked away.
+[05:25] His name was Elliot, and apparently the rude hot guy was his cousin, Aaron.
+[05:32] Aaron stepped so close to Elliot that their foreheads almost touched.
+[05:36] How about you keep your smart little comments to yourself, bud?
+[05:40] Or what?
+[05:41] Aaron lifted the baseball bat in his hand.
+[05:43] Or I'll remind you, I'm literally holding a bat.
+[05:48] Not anymore.
+[05:48] And with that, Elliot snatched the bat right out of his hand.
+[05:52] Aaron immediately shoved him, and I don't know what came over me.
+[05:55] But before I could think, I jumped between them.
+[05:59] Everyone stared.
+[06:00] Stop it!
+[06:01] Who the hell are you?
+[06:03] I'm M -uh uh, me -me -me -me -ra.
+[06:08] Ma -me -mu...
+[06:10] whatever, get out of my way, Mu.
+[06:13] Did you just nickname me after a cow?
+[06:16] I don't know, did you just step between us like an idiot?
+[06:19] Then he shoved past me, glaring at Elliot.
+[06:22] This isn't over, cousin.
+[06:23] He left, and everyone was staring at me like I'd lost my mind, so I bolted to the bathroom.
+[06:31] Yep, throw yourself between two hot guys and almost say your real name.
+[06:36] Amazing undercover work, Mara.
+[06:38] Later, when I got to class, I found out I was sitting next to Elliot.
+[06:42] He gave me a wide smile and told me Aaron was basically a jerk in a bully.
+[06:48] He said he'd never liked the way Aaron acted, and that the two of them never got along.
+[06:52] Even though they were literally family.
+[06:55] But I liked your courage, Mira.
+[06:57] That was cool.
+[06:58] And embarrassing as heck, but I guess first impressions aren't exactly my thing.
+[07:04] Just then, the teacher started class and put up a video on the screen, and of course it was a cow going moo, moo.
+[07:13] Everyone laughed.
+[07:15] They looked over at Aaron.
+[07:16] He had shoved a piece of lettuce into his mouth and was chewing it like a cow while mouthing moo, moo.
+[07:23] I had no idea what to do, so I crossed my eyes and made the ugliest face I could.
+[07:29] Jesus, he was so annoying.
+[07:31] And just like that, he started bullying me whenever he saw me.
+[07:35] In the hallway, he bumped into me like I was invisible.
+[07:38] In gym, he aimed every pass like he was trying to knock my soul out of my body.
+[07:43] In class, he grabbed my stuff without asking, used it like it was his, then handed back with a smug little thanks moo.
+[07:51] I asked Elliot not to get involved.
+[07:54] He agreed, but only after looking like he wanted to argue for a full minute.
+[07:58] The last thing I needed was another fight because of me.
+[08:01] But he stayed by my side anyway, which was weirdly comforting since no one else was exactly rushing to talk to the weird new girl.
+[08:10] If I thought Aaron was my biggest problem, I was so wrong.
+[08:14] One day, our school held this fancy charity event for sick kids, and somehow I ended up sitting in the front yard in a face painting booth, letting a cute little girl paint on my face.
+[08:25] Are we done here, sweetie?
+[08:28] Please don't call me sweetie, that's so cringe.
+[08:31] Oh, okay, sorry.
+[08:34] How much longer do you need?
+[08:36] Do you always ask dumb questions, or are you just dumb in general?
+[08:40] Hey, that's enough.
+[08:42] Show some respect.
+[08:43] I only show respect to two kinds of people.
+[08:47] Old people and Mara Bullring.
+[08:49] Are you one of them?
+[08:50] I got so mad at that little girl that I blurted out, yes?
+[08:55] You're 16, so don't even try the old people thing.
+[08:59] No, do you even know who I am?
+[09:02] I'm Mara.
+[09:03] I froze.
+[09:04] I turned around and saw Morgan looking for me, calling my name.
+[09:08] My real freaking name.
+[09:10] What was this lunatic doing here?
+[09:13] I panicked, jumped up and hid behind one of the booths.
+[09:17] From there, I watched her run straight into Erin and ask about me.
+[09:21] Ugh, trust me.
+[09:22] If she went here, I'd have already been annoyed by her.
+[09:25] What's your name, cutie?
+[09:27] Morgan.
+[09:29] And are those abs real, or did Heaven draw them on?
+[09:34] She reached out and touched his stomach, and Erin instantly puffed up like a peacock.
+[09:41] God, I nearly gagged.
+[09:43] Then his eyes flicked past hers and landed right on me.
+[09:47] Wow, you really committed to this whole cow personality, Mira.
+[09:51] Mira?
+[09:52] Eww, that's way too close to my sister's name.
+[09:55] She's my parents' little charity case, so they sent me here to babysit her or whatever.
+[09:59] That lying snake!
+[10:01] She didn't even recognize me.
+[10:03] She definitely wasn't sent by my parents, and I knew for a fact that she bigged her way into the school like the jealous little psycho she was.
+[10:12] So, Morgan, let me show you around.
+[10:15] See you later, Moo.
+[10:16] Did you call her Moo?
+[10:18] That's actually adorable.
+[10:20] Call me that instead.
+[10:21] It makes way more sense for me.
+[10:23] Morgan literally starts with M -O, like, hello.
+[10:27] Then she looked me up and down.
+[10:29] And honestly, it fits me better than it fits whatever that is.
+[10:34] And with that, she tucked her arm around his, then they walked away laughing like old friends.
+[10:40] I thought this couldn't get any worse, but wow was I wrong.
+[10:45] Ten minutes later, I was in the bathroom trying to wipe off that stupid cow painting, except it refused to come off.
+[10:53] I was freaking out, scrubbing my face, splashing water everywhere, and somehow making myself look even more insane.
+[11:01] Dear God, I'm not exactly a prayer expert, but could you maybe make this a tiny bit easier?
+[11:07] Just then, my phone buzzed.
+[11:09] It was Elliot.
+[11:10] Come right now.
+[11:11] They're calling you for your speech.
+[11:12] You're on in five minutes.
+[11:13] My stomach dropped.
+[11:15] I had completely forgotten I was supposed to give a speech at the charity event today.
+[11:19] God, I really do need to work on my praying skills, don't I?
+[11:23] Five minutes later, I was standing on stage with a half -smeared cow face while everyone stared at me.
+[11:30] Then I spotted the rude little girl from earlier in the crowd taking money from Erin.
+[11:35] She noticed me, smiled, and stuck her tongue out.
+[11:39] Of course, I gave the most awkward speech in human history, stuttering every three words and blinking like a hostage until the principal finally came over and gently dragged me away.
+[11:51] Later that day, after the event ended, the teacher gathered us in the classroom before dismissal.
+[11:57] Erin and Morgan kept switching between flirting with each other and looking over at me to snicker.
+[12:03] Elliot looked at me and gave me a reassuring smile.
+[12:06] If it helps, the cow spots kind of made your eyes pop.
+[12:09] Please don't.
+[12:10] I meant that as a compliment.
+[12:11] That makes it worse.
+[12:13] The teacher dismissed everyone, and before Morgan could leave, I grabbed her by the wrist and pulled her back.
+[12:19] What the heck are you doing here?
+[12:21] Who even are you?
+[12:22] Seriously?
+[12:23] You don't even recognize my voice?
+[12:25] She squinted at me.
+[12:27] Mara?
+[12:28] Oh my god.
+[12:29] I didn't recognize you with the pigtails.
+[12:31] Since when do you do pigtails?
+[12:33] What?
+[12:34] Whatever.
+[12:35] Listen, you cannot join this school.
+[12:37] My life is already hell here, and I don't need your stupidity blowing my cover.
+[12:42] Aw, poor thing.
+[12:44] You call this hell?
+[12:46] Fancy school, cute friend, cute bully?
+[12:50] Tragic.
+[12:51] I don't want any of this, and it's literally your fault I'm here because you couldn't control your pathetic jealousy and had strangers stalking me every single day.
+[13:00] I don't see the problem.
+[13:02] You have crazy fans who worship you, and mom and dad found you like some special little prize.
+[13:07] Meanwhile, I had to be born into this family like a regular person.
+[13:12] Don't talk about it like that.
+[13:14] I lost my real parents, Morgan.
+[13:16] That's not a privilege.
+[13:17] Whatever.
+[13:18] I don't have time for this.
+[13:19] Aaron's throwing a huge party today, and I need to go make myself impossible to ignore.
+[13:24] Ciao.
+[13:25] And with that, she left, calling for Aaron to wait for her.
+[13:29] Great.
+[13:30] What was this psycho about to do now?
+[13:32] That night, I opened YouTube and found a fresh wave of hate comments and threats.
+[13:38] People were calling me spoiled and out of touch, and some were saying they'd find me and teach me how the real world works.
+[13:46] And maybe it was the threats, or Morgan, or the fact that I was pretending to be someone else every day, but for the first time in years, I felt lost again.
+[13:56] Maybe YouTube had been my escape from that feeling, but now that I was just...
+[14:02] Mira?
+[14:02] Invisible and pretending?
+[14:04] The emptiness came crawling back.
+[14:07] I opened my drawer and took out the sketch of my mom.
+[14:10] I thought I had her eyes, and for the first time in a long time, I wondered if she'd left me on purpose, or if she was still out there, hurting too.
+[14:21] My chest felt tight, but before I could drown in my own thoughts, my phone buzzed.
+[14:27] It was a text from Elliot.
+[14:28] My dad dragged me to Aaron's stupid party and won't let me leave.
+[14:32] Aaron's been annoying me for 20 minutes straight.
+[14:34] Please come save me before I commit a crime.
+[14:37] I didn't want Elliot getting in trouble, especially since Aaron was actually insane, and now he had Morgan on his side.
+[14:44] Those two together could probably start a natural disaster by accident, so I got dressed and headed to the party.
+[14:51] Man, I should have stayed home.
+[14:54] The party was insane.
+[14:57] I was pretty sure half the town was packed into Aaron's backyard.
+[15:00] I spotted Aaron and Elliot by the pool, and from the look on Elliot's face, someone was about to get punched.
+[15:07] So I marched over, grabbed Elliot's arm, and dragged him away.
+[15:11] He broke my phone because I wasn't paying attention to his stupid story about how he had two dates at the same restaurant at the same time and somehow neither girl noticed.
+[15:19] That's weirdly impressive and super messed up.
+[15:22] Thank you.
+[15:23] That's exactly what I said.
+[15:24] Why do you guys hate each other so much?
+[15:27] Elliot sighed and looked back at Aaron.
+[15:29] Because when we were kids, everyone treated me like the smart one.
+[15:33] My grandpa kept saying I'd be the one to run his company someday, and Aaron never got over it.
+[15:37] So now he acts like making my life miserable is his full -time job.
+[15:40] So you were the smart one?
+[15:43] Yeah, I guess.
+[15:44] Funny.
+[15:45] Every family gives people a tag, don't they?
+[15:47] The smart one, the pretty one, the troublemaker, the favorite, the disappointment.
+[15:52] Which one were you?
+[15:53] I used to think I was the lucky one.
+[15:55] Now, I think Morgan might be right.
+[15:58] I'm confused.
+[15:59] Sorry, never mind.
+[16:01] I should probably watch some MSA videos to emotionally recover.
+[16:04] Before I continue, you guys should too.
+[16:07] Like and subscribe and tell me in the comments what were you and your family.
+[16:11] The smart one, the pretty one, the troublemaker, the favorite were the one that everyone blamed for everything.
+[16:17] Just then, I heard Morgan laughing at a group of girls who were filming a YouTube short with my trending sound.
+[16:23] So I rushed over.
+[16:24] Oh my God.
+[16:25] You actually follow that clown?
+[16:28] Wait until I tell you who she really is.
+[16:30] I grabbed her arm and pulled her close.
+[16:32] Are you out of your mind?
+[16:34] My rep's not even in the States.
+[16:36] She's visiting relatives in Portugal.
+[16:38] She said it on her page.
+[16:40] And you believed that?
+[16:42] Also, what relatives?
+[16:43] That girl doesn't have a real family.
+[16:45] Well, except for the people who adopted her, but that doesn't count.
+[16:49] Everyone went quiet.
+[16:50] I felt my stomach twist.
+[16:53] Fine.
+[16:54] Mara is here and I'm gonna prove it.
+[16:56] Then she looked straight at me.
+[16:59] Before I could move, she grabbed my wig and yanked it hard, but it didn't come off.
+[17:04] Thank God for the stupidly expensive wig glue.
+[17:08] Everything happened so fast.
+[17:10] I panicked, shoved her out of the way, and Morgan stumbled backward with a scream before falling straight into the pool.
+[17:16] Everyone gasped and I ran like my life depended on it.
+[17:20] And from that day on, Morgan made it her life's mission to ruin school for me.
+[17:27] She laughed with Erin whenever he annoyed me, accidentally called me by my real name in crowded hallways, and every time someone brought up Mara Bulkren, she bad -mouthed me like she was getting paid for it.
+[17:40] And weirdly enough, the threatening messages started getting worse too.
+[17:44] One day during class, it got a notification from YouTube.
+[17:48] It was a comment that said, I know where your school is and I'm going to find you, Moo.
+[17:54] And the username was MooHunter2011.
+[17:58] My head snapped up, only to find Erin staring right at me.
+[18:02] Then he winked.
+[18:04] Oh my God.
+[18:05] Would he really stoop that low?
+[18:08] And more importantly, did he know who I really was?
+[18:11] Had that witch Morgan told him?
+[18:14] I felt sick to my stomach and shot straight up from my seat.
+[18:18] The teacher called after me, but I didn't stop.
+[18:21] I ran straight to the bathroom and locked myself in one of the stalls.
+[18:25] I was about to call my parents when screaming exploded in the hallway.
+[18:29] It was Morgan, and she had Erin cornered by the lockers.
+[18:33] Who's Natalie?
+[18:34] Huh?
+[18:34] Who is she?
+[18:35] Answer me before I end you!
+[18:37] Erin looked genuinely scared for half a second, but the moment he saw me watching, he straightened up, tried to look cool and flicked Morgan's forehead.
+[18:46] Relax.
+[18:47] It's not my fault I'm hot and girls comment on my Instagram.
+[18:51] That made her even crazier.
+[18:53] She started throwing everything in her bag at him.
+[18:56] Stop it, you psycho!
+[18:58] Who said we were even together?
+[19:00] Did I ever say I liked you?
+[19:03] Did I ask you to be my girlfriend?
+[19:04] We bonded over hating Mira!
+[19:07] Was that not special to you?
+[19:09] Uh, no.
+[19:10] Please stay away from me.
+[19:13] You scare me, and I literally own a baseball bat.
+[19:16] Then he pushed past her and walked away.
+[19:18] And even though I was still worried he might be my stalker, I couldn't help snickering at the way he left Morgan's standing mirror with her jaw on the floor.
+[19:27] Big mistake.
+[19:29] Morgan noticed me smiling and charged toward me.
+[19:32] So I did the only smart thing I'd done all day.
+[19:35] I ran like my life depended on it.
+[19:38] And soon exams started, so I got distracted from the stalking thing, Morgan's jealousy, and basically every disaster in my life.
+[19:47] But weirdly enough, Elliot was struggling.
+[19:50] I was shocked, especially since Elliot had basically given himself the family genius tag.
+[19:57] And guess who was acing every exam?
+[20:00] Like it was nothing.
+[20:02] Aaron.
+[20:02] Freaking Aaron.
+[20:04] Maybe you could tutor me, Mira.
+[20:06] I've got some family stuff going on, and I think I'd do better with some quiet and good company.
+[20:11] I happily agreed.
+[20:12] And we started studying together in the library after school.
+[20:15] You know, no matter how hard I try, I still feel like Aaron's better at everything.
+[20:21] He always gets his way.
+[20:23] And I'm sure he's trying to convince Grandpa he's the responsible grandchild.
+[20:27] I don't know how he's suddenly getting all these high grades, but I know he's up to something.
+[20:31] Well, let him try.
+[20:33] As long as you focus on yourself instead of worrying about what he's doing, you'll find your way.
+[20:38] If I had listened to Morgan, I never would have gotten this far.
+[20:41] I mean, I wouldn't have fans who actually care about me.
+[20:45] Elliot looked confused, but he didn't ask what I meant, which was weird.
+[20:49] Instead, he just looked into my eyes and leaned in.
+[20:53] He was about to kiss me when someone slammed a book down on the table.
+[20:57] Ew!
+[20:58] I thought losing my dignity when Aaron dumped me was the worst thing that could happen to me.
+[21:03] Then I walked in here and wished I'd lost my eyesight instead.
+[21:06] Ugh!
+[21:07] Two weeks later, exams were finally over and our school had one last camping trip before spring break.
+[21:14] Of course, I didn't want to go.
+[21:16] Though it's camping and possible stalker didn't exactly sound like a dream combo.
+[21:21] But Elliot begged me to come, saying it would be one last fun thing before break.
+[21:26] He even suggested I ask my parents to let a few bodyguards stay nearby without anyone noticing just to make them feel better.
+[21:33] So I did, and somehow they agreed.
+[21:36] But before leaving, I made sure to lock Morgan's bedroom door from the outside.
+[21:41] The last thing I needed was her craziness ruining my trip before it even started.
+[21:46] Two minutes later, I heard her screaming from upstairs.
+[21:50] Mara!
+[21:51] Open this door!
+[21:53] I know this was you!
+[21:54] Sorry, can't hear you.
+[21:56] I'm busy escaping your personality.
+[21:58] You can't escape me!
+[22:00] I'm iconic!
+[22:01] And with that beautiful goodbye, I left for the camping trip.
+[22:06] The trip was actually amazing.
+[22:09] For 30 whole minutes.
+[22:11] Then Morgan showed up, limping, covered in leaves and looking like she'd bought a bush and lost.
+[22:18] You thought you could escape me?
+[22:20] Please.
+[22:20] I'm not a person.
+[22:22] I'm an experience.
+[22:24] Also, I had to jump out the window, so with my ankle swells, that's on you.
+[22:29] Ugh, Jesus.
+[22:31] This girl was impossible.
+[22:33] Then night came, and we all sat around the fire while Morgan flirted with every guy within breathing distance, clearly trying to make Aaron jealous.
+[22:42] But Aaron didn't even look her way.
+[22:45] Actually, he was too busy staring at me, which was creepy.
+[22:49] So I asked Elliot if he wanted to walk around and get some fresh air.
+[22:54] He nodded and we both slipped away from the group.
+[22:57] We walked for about 10 minutes into the woods.
+[23:00] At first it was nice and peaceful.
+[23:03] Then it started feeling wrong.
+[23:06] I looked around and this strange feeling crawled up my spine.
+[23:11] The trees, the trail, a little wooden bridge nearby.
+[23:15] Somehow I knew this place.
+[23:17] Looks familiar?
+[23:19] I turned to him, and for the first time ever, Elliot looked scary.
+[23:24] What's going on?
+[23:26] Let's go back.
+[23:27] I tried to run, but he grabbed my arm.
+[23:30] I screamed for my bodyguards, but no one came.
+[23:33] Don't bother.
+[23:34] I sent them to the other side of the camp.
+[23:36] Then his phone rang.
+[23:38] Yeah, she's with me.
+[23:39] We'll be there in 10.
+[23:41] Ask for the ransom we agreed on.
+[23:42] My blood went cold.
+[23:44] Was he kidnapping me?
+[23:46] Was Elliot the stalker all along?
+[23:49] I tried to yank my arm free, but he held on tighter.
+[23:52] You really don't remember me, do you, Mara?
+[23:55] We were friends when we were kids.
+[23:57] We were playing in these woods the day you disappeared.
+[24:00] I froze.
+[24:01] I can't believe you actually didn't recognize me.
+[24:04] I couldn't speak.
+[24:05] All I could think was that I needed to get out of here alive.
+[24:09] Then suddenly, someone came out of the darkness and punched Elliot hard enough to send him crashing to the ground.
+[24:15] I gasped.
+[24:17] The figure stepped into the moonlight.
+[24:19] It was Aaron.
+[24:20] Are you okay?
+[24:21] Come on.
+[24:22] We need to go.
+[24:23] As we hurried back through the woods, I looked at Aaron.
+[24:25] What is going on?
+[24:27] I knew who you were the second I saw you.
+[24:30] You're Mara.
+[24:31] You were my neighbor when we were kids.
+[24:33] You, me, and Elliot used to play together all the time.
+[24:36] You knew me?
+[24:38] Aaron looked away.
+[24:39] And for the first time, he didn't look cocky or annoying.
+[24:42] He looked guilty.
+[24:45] The day you disappeared, we were playing hide and seek in the woods.
+[24:49] I wanted to win, so I convinced Elliot to send you farther into the trees.
+[24:53] It was my fault.
+[24:55] You got lost.
+[24:56] Wait, so you knew who I was this whole time?
+[25:00] And you knew my real family?
+[25:03] Why didn't you say anything?
+[25:05] Because what was I supposed to say?
+[25:07] That your mom fell apart after she lost you?
+[25:09] That your dad left when their marriage broke down?
+[25:12] That her health got so bad, she had to move into a care facility?
+[25:16] I stared at him, frozen.
+[25:19] We were all poor back then.
+[25:21] But later, my grandpa's company took off.
+[25:24] And my family got rich.
+[25:25] We moved away, but I never forgot what happened.
+[25:28] I told my parents the guilt was eating me alive.
+[25:31] So they started paying for your mom's care.
+[25:33] You knew where my mom was this whole time?
+[25:37] Aaron nodded, barely able to look at me.
+[25:40] I knew Elliot was up to something.
+[25:42] He recognized you too.
+[25:43] And when I saw how close he was getting to you, I panicked.
+[25:47] So your brilliant plan was to bully me?
+[25:51] I know, it was stupid.
+[25:53] And it doesn't excuse how I treated you.
+[25:55] I thought if I made you hate this school, you'd leave.
+[25:58] And if you left, Elliot couldn't get to you.
+[26:01] But he wouldn't leave you alone.
+[26:03] Listen, everything Elliot told you was a lie.
+[26:05] Grandpa never said he was leaving him the company.
+[26:09] He actually didn't trust Elliot at all.
+[26:11] Because he was always wasting money, lying and using people.
+[26:15] So I tried to keep an eye on you.
+[26:17] I even dated your crazy sister to stay near you without making Elliot suspicious.
+[26:23] Then Aaron told me his grandpa had actually cut Elliot off.
+[26:28] Elliot was desperate for money.
+[26:30] So when he realized I was Mara Bulkren, he used the threats to scare me, get close to me, and set up the whole kidnapping for ransom.
+[26:38] I didn't know what to say.
+[26:40] I just stood there, trying to process everything Aaron had dumped on me.
+[26:45] Mara, I'm sorry.
+[26:46] I thought you were better off not knowing.
+[26:48] Your adoptive parents love you.
+[26:50] You had a good life and your real mom was sick, poor and alone.
+[26:55] I thought telling you would only hurt you.
+[26:58] That wasn't your decision to make Aaron.
+[27:00] You should have told me everything.
+[27:07] By the time we reached camp, my head was still spinning.
+[27:11] But the second Morgan saw me walking back with Aaron, she completely lost it.
+[27:17] Aha!
+[27:18] I knew it!
+[27:19] He dumped me because he has a crush on you.
+[27:21] Wasn't stealing my parents, my life and my spotlight enough?
+[27:25] Now you want my boyfriend too?
+[27:27] Something inside me snapped.
+[27:30] You know what, Morgan?
+[27:31] I'm done with you.
+[27:33] I didn't steal anything from you.
+[27:35] You had parents, money, a home, and a chance to make your own life.
+[27:40] But instead, you spent years blaming me because being jealous was easier than being interesting.
+[27:47] Morgan's mouth fell open.
+[27:49] Then she lunged at me, but I slapped her first.
+[27:53] Maybe that'll knock some sense into you.
+[27:55] For once, Morgan had nothing to say.
+[28:00] Thirty minutes later, the police arrived and so did my parents.
+[28:04] They hugged me tight, and for the first time that night, I finally felt like I could breathe.
+[28:10] Then I saw the police dragging Elliot out of the woods.
+[28:14] And my whole body went cold all over again.
+[28:19] A few weeks later, I told my parents I was ready.
+[28:22] When I walked into the room, my heart almost stopped.
+[28:26] My birth mom was sitting in a rocking chair by the window, looking smaller than I'd imagined, but peaceful.
+[28:34] Then her eyes landed on me.
+[28:36] For a second, she just stared.
+[28:38] Why are you wearing my daughter's necklace?
+[28:41] Who are you?
+[28:44] I broke down right there.
+[28:47] Her eyes widened, and her voice came out shaking.
+[28:49] Hope, is that you, honey?
+[28:52] Hope.
+[28:53] That was my real name.
+[28:55] I ran to her, and she pulled me into her arms, crying like she'd been holding it in for ten years.
+[29:02] I knew you'd come back.
+[29:04] They said I was crazy, but I knew it.
+[29:07] You're my little girl.
+[29:09] My hope.
+[29:10] I hugged her tighter.
+[29:12] I'm here now, mom.
+[29:14] And for the first time in my life, I didn't feel lost.
+[29:17] I didn't feel like a girl walking around with a missing piece anymore.
+[29:22] Finding her didn't make my adoptive parents any less my parents.
+[29:27] It just helped me feel whole.
+[29:29] I looked down the hallway and saw Aaron standing by the window, watching us with the softest smile on his face.
+[29:36] For years, I thought being found meant knowing where I came from.
+[29:41] But maybe it also meant knowing who was willing to stay.

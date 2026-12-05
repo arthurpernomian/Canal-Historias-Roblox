@@ -1,0 +1,995 @@
+# Transcrição de "Fui obrigado a me casar com a garota mais feia" (Custki)
+# Feita com faster-whisper (modelo "small", pt, no computador, sem gastar créditos) em 05/12/2026.
+# Uma linha por frase, com o tempo de início [mm:ss]. Erros do reconhecimento ficaram como saíram
+# (ex.: o nome do narrador sai "Custer"/"Câster"; a legenda do vídeo escreve "custerk").
+# Entre 16:21 e 16:33 o reconhecimento não pegou nada: é o áudio da "Luna" (risada).
+
+[00:00] Amanhã eu caso com a garota de quem fugia semana toda e minha namorada vai vir me ver.
+[00:04] Na minha cidade seus pais escolhem com quem você namora.
+[00:07] Não se discute, não se negocia e para os seus pais você não pode dizer não.
+[00:11] No domingo à noite minha mãe chegou em casa gritando.
+[00:14] Custer, finalmente escolhemos sua namorada.
+[00:17] Era a Daniela.
+[00:18] A Daniela é a menina mais estranha da escola toda.
+[00:21] Ela tem o cabelo sempre bagunçado, o rosto cheio de sardas e um moletom que fica
+[00:25] enorme nela.
+[00:26] No recreio ela come sozinha na última mesa do refeitório e conversa com a lancheira.
+[00:30] Conta pra ela como foi na prova.
+[00:31] Pergunto o que ela acha e quando ri não para até chorar.
+[00:35] Nosso primeiro encontro era na sexta a seis.
+[00:37] O problema é que eu já tinha namorada por mensagem.
+[00:40] Eu nunca tinha visto ela pessoalmente.
+[00:42] O nome dela era Luna.
+[00:43] Na foto ela usava orelhas de gato e um moletom rosa.
+[00:46] Era a garota mais bonita que eu já tinha visto na vida.
+[00:48] Escrevi pra ela, meus pais vão me fazer sair com a Daniela.
+[00:51] E a Luna respondeu.
+[00:52] Então se esconde até sexta.
+[00:53] Eu te ajudo.
+[00:54] E assim começou a pior semana da minha vida.
+[00:56] Na segunda, no recreio, a Daniela largou a lancheira e sentou do meu lado, na frente do
+[01:01] refeitório todo.
+[01:02] Oi Custer.
+[01:02] Eu e você não somos namorados.
+[01:04] Ela sorriu.
+[01:05] Ainda não.
+[01:06] Até sexta.
+[01:07] E riu até chorar.
+[01:09] O refeitório todo virou pra olhar.
+[01:11] Eu queria sumir.
+[01:12] Na segunda me escondi debaixo da arquibancada do ginásio, porque a Luna disse que lá
+[01:16] nunca ia ninguém.
+[01:17] A Daniela já tava lá.
+[01:18] Sentada, me esperando.
+[01:19] Na terça joguei meu celular no lago caso eles estivessem me rastriando e pus
+[01:23] papel alumínio na cabeça.
+[01:24] Só por garantia.
+[01:25] A Luna disse que quando ficava estressada ia na fonte da praça fazer um pedido.
+[01:29] Fui, joguei uma moeda e pedi que a Daniela nunca me achasse.
+[01:32] A Daniela saiu da água com a minha moeda na mão.
+[01:34] Na quarta, gastei todo meu dinheiro de aniversário numa passagem de ônibus com um bigode falso
+[01:39] e fui pra três cidades longe, pra fazenda da minha avó.
+[01:41] A Daniela correu atrás do ônibus até a saída da cidade.
+[01:44] E pela primeira vez na semana, eu ganhei dela.
+[01:47] Na fazenda revistei tudo.
+[01:48] A janela, o celeiro, o galinheiro, até as vacas.
+[01:52] Uma por uma.
+[01:52] Durmi na palha com um olho aberto.
+[01:54] Na quinta, não teve Daniela.
+[01:56] Mas a Luna parou de me responder.
+[01:57] E as três da manhã, ouvi minha avó no telefone.
+[02:00] Sim, ele tá aqui.
+[02:02] Não se preocupa, a gente vai fazer.
+[02:04] Na sexta, seis, o carro dos meus pais chegou na fazenda e a Daniela desceu dele.
+[02:08] Ela sentou na minha frente na mesa da minha avó.
+[02:10] Meu pai levantou o copo.
+[02:11] Não é mais um encontro.
+[02:13] As duas famílias já decidiram.
+[02:15] Minha mãe tirou um convite dourado.
+[02:17] Câster e Daniela, casamento.
+[02:19] Neste sábado.
+[02:20] E bem nessa hora, depois de dois dias, a Luna finalmente me respondeu.
+[02:25] Já sei do seu casamento.
+[02:26] Eu vou.
+[02:26] No sábado, finalmente vou te conhecer pessoalmente.
+[02:29] Minha namorada ia me ver casar com outra.
+[02:31] Eu tinha 24 horas pra sair de um casamento e pra conhecer, finalmente, minha namorada.
+[02:37] Naquela mesma noite, voltamos pra cidade.
+[02:39] Meus pais na frente, minha avó no meio e eu atrás.
+[02:42] Do lado da Daniela.
+[02:43] A Daniela olhava pela janela, cantar olando uma música.
+[02:45] Cada vez que a gente passava por um poste, as sardas dela brilhavam.
+[02:49] Eu me grudei na porta o máximo que deu.
+[02:51] Entre ela e eu, cabia outra pessoa inteira.
+[02:53] Minha avó virou pra trás e piscou pra mim.
+[02:56] E aí eu lembrei.
+[02:57] Avó, com quem você falava ontem às três da manhã?
+[02:59] Minha avó nem fingiu surpresa.
+[03:02] Com a mãe da Daniela.
+[03:03] Ela ligou pra saber se você tava bem.
+[03:06] Desde que você foi embora, aquela menina não dormia.
+[03:09] E o que é isso de...
+[03:10] A gente vai fazer?
+[03:11] O jantar.
+[03:12] A gente ia fazer o jantar de cesta na fazenda.
+[03:15] Se você não vai ao encontro, o encontro vem até você.
+[03:18] Minha avó sempre tinha ficado do meu lado.
+[03:20] A vida toda.
+[03:21] Era ela que me dava biscoito escondido
+[03:23] e me defendia quando eu quebrava algo.
+[03:25] E agora tava do lado da Daniela.
+[03:27] Essa menina cuida de você, Custer.
+[03:29] Presta atenção.
+[03:30] Eu não queria prestar atenção.
+[03:31] Eu queria a Luna.
+[03:32] A Daniela parou de olhar pela janela e olhou pra mim.
+[03:35] Posso te perguntar uma coisa?
+[03:37] Não.
+[03:37] Do que você tem medo?
+[03:38] De nada.
+[03:39] Todo mundo tem medo de alguma coisa.
+[03:41] Eu tenho medo de ficar sozinha.
+[03:43] Ela disse como se não fosse nada.
+[03:45] Como se tivesse me dizendo a hora.
+[03:46] E depois voltou a olhar pela janela
+[03:49] e continuou cantarolando.
+[03:50] Eu não respondi.
+[03:51] Mas aquela frase ficou girando na minha cabeça a noite toda.
+[03:54] Então peguei o tablet,
+[03:55] escondi entre as pernas e escrevi.
+[03:57] Você vai de verdade no casamento?
+[03:59] E bem nessa hora tocou um BZZZ
+[04:01] na mochila da Daniela.
+[04:03] Eu congelei.
+[04:04] Virei pra olhar pra ela.
+[04:05] A Daniela pôs a mão na mochila,
+[04:07] tirou o celular e olhou.
+[04:08] Quem te mandou mensagem?
+[04:09] Minha mãe.
+[04:10] Ela tá no carro de trás.
+[04:11] Olhei pelo vidro de trás.
+[04:13] Atrás vinha o carro dos pais dela.
+[04:15] E lá tava a mãe dela.
+[04:16] No banco do Carona.
+[04:17] Com o celular na mão e o rosto iluminado pela tela.
+[04:21] Respirei.
+[04:21] Claro.
+[04:22] A mãe dela.
+[04:22] Que bobo.
+[04:23] O tablet vibrou nas minhas pernas.
+[04:24] Era a Luna.
+[04:25] Sim.
+[04:26] Vou com minhas orelhas de gato pra você me reconhecer.
+[04:28] Sentiu o coração na garganta.
+[04:30] Eu ia conhecer a Luna.
+[04:31] Pessoalmente.
+[04:32] Finalmente.
+[04:33] O problema era que eu ia conhecer ela
+[04:35] bem na hora em que estivesse casando com outra.
+[04:38] Eu tinha que cancelar aquele casamento.
+[04:39] Mas antes tinha que ver ela.
+[04:41] Nem que fosse uma vez.
+[04:42] Nem que fosse pela tela.
+[04:43] Quando chegamos em casa,
+[04:44] me tranquei no banheiro
+[04:46] e fiz uma videochamada pra Luna.
+[04:47] Eu nunca tinha feito isso.
+[04:49] Sempre achei que a primeira vez que eu vi-se ela
+[04:51] tinha que ser especial.
+[04:52] Tocou uma vez.
+[04:53] Duas, três e desligou.
+[04:55] Um segundo depois, chegou uma mensagem.
+[04:56] Desculpa.
+[04:57] Minha câmera tá quebrada.
+[04:58] Além disso, tenho vergonha.
+[04:59] Amanhã você me vê pessoalmente, tá?
+[05:01] Fiquei olhando a tela preta.
+[05:02] Meu próprio rosto refletido.
+[05:04] Ainda com o papel alumínio.
+[05:06] Um ano de mensagens
+[05:07] e ela nunca tinha me deixado ouvir a voz dela.
+[05:09] Nunca tinha me deixado ver o rosto dela.
+[05:11] Só numa foto.
+[05:12] Mas amanhã sim.
+[05:13] Amanhã ela ia vir com as orelhas de gato.
+[05:15] Naquela noite, no meu quarto,
+[05:17] procurei no livro de regras da cidade.
+[05:19] É um livro enorme
+[05:20] que tem em cada casa,
+[05:21] com todas as regras de quem namora quem.
+[05:23] Lipagemna por página com uma lanterna.
+[05:25] E na última página, eu achei.
+[05:27] Um casamento só é cancelado
+[05:29] se a noiva disser não no altar.
+[05:31] Não o noivo.
+[05:32] A noiva.
+[05:33] Eu não podia fazer nada.
+[05:34] Só tinha uma pessoa no mundo que podia me salvar.
+[05:37] E era a Daniela.
+[05:38] Eu tinha que fazer a Daniela não querer casar comigo.
+[05:41] Fechei o livro.
+[05:42] Apaguei a lanterna.
+[05:43] E da minha janela dava pra ver a praça.
+[05:45] Onde já estavam pendurando as luzes
+[05:46] pro ensaio daquela mesma noite.
+[05:48] Lá embaixo, na sala,
+[05:49] minha mãe já tava ligando pra todas as amigas.
+[05:51] Ele casa amanhã.
+[05:53] Sim, com a menina dos roubles.
+[05:55] E meu pai tava medindo a porta da sala
+[05:57] pra ver se o bolo cabia.
+[05:59] Eu não tinha muito tempo.
+[06:00] Como fazer alguém não querer casar com você?
+[06:03] Fácil.
+[06:03] Você vira a pior pessoa do mundo.
+[06:06] Naquela mesma noite,
+[06:06] tinha ensaio do casamento na praça.
+[06:08] As duas famílias,
+[06:09] o juiz, as cadeiras brancas,
+[06:11] um bolo de teste de três andares
+[06:13] e luzes penduradas entre as árvores.
+[06:15] A cidade toda tava lá, olhando.
+[06:17] E eu tinha um plano.
+[06:18] Passo 1.
+[06:19] Chegar atrasado.
+[06:20] Cheguei 40 minutos atrasado,
+[06:21] de pijama com papel alumínio na cabeça.
+[06:24] A Daniela me viu do altar e aplaudiu.
+[06:26] Você veio fantasiado.
+[06:28] Que engraçado.
+[06:29] Passo 2.
+[06:30] Ser grosso.
+[06:31] O juiz pediu pra gente dar as mãos.
+[06:33] Eu dei a mão pra Daniela
+[06:34] como se fosse um peixe molhado.
+[06:35] Mole, sem vontade.
+[06:37] Suas mãos tão muito frias.
+[06:39] Toma.
+[06:40] E me pôs as luvas dela.
+[06:41] Passo 2,5.
+[06:42] Contar todos os meus defeitos.
+[06:44] Na noite anterior eu tinha feito uma lista.
+[06:45] Uma folha inteira dos dois lados.
+[06:47] Dei pra Daniela na frente de todo mundo.
+[06:49] Lê, pra você saber com quem vai casar.
+[06:51] A Daniela desdobrou e começou a ler em voz alta.
+[06:54] Rrrrr.
+[06:55] Como meleca quando ninguém tá vendo.
+[06:57] Só tomo banho aos domingos.
+[06:59] Tenho medo do escuro.
+[07:01] Choro com filmes de cachorro.
+[07:03] O juiz tussiu.
+[07:04] Minha mãe queria que a terra engolisse ela.
+[07:06] A Daniela terminou de ler,
+[07:08] dobrou a folha com muito cuidado
+[07:09] e guardou no bolso do vestido.
+[07:11] Eu também ronco.
+[07:12] E também choro com filmes de cachorro.
+[07:15] Vamos chorar juntos?
+[07:16] Não era isso que devia acontecer.
+[07:18] Passo 3,
+[07:19] estragar o bolo.
+[07:20] Quando ninguém tava olhando,
+[07:21] fui até a mesa do bolo
+[07:22] e enfiei o dedo até o fundo.
+[07:24] Depois, comi na frente de todos.
+[07:26] Do jeito mais feio que pude.
+[07:28] De boca aberta.
+[07:29] As mães cobriram o rosto.
+[07:30] Meu pai ficou vermelho.
+[07:31] E a Daniela riu.
+[07:32] Riu tanto que teve que sentar numa cadeira.
+[07:35] Riu até chorar.
+[07:37] Você é a pessoa mais engraçada que eu conheço, Custer.
+[07:40] Passo 4,
+[07:41] cantar horrível.
+[07:42] O juiz perguntou se alguém queria dizer umas palavras.
+[07:45] Eu levantei a mão, subi numa cadeira
+[07:47] e cantei a música mais desafinada da história da cidade.
+[07:50] Os cachorros da praça começaram a uivar.
+[07:52] Quando terminei, ficou um silêncio enorme.
+[07:54] E aí, a Daniela aplaudiu.
+[07:56] Sozinha.
+[07:56] Forte.
+[07:57] Com tudo.
+[07:58] E depois dela, aplaudiu a mãe dela.
+[07:59] E depois minha mãe.
+[08:00] E depois a cidade toda.
+[08:01] A mãe da Daniela chegou perto da minha
+[08:03] chorando de emoção.
+[08:04] Olha como ele faz ela rir.
+[08:06] Eu nunca tinha visto ela assim.
+[08:08] E minha mãe respondeu.
+[08:09] Eles já se amam.
+[08:11] Meu plano tinha dado totalmente errado.
+[08:13] No fim do ensaio, as duas famílias estavam abraçadas.
+[08:16] O juiz estava feliz.
+[08:17] E o bolo tinha um buraco do tamanho do meu dedo.
+[08:20] Todo mundo foi embora.
+[08:21] Meus pais entraram no carro.
+[08:22] Os pais da Daniela também foram,
+[08:24] falando do casamento.
+[08:25] E eu percebi uma coisa.
+[08:26] A Daniela ficou sozinha na praça,
+[08:28] recolhendo as cadeiras.
+[08:29] Uma por uma.
+[08:30] Era umas 50 cadeiras.
+[08:32] Ninguém ajudou.
+[08:33] Nem a própria família, que já estava no meio da rua.
+[08:35] A Daniela carregava duas cadeiras de cada vez.
+[08:38] Empilhava e voltava por mais duas.
+[08:40] E enquanto isso, cantarolava a mesma música do carro.
+[08:43] Como se ficar sozinha fosse a coisa mais normal do mundo.
+[08:46] Eu devia ter ido embora.
+[08:47] Era a minha chance.
+[08:48] Eu estava sozinho.
+[08:49] Ninguém me via e eu podia correr pra casa.
+[08:52] Mas não fui.
+[08:53] Peguei duas cadeiras e coloquei na pilha.
+[08:55] A Daniela ficou me olhando.
+[08:56] Com uma cadeira em cada mão.
+[08:58] Você não precisa me ajudar.
+[08:59] Eu sei.
+[09:00] E continuamos recolhendo.
+[09:01] Ela duas, eu duas.
+[09:02] Sem dizer nada.
+[09:03] Quando terminamos, a Daniela sentou na beira da fonte e abriu a lancheira.
+[09:07] Dentro tinha um sanduíche cortado no meio.
+[09:09] Ela me deu uma metade.
+[09:10] E aí eu perguntei o que a cidade inteira queria saber.
+[09:13] Por que você conversa com a sua lancheira?
+[09:15] A Daniela ficou calada um tempo.
+[09:16] Ficou girando a lancheira nas mãos.
+[09:18] Porque na escola ninguém me responde.
+[09:20] Se eu falo com alguém, a pessoa vai embora.
+[09:23] Ou finge que não me ouve.
+[09:24] Pelo menos a lancheira não vai embora.
+[09:26] Eu me senti horrível.
+[09:28] Porque eu era um dos que iam embora.
+[09:29] Eu era um dos que fingiam que não ouviam.
+[09:32] No recreio, a Daniela comia sozinha todo dia.
+[09:35] E todo dia eu passava pela mesa dela sem olhar.
+[09:37] Lembrei de todas as vezes.
+[09:39] Eu com meus amigos, com a bandeja, rindo de qualquer coisa.
+[09:42] E na última mesa, a Daniela.
+[09:44] Com a lancheira aberta, falando baixo com ela.
+[09:47] E eu passando direto, como se a mesa tivesse vazia.
+[09:49] Eu nunca tinha pensado em como era estar do outro lado.
+[09:52] Comer todo dia com uma lancheira, porque mais ninguém te escuta.
+[09:56] E por que você ri tanto?
+[09:57] Perguntei.
+[09:57] Porque se eu rio, ninguém percebe que eu tô triste.
+[10:00] Nunca tinha passado pela minha cabeça que alguém que ri tanto pudesse estar triste.
+[10:04] Falei que amanhã no recreio, se ela quisesse, podia sentar comigo.
+[10:07] Que a lancheira também podia vir.
+[10:09] A Daniela riu.
+[10:10] Mas foi uma risada diferente.
+[10:11] Curta, baixa.
+[10:12] E aí, eu vi uma coisa na lancheira dela.
+[10:14] Um adesivo, um gato rosa, com orelhas grandes.
+[10:17] Igual as orelhas da Luna.
+[10:18] Minha boca secou.
+[10:19] Fiquei olhando o adesivo tanto tempo que a Daniela percebeu.
+[10:22] Gostou? É da minha gata.
+[10:24] Sua gata?
+[10:25] Ela se chama Luna.
+[10:26] E nessa hora, uma coisa pulou da fonte pra lancheira.
+[10:28] Uma gata.
+[10:29] Uma gata de verdade.
+[10:30] Rosa, gorda, com umas orelhas enormes.
+[10:33] Cheirando o sanduíche.
+[10:34] A Daniela pegou ela no colo.
+[10:36] Essa é a Luna.
+[10:36] Ela me segue pra todo lado.
+[10:38] A Luna, a gata, olhou pra mim e fez.
+[10:41] Comecei a rir de nervoso.
+[10:43] Claro, era uma gata.
+[10:44] O adesivo era da gata dela.
+[10:46] A gata dela se chamava Luna.
+[10:48] Tinha um milhão de gatas no mundo chamadas Luna.
+[10:50] Era o nome mais comum pra uma gata.
+[10:52] Mas naquela noite, no meu quarto, eu não conseguia dormir.
+[10:55] E se a minha Luna também fosse uma gata?
+[10:57] E se esse tempo todo eu tivesse conversando com uma gata?
+[11:00] Era uma ideia ridícula.
+[11:01] Mas eram duas da manhã e eu já não pensava direito.
+[11:04] Então peguei o tablet e mandei pra Luna uma palavra só.
+[11:07] Miau?
+[11:08] Ela levou um minuto pra responder.
+[11:09] Foi o minuto mais longo da minha vida.
+[11:11] Ha, ha, que?
+[11:12] Você tá bem?
+[11:13] Respondi que sim.
+[11:14] Quer a brincadeira.
+[11:15] E depois, sem saber por quê, escrevi.
+[11:17] Hoje, ajudei a Daniela a recolher as cadeiras.
+[11:19] Ela não é tão estranha quanto eu pensava.
+[11:21] A Luna demorou pra responder.
+[11:22] Você gosta dela?
+[11:23] Fiquei olhando a pergunta.
+[11:24] Não soube o que por.
+[11:25] Escrevi que não.
+[11:26] Apaguei.
+[11:27] Escrevi que sim.
+[11:28] Apaguei.
+[11:28] No fim, coloquei...
+[11:30] Não sei.
+[11:30] E a Luna respondeu com uma cara feliz.
+[11:33] Por que a minha namorada ficava feliz de eu gostar da menina com quem eu ia casar?
+[11:37] Cubri a cara com o travesseiro.
+[11:38] Não era uma gata.
+[11:40] Claro que não era uma gata.
+[11:41] Mas eu também não conseguia tirar da cabeça a cara da Daniela quando disse que a lancheira pelo menos não ia embora.
+[11:47] Sábado de manhã, minha mãe me acordou com o terno do casamento na mão.
+[11:52] Levanta.
+[11:52] Vamos na loja pra ajustar em ele.
+[11:54] Antes de levantar, olhei o tablet.
+[11:56] Como toda manhã, tinha uma mensagem da Luna.
+[11:59] Bom dia.
+[12:00] Hoje é o grande dia.
+[12:01] Durante um ano, essa mensagem era a primeira coisa que eu via ao acordar.
+[12:05] E sempre me fazia sorrir.
+[12:06] Naquela manhã, eu li e não senti nada.
+[12:09] Só pensei em 50 cadeiras brancas numa praça vazia.
+[12:12] No caminho pra loja, passamos pela praça.
+[12:14] E a Daniela já tava lá.
+[12:16] Sentada na beira da fonte com a lancheira dando comida pra gata.
+[12:19] Minha mãe me deixou com ela e foi falar com a costureira.
+[12:22] Sentei do lado dela.
+[12:23] Dessa vez, não grudei na beirada.
+[12:25] Conversamos sobre qualquer coisa.
+[12:27] Da escola, do bolo com o buraco, da música horrível.
+[12:30] A Daniela lembrava de tudo e ria de novo.
+[12:33] E aí, ela me disse uma coisa que eu não esperava.
+[12:35] Eu sei o que você falou de mim.
+[12:37] O que eu falei?
+[12:38] O que você falou pra todo mundo no recreio.
+[12:40] Quando soube que iam juntar a gente.
+[12:42] Meu estômago despencou, porque eu falei sim.
+[12:45] Na segunda, no refeitório, quando todo mundo perguntou da Daniela,
+[12:48] eu disse que ela era a mais feia do mundo.
+[12:50] Falei em voz alta.
+[12:51] Pra todo mundo rir.
+[12:52] E todo mundo rir.
+[12:53] Eu não sabia que ela tinha ouvido.
+[12:55] A Daniela não tava brava.
+[12:56] Isso era o pior.
+[12:57] Ela falou tranquila, olhando a água da fonte.
+[13:00] Todo mundo me chama assim.
+[13:01] Você também.
+[13:02] Tudo bem.
+[13:03] Já tô acostumada.
+[13:04] Não.
+[13:05] Não tava tudo bem.
+[13:06] Fiquei de pé na frente dela.
+[13:07] Pra ela me olhar na cara.
+[13:09] Daniela, me perdoa.
+[13:10] O que eu disse foi horrível.
+[13:11] Falei pros outros rirem e não é verdade.
+[13:13] Foi a coisa mais idiota que eu já disse na vida.
+[13:16] A Daniela me olhou por um bom tempo.
+[13:17] E depois riu.
+[13:18] Mas dessa vez, as lágrimas que saíram não eram de riso.
+[13:21] Eram de verdade.
+[13:22] Ninguém nunca tinha me pedido perdão.
+[13:24] Sentei de novo do lado dela.
+[13:26] E ficamos calados.
+[13:27] Vendo a gata tentar pegar os peixes da fonte.
+[13:30] E aí a Daniela me disse.
+[13:32] E outra.
+[13:33] Você tem medo de pato.
+[13:34] Então a gente tá quite.
+[13:36] Fiquei olhando pra ela.
+[13:37] Como você sabe que eu tenho medo de pato?
+[13:39] Eu não tinha contado isso pra ninguém.
+[13:41] Pra ninguém no mundo.
+[13:42] Só pra Luna.
+[13:43] Por mensagem.
+[13:44] Faz um mês.
+[13:45] Te vi no lago na terça.
+[13:46] Quando você derrubou o celular.
+[13:48] Um pato chegou perto e você correu como se fosse um dinossauro.
+[13:52] Ah, claro.
+[13:53] O lago.
+[13:53] Os patos do lago.
+[13:54] Fazia sentido.
+[13:55] E mesmo assim, alguma coisa não batia.
+[13:57] O tablet vibrou no meu bolso.
+[13:59] Era a Luna.
+[13:59] Com quem você tá?
+[14:00] Você tá estranho?
+[14:01] Fiquei olhando a mensagem.
+[14:02] Depois olhei a Daniela.
+[14:03] Que tava tirando uma folha da cabeça da gata.
+[14:06] E pela primeira vez em um homem inteiro, não respondia a Luna.
+[14:09] E bem quando eu guardava o tablet.
+[14:10] A gata pulou do colo da Daniela.
+[14:12] Pegou ele com a boca e saiu correndo.
+[14:14] Ei!
+[14:15] Luna, não!
+[14:16] Saímos correndo atrás dela.
+[14:18] Pela praça toda.
+[14:19] A gata se enfiou debaixo de um banco.
+[14:21] Depois, entre os vasos da floricultura.
+[14:24] Depois, deu três voltas na fonte.
+[14:26] A Daniela e eu iamos um de cada lado, tentando pegar ela.
+[14:29] Um moço que varria a praça, saiu do caminho.
+[14:32] No fim, a gata cansou.
+[14:33] Subiu no colo da Daniela e soltou o tablet ali.
+[14:36] Com a tela ligada.
+[14:37] Com o chat da Luna aberto.
+[14:39] Eu congelei.
+[14:40] A Daniela tava com o meu tablet nas mãos.
+[14:42] Com todas as minhas mensagens.
+[14:44] Se ela visse a tela, ia ler tudo o que eu escrevia pra outra.
+[14:47] Mas a Daniela nem olhou.
+[14:49] Virou ele com a tela pra baixo e me devolveu.
+[14:52] Eu não leio chat dos outros.
+[14:54] Toma.
+[14:55] E continuou fazendo carinho na gata, dando bronca nela abaixo.
+[14:58] Eu fiquei com o tablet na mão, ainda com o coração acelerado.
+[15:01] A Daniela podia ter lido tudo e não quis.
+[15:04] Não porque eu não quisesse, mas porque eu não sabia o que dizer pra ela.
+[15:07] Eu tava com a minha namorada, mas a minha namorada não era a que tava na minha frente.
+[15:10] Na loja de ternos, minha mãe me enfiou num provador e me deixou com a costureira.
+[15:14] A costureira me espetava ao finetes pra todo lado enquanto eu me olhava no espelho.
+[15:18] Aí aproveitei pra perguntar.
+[15:20] Senhora, você conhece uma menina chamada Luna?
+[15:22] Ela usa orelhas de gato e um moletom rosa.
+[15:25] A costureira tirou os alfinetes da boca e ficou pensando.
+[15:28] Luna?
+[15:28] Nesta cidade não tem nenhuma menina chamada Luna.
+[15:32] Conheço todo mundo, porque já costurei alguma coisa pra todos.
+[15:36] A única Luna que eu conheço é a gata dos roubles.
+[15:39] A gata da Daniela.
+[15:40] E orelhas de gato?
+[15:42] Ah, isso sim.
+[15:43] Vendiam na feira de outubro.
+[15:45] Uma 100 meninas têm.
+[15:47] Não tinha nenhuma Luna no povoado.
+[15:49] Então, de onde era a Luna?
+[15:51] De outro povoado?
+[15:52] Por que ela nunca me contou?
+[15:53] Se vem de outro povoado, como ia chegar no casamento?
+[15:56] Eu tava ridículo.
+[15:57] Um terno preto, uma gravata borboleta e a cara de quem vai casar em 8 horas.
+[16:02] No provador do lado, tava Daniela, provando vestido.
+[16:05] Dava pra ouvir a mãe dela dizendo pra ela não se mexer.
+[16:08] E aí, o tablet vibrou.
+[16:09] A Luna tinha me mandado uma coisa.
+[16:11] Uma coisa que ela nunca tinha mandado em um ano inteiro.
+[16:13] Um áudio.
+[16:14] Eu nunca tinha ouvido a voz dela.
+[16:15] Nenhuma vez.
+[16:16] Sempre só mensagens escritas.
+[16:18] Dayplay com as mãos tremendo e colei o tablet na orelha.
+[16:21] A gente se vê à tarde, Custer.
+[16:33] E no final, ela riu.
+[16:36] Uma risada que não parava.
+[16:37] Que subia e subia.
+[16:38] Uma risada daquelas que fazem chorar.
+[16:40] Eu congelei.
+[16:41] Eu conhecia aquela risada.
+[16:43] Tinha ouvido no refeitório, no carro, no ensaio, quando eu comi o bolo.
+[16:46] Sai correndo do provador com os alfinetes ainda espetados e a costureira gritando
+[16:50] e abria a cortina do provador da Daniela.
+[16:53] Não tinha ninguém.
+[16:54] O vestido tava pendurado.
+[16:55] O celular não tava.
+[16:56] A Daniela não tava.
+[16:58] Me virei e lá vinha ela.
+[17:00] Saindo do banheiro da loja com os olhos molhados e o nariz vermelho.
+[17:03] Daniela, onde você tava?
+[17:05] No banheiro.
+[17:05] Tava vendo um vídeo de patos.
+[17:07] Ritanto que chorei.
+[17:09] Quer ver?
+[17:10] Ela me mostrou o celular.
+[17:11] Era um vídeo de um pato correndo atrás de um moço num parque.
+[17:14] E sim, era muito engraçado.
+[17:15] Fiquei olhando pra ela.
+[17:16] Depois olhei o tablet.
+[17:17] Depois ela de novo.
+[17:19] E aí eu vi as mãos dela.
+[17:20] A Daniela tava com as unhas pintadas de rosa.
+[17:23] Um rosa brilhante.
+[17:24] Exatamente o mesmo rosa da única foto que a Luna mandou da mão dela.
+[17:28] Dois meses atrás.
+[17:29] Segurando um sorvete.
+[17:30] Suas unhas, eu disse.
+[17:32] Gostou?
+[17:32] Pintaram no salão.
+[17:34] Pro casamento.
+[17:35] Que salão.
+[17:36] A Daniela apontou pela janela da loja.
+[17:38] Na frente tava o salão de beleza do povoado.
+[17:40] E saindo de lá vinham três meninas.
+[17:42] As três com as unhas do mesmo rosa.
+[17:45] É a cor dos casamentos.
+[17:46] Todas as noivas do povoado pintam.
+[17:48] É tradição.
+[17:49] Pirei fundo.
+[17:50] Claro.
+[17:51] Tradição.
+[17:52] Tudo nesse povoado era tradição.
+[17:53] E a risada?
+[17:54] Bom, muita gente ri alto.
+[17:56] Vai ver eu imaginei.
+[17:57] Vai ver...
+[17:58] Eu queria que fosse ela.
+[17:59] Pra ter certeza, abri a foto da Luna.
+[18:01] A única foto que eu tinha do rosto dela.
+[18:03] Deiz um com os dedos até ver cada pixel.
+[18:06] A Luna tinha o rosto liso.
+[18:07] Limpo.
+[18:08] Sem uma sarda.
+[18:09] O cabelo liso perfeitamente penteado.
+[18:12] E a Daniela tinha o rosto cheio de sardas.
+[18:14] E o cabelo de quem acabou de sair de um vendaval.
+[18:16] Não podia ser ela.
+[18:17] Era impossível.
+[18:18] Essa ideia me assustou mais que todo o resto.
+[18:21] Porque...
+[18:21] Por que eu ia querer que fosse ela?
+[18:23] Voltei pro provador.
+[18:24] Com a cabeça girando.
+[18:25] E minha mãe tava me esperando lá dentro.
+[18:27] Com um celular na mão e um sorrisão.
+[18:29] Já que você vai casar.
+[18:31] Vou te mostrar uma coisa.
+[18:32] Ela me mostrou um chat.
+[18:33] Era de dois anos atrás.
+[18:35] Da mãe da Daniela.
+[18:36] Minha filha pediu que fosse o custer.
+[18:37] Que seja ele, por favor.
+[18:38] Ela disse que ele é o único que disse oi pra ela.
+[18:40] Fiquei lendo essa mensagem de novo e de novo.
+[18:43] Meus pais não tinham escolhido a Daniela.
+[18:45] A Daniela tinha me escolhido.
+[18:47] Dois anos atrás.
+[18:48] E nessa hora chegou outra mensagem da Luna.
+[18:51] Já provou o terno?
+[18:52] Vai ficar bom em você.
+[18:53] Gelei.
+[18:53] Como ela sabia que eu tava provando o terno?
+[18:55] E aí eu lembrei.
+[18:56] Eu tinha contado pra ela na noite anterior.
+[18:58] Tinha dito que de manhã a gente ia na loja.
+[19:00] Eu contava tudo pra Luna.
+[19:02] Tudo.
+[19:02] Saí da loja de terno e fui direto procurar a Daniela.
+[19:05] Ela tava lá fora.
+[19:06] No banco da frente, com a gata no colo.
+[19:09] Você pediu pros seus pais que fosse eu?
+[19:11] A Daniela ficou vermelha até as orelhas.
+[19:13] As sardas sumiram no vermelho.
+[19:15] Sim.
+[19:15] Porque eu?
+[19:16] Se eu nunca falava com você?
+[19:18] Se eu passava pela sua mesa sem olhar?
+[19:20] A Daniela fez carinho na gata um tempo antes de responder.
+[19:23] Porque um dia você me disse oi.
+[19:25] Eu?
+[19:26] No primeiro dia de aula.
+[19:27] Dois anos atrás.
+[19:29] Eu era nova.
+[19:30] Ninguém me conhecia e ninguém falava comigo.
+[19:32] E você passou do meu lado na entrada.
+[19:34] Me viu e disse oi.
+[19:37] Só isso.
+[19:38] Oi.
+[19:39] E aí eu lembrei.
+[19:40] O primeiro dia de aula de dois anos atrás.
+[19:42] Uma menina nova, sozinha na porta da escola.
+[19:45] Com um moletom enorme e uma lancheira na mão.
+[19:48] Olhando todo mundo como se procurasse alguém.
+[19:50] E eu disse oi.
+[19:51] Simples assim.
+[19:52] Sem pensar e seguir andando.
+[19:54] Pra mim não foi nada.
+[19:55] Pra ela foi tudo.
+[19:56] E por que você nunca mais falou comigo?
+[19:58] Porque no dia seguinte te esperei na entrada.
+[20:00] E você passou sem olhar.
+[20:02] E no outro dia também.
+[20:03] E no outro.
+[20:04] A Daniela deu de ombros.
+[20:05] Como se não importasse.
+[20:07] Mas aquele primeiro oi ninguém me tira.
+[20:09] Você foi o único que me disse oi o ano inteiro.
+[20:13] Não soube o que responder.
+[20:14] Naquela tarde, faltando três horas pro casamento.
+[20:17] Fui procurar minha avó.
+[20:18] Ela tava na cozinha de casa.
+[20:20] Fazendo biscoitos.
+[20:21] Como se fosse um dia normal.
+[20:22] Sentei na mesa com o terno cheio de farinha.
+[20:25] Vó, preciso de ajuda.
+[20:26] Eu nunca tinha pedido ajuda pra ninguém com uma coisa assim.
+[20:29] Me dava vergonha.
+[20:30] Mas eu já não sabia o que fazer.
+[20:31] Acho que eu gosto de duas pessoas.
+[20:32] Minha avó largou a colher.
+[20:34] Uma é a Luna.
+[20:35] Ela me escreve toda noite.
+[20:37] Sabe tudo de mim.
+[20:38] Me entende como ninguém.
+[20:39] Mas eu nunca vi ela.
+[20:41] E a outra?
+[20:41] A outra é a Daniela.
+[20:43] Ela me escolheu dois anos atrás porque eu disse oi.
+[20:45] Ela ri de tudo o que eu faço.
+[20:47] Recolheu 50 cadeiras sozinha.
+[20:49] E eu disse a pior coisa do mundo pra ela.
+[20:50] E ela me perdoou.
+[20:51] Minha avó sentou na minha frente.
+[20:53] Limpou a farinha do meu rosto com o avental.
+[20:55] Custer, olha.
+[20:56] Uma dessas meninas você conhece de verdade.
+[20:58] Você já viu ela rir.
+[21:00] Já viu ela triste.
+[21:01] Já viu ela sozinha.
+[21:02] A outra você só conhece numa tela.
+[21:05] Mas a Luna me entende.
+[21:07] Pode ser.
+[21:08] Mas escolha que te conhece de verdade.
+[21:10] Não a que você imagina.
+[21:12] Fiquei pensando nisso enquanto ela tirava os biscoitos do forno.
+[21:15] E o tablet vibrou.
+[21:16] Era a Luna.
+[21:17] Se você não quer mesmo casar, a gente foge junto.
+[21:20] A 5.
+[21:20] Na fonte.
+[21:21] Te espero.
+[21:22] Uma hora antes do casamento.
+[21:23] Era o que eu quis a semana toda.
+[21:25] Fugir com a Luna.
+[21:27] Finalmente conhecer ela.
+[21:28] Sentei na escada de casa e fiquei pensando nas duas.
+[21:30] A Luna me mandava bom dia toda manhã.
+[21:33] A Daniela tinha me dado as luvas dela quando eu tava com frio.
+[21:36] A Luna dizia que eu era o menino mais engraçado do mundo.
+[21:39] A Daniela ria de verdade.
+[21:41] Até chorar com cada coisa que eu fazia.
+[21:43] A Luna sabia todos os meus segredos.
+[21:45] A Daniela tinha me perdoado a pior coisa que eu já disse na vida.
+[21:48] A Luna era perfeita.
+[21:50] A Daniela era estranha.
+[21:51] E eu não sabia de qual das duas eu gostava mais.
+[21:54] O que eu sabia é que uma eu tinha visto recolher 50 cadeiras sozinha.
+[21:58] E a outra eu nunca tinha visto.
+[21:59] E agora que ela finalmente me oferecia isso, eu não sabia se queria.
+[22:03] Antes de decidir fui procurar meu pai.
+[22:05] Ele tava no quintal, engraixando sapatos pro casamento.
+[22:08] Pai, e se eu não quiser casar, meu pai continuou engraixando.
+[22:11] Nem olhou.
+[22:12] Sabe como eu conheci sua mãe?
+[22:13] Os avós juntaram vocês.
+[22:15] Isso, e eu não queria.
+[22:17] Eu tava apaixonado por uma menina da feira.
+[22:20] Que vi só uma vez, de longe, lá na roda gigante.
+[22:24] Passei meses pensando nela.
+[22:26] E pra sua mãe eu nem olhava.
+[22:28] E o que aconteceu?
+[22:29] Que um dia sua mãe me ajudou a carregar umas caixas.
+[22:32] E riu de como eu caí com caixa e tudo.
+[22:34] E eu percebi que tava meses apaixonado por alguém que eu não conhecia.
+[22:38] Enquanto tinha na frente alguém que me conhecia.
+[22:42] Ele largou o sapato e olhou pra mim.
+[22:44] Não vou te dizer o que fazer, Custer.
+[22:46] Só te digo que as pessoas que a gente imagina são sempre perfeitas.
+[22:50] Porque não existem.
+[22:51] Depois continuou engraixando o sapato.
+[22:53] Como se não tivesse dito nada importante.
+[22:55] As cinco em ponto eu tava sentado na beira da fonte.
+[22:58] De terno, com o tablet na mão.
+[23:00] Meus pais achavam que eu tava no quarto.
+[23:02] A Daniela achava que eu tava me arrumando.
+[23:04] A praça tava vazia.
+[23:05] Já tinham levado todas as cadeiras pro jardim do casamento.
+[23:08] No morro de trás.
+[23:09] Esperei.
+[23:12] Cada vez que alguém passava na rua, eu levantava.
+[23:15] Procurava umas orelhas de gato.
+[23:16] Um moletom rosa.
+[23:17] Nada.
+[23:18] E de repente, eu vi.
+[23:19] Do outro lado da praça, vinha uma menina com orelhas de gato.
+[23:22] Orelhas rosa.
+[23:23] Iguais as da foto.
+[23:25] Levantei tão rápido que quase caí na fonte.
+[23:27] Meu coração tava mil.
+[23:29] Arrumei a gravata.
+[23:30] Arrumei o cabelo com a mão.
+[23:31] A menina chegou perto.
+[23:32] Era da minha escola.
+[23:33] Do primeiro ano.
+[23:34] Trazia na mão um monte de orelhas de gato.
+[23:36] Todas numa caixa.
+[23:37] Que é umas?
+[23:38] Tô vendendo pro casamento.
+[23:39] 10 reais.
+[23:40] Não era a Luna.
+[23:41] Era a menina das tiaras.
+[23:42] Sentei de novo.
+[23:43] Mais sozinho que antes.
+[23:45] Escrevi pra Luna.
+[23:46] Já tô aqui.
+[23:46] Ela não respondeu.
+[23:47] Cinco e quinze.
+[23:48] Ovi passos atrás de mim.
+[23:49] Virei.
+[23:50] E era Daniela.
+[23:51] Já com o vestido do casamento.
+[23:53] Branco.
+[23:53] Longo.
+[23:54] Com as unhas rosa e o cabelo bagunçado de sempre.
+[23:56] Segurando a saia pra não molhar.
+[23:58] Tava te procurando.
+[23:59] Já tá quase na hora.
+[24:01] E ali naquele momento eu tive que decidir.
+[24:03] Eu podia mentir.
+[24:04] Dizer que só sair pra tomar ar.
+[24:06] Ir ao casamento.
+[24:07] Casar e fugir depois.
+[24:08] Ou podia contar a verdade.
+[24:10] Daniela, eu tenho namorada.
+[24:11] Ela não se mexeu.
+[24:12] Por mensagem.
+[24:13] Nunca vi ela.
+[24:14] Ela se chama Luna.
+[24:14] Igual a sua gata.
+[24:15] E ela vai vir no casamento.
+[24:17] Na real, tô esperando ela.
+[24:18] Eu ia fugir com ela.
+[24:19] A Daniela sentou do meu lado.
+[24:20] Na beira da fonte.
+[24:21] De vestido e tudo.
+[24:22] Achei que ela ia chorar.
+[24:23] Achei que ela ia ficar brava.
+[24:24] Que ia correr contar pros pais.
+[24:26] Mas não.
+[24:27] Obrigada por me contar a verdade.
+[24:28] Ficou olhando a água um tempo.
+[24:30] E depois me perguntou.
+[24:31] Como ela é?
+[24:32] Não sei porquê.
+[24:33] Mas eu contei.
+[24:34] Falei que a Luna me escrevia toda noite.
+[24:36] Que ria das minhas piadas.
+[24:37] Mesmo ruins.
+[24:38] Que uma vez mandou uma foto da mão dela com um sorvete.
+[24:41] E que eu guardei.
+[24:42] Que sabia que eu tenho medo de pato e nunca zoou.
+[24:45] A Daniela me ouvia com um sorriso estranho.
+[24:47] Como se eu contasse uma história que ela já sabia.
+[24:50] Parece que você gosta muito dela.
+[24:52] Sim, eu disse.
+[24:53] Mas eu nunca vi ela rir.
+[24:54] E você sim.
+[24:55] E aí ela disse algo que eu nunca ia imaginar.
+[24:58] Se quiser ir com ela, no altar eu digo não.
+[25:01] Eu prometo.
+[25:02] Ninguém vai te obrigar.
+[25:03] Fiquei olhando pra ela.
+[25:04] A única pessoa que podia cancelar o casamento.
+[25:07] Tava me oferecendo o cancelar.
+[25:09] Por mim, pra eu ir com outra.
+[25:10] A Daniela não tava me pedindo nada.
+[25:12] Só tava me deixando ir.
+[25:14] Olhei o tablet.
+[25:15] A Luna continuava sem responder.
+[25:17] Olhei pra Daniela.
+[25:18] Tava de olhos vermelhos.
+[25:19] Mas sorrindo.
+[25:20] Tirei uma moeda do bols.
+[25:21] O mesmo tipo de moeda que na terça eu joguei pra Daniela nunca me achar.
+[25:26] Joguei na fonte e fiz um pedido.
+[25:28] O que você pediu?
+[25:29] Se eu contar, não se realiza.
+[25:31] Levantei.
+[25:31] Dei a mão pra ela levantar.
+[25:33] E fomos juntos pro casamento.
+[25:34] O jardim do casamento tava lotado.
+[25:36] A cidade toda tava lá.
+[25:38] As cadeiras brancas.
+[25:39] As luzes nas árvores.
+[25:40] O bolo de três andares com o buraco tapado com uma flor.
+[25:44] Eu tava de pé no altar.
+[25:45] A Daniela vinha até mim.
+[25:46] De braço com um pai.
+[25:47] Com um bouquet de flores.
+[25:49] E eu procurava no meio do povo.
+[25:50] Umas orelhas de gato.
+[25:51] Um moletom rosa.
+[25:52] Qualquer coisa.
+[25:53] Olhei fileira por fileira.
+[25:54] Senhoras de chapéu.
+[25:56] Crianças da escola.
+[25:57] Minha professora.
+[25:57] O moço da loja.
+[25:58] Os patos do lago que alguém tinha trazido.
+[26:01] Nem uma orelha de gato.
+[26:02] Só via menina do primeiro ano.
+[26:04] Vendendo as tiaras na entrada.
+[26:05] Não tinha vendido nenhuma.
+[26:07] E na última fileira, sentada sozinha.
+[26:09] A mãe da Daniela.
+[26:10] Com um moletom rosa dobrado no colo.
+[26:12] Sorriu pra mim e fez sinal de joia.
+[26:14] A Luna não tinha vindo.
+[26:16] A Daniela chegou no altar e parou na minha frente.
+[26:18] O juiz abriu o livro.
+[26:19] Estamos aqui reunidos pra unir essas duas famílias.
+[26:23] Mas antes, como diz a regra,
+[26:26] a noiva tem a última palavra.
+[26:29] Daniela, você aceita o cúster?
+[26:31] A cidade toda ficou em silêncio.
+[26:33] A Daniela olhou pra mim.
+[26:34] Era a hora.
+[26:34] Se eu fizesse um sinal, ela ia dizer não.
+[26:36] Ela tinha me prometido.
+[26:37] E antes que ela respondesse, eu falei.
+[26:39] Espera, eu preciso dizer uma coisa.
+[26:41] Virei pra todo mundo.
+[26:42] Luna, se você tá aqui, me perdoa.
+[26:44] Eu gostei muito de você.
+[26:45] Mas eu escolho a Daniela.
+[26:46] E escrevi o mesmo no tablet.
+[26:47] Pra chegar mesmo se ela não tivesse lá.
+[26:49] Luna, desculpa.
+[26:51] Eu escolho a Daniela.
+[26:52] Apertei a enviar,
+[26:53] E naquele momento tocou um Bzzzné no boquê da Daniela.
+[26:56] A cidade toda virou pra olhar o boquê.
+[26:58] A Daniela enfiou a mão nas flores e tirou o celular.
+[27:00] Na tela tinha um chate aberto.
+[27:02] Em cima tava meu nome.
+[27:03] E a última mensagem era a minha.
+[27:05] Luna, Luna, desculpa.
+[27:07] Eu escolho a Daniela.
+[27:08] Eu não entendia nada.
+[27:09] A Daniela deu o boquê pro juiz.
+[27:10] Tirou do pescoço um chaveiro
+[27:12] que tava escondido debaixo do vestido.
+[27:13] Um chaveiro com umas orelhas de gato rosa.
+[27:15] Abril, esticou e pôs na cabeça.
+[27:17] orelhas de gato da foto. Depois a mãe passou pra ela um moletom rosa. A Daniela vestiu por
+[27:22] cima do vestido e lá tava ela, a menina da foto. A menina mais linda que eu já vi na
+[27:27] vida. Oi caster, eu sou a Luna. E de repente tudo fez sentido o bzzzzzzz no carro, o adesivo de
+[27:33] gato na lanchera. Ela saber dos patos, o áudio com a risada dela, as unhas rosa, a
+[27:38] arquibancada do ginásio, a fonte da praça, a Luna me dizia onde ir e lá tava
+[27:42] Daniela, me esperando, ela nunca rastreou o meu celular, eu mesmo contava onde eu ia.
+[27:47] Fazia dois anos que eu queria falar com você, mas pessoalmente não saía. Toda vez que eu
+[27:52] chegava perto você ia embora. Aí eu fiz uma conta com a foto das minhas orelhas de gato
+[27:57] sem sardas bem penteada e como Luna eu tinha coragem de falar com você.
+[28:02] E a foto?
+[28:03] Minha mãe que tirou com um filtro que tira as sardas e penteia o cabelo eu parecia outra pessoa.
+[28:09] E o nome? A Daniela apontou para a gata sentada na primeira fileira lambendo a pata.
+[28:14] Foi a primeira coisa que me veio.
+[28:16] E por que você me ajudou a me esconder de você? A Daniela baixou o olhar.
+[28:19] Porque eu queria saber se você ia gostar de mim sendo eu. Não da menina da foto.
+[28:24] De mim. Da estranha da lancheira.
+[28:27] E eu sem saber já tinha escolhido ela.
+[28:29] Olhei para minha avó na primeira fileira ela tava com um sorrisão e aí eu entendi o lance das três da manhã.
+[28:35] Você sabia?
+[28:36] Desde quinta a mãe dela me contou tudo pediu para eu não te contar nada que você tinha que escolher sozinho.
+[28:43] Minha mãe também sabia. A mãe da Daniela também.
+[28:46] O tempo todo as duas famílias sabiam quem era Luna.
+[28:49] Os únicos que não sabiam era a museu e a cidade inteira que tava de boca aberta.
+[28:54] E por que você parou de me responder na quinta? Perguntei para a Daniela.
+[28:57] Porque nesse dia eu viajei com seus pais três cidades até a fazenda.
+[29:01] E no carro não tinha sinal.
+[29:03] Não para a Luna, para a Daniela. O juiz limpou a garganta.
+[29:06] Então Daniela, você aceita o cúster?
+[29:09] A Daniela me olhou com as orelhas de gato tortas e as sardas cheias de lágrimas.
+[29:14] Sim.
+[29:14] E começou a rir. Aquela risada que não para.
+[29:17] Que sobe e sobe. E dessa vez eu ri também.
+[29:20] Ri com ela. A gente riu até chorar na frente da cidade toda.
+[29:25] E a cidade toda aplaudiu.
+[29:27] A Daniela tirou do bolso do vestido uma folha dobrada.
+[29:30] Minha lista de defeitos. A do ensaio.
+[29:32] Vou guardar pra sempre.
+[29:34] Pra quando você roncar.
+[29:35] As mães choravam.
+[29:36] Meu pai assuava o nariz na gravata.
+[29:38] A costureira gritava que sempre soube.
+[29:40] E minha avó aplaudia de pé na cadeira.
+[29:43] Até a menina das tiaras vendeu todas as orelhas de gato num minuto.
+[29:47] A cidade toda colocou.
+[29:48] Sabe o que eu aprendi naquela semana?
+[29:50] Que a pessoa que eu procurava numa tela,
+[29:52] sentava todo dia na última mesa do refeitório.
+[29:56] Sozinha. Conversando com a lancheira.
+[29:57] Eu só tinha que virar e dizer oi.
+[29:59] E se você conhece alguém que come sozinho,
+[30:02] que ri alto demais, ou que ninguém olha,
+[30:04] talvez só esteja esperando alguém dizer oi.
+[30:07] E bem quando o juiz pediu as alianças,
+[30:09] a gata Luna pulou no altar,
+[30:10] pegou a caixa do anel com a boca
+[30:12] e saiu correndo entre as cadeiras.
+[30:14] E o casamento inteiro saiu correndo atrás dela.
+[30:17] Na segunda, no recreio, a Daniela sentou comigo.
+[30:20] A lancheira também.

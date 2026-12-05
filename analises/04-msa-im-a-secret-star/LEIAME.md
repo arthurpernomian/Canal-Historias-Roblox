@@ -10,9 +10,11 @@
 
 ## O que foi feito
 
-Só a medição quadro a quadro do movimento e das cores (03/12/2026), para a
-biblioteca (`cerebro/biblioteca/movimento.md`). Ainda sem transcrição e sem C.
-Arquivos em `movimento/` (resumo, planos, quadros e cores).
+A medição quadro a quadro do movimento e das cores (03/12/2026), para a
+biblioteca (`cerebro/biblioteca/movimento.md`); arquivos em `movimento/`.
+Em 05/12/2026: `transcricao.txt` (faster-whisper local, sem créditos) e
+`retencao.md` (decupagem quadro a quadro, mapa de loops, blocos, re-ganchos e
+regras práticas). Ainda sem C completo.
 
 ## O que ele mostrou [medido]
 
