@@ -13,9 +13,15 @@
 
 ## O que foi feito
 
-Só a medição quadro a quadro do movimento e das cores (03/12/2026), para a
-biblioteca (`cerebro/biblioteca/movimento.md`). Ainda sem transcrição e sem C.
-Arquivos em `movimento/` (resumo, planos, quadros e cores).
+- 03/12/2026: a medição quadro a quadro do movimento e das cores, para a
+  biblioteca (`cerebro/biblioteca/movimento.md`). Arquivos em `movimento/`.
+- 05/12/2026: `transcricao.txt` (transcrição local com faster-whisper, sem
+  gastar créditos) e `retencao.md` (decupagem quadro a quadro do 1º minuto e
+  de 3 trechos de 30 s, mapa de loops, blocos, re-ganchos, placar de
+  progresso, o mecanismo e regras práticas para o nosso canal). Com um
+  detector de cortes que ignora clarões: 28 cortes por minuto (não 59).
+  Sem o gráfico de partes mais repetidas e sem comentários novos (o YouTube
+  bloqueou o `yt-dlp`).
 
 ## O que ele mostrou
 
