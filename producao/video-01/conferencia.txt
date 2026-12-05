@@ -1,17 +1,17 @@
-Conferência do padrão do canal: producao/video-01/video-01.mp4
+Conferência do padrão do canal: producao/video-01/video-01-1080p60.mp4
 (alvos: cerebro/modelo/alvos.json)
 
 cortes por minuto                        28.9  (regra: 25 a 34)  ok
 plano mediano (s)                        1.98  (regra: 1.5 a 2.6)  ok
 soco no corte (%)                         2.9  (regra: 2 a 4)  ok
-planos com soco (%)                        94  (regra: 90 ou mais)  ok
+planos com soco (%)                        98  (regra: 90 ou mais)  ok
 deriva do zoom (% por s)                 1.96  (regra: 1.5 a 2.6)  ok
-deriva do pan (% da largura por s)       0.64  (regra: 0.45 a 0.85)  ok
+deriva do pan (% da largura por s)       0.69  (regra: 0.45 a 0.85)  ok
 saturação média                          0.56  (regra: 0.4 a 0.6)  ok
 brilho médio                             0.68  (regra: 0.52 a 0.72)  ok
 volume (LUFS)                             -14  (regra: -15 a -13)  ok
 música abaixo da voz (dB)               16.57  (regra: 13 a 18)  ok
 palavras por minuto da voz              158.3  (regra: 150 a 190)  ok
-planos com personagem se mexendo (%)       40  (meta: 15 ou mais)  ok
+planos com personagem se mexendo (%)       20  (meta: 15 ou mais)  ok
 
 PASSOU: todas as regras dentro da faixa.
