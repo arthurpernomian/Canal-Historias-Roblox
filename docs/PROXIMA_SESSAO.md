@@ -457,6 +457,9 @@ As 12 perguntas de 05/12/2026 foram respondidas (`DECISOES.md`, parte 8,
 3. **A pop star:** só "Neon" ou "Kiara Neon"?
 4. **S04:** a piada do banheiro (1:28) e os balões (0:33 e 2:17) ficam? O
    texto e as imagens foram mandados pelo chat em 05/12/2026.
+5. **A namorada do Kromo** (`cerebro/personagens/namorada-prompts.md`): o
+   nome; se fica fixa entre as histórias; namoro de leve, sem beijo? E se
+   aprova a descrição (o cabelo loiro-mel, para não ficar igual à Malu).
 
 ## 7. O que mudou no fim da sessão
 

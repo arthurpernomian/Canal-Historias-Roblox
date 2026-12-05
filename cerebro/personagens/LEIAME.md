@@ -30,3 +30,27 @@ público tem crianças de 8 anos), entram a meia-calça e as botas, e a idade
 fica em uns 17 anos, mais velha que o Kromo. O clima de show (cidade à noite
 com luzes neon rosa e roxas) é o da linha do tema `noite`, que já pede a
 noite colorida.
+
+## A namorada do Kromo [usuário, 05/12/2026; descrição: proposta]
+
+Pedido do usuário: "Em vídeos futuros Kromo vai namorar. Eu quero que a
+namorada do kromo se pareça com esse avatar. Coloque uma roupa fofa que
+cubra a barriga e pernas." Referência:
+`referencias/namorada-referencia-do-usuario.jpg` (dela saem só o jeito e as
+cores, nunca o desenho).
+
+Nome: a decidir com o usuário.
+
+**Descrição fixa e os 3 prompts (4 vistas e 2 folhas de expressões):**
+`namorada-prompts.md`.
+
+**Adaptado da referência** [minha escolha]: a blusa curta e a saia viraram
+um suéter de tricô rosa-bebê de mangas compridas e uma calça larga de jeans
+claro; ficaram a tiara rosa com o laço, o cabelo comprido, os olhos de
+arquinho ao rir e os tênis brancos com laço. O cabelo ficou loiro-mel claro,
+e não platinado, para não ficar igual à Malu da história 21.
+
+A perguntar ao usuário: o nome; se ela vira personagem fixa (hoje só o Kromo
+se repete entre as histórias); o namoro fica no jeito do canal (de leve, sem
+beijo, como a Duda do vídeo 01)?
+

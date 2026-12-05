@@ -1026,6 +1026,13 @@ perguntar ao usuário].
   com a conta) [observado na foto do usuário]. O aviso de pré-pagamento do
   teste gratuito pode ser ignorado: a API do YouTube não cobra [minha
   orientação].
+- [usuário] **A namorada do Kromo**, para vídeos futuros: parecida com o
+  avatar que o usuário mandou, com uma roupa fofa que cubra a barriga e as
+  pernas. Descrição e prompts [proposta] em
+  `cerebro/personagens/namorada-prompts.md`; referência em
+  `cerebro/personagens/referencias/namorada-referencia-do-usuario.jpg`.
+  Perguntados: o nome, se ela fica fixa entre as histórias e se o namoro é
+  de leve, sem beijo.
 - [usuário] O repositório SPOPFDS (atividades da faculdade) veio ligado à
   sessão por engano: não se mexe nele. As sessões do canal devem começar no
   Canal-Historias-Roblox.
@@ -1292,3 +1299,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026: S04 completo; o grito da aluna do vídeo 01 virou grito de menina (Mixkit 2205, +4 semitons) [usuário]; vídeo 01 refeito.
 - 05/12/2026: canal criado (Kromoverso) [usuário]; não é para crianças, como o Custki [usuário]; tutorial do Google Cloud; `cerebro/postagem.md` e `cerebro/thumbnail.md` (horários e thumbnail em proposta).
 - 05/12/2026 (sessão seguinte): respostas do "A confirmar": horários e "sem Roblox no título" aprovados; título do vídeo 01, propor ideias; grito ok; partes do vídeo 01 não precisam; não postar ainda; canais na mesma conta Google; mãe da Nina ok; história 20 com mais falas; Leopoldo e Vó Dita não mudam; pop star "Neon"; 6 efeitos aprovados; ElevenLabs de uso livre; S04: Nina e mães ok, banheiro e balões mandados para ver [usuário]. Projeto do Google Cloud criado (`postagem-canais-516815`).
+- 05/12/2026: a namorada do Kromo, para vídeos futuros, a partir do avatar que o usuário mandou, com roupa que cobre a barriga e as pernas [usuário]; descrição e 3 prompts [proposta] em `cerebro/personagens/namorada-prompts.md`.
