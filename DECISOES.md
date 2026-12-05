@@ -878,6 +878,26 @@ perguntar ao usuário].
   `cerebro/personagens/LEIAME.md` (a blusa cobre a barriga e ela tem uns 17
   anos, para o público infantil) [minha escolha].
 
+### As imagens dos Shorts que chegaram (05/12/2026)
+
+- O usuário mandou 90 imagens em 6 levas (algumas repetidas) e pediu: "Não
+  use as imagens referentes a caracterização antiga da nina" [usuário].
+- Conferidas uma por uma (tamanho, fundo transparente, cores, recorte e o
+  pedido de cada prompt) [medido e observado]: **S01, 25 de 29**; **S04, 30
+  de 50**. Todas no estilo, pele de gente de verdade, nenhuma com letras.
+- As 8 folhas da Nina antiga (cabelo crespo de coques) foram para
+  `roteiros/s04-preso-no-armario/imagens/antigas/` e não se usam. O caderno
+  aberto da folha 29 desenha a Nina antiga: ganhou o prompt 29b, para gerar
+  depois da Nina nova [minha escolha].
+- A garrafinha da diretora veio com a maçã ao lado, não colada: serve
+  [minha escolha]. A mãe da Nina veio de cabelo crespo: espera a resposta
+  do usuário.
+- `avatar_pecas.py`: numa folha 2x2, corações, notas e balões soltos agora
+  ficam com o desenho do seu quarto (antes o recorte parava) [minha escolha].
+- O chat aceita arquivos de até 400 MB: o vídeo 01 cheio foi em 4 partes
+  e a versão compactada foi refeita a 1800 kbps [observado; pedido do
+  usuário: "Envie a versão compactada e também separe o arquivo"].
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -888,7 +908,7 @@ perguntar ao usuário].
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
-| Os Shorts de história (2 a 3 min): narrações S01 a S03 e modelo aprovados em 04/12/2026; os prompts do S01 (36 imagens) estão prontos para o usuário gerar; faltam os do S02, S03 e S04 | usuário gera no ChatGPT | `roteiros/s0*/imagens.md` |
+| Os Shorts de história (2 a 3 min): chegaram 25 das 29 imagens do S01 e 30 das 50 do S04 (faltam as 8 folhas da Nina nova, o caderno 29b e as cenas); os prompts do S02 e do S03 esperam a vez | usuário gera no ChatGPT | `roteiros/s0*/imagens.md` |
 | O lote 5 do vídeo 01 (2 folhas e a mosca) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/lote-5-imagens.md` |
 | Animar em 3D no Roblox Studio: em aberto, para o futuro (04/12/2026) | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
@@ -1136,3 +1156,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   (`"imagens_em_pe"`) [autorizado pelo usuário].
 - 05/12/2026: a Nina do S04 trocou de aparência (cabelo preto liso, boné vermelho para trás, pele bege-clara, sardas) [usuário].
 - 05/12/2026: a Malu (história 21) loira-platinada, sem boné [usuário]; a pop star guardada em `cerebro/personagens/` [usuário; descrição proposta].
+- 05/12/2026: 55 imagens dos Shorts S01 e S04 conferidas e guardadas; a Nina antiga não se usa [usuário]; o vídeo 01 cheio mandado em 4 partes e compactado [usuário].

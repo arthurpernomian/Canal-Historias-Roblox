@@ -35,32 +35,38 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    `DECISOES.md` ("Respostas de 05/12/2026 (terceira rodada)"): identidade
    dos Shorts e S04 aprovados; Mixkit aprovado; o Kromo dos Shorts usa as
    imagens oficiais e só as cenas são novas, em pé; a rede fica sem restrição.
-3. **[eu] Short S01 (a diretora) e S04:** fazer o `montar_teste.py` aceitar
-   imagens em pé (9:16) de verdade; hoje ele só recorta 9:16 de uma tela
-   16:9, o jeito reprovado no trailer ("a imagem ficou distorcida"). Usar
-   `cerebro/modelo/montagem-short.json` e `alvos-short.json`.
-   - **[usuário]** gerar as 36 imagens do S01
-     (`roteiros/s01-diretora-apaixonada/imagens.md`). Cada imagem que chegar
-     é conferida.
-   - **[eu]** o S04 está aprovado: escrever os prompts das cenas dele, em
-     pé, com todas as imagens que o padrão pede; o Kromo vem das imagens
-     oficiais, sem folhas novas [usuário, 05/12/2026].
+3. **Shorts S01 e S04: as imagens estão chegando.** A montagem já aceita
+   imagens em pé (`"imagens_em_pe": true` na `montagem-short.json`) e os
+   prompts das cenas do S04 estão prontos (`roteiros/s04-preso-no-armario/imagens.md`).
+   - Chegaram e foram conferidas em 05/12/2026: **S01, 25 de 29** (faltam a
+     advertência 31, a folha 33 e as cenas 35 e 36); **S04, 30 de 50**
+     (faltam as 8 folhas da Nina nova, o caderno aberto 29b e as 17 cenas).
+     As folhas novas estão no `FOLHAS` do `avatar_pecas.py` e se recortam
+     bem (agora o recorte junta corações e notinhas soltas ao desenho do
+     seu quarto). As da Nina antiga ficam em `s04-.../imagens/antigas/` e
+     **não se usam** [usuário].
+   - **[usuário]** gerar as que faltam; **[eu]** conferir cada uma, depois
+     escrever o `montagem.json` de cada Short (base `montagem-short.json`,
+     Kromo pelas peças oficiais) e passar no `conferir_padrao.py` com os
+     alvos de Short.
    - **[usuário]** a voz dos Shorts: "Ainda não grave as vozes". Calcular o
      custo com `narrar.py PASTA` e pedir o ok antes.
-4. **[eu] A narração da história 20, a da espiã** (a próxima longa, depois
-   dos 2 Shorts [usuário, 05/12/2026]): `roteiros/20-menina-espia/roteiro.md`,
-   a partir da base aprovada, pela skill `cerebro-do-canal`, conferida com as
-   10 perguntas de `cerebro/retencao.md`, parte 4. Vai para o usuário aprovar.
+4. **[usuário] Respostas que faltam:** a narração da história 20 (proposta
+   em `roteiros/20-menina-espia/roteiro.md`); se a mãe da Nina muda para
+   combinar com a Nina nova (a folha que chegou tem a mãe de cabelo crespo);
+   se o prefeito e a Vó Dita da história 21 mudam por causa da Malu; o que
+   ele achou dos 6 efeitos novos do vídeo 01 (se algum sair, montar de novo
+   os blocos 02, 04, 06, 10, 13, 16, 18 e 20); o nome da pop star.
 5. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`).
    Quando chegar: conferir, pôr os nomes no `FOLHAS` do `avatar_pecas.py`,
-   trocar as substitutas nas cenas (a lista está no fim do lote 5), montar
-   de novo só os blocos 06, 10, 14 e 15 e juntar.
-6. **[eu] Os 6 efeitos mudos do vídeo 01** (batida de funk, impressora,
-   impressora engasgando, xerox, ronco de estômago, freada): achar sons com
-   licença e pôr em `producao/efeitos.json` (o Mixkit foi aprovado em 05/12/2026).
-7. **[usuário]** O resto de `DECISOES.md`, parte 9 (o nome do canal,
-   "conteúdo para crianças", a voz dos próximos vídeos e outros). O Short
-   trailer fica para depois, com a identidade dos Shorts e imagens novas.
+   trocar as substitutas nas cenas, montar de novo só os blocos 06, 10, 14 e
+   15, juntar e gerar de novo a versão de postar (`--qps 60 --crf 18`).
+6. **Vídeo 01 para postar (feito em 05/12/2026):** `producao/video-01/video-01-1080p60.mp4`
+   (1,4 GB, fora do git) passou no padrão; foi mandado ao usuário em 4
+   partes de menos de 400 MB (o limite do chat), e uma versão compactada
+   inteira (`video-01-1080p60-postar.mp4`, 1800 kbps) para caber no chat.
+7. **[usuário]** O resto de `DECISOES.md`, parte 9. O Short trailer fica
+   para depois, com a identidade dos Shorts e imagens novas.
 
 **Toda história nova** passa por `cerebro/retencao.md` (longos) ou
 `cerebro/shorts/identidade.md` (Shorts); o caminho inteiro está em
@@ -358,6 +364,11 @@ estão no `DECISOES.md` ("Respostas de 05/12/2026 (terceira rodada)"). O que
 ainda falta decidir está no `DECISOES.md`, parte 9.
 
 ## 7. O que mudou no fim da sessão
+
+- 05/12/2026 (tarde): vídeo 01 em 1080p60 (4 partes e a versão compactada
+  mandadas); 55 imagens dos Shorts S01 e S04 conferidas e guardadas; o
+  `avatar_pecas.py` junta as partes soltas de cada quarto; prompt 29b (o
+  caderno com a Nina nova). Parte 1 reescrita.
 
 - 05/12/2026 (sessão seguinte, começo): as respostas da parte 6 registradas;
   partes 1, 4 e 6 atualizadas.

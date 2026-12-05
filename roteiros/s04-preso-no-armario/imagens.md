@@ -1,5 +1,17 @@
 # Short S04: as imagens (lote único, em pé, para a narração de 2:48)
 
+> **Chegaram em 05/12/2026 (conferidas):** 30 das 50 imagens: as 4 folhas
+> do Seu Gervásio e das mães, os 14 cenários, os 7 objetos (com a folha 29
+> valendo só nos desenhos 1, 3 e 4) [observado]. **Faltam 21:** as 8 folhas
+> da Nina nova (as que chegaram com a Nina antiga, de cabelo crespo, foram
+> para `imagens/antigas/` e não se usam [usuário: "Não use as imagens
+> referentes a caracterização antiga da nina"]), o caderno aberto (29b) e
+> as 17 cenas. Ordem: Nina 1 a 8 → 29b → cenas 34 a 50. Os 6 cenários que
+> vieram em 1024 x 1536 perdem uns 80 px de cada lado na montagem; nada
+> importante sai (só a beirada das tabelas da quadra e da cama do quarto)
+> [medido]. A mãe da Nina saiu de cabelo crespo e faixa roxa: espera a
+> resposta do usuário se ela muda para combinar com a Nina nova.
+
 Situação em 05/12/2026: a base (`historia.md`) e a narração (`roteiro.md`,
 2:48) foram **aprovadas pelo usuário** ("Aprovo. Preso no armário com a
 crush"). Estes prompts são [proposta]: nenhuma imagem do S04 foi gerada ainda.
@@ -565,6 +577,16 @@ Folha de objetos com 4 desenhos, numa grade de 2 por 2, cada objeto sozinho e in
 4. Embaixo, à direita: uma régua de madeira clara, comprida, só com tracinhos, sem números.
 
 Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### 29b. O caderno aberto, com a Nina nova (refazer o desenho 2 da folha 29)
+
+Salve como `roteiros/s04-preso-no-armario/imagens/caderno-aberto.png`. Anexe `roteiros/s04-preso-no-armario/imagens/nina-poses-1.png` (**a Nina nova**, de boné vermelho; gere depois dela). Entra em: 1:39 e 1:40 (o caderno aberto). O desenho 2 da folha 29 que chegou em 05/12/2026 tem a Nina antiga (cabelo crespo de coques) e não se usa; os outros 3 desenhos da folha valem.
+
+```
+Um caderno aberto, de capa verde-limão e espiral amarela, visto de cima, reto, sozinho, inteiro dentro da imagem, com margem em volta. Nas duas páginas, desenhos a lápis, com um pouco de cor, da menina da imagem anexada, exatamente ela: cabelo preto, liso e comprido, com franja reta, boné vermelho liso virado para trás, sardas nas bochechas; na página da esquerda, ela de skate, rindo; na da direita, ela pulando um muro de tijolinhos; corações pequenos desenhados em volta. Nenhuma letra e nenhum número. Fundo transparente (PNG), sem chão, sem sombra e sem cenário.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```

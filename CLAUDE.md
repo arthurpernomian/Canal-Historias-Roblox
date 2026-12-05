@@ -152,7 +152,7 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 Rode o Python sempre com `-I`. Os comandos mais usados:
 
 ```
-python3 -I -m pytest -q ferramentas/                  # os testes (139 passavam em 05/12/2026)
+python3 -I -m pytest -q ferramentas/                  # os testes (144 passavam em 05/12/2026)
 python3 -I ferramentas/roteiro_medir.py roteiros/PASTA/roteiro.md --preencher
 python3 -I ferramentas/narrar.py PASTA                # mostra os caracteres (custo: × 0,44 crédito); não gasta
 python3 -I ferramentas/narrar.py PASTA --confirmar    # gera a voz: gasta créditos, pergunte antes
@@ -194,9 +194,11 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 ## Onde paramos
 
-- Vídeo 01 aprovado (05/12/2026). Respondido em 05/12/2026: identidade dos
-  Shorts e S04 aprovados; Mixkit aprovado; Kromo dos Shorts com as imagens
-  oficiais; rede "sem restrição" fica.
-- Próximo: a montagem com imagens em pé para os Shorts; os prompts das cenas
-  do S04; os 6 efeitos mudos do vídeo 01; a narração da história 20 (a espiã).
+- Vídeo 01 pronto para postar em 1080p60 (`--qps 60 --crf 18`), mandado ao
+  usuário em 4 partes (o chat aceita até 400 MB) e compactado.
+- Shorts: chegaram 25 das 29 imagens do S01 e 30 das 50 do S04, já
+  conferidas e no `FOLHAS`; a Nina antiga (cabelo crespo) não se usa.
+  Faltam as 8 folhas da Nina nova, o caderno 29b e as cenas.
+- Esperando o usuário: a narração da história 20, a mãe da Nina, o prefeito
+  e a Vó Dita (história 21), os efeitos novos e o nome da pop star.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

@@ -98,6 +98,28 @@ FOLHAS = {
         ["aluno-apontando", "aluna-rindo", "aluno-perguntando", "aluna-coxinhas"],
     "folha-homem-misterioso.png":
         ["misterioso-esbarrando", "misterioso-indo-embora", "misterioso-jornal", "misterioso-ponta-dos-pes"],
+    # Short S01 (roteiros/s01-diretora-apaixonada/imagens/, geradas no ChatGPT e conferidas em 05/12/2026)
+    "diretora-poses-1.png": ["s01-diretora-andando", "s01-diretora-apontando", "s01-diretora-bebendo", "s01-diretora-abraco"],
+    "diretora-poses-2.png": ["s01-diretora-correndo", "s01-diretora-mergulho", "s01-diretora-bailarina", "s01-diretora-buque"],
+    "diretora-poses-3.png": ["s01-diretora-cantando", "s01-diretora-tampa", "s01-diretora-abracando", "s01-diretora-confusa"],
+    "diretora-apaixonada.png": ["s01-diretora-olhos-coracao", "s01-diretora-beijo", "s01-diretora-suspirando", "s01-diretora-piscando"],
+    "diretora-normal.png": ["s01-diretora-seria", "s01-diretora-brava", "s01-diretora-satisfeita", "s01-diretora-desconfiada"],
+    "bia-poses.png": ["s01-bia-andando", "s01-bia-chiclete", "s01-bia-sentada", "s01-bia-rindo"],
+    "bia-expr.png": ["s01-bia-confiante", "s01-bia-chocada", "s01-bia-curiosa", "s01-bia-admirada"],
+    "juca-poses-1.png": ["s01-juca-tateando", "s01-juca-olhando-mao", "s01-juca-despejando", "s01-juca-joinha"],
+    "juca-poses-2.png": ["s01-juca-escondendo", "s01-juca-sapo-correndo", "s01-juca-comemorando", "s01-juca-oculos"],
+    "mercador.png": ["s01-mercador-oferecendo", "s01-mercador-esfregando", "s01-mercador-moedas", "s01-mercador-cochichando"],
+    "alunos.png": ["s01-aluno-espirrando", "s01-aluna-olhando", "s01-aluno-surpreso", "s01-aluna-rindo"],
+    "relogios.png": ["s01-relogio-torre", "s01-relogio-onze-e-meia", "s01-relogio-quase", "s01-relogio-meia-noite"],
+    # Short S04 (roteiros/s04-preso-no-armario/imagens/, conferidas em 05/12/2026; as folhas da Nina nova ainda não chegaram)
+    "gervasio-poses.png": ["s04-gervasio-cadeado", "s04-gervasio-chaveiro", "s04-gervasio-chave", "s04-gervasio-baloes"],
+    "gervasio-expr.png": ["s04-gervasio-cantarolando", "s04-gervasio-bocejando", "s04-gervasio-surpreso", "s04-gervasio-fantasma"],
+    "maes-quintal.png": ["s04-mae-kromo-emburrada", "s04-mae-nina-emburrada", "s04-mae-kromo-regando", "s04-mae-nina-varal"],
+    "maes-portao.png": ["s04-mae-kromo-perguntando", "s04-mae-nina-perguntando", "s04-mae-kromo-prato", "s04-mae-nina-cafe"],
+    "objetos-armario.png": ["s04-bolacha", "s04-bola", "s04-grade", "s04-lampada"],
+    "objetos-casa-escola.png": ["s04-campainha", "s04-pao-de-queijo", "s04-balao-estourando", "s04-baloes"],
+    # o 2 (caderno aberto) desenha a Nina antiga: não usar; o caderno aberto novo vem em outra imagem
+    "objetos-caderno.png": ["s04-caderno-fechado", "s04-caderno-aberto-nina-antiga", "s04-lanterna", "s04-regua"],
 }
 BORDA = 3    # px de borda suave mantidos em volta do personagem
 MARGEM = 20  # px de folga em volta de cada expressão cortada
@@ -113,6 +135,20 @@ def partes_do_personagem(alfa):
     tamanhos = ndi.sum(corpo, rotulos, range(1, n + 1))
     return [rotulos == i + 1 for i, t in enumerate(tamanhos)
             if t >= 0.01 * tamanhos.max()]
+
+
+def juntar_por_quarto(partes, forma):
+    """Numa folha 2x2, junta as partes soltas (corações, notas, balões) ao desenho do seu quarto.
+
+    Devolve uma máscara por quarto que tem alguma parte; se um quarto ficar vazio, a lista sai
+    com menos de 4 e quem chamou avisa."""
+    meio_y, meio_x = forma[0] / 2, forma[1] / 2
+    quartos = {}
+    for p in partes:
+        cy, cx = ndi.center_of_mass(p)
+        q = (cy > meio_y, cx > meio_x)
+        quartos[q] = p if q not in quartos else (quartos[q] | p)
+    return list(quartos.values())
 
 
 def limpar(rgba, manter):
@@ -152,6 +188,8 @@ def processar_pasta(entrada, saida):
         if not partes:
             sys.exit(f"{nome}: não achei o personagem")
         if nome in FOLHAS:
+            if len(partes) != 4:
+                partes = juntar_por_quarto(partes, rgba.shape[:2])
             if len(partes) != 4:
                 sys.exit(f"{nome}: esperava 4 desenhos, achei {len(partes)}")
             centros = [ndi.center_of_mass(p) for p in partes]
