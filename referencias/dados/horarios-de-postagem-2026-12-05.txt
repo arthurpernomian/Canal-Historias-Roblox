@@ -1,0 +1,38 @@
+Horários de postagem dos canais do nicho (feed público de cada canal, 15 últimos envios), em horário de Brasília. L = vídeo longo, S = Short. Coletado em 05/12/2026 [medido].
+
+## Anyblox (15)
+L Fri 04/12 18:57; S Fri 04/12 18:00; L Thu 03/12 18:57; S Thu 03/12 18:00; L Wed 02/12 18:57; S Wed 02/12 18:00; L Tue 01/12 18:57; S Tue 01/12 18:00; L Mon 30/11 18:57; S Mon 30/11 18:00; L Sun 29/11 18:57; S Sun 29/11 18:00; L Sat 28/11 18:57; S Sat 28/11 18:00; L Fri 27/11 18:57
+
+## BreuQuadrado (15)
+S Fri 04/12 22:00; S Fri 04/12 20:00; S Fri 04/12 18:00; L Fri 04/12 17:00; S Fri 04/12 15:00; S Fri 04/12 13:00; S Fri 04/12 11:00; S Thu 03/12 22:00; S Thu 03/12 20:00; S Thu 03/12 18:00; L Thu 03/12 17:00; S Thu 03/12 15:00; S Thu 03/12 13:00; S Thu 03/12 11:00; S Wed 02/12 22:00
+
+## ContosKAIO (8)
+L Fri 04/12 18:00; L Thu 03/12 13:00; L Wed 02/12 15:00; L Tue 01/12 13:00; L Mon 30/11 13:00; L Wed 25/11 14:13; L Mon 23/11 08:00; L Fri 20/11 12:00
+
+## Custki (15)
+S Fri 04/12 23:00; S Fri 04/12 22:11; S Fri 04/12 20:25; S Fri 04/12 17:00; S Fri 04/12 15:57; L Fri 04/12 15:57; S Fri 04/12 13:00; S Thu 03/12 21:00; S Thu 03/12 19:00; S Thu 03/12 17:00; S Thu 03/12 15:20; L Thu 03/12 15:20; S Thu 03/12 13:00; S Wed 02/12 23:00; L Wed 02/12 23:00
+
+## FrabyBR (15)
+S Sat 05/12 01:15; S Fri 04/12 20:00; S Fri 04/12 19:00; S Fri 04/12 16:18; L Fri 04/12 15:20; S Fri 04/12 15:00; S Fri 04/12 14:00; S Fri 04/12 13:00; S Fri 04/12 12:00; S Thu 03/12 20:00; S Thu 03/12 19:00; S Thu 03/12 17:00; L Thu 03/12 16:05; S Thu 03/12 16:00; S Thu 03/12 15:00
+
+## KAINBLOX (15)
+L Fri 04/12 17:15; L Wed 02/12 16:00; L Tue 01/12 16:00; L Mon 30/11 16:00; L Sun 29/11 17:07; L Sat 28/11 16:00; L Fri 27/11 16:14; L Thu 26/11 16:35; L Wed 25/11 16:00; L Tue 24/11 16:00; S Tue 24/11 12:05; S Mon 23/11 17:43; L Mon 23/11 17:37; S Mon 23/11 11:43; S Sun 22/11 18:00
+
+## Kaizen (9)
+L Fri 30/10 15:00; L Thu 22/10 15:46; L Wed 26/08 16:01; L Thu 06/08 16:29; S Wed 29/07 19:42; L Wed 29/07 18:33; S Tue 21/07 17:32; L Sat 18/07 21:42; L Thu 09/07 18:33
+
+## Luna (15)
+L Mon 30/11 17:58; L Tue 24/11 20:33; L Sat 21/11 18:14; L Sun 15/11 20:33; L Mon 09/11 18:30; L Fri 06/11 17:39; L Sun 01/11 20:21; L Wed 28/10 20:20; L Sat 24/10 20:37; L Tue 20/10 18:49; L Tue 13/10 18:01; L Tue 06/10 17:52; L Mon 28/09 18:30; L Tue 22/09 19:41; L Fri 18/09 18:20
+
+## Queijastico (15)
+S Sat 05/12 11:00; L Sat 05/12 11:00; S Fri 04/12 18:00; S Fri 04/12 16:00; S Fri 04/12 14:00; S Fri 04/12 12:00; S Thu 03/12 21:00; S Thu 03/12 18:00; S Thu 03/12 16:00; S Thu 03/12 14:00; S Thu 03/12 12:00; S Wed 02/12 20:00; S Wed 02/12 18:00; S Wed 02/12 16:00; S Wed 02/12 12:00
+
+## kaioblocks (15)
+L Sat 05/12 10:51; L Fri 04/12 11:00; L Thu 03/12 11:00; L Wed 02/12 11:00; L Tue 01/12 11:00; L Mon 30/11 11:21; L Sun 29/11 10:59; L Sat 28/11 11:27; L Fri 27/11 11:09; L Thu 26/11 12:16; S Wed 25/11 18:28; L Wed 25/11 12:43; S Tue 24/11 18:13; S Tue 24/11 11:27; L Tue 24/11 11:21
+
+## kary (15)
+L Sun 29/11 17:41; L Wed 18/11 21:22; L Wed 11/11 20:13; L Sun 01/11 18:41; L Fri 30/10 20:35; L Tue 27/10 20:25; L Sat 24/10 21:22; L Thu 22/10 18:47; L Thu 15/10 21:24; L Wed 14/10 21:04; L Fri 09/10 21:14; L Thu 17/09 21:25; L Mon 14/09 21:24; L Thu 10/09 21:58; L Wed 09/09 21:10
+
+Canais brasileiros (sem o Custki), vídeos longos por hora de postagem: 8h: 1, 10h: 2, 11h: 9, 12h: 3, 13h: 3, 14h: 1, 15h: 4, 16h: 11, 17h: 9, 18h: 19, 19h: 1, 20h: 8, 21h: 10
+Shorts por hora: 1h: 1, 11h: 5, 12h: 5, 13h: 3, 14h: 3, 15h: 4, 16h: 5, 17h: 3, 18h: 15, 19h: 3, 20h: 5, 21h: 1, 22h: 3
+Longos por dia da semana: {'Fri': 15, 'Thu': 14, 'Wed': 14, 'Tue': 12, 'Mon': 10, 'Sun': 7, 'Sat': 9}
