@@ -781,25 +781,44 @@ Detalhes em `producao/som.md`.
   os 4 prompts do PDF preenchidos, o Guia Visual e o Manual de Roteiro dos
   longos e dos Shorts e o caminho de cada vídeo.
 
+### Respostas de 05/12/2026 (segunda rodada)
+
+1. **Vídeo 01** [usuário]: "está ótimo". O vídeo de 26:52, com os ajustes,
+   está aprovado. Faltam o lote 5 (o usuário gera) e 6 efeitos sonoros.
+2. **A identidade dos Shorts** [usuário]: "mande o arquivo aqui em baixo. Não
+   consigo ver". O arquivo foi mandado pelo chat; a resposta ainda não veio.
+   Regra que sai daqui: tudo o que o usuário precisa ler ou ouvir vai pelo
+   chat como arquivo.
+3. **O Short S04** [usuário]: "Manda a base de narração para eu analisar
+   também". A base e a narração foram mandadas pelo chat; esperando.
+4. **Número de imagens** [usuário]: "Não. Sempre mande a quantidade de
+   imagens que forem necessárias para mantermos nosso padrão criado". As 36
+   do S01 ficam; nunca economizar imagens à custa do padrão.
+5. **Efeitos do Mixkit** [usuário]: "Mande o arquivo para eu ouvir". Mandado
+   `producao/efeitos/amostra/efeitos-do-video-01.mp3` (44 efeitos, um depois
+   do outro; a lista com os tempos no `LEIAME.md` da pasta); esperando.
+6. **Depois dos 2 Shorts** [usuário]: "A história da espiã", a história 20
+   ("A menina que senta ATRÁS de mim é uma ESPIÃ 🕵️‍♀️", base aprovada).
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
-| Antes da história 21 vêm 2 Shorts: o da diretora (S01) e o do armário (05/12/2026). A 20 está aprovada e respondida; a narração dela passa pela aprovação; quando ela entra na fila, o usuário ainda não disse | usuário | `ideias/banco-de-ideias.md` |
+| A narração da história 20 (a espiã), que vem depois dos 2 Shorts (05/12/2026): escrever e aprovar | usuário aprova | `roteiros/20-menina-espia/` |
 | Gerar as 15 folhas de personagem do vídeo 01 (a aparência foi aprovada em 04/12/2026) e as imagens do resto do vídeo | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? Em 04/12/2026: "Ainda não aprovei" | usuário | `cerebro/testes/rodada-2-resposta.md` |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Os Shorts de história (2 a 3 min): narrações S01 a S03 e modelo aprovados em 04/12/2026; os prompts do S01 (36 imagens) estão prontos para o usuário gerar; faltam os do S02, S03 e S04 | usuário gera no ChatGPT | `roteiros/s0*/imagens.md` |
-| A identidade dos Shorts (05/12/2026) | usuário | `cerebro/shorts/identidade.md` |
+| A identidade dos Shorts (05/12/2026; o arquivo foi mandado pelo chat) | usuário | `cerebro/shorts/identidade.md` |
 | A base e a narração do Short S04, "PRESO NO ARMÁRIO COM A CRUSH 🔒", com as 5 perguntas do fim da base (05/12/2026) | usuário | `roteiros/s04-preso-no-armario/` |
 | O lote 5 do vídeo 01 (2 folhas e a mosca) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/lote-5-imagens.md` |
 | Animar em 3D no Roblox Studio: em aberto, para o futuro (04/12/2026) | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
-| De onde vêm a música e os efeitos (hoje: músicas do Kevin MacLeod e efeitos do Mixkit, provisórios; faltam 6 efeitos) | usuário | `producao/som.md` e `producao/efeitos.json` |
+| De onde vêm a música e os efeitos (hoje: músicas do Kevin MacLeod e efeitos do Mixkit, provisórios; faltam 6 efeitos; a amostra dos efeitos foi mandada para ele ouvir em 05/12/2026) | usuário | `producao/som.md` e `producao/efeitos.json` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada. A comparação com o Custki mostra que é o mais urgente: no ritmo do primeiro minuto (uns 2 cortes por imagem), um vídeo de 25 min pediria umas 350 imagens; o alvo é uns 8 cortes por imagem, umas 80 imagens por vídeo | usuário | `cerebro/biblioteca/estilo.md`, parte 1, e `referencias/custki-e-nossa-producao.md`, parte 4 |
 | As propostas da comparação com o Custki que ainda não entraram: inserções novas na edição (celular, TV "URGENTE", câmera de segurança, confete) e o ritmo de cortes ao longo do vídeo. Os ângulos, a profundidade, a ação e a legenda o usuário pediu em 03/12/2026 e já entraram (parte 3) | usuário | `referencias/custki-e-nossa-producao.md`, parte 4 |
 | Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim; as cenas 11, 12 e 13, a 13 já refeita, com as mães de pele variada) | usuário | `cerebro/biblioteca/LEIAME.md` |
@@ -1026,3 +1045,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   usuário]; identidade dos Shorts [proposta]; Short S04 do armário, base e
   narração [proposta]; prompts do S01 (36) e do lote 5; efeitos sonoros do
   Mixkit provisórios no vídeo 01; manual de produção a partir do PDF.
+- 05/12/2026: vídeo 01 aprovado ("está ótimo") [usuário]; depois dos 2
+  Shorts vem a história 20, a da espiã [usuário]; sempre o número de imagens
+  que o padrão pede [usuário]; a identidade dos Shorts, a base e a narração
+  do S04 e a amostra dos efeitos foram mandadas pelo chat para ele analisar.

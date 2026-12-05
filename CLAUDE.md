@@ -1,6 +1,6 @@
 # Projeto: canal de histórias animadas no estilo Roblox
 
-Atualizado em 05/12/2026.
+Atualizado em 05/12/2026 (fim da sessão).
 
 O Claude Code lê este arquivo sozinho no começo de toda sessão. As sessões não
 lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
@@ -14,8 +14,7 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - O narrador e protagonista de toda história é o avatar do canal, o **Kromo**.
 - Referências: @custki, @msa.official e @tenkaimanhwa (enredos que prendem,
   temas chamativos). Delas, só números e jeitos de fazer.
-- Fase atual: produção em série a partir do vídeo modelo (o primeiro minuto do
-  vídeo 01). Foco: terminar o vídeo 01 e criar as próximas histórias.
+- Fase atual: produção em série. Vídeo 01 aprovado; foco nos Shorts e na história 20.
 
 ## Regras e preferências do usuário
 
@@ -27,18 +26,21 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   (`cerebro/modelo/`); tema novo ou regra nova no cérebro.
 - **Não copiar:** história, falas, personagens, arte, música e voz dos canais de
   referência nunca são reaproveitados.
-- **Imagens:** eu escrevo o prompt completo; o usuário gera no ChatGPT e manda. Nunca
-  gerar imagens pela ElevenLabs; evitar o OpenArt; imagens feitas por código
-  foram descartadas pelo usuário (não propor de novo).
-- **Toda imagem que chega é conferida** com a identidade visual e o padrão
-  (medir e olhar ao lado das imagens oficiais e das cenas que já existem); as
-  erradas voltam para o usuário refazer, com o pedido pronto. Regra do
-  usuário (04/12/2026).
+- **Imagens:** eu escrevo o prompt completo; o usuário gera no ChatGPT e manda.
+  Sempre o número de imagens que o padrão pede, sem economizar ("Sempre
+  mande a quantidade de imagens que forem necessárias para mantermos nosso
+  padrão criado", 05/12/2026). Nunca gerar imagens pela ElevenLabs; evitar
+  o OpenArt; imagens feitas por código foram descartadas (não propor de novo).
+- **Toda imagem que chega é conferida** (medir e olhar ao lado das oficiais e
+  das cenas que já existem); as erradas voltam com o pedido pronto (04/12/2026).
 - **Créditos da ElevenLabs** só para a narração (nada de separar áudio).
 - **Nada se perde entre sessões:** decisão nova vai no mesmo dia para o
   `DECISOES.md` (com a data e uma linha no "Registro") e, se mudar algo deste
   arquivo, para cá também. Arquivos que o usuário manda pelo chat vão para o
   repositório.
+- **Arquivos para o usuário ver** (identidade, bases, narrações, áudios):
+  mande pelo chat como arquivo (SendUserFile); ele não consegue abrir os
+  caminhos do repositório ("mande o arquivo aqui em baixo. Não consigo ver").
 - Marque cada coisa: [usuário] o usuário decidiu; [minha escolha]; [proposta] espera
   resposta; [medido] ou [observado].
 
@@ -47,16 +49,16 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 **Histórias**
 - Começar pelas histórias soltas (só o Kromo se repete); séries depois.
   Escolha do usuário.
-- Ideias preferidas, nesta ordem: 01, 20, 21, 22, 18, 23
-  (`ideias/banco-de-ideias.md`). Escolha do usuário. Base da 20 aprovada (vilão
-  aluno, "ATRÁS" no título); a 21 está reservada (outra história antes) (04/12/2026).
-- **Prioridade: terminar o vídeo 01** para o usuário analisar ("Termine o
-  vídeo 1 para eu analisar", 05/12/2026). Antes da história 21 vêm 2 Shorts:
-  o da diretora (S01) e o "preso no armário com a minha crush" (ideia 31, que
-  virou Short) (05/12/2026). Também: 3 Shorts de história de 2 a
-  3 min (o 1º, a diretora). Shorts têm imagens próprias, em pé, nunca reaproveitadas,
-  e formato próprio (alvos em `cerebro/modelo/alvos-short.json`, aprovados; o
-  máximo de movimento possível). Narrações dos 3 aprovadas (04/12/2026).
+- Ideias preferidas: 01, 20, 21, 22, 18, 23 (`ideias/banco-de-ideias.md`).
+  Base da 20 aprovada (vilão aluno, "ATRÁS" no título) (04/12/2026).
+- **Vídeo 01 aprovado** ("está ótimo", 05/12/2026). Faltam só o lote 5 de
+  imagens e 6 efeitos sonoros.
+- **A fila:** 2 Shorts, o da diretora (S01) e o "preso no armário com a
+  minha crush" (S04, a ideia 31 virou Short); depois, **a história 20, da
+  espiã** ("A história da espiã", 05/12/2026); a 21 fica reservada.
+- Shorts de 2 a 3 min (S01 a S03 com narração aprovada em 04/12/2026; S04
+  proposto): imagens próprias, em pé, nunca reaproveitadas; alvos em
+  `cerebro/modelo/alvos-short.json` (aprovados); o máximo de movimento.
 - Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
   `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.
   Pedido do usuário: qualquer tema, até terror ou curiosidade, no mesmo estilo.
@@ -108,32 +110,22 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Narrador: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento
   E: pausa de 0,35 s entre os períodos e o começo deles mais alto, sem
   compressor, uns 167 palavras por minuto. Escolhas do usuário ("Voz 3", "Opção E").
-- Vídeo 01: a voz 3 lendo o texto (o usuário mandou o vídeo modelo como "a
-  voz que quero", 04/12/2026); gerada em 04/12/2026 (10.212 créditos). Shorts:
-  "Ainda não grave as vozes" (pedir o ok e o custo antes). Para os próximos vídeos, a voz ainda está em aberto (o usuário
-  também quer narrar; guia em `producao/voz/guia-de-narracao.md`).
+- Vídeo 01: voz 3 gerada em 04/12/2026 (10.212 créditos). Shorts: "Ainda não
+  grave as vozes" (pedir o ok e o custo antes). Próximos vídeos: voz em aberto
+  (o usuário também quer narrar; `producao/voz/guia-de-narracao.md`).
 - Música o tempo todo, uns 15 dB abaixo da voz, com paradas antes de piadas e
-  revelações. As músicas de hoje são provisórias (Kevin MacLeod, CC BY 4.0).
+  revelações; provisória (Kevin MacLeod, CC BY 4.0). Efeitos sonoros do
+  Mixkit, provisórios, por catálogo (`producao/efeitos.json`).
 
 **Método**
 - O método de animação do tutorial da LABS é o padrão (skill
   `recriar-animacao`; `referencias/tutorial-animacao-labs.md`): medir as
   referências quadro a quadro, guardar na biblioteca, montar a partir dela e
   testar; nunca mandar a IA "fazer igual". Pedido do usuário.
-- Método B → C para estudar um vídeo pronto (resumo abaixo). Pedido do usuário.
+- Método B → C para estudar um vídeo pronto (B), reconstruir a base (C, 11
+  itens) e testar com um trecho (B'): `docs/metodo-b-para-c.md`; modelo de C
+  em `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`. Pedido do usuário.
 - Editar e animar em 3D no Roblox Studio: em aberto, para o futuro. Pedido do usuário.
-
-## Método B → C (resumo; o texto inteiro está em `docs/metodo-b-para-c.md`)
-
-- B é um vídeo pronto; C, a base de produção reconstruída a partir dele; B', um
-  trecho de 30 a 60 s feito a partir de C, só para teste. C está completo
-  quando B' fica equivalente ao mesmo trecho de B; se não fica, corrija C.
-- C tem sempre os 11 itens: ficha, brief, roteiro com tempos, esqueleto,
-  narração, visual, decupagem, edição, embalagem, mecanismo e confiança.
-- Meça em vez de opinar; não invente (marque o que é dedução). O modelo de C
-  aprovado é `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`.
-- Com 3 ou mais Cs do mesmo canal, o que se repete é a fórmula. O modelo do
-  canal + a nossa história = a base nova (A'), da qual sai o nosso vídeo.
 
 ## Arquivos importantes
 
@@ -170,9 +162,6 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 ## Como salvar o trabalho
 
-As sessões não lembram umas das outras, e cada uma trabalha numa branch
-própria. Para a sessão seguinte começar com tudo:
-
 1. Faça commit e push na branch da sessão, como sempre.
 2. Envie o mesmo trabalho também para a branch principal,
    `claude/cloud-environment-setup-sj2adr`. O usuário autorizou isso para
@@ -195,22 +184,16 @@ própria. Para a sessão seguinte começar com tudo:
 - ElevenLabs (narração) e OpenAI: as chaves entram sozinhas nas requisições,
   pelo proxy. Se um script pedir a variável da chave, use `proxy-injected`.
   Nunca salve chaves no repositório.
-- YouTube: daqui não dá para baixar vídeos; dados, comentários e thumbnails
-  saem com `yt-dlp --js-runtimes node`. Legendas costumam ser bloqueadas por
-  excesso de pedidos: não insista, transcreva a partir do arquivo de vídeo. O
-  `heatmap` do `yt-dlp` mostra o que o público volta para ver, e não onde as
-  pessoas saem do vídeo. Os vídeos de referência chegam como
-  arquivos do usuário ou pelas pastas do Google Drive do usuário.
+- YouTube: daqui não dá para baixar vídeos (só dados, comentários e
+  thumbnails, com `yt-dlp --js-runtimes node`); transcreva do arquivo de vídeo
+  (faster-whisper). Os vídeos de referência vêm do Google Drive do usuário.
 - IDs, links, nomes exatos e parâmetros: `docs/PROXIMA_SESSAO.md`, parte 4.
 
 ## Onde paramos
 
-- Vídeo 01: montado de novo com os ajustes de 05/12/2026 (26:52; fora do
-  git; montar de novo: `docs/PROXIMA_SESSAO.md`, parte 2), passou no padrão
-  e foi mandado ao usuário (720p). Esperando a opinião dele. Faltam o lote 5
-  (o usuário gera) e 6 efeitos sonoros.
-- Esperando o usuário: a identidade dos Shorts, a base e a narração do Short
-  S04 (armário), as imagens do S01 (prompts prontos).
-- Próximo: o que o usuário pedir no vídeo 01; a montagem com imagens em pé
-  para os Shorts; a narração da história 20.
+- Vídeo 01 aprovado pelo usuário (05/12/2026). Mandados para ele analisar:
+  a identidade dos Shorts, a base e a narração do S04 e os efeitos sonoros
+  do Mixkit (`producao/efeitos/amostra/`). Esperando as respostas.
+- Próximo: as respostas dele (parte 6 do PROXIMA_SESSAO); a montagem com
+  imagens em pé para os Shorts; a narração da história 20 (a espiã).
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

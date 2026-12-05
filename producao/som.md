@@ -161,3 +161,16 @@ decide.
 - **Os efeitos da MSA.**
 - **O segundo vídeo do Custki:** confirmar se o loop de 2 minutos, as trocas
   nas viradas e as paradas se repetem.
+
+## Atualização de 05/12/2026: efeitos sonoros do Mixkit (provisórios)
+
+- O vídeo 01 usa 45 efeitos do Mixkit (licença gratuita do Mixkit), por
+  catálogo: `producao/efeitos.json`. O `montar_teste.py` baixa cada um para
+  `producao/efeitos/cache/` (fora do git: a licença não deixa redistribuir o
+  arquivo solto). Ficaram mudos 6: batida de funk, impressora, impressora
+  engasgando, xerox, ronco de estômago e freada.
+- A amostra para o usuário ouvir (mandada pelo chat em 05/12/2026):
+  `producao/efeitos/amostra/` (o mp3 fica fora do git; a lista, no
+  `LEIAME.md`; para refazer, junte os arquivos do cache com o ffmpeg, até 4 s
+  cada e 1 s de silêncio entre eles).
+- De onde vêm os efeitos de vez: decisão do usuário (`DECISOES.md`, parte 9).

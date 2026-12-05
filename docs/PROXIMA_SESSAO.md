@@ -1,6 +1,6 @@
 # Próxima sessão: o estado exato do trabalho
 
-Atualizado em 05/12/2026, no fim da sessão de 05/12/2026.
+Atualizado em 05/12/2026, no fim da sessão de 05/12/2026 (branch da sessão: `claude/canal-historias-animadas-apsy7q`; tudo também na principal).
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
@@ -28,45 +28,44 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 1. **[eu] Primeira ação:** resumir ao usuário onde paramos (até 8 linhas),
    fazer as perguntas da parte 6 ("A confirmar"), registrar as respostas no
-   `DECISOES.md` (e no `CLAUDE.md`, se mudar algo de lá) e esperar o ok do
-   usuário antes de continuar.
-2. **[usuário] A opinião sobre o vídeo 01** ("Termine o vídeo 1 para eu
-   analisar e te falar se gosto ou não", 05/12/2026). Montado de novo em
-   05/12/2026 com os ajustes (blocos 16 e 17 com mais cortes, 4 sons fora do
-   texto silenciados, 45 efeitos sonoros do Mixkit) e mandado em 720p. O que
-   ele pedir vem antes de tudo.
-3. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`:
-   o Kromo pequeno, a bibliotecária e a mosca). Quando chegar: conferir,
-   pôr os nomes no `FOLHAS` do `avatar_pecas.py` e trocar as substitutas
-   nas cenas (a lista está no fim do lote 5); montar de novo só os blocos
-   06, 10, 14 e 15 e juntar.
-4. **[eu] Os 6 efeitos que ficaram mudos** (batida de funk, impressora,
+   `DECISOES.md` (e no `CLAUDE.md` e aqui, se mudar algo) e esperar o ok do
+   usuário antes de continuar. Arquivos que ele precisa ler ou ouvir vão
+   pelo chat, como arquivo (ele não abre os caminhos do repositório).
+2. **[usuário] As respostas sobre o que foi mandado em 05/12/2026:** a
+   identidade dos Shorts (`cerebro/shorts/identidade.md`), a base e a
+   narração do Short S04 (`roteiros/s04-preso-no-armario/historia.md` e
+   `roteiro.md`, com 5 perguntas no fim da base) e a amostra dos efeitos
+   (`producao/efeitos/amostra/efeitos-do-video-01.mp3`).
+3. **[eu] Short S01 (a diretora) e S04:** fazer o `montar_teste.py` aceitar
+   imagens em pé (9:16) de verdade; hoje ele só recorta 9:16 de uma tela
+   16:9, o jeito reprovado no trailer ("a imagem ficou distorcida"). Usar
+   `cerebro/modelo/montagem-short.json` e `alvos-short.json`.
+   - **[usuário]** gerar as 36 imagens do S01
+     (`roteiros/s01-diretora-apaixonada/imagens.md`). Cada imagem que chegar
+     é conferida.
+   - **[eu]** depois da aprovação do S04, escrever os prompts dele, com
+     todas as imagens que o padrão pede [usuário, 05/12/2026].
+   - **[usuário]** a voz dos Shorts: "Ainda não grave as vozes". Calcular o
+     custo com `narrar.py PASTA` e pedir o ok antes.
+4. **[eu] A narração da história 20, a da espiã** (a próxima longa, depois
+   dos 2 Shorts [usuário, 05/12/2026]): `roteiros/20-menina-espia/roteiro.md`,
+   a partir da base aprovada, pela skill `cerebro-do-canal`, conferida com as
+   10 perguntas de `cerebro/retencao.md`, parte 4. Vai para o usuário aprovar.
+5. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`).
+   Quando chegar: conferir, pôr os nomes no `FOLHAS` do `avatar_pecas.py`,
+   trocar as substitutas nas cenas (a lista está no fim do lote 5), montar
+   de novo só os blocos 06, 10, 14 e 15 e juntar.
+6. **[eu] Os 6 efeitos mudos do vídeo 01** (batida de funk, impressora,
    impressora engasgando, xerox, ronco de estômago, freada): achar sons com
-   licença e pôr em `producao/efeitos.json`.
-5. **[usuário] Os 2 Shorts antes da história 21** [usuário, 05/12/2026]:
-   - **S01, a diretora:** os prompts das 36 imagens em pé estão prontos
-     (`roteiros/s01-diretora-apaixonada/imagens.md`); o usuário gera.
-   - **S04, preso no armário com a crush:** base e narração
-     (`roteiros/s04-preso-no-armario/`) esperam aprovação, com 5 perguntas.
-     Depois, os prompts das imagens.
-   - **A identidade dos Shorts** (`cerebro/shorts/identidade.md`) espera
-     aprovação.
-   - **[eu]** A montagem ainda não aceita imagens em pé de verdade (só
-     recorta 9:16 de uma tela 16:9, o jeito reprovado no trailer). Fazer o
-     `montar_teste.py` aceitar imagens 9:16 antes de montar um Short.
-   - A voz dos Shorts: "Ainda não grave as vozes". Calcular o custo com
-     `narrar.py PASTA` e pedir o ok antes.
-6. **[eu] A narração da história 20** (`roteiros/20-menina-espia/historia.md`,
-   base aprovada), conferida com `cerebro/retencao.md`, parte 4.
+   licença e pôr em `producao/efeitos.json`, se o usuário aprovar o Mixkit.
 7. **[usuário]** O resto de `DECISOES.md`, parte 9 (o nome do canal,
-   "conteúdo para crianças", de onde vêm a música e os efeitos, a voz dos
-   próximos vídeos e outros). O Short trailer fica para depois, com a
-   identidade dos Shorts e imagens novas [usuário].
+   "conteúdo para crianças", a voz dos próximos vídeos e outros). O Short
+   trailer fica para depois, com a identidade dos Shorts e imagens novas.
 
 **Toda história nova** passa por `cerebro/retencao.md` (longos) ou
-`cerebro/shorts/identidade.md` (Shorts), e o manual de produção
-(`docs/manual-de-producao.md`) diz o caminho inteiro [usuário: "Use essas
-informações sempre nos nossos vídeos"].
+`cerebro/shorts/identidade.md` (Shorts); o caminho inteiro está em
+`docs/manual-de-producao.md` [usuário: "Use essas informações sempre nos
+nossos vídeos"].
 
 ## 2. O que está pronto, pela metade e testado
 
@@ -74,11 +73,12 @@ informações sempre nos nossos vídeos"].
 
 | O quê | Onde | Testado? |
 |---|---|---|
-| **O vídeo 01 inteiro** (26:52), com os lotes 1 a 4 de imagens e os ajustes de 05/12/2026 | `producao/video-01/video-01.mp4` e `video-01-720p.mp4` (fora do git; montar de novo com os comandos abaixo) | Passou em todas as regras do `conferir_padrao.py` em 05/12/2026, depois dos ajustes [medido]: 28,9 cortes por minuto (o bloco 11 ficou em 24; os 16 e 17 em 39 e 38), plano mediano de 1,98 s, soco de 2,9% em 94% dos planos, deriva de 1,96% e pan de 0,64% por segundo, saturação de 0,56, brilho de 0,68, −14 LUFS, música 16,56 dB abaixo da voz, 158 palavras por minuto e personagem se mexendo em 40% dos planos (a meta é 15%). Medidas em `producao/video-01/video-01-medidas.json` e `producao/video-01/movimento/` |
+| **O vídeo 01 inteiro** (26:52), com os lotes 1 a 4 de imagens e os ajustes de 05/12/2026; **aprovado pelo usuário** ("está ótimo", 05/12/2026) | `producao/video-01/video-01.mp4` e `video-01-720p.mp4` (fora do git; montar de novo com os comandos abaixo) | Passou em todas as regras do `conferir_padrao.py` em 05/12/2026, depois dos ajustes [medido]: 28,9 cortes por minuto (o bloco 11 ficou em 24; os 16 e 17 em 39 e 38), plano mediano de 1,98 s, soco de 2,9% em 94% dos planos, deriva de 1,96% e pan de 0,64% por segundo, saturação de 0,56, brilho de 0,68, −14 LUFS, música 16,56 dB abaixo da voz, 158 palavras por minuto e personagem se mexendo em 40% dos planos (a meta é 15%). Medidas em `producao/video-01/video-01-medidas.json` e `producao/video-01/movimento/` |
 | A linha de montagem do vídeo inteiro | cenas em `producao/video-01/cenas/NN-*.jsonl` (uma cena por linha do roteiro) → `python3 -I ferramentas/cenas_para_montagem.py producao/video-01/video.json` → `python3 -I ferramentas/montar_teste.py producao/video-01/blocos/BLOCO --pecas PASTA_DAS_PEÇAS` para cada um dos 20 blocos → `python3 -I ferramentas/juntar_video.py producao/video-01/video.json` → `python3 -I ferramentas/conferir_padrao.py producao/video-01/video-01.mp4` | As peças saem de `python3 -I ferramentas/avatar_pecas.py roteiros/01-zero-vira-zumbi/imagens PASTA` e de `... producao/avatar/oficial PASTA` (a mesma pasta). Cada bloco leva uns 3 min por minuto de vídeo; 3 blocos ao mesmo tempo cabem nos 4 processadores. O `conferir_padrao.py` no vídeo inteiro leva mais de 10 min: rode em segundo plano. A música fica em `producao/video-01/musicas/` (fora do git; baixada pelo `video.json`) |
 | Os lotes 1 a 4 de imagens do vídeo 01 (128 imagens) | `roteiros/01-zero-vira-zumbi/imagens/` e `producao/avatar/oficial/`; prompts em `imagens.md`, `para-gerar-lote-3.md` e `lote-4-imagens.md` | Todas conferidas [observado]. As folhas são cortadas pelo `avatar_pecas.py` (a lista `FOLHAS` diz o nome de cada peça, na ordem: em cima à esquerda, em cima à direita, embaixo à esquerda, embaixo à direita) |
 | A narração gravada do vídeo 01 | o começo reaproveita o vídeo modelo; o resto, 20 blocos em `roteiros/01-zero-vira-zumbi/narracao/` | Gerada em 04/12/2026 (10.212 créditos) |
 | O vídeo modelo (o primeiro minuto do vídeo 01, 62,5 s) | `producao/testes/2026-12-03-primeiro-minuto/` | Aprovado pelo usuário; é a abertura do vídeo inteiro |
+| Montar o vídeo 01 de novo, inteiro | Crie `producao/video-01/musicas/`; gere as peças (`avatar_pecas.py` das duas pastas para uma pasta só); rode os blocos 2 por vez (`ls producao/video-01/blocos \| xargs -P 2 -I{} sh -c "python3 -I ferramentas/montar_teste.py producao/video-01/blocos/{} --pecas PASTA > producao/video-01/blocos/{}/log.txt 2>&1"`), em 2 lotes de 10 (cada lote leva uma hora; um comando em segundo plano para em 2 h); depois `juntar_video.py`, `conferir_padrao.py` (uns 10 min) e a cópia 720p (`ffmpeg -i video-01.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k video-01-720p.mp4`) | Feito assim em 05/12/2026 |
 | A receita e os alvos do padrão | `cerebro/modelo/montagem-base.json` e `alvos.json` | — |
 | A receita e os alvos dos Shorts | `cerebro/modelo/montagem-short.json` e `alvos-short.json`; análise em `analises/03-custki-shorts/` | Aprovados pelo usuário em 04/12/2026 |
 | As bases e narrações dos Shorts S01 (2:53), S02 (2:24) e S03 (2:10) | `roteiros/s01-diretora-apaixonada/`, `s02-troquei-com-o-cachorro/`, `s03-tenis-que-corre-sozinho/` | Aprovadas; imagens ainda não geradas; voz não gravada |
@@ -102,7 +102,6 @@ informações sempre nos nossos vídeos"].
 
 ### Não testado
 
-- O vídeo 01 com os ajustes ainda não foi visto pelo usuário (mandado em 05/12/2026).
 - Nenhum Short de história foi montado (falta a montagem com imagens em pé).
 - A textura dos materiais: fica para o próximo vídeo [usuário].
 
@@ -128,6 +127,13 @@ informações sempre nos nossos vídeos"].
 | A primeira medição da câmera lenta | Media cerca de um quarto do valor certo. A ferramenta foi corrigida e as 5 referências, medidas de novo |
 | A legenda em maiúsculas, a 82% da altura | "A legenda pode ser como a dele" (a do Custki) |
 | A cena 13 com as mães de pele amarela | Refeita pelo usuário no ChatGPT; virou a regra da pele das pessoas |
+| A história 31 ("preso no armário com a minha crush") como vídeo longo | O usuário mandou fazer Short (S04). A base longa ficou como rascunho em `roteiros/31-preso-no-armario/historia.md` |
+| Silenciar os 86 pontos do `sons_fora_do_texto.py` | Só 4 eram som fora do texto de verdade (confirmados no ouvido e pelo faster-whisper); os outros são o começo de palavras. Silenciados só os 4 (blocos 05, 07, 10 e 14, no `video.json`) |
+| Busca do Mixkit com `?q=` | Não filtra. Use as páginas de tag: `https://mixkit.co/free-sound-effects/<tag>/` |
+| faster-whisper com o caminho do arquivo | Erro `av.open() got an unexpected keyword argument 'metadata_errors'`. Passe um array numpy float32 (16 kHz, mono) tirado com o ffmpeg |
+| Montar os 20 blocos do vídeo 01 num comando só em segundo plano | Leva mais de 2 h (2 blocos por vez, uns 6 min por bloco) e o limite de um comando em segundo plano é 2 h: os 2 últimos foram cortados e montados de novo à parte. Divida em 2 lotes |
+| Baixar as músicas sem a pasta `producao/video-01/musicas/` | O curl falhou (código 23) e os 20 blocos caíram. Crie a pasta antes |
+| Usar os primeiros 2:30 do longo como Short (o Custki faz) | O usuário decidiu que os Shorts têm imagens e identidade próprias |
 
 ## 4. Ferramentas, conectores e serviços
 
@@ -140,8 +146,10 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 - Repositório: `arthurpernomian/Canal-Historias-Roblox` (privado). O nome
   antigo, `arthurpernomian/Canal-Hist-rias-Stickerman`, continua funcionando
   como remote; o push avisa "This repository moved" e funciona.
-- Branch: `claude/cloud-environment-setup-sj2adr`. Como salvar: `CLAUDE.md`,
-  "Como salvar o trabalho".
+- Branch principal: `claude/cloud-environment-setup-sj2adr`. A sessão de
+  05/12/2026 trabalhou em `claude/canal-historias-animadas-apsy7q` e mandou
+  tudo também para a principal (as duas estão iguais). Como salvar:
+  `CLAUDE.md`, "Como salvar o trabalho".
 - Nos commits, use as linhas de autoria que o sistema da sessão pedir. Fora
   delas, nenhum nome de modelo em arquivos nem em mensagens de commit.
 
@@ -263,6 +271,15 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 - Música provisória: Kevin MacLeod (incompetech.com, CC BY 4.0), "Monkeys
   Spinning Monkeys" (a cidade) e "The Snow Queen" (os momentos tensos). O
   `montar_teste.py` baixa sozinho; não fica no repositório.
+- Efeitos sonoros provisórios: Mixkit (licença gratuita do Mixkit, "Sound
+  Effects Free License"). O catálogo `producao/efeitos.json` tem 45 efeitos
+  (`id`, `titulo`, `url`, `ate_s`, `nivel_db`); o `montar_teste.py` baixa o
+  preview `https://assets.mixkit.co/active_storage/sfx/{id}/{id}-preview.mp3`
+  para `producao/efeitos/cache/` (fora do git). A amostra para o usuário
+  ouvir: `producao/efeitos/amostra/` (o "grito" não estava baixado e ficou
+  fora dela).
+- Transcrição dos vídeos de referência: faster-whisper, modelo "small", no
+  computador da nuvem (não gasta créditos).
 - Fonte da legenda: Montserrat Black (licença OFL), em `ferramentas/fontes/`.
 - Demucs (separar voz e música): não está instalado; o endereço do modelo
   era liberado na rede.
@@ -287,7 +304,10 @@ python3 -I -m pytest -q ferramentas/test_cerebro.py
 O `montar_teste.py` lê o `montagem.json` da pasta: `"base"` (a receita),
 `"divide"` (corta uma linha em dois numa palavra), `"silenciar"` (tira um som
 fora do texto sem mexer no tempo) e a camada `perto` (a profundidade). Ele
-grava `<video>-medidas.json` ao lado do vídeo.
+grava `<video>-medidas.json` ao lado do vídeo. No `video.json` do vídeo
+inteiro, cada bloco pode ter `"silenciar"` e `"dividir_a_partir_de"` (o
+número de palavras a partir do qual uma linha vira dois cortes; nos blocos
+16 e 17, 4), que o `cenas_para_montagem.py` passa para o bloco.
 
 ## 5. Onde está a versão final de cada texto, prompt e configuração
 
@@ -309,6 +329,16 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 | A narração do vídeo 01 | `roteiros/01-zero-vira-zumbi/roteiro.md` |
 | Os prompts das imagens do vídeo 01 (o gancho, as cenas 11 a 13 e as 15 folhas) | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | As bases das histórias 20 e 21 | `roteiros/20-menina-espia/historia.md` e `roteiros/21-guarda-costas/historia.md` |
+| As regras de retenção dos vídeos longos (com a conferência de 10 perguntas) | `cerebro/retencao.md` |
+| As análises de retenção, quadro a quadro | `analises/01-custki-cidade-proibido-cobrir-o-rosto/retencao.md`, `analises/03-custki-obrigado-a-casar/retencao.md`, `analises/02-msa-no-one-has-seen-my-real-face/retencao.md`, `analises/04-msa-im-a-secret-star/retencao.md`, `analises/05-tenkai-renasci-como-tigre-gordo/retencao.md`, `analises/03-custki-shorts/retencao-shorts.md` |
+| A identidade dos Shorts [proposta] | `cerebro/shorts/identidade.md` |
+| A receita e os alvos dos Shorts (aprovados) | `cerebro/modelo/montagem-short.json` e `alvos-short.json` |
+| O manual de produção (o PDF do usuário preenchido, com os 4 prompts) | `docs/manual-de-producao.md`; o PDF original em `docs/recebidos/Bases_Criacao_Canal_do_0.pdf` |
+| Os Shorts: bases, narrações e prompts | `roteiros/s01-diretora-apaixonada/` (36 prompts em `imagens.md`), `s02-troquei-com-o-cachorro/`, `s03-tenis-que-corre-sozinho/`, `s04-preso-no-armario/` (base e narração propostas) |
+| O lote 5 do vídeo 01 (prompts) | `roteiros/01-zero-vira-zumbi/lote-5-imagens.md` |
+| O plano de montagem do vídeo 01 | `producao/video-01/video.json` e `producao/video-01/cenas/*.jsonl` |
+| Os efeitos sonoros | `producao/efeitos.json` |
+| A base longa da ideia 31 (rascunho) | `roteiros/31-preso-no-armario/historia.md` |
 | O método B → C, na íntegra | `docs/metodo-b-para-c.md` |
 | O modelo de C aprovado | `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md` |
 | O método de animação (o tutorial da LABS) | `referencias/tutorial-animacao-labs.md` e a skill `recriar-animacao` |
@@ -323,18 +353,33 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-1. **O que achou do vídeo 01?** O que mudar?
-2. **A identidade dos Shorts** (`cerebro/shorts/identidade.md`): aprova?
-3. **O Short S04 do armário:** aprova a base e a narração? E as 5 perguntas
-   do fim da base (título, a Nina, as mães, a piada do banheiro, os balões)?
-4. **O S01 tem 36 imagens.** É muito para gerar? O Kromo pode usar as folhas
-   que já tem, ou o Short precisa de folhas próprias dele também?
-5. **Os efeitos sonoros do Mixkit** (provisórios, licença gratuita deles)
-   podem ficar como a fonte dos efeitos?
-6. **Qual história vem depois dos 2 Shorts?** A 20 (base aprovada) ou a 21?
+1. **A identidade dos Shorts** (mandada pelo chat em 05/12/2026): aprova?
+2. **O Short S04 do armário** (base e narração mandadas pelo chat): aprova?
+   E as 5 perguntas do fim da base:
+   - o título: "PRESO NO ARMÁRIO COM A CRUSH 🔒" ou "NÃO SE ESCONDA NO
+     ARMÁRIO 😭"?
+   - a crush é a Nina, a vizinha de muro?
+   - as mães não descobrem nada, ou descobrem no fim e acham graça?
+   - a piadinha do banheiro pode ficar?
+   - os mil balões na sala dos professores servem como a trolagem?
+3. **Os efeitos do Mixkit** (amostra mandada pelo chat): podem ficar como a
+   fonte dos efeitos?
+4. **O Kromo nos Shorts:** cada Short tem as próprias imagens [usuário]. Isso
+   vale também para as folhas do Kromo (gerar folhas em pé novas para cada
+   Short), ou o Kromo pode usar as folhas oficiais de `producao/avatar/oficial/`?
+   A resposta de 05/12/2026 ("Sempre mande a quantidade de imagens que forem
+   necessárias") não respondeu esse ponto.
+5. **A rede do ambiente** mudou para "sem restrição" em 04/12/2026: quem
+   mudou e se fica assim (parte 4).
+6. **Os créditos da ElevenLabs:** o usuário comprou extras ("comprei extras")
+   e sabe de onde vieram os gastos de outro projeto ("Sei da onde foi"). O
+   saldo de hoje não foi conferido.
 
 ## 7. O que mudou no fim da sessão
 
+- 05/12/2026 (fim): vídeo 01 aprovado; a fila (S01, S04, depois a história
+  20); a regra do número de imagens; a amostra dos efeitos; arquivos para o
+  usuário vão pelo chat. Partes 1, 2, 3, 4 e 6 reescritas.
 - 05/12/2026: análise de retenção dos vídeos do Drive → `cerebro/retencao.md`;
   identidade dos Shorts (proposta); Short S04 (base e narração); prompts do
   S01 e do lote 5; efeitos sonoros por catálogo (`producao/efeitos.json`,
