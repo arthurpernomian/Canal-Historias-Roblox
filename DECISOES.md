@@ -1070,6 +1070,25 @@ perguntar ao usuário].
   perguntado de novo.
 - [usuário] "Vamos arrumar as pendências do Google Cloud agora."
 
+### Postagem automática e o teste dos títulos (05/12/2026, sessão "Canal Kromo 05")
+
+- [usuário] **Teste dos títulos:** "Vamos testar. Use títulos com o roblox e
+  maiores de 90 caracteres. Após o resultado dos vídeos analise o desempenho e
+  salve como padrão do nosso conteúdo aquele que performar melhor." A regra
+  "sem Roblox, de 45 a 60" fica suspensa e guardada para a comparação
+  (`cerebro/postagem.md`, parte 3). O limite do YouTube é 100 caracteres.
+- [usuário] "Alterações feitas no ambiente": os 5 tokens foram gerados de novo
+  e têm os 3 escopos [medido]. A YouTube Analytics API ainda dá 403 (não
+  ligada no projeto 812398757668) [medido].
+- [usuário] "Vamos preparar para postar sozinho e automação de conteúdo."
+  Feito: `ferramentas/youtube.py`, `postar_youtube.py` e
+  `desempenho_youtube.py`, com 10 testes sem rede (155 no total); o pacote do
+  vídeo 01 (`roteiros/01-zero-vira-zumbi/postagem.json`, `"aprovado": false`)
+  [proposta]; a thumb-3 em JPG 1280x720 (304 KB).
+- [observado] O vídeo 01 em 1080p60 não está nesta máquina (a máquina da
+  nuvem foi trocada; o arquivo fica fora do git). Para postar, montar de novo
+  (umas 2 a 3 h) ou o usuário manda o arquivo.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -1342,3 +1361,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026 (sessão "Canal Kromo 05"): a namorada é Viollet, só em algumas histórias, de leve [usuário]; teste A/B, prompts v2 e a regra das thumbs aprovados [usuário]; a prova fica com "F" [usuário]; canal verificado e "Não é para crianças" [usuário].
 - 05/12/2026 (sessão "Canal Kromo 05"): o usuário ligou a YouTube Data API v3; o `channels.list` funcionou: `YT_TOKEN_KROMOVERSO` abre o Kromoverso, e os outros 4 tokens abrem GeoHistory, Histórias em Vídeo, KuBo e Quadro Oculto [medido]. Os 5 estão sem `yt-analytics.readonly` [medido].
 - 05/12/2026 (sessão "Canal Kromo 05"): o app do Google ("Postagem dos canais") está "Em produção", público Externo [usuário, com foto em `docs/postagem/fotos/2026-12-05-publico-alvo-em-producao.jpg`].
+- 05/12/2026 (sessão "Canal Kromo 05"): teste dos títulos com "Roblox" e uns 90 caracteres; o melhor vira o padrão [usuário]; programa de postagem e de desempenho escritos; pacote do vídeo 01 [proposta].

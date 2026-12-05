@@ -611,3 +611,13 @@ python3 -I ferramentas/catalogo_movimentos.py cerebro/biblioteca/catalogo/movime
 ```
 
 A lista dos movimentos fica em `DEMOS`, no começo do script.
+
+## Postagem no YouTube (05/12/2026)
+
+| Comando | O que faz |
+|---|---|
+| `postar_youtube.py roteiros/PASTA/postagem.json [--canal] [--confirmar]` | Confere o pacote (título até 100, crédito da música, 3 hashtags, thumbnail até 2 MB, hora 2 h depois, `"aprovado": true`); com `--canal`, lê o canal do token; com `--confirmar`, envia como privado agendado, põe thumbnail, legenda e playlist e confere. Grava o `video_id` no pacote e nunca envia duas vezes |
+| `desempenho_youtube.py CANAL [--dias 28]` | Só leitura: visualizações, retenção, inscritos e traços do título de cada vídeo, em `referencias/dados/desempenho/` (as estatísticas pedem a YouTube Analytics API ligada) |
+| `youtube.py` | A biblioteca: token, envio resumível, thumbnail, legenda, playlist, horários aprovados (`proximo_horario`), `.srt` a partir das palavras e as estatísticas |
+
+As chaves vêm de `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_<CANAL>` e nunca são impressas.

@@ -22,7 +22,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
   sessão começar em outra:
   `git fetch origin claude/cloud-environment-setup-sj2adr && git checkout claude/cloud-environment-setup-sj2adr`.
   Como salvar: `CLAUDE.md`, "Como salvar o trabalho".
-- Confira as ferramentas: `python3 -I -m pytest -q ferramentas/` (**145
+- Confira as ferramentas: `python3 -I -m pytest -q ferramentas/` (**155
   testes passavam em 05/12/2026**). Se faltar alguma biblioteca, o script do
   ambiente não rodou (parte 4).
 - Responda em português do Brasil, em linguagem simples. O usuário gosta de
@@ -47,39 +47,30 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    Arquivos que ele precisa ver ou ouvir vão pelo chat, como arquivo (ele não
    abre os caminhos do repositório).
 2. **Postagem automática no YouTube** (canal **Kromoverso**,
-   https://youtube.com/@kromoverso, criado pelo usuário em 05/12/2026).
-   - O tutorial, o `cerebro/postagem.md` e o `cerebro/thumbnail.md` foram
-     mandados em 05/12/2026. O usuário está seguindo o tutorial: projeto
-     "Postagem-Canais" criado (ID `postagem-canais-516815`, na organização
-     "arthur77atendimento-org"). Todos os canais ficam na mesma conta Google
-     [usuário].
-   - **Feito pelo usuário em 05/12/2026:** tutorial seguido; as variáveis
-     `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_KROMOVERSO` estão salvas no
-     ambiente [observado: os nomes aparecem no ambiente; os valores ninguém vê].
-     **[eu] Primeira coisa da próxima sessão:** conferir se as 3 existem
-     (`env`, sem imprimir os valores) e chamar `channels.list?part=snippet&mine=true`
-     (1 unidade da cota, só leitura) para ver se o token é do Kromoverso.
-     O app está "Em produção" (confirmado em 05/12/2026).
-   - Outros canais: o mesmo Client ID e o mesmo secret; a Parte 5 de novo,
-     escolhendo o outro canal, e uma variável `YT_TOKEN_<NOME>` por canal.
-   - **[usuário]** Verificar o canal pelo celular (YouTube Studio →
-     Configurações → Canal → Qualificação para recursos) e marcar "Não é
-     para crianças" na configuração do canal.
-   - **[eu]** Escrever `ferramentas/postar_youtube.py`, seguindo
-     `cerebro/postagem.md`:
-     - autorização: troca o refresh token por um token de acesso em
-       `oauth2.googleapis.com/token`;
-     - `videos.insert` resumível como privado com `publishAt`;
-     - `thumbnails.set`, `captions.insert` (o .srt sai das palavras da
-       narração) e `playlistItems.insert`;
-     - antes de tudo, `channels.list?mine=true` para conferir o canal.
-
-     Testes sem rede (montar o pedido, a descrição e o .srt). O primeiro
-     envio de verdade só com o ok do usuário.
-   - **[eu]** Preparar o pacote do vídeo 01 para aprovar: título, descrição
-     (o modelo de `cerebro/postagem.md`, parte 4, com o crédito das músicas
-     que estão no `producao/video-01/video.json`), o comentário para fixar e
-     a data e hora.
+   https://youtube.com/@kromoverso). **Pronto em 05/12/2026:**
+   - Google Cloud: API ligada, app "Em produção", os 5 tokens
+     (`YT_TOKEN_KROMOVERSO`, `_GEOHISTORY`, `_HISTORIASEMVIDEO`, `_KUBO`,
+     `_QUADROOCULTO`) abrem o canal certo, com os 3 escopos [medido].
+     **Falta [usuário]:** ligar a YouTube Analytics API no projeto
+     (`https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com?project=postagem-canais-516815`);
+     hoje dá 403.
+   - Programas: `ferramentas/youtube.py`, `postar_youtube.py` (confere;
+     `--canal` lê o canal; `--confirmar` envia como privado agendado, com
+     thumbnail, legenda e playlist, e confere) e `desempenho_youtube.py`
+     (estatísticas por vídeo e os traços do título). 10 testes sem rede.
+     **Nunca foi feito um envio de verdade.**
+   - Pacote do vídeo 01: `roteiros/01-zero-vira-zumbi/postagem.json`
+     [proposta, `"aprovado": false`]: o título 1 do teste, a descrição com os
+     9 créditos de música, 5 tags, a thumb-3 em JPG, a playlist "Histórias
+     da escola", "publicar_em": "proximo" e o comentário para fixar.
+     **[usuário]** aprovar. Ainda "Não posta ainda".
+   - **[eu]** O vídeo 01 em 1080p60 não está nesta máquina (trocada): montar
+     de novo pela parte 2, "Montar o vídeo 01 de novo" (umas 2 a 3 h), e
+     depois a versão `--qps 60 --crf 18`. Também falta a legenda .srt (a
+     montagem não grava os tempos das palavras; `youtube.srt_de_palavras`
+     está pronto) e os capítulos.
+   - **Teste dos títulos** [usuário]: com "| Animação Roblox" e uns 90
+     caracteres; o melhor vira o padrão (`cerebro/postagem.md`, parte 3).
    - **Thumbnails do vídeo 01:** a rodada 1 (6 imagens geradas pelo
      usuário) está em `roteiros/01-zero-vira-zumbi/thumbnail/thumb-1` a
      `thumb-6`. O padrão do canal sai do teste A/B [usuário]. Plano [proposta]

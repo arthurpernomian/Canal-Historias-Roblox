@@ -1,0 +1,43 @@
+{
+ "sobre": "O pacote de postagem do vídeo 01 (ferramentas/postar_youtube.py). Só posta com \"aprovado\": true e --confirmar.",
+ "canal": "KROMOVERSO",
+ "canal_titulo": "Kromoverso",
+ "tipo": "longo",
+ "video": "producao/video-01/video-01-1080p60.mp4",
+ "titulo": "VIREI ZUMBI??! Nesta cidade, quem tira ZERO se transforma!🧟 | Animação Roblox",
+ "titulos_teste": [
+  "VIREI ZUMBI??! Nesta cidade, quem tira ZERO se transforma!🧟 | Animação Roblox",
+  "NUNCA tire ZERO aqui! Quem tira ZERO vira ZUMBI🧟 | Animação Roblox",
+  "Nessa cidade quem tira ZERO vira ZUMBI e eu sou o PIOR ALUNO da escola 🧟 | animação roblox"
+ ],
+ "descricao": "Nesta cidade, quem tira ZERO vira ZUMBI: verde, lento e louco por brócolis. E eu sou o pior aluno da escola.\nQuem plantou o gabarito falso que transformou 112 alunos em zumbis?\n\nEu achei um gabarito na mochila e vendi cópias em segredo para a escola inteira, assinando como \"o Fornecedor\". Só que o gabarito era falso. Agora metade da escola virou zumbi, eu também, e zumbi não entra na festa de sábado. A única pessoa que pode me ensinar matemática a tempo é a Duda, a melhor aluna da sala, que nunca riu de uma piada minha. E ela ainda não sabe quem é o Fornecedor...\n\nMúsica: \"The Snow Queen\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Monkeys Spinning Monkeys\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Wholesome\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Spazzmatica Polka\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Carefree\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Sneaky Snitch\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Heartwarming\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Fluffing a Duck\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Inspired\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nEfeitos sonoros: Mixkit\n\nHistórias animadas inventadas, no estilo Roblox, narradas pelo Kromo. Toda semana tem história nova.\n\n#historia #animacao #kromoverso",
+ "tags": [
+  "kromo",
+  "cromo",
+  "kromoverso",
+  "história animada",
+  "animação roblox"
+ ],
+ "musicas": [
+  "The Snow Queen",
+  "Monkeys Spinning Monkeys",
+  "Wholesome",
+  "Spazzmatica Polka",
+  "Carefree",
+  "Sneaky Snitch",
+  "Heartwarming",
+  "Fluffing a Duck",
+  "Inspired"
+ ],
+ "thumbnail": "roteiros/01-zero-vira-zumbi/thumbnail/thumb-3-noite-zumbi-branco.jpg",
+ "thumbnails_teste": [
+  "thumb-3-noite-zumbi-branco",
+  "thumb-1-dia-zumbi-vermelho",
+  "thumb-2-dia-balao"
+ ],
+ "legenda_srt": null,
+ "playlist": "Histórias da escola",
+ "publicar_em": "proximo",
+ "comentario_fixar": "E você, teria contado para a Duda que era o Fornecedor? 👀",
+ "aprovado": false
+}

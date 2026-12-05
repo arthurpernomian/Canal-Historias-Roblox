@@ -77,7 +77,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   vídeos"): privado com agendamento (o "não listado 30 min" não ajuda), o
   título, a descrição, as hashtags e os campos da API. Horários aprovados
   (longos ter e qui 17h, dom 10h; Shorts seg, qua e sex 18h; nas férias, os
-  longos às 14h) e nada de "Roblox" no título (05/12/2026).
+  longos às 14h). **Títulos em teste** [usuário, 05/12/2026]: com "|
+  Animação Roblox" e uns 90 caracteres; o que performar melhor vira o padrão
+  (`cerebro/postagem.md`, parte 3).
 - **Thumbnail: o padrão sai do teste A/B**, não da opinião ("as informações
   são mais importantes que minha opinião"). Mais expressão nas reações; a
   thumbnail de estilo base do usuário é a referência provisória
@@ -85,8 +87,10 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   e o render de cinema com olhos maiores (só nas thumbs) aprovados; a prova
   fica com "F" ("o 0 saía parecendo a letra o").
 - **O vídeo 01 ainda não é postado** ("Não posta ainda"). Títulos: 3 do
-  usuário para o teste, com "| Animação Roblox" no fim (`DECISOES.md`,
-  "Título do vídeo 01"); falta saber se a regra "sem Roblox" muda para todos.
+  usuário para o teste (`DECISOES.md`, "Título do vídeo 01"). Pacote pronto
+  em `roteiros/01-zero-vira-zumbi/postagem.json`, esperando aprovação.
+- Postar: `ferramentas/postar_youtube.py PACOTE` (confere) e `--confirmar`
+  (envia, só com `"aprovado": true`); desempenho: `desempenho_youtube.py CANAL`.
 - Um projeto do Google Cloud serve para todos os canais, com uma autorização
   por canal (`docs/postagem/tutorial-google-cloud.md`). Todos os canais ficam
   na mesma conta Google. Projeto criado: `postagem-canais-516815`. As chaves ficam só
@@ -154,7 +158,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 Rode o Python sempre com `-I`. Os comandos mais usados:
 
 ```
-python3 -I -m pytest -q ferramentas/                  # os testes (145 passavam em 05/12/2026)
+python3 -I -m pytest -q ferramentas/                  # os testes (155 passavam em 05/12/2026)
 python3 -I ferramentas/roteiro_medir.py roteiros/PASTA/roteiro.md --preencher
 python3 -I ferramentas/narrar.py PASTA                # mostra os caracteres (custo: × 0,44 crédito); não gasta
 python3 -I ferramentas/narrar.py PASTA --confirmar    # gera a voz: gasta créditos, pergunte antes
@@ -192,12 +196,12 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 - Vídeo 01 pronto (`producao/video-01/video-01-1080p60.mp4`, fora do git);
   **não postar ainda** [usuário]. Google Cloud feito pelo usuário; as 3
-  variáveis funcionam e o token abre o Kromoverso (testado em 05/12/2026);
-  os tokens ainda estão sem o escopo de estatísticas.
+  os 5 tokens abrem o canal certo, com os 3 escopos; falta ligar a YouTube
+  Analytics API. O arquivo do vídeo 01 não está na máquina nova: montar de novo.
 - Thumbnails do vídeo 01: 6 da rodada 1 guardadas; prompts da rodada 2
   (com "F") e plano do teste A/B aprovados; o usuário gera a rodada 2.
 - Imagens dos Shorts S01 e S04 completas e conferidas; falta montar.
-- Próximo passo: testar o token (`channels.list?mine=true`), resolver o "A
-  confirmar" e, com o ok, `postar_youtube.py`, `thumbnail.py`, os 2 Shorts
-  e a narração da história 20 com mais falas.
+- Próximo passo: o usuário aprova o pacote do vídeo 01 e liga a Analytics
+  API; eu monto o vídeo 01 de novo, depois os 2 Shorts e a narração da
+  história 20 com mais falas.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

@@ -30,6 +30,12 @@ pequena.
 
 ## 2. Como subir (o programa faz sozinho)
 
+O programa: `python3 -I ferramentas/postar_youtube.py roteiros/PASTA/postagem.json`
+(só confere; `--canal` confere também o canal do token; `--confirmar` envia,
+e só se o pacote tiver `"aprovado": true`). Modelo de pacote:
+`roteiros/01-zero-vira-zumbi/postagem.json`. Com `"publicar_em": "proximo"`,
+ele escolhe o próximo horário aprovado livre no canal.
+
 1. Subir como **privado com agendamento** (`publishAt`), pelo menos 2 horas
    antes da hora marcada. Assim as checagens de direitos autorais e de
    anúncios terminam antes, e o vídeo abre público na hora certa, avisando os
@@ -56,16 +62,29 @@ pequena.
 
 ## 3. Título
 
-- De 45 a 60 caracteres (o título é cortado depois de uns 70; nos Shorts,
-  depois de uns 40).
+- **Em teste [usuário, 05/12/2026]: títulos maiores, de uns 90 caracteres
+  (o limite do YouTube é 100), terminando em "| Animação Roblox".** "Vamos
+  testar. Use títulos com o roblox e maiores de 90 caracteres. Após o
+  resultado dos vídeos analise o desempenho e salve como padrão do nosso
+  conteúdo aquele que performar melhor." A regra antiga (de 45 a 60
+  caracteres, sem "Roblox") fica guardada abaixo para a comparação.
+- Como comparar: em cada longo, os 3 títulos (e as 3 thumbnails) no "Testar
+  e comparar" do Studio; o usuário manda a foto do resultado. Entre os
+  vídeos, `python3 -I ferramentas/desempenho_youtube.py KROMOVERSO` grava as
+  visualizações, a retenção e os traços de cada título em
+  `referencias/dados/desempenho/`. Depois de uns 6 longos públicos (ou
+  antes, se a diferença for grande), o estilo que performar melhor vira o
+  padrão aqui, com os números.
+- Regra antiga, guardada: de 45 a 60 caracteres (o título é cortado depois
+  de uns 70; nos Shorts, depois de uns 40).
 - 1 ou 2 palavras em MAIÚSCULAS, no máximo 1 emoji.
 - Diz a premissa mais estranha da história, sem mentir: o vídeo tem que
   entregar o que o título promete (título enganoso dá strike).
 - Não repetir o texto da thumbnail. Os dois se completam.
-- **Sem "Roblox" no título:** o vídeo não é gravado no Roblox, e a marca
-  Roblox não deixa sugerir que ela apoia o canal. "Estilo Roblox" só na
-  descrição.
-- Longo: usar o "Testar e comparar" com 3 thumbnails. O título fica um só.
+- Regra antiga, suspensa durante o teste: sem "Roblox" no título (o vídeo
+  não é gravado no Roblox, e a marca não deixa sugerir que ela apoia o canal).
+- Longo: usar o "Testar e comparar" com 3 thumbnails e, se o Studio
+  oferecer, 3 títulos.
 
 ## 4. Descrição
 
