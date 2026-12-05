@@ -88,8 +88,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      prompts da rodada 2, com mais expressão e as técnicas do estilo base,
      em `prompts-v2.md` [proposta]. **[usuário]** gerar a rodada 2, se
      aprovar. **[eu]** escrever `ferramentas/thumbnail.py` (é edição, não
-     imagem feita por código): trocar o "F" da prova por um "0" vermelho em
-     Montserrat Black, pôr o texto ("ZUMBI" branco, o balão ou nada) e
+     imagem feita por código): a prova fica com o "F" [usuário]; pôr o texto ("ZUMBI" branco, o balão ou nada) e
      exportar em JPG 1280x720 com menos de 2 MB.
 3. **Shorts S01 e S04: as imagens estão completas** (S01: 29; S04: 50 e o
    caderno 29b, com a Nina nova e a mãe nova dela) [usuário].
@@ -104,9 +103,9 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      (`cerebro/modelo/alvos-short.json`).
    - **[usuário]** A voz dos Shorts: "Ainda não grave as vozes". Calcular o
      custo com `python3 -I ferramentas/narrar.py PASTA` e pedir o ok antes.
-4. **Personagens:** a namorada do Kromo (descrição e 3 prompts em
-   `cerebro/personagens/namorada-prompts.md` [proposta]; nome Viollet ou
-   Noele, a escolher) e a pop star Neon (`cerebro/personagens/LEIAME.md`).
+4. **Personagens:** a namorada do Kromo, **Viollet** [usuário], só em
+   algumas histórias (descrição e 3 prompts em
+   `cerebro/personagens/namorada-prompts.md`) e a pop star Neon (`cerebro/personagens/LEIAME.md`).
    **[usuário]** gerar as folhas no ChatGPT quando aprovar.
 5. **História 20:** o usuário quer mais falas na narração (estão em 39%; o
    padrão pede de 45% a 60%) [usuário, 05/12/2026]. **[eu]** Reescrever
@@ -520,19 +519,15 @@ Ficaram:
    do vídeo 01"), todos terminando em "| Animação Roblox". **Falta saber:** a
    regra "sem Roblox no título" e a de 45 a 60 caracteres mudam para todos os
    vídeos ou só para este teste? (`cerebro/postagem.md` ainda não mudou.)
-2. **A namorada:** Viollet ou Noele? Ela fica fixa entre as histórias (hoje
-   só o Kromo se repete)? O namoro é de leve, sem beijo, como a Duda? O
-   cabelo loiro-mel (para não ficar igual à Malu) está ok?
-3. **Thumbnails:** aprova o plano do teste
-   (`roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md`), trocar o "F" por
-   "0" e os 3 prompts da rodada 2 (`prompts-v2.md`)? E a regra nova das
-   thumbs: só nelas, o render mais cinematográfico e os olhos do Kromo
-   maiores (`cerebro/thumbnail.md`, "O estilo base e o teste")?
-4. **O app do Google** ficou "Em produção" (Google Auth Platform →
-   Público-alvo)? Em "Testando", o token vence em 7 dias.
-5. **O canal:** já verificou pelo celular e marcou "Não é para crianças" na
-   configuração do canal?
-6. **A API do YouTube** [observado em 05/12/2026]: o token é trocado sem
+2. **Respondidos em 05/12/2026 (sessão "Canal Kromo 05")** [usuário]: a
+   namorada é **Viollet**, só em algumas histórias, namoro de leve, cabelo
+   loiro-mel ok; o plano do teste A/B, os prompts v2 e a regra das thumbs
+   (render de cinema e olhos maiores, só nelas) aprovados; **a prova fica
+   com "F"** (o "0" saía parecendo a letra "o"; prompts e regras já mudados);
+   o canal está verificado e marcado "Não é para crianças".
+3. **O app do Google:** a resposta veio cortada ("ficou l"). Ficou "Em
+   produção"? Perguntado de novo.
+4. **A API do YouTube** [observado em 05/12/2026]: o token é trocado sem
    erro, mas o `channels.list` dá 403 ("YouTube Data API v3 has not been used
    in project 812398757668"). O usuário precisa ligar a YouTube Data API v3
    (e a Analytics) no projeto 812398757668 ou dizer se o cliente foi criado em

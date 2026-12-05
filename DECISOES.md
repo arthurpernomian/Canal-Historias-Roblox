@@ -1053,6 +1053,23 @@ perguntar ao usuário].
   Kromoverso veio sem o escopo `yt-analytics.readonly`. Pedido ao usuário:
   ligar a API e, se quiser as estatísticas, gerar o token de novo.
 
+### Respostas de 05/12/2026 (sessão "Canal Kromo 05", segunda rodada)
+
+- [usuário] **A namorada do Kromo se chama Viollet.** Aparece só em algumas
+  histórias; o namoro é de leve, sem beijo; o cabelo loiro-mel está ok.
+- [usuário] **O plano do teste A/B das thumbnails:** aprovado.
+- [usuário] **A prova fica com "F":** "O 0 das imagens estava saindo
+  parecendo a letra 'o'. Deixa no F mesmo." Os prompts v2 pedem o "F"
+  vermelho num círculo, sem contas; a edição não põe "0".
+- [usuário] **Os prompts v2** (mandados pelo chat, já com o "F") e **a regra
+  das thumbs** (render de cinema e olhos do Kromo maiores, só nas thumbs):
+  aprovados.
+- [usuário] **O canal** já foi verificado pelo celular e marcado "Não é para
+  crianças".
+- **O app do Google "Em produção":** a resposta veio cortada ("ficou l");
+  perguntado de novo.
+- [usuário] "Vamos arrumar as pendências do Google Cloud agora."
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -1322,3 +1339,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026: thumbnails do vídeo 01: 6 da rodada 1 guardadas; a preferida do usuário é "ZUMBI" em branco, de noite; o padrão sai do teste A/B ("as informações são mais importantes que minha opinião") [usuário]; mais expressão nas reações [usuário]; o estilo base provisório (a thumbnail que o usuário mandou) analisado; 3 prompts novos (`roteiros/01-zero-vira-zumbi/thumbnail/prompts-v2.md`) e o plano do teste em rodadas de 3 (`teste-ab.md`) [proposta].
 - 05/12/2026: a pop star se chama **Neon** [usuário]; o S04 aprovado por inteiro, com a piada do banheiro e os balões [usuário]; a namorada do Kromo: "Viollet ou Noele" [usuário; falta escolher]; título do vídeo 01: o usuário pediu ideias (7 opções em `docs/PROXIMA_SESSAO.md`, parte 6) [proposta].
 - 05/12/2026 (sessão "Canal Kromo 05"): os 3 títulos do teste do vídeo 01, escritos pelo usuário, com "| Animação Roblox" no fim [usuário]; perguntado se a regra "sem Roblox no título" e a de 45 a 60 caracteres mudam. A API do YouTube dá 403 (não ligada no projeto 812398757668); o token do Kromoverso está sem o escopo de estatísticas [observado].
+- 05/12/2026 (sessão "Canal Kromo 05"): a namorada é Viollet, só em algumas histórias, de leve [usuário]; teste A/B, prompts v2 e a regra das thumbs aprovados [usuário]; a prova fica com "F" [usuário]; canal verificado e "Não é para crianças" [usuário].

@@ -17,15 +17,15 @@ desempenho das thumbs para poder decidir o padrão do canal" [usuário].
 - O resultado só aparece no YouTube Studio: o usuário manda a foto e eu
   anoto aqui. A API não traz esse teste.
 
-## As rodadas [proposta]
+## As rodadas [aprovado pelo usuário, 05/12/2026]
 
 1. **Rodada 1, na postagem (o lugar e o texto):** `thumb-3` (noite, ZUMBI
    branco, a preferida do usuário), `thumb-1` (dia, ZUMBI vermelho) e
    `thumb-2` (dia de perto, balão).
 2. **Rodada 2, logo depois:** a vencedora, a mesma sem texto e a melhor da
    rodada 2 de prompts (mais expressão), se chegar a tempo.
-3. As 6 são editadas antes: o "F" vira um "0" vermelho (a história é sobre
-   o zero), e o arquivo vai em JPG de menos de 2 MB.
+3. O "F" da prova fica [usuário, 05/12/2026: o "0" saía parecendo a letra
+   "o"]. A edição só põe o texto e exporta em JPG de menos de 2 MB.
 
 ## Resultados
 

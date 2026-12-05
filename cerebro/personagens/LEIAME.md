@@ -39,7 +39,9 @@ cubra a barriga e pernas." Referência:
 `referencias/namorada-referencia-do-usuario.jpg` (dela saem só o jeito e as
 cores, nunca o desenho).
 
-Nome: **Viollet ou Noele** [usuário, 05/12/2026; falta escolher um].
+Nome: **Viollet** [usuário, 05/12/2026]. Aparece só em algumas histórias
+(não é fixa como o Kromo); o namoro é de leve, sem beijo, como com a Duda;
+o cabelo loiro-mel está ok [usuário, 05/12/2026].
 
 **Descrição fixa e os 3 prompts (4 vistas e 2 folhas de expressões):**
 `namorada-prompts.md`.

@@ -67,8 +67,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   → 45 a 60%). História 21: o prefeito e a Vó Dita não mudam.
 - Personagens guardados (`cerebro/personagens/`): a pop star **Neon**; a
   **namorada do Kromo** para vídeos futuros, a partir do avatar do usuário,
-  com roupa que cobre a barriga e as pernas (nome: Viollet ou Noele, a
-  escolher).
+  com roupa que cobre a barriga e as pernas: **Viollet**, só em algumas
+  histórias, namoro de leve, sem beijo (05/12/2026).
 
 **Postagem no YouTube (05/12/2026)**
 - Não é "conteúdo para crianças", igual ao Custki ("Use a mesma
@@ -81,7 +81,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - **Thumbnail: o padrão sai do teste A/B**, não da opinião ("as informações
   são mais importantes que minha opinião"). Mais expressão nas reações; a
   thumbnail de estilo base do usuário é a referência provisória
-  (`cerebro/thumbnail.md`, "O estilo base e o teste").
+  (`cerebro/thumbnail.md`, "O estilo base e o teste") O plano do teste, os prompts v2
+  e o render de cinema com olhos maiores (só nas thumbs) aprovados; a prova
+  fica com "F" ("o 0 saía parecendo a letra o").
 - **O vídeo 01 ainda não é postado** ("Não posta ainda"). Títulos: 3 do
   usuário para o teste, com "| Animação Roblox" no fim (`DECISOES.md`,
   "Título do vídeo 01"); falta saber se a regra "sem Roblox" muda para todos.
@@ -192,8 +194,8 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
   **não postar ainda** [usuário]. Google Cloud feito pelo usuário; as 3
   variáveis funcionam, mas a YouTube Data API v3 não está ligada no projeto
   do cliente (403; o usuário liga).
-- Thumbnails do vídeo 01: 6 da rodada 1 guardadas; prompts da rodada 2 e
-  plano do teste A/B prontos, esperando o ok.
+- Thumbnails do vídeo 01: 6 da rodada 1 guardadas; prompts da rodada 2
+  (com "F") e plano do teste A/B aprovados; o usuário gera a rodada 2.
 - Imagens dos Shorts S01 e S04 completas e conferidas; falta montar.
 - Próximo passo: testar o token (`channels.list?mine=true`), resolver o "A
   confirmar" e, com o ok, `postar_youtube.py`, `thumbnail.py`, os 2 Shorts

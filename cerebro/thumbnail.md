@@ -68,15 +68,17 @@ Estudado em 45 thumbnails do Custki e de 4 canais brasileiros do nicho
   `referencias/thumbnails/estilo-base-analise.md`. Dela entram [proposta]: a
   câmera baixa e inclinada, as 3 camadas de profundidade, a luz de contorno,
   o azul contra o laranja, o clima (chuva, reflexos, poeira) e o render mais
-  cinematográfico, só nas thumbs.
+  cinematográfico, só nas thumbs. **Aprovado pelo usuário em 05/12/2026**,
+  com os olhos do Kromo maiores (só nas thumbs).
 - **Mais expressão** [usuário: "Aumente a expressividade das reações nas
   nossas thumbs"]: sobrancelhas para cima no meio (medo, nunca raiva), os
   olhos pretos ovais bem maiores e redondos, a boca aberta ao máximo, as
   mãos e o corpo reagindo, gotas e linhas de susto. O outro personagem
   perto do Kromo, não lá no fundo.
-- **Nada de letra nem número na imagem:** na rodada 1, o ChatGPT pôs um "F"
-  e contas na prova. O prompt pede a folha lisa, e o que é letra entra na
-  edição.
+- **A nota da prova é um "F"** [usuário, 05/12/2026: "O 0 das imagens
+  estava saindo parecendo a letra 'o'. Deixa no F mesmo"]. O prompt pede só
+  o "F" vermelho dentro de um círculo, sem contas; nenhuma outra letra ou
+  número na imagem (o texto da thumb entra na edição).
 - A preferida do usuário na rodada 1: "ZUMBI" em letras brancas, na versão
   de noite (`roteiros/01-zero-vira-zumbi/thumbnail/thumb-3-noite-zumbi-branco.png`).
 
@@ -105,7 +107,6 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeç
 ```
 
 O que entra na edição [proposta]:
-- **A:** o "0" vermelho, grande, dentro do círculo da prova, e o balão
-  "VOU VIRAR ZUMBI?!".
-- **B:** o "0" e a etiqueta "TIREI ZERO".
-- **C:** só o "0".
+- **A:** o balão "VOU VIRAR ZUMBI?!".
+- **B:** a etiqueta "TIREI ZERO".
+- **C:** nada (a prova já tem o "F").
