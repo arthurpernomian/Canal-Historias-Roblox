@@ -1,3 +1,7 @@
+> **Nota (05/12/2026):** esta ideia virou o **Short S04** por decisão do usuário ("Vão vir 2 shorts antes da história 21. O da diretora e o preso no armário com a crush").
+> A base do Short está em `roteiros/s04-preso-no-armario/` (`historia.md` e `roteiro.md`).
+> Esta base longa (25 min) fica guardada como rascunho, para um vídeo longo no futuro, se o usuário quiser.
+
 # Roteiro 31: "Fiquei PRESO no ARMÁRIO da escola com a minha CRUSH por 24 HORAS 🔒"
 
 Situação em 05/12/2026: **base proposta, esperando o usuário**. A ideia é do
