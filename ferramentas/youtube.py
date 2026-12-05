@@ -27,6 +27,7 @@ HORARIOS = {
     'short': [(0, 18), (2, 18), (4, 18)],
 }
 HORA_LONGO_FERIAS = 14
+TITULO_MAX = 90  # o limite do canal [usuário, 05/12/2026]; o do YouTube é 100
 
 
 class ErroYouTube(Exception):
@@ -109,8 +110,9 @@ def conferir_pacote(pacote, agora, raiz='.'):
     tipo = pacote.get('tipo', 'longo')
     if not titulo:
         erros.append('falta o título')
-    if len(titulo) > 100:
-        erros.append(f'título com {len(titulo)} caracteres; o YouTube aceita até 100')
+    if len(titulo) > TITULO_MAX:
+        erros.append(f'título com {len(titulo)} caracteres; o limite do canal é {TITULO_MAX} '
+                     '(cerebro/postagem.md, parte 3)')
     for campo, texto in (('título', titulo), ('descrição', desc)):
         if '<' in texto or '>' in texto:
             erros.append(f'a {campo} tem "<" ou ">", que o YouTube recusa')

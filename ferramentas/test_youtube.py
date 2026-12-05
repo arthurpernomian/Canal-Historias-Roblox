@@ -27,10 +27,10 @@ def test_pacote_certo_sem_erro(tmp_path):
 
 
 def test_erros_do_pacote(tmp_path):
-    p = pacote(tmp_path, titulo='x' * 101, aprovado=False, descricao='<b>', publicar_em='2026-12-06T13:00')
+    p = pacote(tmp_path, titulo='x' * 91, aprovado=False, descricao='<b>', publicar_em='2026-12-06T13:00')
     erros, _ = yt.conferir_pacote(p, AGORA, str(tmp_path))
     texto = ' | '.join(erros)
-    assert '100' in texto and 'aprovado' in texto and '<' in texto and '2 h' in texto and 'CC BY' in texto
+    assert '90' in texto and 'aprovado' in texto and '<' in texto and '2 h' in texto and 'CC BY' in texto
 
 
 def test_video_que_falta(tmp_path):

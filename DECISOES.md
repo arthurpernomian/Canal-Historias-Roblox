@@ -1368,5 +1368,6 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026 (sessão "Canal Kromo 05"): a namorada é Viollet, só em algumas histórias, de leve [usuário]; teste A/B, prompts v2 e a regra das thumbs aprovados [usuário]; a prova fica com "F" [usuário]; canal verificado e "Não é para crianças" [usuário].
 - 05/12/2026 (sessão "Canal Kromo 05"): o usuário ligou a YouTube Data API v3; o `channels.list` funcionou: `YT_TOKEN_KROMOVERSO` abre o Kromoverso, e os outros 4 tokens abrem GeoHistory, Histórias em Vídeo, KuBo e Quadro Oculto [medido]. Os 5 estão sem `yt-analytics.readonly` [medido].
 - 05/12/2026 (sessão "Canal Kromo 05"): o app do Google ("Postagem dos canais") está "Em produção", público Externo [usuário, com foto em `docs/postagem/fotos/2026-12-05-publico-alvo-em-producao.jpg`].
-- 05/12/2026 (sessão "Canal Kromo 05"): teste dos títulos com "Roblox" e uns 90 caracteres; o melhor vira o padrão [usuário]; programa de postagem e de desempenho escritos; pacote do vídeo 01 [proposta].
+- 05/12/2026 (sessão "Canal Kromo 05"): teste dos títulos com "Roblox" e até 90 caracteres; o melhor vira o padrão [usuário]; programa de postagem e de desempenho escritos; pacote do vídeo 01 [proposta].
 - 05/12/2026 (sessão "Canal Kromo 05"): conferência semanal automática do desempenho (toda segunda, 7h47) e o pacote de postagem pronto para cada Short e longo [usuário].
+- 05/12/2026 (sessão "Canal Kromo 05"): títulos com **no máximo 90 caracteres** ("Limite de 90") [usuário]; o `postar_youtube.py` recusa acima disso.

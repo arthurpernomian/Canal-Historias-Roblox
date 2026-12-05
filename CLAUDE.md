@@ -78,7 +78,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   título, a descrição, as hashtags e os campos da API. Horários aprovados
   (longos ter e qui 17h, dom 10h; Shorts seg, qua e sex 18h; nas férias, os
   longos às 14h). **Títulos em teste** [usuário, 05/12/2026]: com "|
-  Animação Roblox" e uns 90 caracteres; o que performar melhor vira o padrão
+  Animação Roblox" e até 90 caracteres; o que performar melhor vira o padrão
   (`cerebro/postagem.md`, parte 3).
 - **Thumbnail: o padrão sai do teste A/B**, não da opinião ("as informações
   são mais importantes que minha opinião"). Mais expressão nas reações; a

@@ -62,8 +62,9 @@ ele escolhe o próximo horário aprovado livre no canal.
 
 ## 3. Título
 
-- **Em teste [usuário, 05/12/2026]: títulos maiores, de uns 90 caracteres
-  (o limite do YouTube é 100), terminando em "| Animação Roblox".** "Vamos
+- **Em teste [usuário, 05/12/2026]: títulos maiores, de **até 90
+  caracteres** ("Limite de 90"; o do YouTube é 100), terminando em "|
+  Animação Roblox".** O `postar_youtube.py` recusa título com mais de 90. "Vamos
   testar. Use títulos com o roblox e maiores de 90 caracteres. Após o
   resultado dos vídeos analise o desempenho e salve como padrão do nosso
   conteúdo aquele que performar melhor." A regra antiga (de 45 a 60
