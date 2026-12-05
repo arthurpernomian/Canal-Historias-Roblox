@@ -751,6 +751,36 @@ Detalhes em `producao/som.md`.
   e adicione no nosso manual de produção de vídeos". O PDF está em
   `docs/recebidos/`.
 
+### O que foi feito com essas respostas (05/12/2026)
+
+- **Retenção** [usuário pediu; regras observadas]: 5 vídeos longos (Custki
+  "Cidade" e "Casar", MSA "Real face" e "Secret star", Tenkai "Tigre") e os
+  Shorts do Custki analisados quadro a quadro (`analises/*/retencao.md`). A
+  síntese virou `cerebro/retencao.md`, com a conferência de 10 perguntas de
+  todo roteiro; a skill `cerebro-do-canal` passou a ler e conferir por ela.
+  Nada da receita da montagem nem dos alvos mudou.
+- **Identidade dos Shorts** [proposta]: `cerebro/shorts/identidade.md` (o
+  mapa da tela em pé, o contador do Kromo, os tempos da história, título,
+  fim sem pedido de inscrição, checklist). Espera o ok do usuário.
+- **Short S04, "PRESO NO ARMÁRIO COM A CRUSH 🔒"** [proposta]: base e
+  narração (603 palavras, uns 2:48) em `roteiros/s04-preso-no-armario/`, com
+  5 perguntas no fim da base. A base longa da ideia 31 fica como rascunho.
+- **Prompts do S01** (a diretora) [minha escolha]: 36 imagens em pé, só deste
+  Short, em `roteiros/s01-diretora-apaixonada/imagens.md`.
+- **Lote 5 do vídeo 01** [minha escolha]: 2 folhas (o Kromo pequeno e a
+  bibliotecária) e a mosca, em `roteiros/01-zero-vira-zumbi/lote-5-imagens.md`.
+- **Ajustes do vídeo 01** [minha escolha, dentro do "Faça os ajustes"]: os
+  blocos 16 e 17 dividem linhas a partir de 4 palavras; 4 sons fora do texto
+  confirmados no ouvido e pela transcrição foram silenciados (blocos 05, 07,
+  10 e 14); 45 efeitos sonoros entraram por um catálogo
+  (`producao/efeitos.json`), do Mixkit (licença gratuita do Mixkit),
+  **provisórios** como a música, até o usuário decidir de onde vêm os
+  efeitos. Ficaram mudos 6 sem som bom: a batida de funk, a impressora (e a
+  engasgando), o xerox, o ronco de estômago e a freada.
+- **Manual de produção** [usuário pediu]: `docs/manual-de-producao.md`, com
+  os 4 prompts do PDF preenchidos, o Guia Visual e o Manual de Roteiro dos
+  longos e dos Shorts e o caminho de cada vídeo.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -761,12 +791,15 @@ Detalhes em `producao/som.md`.
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
-| Os 3 Shorts de história (2 a 3 min): narrações e modelo aprovados em 04/12/2026; falta o usuário gerar as imagens com os prompts novos |
+| Os Shorts de história (2 a 3 min): narrações S01 a S03 e modelo aprovados em 04/12/2026; os prompts do S01 (36 imagens) estão prontos para o usuário gerar; faltam os do S02, S03 e S04 | usuário gera no ChatGPT | `roteiros/s0*/imagens.md` |
+| A identidade dos Shorts (05/12/2026) | usuário | `cerebro/shorts/identidade.md` |
+| A base e a narração do Short S04, "PRESO NO ARMÁRIO COM A CRUSH 🔒", com as 5 perguntas do fim da base (05/12/2026) | usuário | `roteiros/s04-preso-no-armario/` |
+| O lote 5 do vídeo 01 (2 folhas e a mosca) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/lote-5-imagens.md` |
 | Animar em 3D no Roblox Studio: em aberto, para o futuro (04/12/2026) | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
-| De onde vêm a música e os efeitos | usuário | `producao/som.md` |
+| De onde vêm a música e os efeitos (hoje: músicas do Kevin MacLeod e efeitos do Mixkit, provisórios; faltam 6 efeitos) | usuário | `producao/som.md` e `producao/efeitos.json` |
 | Como diminuir o número de imagens por vídeo, agora que o usuário gera as imagens com os meus prompts (no gancho, 8 imagens deram 16 cortes). Proposta: o personagem recortado por cima do cenário vazio, com as peças da biblioteca, como no tutorial: um cenário e uma folha de personagem servem para muitos planos. No teste com as imagens do ChatGPT, funcionou com a aluna: 3 imagens deram a corrida, a transformação e a caminhada. A comparação com o Custki mostra que é o mais urgente: no ritmo do primeiro minuto (uns 2 cortes por imagem), um vídeo de 25 min pediria umas 350 imagens; o alvo é uns 8 cortes por imagem, umas 80 imagens por vídeo | usuário | `cerebro/biblioteca/estilo.md`, parte 1, e `referencias/custki-e-nossa-producao.md`, parte 4 |
 | As propostas da comparação com o Custki que ainda não entraram: inserções novas na edição (celular, TV "URGENTE", câmera de segurança, confete) e o ritmo de cortes ao longo do vídeo. Os ângulos, a profundidade, a ação e a legenda o usuário pediu em 03/12/2026 e já entraram (parte 3) | usuário | `referencias/custki-e-nossa-producao.md`, parte 4 |
 | Pôr as imagens novas na referência 04 do ChatGPT (os lugares e as pessoas do fundo), no lugar das antigas (proposta: sim; as cenas 11, 12 e 13, a 13 já refeita, com as mães de pele variada) | usuário | `cerebro/biblioteca/LEIAME.md` |
@@ -988,3 +1021,8 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   trailer fica para depois, com a identidade dos Shorts; análise de retenção
   dos vídeos do Drive para usar sempre; identidade separada dos Shorts; o
   manual de produção a partir do PDF dele [usuário].
+- 05/12/2026: análise de retenção de 5 vídeos longos e dos Shorts do Drive;
+  as regras viraram `cerebro/retencao.md` [observado; uso pedido pelo
+  usuário]; identidade dos Shorts [proposta]; Short S04 do armário, base e
+  narração [proposta]; prompts do S01 (36) e do lote 5; efeitos sonoros do
+  Mixkit provisórios no vídeo 01; manual de produção a partir do PDF.

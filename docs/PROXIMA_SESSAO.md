@@ -1,6 +1,6 @@
 # Próxima sessão: o estado exato do trabalho
 
-Atualizado em 05/12/2026, no fim da sessão de 04/12/2026 (passou da meia-noite).
+Atualizado em 05/12/2026, no fim da sessão de 05/12/2026.
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
@@ -30,55 +30,43 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
    fazer as perguntas da parte 6 ("A confirmar"), registrar as respostas no
    `DECISOES.md` (e no `CLAUDE.md`, se mudar algo de lá) e esperar o ok do
    usuário antes de continuar.
-2. **[usuário] A opinião sobre o vídeo 01.** O vídeo inteiro, montado de
-   novo com o lote 4, foi mandado ao usuário em 05/12/2026, de madrugada
-   (a cópia leve, `producao/video-01/video-01-720p.mp4`). O que ele pedir de
-   mudança vem antes de tudo (o vídeo 01 é a prioridade dele).
-3. **[eu] Melhorias no vídeo 01 que não dependem do usuário** (propor e
-   fazer, se ele não pedir outra coisa):
-   - Os blocos 16 (23,4) e 17 (23,0) ficaram abaixo de 25 cortes por minuto
-     (o vídeo inteiro dá 27,4 e passa). Dá para dividir mais linhas nas cenas
-     (`producao/video-01/cenas/16-*.jsonl` e `17-*.jsonl`) e montar de novo
-     só esses blocos.
-   - Os 87 pontos de `roteiros/01-zero-vira-zumbi/narracao/sons-fora-do-texto.txt`
-     ainda não foram ouvidos: nenhum `montagem.json` dos blocos usa o
-     `"silenciar"`. Ouvir e silenciar os que forem "hum" de verdade.
-   - Efeitos sonoros que não têm som pronto (o esbarrão, o portão, a pomba e
-     outros) ficaram mudos. De onde vêm os efeitos ainda está em aberto
-     (`producao/som.md`).
-   - Peças que faltam (ficaram com substitutas): o Kromo pequeno rindo sem
-     capuz, correndo e envergonhado (linhas 341, 362 e 363 do roteiro), a
-     mosca (127) e a bibliotecária (214). Se o usuário quiser, escrever um
-     lote 5 pequeno, no mesmo formato do `roteiros/01-zero-vira-zumbi/lote-4-imagens.md`.
-     O joinha do outdoor às 24:29 fica para a edição (a peça não fica no
-     alto do cenário). Às 10:59 o Kromo já é zumbi; a pose de joinha é do
-     Kromo normal, por isso entrou o zumbi feliz.
-4. **[eu] Os Shorts S01 a S03** (alvos e receita aprovados em
-   `cerebro/modelo/alvos-short.json` e `montagem-short.json`; narrações de 2
-   a 3 min aprovadas; "o máximo de movimento possível"):
-   - Os `roteiros/s0*/imagens.md` foram escritos para as versões de 1 min
-     (24, 22 e 22 imagens). Falta escrever os prompts das peças que as
-     narrações de 2 a 3 min pedem a mais, em pé (9:16), só deste Short
-     (nunca reaproveitar imagens do vídeo 01).
-   - A montagem ainda não usa imagens em pé de verdade: o `montar_teste.py`
-     só faz um recorte 9:16 da tela de 16:9 (o jeito do trailer reprovado,
-     "a imagem ficou distorcida"). Fazer a montagem aceitar imagens 9:16
-     antes de montar qualquer Short.
-   - **[usuário]** A voz dos Shorts: "Ainda não grave as vozes". Antes de
-     gravar, calcular o custo com `narrar.py PASTA` e pedir o ok.
-5. **[usuário] Aprovar a base da história 31**, "Fiquei PRESO no ARMÁRIO
-   da escola com a minha CRUSH por 24 HORAS 🔒" (ideia do usuário,
-   05/12/2026): `roteiros/31-preso-no-armario/historia.md`, com 5 perguntas
-   no fim ("Para o usuário decidir"). Depois da aprovação, a narração
-   (`roteiro.md`), pela skill `cerebro-do-canal`.
-5b. **[eu] A narração da história 20** (`roteiros/20-menina-espia/historia.md`,
-   base aprovada): escrever o `roteiro.md` e mandar para aprovar, pela skill
-   `cerebro-do-canal`.
-6. **[usuário] Qual história vem antes da 21** (a 21 está reservada).
-   Proposta: a 22, "Preso no PARQUE com o meu RIVAL" (`ideias/banco-de-ideias.md`).
-7. **[usuário]** O que ainda falta decidir: `DECISOES.md`, parte 9 (o nome do
-   canal, "conteúdo para crianças", a música e os efeitos, o tamanho do
-   gancho, o cérebro, a voz dos próximos vídeos e outros).
+2. **[usuário] A opinião sobre o vídeo 01** ("Termine o vídeo 1 para eu
+   analisar e te falar se gosto ou não", 05/12/2026). Montado de novo em
+   05/12/2026 com os ajustes (blocos 16 e 17 com mais cortes, 4 sons fora do
+   texto silenciados, 45 efeitos sonoros do Mixkit) e mandado em 720p. O que
+   ele pedir vem antes de tudo.
+3. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`:
+   o Kromo pequeno, a bibliotecária e a mosca). Quando chegar: conferir,
+   pôr os nomes no `FOLHAS` do `avatar_pecas.py` e trocar as substitutas
+   nas cenas (a lista está no fim do lote 5); montar de novo só os blocos
+   06, 10, 14 e 15 e juntar.
+4. **[eu] Os 6 efeitos que ficaram mudos** (batida de funk, impressora,
+   impressora engasgando, xerox, ronco de estômago, freada): achar sons com
+   licença e pôr em `producao/efeitos.json`.
+5. **[usuário] Os 2 Shorts antes da história 21** [usuário, 05/12/2026]:
+   - **S01, a diretora:** os prompts das 36 imagens em pé estão prontos
+     (`roteiros/s01-diretora-apaixonada/imagens.md`); o usuário gera.
+   - **S04, preso no armário com a crush:** base e narração
+     (`roteiros/s04-preso-no-armario/`) esperam aprovação, com 5 perguntas.
+     Depois, os prompts das imagens.
+   - **A identidade dos Shorts** (`cerebro/shorts/identidade.md`) espera
+     aprovação.
+   - **[eu]** A montagem ainda não aceita imagens em pé de verdade (só
+     recorta 9:16 de uma tela 16:9, o jeito reprovado no trailer). Fazer o
+     `montar_teste.py` aceitar imagens 9:16 antes de montar um Short.
+   - A voz dos Shorts: "Ainda não grave as vozes". Calcular o custo com
+     `narrar.py PASTA` e pedir o ok antes.
+6. **[eu] A narração da história 20** (`roteiros/20-menina-espia/historia.md`,
+   base aprovada), conferida com `cerebro/retencao.md`, parte 4.
+7. **[usuário]** O resto de `DECISOES.md`, parte 9 (o nome do canal,
+   "conteúdo para crianças", de onde vêm a música e os efeitos, a voz dos
+   próximos vídeos e outros). O Short trailer fica para depois, com a
+   identidade dos Shorts e imagens novas [usuário].
+
+**Toda história nova** passa por `cerebro/retencao.md` (longos) ou
+`cerebro/shorts/identidade.md` (Shorts), e o manual de produção
+(`docs/manual-de-producao.md`) diz o caminho inteiro [usuário: "Use essas
+informações sempre nos nossos vídeos"].
 
 ## 2. O que está pronto, pela metade e testado
 
@@ -102,10 +90,10 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 ### Pela metade
 
-- **Vídeo 01:** os 3 ajustes da parte 1, passo 3 (blocos 16 e 17, sons fora
-  do texto, efeitos mudos, 5 peças que faltam).
-- **Shorts:** prompts das peças a mais (versões de 2 a 3 min) e a montagem
-  com imagens em pé (parte 1, passo 4).
+- **Vídeo 01:** o lote 5 (3 peças com substitutas) e 6 efeitos sonoros
+  mudos (parte 1, passos 3 e 4).
+- **Shorts:** prompts do S02, S03 e S04; a montagem com imagens em pé
+  (parte 1, passo 5).
 - **O guia de narração:** só a parte 1 (`producao/voz/guia-de-narracao.md`),
   para o caso de o usuário narrar os próximos vídeos.
 - **O avatar:** faltam a versão para thumbnail (pedido 5, em
@@ -114,7 +102,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 ### Não testado
 
-- O vídeo 01 inteiro ainda não foi visto pelo usuário (mandado em 05/12/2026).
+- O vídeo 01 com os ajustes ainda não foi visto pelo usuário (mandado em 05/12/2026).
 - Nenhum Short de história foi montado (falta a montagem com imagens em pé).
 - A textura dos materiais: fica para o próximo vídeo [usuário].
 
@@ -336,21 +324,23 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 ## 6. A confirmar
 
 1. **O que achou do vídeo 01?** O que mudar?
-2. **Qual história vem antes da 21?** (proposta: a 22, "Preso no PARQUE com o meu RIVAL")
-3. **Quer um lote 5 pequeno** com as peças que faltam no vídeo 01 (o Kromo
-   pequeno rindo, correndo e envergonhado; a mosca; a bibliotecária)?
-4. **Os créditos da ElevenLabs:** em 05/12/2026 a conta mostrava 120.628
-   usados de 241.000 (renova em 11/12/2026). Depois da narração do vídeo 01,
-   eram 95.198. Esta sessão não gerou voz depois disso: uns 25 mil créditos
-   saíram por outro uso da mesma conta (talvez o projeto Canal Filosófico;
-   ver parte 4). O usuário sabe?
-5. **O Short trailer** (o recorte da imagem deitada foi reprovado): fica
-   para depois ou sai?
-6. **O limite da ElevenLabs** subiu de 131.000 para 241.000 créditos em
-   04/12/2026. O plano mudou, ou foram créditos extras?
+2. **A identidade dos Shorts** (`cerebro/shorts/identidade.md`): aprova?
+3. **O Short S04 do armário:** aprova a base e a narração? E as 5 perguntas
+   do fim da base (título, a Nina, as mães, a piada do banheiro, os balões)?
+4. **O S01 tem 36 imagens.** É muito para gerar? O Kromo pode usar as folhas
+   que já tem, ou o Short precisa de folhas próprias dele também?
+5. **Os efeitos sonoros do Mixkit** (provisórios, licença gratuita deles)
+   podem ficar como a fonte dos efeitos?
+6. **Qual história vem depois dos 2 Shorts?** A 20 (base aprovada) ou a 21?
 
 ## 7. O que mudou no fim da sessão
 
+- 05/12/2026: análise de retenção dos vídeos do Drive → `cerebro/retencao.md`;
+  identidade dos Shorts (proposta); Short S04 (base e narração); prompts do
+  S01 e do lote 5; efeitos sonoros por catálogo (`producao/efeitos.json`,
+  `montar_teste.py`); `"silenciar"` e `"dividir_a_partir_de"` por bloco no
+  `cenas_para_montagem.py`; manual de produção (`docs/manual-de-producao.md`);
+  o vídeo 01 montado de novo. Este arquivo foi reescrito nas partes 1, 2, 6 e 7.
 - 05/12/2026 (madrugada): o vídeo 01 montado de novo com o lote 4 passou no
   padrão e foi mandado ao usuário (720p). Novo: `ferramentas/juntar_video.py`
   (emenda a abertura e os blocos e grava as medidas do vídeo inteiro). Este
