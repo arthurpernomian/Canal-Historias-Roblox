@@ -1012,8 +1012,7 @@ perguntar ao usuário].
   o padrão pede de 45% a 60%).
 - [usuário] **História 21:** o prefeito Leopoldo e a Vó Dita **não** mudam por
   causa da Malu.
-- [usuário] **O nome da pop star: "Neon".** (Perguntado se é só "Neon" ou
-  "Kiara Neon".)
+- [usuário] **O nome da pop star: "Neon".** (Confirmado depois: só "Neon".)
 - [usuário] **Os 6 efeitos novos do vídeo 01:** aprovados.
 - [usuário] **ElevenLabs:** os créditos não são divididos por canal: "O uso é
   livre". As gravações "eleven_v4" de outro projeto deixam de ser assunto.
@@ -1304,3 +1303,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026: para publicar o app do Google, o site `https://arthurpernomian.github.io/` (página inicial e `privacidade.html`), no repositório público `arthurpernomian/arthurpernomian.github.io`, criado pelo usuário [usuário: "Pode ligar o repositório"]; domínio autorizado `arthurpernomian.github.io`. Sem verificação do Google (só o aviso de app não verificado).
 - 05/12/2026: o usuário terminou o tutorial do Google Cloud e salvou no ambiente `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_KROMOVERSO` [observado: os nomes]; o teste fica para a próxima sessão, quando as variáveis passam a valer.
 - 05/12/2026: thumbnails do vídeo 01: 6 da rodada 1 guardadas; a preferida do usuário é "ZUMBI" em branco, de noite; o padrão sai do teste A/B ("as informações são mais importantes que minha opinião") [usuário]; mais expressão nas reações [usuário]; o estilo base provisório (a thumbnail que o usuário mandou) analisado; 3 prompts novos (`roteiros/01-zero-vira-zumbi/thumbnail/prompts-v2.md`) e o plano do teste em rodadas de 3 (`teste-ab.md`) [proposta].
+- 05/12/2026: a pop star se chama **Neon** [usuário]; o S04 aprovado por inteiro, com a piada do banheiro e os balões [usuário]; a namorada do Kromo: "Viollet ou Noele" [usuário; falta escolher]; título do vídeo 01: o usuário pediu ideias (7 opções em `docs/PROXIMA_SESSAO.md`, parte 6) [proposta].

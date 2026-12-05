@@ -12,7 +12,7 @@ feminino que for uma pop star ou celebridade". Referência:
 dela só saem o jeito e as cores, nunca o desenho; o "ROBLOX" escrito no alto
 não entra: nenhuma imagem do canal leva texto nem marca).
 
-Nome: **Neon** [usuário, 05/12/2026] (perguntado se é só "Neon" ou "Kiara Neon").
+Nome: **Neon** [usuário, 05/12/2026].
 
 **Descrição fixa:** cantora jovem de uns 17 anos, com cabeça e corpo de blocos
 e rosto 2D simples de desenho, no visual do Roblox; cabelo preto, liso e bem
@@ -39,7 +39,7 @@ cubra a barriga e pernas." Referência:
 `referencias/namorada-referencia-do-usuario.jpg` (dela saem só o jeito e as
 cores, nunca o desenho).
 
-Nome: a decidir com o usuário.
+Nome: **Viollet ou Noele** [usuário, 05/12/2026; falta escolher um].
 
 **Descrição fixa e os 3 prompts (4 vistas e 2 folhas de expressões):**
 `namorada-prompts.md`.

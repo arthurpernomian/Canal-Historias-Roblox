@@ -1,6 +1,6 @@
 # Próxima sessão: o estado exato do trabalho
 
-Atualizado em 05/12/2026, no fim da sessão de 05/12/2026 (branch da sessão: `claude/canal-historias-animadas-ouhv2g`; tudo também na principal, `claude/cloud-environment-setup-sj2adr`).
+Atualizado em 05/12/2026, no fim da sessão "Canal Kromo 04" (branch da sessão: `claude/canal-historias-animadas-ouhv2g`; tudo também na principal, `claude/cloud-environment-setup-sj2adr`, com o mesmo conteúdo).
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
@@ -10,6 +10,12 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 ## 0. Como começar
 
 - Ambiente da nuvem: **"Canal-Hist-rias-Stickerman"**.
+- **Repositório:** `arthurpernomian/Canal-Historias-Roblox`. A sessão de
+  05/12/2026 abriu, por engano, no `arthurpernomian/SPOPFDS` (atividades da
+  faculdade, sem nada do canal): não mexa nele [usuário]. Se o
+  Canal-Historias-Roblox não estiver na sessão, ligue com o `add_repo` e
+  clone com
+  `git clone --depth 50 -b claude/canal-historias-animadas-ouhv2g https://github.com/arthurpernomian/canal-historias-roblox`.
 - Branch principal: **`claude/cloud-environment-setup-sj2adr`**. Todo o
   trabalho está nela. Cada sessão também tem uma branch própria (a de
   04/12/2026 foi `claude/epic-bell-a21ofl`, com o mesmo conteúdo). Se a
@@ -27,6 +33,11 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 **[usuário]** = depende do usuário. **[eu]** = a sessão faz.
 
 1. **[eu] Primeira ação:**
+   - testar a postagem: conferir que `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e
+     `YT_TOKEN_KROMOVERSO` existem (sem imprimir os valores), trocar o
+     refresh token por um token de acesso e chamar
+     `GET https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true`
+     (só leitura); o título que voltar tem que ser "Kromoverso";
    - resumir ao usuário onde paramos, em até 8 linhas;
    - fazer as perguntas da parte 6 ("A confirmar");
    - registrar as respostas no `DECISOES.md` (no `CLAUDE.md` e aqui também,
@@ -70,11 +81,16 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      (o modelo de `cerebro/postagem.md`, parte 4, com o crédito das músicas
      que estão no `producao/video-01/video.json`), o comentário para fixar e
      a data e hora.
-   - **[usuário]** Gerar a thumbnail do vídeo 01 no ChatGPT (prompt em
-     `cerebro/thumbnail.md`, mais 2 variações). **[eu]** Conferir e pôr o
-     texto da edição: o "0" vermelho, o balão ou a etiqueta, em Montserrat
-     Black. Para isso, escrever `ferramentas/thumbnail.py`; é edição, não
-     imagem feita por código.
+   - **Thumbnails do vídeo 01:** a rodada 1 (6 imagens geradas pelo
+     usuário) está em `roteiros/01-zero-vira-zumbi/thumbnail/thumb-1` a
+     `thumb-6`. O padrão do canal sai do teste A/B [usuário]. Plano [proposta]
+     em `teste-ab.md` (o "Testar e comparar" aceita até 3 por vez); 3
+     prompts da rodada 2, com mais expressão e as técnicas do estilo base,
+     em `prompts-v2.md` [proposta]. **[usuário]** gerar a rodada 2, se
+     aprovar. **[eu]** escrever `ferramentas/thumbnail.py` (é edição, não
+     imagem feita por código): trocar o "F" da prova por um "0" vermelho em
+     Montserrat Black, pôr o texto ("ZUMBI" branco, o balão ou nada) e
+     exportar em JPG 1280x720 com menos de 2 MB.
 3. **Shorts S01 e S04: as imagens estão completas** (S01: 29; S04: 50 e o
    caderno 29b, com a Nina nova e a mãe nova dela) [usuário].
    - As antigas ficam em `imagens/antigas/` e **não se usam**. Todas as
@@ -88,18 +104,22 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      (`cerebro/modelo/alvos-short.json`).
    - **[usuário]** A voz dos Shorts: "Ainda não grave as vozes". Calcular o
      custo com `python3 -I ferramentas/narrar.py PASTA` e pedir o ok antes.
-4. **História 20:** o usuário quer mais falas na narração (estão em 39%; o
+4. **Personagens:** a namorada do Kromo (descrição e 3 prompts em
+   `cerebro/personagens/namorada-prompts.md` [proposta]; nome Viollet ou
+   Noele, a escolher) e a pop star Neon (`cerebro/personagens/LEIAME.md`).
+   **[usuário]** gerar as folhas no ChatGPT quando aprovar.
+5. **História 20:** o usuário quer mais falas na narração (estão em 39%; o
    padrão pede de 45% a 60%) [usuário, 05/12/2026]. **[eu]** Reescrever
    `roteiros/20-menina-espia/roteiro.md` com mais falas e mandar para aprovar.
    Respondidos em 05/12/2026: o prefeito e a Vó Dita da 21 não mudam; os 6
    efeitos do vídeo 01 aprovados; a pop star se chama "Neon".
-5. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`).
+6. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`).
    Quando chegar:
    - conferir e pôr os nomes no `FOLHAS` do `avatar_pecas.py`;
    - trocar as substitutas nas cenas;
    - montar de novo só os blocos 06, 10, 14 e 15;
    - juntar e gerar de novo a versão de postar (`--qps 60 --crf 18`).
-6. **Vídeo 01 para postar:** `producao/video-01/video-01-1080p60.mp4` (1,4
+7. **Vídeo 01 para postar:** `producao/video-01/video-01-1080p60.mp4` (1,4
    GB, fora do git).
    - **Refeito em 05/12/2026 com o grito novo** [usuário] e passou no padrão.
    - Junto com ele: as 4 partes (`video-01-1080p60-parte-N-de-4.mp4`, menos
@@ -109,7 +129,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      mandados ao usuário. As 4 partes novas não precisam ser mandadas
      [usuário]. O grito novo "ficou bom" [usuário].
    - **"Não posta ainda"** [usuário, 05/12/2026].
-7. **[usuário]** O resto de `DECISOES.md`, parte 9. O Short trailer fica
+8. **[usuário]** O resto de `DECISOES.md`, parte 9. O Short trailer fica
    para depois, com a identidade dos Shorts e imagens novas.
 
 **Toda história nova** passa por `cerebro/retencao.md` (longos) ou
@@ -144,9 +164,11 @@ nossos vídeos"].
   entraram em 05/12/2026 e esperam a opinião do usuário (parte 1, passos 4 e 5).
 - **Shorts:** as imagens do S01 e do S04 estão completas; falta o
   `montagem.json` de cada um. Os prompts do S02 e do S03 esperam a vez.
-- **Postagem:** o tutorial, as regras e o padrão de thumbnail estão escritos.
-  Faltam o `ferramentas/postar_youtube.py`, o `ferramentas/thumbnail.py` e as
-  chaves no ambiente (parte 1, passo 2).
+- **Postagem:** o tutorial foi seguido pelo usuário e as 3 variáveis estão
+  no ambiente (não testadas). Faltam o `ferramentas/postar_youtube.py` e o
+  `ferramentas/thumbnail.py` (nenhum dos dois começou).
+- **Thumbnails do vídeo 01:** rodada 1 guardada; rodada 2 e o teste A/B em
+  proposta (parte 1, passo 2).
 - **O guia de narração:** só a parte 1 (`producao/voz/guia-de-narracao.md`),
   para o caso de o usuário narrar os próximos vídeos.
 - **O avatar:** faltam a versão para thumbnail (pedido 5, em
@@ -156,7 +178,10 @@ nossos vídeos"].
 ### Não testado
 
 - Nenhum Short de história foi montado ainda (a montagem com imagens em pé está pronta e testada).
-- Nada foi postado no YouTube; a API ainda não foi testada (faltam as chaves).
+- Nada foi postado no YouTube; a API ainda não foi chamada (as variáveis só
+  valem numa sessão aberta depois de salvas).
+- Não confirmado: se o app do Google ficou "Em produção" (o usuário não
+  disse depois de preencher o Branding).
 - A textura dos materiais: fica para o próximo vídeo [usuário].
 
 ## 3. O que foi tentado e descartado, e por quê
@@ -192,6 +217,10 @@ nossos vídeos"].
 | Deixar o vídeo não listado 30 min antes de publicar | Não ajuda (FAQ do YouTube; Rene Ritchie, nov/2025). Usamos privado com agendamento |
 | `yt-dlp` e a página do vídeo para ver a hora de postagem | O YouTube pediu "Sign in to confirm you're not a bot". O feed público funciona: `https://www.youtube.com/feeds/videos.xml?channel_id=ID` (15 últimos envios, com a hora; o link tem `/shorts/` nos Shorts) |
 | Usar os primeiros 2:30 do longo como Short (o Custki faz) | O usuário decidiu que os Shorts têm imagens e identidade próprias |
+| Público "Interno" no Google Auth Platform | Só aceita contas da organização "arthur77atendimento-org"; a conta dos canais pode não estar nela. Escolhido "Externo" |
+| Marcar todos os escopos | Não ajuda e trava o projeto (escopos restritos pedem verificação e auditoria). Só os 3 do tutorial |
+| Link do canal do YouTube como página inicial do app | O domínio dos links precisa estar em "Domínios autorizados" e ser do usuário. Feito o site no GitHub Pages |
+| Pedir a prova "com um círculo vazio" sem mais nada | O ChatGPT pôs um "F" e contas na prova (rodada 1). Os prompts v2 pedem a folha lisa, sem letras nem números |
 
 ## 4. Ferramentas, conectores e serviços
 
@@ -208,6 +237,14 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   05/12/2026 trabalhou em `claude/canal-historias-animadas-apsy7q` e mandou
   tudo também para a principal (as duas estão iguais). Como salvar:
   `CLAUDE.md`, "Como salvar o trabalho".
+- Branch desta sessão: `claude/canal-historias-animadas-ouhv2g` (igual à
+  principal em 05/12/2026).
+- Site do app do Google: repositório público
+  `arthurpernomian/arthurpernomian.github.io`, criado pelo usuário em
+  05/12/2026, branch `main`, com `index.html` e `privacidade.html`. Publica
+  sozinho no push (GitHub Pages); a API de Pages é bloqueada pelo proxy.
+  Endereços: https://arthurpernomian.github.io/ e
+  https://arthurpernomian.github.io/privacidade.html (os dois abriam, 200).
 - Nos commits, use as linhas de autoria que o sistema da sessão pedir. Fora
   delas, nenhum nome de modelo em arquivos nem em mensagens de commit.
 
@@ -289,26 +326,33 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 
 - Canal: **Kromoverso**, https://youtube.com/@kromoverso. Não é "conteúdo
   para crianças" [usuário]. O usuário está criando outros canais também.
-- Google Cloud: o usuário criou a conta em 05/12/2026 e o projeto
-  "Postagem-Canais" (ID `postagem-canais-516815`, organização
-  "arthur77atendimento-org"). A tela de autorização e o cliente ainda estavam
-  sendo feitos. O Google Auth Platform se acha pela barra de pesquisa, ou em
-  `console.cloud.google.com/auth/overview?project=postagem-canais-516815`.
-  A API certa é a YouTube Data API v3 (não a Analytics).
-  Escopos: `youtube.upload`, `youtube.force-ssl` e `yt-analytics.readonly`.
-  Página inicial e política de privacidade (exigidas para publicar o app):
-  `https://arthurpernomian.github.io/` e `.../privacidade.html`, no
-  repositório público `arthurpernomian/arthurpernomian.github.io` (GitHub
-  Pages, branch `main`; a API de Pages é bloqueada pelo proxy, mas o site
-  publica sozinho no push). Seguir o tutorial
+- Google Cloud, **feito pelo usuário em 05/12/2026**, seguindo
   `docs/postagem/tutorial-google-cloud.md`:
-  - projeto `postagem-canais`;
-  - YouTube Data API v3;
-  - Google Auth Platform: External, publicado em "In production";
-  - escopos `youtube.upload` e `youtube.force-ssl`;
+  - projeto "Postagem-Canais", ID `postagem-canais-516815`, na organização
+    "arthur77atendimento-org" (veio com a conta);
+  - YouTube Data API v3 e YouTube Analytics API ligadas;
+  - Google Auth Platform (`console.cloud.google.com/auth/overview?project=postagem-canais-516815`):
+    nome "Postagem dos canais", público **Externo**; Branding com a página
+    inicial `https://arthurpernomian.github.io/`, a política
+    `https://arthurpernomian.github.io/privacidade.html`, os Termos vazios e o
+    domínio autorizado `arthurpernomian.github.io`; "Em produção": **a
+    confirmar**;
+  - escopos: `https://www.googleapis.com/auth/youtube.upload`,
+    `https://www.googleapis.com/auth/youtube.force-ssl` e
+    `https://www.googleapis.com/auth/yt-analytics.readonly`;
   - cliente "Web application" com a URI
     `https://developers.google.com/oauthplayground`;
-  - o refresh token de cada canal sai pelo OAuth Playground.
+  - o refresh token do Kromoverso saiu pelo OAuth Playground, com as
+    credenciais do próprio cliente ("Use your own OAuth credentials").
+  - Outros canais: todos na mesma conta Google [usuário]; o mesmo cliente;
+    repetir a Parte 5 escolhendo o canal (numa janela anônima se o Google
+    não perguntar) e salvar `YT_TOKEN_<NOME>`.
+  - O refresh token não vence com o tempo (app em produção); para se ficar
+    6 meses sem uso, se o acesso for tirado ou se o app voltar para
+    "Testando" (aí vence em 7 dias). O token de acesso dura 1 hora e é
+    pedido de novo pelo programa; não custa nada.
+  - O "Testar e comparar" das thumbnails só aparece no YouTube Studio; o
+    usuário manda a foto do resultado.
 - As chaves ficam **só** como variáveis do ambiente, colocadas pelo usuário:
   `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_<CANAL>` (Kromoverso:
   `YT_TOKEN_KROMOVERSO`). Nunca no chat nem no repositório.
@@ -452,32 +496,54 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 | Como postar: horários, título, descrição, campos da API, o que o usuário faz no Studio e os mitos | `cerebro/postagem.md` |
 | O padrão de thumbnail e o prompt da thumbnail do vídeo 01 | `cerebro/thumbnail.md` |
 | O tutorial do Google Cloud | `docs/postagem/tutorial-google-cloud.md` |
+| As páginas do app do Google (início e privacidade) | repositório `arthurpernomian/arthurpernomian.github.io`: `index.html` e `privacidade.html` |
+| As thumbnails da rodada 1 do vídeo 01 | `roteiros/01-zero-vira-zumbi/thumbnail/thumb-1` a `thumb-6` (PNG, 1672x941) |
+| Os 3 prompts da rodada 2 das thumbnails | `roteiros/01-zero-vira-zumbi/thumbnail/prompts-v2.md` |
+| O plano e os resultados do teste A/B | `roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md` |
+| A thumbnail de estilo base e a análise dela | `referencias/thumbnails/estilo-base-do-usuario.jpg` e `estilo-base-analise.md` |
+| A namorada do Kromo: descrição fixa e 3 prompts | `cerebro/personagens/namorada-prompts.md`; referência em `cerebro/personagens/referencias/namorada-referencia-do-usuario.jpg` |
+| A pop star Neon | `cerebro/personagens/LEIAME.md` |
+| O trecho do banheiro e dos balões do S04 (aprovado) | `roteiros/s04-preso-no-armario/roteiro.md` (1:25 a 1:30, 0:29 a 0:39, 2:15 a 2:26) |
 | A pesquisa de postagem, SEO e API, com as fontes | `referencias/postagem-pesquisa-2026-12-05.md` |
 | Os horários dos canais do nicho e as thumbnails estudadas | `referencias/dados/horarios-de-postagem-2026-12-05.txt` e `referencias/thumbnails/` |
 | As versões antigas das cenas 3, 7 e 13 e a imagem base do avatar (Pinterest) | `roteiros/01-zero-vira-zumbi/imagens/antigas/` e `producao/avatar/referencia/imagem-base-pinterest.jpg` |
 
 ## 6. A confirmar
 
-As 12 perguntas de 05/12/2026 foram respondidas (`DECISOES.md`, parte 8,
-"Respostas do A confirmar"). Ficaram:
+Respondido em 05/12/2026 (registrado no `DECISOES.md`): a pop star é **Neon**;
+o S04 está aprovado por inteiro (banheiro e balões também); a namorada vai se
+chamar **Viollet ou Noele**; o título do vídeo 01: "dê ideias de título".
+Ficaram:
 
-1. **Thumbnails do vídeo 01:** 6 da rodada 1 chegaram (o padrão sai do
-   teste A/B [usuário]). Esperam resposta: o plano do teste em rodadas de 3
-   (`roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md`), trocar o "F" por
-   "0" na edição e os 3 prompts da rodada 2 (`prompts-v2.md`).
-2. **O título do vídeo 01**, entre 4 opções [proposta]:
+1. **O título do vídeo 01.** O usuário pediu ideias. Opções [proposta], de 45
+   a 60 caracteres, sem "Roblox", 1 ou 2 palavras em maiúsculas:
    1. "Nesta cidade, quem tira ZERO vira ZUMBI. Eu tirei 🧟" (51)
    2. "Nesta cidade, quem tira ZERO vira ZUMBI... e 112 tiraram" (56)
    3. "Vendi um gabarito FALSO e a escola inteira virou ZUMBI" (54)
    4. "Tirei ZERO e virei ZUMBI. Só a CDF da sala pode me salvar" (57)
-3. **A pop star:** só "Neon" ou "Kiara Neon"?
-4. **S04:** a piada do banheiro (1:28) e os balões (0:33 e 2:17) ficam? O
-   texto e as imagens foram mandados pelo chat em 05/12/2026.
-5. **A namorada do Kromo** (`cerebro/personagens/namorada-prompts.md`): o
-   nome; se fica fixa entre as histórias; namoro de leve, sem beijo? E se
-   aprova a descrição (o cabelo loiro-mel, para não ficar igual à Malu).
+   5. "Minha escola virou ZUMBI e a culpa foi minha 😭" (46)
+   6. "Quem tira ZERO aqui vira ZUMBI e só come brócolis 🥦" (51)
+   7. "Virei ZUMBI por tirar zero e a minha crush tem que me salvar" (60)
+2. **A namorada:** Viollet ou Noele? Ela fica fixa entre as histórias (hoje
+   só o Kromo se repete)? O namoro é de leve, sem beijo, como a Duda? O
+   cabelo loiro-mel (para não ficar igual à Malu) está ok?
+3. **Thumbnails:** aprova o plano do teste
+   (`roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md`), trocar o "F" por
+   "0" e os 3 prompts da rodada 2 (`prompts-v2.md`)? E a regra nova das
+   thumbs: só nelas, o render mais cinematográfico e os olhos do Kromo
+   maiores (`cerebro/thumbnail.md`, "O estilo base e o teste")?
+4. **O app do Google** ficou "Em produção" (Google Auth Platform →
+   Público-alvo)? Em "Testando", o token vence em 7 dias.
+5. **O canal:** já verificou pelo celular e marcou "Não é para crianças" na
+   configuração do canal?
 
 ## 7. O que mudou no fim da sessão
+
+- 05/12/2026 (sessão "Canal Kromo 04"): respostas do "A confirmar"; o
+  Google Cloud feito pelo usuário (projeto, app, cliente, token, variáveis);
+  o site do app no GitHub Pages; o escopo de estatísticas; a namorada do
+  Kromo (prompts); as thumbnails da rodada 1, a análise do estilo base, os
+  prompts v2 e o plano do teste A/B. Partes 0, 1, 2, 3, 4, 6 e 7 atualizadas.
 
 - 05/12/2026 (sessão seguinte): respostas do "A confirmar" registradas;
   tutorial, postagem e thumbnail mandados; projeto do Google Cloud criado.

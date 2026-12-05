@@ -1,8 +1,10 @@
 # Projeto: canal de histórias animadas no estilo Roblox
 
-Atualizado em 05/12/2026 (fim da sessão).
+Atualizado em 05/12/2026 (fim da sessão "Canal Kromo 04").
 
 As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
+O projeto mora no repositório **`arthurpernomian/Canal-Historias-Roblox`**. Se a sessão abrir em
+outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não mexa nele.
 **Responda em português do Brasil, em linguagem simples.**
 
 ## Objetivo
@@ -14,8 +16,9 @@ As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no 
 - O narrador e protagonista de toda história é o avatar do canal, o **Kromo**.
 - Referências: @custki, @msa.official e @tenkaimanhwa (enredos que prendem,
   temas chamativos). Delas, só números e jeitos de fazer.
-- Fase atual: produção em série e começo das postagens. Vídeo 01 aprovado;
-  foco na postagem automática, nos Shorts e na história 20.
+- Fase atual: começo das postagens. Vídeo 01 aprovado e guardado; Google
+  Cloud pronto; foco no programa de postagem, nas thumbnails, nos Shorts e
+  na história 20.
 
 ## Regras e preferências do usuário
 
@@ -27,29 +30,25 @@ As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no 
   (`cerebro/modelo/`); tema novo ou regra nova no cérebro.
 - **Não copiar:** história, falas, personagens, arte, música e voz dos canais de
   referência nunca são reaproveitados.
-- **Imagens:** eu escrevo o prompt completo; o usuário gera no ChatGPT e manda.
-  Sempre o número de imagens que o padrão pede, sem economizar ("Sempre
-  mande a quantidade de imagens que forem necessárias para mantermos nosso
-  padrão criado", 05/12/2026). Nunca gerar imagens pela ElevenLabs; evitar
-  o OpenArt; imagens feitas por código foram descartadas (não propor de novo).
-- **Toda imagem que chega é conferida** (medir e olhar ao lado das oficiais e
-  das cenas que já existem); as erradas voltam com o pedido pronto (04/12/2026).
+- **Imagens:** eu escrevo o prompt completo; o usuário gera no ChatGPT e manda,
+  sempre no número que o padrão pede. Nunca pela ElevenLabs; evitar o OpenArt;
+  imagens por código foram descartadas. Toda imagem que chega é conferida; as
+  erradas voltam com o pedido pronto.
 - **Créditos da ElevenLabs** só para a narração (nada de separar áudio). O
   uso da conta é livre entre os projetos do usuário (05/12/2026).
 - **Nada se perde entre sessões:** decisão nova vai no mesmo dia para o
-  `DECISOES.md` (com a data e uma linha no "Registro") e, se mudar algo deste
-  arquivo, para cá também. Arquivos que o usuário manda pelo chat vão para o
-  repositório.
-- **Arquivos para o usuário ver:** mande pelo chat como arquivo (SendUserFile;
-  até 400 MB); ele não abre os caminhos do repositório.
+  `DECISOES.md` (data + linha no "Registro") e, se mudar algo, para cá.
+  Arquivos que o usuário manda pelo chat vão para o repositório.
+- **Arquivos para o usuário ver:** pelo chat, como arquivo (SendUserFile, até
+  400 MB, copiado antes para o scratchpad); ele não abre os caminhos do repo.
+- **Chaves e tokens:** nunca no chat nem no repositório; o usuário põe no ambiente.
 - Marque cada coisa: [usuário] o usuário decidiu; [minha escolha]; [proposta] espera
   resposta; [medido] ou [observado].
 
 ## Decisões (o porquê em uma linha; detalhes e datas no `DECISOES.md`)
 
 **Histórias**
-- Começar pelas histórias soltas (só o Kromo se repete); séries depois.
-  Escolha do usuário.
+- Histórias soltas (só o Kromo se repete); séries depois. Escolha do usuário.
 - Ideias preferidas: 01, 20, 21, 22, 18, 23 (`ideias/banco-de-ideias.md`).
   Base da 20 aprovada (vilão aluno, "ATRÁS" no título) (04/12/2026).
 - **Vídeo 01 aprovado** ("está ótimo", 05/12/2026). Falta só o lote 5 de
@@ -58,13 +57,18 @@ As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no 
   minha crush" (S04, a ideia 31 virou Short); depois, **a história 20, da
   espiã** ("A história da espiã", 05/12/2026); a 21 fica reservada.
 - Shorts de 2 a 3 min (S01 a S04 aprovados): cenas próprias, em pé; o Kromo
-  usa as imagens oficiais ("Use as imagens que já temos"); alvos aprovados em
-  `cerebro/modelo/alvos-short.json`.
-- Toda ideia nova passa pelo cérebro do canal (skill `cerebro-do-canal`): ficha
-  de estilo e base para aprovar; qualquer tema, no mesmo estilo. Pedido do usuário.
-- Vídeo 01, "Nesta CIDADE, quem tira ZERO vira ZUMBI": a Duda é a crush do
-  Kromo, de leve, sem beijo. O grito da aluna no começo é de menina (Mixkit
-  2205, +4 semitons), porque o antigo "parecia o grito de um rato".
+  usa as imagens oficiais; alvos em `cerebro/modelo/alvos-short.json`.
+- Toda ideia nova passa pela skill `cerebro-do-canal` (qualquer tema, mesmo estilo).
+- Vídeo 01: a Duda é a crush do Kromo, de leve, sem beijo. O grito da aluna
+  no começo é de menina (Mixkit 2205, +4 semitons; "ficou bom"), porque o
+  antigo "parecia o grito de um rato". Os 6 efeitos novos foram aprovados.
+- S04 aprovado por inteiro (a Nina como crush, as mães que não descobrem, a
+  piada do banheiro e os balões). História 20: mais falas na narração (39%
+  → 45 a 60%). História 21: o prefeito e a Vó Dita não mudam.
+- Personagens guardados (`cerebro/personagens/`): a pop star **Neon**; a
+  **namorada do Kromo** para vídeos futuros, a partir do avatar do usuário,
+  com roupa que cobre a barriga e as pernas (nome: Viollet ou Noele, a
+  escolher).
 
 **Postagem no YouTube (05/12/2026)**
 - Não é "conteúdo para crianças", igual ao Custki ("Use a mesma
@@ -73,10 +77,13 @@ As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no 
   vídeos"): privado com agendamento (o "não listado 30 min" não ajuda), o
   título, a descrição, as hashtags e os campos da API. Horários aprovados
   (longos ter e qui 17h, dom 10h; Shorts seg, qua e sex 18h; nas férias, os
-  longos às 14h) e nada de "Roblox" no título (05/12/2026). A thumbnail
-  (`cerebro/thumbnail.md`) ainda é [proposta].
-- **O vídeo 01 ainda não é postado** ("Não posta ainda", 05/12/2026). O título
-  dele vai mudar: 4 opções de 45 a 60 caracteres esperam a escolha.
+  longos às 14h) e nada de "Roblox" no título (05/12/2026).
+- **Thumbnail: o padrão sai do teste A/B**, não da opinião ("as informações
+  são mais importantes que minha opinião"). Mais expressão nas reações; a
+  thumbnail de estilo base do usuário é a referência provisória
+  (`cerebro/thumbnail.md`, "O estilo base e o teste").
+- **O vídeo 01 ainda não é postado** ("Não posta ainda"). O título vai mudar
+  (o usuário pediu ideias; opções em `docs/PROXIMA_SESSAO.md`, parte 6).
 - Um projeto do Google Cloud serve para todos os canais, com uma autorização
   por canal (`docs/postagem/tutorial-google-cloud.md`). Todos os canais ficam
   na mesma conta Google. Projeto criado: `postagem-canais-516815`. As chaves ficam só
@@ -94,27 +101,17 @@ As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no 
 **Visual**
 - O Kromo: uns 11 anos, moletom verde com capuz de cabeça de zumbi, curativo em
   X, jogger cinza-escura, tênis brancos de sola verde-limão. Oficiais em `producao/avatar/oficial/`.
-- Todo prompt de imagem tem a linha do tema no começo e o bloco de estilo
-  inteiro no fim (`cerebro/prompt.md`); nenhuma imagem leva texto (o texto
-  entra na edição). Para o estilo não variar de um tema para outro.
-- Pele das pessoas: tons reais, do bege-rosado ao marrom-escuro; verde só nos
-  zumbis; nunca o amarelo do Roblox clássico. Porque a cena 13 veio amarela.
-- Cenário vazio + personagem recortado das folhas: um cenário serve para muitos cortes.
+- Prompt = linha do tema + o que mostra + bloco de estilo inteiro
+  (`cerebro/prompt.md`); nenhuma imagem leva texto (entra na edição).
+- Pele: tons reais; verde só nos zumbis; nunca o amarelo do Roblox clássico.
+- Cenário vazio + personagem recortado: um cenário serve para muitos cortes.
 
 **Montagem: o vídeo modelo** (`producao/testes/2026-12-03-primeiro-minuto/`)
-- O usuário aprovou o primeiro minuto do vídeo 01 como modelo e pediu para preservar
-  o estilo. A receita mora em `cerebro/modelo/montagem-base.json`; todo
-  `montagem.json` começa com `"base"` e não repete os números dela.
-- Todo vídeo passa em `ferramentas/conferir_padrao.py` (alvos em
-  `cerebro/modelo/alvos.json`) antes de ir para o usuário.
-- Câmera: zoom base 1,06; aproxima 2% e anda 0,6% da tela por segundo; soco de
-  2,5% em todo corte; profundidade 1,5. Medido no Custki; o soco em todo corte
-  o usuário aprovou ("Dá ritmo").
-- De 25 a 34 cortes por minuto; linha com mais de 4 s numa imagem só vira dois
-  cortes. O usuário escolheu a versão com mais cortes.
-- Legenda como a do Custki: minúsculas, Montserrat Black, 7,6% da altura,
-  contorno preto, palavras-chave em vermelho, a 90% da altura. Pedido do usuário.
-- Meta: personagem se mexendo em 15% dos planos (o Custki tem de 17% a 18%).
+- Receita em `cerebro/modelo/montagem-base.json` (todo `montagem.json` começa
+  com `"base"`); todo vídeo passa em `ferramentas/conferir_padrao.py`.
+- Câmera medida no Custki, soco de 2,5% em todo corte ("Dá ritmo"); de 25 a 34
+  cortes por minuto (o usuário escolheu mais cortes); legenda como a do Custki
+  (minúsculas, Montserrat Black, palavras-chave em vermelho). Números na receita.
 
 **Voz e som**
 - Narrador: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento
@@ -122,19 +119,14 @@ As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no 
   compressor, uns 167 palavras por minuto. Escolhas do usuário ("Voz 3", "Opção E").
 - Shorts: "Ainda não grave as vozes" (pedir o ok e o custo antes). Próximos
   longos: voz em aberto (o usuário também quer narrar).
-- Música o tempo todo, uns 15 dB abaixo da voz, com paradas antes de piadas e
-  revelações; provisória (Kevin MacLeod, CC BY 4.0). Efeitos sonoros do
-  Mixkit, aprovados como a fonte ("Sim.", 05/12/2026), por catálogo
-  (`producao/efeitos.json`).
+- Música uns 15 dB abaixo da voz, com paradas antes de piadas; provisória
+  (Kevin MacLeod, CC BY 4.0). Efeitos do Mixkit (`producao/efeitos.json`).
 
 **Método**
-- O método de animação do tutorial da LABS é o padrão (skill
-  `recriar-animacao`; `referencias/tutorial-animacao-labs.md`): medir as
-  referências quadro a quadro, guardar na biblioteca, montar a partir dela e
-  testar; nunca mandar a IA "fazer igual". Pedido do usuário.
-- Método B → C para estudar um vídeo pronto (B), reconstruir a base (C, 11
-  itens) e testar com um trecho (B'): `docs/metodo-b-para-c.md`; modelo de C
-  em `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`. Pedido do usuário.
+- Método de animação da LABS (skill `recriar-animacao`): medir as referências
+  quadro a quadro e montar a partir delas; nunca "faça igual". Pedido do usuário.
+- Método B → C (`docs/metodo-b-para-c.md`; modelo em
+  `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`). Pedido do usuário.
 - Roblox Studio (animar em 3D): em aberto, para o futuro. Pedido do usuário.
 
 ## Arquivos importantes
@@ -184,27 +176,24 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 ## Ambiente e serviços
 
-- Ambiente da nuvem: "Canal-Hist-rias-Stickerman" (rede sem restrição; instala
-  o Python e as bibliotecas).
-- ElevenLabs (narração) e OpenAI: as chaves entram sozinhas nas requisições,
-  pelo proxy. Se um script pedir a variável da chave, use `proxy-injected`.
-  Nunca salve chaves no repositório.
-- YouTube: daqui não se baixam vídeos (o `yt-dlp` pede login muitas vezes);
-  horários pelo feed `youtube.com/feeds/videos.xml?channel_id=ID`. Postagem:
-  variáveis `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_TOKEN_<CANAL>` (o usuário põe).
+- Ambiente: "Canal-Hist-rias-Stickerman" (rede sem restrição). ElevenLabs e
+  OpenAI: as chaves entram pelo proxy (se um script pedir, use `proxy-injected`).
+- YouTube: daqui não se baixam vídeos; horários pelo feed
+  `youtube.com/feeds/videos.xml?channel_id=ID`. Postagem: variáveis
+  `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_KROMOVERSO`, já salvas pelo
+  usuário no ambiente (nunca imprimir os valores). Site do app do Google:
+  https://arthurpernomian.github.io/ (repositório `arthurpernomian/arthurpernomian.github.io`).
 - IDs, links, nomes exatos e parâmetros: `docs/PROXIMA_SESSAO.md`, parte 4.
 
 ## Onde paramos
 
-- Vídeo 01 pronto (`producao/video-01/video-01-1080p60.mp4`, fora do git),
-  com o grito novo aprovado; **não postar ainda** [usuário]. O canal
-  Kromoverso existe; o usuário está seguindo o tutorial do Google Cloud (já
-  mandado); projeto `postagem-canais-516815` criado.
-- Imagens dos Shorts S01 e S04 completas e conferidas.
-- O "A confirmar" foi respondido em 05/12/2026 (`DECISOES.md`, parte 8, fim).
-  Faltam: o padrão de thumbnail, o título do vídeo 01 (4 opções), "Neon" ou
-  "Kiara Neon", e o banheiro e os balões do S04.
-- Próximo passo, depois do ok do usuário: `postar_youtube.py`,
-  `thumbnail.py`, o `montagem.json` dos 2 Shorts e mais falas na narração
-  da história 20.
+- Vídeo 01 pronto (`producao/video-01/video-01-1080p60.mp4`, fora do git);
+  **não postar ainda** [usuário]. Google Cloud feito pelo usuário; as 3
+  variáveis estão no ambiente, ainda não testadas.
+- Thumbnails do vídeo 01: 6 da rodada 1 guardadas; prompts da rodada 2 e
+  plano do teste A/B prontos, esperando o ok.
+- Imagens dos Shorts S01 e S04 completas e conferidas; falta montar.
+- Próximo passo: testar o token (`channels.list?mine=true`), resolver o "A
+  confirmar" e, com o ok, `postar_youtube.py`, `thumbnail.py`, os 2 Shorts
+  e a narração da história 20 com mais falas.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.
