@@ -66,7 +66,12 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      antes de montar qualquer Short.
    - **[usuário]** A voz dos Shorts: "Ainda não grave as vozes". Antes de
      gravar, calcular o custo com `narrar.py PASTA` e pedir o ok.
-5. **[eu] A narração da história 20** (`roteiros/20-menina-espia/historia.md`,
+5. **[usuário] Aprovar a base da história 31**, "Fiquei PRESO no ARMÁRIO
+   da escola com a minha CRUSH por 24 HORAS 🔒" (ideia do usuário,
+   05/12/2026): `roteiros/31-preso-no-armario/historia.md`, com 5 perguntas
+   no fim ("Para o usuário decidir"). Depois da aprovação, a narração
+   (`roteiro.md`), pela skill `cerebro-do-canal`.
+5b. **[eu] A narração da história 20** (`roteiros/20-menina-espia/historia.md`,
    base aprovada): escrever o `roteiro.md` e mandar para aprovar, pela skill
    `cerebro-do-canal`.
 6. **[usuário] Qual história vem antes da 21** (a 21 está reservada).

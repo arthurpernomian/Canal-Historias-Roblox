@@ -65,6 +65,7 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 | 28 | O PIOR aluno da ESCOLA DE SUPER-HERÓIS | não escolhida |
 | 29 | O ÚNICO sem CELULAR | não escolhida |
 | 30 | A BATERIA da minha crush em 1% | não escolhida |
+| 31 | PRESO no ARMÁRIO com a minha CRUSH por 24 HORAS (sua ideia, 05/12/2026) | ideia do usuário; base da história proposta em 05/12/2026 (`roteiros/31-preso-no-armario/historia.md`), esperando aprovação |
 
 ## Regra do mundo
 
@@ -262,6 +263,20 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 - **Premissa:** alguém do passado dele chegou à cidade.
 - **Pergunta:** por que um ninja virou zelador?
 - **Short:** "NÃO IRRITE O ZELADOR 🥷"
+
+### 31. Fiquei PRESO no ARMÁRIO da escola com a minha CRUSH por 24 HORAS 🔒 (sua ideia)
+
+- **Premissa** [usuário]: o Kromo e a crush, que são vizinhos, se escondem
+  no armário depois de uma trolagem; os professores trancam a escola e os
+  armários, e os dois ficam lá o fim de semana todo. Saem do armário, brincam
+  na escola, se aproximam e, na segunda, dormem em todas as aulas e voltam
+  juntos para casa como se nada tivesse acontecido.
+- **Pergunta:** eles saem sem ninguém descobrir? E ela vai descobrir que ele
+  gosta dela?
+- **Short:** "NÃO TROLE OS PROFESSORES NA SEXTA 😭" [proposta]
+- **Parecido com:** o Short do Custki "Fiquei trancado na escola com a menina
+  mais bonita da turma" e títulos da MSA de "preso com a crush"; as
+  diferenças estão na base da história.
 
 ## Objeto ou lugar misterioso
 

@@ -241,6 +241,11 @@ usuário]:
   🕶️": `roteiros/21-guarda-costas/historia.md` (03/12/2026).
 - **20.** "A menina que senta ATRÁS de mim é uma ESPIÃ 🕵️‍♀️":
   `roteiros/20-menina-espia/historia.md` (04/12/2026).
+- **31.** "Fiquei PRESO no ARMÁRIO da escola com a minha CRUSH por 24 HORAS
+  🔒": ideia do usuário em 05/12/2026 ("Quero montar a história: preso no
+  armario com a minha crush por 24 horas"), com o resumo dele [usuário]; base
+  proposta em `roteiros/31-preso-no-armario/historia.md` (05/12/2026), com 5
+  perguntas no fim.
 
 A narração de cada uma só começa depois que o usuário aprovar a base.
 
@@ -942,3 +947,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   (27,4 cortes por minuto; personagem se mexendo em 40% dos planos) e foi
   mandado ao usuário em 720p [medido]. Os blocos 16 e 17 ficaram em 23
   cortes por minuto, abaixo de 25 [medido].
+- 05/12/2026: ideia nova do usuário, "preso no armário com a minha crush por
+  24 horas" (vizinhos, trolagem, fim de semana trancados na escola, segunda
+  dormindo nas aulas) [usuário]; virou a ideia 31 e a base
+  `roteiros/31-preso-no-armario/historia.md` [proposta, esperando aprovação].
