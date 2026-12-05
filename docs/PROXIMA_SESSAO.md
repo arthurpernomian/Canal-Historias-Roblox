@@ -1,6 +1,6 @@
 # Próxima sessão: o estado exato do trabalho
 
-Atualizado em 05/12/2026, no fim da sessão de 05/12/2026 (branch da sessão: `claude/canal-historias-animadas-apsy7q`; tudo também na principal).
+Atualizado em 05/12/2026, no fim da sessão de 05/12/2026 (branch da sessão: `claude/canal-historias-animadas-ouhv2g`; tudo também na principal, `claude/cloud-environment-setup-sj2adr`).
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
@@ -16,7 +16,7 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
   sessão começar em outra:
   `git fetch origin claude/cloud-environment-setup-sj2adr && git checkout claude/cloud-environment-setup-sj2adr`.
   Como salvar: `CLAUDE.md`, "Como salvar o trabalho".
-- Confira as ferramentas: `python3 -I -m pytest -q ferramentas/` (**139
+- Confira as ferramentas: `python3 -I -m pytest -q ferramentas/` (**145
   testes passavam em 05/12/2026**). Se faltar alguma biblioteca, o script do
   ambiente não rodou (parte 4).
 - Responda em português do Brasil, em linguagem simples. O usuário gosta de
@@ -26,39 +26,79 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 **[usuário]** = depende do usuário. **[eu]** = a sessão faz.
 
-1. **[eu] Primeira ação:** resumir ao usuário onde paramos (até 8 linhas),
-   fazer as perguntas da parte 6 ("A confirmar"), registrar as respostas no
-   `DECISOES.md` (e no `CLAUDE.md` e aqui, se mudar algo) e esperar o ok do
-   usuário antes de continuar. Arquivos que ele precisa ler ou ouvir vão
-   pelo chat, como arquivo (ele não abre os caminhos do repositório).
-2. **Feito (05/12/2026):** as respostas da parte 6 vieram e estão no
-   `DECISOES.md` ("Respostas de 05/12/2026 (terceira rodada)"): identidade
-   dos Shorts e S04 aprovados; Mixkit aprovado; o Kromo dos Shorts usa as
-   imagens oficiais e só as cenas são novas, em pé; a rede fica sem restrição.
-3. **Shorts S01 e S04: as imagens estão chegando.** A montagem já aceita
-   imagens em pé (`"imagens_em_pe": true` na `montagem-short.json`) e os
-   prompts das cenas do S04 estão prontos (`roteiros/s04-preso-no-armario/imagens.md`).
-   - **As imagens dos dois Shorts estão completas** (05/12/2026): S01, 29;
-     S04, 50 e o caderno 29b, com a Nina nova e a mãe nova dela [usuário].
-     As antigas ficam em `imagens/antigas/` e **não se usam**. Todas as
-     folhas estão no `FOLHAS` do `avatar_pecas.py`.
-   - **[eu]** escrever o `montagem.json` de cada Short (base `montagem-short.json`,
-     Kromo pelas peças oficiais) e passar no `conferir_padrao.py` com os
-     alvos de Short.
-   - **[usuário]** a voz dos Shorts: "Ainda não grave as vozes". Calcular o
-     custo com `narrar.py PASTA` e pedir o ok antes.
-4. **[usuário] Respostas que faltam:** a narração da história 20 (proposta
-   em `roteiros/20-menina-espia/roteiro.md`); se o prefeito e a Vó Dita da história 21 mudam por causa da Malu; o que
-   ele achou dos 6 efeitos novos do vídeo 01 (se algum sair, montar de novo
-   os blocos 02, 04, 06, 10, 13, 16, 18 e 20); o nome da pop star.
+1. **[eu] Primeira ação:**
+   - resumir ao usuário onde paramos, em até 8 linhas;
+   - fazer as perguntas da parte 6 ("A confirmar");
+   - registrar as respostas no `DECISOES.md` (no `CLAUDE.md` e aqui também,
+     se mudar algo);
+   - esperar o ok do usuário antes de continuar.
+
+   Arquivos que ele precisa ver ou ouvir vão pelo chat, como arquivo (ele não
+   abre os caminhos do repositório).
+2. **Postagem automática no YouTube** (canal **Kromoverso**,
+   https://youtube.com/@kromoverso, criado pelo usuário em 05/12/2026).
+   - **[eu]** Mandar ao usuário, como arquivo, o
+     `docs/postagem/tutorial-google-cloud.md`, o `cerebro/postagem.md` e o
+     `cerebro/thumbnail.md`: ainda **não foram mandados**.
+   - **[usuário]** Seguir o tutorial e pôr no ambiente as variáveis `YT_CLIENT_ID`, `YT_CLIENT_SECRET`
+     e `YT_TOKEN_KROMOVERSO`. Elas só valem numa sessão aberta depois.
+   - **[usuário]** Verificar o canal pelo celular (YouTube Studio →
+     Configurações → Canal → Qualificação para recursos) e marcar "Não é
+     para crianças" na configuração do canal.
+   - **[eu]** Escrever `ferramentas/postar_youtube.py`, seguindo
+     `cerebro/postagem.md`:
+     - autorização: troca o refresh token por um token de acesso em
+       `oauth2.googleapis.com/token`;
+     - `videos.insert` resumível como privado com `publishAt`;
+     - `thumbnails.set`, `captions.insert` (o .srt sai das palavras da
+       narração) e `playlistItems.insert`;
+     - antes de tudo, `channels.list?mine=true` para conferir o canal.
+
+     Testes sem rede (montar o pedido, a descrição e o .srt). O primeiro
+     envio de verdade só com o ok do usuário.
+   - **[eu]** Preparar o pacote do vídeo 01 para aprovar: título, descrição
+     (o modelo de `cerebro/postagem.md`, parte 4, com o crédito das músicas
+     que estão no `producao/video-01/video.json`), o comentário para fixar e
+     a data e hora.
+   - **[usuário]** Gerar a thumbnail do vídeo 01 no ChatGPT (prompt em
+     `cerebro/thumbnail.md`, mais 2 variações). **[eu]** Conferir e pôr o
+     texto da edição: o "0" vermelho, o balão ou a etiqueta, em Montserrat
+     Black. Para isso, escrever `ferramentas/thumbnail.py`; é edição, não
+     imagem feita por código.
+3. **Shorts S01 e S04: as imagens estão completas** (S01: 29; S04: 50 e o
+   caderno 29b, com a Nina nova e a mãe nova dela) [usuário].
+   - As antigas ficam em `imagens/antigas/` e **não se usam**. Todas as
+     folhas estão no `FOLHAS` do `avatar_pecas.py` (testado: recortam certo).
+   - **[eu]** Escrever o `montagem.json` de cada Short:
+     - base `cerebro/modelo/montagem-short.json`, `"imagens_em_pe": true`;
+     - o Kromo pelas peças oficiais de `producao/avatar/oficial/`;
+     - a tabela de montagem no fim de cada `imagens.md`.
+
+     Depois passar no `conferir_padrao.py` com os alvos de Short
+     (`cerebro/modelo/alvos-short.json`).
+   - **[usuário]** A voz dos Shorts: "Ainda não grave as vozes". Calcular o
+     custo com `python3 -I ferramentas/narrar.py PASTA` e pedir o ok antes.
+4. **[usuário] Respostas que faltam de antes:**
+   - a narração da história 20 (proposta em `roteiros/20-menina-espia/roteiro.md`);
+   - se o prefeito e a Vó Dita da história 21 mudam por causa da Malu;
+   - o que ele achou dos 6 efeitos novos do vídeo 01 (se algum sair, montar
+     de novo os blocos 02, 04, 06, 10, 13, 16, 18 e 20);
+   - o nome da pop star.
 5. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`).
-   Quando chegar: conferir, pôr os nomes no `FOLHAS` do `avatar_pecas.py`,
-   trocar as substitutas nas cenas, montar de novo só os blocos 06, 10, 14 e
-   15, juntar e gerar de novo a versão de postar (`--qps 60 --crf 18`).
-6. **Vídeo 01 para postar (feito em 05/12/2026):** `producao/video-01/video-01-1080p60.mp4`
-   (1,4 GB, fora do git) passou no padrão; foi mandado ao usuário em 4
-   partes de menos de 400 MB (o limite do chat), e uma versão compactada
-   inteira (`video-01-1080p60-postar.mp4`, 1800 kbps) para caber no chat.
+   Quando chegar:
+   - conferir e pôr os nomes no `FOLHAS` do `avatar_pecas.py`;
+   - trocar as substitutas nas cenas;
+   - montar de novo só os blocos 06, 10, 14 e 15;
+   - juntar e gerar de novo a versão de postar (`--qps 60 --crf 18`).
+6. **Vídeo 01 para postar:** `producao/video-01/video-01-1080p60.mp4` (1,4
+   GB, fora do git).
+   - **Refeito em 05/12/2026 com o grito novo** [usuário] e passou no padrão.
+   - Junto com ele: as 4 partes (`video-01-1080p60-parte-N-de-4.mp4`, menos
+     de 400 MB cada) e a versão compactada (`video-01-1080p60-postar.mp4`,
+     374 MB).
+   - A compactada nova e um trecho de 8 s (`inicio-grito-novo.mp4`) já foram
+     mandados ao usuário. **As 4 partes novas não foram mandadas**: as que
+     ele tem ainda têm o grito antigo.
 7. **[usuário]** O resto de `DECISOES.md`, parte 9. O Short trailer fica
    para depois, com a identidade dos Shorts e imagens novas.
 
@@ -90,10 +130,13 @@ nossos vídeos"].
 
 ### Pela metade
 
-- **Vídeo 01:** o lote 5 (3 peças com substitutas) e 6 efeitos sonoros
-  mudos (parte 1, passos 3 e 4).
-- **Shorts:** prompts do S02, S03 e S04; a montagem com imagens em pé
-  (parte 1, passo 5).
+- **Vídeo 01:** o lote 5 (3 peças com substitutas). Os 6 efeitos que faltavam
+  entraram em 05/12/2026 e esperam a opinião do usuário (parte 1, passos 4 e 5).
+- **Shorts:** as imagens do S01 e do S04 estão completas; falta o
+  `montagem.json` de cada um. Os prompts do S02 e do S03 esperam a vez.
+- **Postagem:** o tutorial, as regras e o padrão de thumbnail estão escritos.
+  Faltam o `ferramentas/postar_youtube.py`, o `ferramentas/thumbnail.py` e as
+  chaves no ambiente (parte 1, passo 2).
 - **O guia de narração:** só a parte 1 (`producao/voz/guia-de-narracao.md`),
   para o caso de o usuário narrar os próximos vídeos.
 - **O avatar:** faltam a versão para thumbnail (pedido 5, em
@@ -102,7 +145,8 @@ nossos vídeos"].
 
 ### Não testado
 
-- Nenhum Short de história foi montado (falta a montagem com imagens em pé).
+- Nenhum Short de história foi montado ainda (a montagem com imagens em pé está pronta e testada).
+- Nada foi postado no YouTube; a API ainda não foi testada (faltam as chaves).
 - A textura dos materiais: fica para o próximo vídeo [usuário].
 
 ## 3. O que foi tentado e descartado, e por quê
@@ -133,6 +177,10 @@ nossos vídeos"].
 | faster-whisper com o caminho do arquivo | Erro `av.open() got an unexpected keyword argument 'metadata_errors'`. Passe um array numpy float32 (16 kHz, mono) tirado com o ffmpeg |
 | Montar os 20 blocos do vídeo 01 num comando só em segundo plano | Leva mais de 2 h (2 blocos por vez, uns 6 min por bloco) e o limite de um comando em segundo plano é 2 h: os 2 últimos foram cortados e montados de novo à parte. Divida em 2 lotes |
 | Baixar as músicas sem a pasta `producao/video-01/musicas/` | O curl falhou (código 23) e os 20 blocos caíram. Crie a pasta antes |
+| O grito "Cartoon panic squeak" (Mixkit 1010) no começo do vídeo 01 | "Está parecendo o grito de um rato" (uns 1.650 Hz). No lugar: Mixkit 2205 subido 4 semitons (uns 600 Hz) |
+| A mãe antiga da Nina (pele marrom-média, coque crespo com lenço roxo) e a Nina antiga (cabelo crespo) | "Não use as imagens referentes a caracterização antiga da nina"; "A mãe da Nina também muda". Ficaram em `roteiros/s04-preso-no-armario/imagens/antigas/` |
+| Deixar o vídeo não listado 30 min antes de publicar | Não ajuda (FAQ do YouTube; Rene Ritchie, nov/2025). Usamos privado com agendamento |
+| `yt-dlp` e a página do vídeo para ver a hora de postagem | O YouTube pediu "Sign in to confirm you're not a bot". O feed público funciona: `https://www.youtube.com/feeds/videos.xml?channel_id=ID` (15 últimos envios, com a hora; o link tem `/shorts/` nos Shorts) |
 | Usar os primeiros 2:30 do longo como Short (o Custki faz) | O usuário decidiu que os Shorts têm imagens e identidade próprias |
 
 ## 4. Ferramentas, conectores e serviços
@@ -225,6 +273,36 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   Depois das 22:00 de 03/12, saíram mais 387 créditos que não aparecem no
   histórico (de 84.599 para 84.986) [observado em 04/12/2026].
 
+### YouTube e Google Cloud (a postagem)
+
+- Canal: **Kromoverso**, https://youtube.com/@kromoverso. Não é "conteúdo
+  para crianças" [usuário]. O usuário está criando outros canais também.
+- Google Cloud: o usuário criou a conta em 05/12/2026. O projeto, a tela de
+  autorização e o cliente ainda não foram feitos. Seguir o tutorial
+  `docs/postagem/tutorial-google-cloud.md`:
+  - projeto `postagem-canais`;
+  - YouTube Data API v3;
+  - Google Auth Platform: External, publicado em "In production";
+  - escopos `youtube.upload` e `youtube.force-ssl`;
+  - cliente "Web application" com a URI
+    `https://developers.google.com/oauthplayground`;
+  - o refresh token de cada canal sai pelo OAuth Playground.
+- As chaves ficam **só** como variáveis do ambiente, colocadas pelo usuário:
+  `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_<CANAL>` (Kromoverso:
+  `YT_TOKEN_KROMOVERSO`). Nunca no chat nem no repositório.
+- Cota (projeto inteiro, todos os canais): 100 `videos.insert` por dia, mais
+  10.000 unidades (`thumbnails.set` 50, `videos.update` 50, `captions.insert`
+  400, `playlistItems.insert` 50).
+- Desde 02/11/2026 o vídeo não fica mais travado em privado sem auditoria.
+- Os feeds dos canais do nicho (IDs): Custki `UCieWWOnmFlS6HGIz9vz0fOg`,
+  kaioblocks `UC0EDPXZueaK36vfpiONBnQg`, FrabyBR `UCqosK7iGbQKrJok9dw0pylg`,
+  KAIN BLOX `UCkM2dDAB48qI9YmPslYDYNQ`, Breu Quadrado
+  `UCWQyKgepYCd9n0h21jgAF5A`, kary roblox `UC7ATLmk3V3lmmMKAypBTgfQ`,
+  Contos do KAIO `UCLT9dOl9o9bhrxnLjHyZ3BQ`, Luna Roblox
+  `UC6T8gdtaHru0R3G8lltYl-g`, Anyblox `UCGlsvd7K_hTbvxG8mh-J0aw`,
+  Queijástico `UCQ8-9RY_4eh49n4uguE8AnA`, Kaizen Roblox
+  `UCoF6mkdsvWcERA3CHxW6sMA`.
+
 ### Páginas publicadas (Artifacts)
 
 - Biblioteca visual: https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp
@@ -273,11 +351,10 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   `montar_teste.py` baixa sozinho; não fica no repositório.
 - Efeitos sonoros provisórios: Mixkit (licença gratuita do Mixkit, "Sound
   Effects Free License"). O catálogo `producao/efeitos.json` tem 45 efeitos
-  (`id`, `titulo`, `url`, `ate_s`, `nivel_db`); o `montar_teste.py` baixa o
+  (`id`, `titulo`, `url`, `ate_s`, `nivel_db` e, opcional, `semitons`, que sobe o tom; o "grito" é o 2205 com +4); o `montar_teste.py` baixa o
   preview `https://assets.mixkit.co/active_storage/sfx/{id}/{id}-preview.mp3`
   para `producao/efeitos/cache/` (fora do git). A amostra para o usuário
-  ouvir: `producao/efeitos/amostra/` (o "grito" não estava baixado e ficou
-  fora dela).
+  ouvir: `producao/efeitos/amostra/` (sem o grito novo).
 - Transcrição dos vídeos de referência: faster-whisper, modelo "small", no
   computador da nuvem (não gasta créditos).
 - Fonte da legenda: Montserrat Black (licença OFL), em `ferramentas/fontes/`.
@@ -323,6 +400,7 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 | A receita de movimento e as medidas das referências | `cerebro/biblioteca/movimento.md` |
 | O estilo, os personagens e as expressões | `cerebro/biblioteca/estilo.md` |
 | As instruções e os pedidos do ChatGPT | `cerebro/chatgpt/instrucoes.txt` e `cerebro/chatgpt/pedidos.md` |
+| As 50 referências visuais para fixar no ChatGPT | `cerebro/chatgpt/referencias-visuais-do-canal.pdf` (gerado de `referencias-visuais.json` por `ferramentas/referencias_visuais.py`) |
 | Os prompts do avatar | `producao/avatar/prompts-chatgpt.md` |
 | A história aprovada do vídeo 01 | `roteiros/01-zero-vira-zumbi/historia.md` |
 | Como a narração é escrita e conferida | `roteiros/01-zero-vira-zumbi/plano.md` |
@@ -349,15 +427,66 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 | A comparação com o Custki e as propostas de melhoria | `referencias/custki-e-nossa-producao.md` |
 | Os quadros do Custki usados na comparação | `referencias/custki-quadros/` |
 | Como passar as informações para o Claude (a resposta de 02/12/2026) | `docs/como-me-passar-informacoes.md` |
+| Como postar: horários, título, descrição, campos da API, o que o usuário faz no Studio e os mitos | `cerebro/postagem.md` |
+| O padrão de thumbnail e o prompt da thumbnail do vídeo 01 | `cerebro/thumbnail.md` |
+| O tutorial do Google Cloud | `docs/postagem/tutorial-google-cloud.md` |
+| A pesquisa de postagem, SEO e API, com as fontes | `referencias/postagem-pesquisa-2026-12-05.md` |
+| Os horários dos canais do nicho e as thumbnails estudadas | `referencias/dados/horarios-de-postagem-2026-12-05.txt` e `referencias/thumbnails/` |
 | As versões antigas das cenas 3, 7 e 13 e a imagem base do avatar (Pinterest) | `roteiros/01-zero-vira-zumbi/imagens/antigas/` e `producao/avatar/referencia/imagem-base-pinterest.jpg` |
 
 ## 6. A confirmar
 
-Nada pendente desta lista: as 6 perguntas de 05/12/2026 foram respondidas e
-estão no `DECISOES.md` ("Respostas de 05/12/2026 (terceira rodada)"). O que
-ainda falta decidir está no `DECISOES.md`, parte 9.
+Perguntar ao usuário logo no começo, uma por linha; registrar as respostas
+no `DECISOES.md`.
+
+1. **Os horários** [proposta]:
+   - longos terça 17h, quinta 17h e domingo 10h;
+   - Shorts segunda, quarta e sexta 18h;
+   - nas férias (de 20/12 ao começo de fevereiro), os longos às 14h.
+
+   Aprova? (`cerebro/postagem.md`, parte 1)
+2. **O padrão de thumbnail** [proposta]:
+   - o Kromo sempre à esquerda, grande, com emoção forte; à direita o
+     conflito e um objeto;
+   - de 0 a 3 palavras, postas na edição;
+   - 3 versões por longo.
+
+   Aprova? E o prompt da thumbnail do vídeo 01? (`cerebro/thumbnail.md`)
+3. **Sem "Roblox" no título** (só "estilo Roblox" na descrição) [proposta].
+   Aprova? Observação: os exemplos de título do começo do projeto tinham
+   "Roblox" ("Minha namorada do Roblox é uma zumbi??!").
+4. **O título do vídeo 01** fica "Nesta CIDADE, quem tira ZERO vira ZUMBI"
+   (39 caracteres; a regra nova pede de 45 a 60)? Ou propor um mais longo?
+5. **O grito novo** (menina, uns 600 Hz) ficou bom, ou sobe menos o tom?
+6. **As 4 partes do vídeo 01** com o grito novo: quer recebê-las de novo? As
+   que ele tem ainda têm o grito antigo.
+7. **Postar o vídeo 01 já**, com as 3 peças substitutas do lote 5, ou
+   esperar o lote 5?
+8. **Os canais novos:** ficam todos na mesma conta Google (canais de marca)?
+   Isso decide se uma autorização por canal pelo OAuth Playground basta,
+   escolhendo o canal na tela.
+9. **A mãe nova da Nina:** os detalhes (rabo de cavalo, lenço vermelho,
+   sandálias vermelhas) foram minha escolha, e as imagens já foram geradas
+   assim. Está ok?
+10. **De antes, ainda sem resposta:**
+    - a narração da história 20 (ofereci aumentar as falas: estão em 39%, o
+      padrão pede de 45% a 60%);
+    - o prefeito Leopoldo e a Vó Dita (história 21) mudam por causa da Malu?
+    - o nome da pop star (sugestões: Lunna, Kiara Neon, Bella Star);
+    - os 6 efeitos novos do vídeo 01 (a amostra).
+11. **A ElevenLabs:** o histórico tem gravações "eleven_v4" de outro projeto
+    (o Canal Filosófico?) na mesma conta (parte 4). Os créditos são
+    divididos entre os dois canais?
+12. **O S04:** as perguntas b a e da base (a Nina como crush, as mães que não
+    descobrem, a piada do banheiro, os balões) foram dadas como aprovadas
+    junto com o "Aprovo. Preso no armário com a crush". Confirmar.
 
 ## 7. O que mudou no fim da sessão
+
+- 05/12/2026 (fim): o canal Kromoverso foi criado [usuário]; não é para
+  crianças, como o Custki [usuário]; tutorial do Google Cloud; pesquisa de
+  postagem, SEO e horários; `cerebro/postagem.md` e `cerebro/thumbnail.md`
+  (horários e thumbnail em proposta). Partes 1 a 7 atualizadas.
 
 - 05/12/2026 (tarde): vídeo 01 em 1080p60 (4 partes e a versão compactada
   mandadas); 55 imagens dos Shorts S01 e S04 conferidas e guardadas; o

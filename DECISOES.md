@@ -63,7 +63,7 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 - **Dois formatos:** histórias soltas (cada vídeo começa do zero; só o avatar e
   o jeito dele se repetem) e séries (os mesmos personagens em vários vídeos).
   Começamos pelas histórias soltas. [usuário]
-- O canal ainda não foi criado. O nome do canal não foi escolhido.
+- O canal foi criado em 05/12/2026: **Kromoverso**, https://youtube.com/@kromoverso [usuário].
 - Exemplos de título dados pelo usuário: "O dia em que descobri que tinha 3
   namoradas!", "Sou um vampiro na vida real, mas ninguém pode saber!" e "Minha
   namorada do Roblox é uma zumbi??!". [usuário]
@@ -917,16 +917,82 @@ perguntar ao usuário].
   catálogo de efeitos ganhou o campo `semitons`. O vídeo 01 cheio, as 4
   partes e a versão compactada foram refeitos com o grito novo.
 
+### As 50 referências visuais para o ChatGPT (05/12/2026)
+
+- O usuário pediu "um arquivo com as 50 referências visuais mais importantes
+  do canal", para fixar na conversa do ChatGPT [usuário]. O arquivo é
+  `cerebro/chatgpt/referencias-visuais-do-canal.pdf` (51 páginas).
+  - Página 1: as regras de estilo.
+  - Páginas 2 a 51: uma imagem aprovada por página (10 do Kromo, 10 pessoas,
+    12 cenários, 13 cenas e 5 objetos), com o que copiar, as cores medidas e
+    a saturação.
+- Ele é gerado por `ferramentas/referencias_visuais.py`, a partir de
+  `cerebro/chatgpt/referencias-visuais.json` (detalhes em
+  `cerebro/chatgpt/LEIAME.md`).
+
+### O canal no YouTube e a postagem automática (05/12/2026)
+
+- **O canal existe:** Kromoverso, https://youtube.com/@kromoverso. O usuário
+  criou a conta no Google Cloud e pediu o tutorial [usuário]. O usuário está
+  criando **vários canais** [usuário].
+- **Não é "conteúdo para crianças"**, igual ao Custki [usuário: "Use a mesma
+  classificação do canal do cutski"]. O Custki tem comentários ligados em
+  todos os vídeos (289, 262, 220, 214 comentários nos que abriram), por isso
+  não é "para crianças" [observado].
+- **Pequenos ajustes no YouTube Studio quem faz é o usuário** [usuário: "Eu
+  mesmo mudo essas pequenas coisas no yt studio"]: a tela final, fixar o
+  comentário, o vídeo relacionado do Short, o "Testar e comparar" e a
+  configuração do canal.
+- **Um projeto do Google Cloud serve para todos os canais**, com uma
+  autorização (refresh token) por canal. A cota é do projeto: 100 envios de
+  vídeo por dia, mais 10.000 unidades [fonte oficial; a frase "um projeto,
+  vários canais" é prática, sem texto oficial].
+- **Tutorial:** `docs/postagem/tutorial-google-cloud.md` [minha escolha]:
+  - cliente "Web application" com o OAuth Playground (sem precisar de Python
+    no computador do usuário);
+  - app "External" publicado em "In production" (em "Testing" a autorização
+    vence em 7 dias);
+  - as chaves vão como variáveis do ambiente (`YT_CLIENT_ID`,
+    `YT_CLIENT_SECRET`, `YT_TOKEN_KROMOVERSO`), colocadas pelo próprio
+    usuário, nunca no chat nem no repositório.
+- **Desde 02/11/2026**, projeto sem auditoria já sobe vídeo público ou
+  agendado [fonte oficial].
+- **Instrução de postagem:** `cerebro/postagem.md` [usuário: "Aplique sempre
+  ao postar os vídeos"; "As que tiverem resultado positivo use e salve como
+  instrução para realizar sempre"]. A pesquisa com as fontes:
+  `referencias/postagem-pesquisa-2026-12-05.md`.
+- **"Não listado 30 min e depois público": não ajuda** (FAQ do YouTube; Rene
+  Ritchie, nov/2025). No lugar: privado com agendamento, 2 horas ou mais antes
+  da hora [fonte].
+- **Horários [proposta]:**
+  - longos terça 17h, quinta 17h e domingo 10h;
+  - Shorts segunda, quarta e sexta 18h;
+  - nas férias, os longos às 14h.
+
+  Base: os 10 canais brasileiros do nicho postam os longos das 16h às 18h
+  (39 de 81) e os Shorts às 18h [medido em
+  `referencias/dados/horarios-de-postagem-2026-12-05.txt`], mais a vidIQ e a
+  Buffer.
+- **Padrão de thumbnail [proposta]:** `cerebro/thumbnail.md`.
+  - O Kromo sempre à esquerda, grande, com emoção forte; à direita o conflito
+    e um objeto.
+  - De 0 a 3 palavras, postas na edição.
+  - 3 versões por longo, para o "Testar e comparar".
+  - O prompt da thumbnail do vídeo 01 está pronto no mesmo arquivo.
+- **Sem "Roblox" no título [proposta]:** a marca Roblox não deixa sugerir que
+  ela apoia o canal, e o vídeo não é gravado no Roblox.
+- **Achado [observado]:** o Custki publica títulos e thumbnails em português
+  para o Brasil.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
+| A postagem: aprovar os horários, o padrão de thumbnail e o "sem Roblox no título" (propostas de 05/12/2026); seguir o tutorial do Google Cloud e pôr as 3 variáveis no ambiente; gerar a thumbnail do vídeo 01 | usuário | `cerebro/postagem.md`, `cerebro/thumbnail.md`, `docs/postagem/tutorial-google-cloud.md` |
 | A narração da história 20 (a espiã), que vem depois dos 2 Shorts (05/12/2026): escrever e aprovar | usuário aprova | `roteiros/20-menina-espia/` |
 | Gerar as 15 folhas de personagem do vídeo 01 (a aparência foi aprovada em 04/12/2026) e as imagens do resto do vídeo | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? Em 04/12/2026: "Ainda não aprovei" | usuário | `cerebro/testes/rodada-2-resposta.md` |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
-| Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
-| Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
 | Os Shorts de história (2 a 3 min): as imagens do S01 e do S04 estão completas; falta o `montagem.json` de cada um; os prompts do S02 e do S03 esperam a vez | usuário gera no ChatGPT | `roteiros/s0*/imagens.md` |
 | O lote 5 do vídeo 01 (2 folhas e a mosca) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/lote-5-imagens.md` |
 | Animar em 3D no Roblox Studio: em aberto, para o futuro (04/12/2026) | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
@@ -1178,3 +1244,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026: 55 imagens dos Shorts S01 e S04 conferidas e guardadas; a Nina antiga não se usa [usuário]; o vídeo 01 cheio mandado em 4 partes e compactado [usuário].
 - 05/12/2026: S01 completo (29 imagens); S04 com 47 de 50; a mãe da Nina muda para combinar com a Nina nova [usuário]; 11, 12 e 50 voltam para gerar.
 - 05/12/2026: S04 completo; o grito da aluna do vídeo 01 virou grito de menina (Mixkit 2205, +4 semitons) [usuário]; vídeo 01 refeito.
+- 05/12/2026: canal criado (Kromoverso) [usuário]; não é para crianças, como o Custki [usuário]; tutorial do Google Cloud; `cerebro/postagem.md` e `cerebro/thumbnail.md` (horários e thumbnail em proposta).

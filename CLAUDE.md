@@ -2,19 +2,20 @@
 
 Atualizado em 05/12/2026 (fim da sessão).
 
-O Claude Code lê este arquivo sozinho no começo de toda sessão. As sessões não
-lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
+As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 **Responda em português do Brasil, em linguagem simples.**
 
 ## Objetivo
 
 - Canal no YouTube de histórias animadas, inventadas e divertidas, no visual do
   Roblox. Público: Brasil, crianças e jovens, mais meninos. Vídeos longos (uns
-  25 min), 3 por semana. O canal ainda não foi criado e ainda não tem nome.
+  25 min), 3 por semana. Canal: **Kromoverso**, https://youtube.com/@kromoverso
+  (criado em 05/12/2026; o usuário está criando outros canais).
 - O narrador e protagonista de toda história é o avatar do canal, o **Kromo**.
 - Referências: @custki, @msa.official e @tenkaimanhwa (enredos que prendem,
   temas chamativos). Delas, só números e jeitos de fazer.
-- Fase atual: produção em série. Vídeo 01 aprovado; foco nos Shorts e na história 20.
+- Fase atual: produção em série e começo das postagens. Vídeo 01 aprovado;
+  foco na postagem automática, nos Shorts e na história 20.
 
 ## Regras e preferências do usuário
 
@@ -38,9 +39,8 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   `DECISOES.md` (com a data e uma linha no "Registro") e, se mudar algo deste
   arquivo, para cá também. Arquivos que o usuário manda pelo chat vão para o
   repositório.
-- **Arquivos para o usuário ver** (identidade, bases, narrações, áudios):
-  mande pelo chat como arquivo (SendUserFile); ele não consegue abrir os
-  caminhos do repositório ("mande o arquivo aqui em baixo. Não consigo ver").
+- **Arquivos para o usuário ver:** mande pelo chat como arquivo (SendUserFile;
+  até 400 MB); ele não abre os caminhos do repositório.
 - Marque cada coisa: [usuário] o usuário decidiu; [minha escolha]; [proposta] espera
   resposta; [medido] ou [observado].
 
@@ -51,45 +51,49 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   Escolha do usuário.
 - Ideias preferidas: 01, 20, 21, 22, 18, 23 (`ideias/banco-de-ideias.md`).
   Base da 20 aprovada (vilão aluno, "ATRÁS" no título) (04/12/2026).
-- **Vídeo 01 aprovado** ("está ótimo", 05/12/2026). Faltam só o lote 5 de
-  imagens e 6 efeitos sonoros.
+- **Vídeo 01 aprovado** ("está ótimo", 05/12/2026). Falta só o lote 5 de
+  imagens (3 peças estão com substitutas).
 - **A fila:** 2 Shorts, o da diretora (S01) e o "preso no armário com a
   minha crush" (S04, a ideia 31 virou Short); depois, **a história 20, da
   espiã** ("A história da espiã", 05/12/2026); a 21 fica reservada.
-- Shorts de 2 a 3 min (S01 a S03 com narração aprovada em 04/12/2026; S04,
-  "PRESO NO ARMÁRIO COM A CRUSH 🔒", aprovado em 05/12/2026): cenas próprias,
-  em pé, nunca reaproveitadas; o Kromo usa as imagens oficiais ("Use as
-  imagens que já temos", 05/12/2026); alvos em
-  `cerebro/modelo/alvos-short.json` (aprovados); o máximo de movimento.
-- Toda ideia nova passa pelo cérebro do canal (`cerebro/`, skill
-  `cerebro-do-canal`): ficha de estilo e base da história para o usuário aprovar.
-  Pedido do usuário: qualquer tema, até terror ou curiosidade, no mesmo estilo.
-- Vídeo 01, "Nesta CIDADE, quem tira ZERO vira ZUMBI": história e narração
-  (`roteiro.md`, 25:21) aprovadas; a Duda é a crush do Kromo, de leve, sem
-  beijo. Escolhas do usuário (a narração, em 04/12/2026).
+- Shorts de 2 a 3 min (S01 a S04 aprovados): cenas próprias, em pé; o Kromo
+  usa as imagens oficiais ("Use as imagens que já temos"); alvos aprovados em
+  `cerebro/modelo/alvos-short.json`.
+- Toda ideia nova passa pelo cérebro do canal (skill `cerebro-do-canal`): ficha
+  de estilo e base para aprovar; qualquer tema, no mesmo estilo. Pedido do usuário.
+- Vídeo 01, "Nesta CIDADE, quem tira ZERO vira ZUMBI": a Duda é a crush do
+  Kromo, de leve, sem beijo. O grito da aluna no começo é de menina (Mixkit
+  2205, +4 semitons), porque o antigo "parecia o grito de um rato".
+
+**Postagem no YouTube (05/12/2026)**
+- Não é "conteúdo para crianças", igual ao Custki ("Use a mesma
+  classificação do canal do cutski").
+- Toda postagem segue `cerebro/postagem.md` ("Aplique sempre ao postar os
+  vídeos"): privado com agendamento (o "não listado 30 min" não ajuda), o
+  título, a descrição, as hashtags e os campos da API. Horários e thumbnail
+  (`cerebro/thumbnail.md`) ainda são [proposta].
+- Um projeto do Google Cloud serve para todos os canais, com uma autorização
+  por canal (`docs/postagem/tutorial-google-cloud.md`). As chaves ficam só
+  nas variáveis do ambiente, postas pelo usuário.
+- O usuário faz os ajustes pequenos no YouTube Studio (tela final, fixar
+  comentário, "Testar e comparar"): "Eu mesmo mudo essas pequenas coisas".
 
 **Retenção e Shorts (05/12/2026)**
 - Todo vídeo usa o que a análise dos vídeos do Drive mostrou sobre prender a
   atenção, gerar curiosidade e segurar até o fim ("Use essas informações
   sempre nos nossos vídeos"): `cerebro/retencao.md` e `docs/manual-de-producao.md`.
-- **Shorts têm identidade visual e de conteúdo própria**, separada dos longos
-  ("Shorts tem que ser analisado como shorts"): `cerebro/shorts/identidade.md`.
-  Aprovada ("aprovo", 05/12/2026). O Short trailer fica para depois e, quando vier, usa essa identidade e
-  imagens novas.
-- O manual de produção (`docs/manual-de-producao.md`) é o PDF do usuário
-  ("Bases_Criação_Canal_do_0") preenchido com o que o projeto já decidiu.
+- **Shorts têm identidade própria** ("Shorts tem que ser analisado como
+  shorts"), aprovada: `cerebro/shorts/identidade.md`. O Short trailer fica para depois.
 
 **Visual**
-- O Kromo: uns 11 anos, moletom verde com o capuz de cabeça de zumbi, curativo
-  em X no olho, calça jogger cinza-escura, tênis brancos com sola verde-limão;
-  extrovertido e bem-humorado. Imagens oficiais em `producao/avatar/oficial/`.
+- O Kromo: uns 11 anos, moletom verde com capuz de cabeça de zumbi, curativo em
+  X, jogger cinza-escura, tênis brancos de sola verde-limão. Oficiais em `producao/avatar/oficial/`.
 - Todo prompt de imagem tem a linha do tema no começo e o bloco de estilo
   inteiro no fim (`cerebro/prompt.md`); nenhuma imagem leva texto (o texto
   entra na edição). Para o estilo não variar de um tema para outro.
 - Pele das pessoas: tons reais, do bege-rosado ao marrom-escuro; verde só nos
   zumbis; nunca o amarelo do Roblox clássico. Porque a cena 13 veio amarela.
-- Cenário vazio + personagem recortado (folhas de personagem com poses de ação
-  e expressões): um cenário serve para muitos cortes, e o personagem se mexe.
+- Cenário vazio + personagem recortado das folhas: um cenário serve para muitos cortes.
 
 **Montagem: o vídeo modelo** (`producao/testes/2026-12-03-primeiro-minuto/`)
 - O usuário aprovou o primeiro minuto do vídeo 01 como modelo e pediu para preservar
@@ -102,19 +106,16 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
   o usuário aprovou ("Dá ritmo").
 - De 25 a 34 cortes por minuto; linha com mais de 4 s numa imagem só vira dois
   cortes. O usuário escolheu a versão com mais cortes.
-- Legenda como a do Custki: minúsculas, Montserrat Black, 7,6% da altura da
-  tela, contorno preto, palavras-chave em vermelho, pé das letras a 90% da
-  altura. Pedido do usuário.
-- Meta: personagem se mexendo em 15% dos planos (o modelo tem 7%; o Custki, de
-  17% a 18%). Por isso as folhas de personagem com poses de ação.
+- Legenda como a do Custki: minúsculas, Montserrat Black, 7,6% da altura,
+  contorno preto, palavras-chave em vermelho, a 90% da altura. Pedido do usuário.
+- Meta: personagem se mexendo em 15% dos planos (o Custki tem de 17% a 18%).
 
 **Voz e som**
 - Narrador: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento
   E: pausa de 0,35 s entre os períodos e o começo deles mais alto, sem
   compressor, uns 167 palavras por minuto. Escolhas do usuário ("Voz 3", "Opção E").
-- Vídeo 01: voz 3 gerada em 04/12/2026 (10.212 créditos). Shorts: "Ainda não
-  grave as vozes" (pedir o ok e o custo antes). Próximos vídeos: voz em aberto
-  (o usuário também quer narrar; `producao/voz/guia-de-narracao.md`).
+- Shorts: "Ainda não grave as vozes" (pedir o ok e o custo antes). Próximos
+  longos: voz em aberto (o usuário também quer narrar).
 - Música o tempo todo, uns 15 dB abaixo da voz, com paradas antes de piadas e
   revelações; provisória (Kevin MacLeod, CC BY 4.0). Efeitos sonoros do
   Mixkit, aprovados como a fonte ("Sim.", 05/12/2026), por catálogo
@@ -128,7 +129,7 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Método B → C para estudar um vídeo pronto (B), reconstruir a base (C, 11
   itens) e testar com um trecho (B'): `docs/metodo-b-para-c.md`; modelo de C
   em `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md`. Pedido do usuário.
-- Editar e animar em 3D no Roblox Studio: em aberto, para o futuro. Pedido do usuário.
+- Roblox Studio (animar em 3D): em aberto, para o futuro. Pedido do usuário.
 
 ## Arquivos importantes
 
@@ -139,8 +140,8 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 | `cerebro/` (mapa: `cerebro/LEIAME.md`) | O cérebro do canal: `regras.md` (o que nunca muda), `temas.md`, `prompt.md` (modelos de prompt), `biblioteca/`, `modelo/` (receita e alvos do vídeo modelo) e `chatgpt/` (o pacote do projeto do ChatGPT) |
 | `roteiros/NN-nome/` | Um vídeo por pasta: `historia.md` (base), `roteiro.md` (narração), `plano.md`, `imagens.md` (prompts) e `imagens/` (as que o usuário gerou) |
 | `producao/avatar.md` e `producao/avatar/` | O Kromo: a ficha, as imagens oficiais e os prompts do ChatGPT |
-| `producao/voz.md` e `producao/voz/` | A voz: as vozes testadas, os códigos, os custos e o guia de narração |
-| `producao/som.md` | Música e efeitos |
+| `producao/voz.md`, `producao/voz/` e `producao/som.md` | A voz (vozes testadas, códigos, custos, guia de narração), a música e os efeitos |
+| `cerebro/postagem.md`, `cerebro/thumbnail.md` e `docs/postagem/` | Como postar, o padrão de thumbnail e o tutorial do Google Cloud |
 | `producao/testes/` | Os vídeos de teste (B'), cada um com `montagem.json` e LEIAME |
 | `ideias/` | O banco de ideias, com o status de cada uma, e as ideias de nome do canal |
 | `referencias/` e `analises/` | A análise dos canais de referência, o C do Custki e as medições |
@@ -170,36 +171,29 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
    `claude/cloud-environment-setup-sj2adr`. O usuário autorizou isso para
    todas as sessões em 02/12/2026.
 
-   ```
-   git fetch origin claude/cloud-environment-setup-sj2adr
-   git merge --no-edit FETCH_HEAD
-   git push origin HEAD:claude/cloud-environment-setup-sj2adr
-   ```
+   `git fetch origin claude/cloud-environment-setup-sj2adr && git merge --no-edit FETCH_HEAD && git push origin HEAD:claude/cloud-environment-setup-sj2adr`
 
    Nunca reescreva a história da principal (nada de `--force`). Se o merge der
    conflito, pare e pergunte ao usuário.
 
 ## Ambiente e serviços
 
-- Ambiente da nuvem: "Canal-Hist-rias-Stickerman" (escolha esse ao abrir uma
-  sessão). Ele libera a rede (YouTube, Google Drive, incompetech, bancos de
-  mídia livre, o modelo do Demucs) e instala o Python e as bibliotecas.
+- Ambiente da nuvem: "Canal-Hist-rias-Stickerman" (rede sem restrição; instala
+  o Python e as bibliotecas).
 - ElevenLabs (narração) e OpenAI: as chaves entram sozinhas nas requisições,
   pelo proxy. Se um script pedir a variável da chave, use `proxy-injected`.
   Nunca salve chaves no repositório.
-- YouTube: daqui não dá para baixar vídeos (só dados, comentários e
-  thumbnails, com `yt-dlp --js-runtimes node`); transcreva do arquivo de vídeo
-  (faster-whisper). Os vídeos de referência vêm do Google Drive do usuário.
+- YouTube: daqui não se baixam vídeos (o `yt-dlp` pede login muitas vezes);
+  horários pelo feed `youtube.com/feeds/videos.xml?channel_id=ID`. Postagem:
+  variáveis `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_TOKEN_<CANAL>` (o usuário põe).
 - IDs, links, nomes exatos e parâmetros: `docs/PROXIMA_SESSAO.md`, parte 4.
 
 ## Onde paramos
 
-- Vídeo 01 pronto para postar em 1080p60 (`--qps 60 --crf 18`), mandado ao
-  usuário em 4 partes (o chat aceita até 400 MB) e compactado.
-- Shorts: as imagens do S01 e do S04 estão completas e conferidas. A Nina
-  antiga e a mãe antiga dela não se usam (`imagens/antigas/`). Próximo: o
-  `montagem.json` de cada um.
-- O grito da aluna no começo do vídeo 01 agora é de menina (05/12/2026).
-- Esperando o usuário: a narração da história 20, o prefeito
-  e a Vó Dita (história 21), os efeitos novos e o nome da pop star.
+- Vídeo 01 pronto para postar (`producao/video-01/video-01-1080p60.mp4`,
+  fora do git), já com o grito novo. O canal Kromoverso existe; falta o
+  Google Cloud (o tutorial está pronto e ainda não foi mandado ao usuário).
+- Imagens dos Shorts S01 e S04 completas e conferidas.
+- Próximo passo: perguntar o "A confirmar"; depois `postar_youtube.py`,
+  `thumbnail.py` e o `montagem.json` dos 2 Shorts.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.
