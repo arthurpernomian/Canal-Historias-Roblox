@@ -1,5 +1,5 @@
 {
- "sobre": "Efeitos sonoros provisórios, baixados do Mixkit (mixkit.co) pelo montar_teste.py na hora de montar e guardados em producao/efeitos/cache/ (fora do git). Licença: Mixkit Sound Effects Free License (uso grátis em vídeos, inclusive comerciais, sem crédito obrigatório; não pode redistribuir o arquivo solto, por isso não vão para o git). Escolhidos em 05/12/2026 [minha escolha, provisório]: de onde vêm os efeitos ainda é decisão do usuário (DECISOES.md, parte 9). Campos: id e titulo no Mixkit, ate_s = o efeito é cortado nesse tamanho (ou no fim da linha, o que vier antes), nivel_db = volume em relação à voz. Os efeitos 'chiado de alto-falante', 'gemido de zumbi', 'rangido longo', 'trovão' e 'rebobinar' são feitos pelo próprio script e não estão aqui. Sem som ainda: batida de funk, impressora, impressora engasgando, xerox, ronco de estômago e freada.",
+ "sobre": "Efeitos sonoros, baixados do Mixkit (mixkit.co) pelo montar_teste.py na hora de montar e guardados em producao/efeitos/cache/ (fora do git). Licença: Mixkit Sound Effects Free License (uso grátis em vídeos, inclusive comerciais, sem crédito obrigatório; não pode redistribuir o arquivo solto, por isso não vão para o git). Escolhidos em 05/12/2026 [minha escolha]; o Mixkit é a fonte aprovada pelo usuário (05/12/2026). Os 6 que faltavam (funk, xerox, impressora, impressora engasgando, freada, ronco) entraram em 05/12/2026: o Mixkit não tem freada de carro nem batida de funk, e no lugar vão arranhões de disco de DJ [minha escolha]. Campos: id e titulo no Mixkit, ate_s = o efeito é cortado nesse tamanho (ou no fim da linha, o que vier antes), nivel_db = volume em relação à voz. Os efeitos 'chiado de alto-falante', 'gemido de zumbi', 'rangido longo', 'trovão' e 'rebobinar' são feitos pelo próprio script e não estão aqui.",
  "efeitos": {
   "caneta riscando": {
    "id": 2998,
@@ -315,6 +315,55 @@
    "url": "https://assets.mixkit.co/active_storage/sfx/2594/2594-preview.mp3",
    "ate_s": 1.2,
    "nivel_db": -14
+  },
+  "batida de funk curta (3 s)": {
+   "id": 703,
+   "titulo": "Vinyl forward and back fast scratch",
+   "url": "https://assets.mixkit.co/active_storage/sfx/703/703-preview.mp3",
+   "ate_s": 1.3,
+   "nivel_db": -10
+  },
+  "batida de funk": {
+   "id": 703,
+   "titulo": "Vinyl forward and back fast scratch",
+   "url": "https://assets.mixkit.co/active_storage/sfx/703/703-preview.mp3",
+   "ate_s": 1.3,
+   "nivel_db": -10
+  },
+  "xerox": {
+   "id": 1371,
+   "titulo": "Vintage dot printing",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1371/1371-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -12
+  },
+  "impressora": {
+   "id": 1371,
+   "titulo": "Vintage dot printing",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1371/1371-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -12
+  },
+  "impressora engasgando": {
+   "id": 1371,
+   "titulo": "Vintage dot printing",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1371/1371-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -12
+  },
+  "freada": {
+   "id": 704,
+   "titulo": "Vinyl stop fast scratch",
+   "url": "https://assets.mixkit.co/active_storage/sfx/704/704-preview.mp3",
+   "ate_s": 1.5,
+   "nivel_db": -10
+  },
+  "ronco de estômago": {
+   "id": 305,
+   "titulo": "Monster hungry belly sounds",
+   "url": "https://assets.mixkit.co/active_storage/sfx/305/305-preview.mp3",
+   "ate_s": 2.5,
+   "nivel_db": -10
   }
  }
 }

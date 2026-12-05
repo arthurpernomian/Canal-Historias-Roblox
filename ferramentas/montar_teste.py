@@ -1319,7 +1319,7 @@ class Video:
         rb = pl.get('rebobinar')
         if rb and t - a < rb.get('duracao', 1.0):
             antes = self.imagem(tempo_rebobinado(t, a, rb.get('duracao', 1.0), rb.get('de', 6.0)))
-            return vhs(antes, int(t * QPS))
+            return vhs(antes, int(t * 30))  # o chiado muda 30 vezes por segundo, em 30 ou 60 quadros
         st = self.stills[k]
         a_zoom = a + (rb.get('duracao', 1.0) if rb else 0)
         cam = self.m.get('camera', {})
@@ -1341,7 +1341,7 @@ class Video:
             img = efeito_lembranca(img)
         tremor = pl.get('tremor')
         if tremor and t - a < tremor:
-            rng = np.random.default_rng(int(t * QPS))
+            rng = np.random.default_rng(int(t * 30))  # o tremor pula 30 vezes por segundo, em 30 ou 60 quadros
             forca = 1 - (t - a) / tremor
             img = img.transform((W, H), Image.AFFINE, (1, 0, rng.uniform(-14, 14) * forca, 0, 1,
                                                       rng.uniform(-10, 10) * forca), Image.BICUBIC)
@@ -1523,12 +1523,17 @@ def linhas_dos_trechos(texto, m):
 
 
 def main():
+    global QPS
     p = argparse.ArgumentParser(description="Monta um vídeo de teste (B') de um trecho do roteiro.")
     p.add_argument('pasta')
     p.add_argument('--pecas', help='pasta com as peças (saída do avatar_pecas.py)')
     p.add_argument('--previa', action='store_true', help='só um quadro de cada plano, em PASTA/previa/')
     p.add_argument('--json', default='montagem.json', help='o arquivo da montagem, dentro da PASTA')
+    p.add_argument('--qps', type=int, default=30,
+                   help='quadros por segundo (padrão 30; 60 para a versão final de postar)')
+    p.add_argument('--crf', type=int, default=20, help='qualidade do vídeo no libx264 (menor = melhor; padrão 20)')
     a = p.parse_args()
+    QPS = a.qps
     pasta = os.path.abspath(a.pasta)
     with open(os.path.join(pasta, a.json), encoding='utf-8') as f:
         m = json.load(f)
@@ -1593,7 +1598,7 @@ def main():
         ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                                '-s', f'{W}x{H}', '-r', str(QPS), '-i', '-', '-i', final,
                                '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium',
-                               '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
+                               '-crf', str(a.crf), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                                '-shortest', '-movflags', '+faststart', saida], stdin=subprocess.PIPE)
         for i in range(int(math.ceil(total * QPS))):
             ff.stdin.write(video.quadro(i / QPS).tobytes())
