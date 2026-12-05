@@ -50,7 +50,10 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Ideias preferidas, nesta ordem: 01, 20, 21, 22, 18, 23
   (`ideias/banco-de-ideias.md`). Escolha do usuário. Base da 20 aprovada (vilão
   aluno, "ATRÁS" no título); a 21 está reservada (outra história antes) (04/12/2026).
-- **Prioridade: terminar o vídeo 01.** Também: 3 Shorts de história de 2 a
+- **Prioridade: terminar o vídeo 01** para o usuário analisar ("Termine o
+  vídeo 1 para eu analisar", 05/12/2026). Antes da história 21 vêm 2 Shorts:
+  o da diretora (S01) e o "preso no armário com a minha crush" (ideia 31, que
+  virou Short) (05/12/2026). Também: 3 Shorts de história de 2 a
   3 min (o 1º, a diretora). Shorts têm imagens próprias, em pé, nunca reaproveitadas,
   e formato próprio (alvos em `cerebro/modelo/alvos-short.json`, aprovados; o
   máximo de movimento possível). Narrações dos 3 aprovadas (04/12/2026).
@@ -60,6 +63,17 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 - Vídeo 01, "Nesta CIDADE, quem tira ZERO vira ZUMBI": história e narração
   (`roteiro.md`, 25:21) aprovadas; a Duda é a crush do Kromo, de leve, sem
   beijo. Escolhas do usuário (a narração, em 04/12/2026).
+
+**Retenção e Shorts (05/12/2026)**
+- Todo vídeo usa o que a análise dos vídeos do Drive mostrou sobre prender a
+  atenção, gerar curiosidade e segurar até o fim ("Use essas informações
+  sempre nos nossos vídeos"): `cerebro/retencao.md` e `docs/manual-de-producao.md`.
+- **Shorts têm identidade visual e de conteúdo própria**, separada dos longos
+  ("Shorts tem que ser analisado como shorts"): `cerebro/shorts/identidade.md`.
+  O Short trailer fica para depois e, quando vier, usa essa identidade e
+  imagens novas.
+- O manual de produção (`docs/manual-de-producao.md`) é o PDF do usuário
+  ("Bases_Criação_Canal_do_0") preenchido com o que o projeto já decidiu.
 
 **Visual**
 - O Kromo: uns 11 anos, moletom verde com o capuz de cabeça de zumbi, curativo

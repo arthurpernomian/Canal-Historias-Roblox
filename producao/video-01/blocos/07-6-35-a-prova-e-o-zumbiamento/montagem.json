@@ -13,7 +13,15 @@
  "narracao": {
   "audio": "../../../../roteiros/01-zero-vira-zumbi/narracao/07-6-35-a-prova-e-o-zumbiamento/narracao-bruta.mp3",
   "alinhamento": "../../../../roteiros/01-zero-vira-zumbi/narracao/07-6-35-a-prova-e-o-zumbiamento/alinhamento.json",
-  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)"
+  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)",
+  "silenciar": [
+   {
+    "gravacao": 1,
+    "de": 44.64,
+    "ate": 45.58,
+    "o_que": "\"jiiim\" entre \"AVISEI\" e \"De quem\" (a transcrição ouviu \"Jiiiiiiim\")"
+   }
+  ]
  },
  "legenda": {
   "chaves": [

@@ -14,3 +14,5 @@ producao/video-01/blocos/*/previa*/
 producao/video-01/blocos/*/*.mp4
 producao/video-01/*.mp4
 producao/video-01/blocos/*/log.txt
+# efeitos sonoros do Mixkit: baixados pelo montar_teste.py (a licença não deixa redistribuir o arquivo)
+producao/efeitos/cache/

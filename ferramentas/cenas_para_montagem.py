@@ -225,8 +225,9 @@ def main():
             if cena is None:
                 erros.append(f'{nome}: falta a cena da linha {n}')
                 cena = {'linha': n, 'fundo': anterior or cfg['fundo_padrao']}
-            if 'divide' not in cena and cfg.get('dividir_a_partir_de'):
-                cena = dividir_sozinho(cena, linhas[n - 1]['narracao'], cfg['dividir_a_partir_de'])
+            minimo = bloco.get('dividir_a_partir_de', cfg.get('dividir_a_partir_de'))
+            if 'divide' not in cena and minimo:  # o bloco pode ter o seu (fala lenta: mais cortes)
+                cena = dividir_sozinho(cena, linhas[n - 1]['narracao'], minimo)
             pl = plano_da_cena(cena, linhas[n - 1]['narracao'], anterior, caminho(cfg['imagens']), saida, erros)
             if 'divide' in cena:
                 d = cena['divide']
@@ -264,6 +265,8 @@ def main():
                           'alinhamento': os.path.relpath(os.path.join(pasta_narr, 'alinhamento.json'), saida),
                           'voz': 'Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)'},
              'legenda': {'chaves': chaves}, 'musicas': musicas, 'planos': planos}
+        if bloco.get('silenciar'):  # sons fora do texto conferidos (sons_fora_do_texto.py + transcrição)
+            m['narracao']['silenciar'] = bloco['silenciar']
         if 'final' in cfg:  # os blocos são emendados: no fim de cada um, só a pausa entre os períodos
             m['final'] = cfg['final']
         m.update(bloco.get('extra', {}))

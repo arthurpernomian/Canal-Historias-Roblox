@@ -13,7 +13,15 @@
  "narracao": {
   "audio": "../../../../roteiros/01-zero-vira-zumbi/narracao/14-16-40-volta-ao-gancho/narracao-bruta.mp3",
   "alinhamento": "../../../../roteiros/01-zero-vira-zumbi/narracao/14-16-40-volta-ao-gancho/alinhamento.json",
-  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)"
+  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)",
+  "silenciar": [
+   {
+    "gravacao": 1,
+    "de": 19.4,
+    "ate": 19.98,
+    "o_que": "\"nem\" repetido depois de \"zumbis,\" (a transcrição ouviu \"nem... nem\")"
+   }
+  ]
  },
  "legenda": {
   "chaves": [

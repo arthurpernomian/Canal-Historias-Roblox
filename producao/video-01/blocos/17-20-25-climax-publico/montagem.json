@@ -316,12 +316,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "anda",
-       "ate": 0.3,
-       "quando": "passou",
-       "duracao": 1.0
       }
      ]
     },
@@ -341,10 +335,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "pulo",
-       "quando": "entrou"
       }
      ]
     },
@@ -367,7 +357,76 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "DUDA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.4546666666666667,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluna-rindo",
+       "x": 0.164,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.3,
+         "quando": "passou",
+         "duracao": 1.0
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluna-gritando",
+       "x": 0.42,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "entrou"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "duda-seria",
+       "x": 0.78,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.8000000000000003
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
@@ -432,10 +491,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.21000000000000002
-      },
-      {
-       "tipo": "treme",
-       "quando": "grade"
       }
      ]
     },
@@ -462,7 +517,81 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "FICOU",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
+     "centro": [
+      0.5375,
+      0.5
+     ],
+     "zoom": [
+      1.31,
+      1.3624
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluna-zumbi-seria",
+       "x": 0.2,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluno-zumbi-andando",
+       "x": 0.5,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluna-zumbi",
+       "x": 0.8,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.8000000000000003
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "grade"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-recibo",
+       "x": 0.65,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 3.1
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
@@ -491,14 +620,45 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "treme",
-       "quando": "passou"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "E",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluna-zumbi-brocolis",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "passou"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -526,15 +686,7 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
-      {
-       "tipo": "anda",
-       "ate": 0.5,
-       "quando": "microfone",
-       "duracao": 0.8
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -549,7 +701,57 @@
       "periodo": 2.5
      }
     }
-   ]
+   ],
+   "divide": {
+    "em": "NO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.5489999999999999,
+      0.5
+     ],
+     "zoom": [
+      1.44,
+      1.4976
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "vitorio-andando",
+       "x": 0.278,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.5,
+         "quando": "microfone",
+         "duracao": 0.8
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "duda-brava",
+       "x": 0.82,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -578,14 +780,45 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulo",
-       "quando": "pagou"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "TEM",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.62,
+      1.6848
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "vitorio-discursando",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "pagou"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
@@ -613,15 +846,44 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "O",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
+     "centro": [
+      0.3,
+      0.5
+     ],
+     "zoom": [
+      1.31,
+      1.3624
+     ],
+     "camadas": [
       {
-       "tipo": "vira",
-       "quando": "portão"
+       "tipo": "peca",
+       "peca": "rimaldo-andando",
+       "x": 0.3,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "vira",
+         "quando": "portão"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-portao-noite.png",
@@ -810,15 +1072,7 @@
       "graus": 1.5,
       "periodo": 2.2
      },
-     "fala": true,
-     "acoes": [
-      {
-       "tipo": "anda",
-       "ate": 0.5,
-       "quando": "três",
-       "duracao": 2.0
-      }
-     ]
+     "fala": true
     },
     {
      "tipo": "peca",
@@ -831,15 +1085,66 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.5
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "TOCAR",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.5900000000000001,
+      0.5
+     ],
+     "zoom": [
+      1.56,
+      1.6224
+     ],
+     "camadas": [
       {
-       "tipo": "vira",
-       "quando": "três"
+       "tipo": "peca",
+       "peca": "pose-zumbi-andando",
+       "x": 0.4,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.5,
+         "quando": "três",
+         "duracao": 2.0
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "dj-bracos-cruzados",
+       "x": 0.78,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "vira",
+         "quando": "três"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -969,16 +1274,46 @@
        "tipo": "pulinho",
        "quando": 0.05
       }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "IMITEI",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.5,
+      0.5
      ],
-     "trocas": [
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
       {
-       "peca": "expressao-zumbi-bobo",
-       "quando": "imitei",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "expressao-zumbi-feliz",
+       "x": 0.5,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "trocas": [
+        {
+         "peca": "expressao-zumbi-bobo",
+         "quando": "imitei",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1013,10 +1348,6 @@
       {
        "tipo": "treme",
        "quando": "atenção"
-      },
-      {
-       "tipo": "pulo",
-       "quando": "microfone"
       }
      ]
     },
@@ -1031,15 +1362,64 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.5
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "ENTREGA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.55,
+      0.5
+     ],
+     "zoom": [
+      1.62,
+      1.6848
+     ],
+     "camadas": [
       {
-       "tipo": "susto",
-       "quando": "entrega"
+       "tipo": "peca",
+       "peca": "expressao-zumbi-bravo",
+       "x": 0.35,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "microfone"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "dj-bracos-cruzados",
+       "x": 0.75,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "susto",
+         "quando": "entrega"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1159,13 +1539,7 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.5
-     },
-     "acoes": [
-      {
-       "tipo": "treme",
-       "quando": "música"
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -1178,15 +1552,77 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.8000000000000003
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "A",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.5566666666666666,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "camadas": [
       {
-       "tipo": "treme",
-       "quando": "música"
+       "tipo": "peca",
+       "peca": "expressao-zumbi-bravo",
+       "x": 0.25,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluna-rindo",
+       "x": 0.6,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "música"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluno-apontando",
+       "x": 0.82,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.8000000000000003
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "música"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1216,14 +1652,46 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "treme",
-       "quando": "telão"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "O",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.4,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "pose-zumbi-apontando",
+       "x": 0.4,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "telão"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1253,14 +1721,46 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulinho",
-       "quando": "envelope"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "ENVELOPE",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.378,
+      0.5
+     ],
+     "zoom": [
+      1.44,
+      1.4976
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "pose-zumbi-apontando",
+       "x": 0.378,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "envelope"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/arte-outdoor.png",
@@ -1288,17 +1788,46 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "LETRA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/arte-outdoor.png",
+     "centro": [
+      0.25,
+      0.5
+     ],
+     "zoom": [
+      1.56,
+      1.6224
+     ],
+     "camadas": [
       {
-       "tipo": "anda",
-       "ate": 0.3,
-       "quando": "mesmo",
-       "duracao": 0.6
+       "tipo": "peca",
+       "peca": "objeto-envelope",
+       "x": 0.204,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.3,
+         "quando": "mesmo",
+         "duracao": 0.6
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1326,15 +1855,7 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
-      {
-       "tipo": "anda",
-       "ate": 0.5,
-       "quando": "carrinho",
-       "duracao": 2.5
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -1352,16 +1873,68 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "anda",
-       "ate": 0.72,
-       "quando": "carrinho",
-       "duracao": 2.0
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "KAUÃ",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.25,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "kaua-envelopes",
+       "x": 0.164,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.5,
+         "quando": "carrinho",
+         "duracao": 2.5
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-pomba",
+       "x": 0.32,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.72,
+         "quando": "carrinho",
+         "duracao": 2.0
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1403,15 +1976,57 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "DO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.56,
+      0.5
+     ],
+     "zoom": [
+      1.56,
+      1.6224
+     ],
+     "camadas": [
       {
-       "tipo": "pulo",
-       "quando": "cursinho"
+       "tipo": "peca",
+       "peca": "kaua-envelopes",
+       "x": 0.4,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-envelope",
+       "x": 0.72,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "cursinho"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1558,14 +2173,58 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "susto",
-       "quando": "vitório"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "NA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.525,
+      0.5
+     ],
+     "zoom": [
+      1.44,
+      1.4976
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "diretora-desconfiada",
+       "x": 0.3,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "vitorio-nervoso",
+       "x": 0.75,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "susto",
+         "quando": "vitório"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1594,14 +2253,45 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "treme",
-       "quando": "concerteza"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "QUALQUER",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.62,
+      1.6848
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "vitorio-nervoso",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "concerteza"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1631,10 +2321,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulinho",
-       "quando": "escreve"
       }
      ]
     },
@@ -1651,7 +2337,56 @@
       "periodo": 2.5
      }
     }
-   ]
+   ],
+   "divide": {
+    "em": "ESCREVE",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.525,
+      0.5
+     ],
+     "zoom": [
+      1.44,
+      1.4976
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-zumbi-feliz",
+       "x": 0.3,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "escreve"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "vitorio-nervoso",
+       "x": 0.75,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1701,16 +2436,62 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "anda",
-       "ate": 0.88,
-       "quando": "professor",
-       "duracao": 0.6
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "PRA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.5249999999999999,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "pose-zumbi-apontando",
+       "x": 0.35,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "vitorio-fugindo",
+       "x": 0.7,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "espelhar": true,
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.88,
+         "quando": "professor",
+         "duracao": 0.6
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1742,10 +2523,6 @@
        "quando": 0.05
       },
       {
-       "tipo": "pulo",
-       "quando": "gritou"
-      },
-      {
        "tipo": "pulinho",
        "quando": 1.6
       }
@@ -1767,10 +2544,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.13
-      },
-      {
-       "tipo": "pulo",
-       "quando": "gritou"
       },
       {
        "tipo": "pulinho",
@@ -1796,16 +2569,85 @@
        "quando": 0.21000000000000002
       },
       {
-       "tipo": "pulo",
-       "quando": "gritou"
-      },
-      {
        "tipo": "pulinho",
        "quando": 2.0
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "INTEIRA",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "aluna-rindo",
+       "x": 0.2,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "gritou"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluna-gritando",
+       "x": 0.5,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "gritou"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "aluno-apontando",
+       "x": 0.8,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.8000000000000003
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "gritou"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1834,10 +2676,6 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulinho",
-       "quando": "concerteza"
       }
      ]
     },
@@ -1858,7 +2696,55 @@
       "duracao": 0.35
      }
     }
-   ]
+   ],
+   "divide": {
+    "em": "ORGULHOSO",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.5735,
+      0.5
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "vitorio-sorrindo",
+       "x": 0.4,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "concerteza"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-prova",
+       "x": 0.747,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
@@ -1886,15 +2772,7 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
-      {
-       "tipo": "anda",
-       "ate": 0.5,
-       "quando": "caneta",
-       "duracao": 0.6
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -1911,15 +2789,65 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "COM",
+    "depois": {
+     "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-quadra-festa.png",
+     "centro": [
+      0.502,
+      0.5
+     ],
+     "zoom": [
+      1.56,
+      1.6224
+     ],
+     "camadas": [
       {
-       "tipo": "pulo",
-       "quando": "vermelha"
+       "tipo": "peca",
+       "peca": "duda-corrigindo",
+       "x": 0.254,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.5,
+         "quando": "caneta",
+         "duracao": 0.6
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-caneta-vermelha",
+       "x": 0.75,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "vermelha"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   }
  ],
  "final": 0.35

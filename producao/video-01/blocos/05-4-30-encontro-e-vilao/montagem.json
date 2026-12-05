@@ -13,7 +13,15 @@
  "narracao": {
   "audio": "../../../../roteiros/01-zero-vira-zumbi/narracao/05-4-30-encontro-e-vilao/narracao-bruta.mp3",
   "alinhamento": "../../../../roteiros/01-zero-vira-zumbi/narracao/05-4-30-encontro-e-vilao/alinhamento.json",
-  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)"
+  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)",
+  "silenciar": [
+   {
+    "gravacao": 1,
+    "de": 21.05,
+    "ate": 21.45,
+    "o_que": "murmúrio depois de \"levantou\" (sons_fora_do_texto + transcrição local: nenhuma palavra)"
+   }
+  ]
  },
  "legenda": {
   "chaves": [

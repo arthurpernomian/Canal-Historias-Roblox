@@ -720,11 +720,42 @@ Detalhes em `producao/som.md`.
   - "Aprovo as 3 narrações": as narrações de 2 a 3 min do S01, do S02 e do
     S03. Próximo: os prompts das peças novas.
 
+### Decisões de 05/12/2026 (respostas do usuário)
+
+- **Vídeo 01** [usuário]: "Termine o vídeo 1 para eu analisar e te falar se
+  gosto ou não". Ele ainda não deu opinião. Pediu também "Faça os ajustes":
+  os 3 ajustes propostos (blocos 16 e 17 com mais cortes, os sons fora do
+  texto e os efeitos mudos) e as peças que faltam ("3 - Gere o prompt": o
+  lote 5).
+- **A ordem** [usuário]: "Vão vir 2 shorts antes da história 21. O da
+  diretora e o preso no armário com a crush". A ideia 31 ("preso no armário
+  com a minha crush") vira **Short**, e não vídeo longo; a base longa de
+  05/12 fica guardada como rascunho.
+- **Os créditos da ElevenLabs gastos fora deste projeto** [usuário]: "Sei da
+  onde foi". **O limite subiu** porque o usuário comprou créditos extras
+  ("comprei extras").
+- **O Short trailer** fica para depois [usuário]. Quando for feito, usa a
+  identidade dos Shorts e imagens novas, em pé.
+- **Retenção** [usuário]: "Analise os vídeos do Drive e desmembre frame a
+  frame para entender as técnicas... como ele faz para manter a atenção,
+  gerar curiosidade, manter o interesse e fazer o espectador ficar até o
+  final do vídeo. Use essas informações sempre nos nossos vídeos." Vira parte
+  do cérebro e do manual de produção.
+- **Shorts** [usuário]: "Shorts tem que ser analisado como shorts. Crie uma
+  identidade visual e de conteúdo separada das de vídeos longos."
+- **Identidade** [usuário]: "Use sempre a identidade visual e identidade de
+  conteúdo definida por nós ao longo desse projeto."
+- **O manual de produção** [usuário]: o PDF "Bases_Criação_Canal_do_0.pdf"
+  (os prompts 1A, 1B, 2A e 2B: Guia Visual, plano de edição, Manual de
+  Roteiro e roteiro de cada vídeo), "Preencha com as informações que já temos
+  e adicione no nosso manual de produção de vídeos". O PDF está em
+  `docs/recebidos/`.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
 |---|---|---|
-| História 21 reservada; o usuário quer outra história antes (qual? proposta: a 22). A 20 está aprovada e respondida; a narração dela passa pela aprovação | usuário | `ideias/banco-de-ideias.md` |
+| Antes da história 21 vêm 2 Shorts: o da diretora (S01) e o do armário (05/12/2026). A 20 está aprovada e respondida; a narração dela passa pela aprovação; quando ela entra na fila, o usuário ainda não disse | usuário | `ideias/banco-de-ideias.md` |
 | Gerar as 15 folhas de personagem do vídeo 01 (a aparência foi aprovada em 04/12/2026) e as imagens do resto do vídeo | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/imagens.md` |
 | As duas histórias do teste do cérebro (o fantasma no banheiro e "E se a Terra parasse de girar por 1 segundo?"): entram no banco de ideias? Em 04/12/2026: "Ainda não aprovei" | usuário | `cerebro/testes/rodada-2-resposta.md` |
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
@@ -951,3 +982,9 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   24 horas" (vizinhos, trolagem, fim de semana trancados na escola, segunda
   dormindo nas aulas) [usuário]; virou a ideia 31 e a base
   `roteiros/31-preso-no-armario/historia.md` [proposta, esperando aprovação].
+- 05/12/2026: respostas do usuário: terminar o vídeo 01 para ele analisar,
+  com os ajustes e o lote 5; 2 Shorts antes da 21 (a diretora e o armário,
+  que vira Short); os créditos ele sabe de onde vieram e comprou extras; o
+  trailer fica para depois, com a identidade dos Shorts; análise de retenção
+  dos vídeos do Drive para usar sempre; identidade separada dos Shorts; o
+  manual de produção a partir do PDF dele [usuário].

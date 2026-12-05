@@ -1,0 +1,320 @@
+{
+ "sobre": "Efeitos sonoros provisórios, baixados do Mixkit (mixkit.co) pelo montar_teste.py na hora de montar e guardados em producao/efeitos/cache/ (fora do git). Licença: Mixkit Sound Effects Free License (uso grátis em vídeos, inclusive comerciais, sem crédito obrigatório; não pode redistribuir o arquivo solto, por isso não vão para o git). Escolhidos em 05/12/2026 [minha escolha, provisório]: de onde vêm os efeitos ainda é decisão do usuário (DECISOES.md, parte 9). Campos: id e titulo no Mixkit, ate_s = o efeito é cortado nesse tamanho (ou no fim da linha, o que vier antes), nivel_db = volume em relação à voz. Os efeitos 'chiado de alto-falante', 'gemido de zumbi', 'rangido longo', 'trovão' e 'rebobinar' são feitos pelo próprio script e não estão aqui. Sem som ainda: batida de funk, impressora, impressora engasgando, xerox, ronco de estômago e freada.",
+ "efeitos": {
+  "caneta riscando": {
+   "id": 2998,
+   "titulo": "Pen marker line",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -10
+  },
+  "canetão riscando": {
+   "id": 2998,
+   "titulo": "Pen marker line",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2998/2998-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -10
+  },
+  "brilho do meteoro": {
+   "id": 2350,
+   "titulo": "Magic sparkle whoosh",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2350/2350-preview.mp3",
+   "ate_s": 2.5,
+   "nivel_db": -12
+  },
+  "brilho no dente": {
+   "id": 871,
+   "titulo": "Fairy magic sparkle",
+   "url": "https://assets.mixkit.co/active_storage/sfx/871/871-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -12
+  },
+  "risada da plateia": {
+   "id": 424,
+   "titulo": "Crowd laugh",
+   "url": "https://assets.mixkit.co/active_storage/sfx/424/424-preview.mp3",
+   "ate_s": 3.0,
+   "nivel_db": -14
+  },
+  "risada da turma": {
+   "id": 429,
+   "titulo": "Laughing teenagers",
+   "url": "https://assets.mixkit.co/active_storage/sfx/429/429-preview.mp3",
+   "ate_s": 3.0,
+   "nivel_db": -14
+  },
+  "risada": {
+   "id": 2882,
+   "titulo": "Cartoon laugh voice",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2882/2882-preview.mp3",
+   "ate_s": 2.0,
+   "nivel_db": -12
+  },
+  "risada com ronquinho": {
+   "id": 414,
+   "titulo": "Laughing cartoon creature",
+   "url": "https://assets.mixkit.co/active_storage/sfx/414/414-preview.mp3",
+   "ate_s": 2.5,
+   "nivel_db": -12
+  },
+  "grilo": {
+   "id": 1788,
+   "titulo": "Summer crickets loop",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1788/1788-preview.mp3",
+   "ate_s": 2.5,
+   "nivel_db": -14
+  },
+  "tique-taque": {
+   "id": 1059,
+   "titulo": "Tick tock clock close up",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1059/1059-preview.mp3",
+   "ate_s": 3.0,
+   "nivel_db": -18
+  },
+  "ronco": {
+   "id": 1911,
+   "titulo": "Sleep soft snore",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1911/1911-preview.mp3",
+   "ate_s": 3.0,
+   "nivel_db": -12
+  },
+  "rangido": {
+   "id": 337,
+   "titulo": "Wooden floorboard creak",
+   "url": "https://assets.mixkit.co/active_storage/sfx/337/337-preview.mp3",
+   "ate_s": 1.5,
+   "nivel_db": -12
+  },
+  "porta batendo": {
+   "id": 194,
+   "titulo": "Slamming a door",
+   "url": "https://assets.mixkit.co/active_storage/sfx/194/194-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -10
+  },
+  "mordida de brócolis": {
+   "id": 2244,
+   "titulo": "Chewing something crunchy",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2244/2244-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -10
+  },
+  "esbarrão": {
+   "id": 2151,
+   "titulo": "Soft quick punch",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2151/2151-preview.mp3",
+   "ate_s": 0.8,
+   "nivel_db": -10
+  },
+  "caixa registradora": {
+   "id": 1993,
+   "titulo": "Clinking coins",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1993/1993-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -12
+  },
+  "apito do megafone": {
+   "id": 2129,
+   "titulo": "Microphone distortion",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2129/2129-preview.mp3",
+   "ate_s": 1.5,
+   "nivel_db": -16
+  },
+  "microfonia": {
+   "id": 2129,
+   "titulo": "Microphone distortion",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2129/2129-preview.mp3",
+   "ate_s": 2.0,
+   "nivel_db": -16
+  },
+  "zumbido de mosca": {
+   "id": 41,
+   "titulo": "Large fly buzzing",
+   "url": "https://assets.mixkit.co/active_storage/sfx/41/41-preview.mp3",
+   "ate_s": 1.5,
+   "nivel_db": -12
+  },
+  "vinheta de jornal": {
+   "id": 1151,
+   "titulo": "Intro news sound",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1151/1151-preview.mp3",
+   "ate_s": 3.0,
+   "nivel_db": -12
+  },
+  "vaca tossindo": {
+   "id": 2224,
+   "titulo": "Man coughing",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2224/2224-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -10
+  },
+  "três tombos": {
+   "id": 753,
+   "titulo": "Heavy fall into mud",
+   "url": "https://assets.mixkit.co/active_storage/sfx/753/753-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -10
+  },
+  "sinal da escola": {
+   "id": 580,
+   "titulo": "School calling bell",
+   "url": "https://assets.mixkit.co/active_storage/sfx/580/580-preview.mp3",
+   "ate_s": 3.0,
+   "nivel_db": -14
+  },
+  "portão rangendo": {
+   "id": 1163,
+   "titulo": "Door creak opened by the wind",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1163/1163-preview.mp3",
+   "ate_s": 2.5,
+   "nivel_db": -12
+  },
+  "portão batendo": {
+   "id": 1924,
+   "titulo": "Gate latch click",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1924/1924-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -10
+  },
+  "porta de carro batendo": {
+   "id": 1564,
+   "titulo": "Car door slam",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1564/1564-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -10
+  },
+  "pingo": {
+   "id": 1879,
+   "titulo": "Bathroom sink water drip",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1879/1879-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -12
+  },
+  "pia entupida": {
+   "id": 1877,
+   "titulo": "Sink underwater drain",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1877/1877-preview.mp3",
+   "ate_s": 2.5,
+   "nivel_db": -12
+  },
+  "papel caindo": {
+   "id": 1530,
+   "titulo": "Paper slide",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1530/1530-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -10
+  },
+  "interruptor": {
+   "id": 2585,
+   "titulo": "On or off light switch tap",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2585/2585-preview.mp3",
+   "ate_s": 0.6,
+   "nivel_db": -10
+  },
+  "martelo de juiz": {
+   "id": 830,
+   "titulo": "Hammer hit on wood",
+   "url": "https://assets.mixkit.co/active_storage/sfx/830/830-preview.mp3",
+   "ate_s": 0.8,
+   "nivel_db": -10
+  },
+  "grito": {
+   "id": 1010,
+   "titulo": "Cartoon panic squeak",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1010/1010-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -10
+  },
+  "gemidos de zumbi em coro": {
+   "id": 1973,
+   "titulo": "Zombie monster growl",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1973/1973-preview.mp3",
+   "ate_s": 3.0,
+   "nivel_db": -12
+  },
+  "gemido de zumbi bem longo": {
+   "id": 1973,
+   "titulo": "Zombie monster growl",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1973/1973-preview.mp3",
+   "ate_s": 3.0,
+   "nivel_db": -12
+  },
+  "festa comemorando": {
+   "id": 531,
+   "titulo": "Birthday crowd party cheer",
+   "url": "https://assets.mixkit.co/active_storage/sfx/531/531-preview.mp3",
+   "ate_s": 4.0,
+   "nivel_db": -14
+  },
+  "explosão": {
+   "id": 2782,
+   "titulo": "Epic impact afar explosion",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2782/2782-preview.mp3",
+   "ate_s": 2.5,
+   "nivel_db": -12
+  },
+  "chaves balançando": {
+   "id": 1558,
+   "titulo": "Keys moving",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1558/1558-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -10
+  },
+  "canetas caindo": {
+   "id": 3141,
+   "titulo": "Small wood plank pile drop",
+   "url": "https://assets.mixkit.co/active_storage/sfx/3141/3141-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -10
+  },
+  "cadeira caindo": {
+   "id": 2182,
+   "titulo": "Wood hard hit",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2182/2182-preview.mp3",
+   "ate_s": 1.0,
+   "nivel_db": -10
+  },
+  "buzina de bicicleta": {
+   "id": 595,
+   "titulo": "Bike bell ring",
+   "url": "https://assets.mixkit.co/active_storage/sfx/595/595-preview.mp3",
+   "ate_s": 1.5,
+   "nivel_db": -12
+  },
+  "balão estourando": {
+   "id": 3069,
+   "titulo": "Game balloon or bubble pop",
+   "url": "https://assets.mixkit.co/active_storage/sfx/3069/3069-preview.mp3",
+   "ate_s": 0.8,
+   "nivel_db": -10
+  },
+  "arrulho de pomba": {
+   "id": 74,
+   "titulo": "Pigeon coo ambiance sounds",
+   "url": "https://assets.mixkit.co/active_storage/sfx/74/74-preview.mp3",
+   "ate_s": 2.5,
+   "nivel_db": -12
+  },
+  "aplausos": {
+   "id": 485,
+   "titulo": "Medium size crowd applause",
+   "url": "https://assets.mixkit.co/active_storage/sfx/485/485-preview.mp3",
+   "ate_s": 4.0,
+   "nivel_db": -14
+  },
+  "andador batendo no chão": {
+   "id": 837,
+   "titulo": "Wood hammer put down",
+   "url": "https://assets.mixkit.co/active_storage/sfx/837/837-preview.mp3",
+   "ate_s": 0.8,
+   "nivel_db": -10
+  },
+  "poste piscando": {
+   "id": 2594,
+   "titulo": "Electric buzz glitch",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2594/2594-preview.mp3",
+   "ate_s": 1.2,
+   "nivel_db": -14
+  }
+ }
+}

@@ -13,7 +13,15 @@
  "narracao": {
   "audio": "../../../../roteiros/01-zero-vira-zumbi/narracao/10-7-20-aproximacao/narracao-bruta.mp3",
   "alinhamento": "../../../../roteiros/01-zero-vira-zumbi/narracao/10-7-20-aproximacao/alinhamento.json",
-  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)"
+  "voz": "Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)",
+  "silenciar": [
+   {
+    "gravacao": 1,
+    "de": 93.32,
+    "ate": 93.67,
+    "o_que": "\"né?\" depois de \"piada...\" (a transcrição ouviu \"né?\")"
+   }
+  ]
  },
  "legenda": {
   "chaves": [

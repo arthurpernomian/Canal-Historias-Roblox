@@ -87,6 +87,14 @@
    "linhas": [
     105,
     117
+   ],
+   "silenciar": [
+    {
+     "gravacao": 1,
+     "de": 21.05,
+     "ate": 21.45,
+     "o_que": "murmúrio depois de \"levantou\" (sons_fora_do_texto + transcrição local: nenhuma palavra)"
+    }
    ]
   },
   {
@@ -101,6 +109,14 @@
    "linhas": [
     132,
     144
+   ],
+   "silenciar": [
+    {
+     "gravacao": 1,
+     "de": 44.64,
+     "ate": 45.58,
+     "o_que": "\"jiiim\" entre \"AVISEI\" e \"De quem\" (a transcrição ouviu \"Jiiiiiiim\")"
+    }
    ]
   },
   {
@@ -122,6 +138,14 @@
    "linhas": [
     202,
     232
+   ],
+   "silenciar": [
+    {
+     "gravacao": 1,
+     "de": 93.32,
+     "ate": 93.67,
+     "o_que": "\"né?\" depois de \"piada...\" (a transcrição ouviu \"né?\")"
+    }
    ]
   },
   {
@@ -150,6 +174,14 @@
    "linhas": [
     312,
     344
+   ],
+   "silenciar": [
+    {
+     "gravacao": 1,
+     "de": 19.4,
+     "ate": 19.98,
+     "o_que": "\"nem\" repetido depois de \"zumbis,\" (a transcrição ouviu \"nem... nem\")"
+    }
    ]
   },
   {
@@ -164,14 +196,16 @@
    "linhas": [
     374,
     393
-   ]
+   ],
+   "dividir_a_partir_de": 4
   },
   {
    "narracao": "17-20-25-climax-publico",
    "linhas": [
     394,
     421
-   ]
+   ],
+   "dividir_a_partir_de": 4
   },
   {
    "narracao": "18-20-25-climax-publico",

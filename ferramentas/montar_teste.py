@@ -519,6 +519,40 @@ NIVEL_DOS_EFEITOS = {'gemido de zumbi': -9, 'rangido longo': -12, 'tique-taque':
                      'trovão': -6}
 
 
+# Efeitos gravados (producao/efeitos.json): baixados na primeira vez para producao/efeitos/cache/
+CATALOGO_DE_EFEITOS = os.path.join(RAIZ, 'producao', 'efeitos.json')
+_catalogo = None
+
+
+def efeito_do_catalogo(nome):
+    """O item do catálogo de efeitos gravados para `nome` (com o arquivo baixado), ou None."""
+    global _catalogo
+    if _catalogo is None:
+        _catalogo = (json.load(open(CATALOGO_DE_EFEITOS, encoding='utf-8'))['efeitos']
+                     if os.path.exists(CATALOGO_DE_EFEITOS) else {})
+    item = _catalogo.get(nome)
+    if item is None:
+        return None
+    cache = os.path.join(RAIZ, 'producao', 'efeitos', 'cache')
+    os.makedirs(cache, exist_ok=True)
+    arq = os.path.join(cache, f"{item['id']}.mp3")
+    if not os.path.exists(arq):
+        r = subprocess.run(['curl', '-s', '-L', '--fail', '-o', arq, item['url']])
+        if r.returncode != 0:
+            return None
+    return dict(item, arquivo=arq)
+
+
+def som_do_catalogo(item, dur):
+    """O efeito gravado, mono, cortado em min(ate_s, dur) segundos, com o fim sumindo em 0,15 s."""
+    y = ler_audio(item['arquivo'])
+    ini = np.argmax(np.abs(y) > 0.01 * np.abs(y).max())  # tira o silêncio do começo
+    y = y[ini:ini + int(min(item.get('ate_s', 3.0), dur) * SR)].copy()
+    nf = min(int(0.15 * SR), len(y))
+    y[-nf:] *= np.linspace(1, 0, nf)
+    return y
+
+
 def efeito_rebobinar(mistura, a, dur, de=4.0):
     """Som de fita rebobinando: os `de` segundos antes de `a`, de trás para frente e
     acelerados para caber em `dur` segundos (fica agudo), com um chiado de motor."""
@@ -604,7 +638,8 @@ def montar_som(pasta, m, linhas, voz, pal, inicios, tempos, total):
                 if nome == 'rebobinar':
                     rebobinar.append((tempos[i][0], m['planos'][i].get('rebobinar', {}).get('duracao', 1.0)))
                     continue
-                if nome not in EFEITOS:
+                arquivo = efeito_do_catalogo(nome)
+                if nome not in EFEITOS and arquivo is None:
                     avisos.append(f'efeito sem som pronto: {nome}')
                     continue
                 a = tempos[i][0]
@@ -618,9 +653,13 @@ def montar_som(pasta, m, linhas, voz, pal, inicios, tempos, total):
                     if a is None:
                         raise SystemExit(f'plano {i + 1}: não achei "{em["quando"]}" na linha (efeitos_em)')
                     a += em.get('atraso', 0.0)
-                e = EFEITOS[nome](fim_da_linha[i] + 0.2 - a, rng)
-                if nome in NIVEL_DOS_EFEITOS:
-                    e = pos(e, nome)
+                if nome in EFEITOS:
+                    e = EFEITOS[nome](fim_da_linha[i] + 0.2 - a, rng)
+                    if nome in NIVEL_DOS_EFEITOS:
+                        e = pos(e, nome)
+                else:
+                    e = som_do_catalogo(arquivo, max(fim_da_linha[i] + 0.4 - a, 0.5))
+                    e = e / nivel_rms(e[np.abs(e) > 0.02 * np.abs(e).max()]) * nivel_voz * 10 ** (arquivo['nivel_db'] / 20)
                 ia = int(a * SR)
                 efeitos[ia:ia + len(e)] += e[:n - ia]
     if not trocas or min(t for t, _ in trocas) > 0:
