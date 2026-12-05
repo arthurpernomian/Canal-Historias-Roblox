@@ -1036,6 +1036,23 @@ perguntar ao usuário].
   sessão por engano: não se mexe nele. As sessões do canal devem começar no
   Canal-Historias-Roblox.
 
+### Título do vídeo 01 (05/12/2026, sessão "Canal Kromo 05")
+
+- [usuário] **Os 3 títulos do teste do vídeo 01**, escritos pelo usuário (no
+  lugar das 7 opções propostas), para o "Testar e comparar" do YouTube Studio:
+  1. "VIREI ZUMBI??! Nesta cidade, quem tira ZERO se transforma!🧟 | Animação Roblox" (77 caracteres)
+  2. "NUNCA tire ZERO aqui! Quem tira ZERO vira ZUMBI🧟 | Animação Roblox" (66)
+  3. "Nessa cidade quem tira ZERO vira ZUMBI e eu sou o PIOR ALUNO da escola 🧟 | animação roblox" (90)
+- Os 3 vão contra duas regras de `cerebro/postagem.md` (parte 3): "sem Roblox
+  no título" (aprovada em 05/12/2026) e "de 45 a 60 caracteres". Perguntado ao
+  usuário se a regra muda para todos os vídeos ou só para este teste; até a
+  resposta, `cerebro/postagem.md` fica como está [minha escolha].
+- [observado] Teste da API do YouTube: as 3 variáveis existem e o token é
+  trocado sem erro, mas o `channels.list` dá 403: a "YouTube Data API v3" não
+  está ligada no projeto do cliente (número 812398757668). O token do
+  Kromoverso veio sem o escopo `yt-analytics.readonly`. Pedido ao usuário:
+  ligar a API e, se quiser as estatísticas, gerar o token de novo.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -1304,3 +1321,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026: o usuário terminou o tutorial do Google Cloud e salvou no ambiente `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_KROMOVERSO` [observado: os nomes]; o teste fica para a próxima sessão, quando as variáveis passam a valer.
 - 05/12/2026: thumbnails do vídeo 01: 6 da rodada 1 guardadas; a preferida do usuário é "ZUMBI" em branco, de noite; o padrão sai do teste A/B ("as informações são mais importantes que minha opinião") [usuário]; mais expressão nas reações [usuário]; o estilo base provisório (a thumbnail que o usuário mandou) analisado; 3 prompts novos (`roteiros/01-zero-vira-zumbi/thumbnail/prompts-v2.md`) e o plano do teste em rodadas de 3 (`teste-ab.md`) [proposta].
 - 05/12/2026: a pop star se chama **Neon** [usuário]; o S04 aprovado por inteiro, com a piada do banheiro e os balões [usuário]; a namorada do Kromo: "Viollet ou Noele" [usuário; falta escolher]; título do vídeo 01: o usuário pediu ideias (7 opções em `docs/PROXIMA_SESSAO.md`, parte 6) [proposta].
+- 05/12/2026 (sessão "Canal Kromo 05"): os 3 títulos do teste do vídeo 01, escritos pelo usuário, com "| Animação Roblox" no fim [usuário]; perguntado se a regra "sem Roblox no título" e a de 45 a 60 caracteres mudam. A API do YouTube dá 403 (não ligada no projeto 812398757668); o token do Kromoverso está sem o escopo de estatísticas [observado].

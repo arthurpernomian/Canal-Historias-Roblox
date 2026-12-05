@@ -82,8 +82,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   são mais importantes que minha opinião"). Mais expressão nas reações; a
   thumbnail de estilo base do usuário é a referência provisória
   (`cerebro/thumbnail.md`, "O estilo base e o teste").
-- **O vídeo 01 ainda não é postado** ("Não posta ainda"). O título vai mudar
-  (o usuário pediu ideias; opções em `docs/PROXIMA_SESSAO.md`, parte 6).
+- **O vídeo 01 ainda não é postado** ("Não posta ainda"). Títulos: 3 do
+  usuário para o teste, com "| Animação Roblox" no fim (`DECISOES.md`,
+  "Título do vídeo 01"); falta saber se a regra "sem Roblox" muda para todos.
 - Um projeto do Google Cloud serve para todos os canais, com uma autorização
   por canal (`docs/postagem/tutorial-google-cloud.md`). Todos os canais ficam
   na mesma conta Google. Projeto criado: `postagem-canais-516815`. As chaves ficam só
@@ -189,7 +190,8 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 - Vídeo 01 pronto (`producao/video-01/video-01-1080p60.mp4`, fora do git);
   **não postar ainda** [usuário]. Google Cloud feito pelo usuário; as 3
-  variáveis estão no ambiente, ainda não testadas.
+  variáveis funcionam, mas a YouTube Data API v3 não está ligada no projeto
+  do cliente (403; o usuário liga).
 - Thumbnails do vídeo 01: 6 da rodada 1 guardadas; prompts da rodada 2 e
   plano do teste A/B prontos, esperando o ok.
 - Imagens dos Shorts S01 e S04 completas e conferidas; falta montar.

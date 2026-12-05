@@ -515,15 +515,11 @@ o S04 está aprovado por inteiro (banheiro e balões também); a namorada vai se
 chamar **Viollet ou Noele**; o título do vídeo 01: "dê ideias de título".
 Ficaram:
 
-1. **O título do vídeo 01.** O usuário pediu ideias. Opções [proposta], de 45
-   a 60 caracteres, sem "Roblox", 1 ou 2 palavras em maiúsculas:
-   1. "Nesta cidade, quem tira ZERO vira ZUMBI. Eu tirei 🧟" (51)
-   2. "Nesta cidade, quem tira ZERO vira ZUMBI... e 112 tiraram" (56)
-   3. "Vendi um gabarito FALSO e a escola inteira virou ZUMBI" (54)
-   4. "Tirei ZERO e virei ZUMBI. Só a CDF da sala pode me salvar" (57)
-   5. "Minha escola virou ZUMBI e a culpa foi minha 😭" (46)
-   6. "Quem tira ZERO aqui vira ZUMBI e só come brócolis 🥦" (51)
-   7. "Virei ZUMBI por tirar zero e a minha crush tem que me salvar" (60)
+1. **O título do vídeo 01: respondido** [usuário, 05/12/2026]. 3 títulos
+   para o "Testar e comparar" (na íntegra no `DECISOES.md`, parte 8, "Título
+   do vídeo 01"), todos terminando em "| Animação Roblox". **Falta saber:** a
+   regra "sem Roblox no título" e a de 45 a 60 caracteres mudam para todos os
+   vídeos ou só para este teste? (`cerebro/postagem.md` ainda não mudou.)
 2. **A namorada:** Viollet ou Noele? Ela fica fixa entre as histórias (hoje
    só o Kromo se repete)? O namoro é de leve, sem beijo, como a Duda? O
    cabelo loiro-mel (para não ficar igual à Malu) está ok?
@@ -536,6 +532,13 @@ Ficaram:
    Público-alvo)? Em "Testando", o token vence em 7 dias.
 5. **O canal:** já verificou pelo celular e marcou "Não é para crianças" na
    configuração do canal?
+6. **A API do YouTube** [observado em 05/12/2026]: o token é trocado sem
+   erro, mas o `channels.list` dá 403 ("YouTube Data API v3 has not been used
+   in project 812398757668"). O usuário precisa ligar a YouTube Data API v3
+   (e a Analytics) no projeto 812398757668 ou dizer se o cliente foi criado em
+   outro projeto. O token do Kromoverso veio sem `yt-analytics.readonly`.
+   Também há no ambiente `YT_TOKEN_GEOHISTORY`, `_KUBO`,
+   `_HISTORIASEMVIDEO` e `_QUADROOCULTO` (outros canais; mesmo erro).
 
 ## 7. O que mudou no fim da sessão
 
