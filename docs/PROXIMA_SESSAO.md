@@ -38,17 +38,11 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 3. **Shorts S01 e S04: as imagens estão chegando.** A montagem já aceita
    imagens em pé (`"imagens_em_pe": true` na `montagem-short.json`) e os
    prompts das cenas do S04 estão prontos (`roteiros/s04-preso-no-armario/imagens.md`).
-   - Conferidas em 05/12/2026: **S01 completo, 29 de 29**; **S04, 47 de
-     50**. Faltam no S04: as mães 11 → 12 → cena 50 (nesta ordem) e o
-     caderno aberto 29b. **A mãe da Nina mudou** [usuário] para combinar
-     com a Nina nova (pele bege-clara com sardas, cabelo preto liso com
-     franja, rabo de cavalo com lenço vermelho); as versões antigas estão em
-     `imagens/antigas/` (`-mae-antiga`) e não se usam. Todas as folhas
-     estão no `FOLHAS` do `avatar_pecas.py` (o recorte junta corações e
-     notinhas soltas ao desenho do seu quarto). A Nina antiga (cabelo
-     crespo) também fica em `antigas/` e **não se usa** [usuário].
-   - **[usuário]** gerar as que faltam; **[eu]** conferir cada uma, depois
-     escrever o `montagem.json` de cada Short (base `montagem-short.json`,
+   - **As imagens dos dois Shorts estão completas** (05/12/2026): S01, 29;
+     S04, 50 e o caderno 29b, com a Nina nova e a mãe nova dela [usuário].
+     As antigas ficam em `imagens/antigas/` e **não se usam**. Todas as
+     folhas estão no `FOLHAS` do `avatar_pecas.py`.
+   - **[eu]** escrever o `montagem.json` de cada Short (base `montagem-short.json`,
      Kromo pelas peças oficiais) e passar no `conferir_padrao.py` com os
      alvos de Short.
    - **[usuário]** a voz dos Shorts: "Ainda não grave as vozes". Calcular o
@@ -369,6 +363,8 @@ ainda falta decidir está no `DECISOES.md`, parte 9.
   mandadas); 55 imagens dos Shorts S01 e S04 conferidas e guardadas; o
   `avatar_pecas.py` junta as partes soltas de cada quarto; prompt 29b (o
   caderno com a Nina nova). Parte 1 reescrita.
+- 05/12/2026 (noite): S04 completo; grito de menina no começo do vídeo 01
+  (vídeo, partes e compactado refeitos).
 - 05/12/2026 (noite): 6 zips conferidos (S01 completo; S04 47 de 50); a
   mãe da Nina muda [usuário]; prompts 11, 12 e 50 refeitos e mandados.
 

@@ -906,6 +906,16 @@ perguntar ao usuário].
   dourados, blusa laranja, jeans e sandálias vermelhas [minha escolha no
   detalhe]. A mãe do Kromo fica igual. As folhas 11 e 12 e a cena 50
   voltam para gerar de novo; as antigas ficaram em `imagens/antigas/`.
+- As 4 que faltavam chegaram e estão boas: **S04 completo** (50 imagens e o
+  caderno 29b) [observado].
+- **O grito da aluna no começo do vídeo 01 trocou** [usuário: "Está
+  parecendo o grito de um rato. Use o grito de uma menina de
+  aproximadamente 10 anos. Não tão fino e agudo"]. O antigo ("Cartoon panic
+  squeak", uns 1650 Hz) saiu; entrou o "Ah woman exclamation of pain" do
+  Mixkit (id 2205), subido 4 semitons para soar como menina: uns 600 Hz
+  [medido; minha escolha: o Mixkit não tem grito de criança sozinha]. O
+  catálogo de efeitos ganhou o campo `semitons`. O vídeo 01 cheio, as 4
+  partes e a versão compactada foram refeitos com o grito novo.
 
 ## 9. O que falta decidir
 
@@ -917,7 +927,7 @@ perguntar ao usuário].
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Nome do canal (ideias propostas em 03/12/2026; minha recomendação: Kromoverso) | usuário | `ideias/nomes-do-canal.md` |
 | Marcar os vídeos como "conteúdo para crianças" (decidir antes de criar o canal) | usuário | `referencias/analise-canais.md` |
-| Os Shorts de história (2 a 3 min): o S01 está completo (29 de 29); no S04 faltam 4 (as mães 11 e 12 com a mãe nova da Nina, a cena 50 e o caderno 29b); os prompts do S02 e do S03 esperam a vez | usuário gera no ChatGPT | `roteiros/s0*/imagens.md` |
+| Os Shorts de história (2 a 3 min): as imagens do S01 e do S04 estão completas; falta o `montagem.json` de cada um; os prompts do S02 e do S03 esperam a vez | usuário gera no ChatGPT | `roteiros/s0*/imagens.md` |
 | O lote 5 do vídeo 01 (2 folhas e a mosca) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/lote-5-imagens.md` |
 | Animar em 3D no Roblox Studio: em aberto, para o futuro (04/12/2026) | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
@@ -1167,3 +1177,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 05/12/2026: a Malu (história 21) loira-platinada, sem boné [usuário]; a pop star guardada em `cerebro/personagens/` [usuário; descrição proposta].
 - 05/12/2026: 55 imagens dos Shorts S01 e S04 conferidas e guardadas; a Nina antiga não se usa [usuário]; o vídeo 01 cheio mandado em 4 partes e compactado [usuário].
 - 05/12/2026: S01 completo (29 imagens); S04 com 47 de 50; a mãe da Nina muda para combinar com a Nina nova [usuário]; 11, 12 e 50 voltam para gerar.
+- 05/12/2026: S04 completo; o grito da aluna do vídeo 01 virou grito de menina (Mixkit 2205, +4 semitons) [usuário]; vídeo 01 refeito.

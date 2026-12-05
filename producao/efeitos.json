@@ -1,5 +1,5 @@
 {
- "sobre": "Efeitos sonoros, baixados do Mixkit (mixkit.co) pelo montar_teste.py na hora de montar e guardados em producao/efeitos/cache/ (fora do git). Licença: Mixkit Sound Effects Free License (uso grátis em vídeos, inclusive comerciais, sem crédito obrigatório; não pode redistribuir o arquivo solto, por isso não vão para o git). Escolhidos em 05/12/2026 [minha escolha]; o Mixkit é a fonte aprovada pelo usuário (05/12/2026). Os 6 que faltavam (funk, xerox, impressora, impressora engasgando, freada, ronco) entraram em 05/12/2026: o Mixkit não tem freada de carro nem batida de funk, e no lugar vão arranhões de disco de DJ [minha escolha]. Campos: id e titulo no Mixkit, ate_s = o efeito é cortado nesse tamanho (ou no fim da linha, o que vier antes), nivel_db = volume em relação à voz. Os efeitos 'chiado de alto-falante', 'gemido de zumbi', 'rangido longo', 'trovão' e 'rebobinar' são feitos pelo próprio script e não estão aqui.",
+ "sobre": "Efeitos sonoros, baixados do Mixkit (mixkit.co) pelo montar_teste.py na hora de montar e guardados em producao/efeitos/cache/ (fora do git). Licença: Mixkit Sound Effects Free License (uso grátis em vídeos, inclusive comerciais, sem crédito obrigatório; não pode redistribuir o arquivo solto, por isso não vão para o git). Escolhidos em 05/12/2026 [minha escolha]; o Mixkit é a fonte aprovada pelo usuário (05/12/2026). Os 6 que faltavam (funk, xerox, impressora, impressora engasgando, freada, ronco) entraram em 05/12/2026: o Mixkit não tem freada de carro nem batida de funk, e no lugar vão arranhões de disco de DJ [minha escolha]. Campos: id e titulo no Mixkit, ate_s = o efeito é cortado nesse tamanho (ou no fim da linha, o que vier antes), nivel_db = volume em relação à voz, semitons = sobe o tom do efeito (opcional). Os efeitos 'chiado de alto-falante', 'gemido de zumbi', 'rangido longo', 'trovão' e 'rebobinar' são feitos pelo próprio script e não estão aqui.",
  "efeitos": {
   "caneta riscando": {
    "id": 2998,
@@ -219,11 +219,13 @@
    "nivel_db": -10
   },
   "grito": {
-   "id": 1010,
-   "titulo": "Cartoon panic squeak",
-   "url": "https://assets.mixkit.co/active_storage/sfx/1010/1010-preview.mp3",
+   "id": 2205,
+   "titulo": "Ah woman exclamation of pain",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2205/2205-preview.mp3",
+   "semitons": 4,
    "ate_s": 1.0,
-   "nivel_db": -10
+   "nivel_db": -10,
+   "nota": "Grito de menina de uns 10 anos: o grito de mulher subido 4 semitons (tom e timbre juntos, uns 600 Hz). Trocado em 05/12/2026 [usuário: o antigo, 'Cartoon panic squeak', de uns 1650 Hz, 'parecendo o grito de um rato']."
   },
   "gemidos de zumbi em coro": {
    "id": 1973,

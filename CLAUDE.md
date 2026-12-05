@@ -152,7 +152,7 @@ lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 Rode o Python sempre com `-I`. Os comandos mais usados:
 
 ```
-python3 -I -m pytest -q ferramentas/                  # os testes (144 passavam em 05/12/2026)
+python3 -I -m pytest -q ferramentas/                  # os testes (145 passavam em 05/12/2026)
 python3 -I ferramentas/roteiro_medir.py roteiros/PASTA/roteiro.md --preencher
 python3 -I ferramentas/narrar.py PASTA                # mostra os caracteres (custo: × 0,44 crédito); não gasta
 python3 -I ferramentas/narrar.py PASTA --confirmar    # gera a voz: gasta créditos, pergunte antes
@@ -196,9 +196,10 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 - Vídeo 01 pronto para postar em 1080p60 (`--qps 60 --crf 18`), mandado ao
   usuário em 4 partes (o chat aceita até 400 MB) e compactado.
-- Shorts: o S01 está completo (29 imagens); o S04 tem 47 de 50, já
-  conferidas e no `FOLHAS`. A Nina antiga e a mãe antiga dela não se usam
-  (`imagens/antigas/`). Faltam as mães (11, 12), a cena 50 e o caderno 29b.
+- Shorts: as imagens do S01 e do S04 estão completas e conferidas. A Nina
+  antiga e a mãe antiga dela não se usam (`imagens/antigas/`). Próximo: o
+  `montagem.json` de cada um.
+- O grito da aluna no começo do vídeo 01 agora é de menina (05/12/2026).
 - Esperando o usuário: a narração da história 20, o prefeito
   e a Vó Dita (história 21), os efeitos novos e o nome da pop star.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

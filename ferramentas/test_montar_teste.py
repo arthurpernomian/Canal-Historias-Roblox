@@ -434,3 +434,16 @@ def test_cobrir_corta_a_imagem_alta_demais_por_cima_e_por_baixo():
     import montar_teste as mt
     im = Image.new('RGB', (900, 2400), (0, 0, 0))
     assert mt.cobrir(im, (1296, 2304)).size == (1296, 2304)
+
+
+def test_mudar_tom_sobe_a_frequencia_e_encurta():
+    import numpy as np
+    from montar_teste import SR, mudar_tom
+    t = np.arange(SR) / SR
+    y = np.sin(2 * np.pi * 400 * t)
+    z = mudar_tom(y, 12)  # uma oitava acima
+    assert abs(len(z) - SR // 2) <= 1
+    espectro = np.abs(np.fft.rfft(z))
+    pico = np.argmax(espectro) * SR / len(z)
+    assert abs(pico - 800) < 5
+    assert mudar_tom(y, 0) is y

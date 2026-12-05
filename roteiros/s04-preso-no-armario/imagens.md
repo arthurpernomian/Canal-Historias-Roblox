@@ -1,17 +1,15 @@
 # Short S04: as imagens (lote único, em pé, para a narração de 2:48)
 
-> **Chegaram em 05/12/2026 (conferidas):** 47 das 50 imagens: a folha do
-> Seu Gervásio (2), os 14 cenários, os 7 objetos (a folha 29 vale só nos
-> desenhos 1, 3 e 4), as 8 folhas da Nina nova e 16 das 17 cenas
-> [observado]. A Nina antiga (cabelo crespo) foi para `imagens/antigas/` e
-> não se usa [usuário: "Não use as imagens referentes a caracterização
-> antiga da nina"]. **A mãe da Nina também muda** [usuário, 05/12/2026]:
-> agora pele bege-clara com sardas, cabelo preto liso com franja, rabo de
-> cavalo baixo com lenço vermelho. As folhas 11 e 12 e a cena 50 antigas
-> foram para `imagens/antigas/` (`-mae-antiga`). **Faltam 4:** 11 → 12 →
-> 50 (nesta ordem, uma anexa a outra) e o caderno aberto (29b). Os 6
+> **Chegaram em 05/12/2026 (conferidas): as 50 imagens e o caderno 29b,
+> completo** [observado]. A Nina antiga (cabelo crespo) e a mãe antiga dela
+> ficam em `imagens/antigas/` e não se usam [usuário: "Não use as imagens
+> referentes a caracterização antiga da nina"; "A mãe da Nina também
+> muda"]. A mãe nova da Nina (pele bege-clara com sardas, cabelo preto liso
+> com franja, rabo de cavalo com lenço vermelho) saiu igual nas folhas 11 e
+> 12 e na cena 50; a mãe do Kromo continua a mesma. O caderno aberto (29b)
+> tem a Nina nova e o fundo transparente limpo (testado sobre azul). Os 6
 > cenários em 1024 x 1536 perdem uns 80 px de cada lado; nada importante
-> sai [medido].
+> sai [medido]. Próximo passo: o `montagem.json`.
 
 Situação em 05/12/2026: a base (`historia.md`) e a narração (`roteiro.md`,
 2:48) foram **aprovadas pelo usuário** ("Aprovo. Preso no armário com a

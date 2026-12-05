@@ -544,9 +544,23 @@ def efeito_do_catalogo(nome):
     return dict(item, arquivo=arq)
 
 
+def mudar_tom(y, semitons):
+    """Sobe (ou desce) o som `semitons` semitons tocando-o mais rápido (ou devagar): o tom e o
+    timbre sobem juntos, como uma voz de criança no lugar da de adulto. O som fica mais curto."""
+    if not semitons:
+        return y
+    fator = 2 ** (semitons / 12)
+    n = int(len(y) / fator)
+    pos = np.arange(n) * fator
+    base = np.arange(len(y))
+    if y.ndim == 1:
+        return np.interp(pos, base, y)
+    return np.stack([np.interp(pos, base, y[:, c]) for c in range(y.shape[1])], axis=1)
+
+
 def som_do_catalogo(item, dur):
     """O efeito gravado, mono, cortado em min(ate_s, dur) segundos, com o fim sumindo em 0,15 s."""
-    y = ler_audio(item['arquivo'])
+    y = mudar_tom(ler_audio(item['arquivo']), item.get('semitons', 0))
     ini = np.argmax(np.abs(y) > 0.01 * np.abs(y).max())  # tira o silêncio do começo
     y = y[ini:ini + int(min(item.get('ate_s', 3.0), dur) * SR)].copy()
     nf = min(int(0.15 * SR), len(y))
