@@ -1,6 +1,6 @@
 # Short S03: "Meu TÊNIS novo CORRE SOZINHO 👟": a narração (2 a 3 min)
 
-Situação em 04/12/2026: **proposta, esperando a aprovação do usuário.** É a
+Situação em 04/12/2026: **aprovada pelo usuário ("Aprovo as 3 narrações", 04/12/2026).** É a
 versão de 2 a 3 min, depois do pedido do usuário ("Faça shorts com 2 a 3
 minutos de duração"). A de 1 min (aprovada) ficou na história do Git; tudo o
 que ela tinha continua aqui.

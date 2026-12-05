@@ -4,7 +4,7 @@ Medida [medido com o `roteiro_medir.py`]: 622 palavras, 98 linhas, 2:53 a 215
 palavras por minuto, 34 linhas por minuto. As linhas com mais de 3 s viram
 dois cortes na montagem, para chegar aos 35 a 45 cortes por minuto.
 
-Situação em 04/12/2026: **proposta, esperando a aprovação do usuário.** É a
+Situação em 04/12/2026: **aprovada pelo usuário ("Aprovo as 3 narrações", 04/12/2026).** É a
 versão de 2 a 3 min, feita depois do pedido do usuário ("Faça shorts com 2 a 3
 minutos de duração"). A de 1 min ficou na história do Git.
 
