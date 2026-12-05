@@ -42,8 +42,16 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      "Postagem-Canais" criado (ID `postagem-canais-516815`, na organização
      "arthur77atendimento-org"). Todos os canais ficam na mesma conta Google
      [usuário].
-   - **[usuário]** Seguir o tutorial e pôr no ambiente as variáveis `YT_CLIENT_ID`, `YT_CLIENT_SECRET`
-     e `YT_TOKEN_KROMOVERSO`. Elas só valem numa sessão aberta depois.
+   - **Feito pelo usuário em 05/12/2026:** tutorial seguido; as variáveis
+     `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_KROMOVERSO` estão salvas no
+     ambiente [observado: os nomes aparecem no ambiente; os valores ninguém vê].
+     **[eu] Primeira coisa da próxima sessão:** conferir se as 3 existem
+     (`env`, sem imprimir os valores) e chamar `channels.list?part=snippet&mine=true`
+     (1 unidade da cota, só leitura) para ver se o token é do Kromoverso.
+     Confirmar com o usuário que o app está "Em produção" (em "Testando", o
+     token vence em 7 dias).
+   - Outros canais: o mesmo Client ID e o mesmo secret; a Parte 5 de novo,
+     escolhendo o outro canal, e uma variável `YT_TOKEN_<NOME>` por canal.
    - **[usuário]** Verificar o canal pelo celular (YouTube Studio →
      Configurações → Canal → Qualificação para recursos) e marcar "Não é
      para crianças" na configuração do canal.
