@@ -19,3 +19,5 @@ producao/efeitos/cache/
 producao/video-01/juntar-log.txt
 producao/video-01/conferir-log.txt
 producao/efeitos/amostra/*.mp3
+# versões de postar em 1080p60: grandes demais para o git; vão para o usuário pelo chat
+producao/testes/*/*-1080p60.mp4
