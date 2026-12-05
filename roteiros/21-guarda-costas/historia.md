@@ -46,11 +46,15 @@ Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
 - **Cenários:** os vazios da tabela de lugares, no fim.
 - **Personagens do vídeo, com a descrição fixa:**
   - **Malu:** menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D
-    simples de desenho, no visual do Roblox; cabelo preto cacheado e volumoso,
-    preso em dois coques altos e redondos; pele negra e bochechas coradas;
-    camiseta laranja lisa por baixo de uma jaqueta jeans e bermuda
-    azul-marinho; tênis brancos com meias laranja. No campinho, luvas de
-    goleira laranja. Nada lilás nela: o lilás é a pista da avó.
+    simples de desenho, no visual do Roblox; cabelo loiro-platinado bem
+    clarinho, quase branco, liso e levemente ondulado nas pontas, comprido até
+    a cintura, solto, com franja repartida no meio e mechas soltas no rosto;
+    pele clara bege-rosada e bochechas bem coradas; sobrancelhas loiras finas;
+    camiseta regata branca lisa, calça larga preta com estrelas brancas grandes
+    estampadas e tênis brancos. Sem boné e sem nada na cabeça. No campinho,
+    luvas de goleira laranja. Nada lilás nela: o lilás é a pista da avó.
+    [usuário, 05/12/2026: "quero que se pareça com a menina de cabelo branco,
+    mas sem o boné"; referência em `referencias/malu-referencia-do-usuario.jpg`]
   - **Prefeito Leopoldo:** homem de uns 40 anos, com cabeça e corpo de blocos
     e rosto 2D simples de desenho, no visual do Roblox; topete preto alto e
     brilhante; pele negra, rosto sem barba; terno azul-royal, camisa branca,

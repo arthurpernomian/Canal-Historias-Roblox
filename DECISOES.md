@@ -864,6 +864,20 @@ estão juntos em `roteiros/s04-preso-no-armario/nina-nova-prompts.md`. A mãe
 da Nina ficou como estava (pele marrom-média, cabelo crespo) [minha escolha;
 perguntar ao usuário].
 
+### A Malu e a pop star (05/12/2026)
+
+- [usuário] A Malu, filha do prefeito (história 21, guarda-costas): "quero que
+  se pareça com a menina de cabelo branco, mas sem o boné". Nova descrição na
+  `roteiros/21-guarda-costas/historia.md`: cabelo loiro-platinado quase branco,
+  liso, até a cintura; pele clara bege-rosada, bochechas coradas; regata
+  branca, calça larga preta com estrelas brancas, tênis brancos; sem boné.
+  Referência em `roteiros/21-guarda-costas/referencias/`. O pai (o prefeito) e
+  a avó (Vó Dita) continuam de pele negra: perguntar ao usuário se mudam.
+- [usuário] Uma pop star ou celebridade para histórias futuras, a partir de
+  uma imagem de referência: descrição fixa [proposta] em
+  `cerebro/personagens/LEIAME.md` (a blusa cobre a barriga e ela tem uns 17
+  anos, para o público infantil) [minha escolha].
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -1121,3 +1135,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   [minha escolha, autorizada]; Shorts com imagens em pé de verdade
   (`"imagens_em_pe"`) [autorizado pelo usuário].
 - 05/12/2026: a Nina do S04 trocou de aparência (cabelo preto liso, boné vermelho para trás, pele bege-clara, sardas) [usuário].
+- 05/12/2026: a Malu (história 21) loira-platinada, sem boné [usuário]; a pop star guardada em `cerebro/personagens/` [usuário; descrição proposta].
