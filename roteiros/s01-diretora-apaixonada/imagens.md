@@ -495,7 +495,7 @@ Folha de personagem com 4 desenhos, numa grade de 2 por 2, cada desenho inteiro 
 
 Os personagens: 4 alunos diferentes de uns 10 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox, com tons de pele de gente de verdade, nenhum amarelo.
 
-1. Em cima, à esquerda: um menino de pele marrom-escura, cabelo crespo curtinho, camiseta azul e bermuda cinza, espirrando bem alto, de olhos fechados, com gotinhas voando.
+1. Em cima, à esquerda: um menino de pele parda (marrom-clara), cabelo preto liso curtinho, camiseta azul e bermuda cinza, espirrando bem alto, de olhos fechados, com gotinhas voando.
 2. Em cima, à direita: uma menina de pele bege-rosada, rabo de cavalo loiro e moletom rosa, de frente, olhando para cima de boca aberta.
 3. Embaixo, à esquerda: um menino de pele morena clara, cabelo preto liso e camiseta vermelha, virando a cabeça por cima do ombro, surpreso.
 4. Embaixo, à direita: uma menina de pele marrom-clara, tranças compridas e camiseta verde-água, rindo com a mão na boca e apontando para a direita.
@@ -744,7 +744,7 @@ Salve como `roteiros/s01-diretora-apaixonada/imagens/cena-patio-alunos.png`. Ane
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
 
-Use as imagens anexadas como referência exata do estilo e do lugar. O pátio da escola da imagem anexada, cheio de alunos, em pé (retrato), visto em primeira pessoa, na altura dos olhos de uma criança: uns 20 alunos de uns 10 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox, com roupas coloridas variadas e tons de pele de gente de verdade, do bege-rosado ao marrom-escuro, nenhum amarelo; todos parados, virados para a frente, olhando para quem vê a imagem, de boca aberta, alguns cochichando e um apontando. As cabeças ficam no terço de cima e no meio da largura; o poste com o alto-falante do lado esquerdo. Nada importante na beirada da direita nem na quinta parte de baixo.
+Use as imagens anexadas como referência exata do estilo e do lugar. O pátio da escola da imagem anexada, cheio de alunos, em pé (retrato), visto em primeira pessoa, na altura dos olhos de uma criança: uns 20 alunos de uns 10 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox, com roupas coloridas variadas e tons de pele de gente de verdade, do bege-rosado ao pardo (marrom-médio), sem pele escura, nenhum amarelo; todos parados, virados para a frente, olhando para quem vê a imagem, de boca aberta, alguns cochichando e um apontando. As cabeças ficam no terço de cima e no meio da largura; o poste com o alto-falante do lado esquerdo. Nada importante na beirada da direita nem na quinta parte de baixo.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato vertical 9:16. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```

@@ -25,7 +25,7 @@ PERSONAGENS DE CADA VÍDEO
 Cada pedido traz a descrição fixa do personagem. Use exatamente essa descrição, sem inventar detalhes novos, e o personagem sai igual em todas as imagens do mesmo vídeo.
 
 OS LUGARES E AS PESSOAS DO FUNDO
-O arquivo 04-cenarios-e-figurantes.jpg mostra o mundo do canal num dia claro: cores vivas, árvores de blocos e pessoas de blocos com rosto 2D simples, como o do Kromo. Use esse arquivo só como referência de estilo: a luz vem da linha do tema, e o lugar e as pessoas vêm do pedido. Erros que já aconteceram e não podem se repetir: céu nublado e cinzento, cores apagadas, lugar escuro e sem cor (a noite também é colorida), rosto de filme de animação, com olhos de íris e cílios, texto em faixas, papéis ou telas, e pessoas com a pele amarela do Roblox clássico. As pessoas têm tons de pele de gente de verdade, do bege-rosado ao marrom-escuro, variados numa multidão; só os zumbis são verdes.
+O arquivo 04-cenarios-e-figurantes.jpg mostra o mundo do canal num dia claro: cores vivas, árvores de blocos e pessoas de blocos com rosto 2D simples, como o do Kromo. Use esse arquivo só como referência de estilo: a luz vem da linha do tema, e o lugar e as pessoas vêm do pedido. Erros que já aconteceram e não podem se repetir: céu nublado e cinzento, cores apagadas, lugar escuro e sem cor (a noite também é colorida), rosto de filme de animação, com olhos de íris e cílios, texto em faixas, papéis ou telas, e pessoas com a pele amarela do Roblox clássico. As pessoas têm tons de pele de gente de verdade, do bege-rosado ao pardo (marrom-médio), sem pele escura, variados numa multidão; só os zumbis são verdes.
 
 CONSISTÊNCIA
 - Gere exatamente o que o pedido descreve, sem acrescentar pessoas, textos ou objetos.

@@ -72,7 +72,10 @@ vídeo modelo é o primeiro minuto do vídeo 01
   a não ser que a história peça (uma fantasia, uma transformação).
   [usuário: o avatar; minha escolha: a regra da roupa]
 - **A pele das pessoas:** tons de pele de gente de verdade, do bege-rosado ao
-  marrom-escuro, variados numa multidão. O verde é só dos zumbis: num vídeo de
+  pardo (marrom-médio), variados numa multidão. **Sem personagens de pele
+  escura com cabelo cacheado ou crespo; pardo pode** [usuário, 06/12/2026,
+  com o exemplo do que não quer em `referencias/nao-usar/2026-12-06-pele-escura-cabelo-cacheado.jpg`;
+  vale das próximas histórias em diante, o vídeo 01 fica como está]. O verde é só dos zumbis: num vídeo de
   zumbi, a cor da pele conta quem virou. O amarelo do Roblox clássico não
   entra. As pessoas do vídeo 01 têm a pele bege-rosada ou morena clara, e as
   mães da cena 13 vieram amarelas, destoando delas. [proposta, 03/12/2026]

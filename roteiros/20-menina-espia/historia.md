@@ -390,13 +390,13 @@ depois da aprovação.
 **Cenas completas** (5): o pátio lotado, de cima; o alto-falante no poste, de
 baixo; a final com as famílias; o pátio fazendo "shhh"; a Lalá chorando pelo
 picolé. Na multidão, "tons de pele de gente de verdade, variados, do
-bege-rosado ao marrom-escuro (ninguém com pele amarela)".
+bege-rosado ao pardo (marrom-médio), sem pele escura (ninguém com pele amarela)".
 
 **Personagens**, com a descrição fixa (11 folhas):
 
 - **Clara:** "menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D
   simples de desenho, no visual do Roblox; duas tranças pretas compridas, com
-  elásticos roxos; pele marrom-escura, olhos grandes e atentos; moletom
+  elásticos roxos; pele parda (marrom-clara), olhos grandes e atentos; moletom
   cinza-claro de mangas dobradas e legging azul-marinho; tênis brancos de
   cadarço roxo; mochila roxa com uma coruja de pano na frente". Poses (2
   folhas): espiando, correndo, patinando, escrevendo, apontando a
