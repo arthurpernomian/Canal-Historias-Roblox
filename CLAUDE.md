@@ -125,9 +125,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   X, jogger cinza-escura, tênis brancos de sola verde-limão. Oficiais em `producao/avatar/oficial/`.
 - Prompt = linha do tema + o que mostra + bloco de estilo inteiro
   (`cerebro/prompt.md`); nenhuma imagem leva texto (entra na edição).
-- Pele: tons reais, do bege-rosado ao pardo; verde só nos zumbis; nunca o
-  amarelo do Roblox clássico. **Sem pele escura com cabelo cacheado ou crespo;
-  pardo pode** [usuário, 06/12/2026; vale das próximas histórias em diante].
+- Pele: tons reais; verde só nos zumbis; nunca o amarelo do Roblox clássico.
 - Cenário vazio + personagem recortado: um cenário serve para muitos cortes.
 
 **Montagem: o vídeo modelo** (`producao/testes/2026-12-03-primeiro-minuto/`)

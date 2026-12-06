@@ -39,7 +39,7 @@ Para cada ideia, mando a ficha de estilo, a história em resumo, o começo e os 
   - **Helinho, o fantasma.** Menino de 11 anos, de cabelo de cuia e dente da frente separado, com pochete e meias até o joelho. É todo de bloco azul-claro translúcido e flutua. Medroso e fofo. A descrição fixa está nos prompts.
   - **Diretor Hélio.** Alto, careca, de bigode grosso e terno cinza. Nunca sorri. Quando sorri, no fim, aparece o mesmo dente separado.
   - **Zeca Caça-Fantasma.** Youtuber adulto, de boné laranja virado com uma câmera presa nele e colete verde-musgo cheio de bolsos. A armadilha dele é um pote de sorvete de 2 litros com antenas e luzinhas. Nos vídeos dele, os fantasmas são lençóis.
-  - **Bia** (a crush, de leve). A mais corajosa da sala; não acredita em fantasma nem no Kromo. Pele parda, cabelo cacheado num rabo alto com faixa vermelha, jaqueta jeans com bottons, bermuda preta e tênis vermelhos.
+  - **Bia** (a crush, de leve). A mais corajosa da sala; não acredita em fantasma nem no Kromo. Pele negra, cabelo cacheado num rabo alto com faixa vermelha, jaqueta jeans com bottons, bermuda preta e tênis vermelhos.
   - **Biel** (o melhor amigo). Medroso; acredita em toda lenda, menos nas do Kromo. Baixinho, de cabelo ruivo espetado e óculos grossos, com uma camiseta laranja de dinossauro e sempre um salgadinho na mão.
   - **Dona Cida** (a mentora). A merendeira, que estudou na sala do Helinho em 1991. Touca branca, avental azul-claro, cabelo grisalho preso, óculos numa cordinha e uma concha na mão.
 - **Transformação:** no fim, o Helinho vira brilho e volta para dentro do diretor. Escrevo essa folha quando chegar essa parte.

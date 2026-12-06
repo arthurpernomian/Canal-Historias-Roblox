@@ -57,12 +57,12 @@ Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
     mas sem o boné"; referência em `referencias/malu-referencia-do-usuario.jpg`]
   - **Prefeito Leopoldo:** homem de uns 40 anos, com cabeça e corpo de blocos
     e rosto 2D simples de desenho, no visual do Roblox; topete preto alto e
-    brilhante; pele parda, rosto sem barba; terno azul-royal, camisa branca,
+    brilhante; pele negra, rosto sem barba; terno azul-royal, camisa branca,
     gravata vermelha e faixa de prefeito vermelha e dourada atravessada no
     peito, sem brasão; sapatos pretos muito brilhantes.
   - **Vó Dita:** senhora de uns 72 anos, com cabeça e corpo de blocos e rosto
     2D simples de desenho, no visual do Roblox; cabelo grisalho curto e
-    cacheado, com uma presilha de flor lilás; pele parda e óculos redondos
+    cacheado, com uma presilha de flor lilás; pele negra e óculos redondos
     pequenos; xale de crochê lilás sobre um vestido azul-claro; pantufas
     cor-de-rosa.
   - **Seu Gaspar:** homem bem alto e forte, com cabeça e corpo de blocos e
@@ -70,7 +70,7 @@ Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
     clara, bigode ruivo grosso e óculos escuros; terno preto, camisa branca,
     gravata preta, fone enrolado na orelha e rádio preso no paletó; sapatos
     pretos.
-  - Figurantes: tons de pele variados, do bege-rosado ao pardo (marrom-médio), sem pele escura.
+  - Figurantes: tons de pele variados, do bege-rosado ao marrom-escuro.
 - **Criaturas ou transformações:** nenhuma. **A moita** é uma fantasia: um
   arbusto redondo de blocos verdes, da altura de uma pessoa baixa, com uma
   flor lilás no alto e dois olhinhos simpáticos entre as folhas, sem pés à
@@ -449,7 +449,7 @@ thumbnail: umas 40 imagens, uns 17 cortes por imagem, abaixo do teto de umas
    17:50, de propósito.
 3. O clímax é de novo um evento com a cidade inteira, como no vídeo 01. Tudo
    bem?
-4. A família do prefeito tem pele parda; o Seu Gaspar, clara. Mudo algo?
+4. A família do prefeito tem pele negra; o Seu Gaspar, clara. Mudo algo?
 
 ## Amostra do tom: o gancho (0:00–0:32)
 

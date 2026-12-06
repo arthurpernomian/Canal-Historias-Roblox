@@ -203,7 +203,7 @@
  "montador": {
   "sobre": "Peças para montar a descrição fixa de um personagem novo, de qualquer tema. A descrição vai no modelo 'folha de personagem' (cerebro/prompt.md). As cores servem para a prévia; no prompt vai o nome.",
   "tipos": ["menino de uns 11 anos", "menina de uns 11 anos", "adolescente de uns 15 anos", "homem adulto", "mulher adulta", "senhor idoso", "senhora idosa"],
-  "peles": [{"nome": "pele clara", "cor": "#F2C9A0"}, {"nome": "pele morena clara", "cor": "#DF9550"}, {"nome": "pele morena", "cor": "#B06A3B"}],
+  "peles": [{"nome": "pele clara", "cor": "#F2C9A0"}, {"nome": "pele morena clara", "cor": "#DF9550"}, {"nome": "pele morena", "cor": "#B06A3B"}, {"nome": "pele negra", "cor": "#6E4326"}],
   "cabelos": ["cabelo espetado e bagunçado, em blocos", "cabelo curto e liso", "cabelo cacheado volumoso", "cabelo black power", "duas marias-chiquinhas", "rabo de cavalo", "coque alto", "coque com um lápis espetado", "franja reta", "trancinhas", "moicano", "careca"],
   "cores_de_cabelo": [{"nome": "preto", "cor": "#181512"}, {"nome": "castanho-escuro", "cor": "#4A2C1D"}, {"nome": "castanho", "cor": "#7B4A2B"}, {"nome": "ruivo-alaranjado", "cor": "#D9622B"}, {"nome": "loiro", "cor": "#E8C15A"}, {"nome": "grisalho", "cor": "#B9B9B9"}, {"nome": "azul", "cor": "#3D7BFF"}, {"nome": "rosa", "cor": "#FF6FB5"}, {"nome": "verde", "cor": "#3FBF5A"}, {"nome": "roxo", "cor": "#8E6CEF"}],
   "rosto": ["sem extras", "sardas", "óculos redondos", "óculos de armação vermelha", "bochechas coradas", "curativo no nariz", "um dente separado", "cílios longos"],
