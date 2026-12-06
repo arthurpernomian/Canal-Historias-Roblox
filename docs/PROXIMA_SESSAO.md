@@ -1,5 +1,7 @@
 # Próxima sessão: o estado exato do trabalho
 
+> **Drive (06/12/2026):** os arquivos foram copiados para a conta nova do Drive (2 TB) e organizados em `Canais/<canal>/Referências/...`. Os IDs deste repositório já são os novos. As cópias não estão abertas por link (curl/gdown não baixam): baixar com a credencial do Drive (`GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`) e o `ferramentas/drive/drive_api.py baixar_id ID SAIDA` do repositório `Canal-Teorias`. Mapa completo: `Canal-Teorias/docs/drive-mapa-2026-12-06.md`. As pastas antigas continuam lá até o usuário apagar. **Vale só o Drive do e-mail Arthur77atendimento@gmail.com** [usuário, 06/12/2026: "A mudança que a outra sessão fez é a correta"].
+
 Atualizado em 06/12/2026, no fim da sessão "Canal Kromo 06" (trabalhou direto na branch
 principal, `claude/cloud-environment-setup-sj2adr`; não há branch própria).
 
@@ -358,9 +360,9 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 ### Referências, música e fontes
 
 - Pastas do Google Drive do usuário:
-  https://drive.google.com/drive/folders/1-4QkTHoQ7FrT-OghOjawJc-Fxu2hi7Pb
+  https://drive.google.com/drive/folders/1bkBhU2lMPJQwIOcbz3LDUVN1JT_KCq8u
   (2 vídeos: Custki e MSA) e
-  https://drive.google.com/drive/folders/1D7QxYUUJIXXsNH1fe2TsE5Mcr_7ITZ_B
+  https://drive.google.com/drive/folders/1cMfANGIZmyAF0M8oBYlABE0yzHbHh1S1
   (o tutorial da LABS e mais 3 referências). Como listar e baixar:
   `ferramentas/LEIAME.md` (o gdown lista a pasta; o download vai pelo `curl`
   no `drive.usercontent.google.com`). Em 04/12/2026, o conector do Google
@@ -497,6 +499,13 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 5. **A postagem dos Shorts:** depois de ver os 2 vídeos, postar o S01 e o S04 nos próximos
    horários de Short (seg, qua e sex 18h)? Os títulos seguem o teste com "| Animação
    Roblox" (o `cerebro/shorts/identidade.md` tem a regra de título dos Shorts).
+
+6. **O Drive:** vale só o Drive do e-mail Arthur77atendimento@gmail.com, com os links novos
+   (aviso no topo deste arquivo) [usuário, 06/12/2026]. Esta sessão não conferiu de qual
+   conta são as pastas novas nem baixou nada delas. Se precisar de um vídeo de referência,
+   peça ao usuário a credencial do Drive no ambiente (`GDRIVE_CLIENT_ID`,
+   `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`; o jeito de baixar está no repositório
+   `Canal-Teorias`, que não está ligado a este projeto) ou o arquivo pelo chat.
 
 ## 7. O que mudou no fim da sessão
 

@@ -13,7 +13,7 @@ E, no mesmo dia:
 - **Vídeo:** "Esqueça CLAUDE… Essa IA Cria Qualquer ESTILO de VÍDEO (GRÁTIS)",
   canal LABS, 10 min 7 s. Link: https://youtu.be/tmgwfcIcD0w. O arquivo está na
   pasta do Drive do usuário:
-  https://drive.google.com/drive/folders/1D7QxYUUJIXXsNH1fe2TsE5Mcr_7ITZ_B
+  https://drive.google.com/drive/folders/1cMfANGIZmyAF0M8oBYlABE0yzHbHh1S1
 - **Editor de Curvas:** https://claude.ai/artifact/H2ECMZMyxy2qruahwcCGYR. É o
   "gráfico de movimento" que o vídeo manda a IA estudar. Na gravação, ele aparece
   numa aba do navegador do autor.

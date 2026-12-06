@@ -70,10 +70,10 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 - Canais de referência: @custki, @msa.official e @tenkaimanhwa. O que atrai
   neles: enredos que prendem e temas sempre chamativos. [usuário]
 - Os vídeos de referência chegam pela pasta do Google Drive do usuário:
-  https://drive.google.com/drive/folders/1-4QkTHoQ7FrT-OghOjawJc-Fxu2hi7Pb
+  https://drive.google.com/drive/folders/1bkBhU2lMPJQwIOcbz3LDUVN1JT_KCq8u
   [usuário]. Ela tem 2 vídeos (um do Custki e um da MSA), já analisados. Em
   03/12/2026, o usuário mandou outra pasta, com o tutorial de animação e mais
-  3 referências: https://drive.google.com/drive/folders/1D7QxYUUJIXXsNH1fe2TsE5Mcr_7ITZ_B
+  3 referências: https://drive.google.com/drive/folders/1cMfANGIZmyAF0M8oBYlABE0yzHbHh1S1
   [usuário]. Os 5 vídeos de referência foram medidos quadro a quadro
   (`cerebro/biblioteca/movimento.md`). [observado]
 - **Como o Custki faz os vídeos** (pergunta do usuário em 03/12/2026: "Os
@@ -1392,3 +1392,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 06/12/2026: vídeo 01 montado de novo em 1080p60 (26:52, passou em todas as regras) e enviado: https://youtu.be/KEWv4KIuyXE, privado, agendado para ter 08/12 às 17h (20:00 UTC) [medido], com legenda .srt, 5 capítulos na descrição e a playlist "Histórias da escola" (na segunda tentativa). A thumbnail deu 403 ("doesn't have permissions to upload and set custom video thumbnails"): falta o canal liberar a thumbnail personalizada (verificação por telefone em youtube.com/verify; pode levar até 24 h).
 - 06/12/2026: o vídeo 01 voltou com "Falha no envio: vídeo muito longo" [usuário, foto]: o canal ainda não posta mais de 15 min. "Vamos fazer parte 1 e parte 2", cortando no ponto principal, com contexto no começo da parte 2 e o estudo das novelas [usuário]. Feito: `cerebro/partes.md` (o estudo e as regras); corte em 14:45,95 ("me pegou no meio do joinha"), "CONTINUA NA PARTE 2" com a microfonia; parte 2 com "ANTES, NA PARTE 1..." (5 falas, 18,75 s); as duas no mesmo horário (ter 08/12, 17h) para a parte 2 já estar no ar [minha escolha]; pacotes `postagem-parte-1.json` e `postagem-parte-2.json`.
 - 06/12/2026: o usuário verificou o canal (youtube.com/verify) [usuário]; conferido [medido]: `longUploadsStatus` "allowed" e a thumbnail personalizada funciona. "Vídeo inteiro" [usuário]: a parte 2 agendada (https://youtu.be/ELZ8talAlvw) foi apagada e o vídeo 01 inteiro (26:52) foi enviado de novo para ter 08/12, 17h. As partes 1 e 2 ficam guardadas (`producao/video-01/partes/`, o estudo em `cerebro/partes.md`) para quando um vídeo precisar ser dividido.
+- 06/12/2026: as pastas do Drive passam a ser as da conta nova, copiadas por outra sessão (links novos no `DECISOES.md`, no tutorial da LABS e no `docs/PROXIMA_SESSAO.md`): "A mudança que a outra sessão fez é a correta"; vale só o Drive do e-mail Arthur77atendimento@gmail.com [usuário].
