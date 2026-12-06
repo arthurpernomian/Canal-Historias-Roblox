@@ -98,7 +98,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   Kromo Conta e Kromo Curto; visual Blocos Vivos; thumbnail **Choque do
   Kromo** (o padrão) e **Emoção Dirigida** (em teste, não substitui o padrão)
   [usuário].
-- **O vídeo 01 ainda não é postado** ("Não posta ainda"). Títulos: 3 do
+- **O vídeo 01 vai ser postado** ("Vamos postar o vídeo 1", 06/12/2026), assim que a montagem nova terminar e passar no padrão. Títulos: 3 do
   usuário para o teste (`DECISOES.md`, "Título do vídeo 01"). Pacote em
   `roteiros/01-zero-vira-zumbi/postagem.json` **aprovado** [usuário, 05/12/2026].
 - Postar: `ferramentas/postar_youtube.py PACOTE` (confere) e `--confirmar`
