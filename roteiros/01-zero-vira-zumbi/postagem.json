@@ -57,5 +57,19 @@
    },
    "o_que_houve": "Falha no envio: vídeo muito longo (o canal ainda não estava verificado); o vídeo sumiu do canal"
   }
- ]
+ ],
+ "resultado": {
+  "video_id": "0i1ru2xVGW4",
+  "enviado_em": "2026-12-06T20:35:55.698529+00:00",
+  "publicar_em": "2026-12-08T20:00:00Z",
+  "thumbnail": "ok",
+  "legenda": "ok",
+  "playlist": "ok",
+  "conferido": {
+   "canal": "UCsRTmqSzH1Da9dazCuLvgWg",
+   "privacidade": "private",
+   "publicar_em": "2026-12-08T20:00:00Z",
+   "titulo": "VIREI ZUMBI??! Nesta cidade, quem tira ZERO se transforma!🧟 | Animação Roblox"
+  }
+ }
 }
