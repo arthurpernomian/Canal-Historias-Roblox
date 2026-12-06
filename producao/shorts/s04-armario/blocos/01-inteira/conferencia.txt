@@ -1,0 +1,19 @@
+Conferência do padrão do canal: producao/shorts/s04-armario/blocos/01-inteira/01-inteira.mp4
+(alvos: cerebro/modelo/alvos-short.json)
+
+duração (s)                            164.19  (regra: 120 a 180)  ok
+cortes por minuto                        31.1  (regra: 35 a 45)  fora
+plano mediano (s)                        2.03  (regra: 1.1 a 1.7)  fora
+plano mais longo (s)                      4.8  (regra: 3 ou menos)  fora
+soco no corte (%)                         2.8  (regra: 2 a 4)  ok
+planos com soco (%)                        74  (regra: 70 ou mais)  ok
+deriva do zoom (% por s)                 1.68  (regra: 0.8 a 2.6)  ok
+deriva do pan (% da largura por s)       3.49  (regra: 1 a 2.5)  fora
+saturação média                          0.62  (regra: 0.4 a 0.65)  ok
+brilho médio                              0.7  (regra: 0.52 a 0.75)  ok
+volume (LUFS)                             -14  (regra: -15 a -13)  ok
+música abaixo da voz (dB)                27.5  (regra: 22 a 34)  ok
+palavras por minuto da voz                221  (regra: 200 a 235)  ok
+planos com personagem se mexendo (%)       35  (meta: 30 ou mais)  ok
+
+NÃO PASSOU: corrija a montagem (não o número) e confira de novo.

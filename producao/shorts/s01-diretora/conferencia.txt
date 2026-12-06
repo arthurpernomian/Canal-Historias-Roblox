@@ -1,0 +1,32 @@
+Duração medida: 175.6 s (5268 quadros a 30 por segundo)
+Planos: 124 (42.4 cortes por minuto)
+Planos com a câmera andando: 112 de 124 (90%), 99% do tempo
+  por tipo: zoom: 10, pan: 10, zoom+pan: 92
+  curvas mais parecidas: soco: 35, estalo: 21, ease out: 15, linear: 11, passa e volta: 9, arranque tardio: 8, ease in: 6, suave: 1, easy ease: 1
+  zoom: mediana 1.054x; aproxima em 96, afasta em 6
+Movimento dos personagens (resto): mediana por plano 0.0219; planos quase parados (resto < 0,002): 16 de 124
+Quadros sem nada mudando além da câmera: 63%
+Receita (planos de 1 s ou mais, com a câmera bem medida: 73)
+  soco no corte (zoom nos primeiros 0,2 s): mediana 2.9%; planos com soco acima de 1%: 93%
+  deriva do zoom depois do soco: mediana 1.81% por s (quartis 1.07 a 3.18)
+  deriva do pan: mediana 7.55% da largura por s (quartis 2.49 a 15.52)
+Personagens (planos de 0,5 s ou mais: 102): parados 8%, troca seca de pose ou expressão 6%, mexendo boa parte do plano 59%, pequenos movimentos 27%
+Conferência do padrão do canal: producao/shorts/s01-diretora/blocos/01-inteira/01-inteira.mp4
+(alvos: cerebro/modelo/alvos-short.json)
+
+duração (s)                             175.6  (regra: 120 a 180)  ok
+cortes por minuto                        39.3  (regra: 35 a 45)  ok
+plano mediano (s)                        1.43  (regra: 1.1 a 1.7)  ok
+plano mais longo (s)                     3.53  (regra: 3 ou menos)  fora
+soco no corte (%)                         2.9  (regra: 2 a 4)  ok
+planos com soco (%)                        93  (regra: 70 ou mais)  ok
+deriva do zoom (% por s)                 1.81  (regra: 0.8 a 2.6)  ok
+deriva do pan (% da largura por s)       7.55  (regra: 1 a 2.5)  fora
+saturação média                           0.5  (regra: 0.4 a 0.65)  ok
+brilho médio                             0.75  (regra: 0.52 a 0.75)  ok
+volume (LUFS)                             -14  (regra: -15 a -13)  ok
+música abaixo da voz (dB)                  28  (regra: 22 a 34)  ok
+palavras por minuto da voz                213  (regra: 200 a 235)  ok
+planos com personagem se mexendo (%)       59  (meta: 30 ou mais)  ok
+
+NÃO PASSOU: corrija a montagem (não o número) e confira de novo.
