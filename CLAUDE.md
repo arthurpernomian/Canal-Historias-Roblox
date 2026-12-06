@@ -98,9 +98,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   Kromo Conta e Kromo Curto; visual Blocos Vivos; thumbnail **Choque do
   Kromo** (o padrão) e **Emoção Dirigida** (em teste, não substitui o padrão)
   [usuário].
-- **O vídeo 01 foi enviado** (06/12/2026): https://youtu.be/KEWv4KIuyXE, privado, agendado para
-  ter 08/12 às 17h, com legenda, capítulos e playlist. A thumbnail não foi aceita pela API
-  (403: o canal ainda não pode pôr thumbnail personalizada); o usuário põe as 3 do teste A/B no Studio. Títulos: 3 do
+- **Canal verificado** (06/12/2026): aceita vídeos de mais de 15 min e thumbnail personalizada.
+  O vídeo 01 inteiro foi enviado de novo para ter 08/12, 17h (o link novo está no
+  `postagem.json`). Vídeo em partes, quando precisar: `cerebro/partes.md`. Títulos: 3 do
   usuário para o teste (`DECISOES.md`, "Título do vídeo 01"). Pacote em
   `roteiros/01-zero-vira-zumbi/postagem.json` **aprovado** [usuário, 05/12/2026].
 - Postar: `ferramentas/postar_youtube.py PACOTE` (confere) e `--confirmar`
