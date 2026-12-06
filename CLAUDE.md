@@ -126,6 +126,10 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Prompt = linha do tema + o que mostra + bloco de estilo inteiro
   (`cerebro/prompt.md`); nenhuma imagem leva texto (entra na edição).
 - Pele: tons reais; verde só nos zumbis; nunca o amarelo do Roblox clássico.
+- **Cabelo** [usuário, 06/12/2026, próximas histórias]: meninas e mulheres
+  sempre com aspecto de cabelo liso (nada cacheado, crespo ou armado);
+  meninos podem ter cacheado, mas evite. Pele escura pode; pardos e indianos
+  iguais (`cerebro/regras.md`).
 - Cenário vazio + personagem recortado: um cenário serve para muitos cortes.
 
 **Montagem: o vídeo modelo** (`producao/testes/2026-12-03-primeiro-minuto/`)

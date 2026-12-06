@@ -195,7 +195,7 @@ Salve como `imagens/irmao.png`.
 ```
 Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
-O personagem: menino de uns 7 anos, menor que o Kromo, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo preto encaracolado, bochechas redondas, um dente da frente faltando; pele morena clara; camiseta laranja de dinossauro, bermuda azul e mochila pequena vermelha.
+O personagem: menino de uns 7 anos, menor que o Kromo, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo preto liso e espetado, bochechas redondas, um dente da frente faltando; pele morena clara; camiseta laranja de dinossauro, bermuda azul e mochila pequena vermelha.
 
 1. Em cima, à esquerda: parado na porta, todo despenteado, com o cabelo em pé, sorrindo.
 2. Em cima, à direita: de pé, sorrindo de lado, mostrando nos pés um par de tênis dourados brilhantes.

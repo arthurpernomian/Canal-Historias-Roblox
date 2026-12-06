@@ -62,7 +62,7 @@ Legenda: **[aprovado]** decidido pelo usuário; **[do C]** vem das medições;
     peito, sem brasão; sapatos pretos muito brilhantes.
   - **Vó Dita:** senhora de uns 72 anos, com cabeça e corpo de blocos e rosto
     2D simples de desenho, no visual do Roblox; cabelo grisalho curto e
-    cacheado, com uma presilha de flor lilás; pele negra e óculos redondos
+    liso, com uma presilha de flor lilás; pele negra e óculos redondos
     pequenos; xale de crochê lilás sobre um vestido azul-claro; pantufas
     cor-de-rosa.
   - **Seu Gaspar:** homem bem alto e forte, com cabeça e corpo de blocos e

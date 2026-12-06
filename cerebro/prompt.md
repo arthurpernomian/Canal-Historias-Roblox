@@ -261,3 +261,7 @@ O mesmo personagem de corpo inteiro, [POSE]. Fundo transparente, formato quadrad
 
 Antes de mandar um prompt ao usuário, confira a lista da parte 7 de
 `regras.md`.
+
+## Cabelo das personagens [usuário, 06/12/2026]
+
+Em toda menina ou mulher nova, escreva o cabelo com aspecto liso ("cabelo liso...", "rabo de cavalo liso", "tranças lisas") e nunca cacheado, crespo, armado ou volumoso. Nos meninos, prefira liso também. Detalhes em `cerebro/regras.md`.

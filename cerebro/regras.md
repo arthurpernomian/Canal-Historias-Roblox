@@ -76,6 +76,14 @@ vídeo modelo é o primeiro minuto do vídeo 01
   zumbi, a cor da pele conta quem virou. O amarelo do Roblox clássico não
   entra. As pessoas do vídeo 01 têm a pele bege-rosada ou morena clara, e as
   mães da cena 13 vieram amarelas, destoando delas. [proposta, 03/12/2026]
+- **O cabelo das pessoas** [usuário, 06/12/2026; vale das próximas histórias
+  em diante, o vídeo 01 fica como está]: meninas e mulheres **sem cabelo
+  cacheado, crespo ou armado**, sempre com aspecto de cabelo liso (solto,
+  rabo de cavalo, tranças lisas, coque liso). Meninos e homens podem ter
+  cabelo cacheado, mas evite: prefira liso. Todos os tons de pele continuam
+  valendo (personagens pardos e indianos iguais; pele escura pode). Exemplo
+  do que evitar: o coque armado da bibliotecária do vídeo 01
+  (`referencias/nao-usar/2026-12-06-cabelo-armado-evitar.jpg`).
 
 ## 3. O movimento e a edição
 
