@@ -10,7 +10,8 @@
  "fundo_padrao": "c-corredor",
  "voz": "Kromo - narrador (voz 3), gravada em 06/12/2026 (roteiros/s01-diretora-apaixonada/narracao)",
  "narracao_extra": {
-  "fator_maximo": 1.4
+  "fator_maximo": 1.4,
+  "ppm": 178
  },
  "musicas": {
   "curiosa": {
@@ -72,5 +73,6 @@
     97
    ]
   }
- ]
+ ],
+ "dividir_a_partir_de": 10
 }
