@@ -933,7 +933,7 @@
       {
        "tipo": "peca",
        "peca": "vitorio-nervoso",
-       "x": 0.28,
+       "x": 0.22,
        "base": 1.1,
        "altura": 0.88,
        "sombra": false,
@@ -952,7 +952,7 @@
       {
        "tipo": "peca",
        "peca": "objeto-mosca",
-       "x": 0.15,
+       "x": 0.45,
        "base": 0.98,
        "altura": 0.45,
        "sombra": false,
@@ -968,14 +968,9 @@
        "acoes": [
         {
          "tipo": "anda",
-         "ate": 0.55,
+         "ate": 0.85,
          "quando": "tá",
          "duracao": 1.0
-        },
-        {
-         "tipo": "sai",
-         "para": "direita",
-         "quando": "moscas"
         }
        ]
       }
