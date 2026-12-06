@@ -98,7 +98,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   Kromo Conta e Kromo Curto; visual Blocos Vivos; thumbnail **Choque do
   Kromo** (o padrão) e **Emoção Dirigida** (em teste, não substitui o padrão)
   [usuário].
-- **O vídeo 01 vai ser postado** ("Vamos postar o vídeo 1", 06/12/2026), assim que a montagem nova terminar e passar no padrão. Títulos: 3 do
+- **O vídeo 01 foi enviado** (06/12/2026): https://youtu.be/KEWv4KIuyXE, privado, agendado para
+  ter 08/12 às 17h, com legenda, capítulos e playlist. A thumbnail não foi aceita pela API
+  (403: o canal ainda não pode pôr thumbnail personalizada); o usuário põe as 3 do teste A/B no Studio. Títulos: 3 do
   usuário para o teste (`DECISOES.md`, "Título do vídeo 01"). Pacote em
   `roteiros/01-zero-vira-zumbi/postagem.json` **aprovado** [usuário, 05/12/2026].
 - Postar: `ferramentas/postar_youtube.py PACOTE` (confere) e `--confirmar`
@@ -214,8 +216,8 @@ python3 -I ferramentas/pranchas.py && python3 -I ferramentas/biblioteca_visual.p
 
 ## Onde paramos
 
-- Vídeo 01 pronto (`producao/video-01/video-01-1080p60.mp4`, fora do git);
-  **não postar ainda** [usuário]. Google Cloud completo: os 5 tokens abrem
+- Vídeo 01 montado de novo (06/12/2026, passou no padrão) e agendado para ter 08/12, 17h:
+  https://youtu.be/KEWv4KIuyXE. Google Cloud completo: os 5 tokens abrem
   o canal certo, com os 3 escopos, e a YouTube Analytics API responde 200
   [medido, 05/12/2026]. O arquivo do vídeo 01 não está na máquina nova: montar de novo.
 - Thumbnails do vídeo 01: 6 da rodada 1 guardadas; prompts da rodada 2

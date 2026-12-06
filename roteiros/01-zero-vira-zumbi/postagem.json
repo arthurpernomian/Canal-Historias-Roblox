@@ -40,5 +40,19 @@
  "publicar_em": "proximo",
  "comentario_fixar": "E você, teria contado para a Duda que era o Fornecedor? 👀",
  "aprovado": true,
- "capitulos": "feitos em 06/12/2026, pelos começos dos blocos do vídeo montado (legenda_do_video.py): 5, o primeiro em 00:00, sem contar o final"
+ "capitulos": "feitos em 06/12/2026, pelos começos dos blocos do vídeo montado (legenda_do_video.py): 5, o primeiro em 00:00, sem contar o final",
+ "resultado": {
+  "video_id": "KEWv4KIuyXE",
+  "enviado_em": "2026-12-06T18:46:56.888457+00:00",
+  "publicar_em": "2026-12-08T20:00:00Z",
+  "thumbnail": "erro: 403: The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+  "legenda": "ok",
+  "playlist": "ok (segunda tentativa)",
+  "conferido": {
+   "canal": "UCsRTmqSzH1Da9dazCuLvgWg",
+   "privacidade": "private",
+   "publicar_em": "2026-12-08T20:00:00Z",
+   "titulo": "VIREI ZUMBI??! Nesta cidade, quem tira ZERO se transforma!🧟 | Animação Roblox"
+  }
+ }
 }
