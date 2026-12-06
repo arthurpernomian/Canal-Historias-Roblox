@@ -1,0 +1,31 @@
+{
+ "imagem": "../thumb-ed-1a-sombras-com-referencia.png",
+ "saida": "thumb-ed-1a-corre.jpg",
+ "textos": [
+  {
+   "texto": "CORRE!",
+   "fonte": "Bangers-Regular",
+   "altura": 0.17,
+   "x": 0.74,
+   "y": 0.2,
+   "cor": "#FFFFFF",
+   "contorno": {
+    "cor": "#0B0B12",
+    "largura": 0.12
+   },
+   "brilho": {
+    "cor": "#6DFF00",
+    "raio": 0.3,
+    "forca": 0.8
+   },
+   "sombra": {
+    "cor": "#000000",
+    "dx": 0.05,
+    "dy": 0.08
+   },
+   "girar": -8,
+   "tremido": 0.5,
+   "espaco": 0.04
+  }
+ ]
+}

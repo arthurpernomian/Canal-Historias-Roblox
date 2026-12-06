@@ -1,0 +1,30 @@
+{
+ "imagem": "../thumb-ed-1a-sombras-com-referencia.png",
+ "saida": "thumb-ed-1a-quem.jpg",
+ "textos": [
+  {
+   "texto": "QUEM?",
+   "fonte": "LuckiestGuy-Regular",
+   "altura": 0.18,
+   "x": 0.76,
+   "y": 0.2,
+   "cor": "#C8FF3D",
+   "contorno": {
+    "cor": "#0B0B12",
+    "largura": 0.13
+   },
+   "brilho": {
+    "cor": "#6DFF00",
+    "raio": 0.35,
+    "forca": 0.9
+   },
+   "sombra": {
+    "cor": "#000000",
+    "dx": 0.05,
+    "dy": 0.08
+   },
+   "girar": -5,
+   "tremido": 0.6
+  }
+ ]
+}

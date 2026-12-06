@@ -38,6 +38,9 @@ desempenho das thumbs para poder decidir o padrão do canal" [usuário].
      Dirigida o rosto é pequeno, e quem conta a história são as sombras. A
      `ed-1b` é mais clara e as sombras têm rosto, por isso se lê melhor que a
      `ed-1a`.
+   - **Com texto** (06/12/2026, as duas partes da Emoção Dirigida juntas):
+     `emocao-dirigida/thumb-ed-1a-quem`, `-1a-corre`, `-1b-quem` e
+     `-1b-corre` [proposta: o usuário escolhe quais entram].
 4. O "F" da prova fica [usuário, 05/12/2026: o "0" saía parecendo a letra
    "o"]. A edição só põe o texto e exporta em JPG de menos de 2 MB.
 

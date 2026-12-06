@@ -622,3 +622,9 @@ A lista dos movimentos fica em `DEMOS`, no começo do script.
 | `youtube.py` | A biblioteca: token, envio resumível, thumbnail, legenda, playlist, horários aprovados (`proximo_horario`), `.srt` a partir das palavras e as estatísticas |
 
 As chaves vêm de `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_<CANAL>` e nunca são impressas.
+
+## Thumbnail: o texto (edição)
+
+| Comando | O que faz |
+|---|---|
+| `thumbnail.py RECEITA.json [...]` | Põe o texto na imagem do ChatGPT pela receita (fonte, altura, cor, contorno, brilho, sombra, inclinação, tremido), sempre dentro de uma margem de 4%, e exporta em JPG 1280x720 com menos de 2 MB, mais a versão do tamanho do celular (`-celular.png`). Avisa quando as letras têm menos de 15% da altura, quando falta contraste sem contorno e quando o texto entra no canto da duração. Fontes em `ferramentas/fontes/` (Google Fonts, licenças junto). Exemplo: `roteiros/01-zero-vira-zumbi/thumbnail/emocao-dirigida/` |

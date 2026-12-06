@@ -101,7 +101,24 @@ As fontes sugeridas são gratuitas (Google Fonts) [proposta].
 | **Nojo engraçado** | Uma reação ("ECA!") | Gorda, com gosma | Verde doente, contorno roxo-escuro | Escorrendo, perto da coisa nojenta |
 | **Raiva cômica** | Um grito curto ("CHEGA!") | Quadrinho (Bangers), maiúsculas | Vermelho com contorno preto e linhas de tremor | Tremida, grande |
 
-## 7. Como testar [proposta]
+## 7. O primeiro teste das duas partes juntas (06/12/2026)
+
+O usuário pediu: "Quero testar a criação de thumbs usando os dois estudos
+juntos. Tipografia e imagens." O `ferramentas/thumbnail.py` foi escrito e
+fez 4 versões, em `roteiros/01-zero-vira-zumbi/thumbnail/emocao-dirigida/`
+(receitas em JSON, uma por versão):
+
+| Versão | Imagem | Texto (receita do medo divertido) |
+|---|---|---|
+| `thumb-ed-1a-quem` | a `ed-1a` (escura, com referência) | "QUEM?" verde-limão, Luckiest Guy, contorno preto, brilho verde, tremido, 18% da altura |
+| `thumb-ed-1a-corre` | a `ed-1a` | "CORRE!" branco, Bangers, contorno preto, brilho verde, inclinado, 17% |
+| `thumb-ed-1b-quem` | a `ed-1b` (clara, só prompt) | "QUEM?" branco (o verde sumia na parede verde), o resto igual |
+| `thumb-ed-1b-corre` | a `ed-1b` | "CORRE!" como na `ed-1a` |
+
+[observado] As 4 se leem no tamanho do celular. A primeira versão tinha o
+texto encostado na borda; o programa agora empurra o texto para dentro.
+
+## 8. Os próximos passos [proposta]
 
 1. Escrever o `ferramentas/thumbnail.py` (edição, não imagem feita por
    código): põe o texto com a fonte, a cor, o contorno, a inclinação e o
