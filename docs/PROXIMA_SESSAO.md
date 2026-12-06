@@ -1,6 +1,7 @@
 # Próxima sessão: o estado exato do trabalho
 
-Atualizado em 05/12/2026, no fim da sessão "Canal Kromo 04" (branch da sessão: `claude/canal-historias-animadas-ouhv2g`; tudo também na principal, `claude/cloud-environment-setup-sj2adr`, com o mesmo conteúdo).
+Atualizado em 06/12/2026, no fim da sessão "Canal Kromo 06" (trabalhou direto na branch
+principal, `claude/cloud-environment-setup-sj2adr`; não há branch própria).
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
@@ -10,128 +11,80 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 ## 0. Como começar
 
 - Ambiente da nuvem: **"Canal-Hist-rias-Stickerman"**.
-- **Repositório:** `arthurpernomian/Canal-Historias-Roblox`. A sessão de
-  05/12/2026 abriu, por engano, no `arthurpernomian/SPOPFDS` (atividades da
-  faculdade, sem nada do canal): não mexa nele [usuário]. Se o
-  Canal-Historias-Roblox não estiver na sessão, ligue com o `add_repo` e
-  clone com
-  `git clone --depth 50 -b claude/canal-historias-animadas-ouhv2g https://github.com/arthurpernomian/canal-historias-roblox`.
-- Branch principal: **`claude/cloud-environment-setup-sj2adr`**. Todo o
-  trabalho está nela. Cada sessão também tem uma branch própria (a de
-  04/12/2026 foi `claude/epic-bell-a21ofl`, com o mesmo conteúdo). Se a
-  sessão começar em outra:
+- **Repositório:** `arthurpernomian/Canal-Historias-Roblox`. Não mexa no
+  `arthurpernomian/SPOPFDS` (atividades da faculdade) [usuário]. Se o repositório não estiver
+  na sessão, ligue com o `add_repo` e clone com
+  `git clone --depth 50 -b claude/cloud-environment-setup-sj2adr https://github.com/arthurpernomian/canal-historias-roblox`.
+- Branch principal: **`claude/cloud-environment-setup-sj2adr`**. Todo o trabalho está nela.
+  Se a sessão começar em outra:
   `git fetch origin claude/cloud-environment-setup-sj2adr && git checkout claude/cloud-environment-setup-sj2adr`.
   Como salvar: `CLAUDE.md`, "Como salvar o trabalho".
-- Confira as ferramentas: `python3 -I -m pytest -q ferramentas/` (**155
-  testes passavam em 05/12/2026**). Se faltar alguma biblioteca, o script do
-  ambiente não rodou (parte 4).
-- Responda em português do Brasil, em linguagem simples. O usuário gosta de
-  propostas prontas para aprovar ("Você me dá as ideias e eu aprovo").
+- Confira as ferramentas: `python3 -I -m pytest -q ferramentas/` (**159 testes passavam em
+  06/12/2026**).
+- **A máquina é nova a cada sessão:** os vídeos (`*.mp4`), as músicas baixadas, as peças
+  recortadas e o scratchpad **não passam** para a sessão nova. Tudo se monta de novo pelos
+  comandos abaixo.
+- Responda em português do Brasil, em linguagem simples. O usuário quer a sessão
+  independente e rápida, com propostas prontas para aprovar.
 
 ## 1. Próximos passos, em ordem
 
 **[usuário]** = depende do usuário. **[eu]** = a sessão faz.
 
-1. **[eu] Primeira ação:**
-   - testar a postagem: conferir que `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e
-     `YT_TOKEN_KROMOVERSO` existem (sem imprimir os valores), trocar o
-     refresh token por um token de acesso e chamar
-     `GET https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true`
-     (só leitura); o título que voltar tem que ser "Kromoverso";
-   - resumir ao usuário onde paramos, em até 8 linhas;
-   - fazer as perguntas da parte 6 ("A confirmar");
-   - registrar as respostas no `DECISOES.md` (no `CLAUDE.md` e aqui também,
-     se mudar algo);
-   - esperar o ok do usuário antes de continuar.
-
-   Arquivos que ele precisa ver ou ouvir vão pelo chat, como arquivo (ele não
-   abre os caminhos do repositório).
-2. **Postagem automática no YouTube** (canal **Kromoverso**,
-   https://youtube.com/@kromoverso). **Pronto em 05/12/2026:**
-   - Google Cloud: API ligada, app "Em produção", os 5 tokens
-     (`YT_TOKEN_KROMOVERSO`, `_GEOHISTORY`, `_HISTORIASEMVIDEO`, `_KUBO`,
-     `_QUADROOCULTO`) abrem o canal certo, com os 3 escopos [medido].
-     A YouTube Analytics API foi ligada pelo usuário e responde **200**
-     (`reports` do Kromoverso, 01 a 05/12: 0 visualizações) [medido,
-     05/12/2026; foto em `docs/postagem/fotos/2026-12-05-youtube-analytics-api-ativada.jpg`].
-     **O Google Cloud está completo.**
-   - Programas: `ferramentas/youtube.py`, `postar_youtube.py` (confere;
-     `--canal` lê o canal; `--confirmar` envia como privado agendado, com
-     thumbnail, legenda e playlist, e confere) e `desempenho_youtube.py`
-     (estatísticas por vídeo e os traços do título). 10 testes sem rede.
-     **Nunca foi feito um envio de verdade.**
-   - Pacote do vídeo 01: `roteiros/01-zero-vira-zumbi/postagem.json`
-     **aprovado** [usuário, 05/12/2026; `"aprovado": true`]: o título 1 do teste, a descrição com os
-     9 créditos de música, 5 tags, a thumb-3 em JPG, a playlist "Histórias
-     da escola", "publicar_em": "proximo" e o comentário para fixar.
-     O `postar_youtube.py --canal` só acusa a falta do arquivo do vídeo.
-     Ainda "Não posta ainda": antes do `--confirmar`, pedir o ok do usuário.
-   - **[eu]** O vídeo 01 em 1080p60 não está nesta máquina (trocada): montar
-     de novo pela parte 2, "Montar o vídeo 01 de novo" (umas 2 a 3 h), e
-     depois a versão `--qps 60 --crf 18`. Também falta a legenda .srt (a
-     montagem não grava os tempos das palavras; `youtube.srt_de_palavras`
-     está pronto) e os capítulos.
-   - **Automação** [usuário, 05/12/2026]: todo Short e longo sai com o
-     `postagem.json` pronto; a tarefa agendada "Desempenho semanal dos canais
-     do YouTube" (`trig_0176RFxxUg7uN1mEso7Ah58D`, segunda 7h47 de Brasília,
-     sessão nova, aviso no celular) roda o `desempenho_youtube.py` e grava em
-     `referencias/dados/desempenho/`. Primeira vez: 07/12/2026.
-   - **Teste dos títulos** [usuário]: com "| Animação Roblox" e uns 90
-     caracteres; o melhor vira o padrão (`cerebro/postagem.md`, parte 3).
-   - **Thumbnails do vídeo 01:** a rodada 1 (6 imagens geradas pelo
-     usuário) está em `roteiros/01-zero-vira-zumbi/thumbnail/thumb-1` a
-     `thumb-6`. O padrão do canal sai do teste A/B [usuário]. Plano [proposta]
-     em `teste-ab.md` (o "Testar e comparar" aceita até 3 por vez); 3
-     prompts da rodada 2, com mais expressão e as técnicas do estilo base,
-     em `prompts-v2.md` [proposta]. **[usuário]** gerar a rodada 2, se
-     aprovar. **[eu]** escrever `ferramentas/thumbnail.py` (é edição, não
-     imagem feita por código): a prova fica com o "F" [usuário]; pôr o texto ("ZUMBI" branco, o balão ou nada) e
-     exportar em JPG 1280x720 com menos de 2 MB.
-3. **Shorts S01 e S04: as imagens estão completas** (S01: 29; S04: 50 e o
-   caderno 29b, com a Nina nova e a mãe nova dela) [usuário].
-   - As antigas ficam em `imagens/antigas/` e **não se usam**. Todas as
-     folhas estão no `FOLHAS` do `avatar_pecas.py` (testado: recortam certo).
-   - **[eu]** Escrever o `montagem.json` de cada Short:
-     - base `cerebro/modelo/montagem-short.json`, `"imagens_em_pe": true`;
-     - o Kromo pelas peças oficiais de `producao/avatar/oficial/`;
-     - a tabela de montagem no fim de cada `imagens.md`.
-
-     Depois passar no `conferir_padrao.py` com os alvos de Short
-     (`cerebro/modelo/alvos-short.json`).
-   - **[usuário]** A voz dos Shorts: "Ainda não grave as vozes". Calcular o
-     custo com `python3 -I ferramentas/narrar.py PASTA` e pedir o ok antes.
-4. **Personagens:** a namorada do Kromo, **Viollet** [usuário], só em
-   algumas histórias (descrição e 3 prompts em
-   `cerebro/personagens/namorada-prompts.md`) e a pop star Neon (`cerebro/personagens/LEIAME.md`).
-   **[usuário]** gerar as folhas no ChatGPT quando aprovar.
-5. **História 20:** o usuário quer mais falas na narração (estão em 39%; o
-   padrão pede de 45% a 60%) [usuário, 05/12/2026]. **[eu]** Reescrever
-   `roteiros/20-menina-espia/roteiro.md` com mais falas e mandar para aprovar.
-   Respondidos em 05/12/2026: o prefeito e a Vó Dita da 21 não mudam; os 6
-   efeitos do vídeo 01 aprovados; a pop star se chama "Neon".
-6. **[usuário] O lote 5 do vídeo 01** (`roteiros/01-zero-vira-zumbi/lote-5-imagens.md`).
-   Quando chegar:
-   - conferir e pôr os nomes no `FOLHAS` do `avatar_pecas.py`;
-   - trocar as substitutas nas cenas;
-   - montar de novo só os blocos 06, 10, 14 e 15;
-   - juntar e gerar de novo a versão de postar (`--qps 60 --crf 18`).
-7. **Vídeo 01 para postar:** `producao/video-01/video-01-1080p60.mp4` (1,4
-   GB, fora do git).
-   - **Refeito em 05/12/2026 com o grito novo** [usuário] e passou no padrão.
-   - Junto com ele: as 4 partes (`video-01-1080p60-parte-N-de-4.mp4`, menos
-     de 400 MB cada) e a versão compactada (`video-01-1080p60-postar.mp4`,
-     374 MB).
-   - A compactada nova e um trecho de 8 s (`inicio-grito-novo.mp4`) já foram
-     mandados ao usuário. As 4 partes novas não precisam ser mandadas
-     [usuário]. O grito novo "ficou bom" [usuário].
-   - **"Não posta ainda"** [usuário, 05/12/2026].
-8. **[usuário]** O resto de `DECISOES.md`, parte 9. O Short trailer fica
-   para depois, com a identidade dos Shorts e imagens novas.
+1. **[eu] Primeira ação:** resumir ao usuário onde paramos (até 8 linhas), fazer as
+   perguntas da parte 6, registrar as respostas no `DECISOES.md` (e no `CLAUDE.md` e aqui,
+   se mudar algo) e esperar o ok.
+2. **[eu] Shorts S01 e S04: montar, conferir e mandar ao usuário.**
+   - Tudo pronto para montar: vozes em `roteiros/s01-diretora-apaixonada/narracao/01-inteira/`
+     e `roteiros/s04-preso-no-armario/narracao/01-inteira/`; cenas em
+     `producao/shorts/s01-diretora/cenas/01-inteira.jsonl` (97) e
+     `producao/shorts/s04-armario/cenas/01-inteira.jsonl` (71); configuração em
+     `producao/shorts/<nome>/short.json`.
+   - Onde parou (06/12/2026, ~21h UTC): a 2ª montagem do S01 (já com as correções) estava
+     rodando; a do S04 não tinha começado. Na máquina nova, monte os dois de novo:
+     ```
+     python3 -I ferramentas/avatar_pecas.py roteiros/s01-diretora-apaixonada/imagens producao/avatar/oficial PECAS_S01
+     python3 -I ferramentas/avatar_pecas.py roteiros/s04-preso-no-armario/imagens producao/avatar/oficial PECAS_S04
+     mkdir -p producao/video-01/musicas   # as músicas dos Shorts são baixadas para lá
+     python3 -I ferramentas/cenas_para_montagem.py producao/shorts/s01-diretora/short.json
+     python3 -I ferramentas/montar_teste.py producao/shorts/s01-diretora/blocos/01-inteira --pecas PECAS_S01
+     python3 -I ferramentas/conferir_padrao.py producao/shorts/s01-diretora/blocos/01-inteira/01-inteira.mp4
+     ```
+     (o mesmo para `s04-armario`). Um de cada vez: os dois juntos, mais outra montagem, acabam
+     com a memória (16 GB). Cada um leva uns 25 min.
+   - A 1ª montagem **não passou** (`producao/shorts/<nome>/conferencia.txt`): S01 com plano
+     mais longo de 3,53 s (máx. 3) e pan de 7,55% por s (alvo 1 a 2,5); S04 com 31,1 cortes
+     por minuto (alvo 35 a 45), plano mediano de 2,03 s (1,1 a 1,7), plano mais longo de
+     4,8 s e pan de 3,49%. Correções já feitas no `short.json` de cada um:
+     `"dividir_a_partir_de"` 9 (S01) e 8 (S04) e `"extra": {"camera": {"deriva_pan": 0.0055}}`.
+     **Não testado:** se agora passa. Se ainda falhar no pan, baixe mais a `deriva_pan`; se
+     falhar nos cortes, baixe o `dividir_a_partir_de`.
+   - Durações medidas na 1ª montagem: S01 2:55,6 (213 palavras por minuto, `ppm` 178);
+     S04 2:44,2 (221 por minuto, `ppm` 185). Limite do Short: 3:00.
+   - Ainda não existem: o contador "12:00:00" do S01 e o placar "147 x 148" e o contador de
+     horas do S04 (o roteiro manda pôr na edição). A sessão de 06/12 não fez; propor como fazer.
+   - Ficaram grandes na tela em pé alguns objetos (poção, relógios, cadeado, bola,
+     lanterna); no S01, 3 poses do Kromo são substitutas (lata de lixo → `pose-03-sentado`;
+     estátua → `pose-05-bracos-cruzados`; sem fôlego → `pose-09-caido`).
+   - Depois de passar: mandar os 2 vídeos ao usuário pelo chat, escrever o `postagem.json`
+     de cada um (regras em `cerebro/postagem.md`; Shorts seg, qua e sex 18h) e **postar só
+     com o ok do usuário**.
+3. **[usuário] No YouTube Studio, até ter 08/12, 17h** (vídeo https://youtu.be/0i1ru2xVGW4):
+   montar o "Testar e comparar" com `thumb-3-noite-zumbi-branco.jpg`,
+   `emocao-dirigida/thumb-ed-1a-sem-texto.jpg` e `emocao-dirigida/thumb-ed-1b-sem-texto.jpg`
+   (em `roteiros/01-zero-vira-zumbi/thumbnail/`; já mandadas ao usuário); fixar o comentário
+   "E você, teria contado para a Duda que era o Fornecedor? 👀"; pôr a tela final.
+4. **[eu] Depois que o vídeo 01 for ao ar:** anotar o resultado do teste A/B (o usuário manda
+   foto) em `roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md` e em `cerebro/identidades.md`.
+   A tarefa agendada "Desempenho semanal dos canais do YouTube" roda a 1ª vez em 07/12/2026.
+5. **[eu] História 20:** reescrever `roteiros/20-menina-espia/roteiro.md` com mais falas (39%
+   → 45 a 60%) e mandar para aprovar. Imagens novas seguem a regra do cabelo (`cerebro/regras.md`).
+6. **[usuário] Personagens:** Viollet (`cerebro/personagens/namorada-prompts.md`) e Neon
+   (`cerebro/personagens/LEIAME.md`): gerar as folhas quando quiser.
+7. **[usuário]** O resto do `DECISOES.md`, parte 9.
 
 **Toda história nova** passa por `cerebro/retencao.md` (longos) ou
-`cerebro/shorts/identidade.md` (Shorts); o caminho inteiro está em
-`docs/manual-de-producao.md` [usuário: "Use essas informações sempre nos
-nossos vídeos"].
+`cerebro/shorts/identidade.md` (Shorts); o caminho inteiro está em `docs/manual-de-producao.md`.
 
 ## 2. O que está pronto, pela metade e testado
 
@@ -139,43 +92,34 @@ nossos vídeos"].
 
 | O quê | Onde | Testado? |
 |---|---|---|
-| **O vídeo 01 inteiro** (26:52), com os lotes 1 a 4 de imagens e os ajustes de 05/12/2026; **aprovado pelo usuário** ("está ótimo", 05/12/2026) | `producao/video-01/video-01.mp4` e `video-01-720p.mp4` (fora do git; montar de novo com os comandos abaixo) | Passou em todas as regras do `conferir_padrao.py` em 05/12/2026, depois dos ajustes [medido]: 28,9 cortes por minuto (o bloco 11 ficou em 24; os 16 e 17 em 39 e 38), plano mediano de 1,98 s, soco de 2,9% em 94% dos planos, deriva de 1,96% e pan de 0,64% por segundo, saturação de 0,56, brilho de 0,68, −14 LUFS, música 16,56 dB abaixo da voz, 158 palavras por minuto e personagem se mexendo em 40% dos planos (a meta é 15%). Medidas em `producao/video-01/video-01-medidas.json` e `producao/video-01/movimento/` |
-| A linha de montagem do vídeo inteiro | cenas em `producao/video-01/cenas/NN-*.jsonl` (uma cena por linha do roteiro) → `python3 -I ferramentas/cenas_para_montagem.py producao/video-01/video.json` → `python3 -I ferramentas/montar_teste.py producao/video-01/blocos/BLOCO --pecas PASTA_DAS_PEÇAS` para cada um dos 20 blocos → `python3 -I ferramentas/juntar_video.py producao/video-01/video.json` → `python3 -I ferramentas/conferir_padrao.py producao/video-01/video-01.mp4` | As peças saem de `python3 -I ferramentas/avatar_pecas.py roteiros/01-zero-vira-zumbi/imagens PASTA` e de `... producao/avatar/oficial PASTA` (a mesma pasta). Cada bloco leva uns 3 min por minuto de vídeo; 3 blocos ao mesmo tempo cabem nos 4 processadores. O `conferir_padrao.py` no vídeo inteiro leva mais de 10 min: rode em segundo plano. A música fica em `producao/video-01/musicas/` (fora do git; baixada pelo `video.json`) |
-| Os lotes 1 a 4 de imagens do vídeo 01 (128 imagens) | `roteiros/01-zero-vira-zumbi/imagens/` e `producao/avatar/oficial/`; prompts em `imagens.md`, `para-gerar-lote-3.md` e `lote-4-imagens.md` | Todas conferidas [observado]. As folhas são cortadas pelo `avatar_pecas.py` (a lista `FOLHAS` diz o nome de cada peça, na ordem: em cima à esquerda, em cima à direita, embaixo à esquerda, embaixo à direita) |
-| A narração gravada do vídeo 01 | o começo reaproveita o vídeo modelo; o resto, 20 blocos em `roteiros/01-zero-vira-zumbi/narracao/` | Gerada em 04/12/2026 (10.212 créditos) |
-| O vídeo modelo (o primeiro minuto do vídeo 01, 62,5 s) | `producao/testes/2026-12-03-primeiro-minuto/` | Aprovado pelo usuário; é a abertura do vídeo inteiro |
-| Montar o vídeo 01 de novo, inteiro | Crie `producao/video-01/musicas/`; gere as peças (`avatar_pecas.py` das duas pastas para uma pasta só); rode os blocos 2 por vez (`ls producao/video-01/blocos \| xargs -P 2 -I{} sh -c "python3 -I ferramentas/montar_teste.py producao/video-01/blocos/{} --pecas PASTA > producao/video-01/blocos/{}/log.txt 2>&1"`), em 2 lotes de 10 (cada lote leva uma hora; um comando em segundo plano para em 2 h); depois `juntar_video.py`, `conferir_padrao.py` (uns 10 min) e a cópia 720p (`ffmpeg -i video-01.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k video-01-720p.mp4`) | Feito assim em 05/12/2026 |
-| A receita e os alvos do padrão | `cerebro/modelo/montagem-base.json` e `alvos.json` | — |
-| A receita e os alvos dos Shorts | `cerebro/modelo/montagem-short.json` e `alvos-short.json`; análise em `analises/03-custki-shorts/` | Aprovados pelo usuário em 04/12/2026 |
-| As bases e narrações dos Shorts S01 (2:53), S02 (2:24) e S03 (2:10) | `roteiros/s01-diretora-apaixonada/`, `s02-troquei-com-o-cachorro/`, `s03-tenis-que-corre-sozinho/` | Aprovadas; imagens ainda não geradas; voz não gravada |
-| A base da história 20 | `roteiros/20-menina-espia/historia.md` | Aprovada (vilão aluno do 9º ano, mistério resolvido no fim, duto, "ATRÁS" em maiúsculas) |
-| A base da história 21 | `roteiros/21-guarda-costas/historia.md` | Reservada pelo usuário |
-| O Kromo oficial e o Kromo zumbi | `producao/avatar/oficial/` | Conferido |
-| O cérebro do canal | `cerebro/` (mapa em `cerebro/LEIAME.md`) | Ainda [proposta] |
-| A biblioteca visual, versão 7 | `cerebro/biblioteca/biblioteca-visual.html` e https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp | Publicada em 03/12/2026 |
+| **O vídeo 01 postado (agendado)** | https://youtu.be/0i1ru2xVGW4, privado, publica em 2026-12-08T20:00:00Z (17h de Brasília); pacote `roteiros/01-zero-vira-zumbi/postagem.json` (o resultado do envio fica em `"resultado"`) | [medido] processado, 26:53; thumbnail, legenda, playlist "Histórias da escola" e 5 capítulos ok |
+| O vídeo 01 montado de novo em 1080p60 com o lote 5 | `producao/video-01/video-01-1080p60.mp4` (fora do git; não está na máquina nova); legenda `producao/video-01/video-01-1080p60.srt`; palavras e começos dos blocos em `video-01-1080p60-palavras.json` e `-blocos.json` | Passou em todas as regras [medido]: 28,9 cortes por min, plano mediano 1,98 s, soco 2,9%, pan 0,69%, −14 LUFS, música 16,57 dB abaixo, 158 palavras por min (`producao/video-01/conferir-1080p60.txt`) |
+| O lote 5 do vídeo 01 (Kromo pequeno, 2ª versão do usuário; bibliotecária; mosca) | `roteiros/01-zero-vira-zumbi/imagens/folha-kromo-pequeno-poses.png`, `folha-bibliotecaria-poses.png`, `objeto-mosca.png`; no `FOLHAS` do `avatar_pecas.py`; cenas 127, 214, 341, 362 e 363 | Conferido na prévia |
+| O vídeo 01 em 2 partes (guardado, não usado) | `producao/video-01/partes/fazer_partes.sh`, legendas `.srt`, pacotes `roteiros/01-zero-vira-zumbi/postagem-parte-1.json` e `-parte-2.json`; estudo em `cerebro/partes.md` | Montadas e conferidas por quadros; a parte 2 chegou a ser enviada e foi apagada |
+| `ferramentas/thumbnail.py` (o texto da thumbnail) | receitas JSON em `roteiros/01-zero-vira-zumbi/thumbnail/emocao-dirigida/`; fontes em `ferramentas/fontes/` (Luckiest Guy, Bangers, Creepster, Anton e Montserrat Black, com licenças) | 2 testes em `ferramentas/test_thumbnail.py` |
+| As thumbnails da Emoção Dirigida | `roteiros/01-zero-vira-zumbi/thumbnail/thumb-ed-1a-sombras-com-referencia.png` (gerada com a thumbnail de estilo base anexada) e `thumb-ed-1b-sombras-so-prompt.png`; com texto: `emocao-dirigida/thumb-ed-1a-quem.jpg`, `-1a-corre`, `-1b-quem`, `-1b-corre` (para rodadas futuras) | O usuário gostou ("Gostei. Use nos testes A/B") |
+| As vozes dos Shorts S01 e S04 | `roteiros/s0*/narracao/01-inteira/` | Geradas em 06/12/2026 (S01 233 s e S04 223 s de voz crua; 2.855 créditos) |
+| O catálogo das identidades | `cerebro/identidades.md` | — |
+| Os estudos: imagem e emoção, tipografia, partes | `cerebro/testes/emocao-dirigida/estudo.md`, `metodo.md`, `tipografia.md`, `prompt-melhorado.md`; `cerebro/partes.md` | — |
+| Google Cloud e canal | 5 tokens com os 3 escopos; Data API e Analytics API (200); canal verificado (`longUploadsStatus` "allowed") | [medido] 06/12/2026 |
+| A linha de montagem do vídeo inteiro | `producao/video-01/cenas/*.jsonl` → `cenas_para_montagem.py producao/video-01/video.json` → `montar_teste.py` por bloco (`--qps 60 --crf 18` para postar) → `juntar_video.py producao/video-01/video-1080p60.json` → `conferir_padrao.py` → `legenda_do_video.py producao/video-01/video-1080p60.json` | Feito em 06/12/2026. A abertura em 1080p60: `montar_teste.py producao/testes/2026-12-03-primeiro-minuto --json montagem-1080p60.json --pecas PASTA --qps 60 --crf 18`. 3 blocos por vez; cada bloco 7 a 15 min |
+| As bases e narrações dos Shorts S01 a S04 e as imagens do S01 e do S04 | `roteiros/s01-*` a `s04-*` | Aprovadas; S02 e S03 sem imagens e sem voz |
+| A base da história 20 e a da 21 | `roteiros/20-menina-espia/historia.md` e `roteiros/21-guarda-costas/historia.md` | 20 aprovada; 21 reservada |
 
 ### Pela metade
 
-- **Vídeo 01:** o lote 5 (3 peças com substitutas). Os 6 efeitos que faltavam
-  entraram em 05/12/2026 e esperam a opinião do usuário (parte 1, passos 4 e 5).
-- **Shorts:** as imagens do S01 e do S04 estão completas; falta o
-  `montagem.json` de cada um. Os prompts do S02 e do S03 esperam a vez.
-- **Postagem:** o tutorial foi seguido pelo usuário e as 3 variáveis estão
-  no ambiente (não testadas). Faltam o `ferramentas/postar_youtube.py` e o
-  `ferramentas/thumbnail.py` (nenhum dos dois começou).
-- **Thumbnails do vídeo 01:** rodada 1 guardada; rodada 2 e o teste A/B em
-  proposta (parte 1, passo 2).
-- **O guia de narração:** só a parte 1 (`producao/voz/guia-de-narracao.md`),
-  para o caso de o usuário narrar os próximos vídeos.
-- **O avatar:** faltam a versão para thumbnail (pedido 5, em
-  `producao/avatar/prompts-chatgpt.md`) e as 14 expressões novas dos temas
-  (pedidos A1 a A4, em `cerebro/chatgpt/pedidos.md`). O usuário gera.
+- **Shorts S01 e S04:** parte 1, passo 2.
+- **Thumbnails:** os 3 prompts da rodada 2 do Choque do Kromo
+  (`roteiros/01-zero-vira-zumbi/thumbnail/prompts-v2.md`) não foram gerados; o usuário
+  gerou as da Emoção Dirigida no lugar.
+- **O guia de narração:** só a parte 1 (`producao/voz/guia-de-narracao.md`).
+- **O avatar:** faltam a versão para thumbnail (pedido 5, `producao/avatar/prompts-chatgpt.md`)
+  e as 14 expressões novas (pedidos A1 a A4, `cerebro/chatgpt/pedidos.md`).
 
 ### Não testado
 
-- Nenhum Short de história foi montado ainda (a montagem com imagens em pé está pronta e testada).
-- Nada foi postado no YouTube; a API ainda não foi chamada (as variáveis só
-  valem numa sessão aberta depois de salvas).
+- Se os Shorts passam no padrão depois das correções.
+- A tarefa semanal de desempenho (roda a 1ª vez em 07/12/2026).
 - A textura dos materiais: fica para o próximo vídeo [usuário].
 
 ## 3. O que foi tentado e descartado, e por quê
@@ -215,6 +159,17 @@ nossos vídeos"].
 | Marcar todos os escopos | Não ajuda e trava o projeto (escopos restritos pedem verificação e auditoria). Só os 3 do tutorial |
 | Link do canal do YouTube como página inicial do app | O domínio dos links precisa estar em "Domínios autorizados" e ser do usuário. Feito o site no GitHub Pages |
 | Pedir a prova "com um círculo vazio" sem mais nada | O ChatGPT pôs um "F" e contas na prova (rodada 1). Os prompts v2 pedem a folha lisa, sem letras nem números |
+| O jeito imperativo de pedir ("dê a ordem e anexe tudo"), de 05/12/2026 | "Depois que eu te dei o prompt pedindo para você ordenar coisas para mim está pior. Esqueça a ordem anterior" (06/12/2026). Ficou só a regra do zip |
+| A regra "sem pele escura com cabelo cacheado; pardo pode" | Cancelada ("Esquece essa regra") e trocada pela regra do cabelo (06/12/2026): todos os tons de pele valem; meninas com aspecto de cabelo liso |
+| Postar o vídeo 01 inteiro antes de verificar o canal | "Falha no envio: vídeo muito longo" (canal sem verificação só aceita até 15 min) e a thumbnail deu 403. O usuário verificou em youtube.com/verify |
+| O vídeo 01 em parte 1 e parte 2 | Feito, mas o usuário preferiu o vídeo inteiro depois da verificação ("Vídeo inteiro"); a parte 2 agendada (https://youtu.be/ELZ8talAlvw) foi apagada. As partes ficam guardadas |
+| "CONTINUA NA PARTE 2" no meio da tela | Cobria o rosto do Kromo; o texto foi para o alto (y 4% e 13,5%) |
+| Um filtro só do ffmpeg com trechos distantes do mesmo vídeo | Acabou a memória (o processo foi morto). Monte cada trecho num arquivo e emende com o concat (`fazer_partes.sh`) |
+| A prévia completa de um Short junto com a montagem do vídeo 01 | Acabou a memória (a prévia do S01 chegou a uns 4 a 6 GB). Um de cada vez |
+| A `deriva_pan` 0,016 da receita dos Shorts com imagens em pé | Deu de 4,7 a 8% da largura por segundo (alvo 1 a 2,5). Nos 2 Shorts, 0,0055 no `short.json` (a receita não mudou) |
+| `ppm` 215 nos Shorts | O `ppm` conta as pausas antes do tratamento cortá-las: deu uns 250 palavras por minuto. Com 178 (S01) e 185 (S04), o resultado fica perto de 215 |
+| Baixar fontes por `github.com/google/fonts/raw/...` | 403. Use `https://raw.githubusercontent.com/google/fonts/main/ofl/<nome>/<Arquivo>.ttf` |
+| Um comando em segundo plano para os 20 blocos e a junção | Morre em 2 h. Divida em lotes (o 2º lote: blocos 16 a 20, junção e conferência) |
 
 ## 4. Ferramentas, conectores e serviços
 
@@ -231,8 +186,8 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   05/12/2026 trabalhou em `claude/canal-historias-animadas-apsy7q` e mandou
   tudo também para a principal (as duas estão iguais). Como salvar:
   `CLAUDE.md`, "Como salvar o trabalho".
-- Branch desta sessão: `claude/canal-historias-animadas-ouhv2g` (igual à
-  principal em 05/12/2026).
+- A sessão "Canal Kromo 06" (06/12/2026, `session_013mA3F5UXcbZ3LPNvfMyyAR`) trabalhou
+  direto na principal.
 - Site do app do Google: repositório público
   `arthurpernomian/arthurpernomian.github.io`, criado pelo usuário em
   05/12/2026, branch `main`, com `index.html` e `privacidade.html`. Publica
@@ -273,7 +228,8 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 
 ### ElevenLabs (a narração)
 
-- Plano Creator. Em 05/12/2026 a conta mostrava [observado]: 120.628 usados
+- Plano Creator. Em 06/12/2026, depois das vozes dos Shorts: **125.058 usados de 241.000**
+  [medido]. Em 05/12/2026 a conta mostrava [observado]: 120.628 usados
   de 241.000 (o limite era 131.000 até 04/12/2026; subiu), 6 vozes salvas.
   Renova em 11/12/2026, 18:38 (UTC). O limite subiu porque o usuário comprou créditos extras ("Fui eu", 05/12/2026).
 - Custo [observado no histórico da conta]: 0,44 crédito por caractere do
@@ -318,8 +274,17 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 
 ### YouTube e Google Cloud (a postagem)
 
-- Canal: **Kromoverso**, https://youtube.com/@kromoverso. Não é "conteúdo
-  para crianças" [usuário]. O usuário está criando outros canais também.
+- Canal: **Kromoverso**, https://youtube.com/@kromoverso, ID `UCsRTmqSzH1Da9dazCuLvgWg`.
+  Não é "conteúdo para crianças" [usuário]. **Verificado** pelo usuário em 06/12/2026
+  (youtube.com/verify): `longUploadsStatus` "allowed" e thumbnail pela API funcionando [medido].
+- Os outros 4 canais do usuário (tokens no ambiente): GeoHistory (@geohistory11), Histórias
+  em Vídeo (@historiasemvideo11), KuBo (@o_kubo11) e Quadro Oculto (@canal_quadrooculto).
+- Vídeos enviados: **0i1ru2xVGW4** (o vídeo 01 inteiro, agendado para 08/12 17h, o que
+  vale); KEWv4KIuyXE (falhou por ser longo e sumiu do canal); ELZ8talAlvw (a parte 2,
+  apagada pela sessão com o ok do usuário).
+- Para conferir um vídeo: `GET https://www.googleapis.com/youtube/v3/videos?part=status,processingDetails,contentDetails&id=ID`
+  com o token de `youtube.token_de_acesso("KROMOVERSO")`; para apagar: `DELETE .../videos?id=ID`
+  (só com o ok do usuário).
 - Google Cloud, **feito pelo usuário em 05/12/2026**, seguindo
   `docs/postagem/tutorial-google-cloud.md`:
   - projeto "Postagem-Canais", ID `postagem-canais-516815`, na organização
@@ -406,9 +371,12 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   do `yt-dlp` trazem o gráfico de partes mais repetidas do vídeo (`heatmap`).
   Ele mostra o que o público volta para ver; não mostra onde as pessoas saem
   do vídeo.
-- Música provisória: Kevin MacLeod (incompetech.com, CC BY 4.0), "Monkeys
-  Spinning Monkeys" (a cidade) e "The Snow Queen" (os momentos tensos). O
-  `montar_teste.py` baixa sozinho; não fica no repositório.
+- Música provisória: Kevin MacLeod (incompetech.com, CC BY 4.0); as 9 faixas e os créditos
+  estão no `producao/video-01/video.json`. Os Shorts usam as mesmas, pelo clima do roteiro
+  (`producao/shorts/<nome>/short.json`): curiosa e suspense → Sneaky Snitch; mágica →
+  Heartwarming; correria e perseguição → Spazzmatica Polka; doce, caixinha e serenata →
+  Wholesome; escola → Carefree; travessa → Monkeys Spinning Monkeys. O `montar_teste.py`
+  baixa sozinho para `producao/video-01/musicas/` (crie a pasta antes); não fica no repositório.
 - Efeitos sonoros provisórios: Mixkit (licença gratuita do Mixkit, "Sound
   Effects Free License"). O catálogo `producao/efeitos.json` tem 45 efeitos
   (`id`, `titulo`, `url`, `ate_s`, `nivel_db` e, opcional, `semitons`, que sobe o tom; o "grito" é o 2205 com +4); o `montar_teste.py` baixa o
@@ -417,7 +385,8 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   ouvir: `producao/efeitos/amostra/` (sem o grito novo).
 - Transcrição dos vídeos de referência: faster-whisper, modelo "small", no
   computador da nuvem (não gasta créditos).
-- Fonte da legenda: Montserrat Black (licença OFL), em `ferramentas/fontes/`.
+- Fonte da legenda: Montserrat Black (licença OFL), em `ferramentas/fontes/`. Fontes das
+  thumbnails (Google Fonts, licenças junto): Luckiest Guy, Bangers, Creepster e Anton.
 - Demucs (separar voz e música): não está instalado; o endereço do modelo
   era liberado na rede.
 
@@ -501,37 +470,42 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 | A pesquisa de postagem, SEO e API, com as fontes | `referencias/postagem-pesquisa-2026-12-05.md` |
 | Os horários dos canais do nicho e as thumbnails estudadas | `referencias/dados/horarios-de-postagem-2026-12-05.txt` e `referencias/thumbnails/` |
 | As versões antigas das cenas 3, 7 e 13 e a imagem base do avatar (Pinterest) | `roteiros/01-zero-vira-zumbi/imagens/antigas/` e `producao/avatar/referencia/imagem-base-pinterest.jpg` |
+| O catálogo das identidades (conteúdo, visual, thumbnail) | `cerebro/identidades.md` |
+| A Emoção Dirigida: o estudo, o método (6 passos, 8 alavancas, receitas e modelo de prompt), o prompt do 1º teste e o pedido melhorado | `cerebro/testes/emocao-dirigida/estudo.md`, `metodo.md` (o prompt `thumb-ed-1-sombras` no fim) e `prompt-melhorado.md` |
+| O estudo de tipografia e as receitas de texto por emoção | `cerebro/testes/emocao-dirigida/tipografia.md` |
+| As receitas de texto das thumbnails (JSON do `thumbnail.py`) | `roteiros/01-zero-vira-zumbi/thumbnail/emocao-dirigida/*.json` |
+| O vídeo em partes: o estudo das novelas e as regras do corte e do resumo | `cerebro/partes.md`; o script em `producao/video-01/partes/fazer_partes.sh` |
+| A regra do cabelo e o exemplo do que evitar | `cerebro/regras.md` ("O cabelo das pessoas") e `referencias/nao-usar/2026-12-06-cabelo-armado-evitar.jpg`; resumo no fim de `cerebro/prompt.md` |
+| A montagem dos Shorts (configuração, cenas, ajustes) | `producao/shorts/s01-diretora/` e `producao/shorts/s04-armario/` (`short.json`, `cenas/01-inteira.jsonl`, `blocos/01-inteira/montagem.json`) |
+| Os pedidos das vozes dos Shorts | `roteiros/s01-diretora-apaixonada/narracao/01-inteira/pedido.json` e o mesmo no S04 |
+| Os pacotes de postagem do vídeo 01 (inteiro e em partes) | `roteiros/01-zero-vira-zumbi/postagem.json`, `postagem-parte-1.json`, `postagem-parte-2.json` |
+| A rodada 1 do teste A/B escolhida pelo usuário | `roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md` e `"thumbnails_teste"` no `postagem.json` |
 
 ## 6. A confirmar
 
-Respondido em 05/12/2026 (registrado no `DECISOES.md`): a pop star é **Neon**;
-o S04 está aprovado por inteiro (banheiro e balões também); a namorada vai se
-chamar **Viollet ou Noele**; o título do vídeo 01: "dê ideias de título".
-Ficaram:
-
-1. **O título do vídeo 01: respondido** [usuário, 05/12/2026]. 3 títulos
-   para o "Testar e comparar" (na íntegra no `DECISOES.md`, parte 8, "Título
-   do vídeo 01"), todos terminando em "| Animação Roblox". **Falta saber:** a
-   regra "sem Roblox no título" e a de 45 a 60 caracteres mudam para todos os
-   vídeos ou só para este teste? (`cerebro/postagem.md` ainda não mudou.)
-2. **Respondidos em 05/12/2026 (sessão "Canal Kromo 05")** [usuário]: a
-   namorada é **Viollet**, só em algumas histórias, namoro de leve, cabelo
-   loiro-mel ok; o plano do teste A/B, os prompts v2 e a regra das thumbs
-   (render de cinema e olhos maiores, só nelas) aprovados; **a prova fica
-   com "F"** (o "0" saía parecendo a letra "o"; prompts e regras já mudados);
-   o canal está verificado e marcado "Não é para crianças".
-3. **O app do Google está "Em produção"**, público Externo [usuário e
-   observado na foto `docs/postagem/fotos/2026-12-05-publico-alvo-em-producao.jpg`,
-   05/12/2026].
-4. **A API do YouTube: resolvida** [medido, 05/12/2026]. O usuário ligou a
-   YouTube Data API v3; o `channels.list?mine=true` respondeu certo para os 5
-   tokens: Kromoverso (@kromoverso), GeoHistory (@geohistory11), Histórias em
-   Vídeo (@historiasemvideo11), KuBo (@o_kubo11) e Quadro Oculto
-   (@canal_quadrooculto). Depois os 5 tokens foram gerados de novo
-   e têm os 3 escopos, e a YouTube Analytics API foi ligada e responde 200
-   [medido, 05/12/2026].
+1. **A receita dos Shorts:** a `deriva_pan` 0,016 de `cerebro/modelo/montagem-short.json` dá
+   uma câmera 3 vezes mais rápida que o alvo com as imagens em pé; e a receita não tem
+   `ppm` (sem ele a voz não acelera e o Short passa de 3:00). Por enquanto os ajustes estão
+   no `short.json` de cada Short. Mudar a receita para todos os Shorts (`deriva_pan` uns
+   0,0055 e `ppm` uns 180, com `fator_maximo` 1,4)? Mudar a receita precisa do ok do usuário.
+2. **O contador e o placar dos Shorts** ("12:00:00" no S01; "147 x 148" e as horas no S04):
+   entram na edição, como manda o roteiro? A sessão de 06/12 ainda não fez.
+3. **A Vó Dita (história 21)** passou para cabelo grisalho curto e **liso** pela regra do
+   cabelo. Antes, o usuário tinha dito que ela "não muda". Fica liso?
+4. **Os 3 prompts da rodada 2 do Choque do Kromo** (`thumbnail/prompts-v2.md`): ainda gerar
+   para as próximas rodadas do teste A/B, ou seguir só com a Emoção Dirigida?
+5. **A postagem dos Shorts:** depois de ver os 2 vídeos, postar o S01 e o S04 nos próximos
+   horários de Short (seg, qua e sex 18h)? Os títulos seguem o teste com "| Animação
+   Roblox" (o `cerebro/shorts/identidade.md` tem a regra de título dos Shorts).
 
 ## 7. O que mudou no fim da sessão
+
+- 06/12/2026 (sessão "Canal Kromo 06"): Google Cloud conferido e completo; pacote do vídeo 01
+  aprovado; lote 5 nas cenas (com a 2ª folha do Kromo pequeno); vídeo 01 montado de novo e
+  agendado (https://youtu.be/0i1ru2xVGW4); canal verificado; identidades com nome; Emoção
+  Dirigida (estudo, método, tipografia, `thumbnail.py`, 2 thumbnails no teste A/B); regra do
+  cabelo; vídeo em partes (`cerebro/partes.md`); vozes e cenas dos Shorts S01 e S04. Este
+  arquivo foi reescrito nas partes 0, 1, 2 e 6; as partes 3, 4 e 5 ganharam itens.
 
 - 05/12/2026 (sessão "Canal Kromo 04"): respostas do "A confirmar"; o
   Google Cloud feito pelo usuário (projeto, app, cliente, token, variáveis);
