@@ -70,10 +70,10 @@ As datas são de 02/12/2026, menos onde estiver escrito outra.
 - Canais de referência: @custki, @msa.official e @tenkaimanhwa. O que atrai
   neles: enredos que prendem e temas sempre chamativos. [usuário]
 - Os vídeos de referência chegam pela pasta do Google Drive do usuário:
-  https://drive.google.com/drive/folders/1-4QkTHoQ7FrT-OghOjawJc-Fxu2hi7Pb
+  https://drive.google.com/drive/folders/1bkBhU2lMPJQwIOcbz3LDUVN1JT_KCq8u
   [usuário]. Ela tem 2 vídeos (um do Custki e um da MSA), já analisados. Em
   03/12/2026, o usuário mandou outra pasta, com o tutorial de animação e mais
-  3 referências: https://drive.google.com/drive/folders/1D7QxYUUJIXXsNH1fe2TsE5Mcr_7ITZ_B
+  3 referências: https://drive.google.com/drive/folders/1cMfANGIZmyAF0M8oBYlABE0yzHbHh1S1
   [usuário]. Os 5 vídeos de referência foram medidos quadro a quadro
   (`cerebro/biblioteca/movimento.md`). [observado]
 - **Como o Custki faz os vídeos** (pergunta do usuário em 03/12/2026: "Os

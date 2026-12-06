@@ -1,5 +1,7 @@
 # Próxima sessão: o estado exato do trabalho
 
+> **Drive (06/12/2026):** os arquivos foram copiados para a conta nova do Drive (2 TB) e organizados em `Canais/<canal>/Referências/...`. Os IDs deste repositório já são os novos. As cópias não estão abertas por link (curl/gdown não baixam): baixar com a credencial do Drive (`GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`) e o `ferramentas/drive/drive_api.py baixar_id ID SAIDA` do repositório `Canal-Teorias`. Mapa completo: `Canal-Teorias/docs/drive-mapa-2026-12-06.md`. As pastas antigas continuam lá até o usuário apagar.
+
 Atualizado em 05/12/2026, no fim da sessão "Canal Kromo 04" (branch da sessão: `claude/canal-historias-animadas-ouhv2g`; tudo também na principal, `claude/cloud-environment-setup-sj2adr`, com o mesmo conteúdo).
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
@@ -393,9 +395,9 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 ### Referências, música e fontes
 
 - Pastas do Google Drive do usuário:
-  https://drive.google.com/drive/folders/1-4QkTHoQ7FrT-OghOjawJc-Fxu2hi7Pb
+  https://drive.google.com/drive/folders/1bkBhU2lMPJQwIOcbz3LDUVN1JT_KCq8u
   (2 vídeos: Custki e MSA) e
-  https://drive.google.com/drive/folders/1D7QxYUUJIXXsNH1fe2TsE5Mcr_7ITZ_B
+  https://drive.google.com/drive/folders/1cMfANGIZmyAF0M8oBYlABE0yzHbHh1S1
   (o tutorial da LABS e mais 3 referências). Como listar e baixar:
   `ferramentas/LEIAME.md` (o gdown lista a pasta; o download vai pelo `curl`
   no `drive.usercontent.google.com`). Em 04/12/2026, o conector do Google
