@@ -10,7 +10,8 @@
  "fundo_padrao": "c-corredor-dia",
  "voz": "Kromo - narrador (voz 3), gravada em 06/12/2026 (roteiros/s04-preso-no-armario/narracao)",
  "narracao_extra": {
-  "fator_maximo": 1.4
+  "fator_maximo": 1.4,
+  "ppm": 185
  },
  "musicas": {
   "curiosa": {
