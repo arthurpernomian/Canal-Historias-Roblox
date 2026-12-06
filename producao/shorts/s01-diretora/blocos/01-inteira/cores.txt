@@ -1,2 +1,2 @@
-imagens medidas: 52 | saturação média 0.50 (quartis 0.40–0.62) | brilho médio 0.75
-paleta: #D2C6CD 32%, #312415 10%, #5FB4EB 10%, #534AB2 8%, #D29C66 8%, #EEB310 7%, #AD561F 7%, #BD54C4 6%, #91B710 6%, #476C52 6%
+imagens medidas: 53 | saturação média 0.49 (quartis 0.39–0.61) | brilho médio 0.74
+paleta: #D3C7CD 34%, #2C2015 9%, #5FB5E9 9%, #504BB3 9%, #D49C66 8%, #B5511D 7%, #4D6846 7%, #EEB311 6%, #95BA11 6%, #BB55C4 6%
