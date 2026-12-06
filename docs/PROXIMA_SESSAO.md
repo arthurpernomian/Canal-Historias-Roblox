@@ -492,13 +492,10 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
    0,0055 e `ppm` uns 180, com `fator_maximo` 1,4)? Mudar a receita precisa do ok do usuário.
 2. **O contador e o placar dos Shorts** ("12:00:00" no S01; "147 x 148" e as horas no S04):
    entram na edição, como manda o roteiro? A sessão de 06/12 ainda não fez.
-3. **A Vó Dita (história 21)** passou para cabelo grisalho curto e **liso** pela regra do
-   cabelo. Antes, o usuário tinha dito que ela "não muda". Fica liso?
-4. **Os 3 prompts da rodada 2 do Choque do Kromo** (`thumbnail/prompts-v2.md`): ainda gerar
-   para as próximas rodadas do teste A/B, ou seguir só com a Emoção Dirigida?
-5. **A postagem dos Shorts:** depois de ver os 2 vídeos, postar o S01 e o S04 nos próximos
-   horários de Short (seg, qua e sex 18h)? Os títulos seguem o teste com "| Animação
-   Roblox" (o `cerebro/shorts/identidade.md` tem a regra de título dos Shorts).
+3. Respondido em 06/12/2026 [usuário]: a Vó Dita fica de cabelo **liso**; as 3 imagens do
+   teste A/B já estão decididas (os prompts da rodada 2 do Choque do Kromo ficam guardados,
+   sem gerar agora); postar o S01 e o S04 nos próximos horários de Short **depois** de o
+   usuário ver e aprovar os vídeos.
 
 6. **O Drive:** vale só o Drive do e-mail Arthur77atendimento@gmail.com, com os links novos
    (aviso no topo deste arquivo) [usuário, 06/12/2026]. Esta sessão não conferiu de qual
