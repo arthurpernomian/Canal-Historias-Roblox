@@ -23,14 +23,13 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 ## Regras e preferências do usuário
 
 - **"Você me dá as ideias e eu aprovo."** Eu proponho; o usuário aprova ou pede mudança.
-- **Pergunte, mas seja imperativo** [usuário, 05/12/2026]: quando falta algo do
-  usuário para terminar um vídeo (uma imagem, um ok), dê a ordem direta ("Gere
-  isto", "Mande aquilo"), um pedido de cada vez, com tudo pronto.
-- **Pedido de imagem = arquivos anexados + prompts embaixo** [usuário,
-  05/12/2026]: mande pelo chat (SendUserFile) as imagens de referência de cada
-  pedido (as oficiais do Kromo e as outras), numeradas na ordem de anexar, e o
-  arquivo .txt com os prompts para baixar; na mensagem, cada prompt inteiro
-  embaixo, em bloco de código, com o nome de "Salve como".
+- **Independência e rapidez** [usuário, 06/12/2026]: "Quero te deixar o
+  máximo independente possível. Quero que as coisas sejam rápidas." O jeito
+  imperativo de 05/12 foi desfeito ("Esqueça a ordem anterior").
+- **Imagens de referência para o ChatGPT vão num .zip** [usuário,
+  06/12/2026], mandado pelo chat (SendUserFile): as referências de cada
+  pedido, com o número do pedido e a ordem de anexar no nome, e os prompts
+  num .txt dentro do mesmo zip, para o usuário não salvar uma por uma.
 - **Só com a aprovação do usuário:** a base da história (`historia.md`) antes da
   narração; a narração (`roteiro.md`) antes de gravar a voz e montar; qualquer
   gasto de créditos da ElevenLabs (diga quanto antes); qualquer mudança no
