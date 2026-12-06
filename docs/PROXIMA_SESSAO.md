@@ -59,8 +59,19 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
      por minuto (alvo 35 a 45), plano mediano de 2,03 s (1,1 a 1,7), plano mais longo de
      4,8 s e pan de 3,49%. Correções já feitas no `short.json` de cada um:
      `"dividir_a_partir_de"` 9 (S01) e 8 (S04) e `"extra": {"camera": {"deriva_pan": 0.0055}}`.
-     **Não testado:** se agora passa. Se ainda falhar no pan, baixe mais a `deriva_pan`; se
-     falhar nos cortes, baixe o `dividir_a_partir_de`.
+     **A 2ª montagem (06/12/2026, ~21h UTC) ainda não passou** [medido;
+     `producao/shorts/<nome>/conferencia.txt`]:
+     - S01: tudo ok (41,3 cortes por min, plano mediano 1,4 s, mais longo 2,43 s), **menos o
+       pan: 6,8% por s** (alvo 1 a 2,5);
+     - S04: tudo ok (42,8 cortes por min, plano mediano 1,33 s), **menos o plano mais longo
+       (3,03 s; máx. 3) e o pan (3,17%)**.
+     - **A pista:** a `deriva_pan` caiu 3 vezes (0,016 → 0,0055) e o pan medido quase não
+       mudou (7,55 → 6,8; 3,49 → 3,17). Então o pan medido **não vem da deriva da câmera**.
+       Suspeitas a investigar: a camada "perto" (a profundidade da base faz os personagens
+       andarem mais que o fundo), as ações "anda"/"entra"/"sai" de personagens grandes na
+       tela em pé, ou planos com `centro`/`centro_fim`/`foco` nas cenas. Compare
+       `movimento/planos.csv` (colunas `pan_total`, `resto_medio`) com as cenas.
+     - Para o S04, basta mais um corte no plano de 3,03 s (ou `dividir_a_partir_de` 7).
    - Durações medidas na 1ª montagem: S01 2:55,6 (213 palavras por minuto, `ppm` 178);
      S04 2:44,2 (221 por minuto, `ppm` 185). Limite do Short: 3:00.
    - Ainda não existem: o contador "12:00:00" do S01 e o placar "147 x 148" e o contador de
