@@ -172,17 +172,46 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "LADO",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "centro": [
+      0.3,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "anda",
-       "ate": 0.55,
-       "quando": "muro",
-       "duracao": 1.0
+       "tipo": "peca",
+       "peca": "s04-nina-skate",
+       "x": 0.3,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.55,
+         "quando": "muro",
+         "duracao": 1.0
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
@@ -281,15 +310,44 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "MEU",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quarto-porta.png",
+     "centro": [
+      0.35,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulo",
-       "quando": "cabeça"
+       "tipo": "peca",
+       "peca": "s04-nina-chave-de-fenda",
+       "x": 0.35,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "cabeça"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
@@ -384,16 +442,46 @@
        "tipo": "pulinho",
        "quando": 0.05
       }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "MENINA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "centro": [
+      0.5,
+      0.5
      ],
-     "trocas": [
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "peca": "expressao-apaixonado",
-       "quando": "legal",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "expressao-pensativo",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "trocas": [
+        {
+         "peca": "expressao-apaixonado",
+         "quando": "legal",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
@@ -461,15 +549,44 @@
      "entra": {
       "de": "pulo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "ELA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulo",
-       "quando": "pulou"
+       "tipo": "peca",
+       "peca": "s04-nina-pulando",
+       "x": 0.45,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "pulou"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
@@ -491,16 +608,45 @@
        "tipo": "pulinho",
        "quando": 0.05
       }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "A",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "centro": [
+      0.5,
+      0.5
      ],
-     "trocas": [
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "peca": "s04-nina-piscando",
-       "quando": "maior",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "s04-nina-travessa",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "trocas": [
+        {
+         "peca": "s04-nina-piscando",
+         "quando": "maior",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-baloes.png",
@@ -553,7 +699,50 @@
       "duracao": 0.35
      }
     }
-   ]
+   ],
+   "divide": {
+    "em": "IAM",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-sala-prof.png",
+     "centro": [
+      0.49,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s04-nina-enchendo-balao",
+       "x": 0.3,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "pose-11-carregando-pilha",
+       "x": 0.68,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "fala": true
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-sala-prof.png",
@@ -575,14 +764,46 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "pulo",
-       "quando": "cara"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "VER",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-sala-prof.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-rindo",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "cara"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-entrando.png",
@@ -594,7 +815,22 @@
     1.05,
     1.092
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "ESCONDEU",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-entrando.png",
+     "centro": [
+      0.62,
+      0.45
+     ],
+     "zoom": [
+      1.31,
+      1.3624
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
@@ -636,7 +872,22 @@
     1.0,
     1.04
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "MATERIAL",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+     "centro": [
+      0.62,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
@@ -648,7 +899,22 @@
     1.7,
     1.768
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "QUARTO",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+     "centro": [
+      0.62,
+      0.2
+     ],
+     "zoom": [
+      1.7,
+      1.768
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-pizza.png",
@@ -703,16 +969,45 @@
        "quando": "zelador",
        "duracao": 1.0
       }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "PASSOU",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+     "centro": [
+      0.45,
+      0.5
      ],
-     "trocas": [
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "peca": "s04-gervasio-cadeado",
-       "quando": "passou",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "s04-gervasio-cantarolando",
+       "x": 0.45,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "trocas": [
+        {
+         "peca": "s04-gervasio-cadeado",
+         "quando": "passou",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
@@ -871,15 +1166,57 @@
      "entra": {
       "de": "direita",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "SE",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quintais.png",
+     "centro": [
+      0.49,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulinho",
-       "quando": "briga"
+       "tipo": "peca",
+       "peca": "s04-mae-kromo-emburrada",
+       "x": 0.3,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "s04-mae-nina-emburrada",
+       "x": 0.68,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "briga"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quintais.png",
@@ -922,7 +1259,49 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "FILHO",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quintais.png",
+     "centro": [
+      0.49,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s04-mae-kromo-regando",
+       "x": 0.3,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "s04-mae-nina-varal",
+       "x": 0.68,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-empurrando.png",
@@ -935,7 +1314,22 @@
     1.092
    ],
    "tremor": 0.5,
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "EMPURROU",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-empurrando.png",
+     "centro": [
+      0.62,
+      0.45
+     ],
+     "zoom": [
+      1.31,
+      1.3624
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
@@ -1028,16 +1422,45 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "trocas": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "MENOS",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "peca": "s04-nina-desconfiada",
-       "quando": "concordou",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "s04-nina-cara-de-nada",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "trocas": [
+        {
+         "peca": "s04-nina-desconfiada",
+         "quando": "concordou",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
@@ -1157,17 +1580,46 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "ASPIRADOR",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-noite.png",
+     "centro": [
+      0.25,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "anda",
-       "ate": 0.5,
-       "quando": "aspirador",
-       "duracao": 1.0
+       "tipo": "peca",
+       "peca": "turbinho",
+       "x": 0.25,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.5,
+         "quando": "aspirador",
+         "duracao": 1.0
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
@@ -1245,15 +1697,44 @@
      "entra": {
       "de": "direita",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "DE",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulinho",
-       "quando": "régua"
+       "tipo": "peca",
+       "peca": "s04-nina-regua",
+       "x": 0.45,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "régua"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
@@ -1276,16 +1757,46 @@
        "tipo": "pulinho",
        "quando": 0.05
       }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "GENTE",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "centro": [
+      0.5,
+      0.5
      ],
-     "trocas": [
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "peca": "expressao-piscando",
-       "quando": "prometeu",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "expressao-envergonhado",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "trocas": [
+        {
+         "peca": "expressao-piscando",
+         "quando": "prometeu",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-conversa.png",
@@ -1330,15 +1841,45 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "SEM",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "treme",
-       "quando": "braço"
+       "tipo": "peca",
+       "peca": "expressao-surpreso",
+       "x": 0.5,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "braço"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
@@ -1358,15 +1899,44 @@
      "entra": {
       "de": "direita",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "ELA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulinho",
-       "quando": "caderno"
+       "tipo": "peca",
+       "peca": "s04-nina-caderno",
+       "x": 0.45,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "caderno"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
@@ -1465,7 +2035,36 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "CARA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s04-nina-escondendo-rosto",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
@@ -1511,15 +2110,44 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "DO",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulo",
-       "quando": "dentro"
+       "tipo": "peca",
+       "peca": "dobradica",
+       "x": 0.5,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "dentro"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
@@ -1547,7 +2175,36 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "MEU",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s04-nina-regua",
+       "x": 0.45,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-noite.png",
@@ -1568,15 +2225,44 @@
      "entra": {
       "de": "pulo",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "COM",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-noite.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "treme",
-       "quando": "trancado"
+       "tipo": "peca",
+       "peca": "cadeado",
+       "x": 0.5,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "trancado"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-saindo.png",
@@ -1751,16 +2437,45 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     },
-     "trocas": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "TROLAVA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quadra-noite.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "peca": "s04-nina-envergonhada",
-       "quando": "olhar",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "s04-nina-timida",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "trocas": [
+        {
+         "peca": "s04-nina-envergonhada",
+         "quando": "olhar",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quadra-noite.png",
@@ -1809,17 +2524,46 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "DO",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portao-manha.png",
+     "centro": [
+      0.25,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "anda",
-       "ate": 0.5,
-       "quando": "parou",
-       "duracao": 1.0
+       "tipo": "peca",
+       "peca": "carro-zelador",
+       "x": 0.2,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.5,
+         "quando": "parou",
+         "duracao": 1.0
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portao-manha.png",
@@ -1841,14 +2585,46 @@
       {
        "tipo": "pulinho",
        "quando": 0.05
-      },
-      {
-       "tipo": "treme",
-       "quando": "frito"
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "SEM",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portao-manha.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-assustado",
+       "x": 0.5,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "frito"
+        }
+       ]
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
@@ -1868,16 +2644,45 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "trocas": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "ABRIR",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+     "centro": [
+      0.4,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "peca": "s04-gervasio-bocejando",
-       "quando": "abrir",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "s04-gervasio-chave",
+       "x": 0.4,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "trocas": [
+        {
+         "peca": "s04-gervasio-bocejando",
+         "quando": "abrir",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-cascata.png",
@@ -1990,16 +2795,45 @@
      "entra": {
       "de": "pulo",
       "duracao": 0.35
-     },
-     "trocas": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "BALÕES",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "peca": "s04-gervasio-fantasma",
-       "quando": "fantasma",
-       "pulinho": true
+       "tipo": "peca",
+       "peca": "s04-gervasio-baloes",
+       "x": 0.45,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "trocas": [
+        {
+         "peca": "s04-gervasio-fantasma",
+         "quando": "fantasma",
+         "pulinho": true
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-dormindo.png",
@@ -2011,7 +2845,22 @@
     1.05,
     1.092
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "DORMIU",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-dormindo.png",
+     "centro": [
+      0.62,
+      0.45
+     ],
+     "zoom": [
+      1.31,
+      1.3624
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-volta.png",
@@ -2023,7 +2872,22 @@
     1.05,
     1.092
    ],
-   "camadas": []
+   "camadas": [],
+   "divide": {
+    "em": "PRA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-volta.png",
+     "centro": [
+      0.62,
+      0.45
+     ],
+     "zoom": [
+      1.31,
+      1.3624
+     ],
+     "camadas": []
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
@@ -2108,15 +2972,44 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "COMO",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portoes.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulinho",
-       "quando": "fim"
+       "tipo": "peca",
+       "peca": "s04-mae-kromo-perguntando",
+       "x": 0.45,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "fim"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-portoes.png",
@@ -2168,5 +3061,8 @@
     }
    ]
   }
- ]
+ ],
+ "camera": {
+  "deriva_pan": 0.0055
+ }
 }

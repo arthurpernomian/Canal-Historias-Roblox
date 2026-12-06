@@ -91,15 +91,44 @@
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "ESCOLA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulo",
-       "quando": "apaixonou"
+       "tipo": "peca",
+       "peca": "s01-diretora-olhos-coracao",
+       "x": 0.45,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "apaixonou"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
@@ -427,15 +456,45 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "fala": true,
-     "acoes": [
+     "fala": true
+    }
+   ],
+   "divide": {
+    "em": "BIA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "camadas": [
       {
-       "tipo": "treme",
-       "quando": "boa"
+       "tipo": "peca",
+       "peca": "expressao-envergonhado",
+       "x": 0.45,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "boa"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
@@ -550,7 +609,36 @@
       }
      ]
     }
-   ]
+   ],
+   "divide": {
+    "em": "UM",
+    "depois": {
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s01-mercador-esfregando",
+       "x": 0.45,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       }
+      }
+     ]
+    }
+   }
   },
   {
    "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
@@ -1149,15 +1237,44 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.2
-     },
-     "acoes": [
+     }
+    }
+   ],
+   "divide": {
+    "em": "ENXERGA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "treme",
-       "quando": "mão"
+       "tipo": "peca",
+       "peca": "s01-juca-olhando-mao",
+       "x": 0.45,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "mão"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
@@ -2094,15 +2211,45 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "fala": true,
-     "acoes": [
+     "fala": true
+    }
+   ],
+   "divide": {
+    "em": "FÍSICA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "centro": [
+      0.45,
+      0.5
+     ],
+     "zoom": [
+      1.38,
+      1.4352
+     ],
+     "camadas": [
       {
-       "tipo": "pulinho",
-       "quando": "nunca"
+       "tipo": "peca",
+       "peca": "expressao-pensativo",
+       "x": 0.45,
+       "base": 1.03,
+       "altura": 0.66,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "nunca"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
@@ -3295,13 +3442,7 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.2
-     },
-     "acoes": [
-      {
-       "tipo": "pulo",
-       "quando": "corajosa"
-      }
-     ]
+     }
     },
     {
      "tipo": "peca",
@@ -3315,15 +3456,64 @@
       "graus": 1.0,
       "periodo": 2.5
      },
-     "fala": true,
-     "acoes": [
+     "fala": true
+    }
+   ],
+   "divide": {
+    "em": "CORAJOSA",
+    "depois": {
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "centro": [
+      0.47500000000000003,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
       {
-       "tipo": "pulinho",
-       "quando": "vi"
+       "tipo": "peca",
+       "peca": "s01-bia-rindo",
+       "x": 0.68,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "corajosa"
+        }
+       ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "expressao-apaixonado",
+       "x": 0.27,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "vi"
+        }
+       ]
       }
      ]
     }
-   ]
+   }
   },
   {
    "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
@@ -3628,5 +3818,8 @@
     }
    ]
   }
- ]
+ ],
+ "camera": {
+  "deriva_pan": 0.0055
+ }
 }

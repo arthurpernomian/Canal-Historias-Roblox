@@ -71,8 +71,14 @@
    "linhas": [
     1,
     97
-   ]
+   ],
+   "extra": {
+    "camera": {
+     "deriva_pan": 0.0055
+    }
+   }
   }
  ],
- "dividir_a_partir_de": 10
+ "dividir_a_partir_de": 9,
+ "sobre_camera": "deriva_pan 0,0055 só neste Short (06/12/2026): com as imagens em pé, os 0,016 da receita deram 4,7 a 8% da largura por segundo na conferência (o alvo é de 1 a 2,5%)."
 }
