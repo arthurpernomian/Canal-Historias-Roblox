@@ -44,6 +44,19 @@ desempenho das thumbs para poder decidir o padrão do canal" [usuário].
 4. O "F" da prova fica [usuário, 05/12/2026: o "0" saía parecendo a letra
    "o"]. A edição só põe o texto e exporta em JPG de menos de 2 MB.
 
+## A rodada 1, escolhida pelo usuário (06/12/2026)
+
+"Quero essas no teste A/B" [usuário], com a foto das 3:
+
+1. `thumb-3-noite-zumbi-branco.jpg` (Choque do Kromo, com "ZUMBI" branco);
+2. `emocao-dirigida/thumb-ed-1a-sem-texto.jpg` (Emoção Dirigida, escura, sem texto);
+3. `emocao-dirigida/thumb-ed-1b-sem-texto.jpg` (Emoção Dirigida, clara, sem texto).
+
+Ela substitui a rodada 1 planejada acima. As versões com "QUEM?" e "CORRE!"
+ficam guardadas para uma rodada depois. No `postagem.json`, em
+`thumbnails_teste`. O usuário monta o teste no YouTube Studio ("Testar e
+comparar") depois da postagem.
+
 ## Resultados
 
 | Rodada | Thumbnails | Vencedora | Parte do tempo assistido | Observação |
