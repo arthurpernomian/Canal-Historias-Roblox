@@ -50,6 +50,7 @@ ficha de estilo e a base da história; só depois da aprovação, o roteiro, a
 | `biblioteca/catalogo/` | O vídeo com cada movimento do motor |
 | `assets/kromo/` e `assets/cenarios/` | As peças do Kromo e os cenários, em tamanho leve, para a página e as pranchas |
 | `chatgpt/` | O pacote para o projeto do ChatGPT: as instruções, as 4 imagens de referência e os pedidos do que falta gerar |
+| `identidades.md` | O catálogo das identidades do canal, com nome e resumo |
 | `shorts/identidade.md` | A identidade visual e de conteúdo dos Shorts, separada da dos vídeos longos: mapa da tela em pé, legenda, contador, prompt em pé, os tempos da história e o checklist [proposta, 05/12/2026] |
 | `testes/` | Os testes do cérebro com ideias de temas diferentes (sem o cérebro e com ele) |
 

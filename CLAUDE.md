@@ -58,8 +58,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Histórias soltas (só o Kromo se repete); séries depois. Escolha do usuário.
 - Ideias preferidas: 01, 20, 21, 22, 18, 23 (`ideias/banco-de-ideias.md`).
   Base da 20 aprovada (vilão aluno, "ATRÁS" no título) (04/12/2026).
-- **Vídeo 01 aprovado** ("está ótimo", 05/12/2026). Falta só o lote 5 de
-  imagens (3 peças estão com substitutas).
+- **Vídeo 01 aprovado** ("está ótimo", 05/12/2026). O lote 5 chegou e entrou
+  nas cenas em 06/12/2026 (a folha do Kromo pequeno foi trocada pela segunda
+  versão do usuário).
 - **A fila:** 2 Shorts, o da diretora (S01) e o "preso no armário com a
   minha crush" (S04, a ideia 31 virou Short); depois, **a história 20, da
   espiã** ("A história da espiã", 05/12/2026); a 21 fica reservada.
@@ -93,6 +94,10 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   (`cerebro/thumbnail.md`, "O estilo base e o teste") O plano do teste, os prompts v2
   e o render de cinema com olhos maiores (só nas thumbs) aprovados; a prova
   fica com "F" ("o 0 saía parecendo a letra o").
+- **Identidades com nome** (`cerebro/identidades.md`, 06/12/2026): conteúdo
+  Kromo Conta e Kromo Curto; visual Blocos Vivos; thumbnail **Choque do
+  Kromo** (o padrão) e **Emoção Dirigida** (em teste, não substitui o padrão)
+  [usuário].
 - **O vídeo 01 ainda não é postado** ("Não posta ainda"). Títulos: 3 do
   usuário para o teste (`DECISOES.md`, "Título do vídeo 01"). Pacote em
   `roteiros/01-zero-vira-zumbi/postagem.json` **aprovado** [usuário, 05/12/2026].
@@ -152,6 +157,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 |---|---|
 | `docs/PROXIMA_SESSAO.md` | O estado exato do trabalho, os próximos passos, os serviços e o que falta confirmar |
 | `DECISOES.md` | Toda decisão, com data e detalhes, e o "Registro"; a parte 9 lista o que o usuário ainda vai decidir |
+| `cerebro/identidades.md` | O catálogo das identidades (conteúdo, visual e thumbnail), cada uma com nome próprio e resumo; identidade nova entra lá no mesmo dia |
 | `cerebro/` (mapa: `cerebro/LEIAME.md`) | O cérebro do canal: `regras.md` (o que nunca muda), `temas.md`, `prompt.md` (modelos de prompt), `biblioteca/`, `modelo/` (receita e alvos do vídeo modelo) e `chatgpt/` (o pacote do projeto do ChatGPT) |
 | `roteiros/NN-nome/` | Um vídeo por pasta: `historia.md` (base), `roteiro.md` (narração), `plano.md`, `imagens.md` (prompts) e `imagens/` (as que o usuário gerou) |
 | `producao/avatar.md` e `producao/avatar/` | O Kromo: a ficha, as imagens oficiais e os prompts do ChatGPT |
