@@ -167,6 +167,9 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
   chaves entram pelo proxy (se um script pedir, use `proxy-injected`).
 - YouTube: variáveis `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_<CANAL>` (5 canais),
   postas pelo usuário no ambiente; nunca imprimir os valores.
+- Google Drive: vale só o do e-mail Arthur77atendimento@gmail.com, com as pastas da conta
+  nova (links e aviso no topo de `docs/PROXIMA_SESSAO.md`); credencial no ambiente
+  (`GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`).
 - IDs, links, nomes exatos e parâmetros: `docs/PROXIMA_SESSAO.md`, parte 4.
 
 ## Onde paramos

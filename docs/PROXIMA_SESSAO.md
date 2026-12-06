@@ -503,9 +503,10 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 6. **O Drive:** vale só o Drive do e-mail Arthur77atendimento@gmail.com, com os links novos
    (aviso no topo deste arquivo) [usuário, 06/12/2026]. Esta sessão não conferiu de qual
    conta são as pastas novas nem baixou nada delas. Se precisar de um vídeo de referência,
-   peça ao usuário a credencial do Drive no ambiente (`GDRIVE_CLIENT_ID`,
-   `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`; o jeito de baixar está no repositório
-   `Canal-Teorias`, que não está ligado a este projeto) ou o arquivo pelo chat.
+   use a credencial do Drive, que já está no ambiente (`GDRIVE_CLIENT_ID`,
+   `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN` [observado: os nomes existem em 06/12/2026];
+   o jeito de baixar está no repositório `Canal-Teorias`, que não está ligado a este
+   projeto: peça ao usuário para ligar, ou peça o arquivo pelo chat).
 
 ## 7. O que mudou no fim da sessão
 
