@@ -1009,7 +1009,7 @@
   {
    "fundo": "../../../../roteiros/01-zero-vira-zumbi/imagens/cenario-biblioteca.png",
    "centro": [
-    0.6,
+    0.5,
     0.5
    ],
    "zoom": [
@@ -1021,7 +1021,7 @@
     {
      "tipo": "peca",
      "peca": "expressao-zumbi-assustado",
-     "x": 0.44,
+     "x": 0.25,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -1045,7 +1045,7 @@
     {
      "tipo": "peca",
      "peca": "duda-assustada",
-     "x": 0.76,
+     "x": 0.5,
      "base": 1.03,
      "altura": 0.66,
      "sombra": false,
@@ -1062,6 +1062,30 @@
       {
        "tipo": "susto",
        "quando": "expulsou"
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "bibliotecaria-gritando",
+     "x": 0.8,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.8000000000000003
+     },
+     "espelhar": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.21000000000000002
+      },
+      {
+       "tipo": "treme",
+       "quando": "fora"
       }
      ]
     }
@@ -1082,7 +1106,7 @@
       {
        "tipo": "peca",
        "peca": "pose-zumbi-andando",
-       "x": 0.45,
+       "x": 0.3,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -1108,7 +1132,7 @@
       {
        "tipo": "peca",
        "peca": "duda-andando",
-       "x": 0.72,
+       "x": 0.5,
        "base": 0.96,
        "altura": 0.68,
        "sombra": true,
@@ -1128,6 +1152,20 @@
          "quando": "não"
         }
        ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "bibliotecaria-apontando",
+       "x": 0.8,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.8000000000000003
+       },
+       "espelhar": true
       }
      ]
     }

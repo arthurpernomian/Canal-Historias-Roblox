@@ -1075,7 +1075,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "pose-02-correndo",
+     "peca": "kromo-pequeno-correndo",
      "x": 0.2,
      "base": 0.96,
      "altura": 0.68,
@@ -1085,7 +1085,6 @@
       "graus": 1.5,
       "periodo": 2.2
      },
-     "fala": true,
      "entra": {
       "de": "esquerda",
       "duracao": 0.35
@@ -1115,17 +1114,16 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "expressao-envergonhado",
+     "peca": "kromo-pequeno-envergonhado",
      "x": 0.5,
-     "base": 1.32,
-     "altura": 1.15,
-     "sombra": false,
+     "base": 1.22,
+     "altura": 1.0,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
-     "fala": true,
      "acoes": [
       {
        "tipo": "pulinho",

@@ -33,6 +33,9 @@ FOLHAS = {
     # lote 4 (04/12/2026): em cima à esquerda, em cima à direita, embaixo à esquerda, embaixo à direita
     "folha-adultos-poses.png": ["vigia-lanterna", "dj-bracos-cruzados", "policial-bracos-cruzados", "avo-acenando"],
     "folha-gente-de-novo-poses.png": ["kaua-gente-comemorando", "kaua-gente-rindo-caido", "duda-roxo-nervosa", "duda-roxo-andando"],
+    # lote 5 (06/12/2026)
+    "folha-kromo-pequeno-poses.png": ["kromo-pequeno-rindo-apontando", "kromo-pequeno-rindo-dobrado", "kromo-pequeno-correndo", "kromo-pequeno-envergonhado"],
+    "folha-bibliotecaria-poses.png": ["bibliotecaria-gritando", "bibliotecaria-apontando", "bibliotecaria-shhh", "bibliotecaria-desconfiada"],
     "folha-lembrancas-poses.png": ["kromo-pequeno-pensando", "duda-pequena-chorando", "rimaldo-menino-zumbi", "rimaldo-menino-gente"],
     "folha-mae-expressoes.png": ["mae-chorando-feliz", "mae-desconfiada", "mae-chocada", "mae-orgulhosa"],
     "folha-mae-poses.png": ["mae-telefone-chorando", "mae-brava", "mae-brocolis", "mae-pijama-susto"],

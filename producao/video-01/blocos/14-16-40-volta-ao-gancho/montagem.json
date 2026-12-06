@@ -1437,17 +1437,16 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "expressao-rindo",
+     "peca": "kromo-pequeno-rindo-apontando",
      "x": 0.4,
-     "base": 1.1,
-     "altura": 0.88,
-     "sombra": false,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
      "respira": true,
      "balanca": {
-      "graus": 1.0,
+      "graus": 1.5,
       "periodo": 2.2
      },
-     "fala": true,
      "acoes": [
       {
        "tipo": "pulinho",

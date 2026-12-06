@@ -15,8 +15,8 @@
 {"linha": 359, "fundo": "cenario-portao-noite", "foco": [0.5, 0.5], "zoom": 1.5, "quem": [{"p": "rimaldo-piscando", "x": 0.5, "tam": "rosto", "acao": [["pulinho", "grudou"]]}]}
 {"linha": 360, "fundo": "cenario-portao-noite", "quem": [{"p": "pose-zumbi-sentado", "x": 0.35, "tam": "medio", "troca": [["mania", "pose-zumbi-caido"]], "acao": [["susto", "mania"]]}, {"p": "rimaldo-sentado", "x": 0.65, "tam": "medio"}]}
 {"linha": 361, "fundo": "cenario-portao-noite", "foco": [0.55, 0.5], "zoom": 1.2, "quem": [{"p": "rimaldo-acenando", "x": 0.4, "tam": "medio", "acao": [["pulinho", "portão"]]}]}
-{"linha": 362, "fundo": "cenario-portao", "quem": [{"p": "pose-02-correndo", "x": 0.2, "tam": "medio", "entra": "esquerda", "acao": [["anda", 0.6, "capuz"]]}], "efeito": "lembranca"}
-{"linha": 363, "fundo": "cenario-portao", "foco": [0.5, 0.515], "zoom": 1.45, "quem": [{"p": "expressao-envergonhado", "x": 0.5, "tam": "rosto", "acao": [["pulinho", "rirem"]]}], "efeito": "lembranca"}
+{"linha": 362, "fundo": "cenario-portao", "quem": [{"p": "kromo-pequeno-correndo", "x": 0.2, "tam": "medio", "entra": "esquerda", "acao": [["anda", 0.6, "capuz"]]}], "efeito": "lembranca"}
+{"linha": 363, "fundo": "cenario-portao", "foco": [0.5, 0.515], "zoom": 1.45, "quem": [{"p": "kromo-pequeno-envergonhado", "x": 0.5, "tam": "perto", "acao": [["pulinho", "rirem"]]}], "efeito": "lembranca"}
 {"linha": 364, "fundo": "cenario-patio", "foco": [0.6, 0.55], "zoom": 1.15, "quem": [{"p": "duda-pequena-chorando", "x": 0.7, "tam": "medio", "acao": [["treme", "chorando"]]}], "efeito": "lembranca"}
 {"linha": 365, "fundo": "cenario-cozinha", "foco": [0.5, 0.6], "zoom": 1.1, "quem": [{"p": "avo-acenando", "x": 0.35, "tam": "medio"}, {"p": "kromo-pequeno-pensando", "x": 0.65, "tam": "medio", "acao": [["pulinho", "capuz"]]}], "efeito": "lembranca"}
 {"linha": 366, "fundo": "cenario-patio", "quem": [{"p": "pose-06-pulando", "x": 0.35, "tam": "medio", "acao": [["pulo", "faltou"]]}, {"p": "aluna-rindo", "x": 0.75, "tam": "longe"}], "efeito": "lembranca"}

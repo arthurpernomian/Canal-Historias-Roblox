@@ -948,6 +948,36 @@
          "quando": "moscas"
         }
        ]
+      },
+      {
+       "tipo": "peca",
+       "peca": "objeto-mosca",
+       "x": 0.15,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "entra": {
+        "de": "esquerda",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.55,
+         "quando": "tá",
+         "duracao": 1.0
+        },
+        {
+         "tipo": "sai",
+         "para": "direita",
+         "quando": "moscas"
+        }
+       ]
       }
      ]
     }
