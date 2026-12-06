@@ -256,15 +256,16 @@ def main():
                     if achou:
                         musica_atual = achou
         pasta_narr = caminho(os.path.join(cfg['narracao'], nome))
-        m = {'sobre': f"Vídeo 01, bloco {nome} (linhas {de} a {ate} do roteiro), montado a partir das cenas "
+        m = {'sobre': f"{cfg.get('nome', 'Vídeo 01')}, bloco {nome} (linhas {de} a {ate} do roteiro), montado a partir das cenas "
                       f"em {cfg['cenas']}/{nome}.jsonl pelo ferramentas/cenas_para_montagem.py. Não edite à mão: "
                       "mude a cena e rode o programa de novo.",
-             'base': 'cerebro/modelo/montagem-base.json', 'roteiro': cfg['roteiro'],
+             'base': cfg.get('base', 'cerebro/modelo/montagem-base.json'), 'roteiro': cfg['roteiro'],
              'linhas_do_roteiro': [de, ate], 'saida': nome + '.mp4', 'folhas': [cfg['imagens']],
              'narracao': {'audio': os.path.relpath(os.path.join(pasta_narr, 'narracao-bruta.mp3'), saida),
                           'alinhamento': os.path.relpath(os.path.join(pasta_narr, 'alinhamento.json'), saida),
-                          'voz': 'Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)'},
+                          'voz': cfg.get('voz', 'Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)')},
              'legenda': {'chaves': chaves}, 'musicas': musicas, 'planos': planos}
+        m['narracao'].update(cfg.get('narracao_extra', {}))  # ex.: o fator_maximo dos Shorts
         if bloco.get('silenciar'):  # sons fora do texto conferidos (sons_fora_do_texto.py + transcrição)
             m['narracao']['silenciar'] = bloco['silenciar']
         if 'final' in cfg:  # os blocos são emendados: no fim de cada um, só a pausa entre os períodos

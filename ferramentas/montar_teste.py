@@ -165,14 +165,16 @@ def comprimir_voz(y, cfg, tmp):
 def fator_do_ritmo(pal, cfg):
     """Quanto acelerar a voz (acima de 1, acelera; abaixo, freia), entre 0,85 e 1,25: até
     cfg['silabas_por_segundo'] de fala, sem contar as pausas de PAUSA_QUE_CONTA ou mais, ou até
-    cfg['ppm'] palavras por minuto."""
+    cfg['ppm'] palavras por minuto. cfg['fator_maximo'] troca o limite de 1,25 (nos Shorts, a voz
+    precisa de mais para chegar às 215 palavras por minuto da receita)."""
+    maximo = cfg.get('fator_maximo', 1.25)
     fala = pal[-1]['fim'] - pal[0]['ini']
     if cfg.get('silabas_por_segundo'):
         lacunas = [b['ini'] - a['fim'] for a, b in zip(pal, pal[1:])]
         falando = fala - sum(g for g in lacunas if g >= PAUSA_QUE_CONTA)
         ritmo = sum(silabas(p['texto']) for p in pal) / falando
-        return min(max(cfg['silabas_por_segundo'] / ritmo, 0.85), 1.25)
-    return min(max(fala / (len(pal) * 60 / cfg['ppm']), 0.85), 1.25)
+        return min(max(cfg['silabas_por_segundo'] / ritmo, 0.85), maximo)
+    return min(max(fala / (len(pal) * 60 / cfg['ppm']), 0.85), maximo)
 
 
 def silenciar_trechos(y, trechos, fade=0.012):

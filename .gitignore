@@ -22,3 +22,6 @@ producao/efeitos/amostra/*.mp3
 # versões de postar em 1080p60: grandes demais para o git; vão para o usuário pelo chat
 producao/testes/*/*-1080p60.mp4
 producao/testes/*/log-*.txt
+producao/shorts/*/blocos/*/*.mp4
+producao/shorts/*/blocos/*/previa*/
+producao/shorts/*/blocos/*/log.txt
