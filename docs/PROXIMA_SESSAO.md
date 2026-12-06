@@ -1,6 +1,6 @@
 # Próxima sessão: o estado exato do trabalho
 
-> **Drive (06/12/2026):** os arquivos foram copiados para a conta nova do Drive (2 TB) e organizados em `Canais/<canal>/Referências/...`. Os IDs deste repositório já são os novos. As cópias não estão abertas por link (curl/gdown não baixam): baixar com a credencial do Drive (`GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`) e o `ferramentas/drive/drive_api.py baixar_id ID SAIDA` do repositório `Canal-Teorias`. Mapa completo: `Canal-Teorias/docs/drive-mapa-2026-12-06.md`. As pastas antigas continuam lá até o usuário apagar. **Vale só o Drive do e-mail Arthur77atendimento@gmail.com** [usuário, 06/12/2026: "A mudança que a outra sessão fez é a correta"].
+> **Drive (06/12/2026):** os arquivos foram copiados para a conta nova do Drive (2 TB) e organizados em `Canais/<canal>/Referências/...`. Os IDs deste repositório já são os novos. As cópias não estão abertas por link (curl/gdown não baixam): baixar com a credencial do Drive (`GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`) e o `python3 -I ferramentas/drive.py baixar ID SAIDA` (instalado neste repositório em 06/12/2026; veio do `Canal-Teorias`). Mapa completo: `Canal-Teorias/docs/drive-mapa-2026-12-06.md`. As pastas antigas continuam lá até o usuário apagar. **Vale só o Drive do e-mail Arthur77atendimento@gmail.com** [usuário, 06/12/2026: "A mudança que a outra sessão fez é a correta"].
 
 Atualizado em 06/12/2026, no fim da sessão "Canal Kromo 06" (trabalhou direto na branch
 principal, `claude/cloud-environment-setup-sj2adr`; não há branch própria).
@@ -497,13 +497,10 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
    sem gerar agora); postar o S01 e o S04 nos próximos horários de Short **depois** de o
    usuário ver e aprovar os vídeos.
 
-6. **O Drive:** vale só o Drive do e-mail Arthur77atendimento@gmail.com, com os links novos
-   (aviso no topo deste arquivo) [usuário, 06/12/2026]. Esta sessão não conferiu de qual
-   conta são as pastas novas nem baixou nada delas. Se precisar de um vídeo de referência,
-   use a credencial do Drive, que já está no ambiente (`GDRIVE_CLIENT_ID`,
-   `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN` [observado: os nomes existem em 06/12/2026];
-   o jeito de baixar está no repositório `Canal-Teorias`, que não está ligado a este
-   projeto: peça ao usuário para ligar, ou peça o arquivo pelo chat).
+6. **O Drive (resolvido em 06/12/2026):** o programa de baixar foi instalado aqui a pedido
+   do usuário: `ferramentas/drive.py` (`conta`, `listar ID_DA_PASTA`, `baixar ID SAIDA`; só
+   lê). [medido] A credencial é da conta Arthur77atendimento@gmail.com (2,2 TB) e as duas
+   pastas da parte 4 listam certo. Não é preciso ligar o repositório `Canal-Teorias`.
 
 ## 7. O que mudou no fim da sessão
 

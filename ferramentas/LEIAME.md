@@ -628,3 +628,16 @@ As chaves vêm de `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_TOKEN_<CANAL>` e nunc
 | Comando | O que faz |
 |---|---|
 | `thumbnail.py RECEITA.json [...]` | Põe o texto na imagem do ChatGPT pela receita (fonte, altura, cor, contorno, brilho, sombra, inclinação, tremido), sempre dentro de uma margem de 4%, e exporta em JPG 1280x720 com menos de 2 MB, mais a versão do tamanho do celular (`-celular.png`). Avisa quando as letras têm menos de 15% da altura, quando falta contraste sem contorno e quando o texto entra no canto da duração. Fontes em `ferramentas/fontes/` (Google Fonts, licenças junto). Exemplo: `roteiros/01-zero-vira-zumbi/thumbnail/emocao-dirigida/` |
+
+## Google Drive (`drive.py`)
+
+Lê e baixa do Drive do usuário (só a conta Arthur77atendimento@gmail.com), pela API oficial.
+Só lê: não envia, não copia, não apaga. Credencial no ambiente (`GDRIVE_CLIENT_ID`,
+`GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`). As pastas novas não abrem por link (gdown e curl
+não baixam): use este programa.
+
+```
+python3 -I ferramentas/drive.py conta                 # a conta, o espaço e o escopo
+python3 -I ferramentas/drive.py listar ID_DA_PASTA    # nome, tamanho e ID de cada item
+python3 -I ferramentas/drive.py baixar ID SAIDA       # baixa um arquivo pelo ID
+```
