@@ -3,7 +3,7 @@
  "nome": "Short S01",
  "base": "cerebro/modelo/montagem-short.json",
  "roteiro": "roteiros/s01-diretora-apaixonada/roteiro.md",
- "imagens": "roteiros/s01-diretora-apaixonada/imagens",
+ "imagens": "roteiros/s01-diretora-apaixonada/imagens-ampliadas",
  "narracao": "roteiros/s01-diretora-apaixonada/narracao",
  "cenas": "cenas",
  "saida": "blocos",
