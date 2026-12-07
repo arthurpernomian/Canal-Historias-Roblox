@@ -1,17 +1,3 @@
-Duração medida: 175.6 s (5268 quadros a 30 por segundo)
-Planos: 127 (43.4 cortes por minuto)
-Planos com a câmera andando: 115 de 127 (91%), 99% do tempo
-  por tipo: zoom: 17, pan: 13, zoom+pan: 85
-  curvas mais parecidas: soco: 36, estalo: 22, ease out: 15, linear: 10, arranque tardio: 10, ease in: 8, passa e volta: 3, easy ease: 2, pico: 1, freio longo: 1, suave: 1
-  zoom: mediana 1.065x; aproxima em 97, afasta em 5
-Movimento dos personagens (resto): mediana por plano 0.0222; planos quase parados (resto < 0,002): 19 de 127
-Quadros sem nada mudando além da câmera: 63%
-Receita (planos de 1 s ou mais, com a câmera bem medida: 72)
-  soco no corte (zoom nos primeiros 0,2 s): mediana 2.9%; planos com soco acima de 1%: 93%
-  deriva do zoom depois do soco: mediana 2.19% por s (quartis 1.19 a 3.83)
-  deriva do pan: mediana 6.80% da largura por s (quartis 2.03 a 13.81)
-Personagens (planos de 0,5 s ou mais: 105): parados 10%, troca seca de pose ou expressão 5%, mexendo boa parte do plano 60%, pequenos movimentos 25%
-Conferência do padrão do canal: producao/shorts/s01-diretora/blocos/01-inteira/01-inteira.mp4
 (alvos: cerebro/modelo/alvos-short.json)
 
 duração (s)                             175.6  (regra: 120 a 180)  ok
@@ -19,11 +5,11 @@ cortes por minuto                        41.3  (regra: 35 a 45)  ok
 plano mediano (s)                         1.4  (regra: 1.1 a 1.7)  ok
 plano mais longo (s)                     2.43  (regra: 3 ou menos)  ok
 soco no corte (%)                         2.9  (regra: 2 a 4)  ok
-planos com soco (%)                        93  (regra: 70 ou mais)  ok
-deriva do zoom (% por s)                 2.19  (regra: 0.8 a 2.6)  ok
-deriva do pan (% da largura por s)        6.8  (regra: 1 a 2.5)  fora
+planos com soco (%)                        91  (regra: 70 ou mais)  ok
+deriva do zoom (% por s)                 1.81  (regra: 0.8 a 2.6)  ok
+deriva do pan (% da largura por s)        7.1  (regra: 1 a 2.5)  fora
 saturação média                          0.49  (regra: 0.4 a 0.65)  ok
-brilho médio                             0.74  (regra: 0.52 a 0.75)  ok
+brilho médio                             0.75  (regra: 0.52 a 0.75)  ok
 volume (LUFS)                             -14  (regra: -15 a -13)  ok
 música abaixo da voz (dB)                  28  (regra: 22 a 34)  ok
 palavras por minuto da voz                213  (regra: 200 a 235)  ok
