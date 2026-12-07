@@ -8,7 +8,7 @@
  ],
  "saida": "01-inteira.mp4",
  "folhas": [
-  "roteiros/s01-diretora-apaixonada/imagens"
+  "roteiros/s01-diretora-apaixonada/imagens-ampliadas"
  ],
  "narracao": {
   "audio": "../../../../../roteiros/s01-diretora-apaixonada/narracao/01-inteira/narracao-bruta.mp3",
@@ -74,7 +74,7 @@
  },
  "planos": [
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -97,7 +97,7 @@
    "divide": {
     "em": "ESCOLA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
      "centro": [
       0.45,
       0.5
@@ -131,7 +131,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "centro": [
     0.5,
     0.4
@@ -164,7 +164,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -212,7 +212,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "centro": [
     0.5,
     0.45
@@ -244,7 +244,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -293,7 +293,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -321,7 +321,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -349,7 +349,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -392,7 +392,7 @@
    "divide": {
     "em": "DO",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.6,
       0.5
@@ -434,7 +434,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.4
@@ -462,7 +462,7 @@
    "divide": {
     "em": "BIA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.45,
       0.5
@@ -497,7 +497,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.4
@@ -531,7 +531,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -554,7 +554,7 @@
    "divide": {
     "em": "DA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
      "centro": [
       0.55,
       0.5
@@ -588,7 +588,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -613,7 +613,7 @@
    "divide": {
     "em": "UM",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
      "centro": [
       0.45,
       0.5
@@ -641,7 +641,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "centro": [
     0.5,
     0.45
@@ -673,7 +673,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "centro": [
     0.5,
     0.5
@@ -704,7 +704,7 @@
    "divide": {
     "em": "BRILHANDO",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
      "centro": [
       0.45,
       0.5
@@ -738,7 +738,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -767,7 +767,7 @@
    "divide": {
     "em": "PESSOA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
      "centro": [
       0.45,
       0.5
@@ -795,7 +795,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "centro": [
     0.5,
     0.45
@@ -833,7 +833,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -857,7 +857,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -899,7 +899,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -924,7 +924,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "centro": [
     0.5,
     0.4
@@ -957,7 +957,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -995,7 +995,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1041,7 +1041,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.55
@@ -1072,7 +1072,7 @@
    "divide": {
     "em": "AMIGO",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.45,
       0.5
@@ -1106,7 +1106,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1132,7 +1132,7 @@
    "divide": {
     "em": "ESTAR",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.45,
       0.5
@@ -1167,7 +1167,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.4
@@ -1200,7 +1200,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1230,7 +1230,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1249,7 +1249,7 @@
    "divide": {
     "em": "ENXERGA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.45,
       0.5
@@ -1283,7 +1283,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1313,7 +1313,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.55
@@ -1349,7 +1349,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1377,7 +1377,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.4
@@ -1410,7 +1410,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.5
@@ -1443,7 +1443,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1473,7 +1473,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "centro": [
     0.5,
     0.42
@@ -1505,7 +1505,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1547,7 +1547,7 @@
    "divide": {
     "em": "UM",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
      "centro": [
       0.5349999999999999,
       0.5
@@ -1594,7 +1594,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1619,7 +1619,7 @@
    "divide": {
     "em": "DEU",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
      "centro": [
       0.45,
       0.5
@@ -1653,7 +1653,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "centro": [
     0.5,
     0.42
@@ -1686,7 +1686,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "centro": [
     0.5,
     0.4
@@ -1718,7 +1718,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "centro": [
     0.5,
     0.4
@@ -1752,7 +1752,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "tremor": 0.5,
    "camadas": [
     {
@@ -1781,7 +1781,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1811,7 +1811,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1840,7 +1840,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "centro": [
     0.3,
     0.5
@@ -1873,7 +1873,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "centro": [
     0.5,
     0.42
@@ -1906,7 +1906,7 @@
    "divide": {
     "em": "SUSPIROU",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
      "centro": [
       0.45,
       0.5
@@ -1940,7 +1940,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-cantina.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-cantina.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1969,7 +1969,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-cantina.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-cantina.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1999,7 +1999,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-cantina.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-cantina.png",
    "centro": [
     0.5,
     0.55
@@ -2035,7 +2035,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-cantina.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-cantina.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2063,7 +2063,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2086,7 +2086,7 @@
    "divide": {
     "em": "ELA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.25,
       0.5
@@ -2122,7 +2122,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2163,7 +2163,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.5
@@ -2195,7 +2195,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.4
@@ -2223,7 +2223,7 @@
    "divide": {
     "em": "FÍSICA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.45,
       0.5
@@ -2258,7 +2258,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2281,7 +2281,7 @@
    "divide": {
     "em": "CANTOU",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
      "centro": [
       0.45,
       0.5
@@ -2315,11 +2315,11 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/cena-patio-alunos.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/cena-patio-alunos.png",
    "camadas": []
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "centro": [
     0.5,
     0.42
@@ -2351,7 +2351,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/cena-patio-alunos.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/cena-patio-alunos.png",
    "centro": [
     0.5,
     0.4
@@ -2363,7 +2363,7 @@
    "camadas": []
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2391,7 +2391,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "centro": [
     0.5,
     0.4
@@ -2424,7 +2424,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2455,11 +2455,11 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco-fechado.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco-fechado.png",
    "camadas": []
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco-fechado.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco-fechado.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2487,7 +2487,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco-fechado.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco-fechado.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2517,7 +2517,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco-fechado.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco-fechado.png",
    "centro": [
     0.5,
     0.4
@@ -2550,7 +2550,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2579,7 +2579,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-beco.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-beco.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2607,7 +2607,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2632,7 +2632,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2676,7 +2676,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2699,7 +2699,7 @@
    "divide": {
     "em": "DE",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
      "centro": [
       0.25,
       0.5
@@ -2734,7 +2734,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "centro": [
     0.5,
     0.42
@@ -2770,7 +2770,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "centro": [
     0.5,
     0.42
@@ -2802,7 +2802,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2832,7 +2832,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2862,7 +2862,7 @@
    "divide": {
     "em": "NO",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
      "centro": [
       0.45,
       0.5
@@ -2891,12 +2891,12 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/cena-encurralado.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/cena-encurralado.png",
    "tremor": 0.5,
    "camadas": []
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/cena-encurralado.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/cena-encurralado.png",
    "centro": [
     0.5,
     0.4
@@ -2908,7 +2908,7 @@
    "camadas": []
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "centro": [
     0.5,
     0.42
@@ -2940,7 +2940,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "centro": [
     0.5,
     0.38
@@ -2972,7 +2972,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "centro": [
     0.5,
     0.4
@@ -3006,7 +3006,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3036,7 +3036,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "centro": [
     0.5,
     0.4
@@ -3069,7 +3069,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "zoom": [
     1.1,
     1.1440000000000001
@@ -3104,7 +3104,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "centro": [
     0.5,
     0.42
@@ -3136,7 +3136,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3160,7 +3160,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "centro": [
     0.5,
     0.42
@@ -3193,7 +3193,7 @@
    "divide": {
     "em": "FAZENDO",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
      "centro": [
       0.45,
       0.5
@@ -3221,7 +3221,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-fim-corredor.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-fim-corredor.png",
    "centro": [
     0.5,
     0.42
@@ -3254,7 +3254,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala-diretora.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala-diretora.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3284,7 +3284,7 @@
    "divide": {
     "em": "NA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala-diretora.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala-diretora.png",
      "centro": [
       0.45,
       0.5
@@ -3313,7 +3313,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3350,7 +3350,7 @@
    "divide": {
     "em": "BIA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.47500000000000003,
       0.5
@@ -3398,7 +3398,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "centro": [
     0.5,
     0.42
@@ -3425,7 +3425,7 @@
    "divide": {
     "em": "PULOU",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.45,
       0.5
@@ -3459,7 +3459,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3492,7 +3492,7 @@
    "divide": {
     "em": "CORAJOSA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala.png",
      "centro": [
       0.47500000000000003,
       0.5
@@ -3546,7 +3546,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3592,7 +3592,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3620,7 +3620,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-patio.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
    "centro": [
     0.5,
     0.42
@@ -3652,11 +3652,11 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala-diretora.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala-diretora.png",
    "camadas": []
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala-diretora.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala-diretora.png",
    "centro": [
     0.5,
     0.42
@@ -3692,7 +3692,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala-diretora.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala-diretora.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3722,7 +3722,7 @@
    "divide": {
     "em": "PRA",
     "depois": {
-     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala-diretora.png",
+     "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala-diretora.png",
      "centro": [
       0.45,
       0.5
@@ -3751,7 +3751,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala-diretora.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala-diretora.png",
    "centro": [
     0.5,
     0.4
@@ -3784,7 +3784,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala-diretora.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala-diretora.png",
    "zoom": [
     1.1,
     1.1440000000000001
@@ -3816,7 +3816,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens/c-sala-diretora.png",
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-sala-diretora.png",
    "centro": [
     0.5,
     0.42
