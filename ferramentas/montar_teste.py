@@ -1212,10 +1212,10 @@ CORES_DO_HUD = {'branco': (255, 255, 255), 'vermelho': (255, 59, 48), 'verde': (
 def desenhar_hud(img, h):
     """O contador ou placar fixo na tela (como o placar do Custki): não anda com a câmera e fica
     por baixo só da legenda. h: {"texto": "10 h", "cor": "branco" | "vermelho" | "verde" | "amarelo",
-    "x": 0.5, "y": 0.11, "tamanho": 0.045}; x e y são o meio da placa, em fração do vídeo."""
-    chave = (h['texto'], h.get('cor', 'branco'), h.get('tamanho', 0.045), img.size)
+    "x": 0.5, "y": 0.11, "tamanho": 0.052}; x e y são o meio da placa, em fração do vídeo."""
+    chave = (h['texto'], h.get('cor', 'branco'), h.get('tamanho', 0.052), img.size)
     if chave not in _HUD:
-        f = fonte(h.get('tamanho', 0.045) * img.size[1])
+        f = fonte(h.get('tamanho', 0.052) * img.size[1])
         e, s, d, b = f.getbbox(h['texto'])
         mx, my = round(f.size * 0.55), round(f.size * 0.32)
         placa = Image.new('RGBA', (d - e + 2 * mx, f.size + 2 * my), (0, 0, 0, 0))
