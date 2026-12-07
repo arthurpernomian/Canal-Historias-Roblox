@@ -2,8 +2,8 @@
 
 > **Drive (06/12/2026):** os arquivos foram copiados para a conta nova do Drive (2 TB) e organizados em `Canais/<canal>/Referências/...`. Os IDs deste repositório já são os novos. As cópias não estão abertas por link (curl/gdown não baixam): baixar com a credencial do Drive (`GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`) e o `python3 -I ferramentas/drive.py baixar ID SAIDA` (instalado neste repositório em 06/12/2026; veio do `Canal-Teorias`). Mapa completo: `Canal-Teorias/docs/drive-mapa-2026-12-06.md`. As pastas antigas continuam lá até o usuário apagar. **Vale só o Drive do e-mail Arthur77atendimento@gmail.com** [usuário, 06/12/2026: "A mudança que a outra sessão fez é a correta"].
 
-Atualizado em 06/12/2026, no fim da sessão "Canal Kromo 06" (trabalhou direto na branch
-principal, `claude/cloud-environment-setup-sj2adr`; não há branch própria).
+Atualizado em 07/12/2026, pela sessão "Canal Kromo 07" (trabalhou na branch principal,
+`claude/cloud-environment-setup-sj2adr`, e mandou tudo também para `claude/gifted-franklin-xr2ka5`).
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
@@ -31,70 +31,60 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 ## 1. Próximos passos, em ordem
 
-**[usuário]** = depende do usuário. **[eu]** = a sessão faz.
+**[usuário]** = depende do usuário. **[eu]** = a sessão faz. (Reescrito em 07/12/2026, sessão
+"Canal Kromo 07", `session_013mA3F4LJjuLwEFdpnKNQAF`.)
 
 1. **[eu] Primeira ação:** resumir ao usuário onde paramos (até 8 linhas), fazer as
-   perguntas da parte 6, registrar as respostas no `DECISOES.md` (e no `CLAUDE.md` e aqui,
-   se mudar algo) e esperar o ok.
-2. **[eu] Shorts S01 e S04: montar, conferir e mandar ao usuário.**
-   - Tudo pronto para montar: vozes em `roteiros/s01-diretora-apaixonada/narracao/01-inteira/`
-     e `roteiros/s04-preso-no-armario/narracao/01-inteira/`; cenas em
-     `producao/shorts/s01-diretora/cenas/01-inteira.jsonl` (97) e
-     `producao/shorts/s04-armario/cenas/01-inteira.jsonl` (71); configuração em
-     `producao/shorts/<nome>/short.json`.
-   - Onde parou (06/12/2026, ~21h UTC): a 2ª montagem do S01 (já com as correções) estava
-     rodando; a do S04 não tinha começado. Na máquina nova, monte os dois de novo:
-     ```
-     python3 -I ferramentas/avatar_pecas.py roteiros/s01-diretora-apaixonada/imagens producao/avatar/oficial PECAS_S01
-     python3 -I ferramentas/avatar_pecas.py roteiros/s04-preso-no-armario/imagens producao/avatar/oficial PECAS_S04
-     mkdir -p producao/video-01/musicas   # as músicas dos Shorts são baixadas para lá
-     python3 -I ferramentas/cenas_para_montagem.py producao/shorts/s01-diretora/short.json
-     python3 -I ferramentas/montar_teste.py producao/shorts/s01-diretora/blocos/01-inteira --pecas PECAS_S01
-     python3 -I ferramentas/conferir_padrao.py producao/shorts/s01-diretora/blocos/01-inteira/01-inteira.mp4
-     ```
-     (o mesmo para `s04-armario`). Um de cada vez: os dois juntos, mais outra montagem, acabam
-     com a memória (16 GB). Cada um leva uns 25 min.
-   - A 1ª montagem **não passou** (`producao/shorts/<nome>/conferencia.txt`): S01 com plano
-     mais longo de 3,53 s (máx. 3) e pan de 7,55% por s (alvo 1 a 2,5); S04 com 31,1 cortes
-     por minuto (alvo 35 a 45), plano mediano de 2,03 s (1,1 a 1,7), plano mais longo de
-     4,8 s e pan de 3,49%. Correções já feitas no `short.json` de cada um:
-     `"dividir_a_partir_de"` 9 (S01) e 8 (S04) e `"extra": {"camera": {"deriva_pan": 0.0055}}`.
-     **A 2ª montagem (06/12/2026, ~21h UTC) ainda não passou** [medido;
-     `producao/shorts/<nome>/conferencia.txt`]:
-     - S01: tudo ok (41,3 cortes por min, plano mediano 1,4 s, mais longo 2,43 s), **menos o
-       pan: 6,8% por s** (alvo 1 a 2,5);
-     - S04: tudo ok (42,8 cortes por min, plano mediano 1,33 s), **menos o plano mais longo
-       (3,03 s; máx. 3) e o pan (3,17%)**.
-     - **A pista:** a `deriva_pan` caiu 3 vezes (0,016 → 0,0055) e o pan medido quase não
-       mudou (7,55 → 6,8; 3,49 → 3,17). Então o pan medido **não vem da deriva da câmera**.
-       Suspeitas a investigar: a camada "perto" (a profundidade da base faz os personagens
-       andarem mais que o fundo), as ações "anda"/"entra"/"sai" de personagens grandes na
-       tela em pé, ou planos com `centro`/`centro_fim`/`foco` nas cenas. Compare
-       `movimento/planos.csv` (colunas `pan_total`, `resto_medio`) com as cenas.
-     - Para o S04, basta mais um corte no plano de 3,03 s (ou `dividir_a_partir_de` 7).
-   - Durações medidas na 1ª montagem: S01 2:55,6 (213 palavras por minuto, `ppm` 178);
-     S04 2:44,2 (221 por minuto, `ppm` 185). Limite do Short: 3:00.
-   - Ainda não existem: o contador "12:00:00" do S01 e o placar "147 x 148" e o contador de
-     horas do S04 (o roteiro manda pôr na edição). A sessão de 06/12 não fez; propor como fazer.
-   - Ficaram grandes na tela em pé alguns objetos (poção, relógios, cadeado, bola,
-     lanterna); no S01, 3 poses do Kromo são substitutas (lata de lixo → `pose-03-sentado`;
-     estátua → `pose-05-bracos-cruzados`; sem fôlego → `pose-09-caido`).
-   - Depois de passar: mandar os 2 vídeos ao usuário pelo chat, escrever o `postagem.json`
-     de cada um (regras em `cerebro/postagem.md`; Shorts seg, qua e sex 18h) e **postar só
-     com o ok do usuário**.
-3. **[usuário] No YouTube Studio, até ter 08/12, 17h** (vídeo https://youtu.be/0i1ru2xVGW4):
-   montar o "Testar e comparar" com `thumb-3-noite-zumbi-branco.jpg`,
-   `emocao-dirigida/thumb-ed-1a-sem-texto.jpg` e `emocao-dirigida/thumb-ed-1b-sem-texto.jpg`
-   (em `roteiros/01-zero-vira-zumbi/thumbnail/`; já mandadas ao usuário); fixar o comentário
-   "E você, teria contado para a Duda que era o Fornecedor? 👀"; pôr a tela final.
-4. **[eu] Depois que o vídeo 01 for ao ar:** anotar o resultado do teste A/B (o usuário manda
-   foto) em `roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md` e em `cerebro/identidades.md`.
-   A tarefa agendada "Desempenho semanal dos canais do YouTube" roda a 1ª vez em 07/12/2026.
+   perguntas da parte 6, registrar as respostas e esperar o ok.
+2. **Agendados no YouTube** [medido, 07/12/2026]:
+   - vídeo 01 longo: https://youtu.be/0i1ru2xVGW4, ter 08/12 17h;
+   - Short S04: https://youtu.be/5GLvRbUU0fo, seg 07/12 18h, playlist "Shorts";
+   - Short S01: https://youtu.be/zO8-M6XoAhE, **ter 08/12 18h** [usuário: "S01 posta terça no
+     horário definido"], playlist "Shorts".
+3. **[usuário] No YouTube Studio:** no vídeo 01, até ter 17h: "Testar e comparar" com
+   `thumb-3-noite-zumbi-branco.jpg`, `emocao-dirigida/thumb-ed-1a-sem-texto.jpg` e
+   `thumb-ed-1b-sem-texto.jpg`; fixar "E você, teria contado para a Duda que era o
+   Fornecedor? 👀"; tela final. Nos Shorts: fixar "E você, aguentaria 24 horas trancado com a
+   sua crush? 🔒" (S04) e "E você, usaria a poção do amor em quem? 💘" (S01); pôr o "vídeo
+   relacionado" levando ao vídeo 01.
+4. **[eu] Depois que forem ao ar:** anotar o teste A/B (o usuário manda foto) em
+   `roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md` e `cerebro/identidades.md`; ver o
+   desempenho (`desempenho_youtube.py KROMOVERSO`; a tarefa semanal roda às segundas).
 5. **[eu] História 20:** reescrever `roteiros/20-menina-espia/roteiro.md` com mais falas (39%
-   → 45 a 60%) e mandar para aprovar. Imagens novas seguem a regra do cabelo (`cerebro/regras.md`).
-6. **[usuário] Personagens:** Viollet (`cerebro/personagens/namorada-prompts.md`) e Neon
-   (`cerebro/personagens/LEIAME.md`): gerar as folhas quando quiser.
-7. **[usuário]** O resto do `DECISOES.md`, parte 9.
+   → 45 a 60%) e mandar para aprovar. Imagens novas seguem a regra do cabelo.
+6. **[eu] Shorts S02 e S03** (bases e narrações aprovadas; sem imagens e sem voz): os prompts
+   precisam seguir a regra nova (no máximo 2 desenhos por folha) e o `FOLHAS` do
+   `avatar_pecas.py` precisa aceitar folha de 2 (ainda não aceita). Voz: pedir o ok e dizer o custo.
+7. **[usuário] Personagens:** Viollet e Neon: gerar as folhas quando quiser.
+8. **[usuário]** O resto do `DECISOES.md`, parte 9.
+
+### Como montar um Short de novo (a máquina nova não tem os vídeos nem as imagens ampliadas)
+
+```
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install spandrel
+curl -sL -o MODELO.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth
+# ampliar cada imagem (2 min cada, 4 núcleos): as do Short para roteiros/<short>/imagens-ampliadas/ (fora do git)
+# e as do Kromo (producao/avatar/oficial) para uma pasta AVATAR_AMP
+python3 ferramentas/ampliar.py MODELO.pth ENTRADA.png SAIDA.png --vezes 2
+python3 -I ferramentas/avatar_pecas.py roteiros/<short>/imagens-ampliadas AVATAR_AMP PECAS
+mkdir -p producao/video-01/musicas
+python3 -I ferramentas/cenas_para_montagem.py producao/shorts/<nome>/short.json
+python3 -I ferramentas/montar_teste.py producao/shorts/<nome>/blocos/01-inteira --pecas PECAS [--previa]
+python3 -I ferramentas/conferir_padrao.py producao/shorts/<nome>/blocos/01-inteira/01-inteira.mp4
+```
+
+- O `short.json` do S01 e do S04 já aponta `"imagens"` para `imagens-ampliadas` (se a pasta não
+  existir, amplie antes ou volte o caminho para `imagens`).
+- Tempos [medido, máquina de 4 núcleos]: ampliar 107 imagens, uns 3h30; montar um Short, 40 a
+  60 min (a prévia, 30 s). Rode em segundo plano com `setsid nohup` e um comando de espera; o
+  limite de um comando em segundo plano é 2 h.
+- **Contador e placar** [usuário: "Pode"]: na cena (`cenas/*.jsonl`), `"hud": {"texto": "10 h",
+  "cor": "branco|vermelho|verde|amarelo"}` põe a plaquinha fixa no alto; `"texto": [{...}]` pinta
+  letras no cenário (camada `titulo`, atrás dos personagens), como o placar no muro do S04.
+- S01: o brilho passou do limite com a Bia nova (0,76); o vídeo final levou `eq=gamma=0.95`
+  pelo ffmpeg depois da montagem (0,75) [minha escolha].
+- A câmera de lado (pan) dos Shorts mede 3 a 7% (alvo 1 a 2,5) e o usuário aceitou ("está
+  boa"); a conferência ainda diz "NÃO PASSOU" só por esse item.
 
 **Toda história nova** passa por `cerebro/retencao.md` (longos) ou
 `cerebro/shorts/identidade.md` (Shorts); o caminho inteiro está em `docs/manual-de-producao.md`.
@@ -496,24 +486,24 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-1. **A receita dos Shorts:** a `deriva_pan` 0,016 de `cerebro/modelo/montagem-short.json` dá
-   uma câmera 3 vezes mais rápida que o alvo com as imagens em pé; e a receita não tem
-   `ppm` (sem ele a voz não acelera e o Short passa de 3:00). Por enquanto os ajustes estão
-   no `short.json` de cada Short. Mudar a receita para todos os Shorts (`deriva_pan` uns
-   0,0055 e `ppm` uns 180, com `fator_maximo` 1,4)? Mudar a receita precisa do ok do usuário.
-2. **O contador e o placar dos Shorts** ("12:00:00" no S01; "147 x 148" e as horas no S04):
-   entram na edição, como manda o roteiro? A sessão de 06/12 ainda não fez.
-3. Respondido em 06/12/2026 [usuário]: a Vó Dita fica de cabelo **liso**; as 3 imagens do
-   teste A/B já estão decididas (os prompts da rodada 2 do Choque do Kromo ficam guardados,
-   sem gerar agora); postar o S01 e o S04 nos próximos horários de Short **depois** de o
-   usuário ver e aprovar os vídeos.
-
-6. **O Drive (resolvido em 06/12/2026):** o programa de baixar foi instalado aqui a pedido
-   do usuário: `ferramentas/drive.py` (`conta`, `listar ID_DA_PASTA`, `baixar ID SAIDA`; só
-   lê). [medido] A credencial é da conta Arthur77atendimento@gmail.com (2,2 TB) e as duas
-   pastas da parte 4 listam certo. Não é preciso ligar o repositório `Canal-Teorias`.
+1. **O alvo do pan dos Shorts** (`cerebro/modelo/alvos-short.json`, 1 a 2,5% por s): os Shorts
+   aprovados medem de 3 a 7% e o usuário gostou. Mudar o alvo (por exemplo, 1 a 8%) para a
+   conferência parar de reprovar? E a receita (`montagem-short.json`): pôr `ppm` 180 e
+   `fator_maximo` 1,4 para todos os Shorts? (Mudar alvo ou receita precisa do ok.)
+2. **Folhas dos Shorts:** ficou "no máximo 2 desenhos por folha" [minha escolha do número].
+   O usuário prefere 1 por imagem sempre?
+3. **Os títulos dos Shorts** saíram com "| Animação Roblox" (70 e 72 caracteres), pelo teste
+   dos títulos; a regra da identidade dos Shorts (3 a 6 palavras em maiúsculas) ficou de fora.
+   Testar a outra regra nos próximos Shorts?
+4. **Duas sessões ao mesmo tempo** na branch principal deram conflito em 07/12 (resolvido
+   com o ok do usuário). Abrir uma sessão só por vez neste repositório.
 
 ## 7. O que mudou no fim da sessão
+
+- 07/12/2026 (sessão "Canal Kromo 07"): respostas do "A confirmar"; `ferramentas/drive.py`
+  (Drive, só leitura); Shorts S01 e S04 montados, aprovados e agendados; a Bia nova;
+  `ferramentas/ampliar.py` (nitidez) e a regra das folhas dos Shorts; contador e placar na
+  edição (`hud` e `texto` nas cenas). Partes 1 e 6 reescritas.
 
 - 06/12/2026 (sessão "Canal Kromo 06"): Google Cloud conferido e completo; pacote do vídeo 01
   aprovado; lote 5 nas cenas (com a 2ª folha do Kromo pequeno); vídeo 01 montado de novo e

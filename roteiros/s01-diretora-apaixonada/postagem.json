@@ -30,5 +30,17 @@
  "playlist": "Shorts",
  "publicar_em": "2026-12-08 18:00",
  "comentario_fixar": "E você, usaria a poção do amor em quem? 💘",
- "aprovado": false
+ "aprovado": true,
+ "resultado": {
+  "video_id": "zO8-M6XoAhE",
+  "enviado_em": "2026-12-07T14:28:33.850847+00:00",
+  "publicar_em": "2026-12-08T21:00:00Z",
+  "playlist": "ok",
+  "conferido": {
+   "canal": "UCsRTmqSzH1Da9dazCuLvgWg",
+   "privacidade": "private",
+   "publicar_em": "2026-12-08T21:00:00Z",
+   "titulo": "A DIRETORA mais BRAVA da escola se APAIXONOU por mim 💘 | Animação Roblox"
+  }
+ }
 }

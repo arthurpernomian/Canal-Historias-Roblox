@@ -1,6 +1,6 @@
 # Projeto: canal de histórias animadas no estilo Roblox
 
-Atualizado em 06/12/2026 (fim da sessão "Canal Kromo 06").
+Atualizado em 07/12/2026 (sessão "Canal Kromo 07").
 
 As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 O projeto mora no repositório **`arthurpernomian/Canal-Historias-Roblox`**. Se a sessão abrir em
@@ -14,8 +14,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   e Shorts. Canal: **Kromoverso**, https://youtube.com/@kromoverso (o usuário tem outros canais).
 - O narrador e protagonista de toda história é o avatar do canal, o **Kromo**.
 - Referências: @custki, @msa.official e @tenkaimanhwa. Delas, só números e jeitos de fazer.
-- Fase atual: o vídeo 01 está agendado (ter 08/12, 17h); os Shorts S01 e S04 estão na
-  montagem; depois vem a história 20.
+- Fase atual: o vídeo 01 e os Shorts S01 e S04 estão agendados (07 e 08/12); depois vem a
+  história 20.
 
 ## Regras e preferências do usuário
 
@@ -97,8 +97,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Pele: tons reais; verde só nos zumbis; nunca o amarelo do Roblox clássico.
 - **Cabelo** (06/12/2026, das próximas histórias em diante): meninas e mulheres sempre
   com aspecto de cabelo liso (nada cacheado, crespo ou armado); meninos podem ter
-  cacheado, mas evite. Pele escura pode; pardos e indianos iguais. O vídeo 01 e a Bia do
-  S01 ficam como estão ("Continua assim").
+  cacheado, mas evite. Pele escura pode; pardos e indianos iguais. O vídeo 01 fica como
+  está; a Bia do S01 foi refeita em 07/12 (lisa, platinada).
 - Cenário vazio + personagem recortado: um cenário serve para muitos cortes.
 
 **Montagem**
@@ -181,12 +181,11 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
 
 ## Onde paramos
 
-- Vídeo 01 inteiro (26:53) processado e agendado para **ter 08/12, 17h**:
-  https://youtu.be/0i1ru2xVGW4, com thumbnail `thumb-3`, legenda, 5 capítulos e playlist.
-  Falta o usuário montar o teste A/B, fixar o comentário e pôr a tela final no Studio.
-- Shorts S01 e S04: vozes gravadas e cenas prontas; a primeira montagem não passou no
-  padrão; corrigidos (câmera e cortes) e montados de novo. Falta conferir, mandar ao
-  usuário e postar.
-- Próximo passo: montar e conferir os 2 Shorts, mandar ao usuário; depois a narração da
-  história 20 com mais falas.
+- Agendados no YouTube (07/12/2026): Short S04, seg 07/12 18h (https://youtu.be/5GLvRbUU0fo);
+  vídeo 01 longo, ter 08/12 17h (https://youtu.be/0i1ru2xVGW4); Short S01, ter 08/12 18h
+  (https://youtu.be/zO8-M6XoAhE).
+- Falta o usuário, no Studio: teste A/B, comentário fixado e tela final do vídeo 01;
+  comentário fixado e vídeo relacionado nos 2 Shorts.
+- Próximo passo: a narração da história 20 com mais falas; depois os Shorts S02 e S03 (com
+  as folhas de 2 desenhos).
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.
