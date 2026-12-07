@@ -42,7 +42,7 @@ Short proposto em `analises/03-custki-shorts/LEIAME.md`.
     bem cortado com broche de maçã, saia lápis cinza até o joelho e salto
     vermelho. As curvas não são realçadas, porque ela persegue um menino de
     11 anos [minha escolha]. É bem diferente da Diretora Socorro do vídeo 01.
-  - **Bia:** a crush. Cabelo cacheado com tiara amarela e aparelho colorido.
+  - **Bia:** a crush. Desde 07/12/2026 [usuário, com imagem de referência]: cabelo liso, comprido, loiro platinado, com franja e presilha preta em X; óculos pretos; gargantilha; blusa branca de manga comprida e calça preta. (Antes: cabelo cacheado com tiara amarela e aparelho colorido.)
   - **Juca:** o amigo. Perdeu os óculos, e é por isso que erra a garrafa.
   - **O mercador:** capa roxa, rosto na sombra, um sorriso enorme e um colar
     de frasquinhos.

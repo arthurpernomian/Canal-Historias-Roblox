@@ -381,17 +381,17 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de 
 
 ### 13. Bia: poses
 
-Salve como `roteiros/s01-diretora-apaixonada/imagens/bia-poses.png`. Não anexe nada: é a referência dela. Entra em:
+Salve como `roteiros/s01-diretora-apaixonada/imagens/bia-poses.png`. **Bia nova [usuário, 07/12/2026]:** anexe a referência do usuário (`cerebro/personagens/referencias/bia-referencia-do-usuario-2026-12-07.jpg`, só para a aparência) e `juca-poses-1.png` (só para o estilo de blocos do canal). As folhas antigas (cabelo cacheado, tiara, aparelho) vão para `imagens/antigas/` quando as novas chegarem. Entra em:
 0:04 e 0:07 (andando), 0:10 (o chiclete), 2:30 (sentando) e 0:05 e 2:38
 (rindo).
 
 ```
 Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta, sem um encostar no outro. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
-O personagem: menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo cacheado, volumoso e castanho-escuro, com uma tiara amarela; pele marrom; sorriso largo com aparelho nos dentes de borrachinhas coloridas; camiseta amarela com uma estrela branca e jardineira jeans; tênis rosa.
+O personagem: menina de uns 11 anos, com cabeça e corpo de blocos, no visual do Roblox; cabelo bem liso, comprido até a cintura, loiro platinado quase branco, repicado em camadas, com franja caindo na testa e uma presilha preta em forma de X do lado; óculos pretos de armação fina e retangular; rosto 2D de desenho, com olhos grandes e calmos, de cílios longos e pretos, e boca pequena; pele clara; gargantilha preta fininha; blusa branca de manga comprida, com uma faixa listrada de preto e branco no peito, cobrindo a barriga; calça jeans preta comprida; tênis brancos. Sem aparelho nos dentes, sem tiara. A primeira imagem anexada mostra a aparência dela (o cabelo, os óculos, a presilha, a gargantilha e a roupa); a foto está em preto e branco, então use as cores descritas aqui. Não copie o jeito de render da foto: desenhe no estilo de blocos da segunda imagem anexada.
 
 1. Em cima, à esquerda: andando feliz, de lado, virada para a direita, segurando uma garrafinha de água roxa, olhando para a frente, sem olhar para os lados.
-2. Em cima, à direita: de frente, embrulhando um chiclete rosa num bilhetinho de papel dobrado, com cara de nojinho.
+2. Em cima, à direita: de frente, embrulhando um chiclete rosa num bilhetinho de papel dobrado, com cara de nojinho, a língua de fora.
 3. Embaixo, à esquerda: sentada numa cadeira de escola, de lado, virada para a direita, sorrindo para alguém do lado dela.
 4. Embaixo, à direita: de frente, rindo alto, de olhos fechados, com a mão na barriga.
 
@@ -408,10 +408,10 @@ mais legal), 1:47 (de boca aberta), 2:32 (curiosa) e 2:35 (admirada).
 ```
 Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
-O personagem: menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo cacheado, volumoso e castanho-escuro, com uma tiara amarela; pele marrom; sorriso largo com aparelho nos dentes de borrachinhas coloridas; camiseta amarela com uma estrela branca e jardineira jeans; tênis rosa. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+O personagem: menina de uns 11 anos, com cabeça e corpo de blocos, no visual do Roblox; cabelo bem liso, comprido até a cintura, loiro platinado quase branco, repicado em camadas, com franja caindo na testa e uma presilha preta em forma de X do lado; óculos pretos de armação fina e retangular; rosto 2D de desenho, com olhos grandes e calmos, de cílios longos e pretos, e boca pequena; pele clara; gargantilha preta fininha; blusa branca de manga comprida, com uma faixa listrada de preto e branco no peito, cobrindo a barriga; calça jeans preta comprida; tênis brancos. Sem aparelho nos dentes, sem tiara. Se houver uma imagem anexada, ele é exatamente o personagem dela.
 
 Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
-1. Em cima, à esquerda: confiante, com um sorriso largo mostrando o aparelho e o cabelo balançando.
+1. Em cima, à esquerda: confiante, com um sorriso largo, ajeitando os óculos com uma mão, o cabelo balançando.
 2. Em cima, à direita: de boca aberta, chocada, olhando para cima.
 3. Embaixo, à esquerda: curiosa, com a cabeça inclinada e o dedo no queixo.
 4. Embaixo, à direita: admirada, com os olhos brilhando e as mãos juntas no peito.
