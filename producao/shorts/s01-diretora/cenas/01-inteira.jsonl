@@ -13,7 +13,7 @@
 {"linha": 13, "fundo": "c-beco", "quem": [{"p": "s01-mercador-cochichando", "x": 0.45, "tam": "medio", "entra": false, "acao": [["pulo", "psiu"]]}], "foco": [0.5, 0.45], "zoom": 1.1}
 {"linha": 14, "fundo": "c-beco", "quem": [{"p": "pocao", "x": 0.45, "tam": "longe", "entra": "baixo", "acao": [["pulo", "coração"]]}], "foco": [0.5, 0.5], "zoom": 1.1}
 {"linha": 15, "fundo": "c-beco", "quem": [{"p": "s01-mercador-oferecendo", "x": 0.45, "tam": "medio", "acao": [["pulo", "amor"]]}]}
-{"linha": 16, "fundo": "c-beco", "quem": [{"p": "pocao", "x": 0.45, "tam": "longe", "entra": false, "acao": [["treme", "doze"]]}], "foco": [0.5, 0.45], "zoom": 1.1}
+{"linha": 16, "fundo": "c-beco", "quem": [{"p": "pocao", "x": 0.45, "tam": "longe", "entra": false, "acao": [["treme", "doze"]]}], "foco": [0.5, 0.45], "zoom": 1.1, "hud": {"texto": "12:00:00", "cor": "branco"}}
 {"linha": 17, "fundo": "c-beco", "quem": [{"p": "s01-mercador-moedas", "x": 0.45, "tam": "medio", "entra": false, "acao": [["pulo", "devolução"]]}]}
 {"linha": 18, "fundo": "c-beco", "quem": [{"p": "pose-14-joinha", "x": 0.3, "tam": "medio", "acao": [["treme", "mesada"]]}, {"p": "s01-mercador-moedas", "x": 0.68, "tam": "medio", "entra": false}]}
 {"linha": 19, "fundo": "c-beco", "quem": [{"p": "expressao-triste", "x": 0.45, "tam": "medio", "entra": false, "acao": [["treme", "videogame"]]}]}
@@ -59,7 +59,7 @@
 {"linha": 59, "fundo": "c-beco", "quem": [{"p": "pose-02-correndo", "x": 0.15, "tam": "medio", "entra": "esquerda", "acao": [["anda", 0.55, "beco"]]}]}
 {"linha": 60, "fundo": "c-beco-fechado"}
 {"linha": 61, "fundo": "c-beco-fechado", "quem": [{"p": "s01-placa", "x": 0.45, "tam": "longe", "entra": "baixo", "acao": [["pulo", "placa"]]}]}
-{"linha": 62, "fundo": "c-beco-fechado", "quem": [{"p": "s01-relogio-torre", "x": 0.45, "tam": "longe", "entra": false, "acao": [["pulo", "seis"]]}]}
+{"linha": 62, "fundo": "c-beco-fechado", "quem": [{"p": "s01-relogio-torre", "x": 0.45, "tam": "longe", "entra": false, "acao": [["pulo", "seis"]]}], "hud": {"texto": "06:00:00", "cor": "branco"}}
 {"linha": 63, "fundo": "c-beco-fechado", "quem": [{"p": "expressao-chorando", "x": 0.45, "tam": "medio", "entra": false, "acao": [["treme", "fugindo"]]}], "foco": [0.5, 0.4], "zoom": 1.1}
 {"linha": 64, "fundo": "c-beco", "quem": [{"p": "pose-03-sentado", "x": 0.45, "tam": "medio", "acao": [["treme", "lixo"]]}]}
 {"linha": 65, "fundo": "c-beco", "quem": [{"p": "s01-diretora-tampa", "x": 0.45, "tam": "medio", "acao": [["pulo", "achou"]]}]}
@@ -68,16 +68,16 @@
 {"linha": 68, "fundo": "c-patio", "quem": [{"p": "s01-juca-sapo-correndo", "x": 0.2, "tam": "medio", "entra": "esquerda", "acao": [["sai", "direita", "correu"]]}]}
 {"linha": 69, "fundo": "c-patio", "quem": [{"p": "s01-diretora-seria", "x": 0.45, "tam": "medio", "acao": [["pulinho", "olhou"]]}], "foco": [0.5, 0.42], "zoom": 1.1}
 {"linha": 70, "fundo": "c-patio", "quem": [{"p": "s01-diretora-desconfiada", "x": 0.45, "tam": "medio", "entra": false, "acao": [["pulo", "errado"]]}], "foco": [0.5, 0.42], "zoom": 1.1}
-{"linha": 71, "fundo": "c-corredor", "quem": [{"p": "s01-relogio-onze-e-meia", "x": 0.45, "tam": "longe", "entra": false, "acao": [["pulo", "onze"]]}]}
+{"linha": 71, "fundo": "c-corredor", "quem": [{"p": "s01-relogio-onze-e-meia", "x": 0.45, "tam": "longe", "entra": false, "acao": [["pulo", "onze"]]}], "hud": {"texto": "00:30:00", "cor": "amarelo"}}
 {"linha": 72, "fundo": "c-fim-corredor", "quem": [{"p": "pose-09-caido", "x": 0.45, "tam": "medio", "acao": [["treme", "fôlego"]]}]}
 {"linha": 73, "fundo": "cena-encurralado", "efeito": "tremor"}
 {"linha": 74, "fundo": "cena-encurralado", "foco": [0.5, 0.4], "zoom": 1.1}
 {"linha": 75, "fundo": "c-fim-corredor", "quem": [{"p": "s01-diretora-beijo", "x": 0.45, "tam": "medio", "entra": false, "acao": [["pulinho", "olhos"]]}], "foco": [0.5, 0.42], "zoom": 1.1}
 {"linha": 76, "fundo": "c-fim-corredor", "quem": [{"p": "s01-diretora-beijo", "x": 0.45, "tam": "medio", "entra": false, "acao": [["pulinho", "biquinho"]]}], "foco": [0.5, 0.38], "zoom": 1.1}
 {"linha": 77, "fundo": "c-fim-corredor", "quem": [{"p": "expressao-assustado", "x": 0.45, "tam": "medio", "entra": false, "acao": [["treme", "perto"]]}], "efeito": "tremor", "foco": [0.5, 0.4], "zoom": 1.1}
-{"linha": 78, "fundo": "c-fim-corredor", "quem": [{"p": "s01-relogio-quase", "x": 0.45, "tam": "longe", "entra": false, "acao": [["pulo", "relógio"]]}]}
+{"linha": 78, "fundo": "c-fim-corredor", "quem": [{"p": "s01-relogio-quase", "x": 0.45, "tam": "longe", "entra": false, "acao": [["pulo", "relógio"]]}], "hud": {"texto": "00:01:00", "cor": "vermelho"}}
 {"linha": 79, "fundo": "c-fim-corredor", "quem": [{"p": "expressao-piscando", "x": 0.45, "tam": "medio", "entra": false, "acao": [["treme", "cinquenta"]]}], "foco": [0.5, 0.4], "zoom": 1.1}
-{"linha": 80, "fundo": "c-fim-corredor", "quem": [{"p": "s01-relogio-meia-noite", "x": 0.45, "tam": "longe", "entra": false, "acao": [["susto", "meia-noite"]]}], "efeito": "tremor", "zoom": 1.1}
+{"linha": 80, "fundo": "c-fim-corredor", "quem": [{"p": "s01-relogio-meia-noite", "x": 0.45, "tam": "longe", "entra": false, "acao": [["susto", "meia-noite"]]}], "efeito": "tremor", "zoom": 1.1, "hud": {"texto": "00:00:00", "cor": "vermelho"}}
 {"linha": 81, "fundo": "c-fim-corredor", "quem": [{"p": "s01-diretora-piscando", "x": 0.45, "tam": "medio", "entra": false, "acao": [["pulinho", "piscou"]]}], "foco": [0.5, 0.42], "zoom": 1.1}
 {"linha": 82, "fundo": "c-fim-corredor", "quem": [{"p": "s01-diretora-confusa", "x": 0.45, "tam": "medio", "entra": false, "acao": [["pulinho", "óculos"]]}]}
 {"linha": 83, "fundo": "c-fim-corredor", "quem": [{"p": "s01-diretora-desconfiada", "x": 0.45, "tam": "medio", "entra": false, "acao": [["pulo", "kromo"]]}], "foco": [0.5, 0.42], "zoom": 1.1}

@@ -187,6 +187,11 @@ def plano_da_cena(cena, narracao, anterior, pasta_imagens, saida, erros):
     quem = cena.get('quem', [])
     novo = cena['fundo'] != anterior
     pl['camadas'] = [camada(q, k, len(quem), novo, narracao, erros, cena['linha']) for k, q in enumerate(quem)]
+    # "texto": letras pintadas no cenário (andam com a câmera e ficam atrás dos personagens), como o placar no muro
+    pl['camadas'] = [dict(tx, tipo='titulo') for tx in cena.get('texto', [])] + pl['camadas']
+    # "hud": o contador ou placar fixo na tela (montar_teste.desenhar_hud)
+    if cena.get('hud'):
+        pl['hud'] = cena['hud'] if isinstance(cena['hud'], list) else [cena['hud']]
     return pl
 
 

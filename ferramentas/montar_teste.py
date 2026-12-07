@@ -1205,6 +1205,31 @@ def relampago(img, tl, c):
 ANIMADAS = {'xis', 'carimbo', 'nota', 'clarao'}
 
 
+_HUD = {}
+CORES_DO_HUD = {'branco': (255, 255, 255), 'vermelho': (255, 59, 48), 'verde': (52, 214, 90), 'amarelo': (255, 214, 0)}
+
+
+def desenhar_hud(img, h):
+    """O contador ou placar fixo na tela (como o placar do Custki): não anda com a câmera e fica
+    por baixo só da legenda. h: {"texto": "10 h", "cor": "branco" | "vermelho" | "verde" | "amarelo",
+    "x": 0.5, "y": 0.11, "tamanho": 0.045}; x e y são o meio da placa, em fração do vídeo."""
+    chave = (h['texto'], h.get('cor', 'branco'), h.get('tamanho', 0.045), img.size)
+    if chave not in _HUD:
+        f = fonte(h.get('tamanho', 0.045) * img.size[1])
+        e, s, d, b = f.getbbox(h['texto'])
+        mx, my = round(f.size * 0.55), round(f.size * 0.32)
+        placa = Image.new('RGBA', (d - e + 2 * mx, f.size + 2 * my), (0, 0, 0, 0))
+        des = ImageDraw.Draw(placa)
+        des.rounded_rectangle((0, 0, placa.width - 1, placa.height - 1), radius=placa.height // 2,
+                              fill=(16, 16, 22, 215), outline=(255, 255, 255, 235), width=max(3, f.size // 14))
+        des.text((placa.width / 2, placa.height / 2), h['texto'], font=f, anchor='mm',
+                 fill=CORES_DO_HUD[h.get('cor', 'branco')] + (255,))
+        _HUD[chave] = placa
+    placa = _HUD[chave]
+    img.paste(placa, (round(h.get('x', 0.5) * img.size[0] - placa.width / 2),
+                      round(h.get('y', 0.11) * img.size[1] - placa.height / 2)), placa)
+
+
 def eh_animada(c):
     return (c['tipo'] in ANIMADAS or 'quando' in c or (c['tipo'] == 'relogio' and 'ate' in c) or c.get('pulo')
             or (c['tipo'] == 'peca' and tem_movimento(c)))
@@ -1419,6 +1444,9 @@ class Video:
 
     def quadro(self, t):
         img = self.imagem(t)
+        k = next(i for i, (_, b) in enumerate(self.tempos) if t < b or i == len(self.tempos) - 1)
+        for h in self.m['planos'][k].get('hud', []):
+            desenhar_hud(img, h)
         for (ini, fim), faixa in zip(self.janelas, self.faixas):
             if ini <= t < fim:
                 img.paste(faixa, (0, self.y0), faixa)
