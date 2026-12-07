@@ -265,3 +265,7 @@ Antes de mandar um prompt ao usuário, confira a lista da parte 7 de
 ## Cabelo das personagens [usuário, 06/12/2026]
 
 Em toda menina ou mulher nova, escreva o cabelo com aspecto liso ("cabelo liso...", "rabo de cavalo liso", "tranças lisas") e nunca cacheado, crespo, armado ou volumoso. Nos meninos, prefira liso também. Detalhes em `cerebro/regras.md`.
+
+## Folhas dos Shorts [usuário, 07/12/2026]
+
+Nos Shorts, no máximo 2 desenhos por folha (comece o prompt por "Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro dentro da sua metade da imagem..."); o total de desenhos continua o mesmo, em mais folhas. Detalhes em `cerebro/shorts/identidade.md`.

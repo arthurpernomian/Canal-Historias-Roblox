@@ -57,6 +57,16 @@ minuto; planos de 1,1 a 1,7 s, nenhum acima de 3 s; soco de 2,5% em 70% dos
 planos ou mais; zoom 1,2% e pan 1,6% por segundo; personagem se mexendo em
 30% dos planos ou mais; −14 LUFS; música 26 dB abaixo da voz.
 
+**Menos desenhos por folha** [usuário, 07/12/2026; regra permanente, só dos Shorts]: nos
+Shorts, cada folha de personagem ou de objetos leva **no máximo 2 desenhos** (lado a lado), e
+não 4; o close mais importante pode vir sozinho numa imagem. O **total de desenhos não
+diminui**: a folha de 4 vira 2 folhas de 2. Motivo [observado]: na folha de 4, cada desenho
+tem uns 500 a 600 pontos e fica mole quando cresce na tela em pé. Depois de conferida, toda
+imagem do Short passa pelo `ferramentas/ampliar.py` (2 vezes, mais nítida) antes de montar
+[usuário: "Ficou bom"]. Os longos continuam com folhas de 4. O `FOLHAS` do
+`ferramentas/avatar_pecas.py` precisa aceitar a folha de 2 (ainda não aceita: fazer no
+primeiro Short novo).
+
 **O prompt em pé.** Os blocos `estilo-cena-short` e `estilo-cenario-short` já
 estão em `prompt.md`: são os do longo, palavra por palavra, só com "Formato
 vertical 9:16" no lugar de "Formato horizontal 16:9" (o bloco do longo pede

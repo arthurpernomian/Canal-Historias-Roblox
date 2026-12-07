@@ -53,6 +53,11 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - **A fila:** Shorts S01 (a diretora) e S04 (preso no armário com a crush); depois **a
   história 20, da espiã** (base aprovada; a narração precisa de mais falas: 39% → 45 a
   60%); a 21 fica reservada.
+- **Folhas dos Shorts** (07/12/2026): no máximo 2 desenhos por folha, sem diminuir o total
+  ("É para diminuir a quantidade por folha"); toda imagem do Short passa pelo
+  `ferramentas/ampliar.py` antes de montar ("Ficou bom"). Só nos Shorts.
+- No S01, a Bia mudou: cabelo liso platinado, óculos e presilha (referência do usuário).
+- A câmera de lado (pan) dos Shorts fica como está ("está boa"); o alvo não mudou.
 - Shorts de 2 a 3 min (S01 a S04 aprovados): cenas próprias, em pé; o Kromo usa as imagens
   oficiais. Toda ideia nova passa pela skill `cerebro-do-canal`.
 - Vídeo 01: a Duda é a crush do Kromo, de leve, sem beijo; grito de menina no começo
@@ -145,6 +150,8 @@ python3 -I ferramentas/cenas_para_montagem.py producao/video-01/video.json   # o
 python3 -I ferramentas/montar_teste.py PASTA_DO_BLOCO --pecas PASTA_PECAS [--previa] [--qps 60 --crf 18]
 python3 -I ferramentas/conferir_padrao.py VIDEO.mp4   # o padrão do canal (Shorts: detecta sozinho)
 python3 -I ferramentas/thumbnail.py RECEITA.json      # o texto da thumbnail, JPG 1280x720
+python3 ferramentas/ampliar.py MODELO.pth ENTRADA.png SAIDA.png   # amplia 2x com nitidez (Shorts); instalar antes: ver o começo do arquivo
+python3 -I ferramentas/drive.py listar ID_DA_PASTA    # Drive do usuário: conta, listar, baixar (só lê)
 python3 -I ferramentas/postar_youtube.py PACOTE.json [--canal] [--confirmar]
 ```
 
