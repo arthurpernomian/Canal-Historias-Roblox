@@ -3,7 +3,7 @@
  "nome": "Short S04",
  "base": "cerebro/modelo/montagem-short.json",
  "roteiro": "roteiros/s04-preso-no-armario/roteiro.md",
- "imagens": "roteiros/s04-preso-no-armario/imagens",
+ "imagens": "roteiros/s04-preso-no-armario/imagens-ampliadas",
  "narracao": "roteiros/s04-preso-no-armario/narracao",
  "cenas": "cenas",
  "saida": "blocos",

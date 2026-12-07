@@ -8,7 +8,7 @@
  ],
  "saida": "01-inteira.mp4",
  "folhas": [
-  "roteiros/s04-preso-no-armario/imagens"
+  "roteiros/s04-preso-no-armario/imagens-ampliadas"
  ],
  "narracao": {
   "audio": "../../../../../roteiros/s04-preso-no-armario/narracao/01-inteira/narracao-bruta.mp3",
@@ -74,7 +74,7 @@
  },
  "planos": [
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-fresta.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-fresta.png",
    "centro": [
     0.5,
     0.45
@@ -92,7 +92,7 @@
    "divide": {
     "em": "armário",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
      "centro": [
       0.5,
       0.45
@@ -135,7 +135,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -183,7 +183,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -224,7 +224,7 @@
    "divide": {
     "em": "LADO",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
      "centro": [
       0.3,
       0.5
@@ -278,7 +278,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -321,7 +321,7 @@
    "divide": {
     "em": "desde",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
      "camadas": [
       {
        "texto": "147 x 148",
@@ -364,7 +364,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-campainha.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-campainha.png",
    "centro": [
     0.5,
     0.45
@@ -378,7 +378,7 @@
    "divide": {
     "em": "por",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-campainha.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-campainha.png",
      "centro": [
       0.6,
       0.45
@@ -392,7 +392,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quarto-porta.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quarto-porta.png",
    "tremor": 0.5,
    "camadas": [
     {
@@ -416,7 +416,7 @@
    "divide": {
     "em": "MEU",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quarto-porta.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quarto-porta.png",
      "centro": [
       0.35,
       0.5
@@ -450,7 +450,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -490,7 +490,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "centro": [
     0.5,
     0.68
@@ -522,7 +522,7 @@
    "divide": {
     "em": "cento",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
      "centro": [
       0.5,
       0.72
@@ -555,7 +555,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -596,7 +596,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -640,7 +640,7 @@
    "divide": {
     "em": "MENINA",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
      "centro": [
       0.5,
       0.5
@@ -694,7 +694,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -760,7 +760,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -801,7 +801,7 @@
    "divide": {
     "em": "ELA",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
      "centro": [
       0.45,
       0.5
@@ -853,7 +853,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -896,7 +896,7 @@
    "divide": {
     "em": "A",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
      "centro": [
       0.5,
       0.5
@@ -949,7 +949,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-baloes.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-baloes.png",
    "centro": [
     0.5,
     0.45
@@ -962,7 +962,7 @@
    "camadas": []
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-sala-prof.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-prof.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1003,7 +1003,7 @@
    "divide": {
     "em": "IAM",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-sala-prof.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-prof.png",
      "centro": [
       0.49,
       0.5
@@ -1045,7 +1045,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-sala-prof.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-prof.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1071,7 +1071,7 @@
    "divide": {
     "em": "VER",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-sala-prof.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-prof.png",
      "centro": [
       0.5,
       0.5
@@ -1106,7 +1106,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-entrando.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-entrando.png",
    "centro": [
     0.5,
     0.45
@@ -1119,7 +1119,7 @@
    "divide": {
     "em": "ESCONDEU",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-entrando.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-entrando.png",
      "centro": [
       0.62,
       0.45
@@ -1133,7 +1133,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-luz.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1163,7 +1163,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-luz.png",
    "centro": [
     0.5,
     0.5
@@ -1176,7 +1176,7 @@
    "divide": {
     "em": "MATERIAL",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-luz.png",
      "centro": [
       0.62,
       0.5
@@ -1190,7 +1190,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-luz.png",
    "centro": [
     0.5,
     0.2
@@ -1203,7 +1203,7 @@
    "divide": {
     "em": "QUARTO",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-luz.png",
      "centro": [
       0.62,
       0.2
@@ -1217,7 +1217,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-pizza.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-pizza.png",
    "centro": [
     0.5,
     0.45
@@ -1230,7 +1230,7 @@
    "divide": {
     "em": "e",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-pizza.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-pizza.png",
      "centro": [
       0.5,
       0.45
@@ -1244,7 +1244,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1275,7 +1275,7 @@
    "divide": {
     "em": "PASSOU",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
      "centro": [
       0.45,
       0.5
@@ -1310,7 +1310,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
    "zoom": [
     1.25,
     1.3
@@ -1343,7 +1343,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-noite.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-noite.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1372,7 +1372,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1408,7 +1408,7 @@
    "divide": {
     "em": "até",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
      "camadas": [
       {
        "tipo": "peca",
@@ -1444,7 +1444,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quintais.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quintais.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1490,7 +1490,7 @@
    "divide": {
     "em": "SE",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quintais.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quintais.png",
      "centro": [
       0.49,
       0.5
@@ -1543,7 +1543,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quintais.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quintais.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1593,7 +1593,7 @@
    "divide": {
     "em": "FILHO",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quintais.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quintais.png",
      "centro": [
       0.49,
       0.5
@@ -1640,7 +1640,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-empurrando.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-empurrando.png",
    "centro": [
     0.5,
     0.45
@@ -1660,7 +1660,7 @@
    "divide": {
     "em": "EMPURROU",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-empurrando.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-empurrando.png",
      "centro": [
       0.62,
       0.45
@@ -1680,7 +1680,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1715,7 +1715,7 @@
    "divide": {
     "em": "na",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
      "camadas": [
       {
        "tipo": "peca",
@@ -1752,7 +1752,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-gritando.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-gritando.png",
    "centro": [
     0.5,
     0.45
@@ -1771,7 +1771,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1800,7 +1800,7 @@
    "divide": {
     "em": "MENOS",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
      "centro": [
       0.5,
       0.5
@@ -1841,7 +1841,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
    "zoom": [
     1.1,
     1.1440000000000001
@@ -1873,7 +1873,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
    "tremor": 0.5,
    "camadas": [
     {
@@ -1910,7 +1910,7 @@
    "divide": {
     "em": "bater",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
      "camadas": [
       {
        "tipo": "peca",
@@ -1946,7 +1946,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-abracados.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-abracados.png",
    "centro": [
     0.5,
     0.45
@@ -1965,7 +1965,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-noite.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-noite.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -1994,7 +1994,7 @@
    "divide": {
     "em": "ASPIRADOR",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-noite.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-noite.png",
      "centro": [
       0.25,
       0.5
@@ -2036,7 +2036,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2072,7 +2072,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2106,7 +2106,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2135,7 +2135,7 @@
    "divide": {
     "em": "DE",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
      "centro": [
       0.45,
       0.5
@@ -2175,7 +2175,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2207,7 +2207,7 @@
    "divide": {
     "em": "GENTE",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
      "centro": [
       0.5,
       0.5
@@ -2249,7 +2249,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-conversa.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-conversa.png",
    "centro": [
     0.5,
     0.45
@@ -2267,7 +2267,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-ombro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-ombro.png",
    "centro": [
     0.5,
     0.45
@@ -2285,7 +2285,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2315,7 +2315,7 @@
    "divide": {
     "em": "SEM",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
      "centro": [
       0.5,
       0.5
@@ -2356,7 +2356,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2385,7 +2385,7 @@
    "divide": {
     "em": "ELA",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
      "centro": [
       0.45,
       0.5
@@ -2425,7 +2425,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
    "tremor": 0.5,
    "camadas": [
     {
@@ -2455,7 +2455,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2483,7 +2483,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
    "zoom": [
     1.3,
     1.352
@@ -2511,7 +2511,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2549,7 +2549,7 @@
    "divide": {
     "em": "CARA",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
      "centro": [
       0.5,
       0.5
@@ -2583,7 +2583,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-sol.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-sol.png",
    "zoom": [
     1.2,
     1.248
@@ -2615,7 +2615,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2644,7 +2644,7 @@
    "divide": {
     "em": "DO",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-lanterna.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-lanterna.png",
      "centro": [
       0.5,
       0.5
@@ -2684,7 +2684,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-luz.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2719,7 +2719,7 @@
    "divide": {
     "em": "MEU",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-armario-luz.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-armario-luz.png",
      "centro": [
       0.45,
       0.5
@@ -2753,7 +2753,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-noite.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-noite.png",
    "tremor": 0.5,
    "camadas": [
     {
@@ -2783,7 +2783,7 @@
    "divide": {
     "em": "COM",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-noite.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-noite.png",
      "centro": [
       0.5,
       0.5
@@ -2823,7 +2823,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-saindo.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-saindo.png",
    "centro": [
     0.5,
     0.45
@@ -2842,7 +2842,7 @@
    "divide": {
     "em": "a",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-saindo.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-saindo.png",
      "centro": [
       0.5,
       0.45
@@ -2862,7 +2862,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-cantina-noite.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-cantina-noite.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2907,7 +2907,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-noite.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-noite.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -2963,7 +2963,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-quadra.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-quadra.png",
    "centro": [
     0.5,
     0.45
@@ -2976,7 +2976,7 @@
    "divide": {
     "em": "pra",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-quadra.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-quadra.png",
      "centro": [
       0.5,
       0.45
@@ -2990,7 +2990,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quadra-noite.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quadra-noite.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3013,7 +3013,7 @@
    "divide": {
     "em": "TROLAVA",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quadra-noite.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quadra-noite.png",
      "centro": [
       0.5,
       0.5
@@ -3048,7 +3048,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-quadra-noite.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quadra-noite.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3077,7 +3077,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portao-manha.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portao-manha.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3106,7 +3106,7 @@
    "divide": {
     "em": "DO",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portao-manha.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portao-manha.png",
      "centro": [
       0.25,
       0.5
@@ -3148,7 +3148,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portao-manha.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portao-manha.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3174,7 +3174,7 @@
    "divide": {
     "em": "SEM",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portao-manha.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portao-manha.png",
      "centro": [
       0.5,
       0.5
@@ -3209,7 +3209,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3232,7 +3232,7 @@
    "divide": {
     "em": "ABRIR",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
      "centro": [
       0.4,
       0.5
@@ -3267,7 +3267,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-cascata.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-cascata.png",
    "centro": [
     0.5,
     0.45
@@ -3280,7 +3280,7 @@
    "camadas": []
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-cascata.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-cascata.png",
    "centro": [
     0.5,
     0.6
@@ -3293,7 +3293,7 @@
    "divide": {
     "em": "por",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
      "centro": [
       0.5,
       0.6
@@ -3333,7 +3333,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-fila.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-fila.png",
    "centro": [
     0.5,
     0.45
@@ -3346,7 +3346,7 @@
    "divide": {
     "em": "a",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-fila.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-fila.png",
      "centro": [
       0.5,
       0.45
@@ -3360,7 +3360,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3383,7 +3383,7 @@
    "divide": {
     "em": "fantasma",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-corredor-dia.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
      "centro": [
       0.45,
       0.62
@@ -3411,7 +3411,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-dormindo.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-dormindo.png",
    "centro": [
     0.5,
     0.45
@@ -3424,7 +3424,7 @@
    "divide": {
     "em": "DORMIU",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-dormindo.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-dormindo.png",
      "centro": [
       0.62,
       0.45
@@ -3438,7 +3438,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-volta.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-volta.png",
    "centro": [
     0.5,
     0.45
@@ -3451,7 +3451,7 @@
    "divide": {
     "em": "PRA",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-volta.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-volta.png",
      "centro": [
       0.62,
       0.45
@@ -3465,7 +3465,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "147 x 148",
@@ -3512,7 +3512,7 @@
    "divide": {
     "em": "cento",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
      "centro": [
       0.5,
       0.72
@@ -3545,7 +3545,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-rua-muro.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
    "camadas": [
     {
      "texto": "148 x 148",
@@ -3585,7 +3585,7 @@
    ]
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portoes.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portoes.png",
    "camadas": [
     {
      "tipo": "peca",
@@ -3608,7 +3608,7 @@
    "divide": {
     "em": "COMO",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portoes.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portoes.png",
      "centro": [
       0.45,
       0.5
@@ -3642,7 +3642,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-portoes.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-portoes.png",
    "centro": [
     0.5,
     0.45
@@ -3655,7 +3655,7 @@
    "divide": {
     "em": "e",
     "depois": {
-     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/cena-portoes.png",
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/cena-portoes.png",
      "centro": [
       0.5,
       0.45
@@ -3669,7 +3669,7 @@
    }
   },
   {
-   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens/c-portoes.png",
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portoes.png",
    "camadas": [
     {
      "tipo": "peca",
