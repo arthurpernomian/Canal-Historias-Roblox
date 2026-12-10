@@ -1,6 +1,6 @@
 # Short S05: "NUNCA OLHE NA MOCHILA DELA 🕵️": a narração (2 a 3 min)
 
-Situação em 10/12/2026: **proposta, esperando a aprovação do usuário**. A base foi aprovada
+Situação em 10/12/2026: **narração aprovada pelo usuário** ("Sim"). A base foi aprovada
 ("sim", 10/12/2026). Nada de voz gravada: pedir o ok e dizer o custo antes (× 0,44 crédito
 por caractere, `ferramentas/narrar.py`).
 

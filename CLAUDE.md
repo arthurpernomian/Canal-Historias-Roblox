@@ -53,8 +53,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 **Histórias**
 - Histórias soltas (só o Kromo se repete); séries depois. Escolha do usuário.
 - Ideias preferidas: 01, 20, 21, 22, 18, 23 (`ideias/banco-de-ideias.md`).
-- **A fila (10/12/2026, só Shorts):** S02 e S03 (prontos para imagens; voz liberada, uns 2.900 créditos), **S05, a espiã
-  em Short**, e **S06, "todo mundo nasce velho"** (bases aprovadas; falta a narração). Antes era: S01 e S04; depois **a
+- **A fila (10/12/2026, só Shorts):** S02 e S03 (imagens chegaram, 10 voltaram para refazer; vozes gravadas), **S05, a
+  espiã em Short**, e **S06, "todo mundo nasce velho"** (bases e narrações aprovadas; prompts em
+  preparo). Antes era: S01 e S04; depois **a
   história 20, da espiã** (base aprovada; a narração precisa de mais falas: 39% → 45 a
   60%); a 21 fica reservada.
 - **Folhas dos Shorts** (07/12/2026): no máximo 2 desenhos por folha, sem diminuir o total
@@ -125,7 +126,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Narrador: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento E (pausa de
   0,35 s entre os períodos, começo mais alto, sem compressor). Escolhas do usuário.
 - Vozes dos Shorts S01 e S04 gravadas com o ok do usuário ("Pode", 06/12/2026, 2.855
-  créditos). S02 e S03: liberadas ("pode", 10/12/2026), gravar quando as imagens chegarem. Para os próximos, pedir o ok e dizer o custo antes. Próximos longos: voz em
+  créditos). S02 e S03: gravadas em 10/12/2026 (2.286 créditos). Para os próximos, pedir o ok e dizer o custo antes. Próximos longos: voz em
   aberto (o usuário também quer narrar).
 - Música uns 15 dB abaixo da voz (Shorts: 26 dB), provisória (Kevin MacLeod, CC BY 4.0).
   Efeitos do Mixkit (`producao/efeitos.json`).

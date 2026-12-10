@@ -110,7 +110,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de 
 
 ### 7b. Paçoca: poses 2
 
-Salve como `imagens/pacoca-poses-2.png`. Anexe a folha 7a.
+Salve como `imagens/pacoca-poses-2.png`. Anexe a folha 7a (use só o desenho da esquerda, o cachorro seco).
 
 ```
 Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
@@ -120,14 +120,14 @@ O personagem: cachorro vira-lata caramelo de porte médio, com cabeça e corpo d
 1. À esquerda: correndo muito rápido, de orelhas para trás e língua de fora.
 2. À direita: deitado de barriga para cima, exausto, de língua de fora.
 
-Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores. O cachorro está seco, com o pelo fofo e sem nenhuma gota de água (refeito em 10/12/2026: a 1ª versão saiu molhada). Da imagem anexada, use só o desenho da esquerda (o cachorro dormindo) como referência.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
 ### 8a. Paçoca-Kromo: expressões de gente 1
 
-Salve como `imagens/pacoca-expressoes-1.png`. Anexe a folha 7a.
+Salve como `imagens/pacoca-expressoes-1.png`. Anexe a folha 7a (use só o desenho da esquerda, o cachorro seco).
 
 ```
 Folha de expressões com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
@@ -138,14 +138,14 @@ Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, 
 1. À esquerda: surpreso como uma pessoa, com as sobrancelhas lá em cima e a boca aberta.
 2. À direita: triste como uma pessoa, com um biquinho de choro.
 
-Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores. O cachorro está seco, com o pelo fofo e sem nenhuma gota de água (refeito em 10/12/2026: a 1ª versão saiu molhada). Da imagem anexada, use só o desenho da esquerda (o cachorro dormindo) como referência.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
 ### 8b. Paçoca-Kromo: expressões de gente 2
 
-Salve como `imagens/pacoca-expressoes-2.png`. Anexe a folha 7a.
+Salve como `imagens/pacoca-expressoes-2.png`. Anexe a folha 7a (use só o desenho da esquerda, o cachorro seco).
 
 ```
 Folha de expressões com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
@@ -156,7 +156,7 @@ Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, 
 1. À esquerda: mastigando ração, surpreso, como quem pensa "até que é boa".
 2. À direita: piscando um olho, esperto, com um sorrisinho de lado.
 
-Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores. O cachorro está seco, com o pelo fofo e sem nenhuma gota de água (refeito em 10/12/2026: a 1ª versão saiu molhada). Da imagem anexada, use só o desenho da esquerda (o cachorro dormindo) como referência.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
@@ -390,7 +390,7 @@ Salve como `imagens/cena-ombros.png`. Anexe a folha de 4 vistas do Kromo.
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
 
-A quadra de futebol de uma escola. Um grupo de alunos comemora e levanta nos ombros o Kromo, exatamente o menino da imagem de referência dele, sem mudar nada: menino de uns 11 anos, pele morena clara, cabelo preto espetado, moletom verde-limão com o capuz sempre levantado em forma de cabeça de zumbi fofo, com um curativo bege em X, calça jogger cinza-escura e tênis brancos com sola verde-limão; ele é gente, e não zumbi; ele está de língua de fora, feliz como um cachorro, com uma bola de futebol na boca. Os alunos: meninos e meninas de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, tons de pele de gente de verdade, variados, do bege-rosado ao marrom-escuro (ninguém com pele amarela ou verde), roupas coloridas do dia a dia.
+A quadra de futebol de uma escola. Um grupo de alunos comemora e levanta nos ombros o Kromo, exatamente o menino da imagem de referência dele, sem mudar nada: menino de uns 11 anos, pele morena clara, cabelo preto espetado, moletom verde-limão com o capuz sempre levantado em forma de cabeça de zumbi fofo, com um curativo bege em X, calça jogger cinza-escura e tênis brancos com sola verde-limão; ele é gente, e não zumbi; ele está de língua de fora, feliz como um cachorro, com uma bola de futebol na boca. Os alunos: meninos e meninas de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, tons de pele de gente de verdade, variados, do bege-rosado ao marrom-escuro (ninguém com pele amarela ou verde), roupas coloridas do dia a dia. Todas as meninas e mulheres com cabelo liso (solto, rabo de cavalo, tranças lisas ou coque liso), nada cacheado, crespo ou armado; tons de pele variados de gente de verdade, nenhuma pele verde ou amarela. O Kromo com a pele bege-clara de sempre, nada verde no rosto.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato vertical 9:16. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
@@ -402,7 +402,7 @@ Salve como `imagens/cena-sala-boquiaberta.png`.
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
 
-Uma sala de aula de ciências vista da lousa: todos os alunos sentados nas carteiras, boquiabertos, de olhos arregalados, olhando para a frente, alguns com o lápis caindo da mão. Meninos e meninas de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, tons de pele de gente de verdade, variados, do bege-rosado ao marrom-escuro (ninguém com pele amarela ou verde), roupas coloridas do dia a dia.
+Uma sala de aula de ciências vista da lousa: todos os alunos sentados nas carteiras, boquiabertos, de olhos arregalados, olhando para a frente, alguns com o lápis caindo da mão. Meninos e meninas de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, tons de pele de gente de verdade, variados, do bege-rosado ao marrom-escuro (ninguém com pele amarela ou verde), roupas coloridas do dia a dia. Todas as meninas e mulheres com cabelo liso (solto, rabo de cavalo, tranças lisas ou coque liso), nada cacheado, crespo ou armado; tons de pele variados de gente de verdade, nenhuma pele verde ou amarela. Sem o Kromo nesta cena: nenhum menino de moletom verde com capuz.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato vertical 9:16. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
@@ -414,7 +414,7 @@ Salve como `imagens/cena-bolinhas.png`. Anexe a folha de 4 vistas do Kromo.
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
 
-O pátio de uma escola. Vários alunos, rindo, jogam bolinhas de tênis verdes para cima, e no meio, o Kromo, exatamente o menino da imagem de referência dele, sem mudar nada: menino de uns 11 anos, pele morena clara, cabelo preto espetado, moletom verde-limão com o capuz sempre levantado em forma de cabeça de zumbi fofo, com um curativo bege em X, calça jogger cinza-escura e tênis brancos com sola verde-limão; ele é gente, e não zumbi, corre feliz atrás delas, sem perceber que está agindo como cachorro. Os alunos: meninos e meninas de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, tons de pele de gente de verdade, variados, do bege-rosado ao marrom-escuro (ninguém com pele amarela ou verde).
+O pátio de uma escola. Vários alunos, rindo, jogam bolinhas de tênis verdes para cima, e no meio, o Kromo, exatamente o menino da imagem de referência dele, sem mudar nada: menino de uns 11 anos, pele morena clara, cabelo preto espetado, moletom verde-limão com o capuz sempre levantado em forma de cabeça de zumbi fofo, com um curativo bege em X, calça jogger cinza-escura e tênis brancos com sola verde-limão; ele é gente, e não zumbi, corre feliz atrás delas, sem perceber que está agindo como cachorro. Os alunos: meninos e meninas de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, tons de pele de gente de verdade, variados, do bege-rosado ao marrom-escuro (ninguém com pele amarela ou verde). Todas as meninas e mulheres com cabelo liso (solto, rabo de cavalo, tranças lisas ou coque liso), nada cacheado, crespo ou armado; tons de pele variados de gente de verdade, nenhuma pele verde ou amarela. O Kromo com a pele bege-clara de sempre, nada verde no rosto.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: personagens com cabeça e corpo de blocos e rosto 2D simples de desenho, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Divertido e para crianças, nada assustador. Formato vertical 9:16. Sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```

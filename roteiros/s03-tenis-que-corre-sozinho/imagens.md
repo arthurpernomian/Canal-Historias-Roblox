@@ -126,42 +126,42 @@ trolagem do S04): enquadre o lado da cama.
 
 ### 10a. Kromo: arrastado pelo tênis 1
 
-Salve como `imagens/kromo-arrastado-1.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
+Salve como `imagens/kromo-arrastado-1.png`. Anexe 1) `producao/avatar/oficial/folha-4-vistas.png` e 2) `imagens/tenis.png` (o tênis dourado).
 
 ```
 Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
 
-Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: à esquerda, deitado no ar, de barriga para baixo, sendo puxado pelos pés, com os braços e o capuz voando para trás; à direita, agarrado com as duas mãos num poste, com as pernas esticadas para a frente, puxadas pelos tênis. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: à esquerda, deitado no ar, de barriga para baixo, sendo puxado pelos pés, com os braços e o capuz voando para trás; à direita, agarrado com as duas mãos num poste, com as pernas esticadas para a frente, puxadas pelos tênis. Nos pés, em vez dos tênis brancos de sempre, os tênis dourados brilhantes da segunda imagem anexada; todo o resto do personagem continua igual (refeito em 10/12/2026: a 1ª versão saiu com os tênis brancos). Não mude mais nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
 ```
 
 ### 10b. Kromo: arrastado pelo tênis 2
 
-Salve como `imagens/kromo-arrastado-2.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
+Salve como `imagens/kromo-arrastado-2.png`. Anexe 1) `producao/avatar/oficial/folha-4-vistas.png` e 2) `imagens/tenis.png` (o tênis dourado).
 
 ```
 Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
 
-Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: à esquerda, correndo de pernas para cima, com o corpo inclinado para trás e a cara apavorada; à direita, voando de costas, de braços abertos, como quem foi arremessado. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: à esquerda, correndo de pernas para cima, com o corpo inclinado para trás e a cara apavorada; à direita, voando de costas, de braços abertos, como quem foi arremessado. Nos pés, em vez dos tênis brancos de sempre, os tênis dourados brilhantes da segunda imagem anexada; todo o resto do personagem continua igual (refeito em 10/12/2026: a 1ª versão saiu com os tênis brancos). Não mude mais nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
 ```
 
 ### 11a. Kromo: poses da história 1
 
-Salve como `imagens/kromo-arrastado-3.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
+Salve como `imagens/kromo-arrastado-3.png`. Anexe 1) `producao/avatar/oficial/folha-4-vistas.png` e 2) `imagens/tenis.png` (o tênis dourado).
 
 ```
 Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
 
-Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: à esquerda, de pé, gritando, com as mãos em volta da boca; à direita, freando, com os pés escorregando para a frente, despenteado, com faíscas saindo dos tênis. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: à esquerda, de pé, gritando, com as mãos em volta da boca; à direita, freando, com os pés escorregando para a frente, despenteado, com faíscas saindo dos tênis. Nos pés, em vez dos tênis brancos de sempre, os tênis dourados brilhantes da segunda imagem anexada; todo o resto do personagem continua igual (refeito em 10/12/2026: a 1ª versão saiu com os tênis brancos). Não mude mais nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
 ```
 
 ### 11b. Kromo: poses da história 2
 
-Salve como `imagens/kromo-arrastado-4.png`. Anexe `producao/avatar/oficial/folha-4-vistas.png`.
+Salve como `imagens/kromo-arrastado-4.png`. Anexe 1) `producao/avatar/oficial/folha-4-vistas.png` e 2) `imagens/tenis.png` (o tênis dourado).
 
 ```
 Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
 
-Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: à esquerda, sendo arrastado e falando num celular sem nada na tela, desesperado; à direita, de joelhos, de olhos fechados, implorando, com as mãos juntas. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: à esquerda, sendo arrastado e falando num celular sem nada na tela, desesperado; à direita, de joelhos, de olhos fechados, implorando, com as mãos juntas. Nos pés, em vez dos tênis brancos de sempre, os tênis dourados brilhantes da segunda imagem anexada; todo o resto do personagem continua igual (refeito em 10/12/2026: a 1ª versão saiu com os tênis brancos). Não mude mais nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
 ```
 
 ### 12a. Kromo: de chinelo 1
