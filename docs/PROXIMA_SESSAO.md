@@ -133,7 +133,8 @@ python3 -I ferramentas/conferir_padrao.py producao/shorts/<nome>/blocos/01-intei
 
 ### Não testado
 
-- Se os Shorts passam no padrão depois das correções.
+- O teste 3D em placa de vídeo, a versão leve (15 quadros por segundo, luz simples) e peças prontas do Poly Haven e do Sketchfab: nada disso foi testado.
+- Os Shorts S01 e S04 passaram no padrão, menos o pan (aceito pelo usuário) [medido, 07/12].
 - A tarefa semanal de desempenho (roda a 1ª vez em 07/12/2026).
 - A textura dos materiais: fica para o próximo vídeo [usuário].
 
@@ -360,6 +361,14 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
   https://claude.ai/artifact/LNaiRthGeSJYWbAkPFiZed (privada; só a parte 1).
   Arquivo: `producao/voz/guia-de-narracao.html`.
 
+### 3D (teste de 10/12/2026)
+
+- **Blender** como módulo do Python: `pip install bpy` (versão 5.3.1, Python 3.13; fica na pasta do usuário, então rode sem `-I`). Render Cycles no processador (a máquina não tem placa de vídeo: 4 núcleos, 15 GB). A máquina nova não tem o `bpy`: instalar de novo.
+- Script e instruções: `producao/testes/2026-12-10-identidade-3d/` (`cena_kromo_corredor.py PASTA --quadros 1-300 --res 540x960 --amostras 16`; pula quadros que já existem na pasta).
+- **Poly Haven** (API 200 daqui, sem chave) e **Sketchfab** (API 200; para baixar modelos precisa de conta gratuita do usuário e de uma chave no ambiente, que ainda não existe; só modelos que permitem vídeo comercial). Ainda não usados.
+- Roblox avatar 3D e Poly Pizza: 403 daqui. Roblox Studio: só no computador do usuário.
+- A lista inteira das integrações gratuitas: `docs/integracoes-3d.md`. Estimativas de computador: `docs/computador-para-3d.md`.
+
 ### Imagens
 
 - **ChatGPT, do usuário:** gera todas as imagens com os prompts que a sessão
@@ -526,7 +535,9 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 8. **Computador:** o usuário pediu estimativas (resumo em `docs/computador-para-3d.md`); não
    disse se vai comprar nem qual. O preço do Pichau Juno IX apareceu como R$ 6.991,92 no PIX
    na busca e R$ 8.806,82 na foto dele: qual vale?
-9. **Roblox Studio** só roda no computador do usuário; ele não tem avatar do Kromo no Roblox.
+9. **Sketchfab:** para eu baixar modelos de lá, o usuário precisa criar uma conta gratuita e pôr a chave no ambiente. Quer fazer isso? **Máquina com placa de vídeo na nuvem:** renderia em minutos, mas é mudança no ambiente e pode ter custo; só com o ok.
+10. **A ordem:** o 3D vem antes ou depois da história 20? O usuário não disse.
+11. **Roblox Studio** só roda no computador do usuário; ele não tem avatar do Kromo no Roblox.
    Se a identidade 3D seguir, fazer no Blender (como o teste) ou no Studio?
 
 ## 7. O que mudou no fim da sessão
