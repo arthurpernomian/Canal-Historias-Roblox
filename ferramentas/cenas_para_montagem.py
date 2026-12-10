@@ -265,7 +265,7 @@ def main():
                       f"em {cfg['cenas']}/{nome}.jsonl pelo ferramentas/cenas_para_montagem.py. Não edite à mão: "
                       "mude a cena e rode o programa de novo.",
              'base': cfg.get('base', 'cerebro/modelo/montagem-base.json'), 'roteiro': cfg['roteiro'],
-             'linhas_do_roteiro': [de, ate], 'saida': nome + '.mp4', 'folhas': [cfg['imagens']],
+             'linhas_do_roteiro': [de, ate], 'saida': nome + '.mp4', 'folhas': [cfg['imagens']] + cfg.get('mais_imagens', []),
              'narracao': {'audio': os.path.relpath(os.path.join(pasta_narr, 'narracao-bruta.mp3'), saida),
                           'alinhamento': os.path.relpath(os.path.join(pasta_narr, 'alinhamento.json'), saida),
                           'voz': cfg.get('voz', 'Kromo - narrador (voz 3), gravada em 04/12/2026 (roteiros/01-zero-vira-zumbi/narracao)')},

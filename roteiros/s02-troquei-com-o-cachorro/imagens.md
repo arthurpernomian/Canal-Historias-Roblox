@@ -1,19 +1,27 @@
 # Short S02: as imagens
 
-Situação em 04/12/2026: a base e a narração foram aprovadas pelo usuário
-("aprovados"). As imagens são todas novas e só deste Short [usuário: "Cada
-shorts vai precisa das próprias imagens"].
+Situação em 10/12/2026: a base e a narração foram aprovadas pelo usuário
+("aprovados", 04/12/2026). Os prompts foram refeitos com duas regras novas:
+- **No máximo 2 desenhos por folha** [usuário, 07/12/2026; só nos Shorts]: cada
+  folha de 4 virou 2 folhas de 2 (lado a lado), sem diminuir o total de desenhos.
+  Detalhes em `cerebro/shorts/identidade.md`.
+- **Biblioteca fixa de cenários** [usuário, 10/12/2026]: as imagens não precisam
+  mais ser todas só deste Short (a regra antiga, de 04/12/2026, era "Cada shorts
+  vai precisa das próprias imagens"). O portão da escola vem do S04 e não se gera;
+  a quadra e a sala de casa entram na biblioteca fixa para servir a outros Shorts.
 
 Como gerar no ChatGPT:
 - **Cenários e cenas:** peça a imagem **em pé (retrato)**.
 - **Folhas e objetos:** fundo transparente (PNG).
 - **Folhas e cenas do Kromo:** anexe `producao/avatar/oficial/folha-4-vistas.png`.
 - **Os outros personagens:** depois que a primeira folha sair, anexe-a nas
-  outras do mesmo personagem.
+  outras do mesmo personagem (está escrito em cada pedido).
 - Mande tudo num zip. Toda imagem é conferida e, se vier errada, volta com o
-  pedido de refazer.
+  pedido de refazer. Depois de conferida, toda imagem passa pelo
+  `ferramentas/ampliar.py` antes de montar.
 
-São 22 imagens. "Kromo-cachorro" é o corpo do Kromo com o Paçoca dentro (age como cachorro); "Paçoca-Kromo" é o corpo do Paçoca com o Kromo dentro (o cachorro com caras de gente).
+São 29 imagens a gerar (5 cenários, 16 folhas de 2 desenhos, 4 objetos e 4 cenas); o
+portão da escola (pedido 3) vem da biblioteca fixa. "Kromo-cachorro" é o corpo do Kromo com o Paçoca dentro (age como cachorro); "Paçoca-Kromo" é o corpo do Paçoca com o Kromo dentro (o cachorro com caras de gente).
 
 ## Cenários vazios (em pé)
 
@@ -41,21 +49,13 @@ O quintal de uma casa, de dia, visto na altura dos olhos de uma criança, com a 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato vertical 9:16. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
 
-### 3. O portão da escola
+### 3. O portão da escola: não gerar
 
-Salve como `imagens/c-escola-portao.png`.
-
-```
-Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
-
-A calçada na frente do portão de uma escola, visto na altura dos olhos de uma criança, com o portão de grade azul aberto, o prédio amarelo da escola ao fundo, árvores de blocos e uma faixa de pedestres na rua. O lugar está totalmente vazio, sem nenhuma pessoa, e o meio da imagem fica livre, do chão até o teto.
-
-Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato vertical 9:16. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
-```
+Não gerar: usa o cenário da biblioteca fixa `roteiros/s04-preso-no-armario/imagens/c-portao-manha.png` (o portão da escola de manhã).
 
 ### 4. A quadra da escola
 
-Salve como `imagens/c-quadra.png`.
+Salve como `imagens/c-quadra.png`. Entra na biblioteca fixa dos Shorts: depois serve para outros Shorts.
 
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
@@ -79,7 +79,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, supe
 
 ### 6. A sala de casa
 
-Salve como `imagens/c-sala-casa.png`.
+Salve como `imagens/c-sala-casa.png`. Entra na biblioteca fixa dos Shorts: depois serve para outros Shorts.
 
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.
@@ -89,134 +89,240 @@ A sala de uma casa, visto na altura dos olhos de uma criança, com um sofá lara
 Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Para crianças. Formato vertical 9:16. Sem pessoas, sem texto, sem letras, sem logotipo, sem marca-d'água.
 ```
 
-## Folhas de personagem (fundo transparente)
+## Folhas de personagem (fundo transparente, 2 desenhos por folha)
 
-### 7. Paçoca: poses
+### 7a. Paçoca: poses 1
 
-Salve como `imagens/pacoca-poses.png`.
+Salve como `imagens/pacoca-poses-1.png`.
 
 ```
-Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
 O personagem: cachorro vira-lata caramelo de porte médio, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; uma orelha em pé e a outra caída, focinho marrom-escuro, mancha branca no peito, rabo enrolado para cima e coleira vermelha com uma plaquinha redonda dourada lisa, sem nada escrito.
 
-1. Em cima, à esquerda: dormindo enrolado, roncando, de olhos fechados.
-2. Em cima, à direita: sentado, todo molhado, com o pelo grudado e cara triste, pingando água.
-3. Embaixo, à esquerda: correndo muito rápido, de orelhas para trás e língua de fora.
-4. Embaixo, à direita: deitado de barriga para cima, exausto, de língua de fora.
+1. À esquerda: dormindo enrolado, roncando, de olhos fechados.
+2. À direita: sentado, todo molhado, com o pelo grudado e cara triste, pingando água.
 
-Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-### 8. Paçoca-Kromo: expressões de gente
+### 7b. Paçoca: poses 2
 
-Salve como `imagens/pacoca-expressoes.png`. Anexe a folha 7.
+Salve como `imagens/pacoca-poses-2.png`. Anexe a folha 7a.
 
 ```
-Folha de expressões com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: cachorro vira-lata caramelo de porte médio, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; uma orelha em pé e a outra caída, focinho marrom-escuro, mancha branca no peito, rabo enrolado para cima e coleira vermelha com uma plaquinha redonda dourada lisa, sem nada escrito. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+
+1. À esquerda: correndo muito rápido, de orelhas para trás e língua de fora.
+2. À direita: deitado de barriga para cima, exausto, de língua de fora.
+
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### 8a. Paçoca-Kromo: expressões de gente 1
+
+Salve como `imagens/pacoca-expressoes-1.png`. Anexe a folha 7a.
+
+```
+Folha de expressões com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
 O personagem: cachorro vira-lata caramelo de porte médio, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; uma orelha em pé e a outra caída, focinho marrom-escuro, mancha branca no peito, rabo enrolado para cima e coleira vermelha com uma plaquinha redonda dourada lisa, sem nada escrito. Se houver uma imagem anexada, ele é exatamente o personagem dela.
 
 Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
-1. Em cima, à esquerda: surpreso como uma pessoa, com as sobrancelhas lá em cima e a boca aberta.
-2. Em cima, à direita: triste como uma pessoa, com um biquinho de choro.
-3. Embaixo, à esquerda: mastigando ração, surpreso, como quem pensa "até que é boa".
-4. Embaixo, à direita: piscando um olho, esperto, com um sorrisinho de lado.
+1. À esquerda: surpreso como uma pessoa, com as sobrancelhas lá em cima e a boca aberta.
+2. À direita: triste como uma pessoa, com um biquinho de choro.
 
-Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-## O Kromo (anexe `producao/avatar/oficial/folha-4-vistas.png`)
+### 8b. Paçoca-Kromo: expressões de gente 2
 
-### 9. Kromo-cachorro: poses 1
+Salve como `imagens/pacoca-expressoes-2.png`. Anexe a folha 7a.
+
+```
+Folha de expressões com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), da cintura para cima, de frente, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: cachorro vira-lata caramelo de porte médio, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; uma orelha em pé e a outra caída, focinho marrom-escuro, mancha branca no peito, rabo enrolado para cima e coleira vermelha com uma plaquinha redonda dourada lisa, sem nada escrito. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+
+Muda só o rosto 2D (olhos, sobrancelhas e boca) e o gesto das mãos; o cabelo, a roupa e as cores continuam iguais. Expressões bem exageradas, fáceis de entender de longe:
+1. À esquerda: mastigando ração, surpreso, como quem pensa "até que é boa".
+2. À direita: piscando um olho, esperto, com um sorrisinho de lado.
+
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+## O Kromo (anexe `producao/avatar/oficial/folha-4-vistas.png` em todas)
+
+### 9a. Kromo-cachorro: poses 1
 
 Salve como `imagens/kromo-cachorro-1.png`.
 
 ```
 Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
 
-Faça 4 desenhos do mesmo personagem de corpo inteiro, numa grade 2x2, cada um inteiro dentro do seu quarto da imagem, com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: em cima, à esquerda, de quatro no chão, latindo, com a língua de fora; em cima, à direita, correndo de quatro, feliz, com a língua balançando; embaixo, à esquerda, pulando no ar atrás de uma bola, de braços para a frente e boca aberta; embaixo, à direita, sentado no chão como um cachorro, coçando atrás da orelha com o pé. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Os 2 desenhos do mesmo tamanho. Poses bem exageradas, cheias de movimento: à esquerda, de quatro no chão, latindo, com a língua de fora; à direita, correndo de quatro, feliz, com a língua balançando. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
 ```
 
-### 10. Kromo-cachorro: poses 2
+### 9b. Kromo-cachorro: poses 2
 
 Salve como `imagens/kromo-cachorro-2.png`.
 
 ```
 Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
 
-Faça 4 desenhos do mesmo personagem de corpo inteiro, numa grade 2x2, cada um inteiro dentro do seu quarto da imagem, com bastante espaço vazio em volta e fundo transparente. Poses bem exageradas, cheias de movimento: em cima, à esquerda, de quatro, com uma bola de futebol presa na boca, todo feliz; em cima, à direita, sentado na cadeira, de cabeça inclinada como um cachorro curioso; embaixo, à esquerda, abanando o quadril como se tivesse rabo, de língua de fora; embaixo, à direita, de pé, segurando uma bolinha de tênis na boca, com um sorriso nervoso. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Os 2 desenhos do mesmo tamanho. Poses bem exageradas, cheias de movimento: à esquerda, pulando no ar atrás de uma bola, de braços para a frente e boca aberta; à direita, sentado no chão como um cachorro, coçando atrás da orelha com o pé. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
 ```
 
-### 11. Kromo: expressões
+### 10a. Kromo-cachorro: poses 3
 
-Salve como `imagens/kromo-expr.png`.
+Salve como `imagens/kromo-cachorro-3.png`.
 
 ```
 Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
 
-Faça 4 expressões do mesmo personagem numa grade 2x2, cada uma da cintura para cima, de frente, com espaço entre elas e fundo transparente. Muda só o rosto 2D (olhos, sobrancelhas e boca); o capuz, as cores e a roupa continuam iguais. Expressões: sonhador, olhando para cima, com o queixo apoiado na mão; bobo de cachorro, de língua de fora e olhos felizes; aliviado, com a mão no peito e um sorriso; sorriso nervoso, mostrando todos os dentes. Sem texto, sem logotipo, sem marca-d'água.
+Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Os 2 desenhos do mesmo tamanho. Poses bem exageradas, cheias de movimento: à esquerda, de quatro, com uma bola de futebol presa na boca, todo feliz; à direita, sentado na cadeira, de cabeça inclinada como um cachorro curioso. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
 ```
 
-## Os outros personagens
+### 10b. Kromo-cachorro: poses 4
 
-### 12. A professora de ciências
-
-Salve como `imagens/professora.png`.
+Salve como `imagens/kromo-cachorro-4.png`.
 
 ```
-Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
+
+Faça 2 desenhos do mesmo personagem de corpo inteiro, lado a lado, cada um inteiro na sua metade da imagem (esquerda e direita), com bastante espaço vazio em volta e fundo transparente. Os 2 desenhos do mesmo tamanho. Poses bem exageradas, cheias de movimento: à esquerda, abanando o quadril como se tivesse rabo, de língua de fora; à direita, de pé, segurando uma bolinha de tênis na boca, com um sorriso nervoso. Não mude nada no personagem. Sem texto, sem logotipo, sem marca-d'água.
+```
+
+### 11a. Kromo: expressões 1
+
+Salve como `imagens/kromo-expr-1.png`.
+
+```
+Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
+
+Faça 2 expressões do mesmo personagem, lado a lado, cada uma inteira na sua metade da imagem (esquerda e direita), da cintura para cima, de frente, com espaço entre elas e fundo transparente. Os 2 desenhos do mesmo tamanho. Muda só o rosto 2D (olhos, sobrancelhas e boca); o capuz, as cores e a roupa continuam iguais. Expressões: à esquerda, sonhador, olhando para cima, com o queixo apoiado na mão; à direita, bobo de cachorro, de língua de fora e olhos felizes. Sem texto, sem logotipo, sem marca-d'água.
+```
+
+### 11b. Kromo: expressões 2
+
+Salve como `imagens/kromo-expr-2.png`.
+
+```
+Use a imagem anexada como referência exata do personagem: mesmo rosto, mesmo capuz de zumbi com o curativo em X, mesmas cores e mesmo estilo.
+
+Faça 2 expressões do mesmo personagem, lado a lado, cada uma inteira na sua metade da imagem (esquerda e direita), da cintura para cima, de frente, com espaço entre elas e fundo transparente. Os 2 desenhos do mesmo tamanho. Muda só o rosto 2D (olhos, sobrancelhas e boca); o capuz, as cores e a roupa continuam iguais. Expressões: à esquerda, aliviado, com a mão no peito e um sorriso; à direita, sorriso nervoso, mostrando todos os dentes. Sem texto, sem logotipo, sem marca-d'água.
+```
+
+## Os outros personagens (2 desenhos por folha)
+
+### 12a. A professora de ciências: poses 1
+
+Salve como `imagens/professora-1.png`.
+
+```
+Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
 O personagem: mulher adulta de uns 35 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo preto liso preso num rabo de cavalo, óculos de proteção transparentes levantados na testa; pele marrom-clara; jaleco branco aberto por cima de uma blusa roxa, calça jeans; tênis verdes.
 
-1. Em cima, à esquerda: entregando folhas de prova lisas, sem nada escrito, com cara séria.
-2. Em cima, à direita: de pé, séria, de braços cruzados, olhando para baixo.
-3. Embaixo, à esquerda: aplaudindo, animada, de olhos brilhando.
-4. Embaixo, à direita: surpresa, olhando a própria mão molhada, com um sorriso sem graça.
+1. À esquerda: entregando folhas de prova lisas, sem nada escrito, com cara séria.
+2. À direita: de pé, séria, de braços cruzados, olhando para baixo.
 
-Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-### 13. O gato do vizinho
+### 12b. A professora de ciências: poses 2
 
-Salve como `imagens/gato.png`.
+Salve como `imagens/professora-2.png`. Anexe a folha 12a.
 
 ```
-Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: mulher adulta de uns 35 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo preto liso preso num rabo de cavalo, óculos de proteção transparentes levantados na testa; pele marrom-clara; jaleco branco aberto por cima de uma blusa roxa, calça jeans; tênis verdes. Se houver uma imagem anexada, ela é exatamente a personagem dela.
+
+1. À esquerda: aplaudindo, animada, de olhos brilhando.
+2. À direita: surpresa, olhando a própria mão molhada, com um sorriso sem graça.
+
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### 13a. O gato do vizinho: poses 1
+
+Salve como `imagens/gato-1.png`.
+
+```
+Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
 O personagem: gato cinza bem gordo e redondo, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; listras cinza-escuras, bigodes compridos, olhos verdes meio fechados de quem se acha o dono da rua, e uma barriga branca.
 
-1. Em cima, à esquerda: dando um tapa com a pata para a frente, de cara brava.
-2. Em cima, à direita: lambendo a pata, de olhos fechados, satisfeito.
-3. Embaixo, à esquerda: sentado, de nariz empinado, olhando de cima.
-4. Embaixo, à direita: deitado, de lado, com um sorrisinho de vitória.
+1. À esquerda: dando um tapa com a pata para a frente, de cara brava.
+2. À direita: lambendo a pata, de olhos fechados, satisfeito.
 
-Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
 
-### 14. A crush
+### 13b. O gato do vizinho: poses 2
 
-Salve como `imagens/crush.png`.
+Salve como `imagens/gato-2.png`. Anexe a folha 13a.
 
 ```
-Folha de personagem com 4 desenhos do mesmo personagem, numa grade de 2 por 2, cada desenho inteiro dentro do seu quarto da imagem, de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: gato cinza bem gordo e redondo, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; listras cinza-escuras, bigodes compridos, olhos verdes meio fechados de quem se acha o dono da rua, e uma barriga branca. Se houver uma imagem anexada, ele é exatamente o personagem dela.
+
+1. À esquerda: sentado, de nariz empinado, olhando de cima.
+2. À direita: deitado, de lado, com um sorrisinho de vitória.
+
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### 14a. A crush: poses 1
+
+Salve como `imagens/crush-1.png`.
+
+```
+Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
 
 O personagem: menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo ruivo liso com franja reta, preso com duas presilhas azuis; pele bege-rosada com sardas; camiseta azul-clara com um coração branco, saia xadrez vermelha; tênis brancos de cano alto.
 
-1. Em cima, à esquerda: de pé, com as duas mãos no rosto, encantada, achando fofo.
-2. Em cima, à direita: rindo, com a mão na boca.
-3. Embaixo, à esquerda: acenando com a mão, de leve.
-4. Embaixo, à direita: surpresa, de olhos arregalados.
+1. À esquerda: de pé, com as duas mãos no rosto, encantada, achando fofo.
+2. À direita: rindo, com a mão na boca.
 
-Os 4 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
+
+Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
+```
+
+### 14b. A crush: poses 2
+
+Salve como `imagens/crush-2.png`. Anexe a folha 14a.
+
+```
+Folha de personagem com 2 desenhos do mesmo personagem, lado a lado, cada desenho inteiro na sua metade da imagem (esquerda e direita), de corpo inteiro, da cabeça aos pés, com bastante espaço vazio em volta. Fundo transparente (PNG), sem chão, sem sombra, sem moldura e sem cenário.
+
+O personagem: menina de uns 11 anos, com cabeça e corpo de blocos e rosto 2D simples de desenho, no visual do Roblox; cabelo ruivo liso com franja reta, preso com duas presilhas azuis; pele bege-rosada com sardas; camiseta azul-clara com um coração branco, saia xadrez vermelha; tênis brancos de cano alto. Se houver uma imagem anexada, ela é exatamente a personagem dela.
+
+1. À esquerda: acenando com a mão, de leve.
+2. À direita: surpresa, de olhos arregalados.
+
+Os 2 desenhos do mesmo tamanho, com a mesma luz e as mesmas cores.
 
 Estilo: render 3D de jogo de blocos, no visual do Roblox: superfícies lisas de plástico com facetas low-poly, cores vivas e saturadas, luz suave. Engraçado e para crianças, nada assustador. Sem texto, sem letras, sem números, sem logotipo, sem marca-d'água.
 ```
@@ -267,7 +373,7 @@ Estilo: render 3D de jogo de blocos, no visual do Roblox: formas de blocos, supe
 
 ### 19. Correndo atrás do carteiro
 
-Salve como `imagens/cena-carteiro.png`. Anexe a folha 7.
+Salve como `imagens/cena-carteiro.png`. Anexe a folha 7a.
 
 ```
 Luz e cores: dia ensolarado, luz suave de manhã, céu azul-claro, destaques em verde-limão, amarelo e laranja.

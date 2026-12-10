@@ -142,6 +142,6 @@ só na descrição e no comentário fixado. [proposta]
 - [ ] Algo plantado até 40% volta no fim; acaba na última palavra.
 - [ ] Nada importante embaixo (80–100%) nem na faixa da direita.
 - [ ] Legenda de uma palavra a 68%; no máximo 2 emojis.
-- [ ] Cenas só deste Short, em pé, conferidas com as oficiais; o Kromo vem das imagens oficiais.
+- [ ] Cenas em pé, conferidas com as oficiais; o Kromo vem das imagens oficiais. Cenários da biblioteca fixa (`cerebro/shorts/biblioteca-fixa.md`) não se geram de novo [usuário, 10/12/2026].
 - [ ] Passou no `conferir_padrao.py` (alvos de Short).
 - [ ] Uma criança de 8 anos pode ver tudo; nada copiado.

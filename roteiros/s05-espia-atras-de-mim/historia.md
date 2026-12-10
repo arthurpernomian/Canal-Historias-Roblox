@@ -1,7 +1,7 @@
 # Short S05: "NUNCA OLHE NA MOCHILA DELA 🕵️"
 
-Situação em 10/12/2026: **proposta, esperando a aprovação do usuário**. A narração
-(`roteiro.md`) vem depois do ok.
+Situação em 10/12/2026: **base aprovada pelo usuário** ("sim"). Próximo passo: a narração
+(`roteiro.md`), que também passa pela aprovação.
 
 Pedido do usuário (10/12/2026): "Vamos fazer o vídeo da espiã em formato de shorts". A base
 longa aprovada (`roteiros/20-menina-espia/historia.md`) fica guardada; daqui sai o que cabe

@@ -18,10 +18,10 @@ pequena.
 | O quê | Quando | Por quê |
 |---|---|---|
 | Vídeo longo | **terça 17h, quinta 17h, domingo 10h** | Nos 10 canais brasileiros do nicho, os longos saem das 16h às 18h (39 de 81, quase a metade) [medido]. Às 17h quem estuda de manhã já está livre e quem estuda de tarde está chegando em casa. Domingo de manhã é o melhor dia em duas pesquisas grandes (vidIQ, Buffer). Quarta é o pior dia na vidIQ |
-| Short | **segunda, quarta e sexta, 18h** | 18h é o horário mais usado nos Shorts do nicho (15 de 56) [medido]; a Buffer acha a faixa de 18h às 21h |
+| Short | **todo dia, 12h e 18h** (2 por dia) [usuário, 10/12/2026: "pode"] | 18h é o horário mais usado nos Shorts do nicho (15 de 56) [medido]; a Buffer acha a faixa de 18h às 21h. O das 12h pega a hora do almoço e a saída da escola da manhã [proposta aprovada]. Antes (05/12): segunda, quarta e sexta, 18h |
 | Férias escolares (de 20/12 ao começo de fevereiro, e julho) | os longos às **14h** | A criança fica livre o dia todo |
 
-- Nunca mais de 3 vídeos em 24 horas: o YouTube pode pausar as notificações
+- Nunca mais de 3 vídeos em 24 horas (com 2 Shorts por dia, um longo no mesmo dia chega ao limite): o YouTube pode pausar as notificações
   por 24 horas.
 - Depois de uns 2 meses, trocar esta tabela pelo gráfico "Quando seus
   espectadores estão no YouTube" (YouTube Studio → Análises → Público).

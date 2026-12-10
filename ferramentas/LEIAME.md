@@ -641,3 +641,10 @@ python3 -I ferramentas/drive.py conta                 # a conta, o espaço e o e
 python3 -I ferramentas/drive.py listar ID_DA_PASTA    # nome, tamanho e ID de cada item
 python3 -I ferramentas/drive.py baixar ID SAIDA       # baixa um arquivo pelo ID
 ```
+
+## pedidos_zip.py (10/12/2026)
+
+`python3 -I ferramentas/pedidos_zip.py roteiros/<short>/imagens.md SAIDA.zip "Nome do Short"`:
+o zip dos pedidos de imagem para o usuário gerar no ChatGPT (regra de 06/12/2026): um
+`prompts.txt` com o número de cada pedido, o nome do arquivo, o que anexar e o prompt, e a
+folha de 4 vistas do Kromo com o número do pedido no nome. Pula os cenários da biblioteca fixa.

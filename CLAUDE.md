@@ -53,8 +53,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 **Histórias**
 - Histórias soltas (só o Kromo se repete); séries depois. Escolha do usuário.
 - Ideias preferidas: 01, 20, 21, 22, 18, 23 (`ideias/banco-de-ideias.md`).
-- **A fila (10/12/2026, só Shorts):** S02 e S03 (prontos para imagens), **S05, a espiã em
-  Short**, e **S06, "todo mundo nasce velho"** (bases propostas). Antes era: S01 e S04; depois **a
+- **A fila (10/12/2026, só Shorts):** S02 e S03 (prontos para imagens; voz liberada, uns 2.900 créditos), **S05, a espiã
+  em Short**, e **S06, "todo mundo nasce velho"** (bases aprovadas; falta a narração). Antes era: S01 e S04; depois **a
   história 20, da espiã** (base aprovada; a narração precisa de mais falas: 39% → 45 a
   60%); a 21 fica reservada.
 - **Folhas dos Shorts** (07/12/2026): no máximo 2 desenhos por folha, sem diminuir o total
@@ -64,8 +64,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - A câmera de lado (pan) dos Shorts fica como está ("está boa"); desde 10/12 o alvo da
   Blocos Vivos em pé é 1 a 8% e a receita tem `deriva_pan` 0,0055, `ppm` 180 e
   `fator_maximo` 1,4. O 1 a 2,5% do Custki fica para o 3D.
-- Shorts de 2 a 3 min (S01 a S04 aprovados): cenas próprias, em pé; o Kromo usa as imagens
-  oficiais. Toda ideia nova passa pela skill `cerebro-do-canal`.
+- Shorts de 2 a 3 min (S01 a S06 com base aprovada): cenas em pé; o Kromo usa as imagens
+  oficiais. **Biblioteca fixa** (10/12/2026, `cerebro/shorts/biblioteca-fixa.md`): os cenários
+  comuns não se geram de novo; meta de 12 a 15 imagens novas por Short. Toda ideia nova passa pela skill `cerebro-do-canal`.
 - Vídeo 01: a Duda é a crush do Kromo, de leve, sem beijo; grito de menina no começo
   (Mixkit 2205, +4 semitons), porque o antigo "parecia o grito de um rato".
 - Personagens guardados (`cerebro/personagens/`): a pop star **Neon**; a namorada
@@ -74,7 +75,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 **Postagem no YouTube**
 - Não é "conteúdo para crianças", igual ao Custki.
 - Toda postagem segue `cerebro/postagem.md`: privado com agendamento; horários aprovados
-  (longos ter e qui 17h, dom 10h; Shorts seg, qua e sex 18h; nas férias, longos às 14h).
+  (longos ter e qui 17h, dom 10h; **Shorts todo dia 12h e 18h**, desde 10/12/2026; nas férias,
+  longos às 14h).
 - **Títulos em teste:** com "| Animação Roblox" e até 90 caracteres (o programa recusa
   acima); o melhor vira o padrão. Nos próximos Shorts, testar 3 a 6 palavras em maiúsculas
   (10/12/2026).
@@ -123,7 +125,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Narrador: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento E (pausa de
   0,35 s entre os períodos, começo mais alto, sem compressor). Escolhas do usuário.
 - Vozes dos Shorts S01 e S04 gravadas com o ok do usuário ("Pode", 06/12/2026, 2.855
-  créditos). Para os próximos, pedir o ok e dizer o custo antes. Próximos longos: voz em
+  créditos). S02 e S03: liberadas ("pode", 10/12/2026), gravar quando as imagens chegarem. Para os próximos, pedir o ok e dizer o custo antes. Próximos longos: voz em
   aberto (o usuário também quer narrar).
 - Música uns 15 dB abaixo da voz (Shorts: 26 dB), provisória (Kevin MacLeod, CC BY 4.0).
   Efeitos do Mixkit (`producao/efeitos.json`).
@@ -201,6 +203,6 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
   a investigar (impressões, cliques e origens do tráfego). O Studio já foi feito nos 3 vídeos.
 - O 3D está parado. Computador: `docs/computador-para-3d.md` (quer comprar, mais barato).
 - Próximo passo: 2 Shorts por dia (os longos parados). Primeiro S02 e S03 (folhas de 2
-  desenhos, título de 3 a 6 palavras em maiúsculas); propostas de horários, biblioteca fixa e
-  voz esperam o ok (`docs/PROXIMA_SESSAO.md`, parte 6).
+  desenhos, título de 3 a 6 palavras em maiúsculas); depois as narrações do S05 e do S06 para aprovar.
+  Horários, biblioteca fixa e voz do S02 e do S03 aprovados em 10/12.
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

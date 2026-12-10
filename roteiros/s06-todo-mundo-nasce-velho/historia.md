@@ -1,7 +1,7 @@
 # Short S06: "TODO MUNDO NASCE VELHO, MENOS EU 👴"
 
-Situação em 10/12/2026: **proposta, esperando a aprovação do usuário**. A narração
-(`roteiro.md`) vem depois do ok.
+Situação em 10/12/2026: **base aprovada pelo usuário** ("sim"), com o título recomendado e a
+regra "todo mundo nasce velho e vai ficando novo". Próximo passo: a narração (`roteiro.md`).
 
 A ideia é do usuário [usuário, 10/12/2026]: "Nessa cidade todo mundo nasce velho, só eu que
 não". Passou pelo cérebro do canal (`cerebro/temas.md`, `cerebro/shorts/identidade.md`).
