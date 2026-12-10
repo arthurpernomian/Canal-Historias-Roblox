@@ -16,8 +16,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Referências: @custki, @msa.official e @tenkaimanhwa. Delas, só números e jeitos de fazer.
   O canal **Ryex** (10/12/2026) é referência visual e de identidade junto com o Custki
   (7 vídeos na pasta `ryex` do Drive).
-- Fase atual: o vídeo 01 e os Shorts S01 e S04 estão no ar (07 e 08/12); depois vem a
-  história 20. O teste de identidade em 3D (Blocos em Cena) está parado.
+- Fase atual: o vídeo 01 e os Shorts S01 e S04 estão no ar (07 e 08/12). **Desde 10/12/2026:
+  2 Shorts por dia; os longos (e a história 20) ficam de lado** [usuário]. O teste de identidade em 3D (Blocos em Cena) está parado.
 
 ## Regras e preferências do usuário
 
@@ -199,6 +199,7 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
 - O vídeo 01 não tem restrição nem erro no Studio [usuário]; motivo das poucas visualizações
   a investigar (impressões, cliques e origens do tráfego). O Studio já foi feito nos 3 vídeos.
 - O 3D está parado. Computador: `docs/computador-para-3d.md` (quer comprar, mais barato).
-- Próximo passo: a narração da história 20 com mais falas e os Shorts S02 e S03 (folhas de
-  2 desenhos, título de 3 a 6 palavras em maiúsculas).
+- Próximo passo: 2 Shorts por dia (os longos parados). Primeiro S02 e S03 (folhas de 2
+  desenhos, título de 3 a 6 palavras em maiúsculas); propostas de horários, biblioteca fixa e
+  voz esperam o ok (`docs/PROXIMA_SESSAO.md`, parte 6).
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

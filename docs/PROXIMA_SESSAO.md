@@ -32,6 +32,10 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 ## 1. Próximos passos, em ordem
 
+> **10/12/2026 [usuário]: "Vamos criar 2 shorts por dia para o canal do Kromo. Deixe os vídeos
+> longos de lado agora."** O passo 5 (história 20) está parado; a prioridade é o passo 6 e os
+> Shorts seguintes. Propostas do ritmo na parte 6.
+
 **[usuário]** = depende do usuário. **[eu]** = a sessão faz. (Reescrito em 07/12/2026, sessão
 "Canal Kromo 07", `session_013mA3F4LJjuLwEFdpnKNQAF`.)
 
@@ -520,6 +524,9 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
    mandar a foto das impressões e da taxa de cliques (Studio, Alcance)?
 3. **Computador:** quer que eu procure a mesma potência mais barata (outras lojas ou em peças)?
    Qual o teto de preço?
+5. **2 Shorts por dia [proposta]:** horários (todo dia 12h e 18h?); biblioteca fixa de cenários
+   e figurantes para cada Short pedir só uns 12 imagens novas; ok para a voz do S02 e do S03;
+   pacotes de 3 a 5 ideias novas por vez, pela skill `cerebro-do-canal`.
 4. **Sketchfab:** quando criar a conta, avisar para eu pedir a chave pelo formulário seguro do
    ambiente (só quando o 3D voltar).
 
