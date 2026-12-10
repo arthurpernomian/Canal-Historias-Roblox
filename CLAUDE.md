@@ -1,6 +1,6 @@
 # Projeto: canal de histórias animadas no estilo Roblox
 
-Atualizado em 07/12/2026 (sessão "Canal Kromo 07").
+Atualizado em 10/12/2026 (sessão "Canal Kromo 07").
 
 As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 O projeto mora no repositório **`arthurpernomian/Canal-Historias-Roblox`**. Se a sessão abrir em
@@ -16,8 +16,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Referências: @custki, @msa.official e @tenkaimanhwa. Delas, só números e jeitos de fazer.
   O canal **Ryex** (10/12/2026) é referência visual e de identidade junto com o Custki
   (7 vídeos na pasta `ryex` do Drive).
-- Fase atual: o vídeo 01 e os Shorts S01 e S04 estão agendados (07 e 08/12); depois vem a
-  história 20.
+- Fase atual: o vídeo 01 e os Shorts S01 e S04 estão no ar (07 e 08/12); depois vem a
+  história 20. Em paralelo, um teste de identidade em 3D.
 
 ## Regras e preferências do usuário
 
@@ -186,13 +186,12 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
 
 ## Onde paramos
 
-- Agendados no YouTube (07/12/2026): Short S04, seg 07/12 18h (https://youtu.be/5GLvRbUU0fo);
-  vídeo 01 longo, ter 08/12 17h (https://youtu.be/0i1ru2xVGW4); Short S01, ter 08/12 18h
-  (https://youtu.be/zO8-M6XoAhE).
-- Falta o usuário, no Studio: teste A/B, comentário fixado e tela final do vídeo 01;
-  comentário fixado e vídeo relacionado nos 2 Shorts.
-- Em teste (10/12/2026): identidade 3D no Blender; o 1º teste de 10 s foi mandado ao usuário
-  e espera a opinião dele (`producao/testes/2026-12-10-identidade-3d/LEIAME.md`).
-- Próximo passo: a narração da história 20 com mais falas; depois os Shorts S02 e S03 (com
-  as folhas de 2 desenhos).
+- No ar [medido, 10/12/2026]: Short S04 (https://youtu.be/5GLvRbUU0fo, 8.165 visualizações,
+  retenção 60,56%), Short S01 (https://youtu.be/zO8-M6XoAhE, 1.387) e o vídeo 01 longo
+  (https://youtu.be/0i1ru2xVGW4, só 1 visualização: a confirmar o motivo).
+- Em teste: identidade 3D no Blender; o 1º teste de 10 s foi mandado e espera a opinião do
+  usuário (`producao/testes/2026-12-10-identidade-3d/LEIAME.md`). Estimativas de computador
+  para 3D: `docs/computador-para-3d.md` (nada decidido).
+- Próximo passo: ouvir o usuário sobre o teste 3D; depois a narração da história 20 com mais
+  falas e os Shorts S02 e S03 (folhas de 2 desenhos).
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

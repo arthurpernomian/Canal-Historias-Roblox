@@ -2,7 +2,7 @@
 
 > **Drive (06/12/2026):** os arquivos foram copiados para a conta nova do Drive (2 TB) e organizados em `Canais/<canal>/Referências/...`. Os IDs deste repositório já são os novos. As cópias não estão abertas por link (curl/gdown não baixam): baixar com a credencial do Drive (`GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`) e o `python3 -I ferramentas/drive.py baixar ID SAIDA` (instalado neste repositório em 06/12/2026; veio do `Canal-Teorias`). Mapa completo: `Canal-Teorias/docs/drive-mapa-2026-12-06.md`. As pastas antigas continuam lá até o usuário apagar. **Vale só o Drive do e-mail Arthur77atendimento@gmail.com** [usuário, 06/12/2026: "A mudança que a outra sessão fez é a correta"].
 
-Atualizado em 07/12/2026, pela sessão "Canal Kromo 07" (trabalhou na branch principal,
+Atualizado em 10/12/2026, pela sessão "Canal Kromo 07" (trabalhou na branch principal,
 `claude/cloud-environment-setup-sj2adr`, e mandou tudo também para `claude/gifted-franklin-xr2ka5`).
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
@@ -36,17 +36,23 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 1. **[eu] Primeira ação:** resumir ao usuário onde paramos (até 8 linhas), fazer as
    perguntas da parte 6, registrar as respostas e esperar o ok.
-   **Teste da identidade 3D (10/12/2026):** o usuário pediu para testar modelos 3D animados
-   pela sessão, no estilo do Custki e do Ryex. O 1º teste (10 s, o Kromo num corredor de
-   escola, Blender por código) está em `producao/testes/2026-12-10-identidade-3d/`
-   (`LEIAME.md` diz como rodar e o que foi medido). Falta a opinião do usuário; se ele
-   gostar, o próximo passo é melhorar o boneco e testar peças prontas (Poly Haven, Sketchfab).
-2. **Agendados no YouTube** [medido, 07/12/2026]:
-   - vídeo 01 longo: https://youtu.be/0i1ru2xVGW4, ter 08/12 17h;
-   - Short S04: https://youtu.be/5GLvRbUU0fo, seg 07/12 18h, playlist "Shorts";
-   - Short S01: https://youtu.be/zO8-M6XoAhE, **ter 08/12 18h** [usuário: "S01 posta terça no
-     horário definido"], playlist "Shorts".
-3. **[usuário] No YouTube Studio:** no vídeo 01, até ter 17h: "Testar e comparar" com
+2. **[usuário] Opinião sobre o teste da identidade 3D (10/12/2026).** O usuário pediu para
+   testar modelos 3D animados pela sessão, no estilo do Custki e do Ryex. O 1º teste (10 s, o
+   Kromo num corredor de escola, Blender por código, sem som) foi mandado pelo chat e ele
+   **ainda não disse o que achou**. Tudo em `producao/testes/2026-12-10-identidade-3d/`
+   (`LEIAME.md`: como rodar, o que foi medido, o que está fraco). O vídeo não está no git:
+   para ver de novo, renderizar (89 min) ou pedir ao usuário.
+   - Se ele gostar [eu]: melhorar o boneco (cabelo, mãos, capuz), acertar a câmera 2 (corta o
+     topo da cabeça), testar peças prontas (Poly Haven, Sketchfab; lista em
+     `docs/integracoes-3d.md`) e medir a versão leve (15 quadros por segundo e luz simples).
+   - Se não gostar: registrar em "descartado" e seguir com a Blocos Vivos.
+   - É teste: **não substitui a identidade Blocos Vivos** e não muda a fila dos vídeos.
+   **No ar** [medido, 10/12/2026, `desempenho_youtube.py KROMOVERSO`]: os 3 vídeos estão
+   públicos. Short S04 (https://youtu.be/5GLvRbUU0fo): 8.165 visualizações, retenção 60,56%.
+   Short S01 (https://youtu.be/zO8-M6XoAhE): 1.387 visualizações. Vídeo 01 longo
+   (https://youtu.be/0i1ru2xVGW4): 1 visualização. Dados em
+   `referencias/dados/desempenho/2026-12-10-kromoverso.json`.
+3. **[usuário] No YouTube Studio** (não sei se já foi feito; parte 6): no vídeo 01: "Testar e comparar" com
    `thumb-3-noite-zumbi-branco.jpg`, `emocao-dirigida/thumb-ed-1a-sem-texto.jpg` e
    `thumb-ed-1b-sem-texto.jpg`; fixar "E você, teria contado para a Duda que era o
    Fornecedor? 👀"; tela final. Nos Shorts: fixar "E você, aguentaria 24 horas trancado com a
@@ -116,7 +122,8 @@ python3 -I ferramentas/conferir_padrao.py producao/shorts/<nome>/blocos/01-intei
 
 ### Pela metade
 
-- **Shorts S01 e S04:** parte 1, passo 2.
+- **Identidade 3D (teste):** `producao/testes/2026-12-10-identidade-3d/cena_kromo_corredor.py` roda e gerou o 1º vídeo (300 quadros, 540x960, 16 amostras, 89 min [medido]). Parado esperando a opinião do usuário (parte 1, passo 2). Fraco [observado]: cabelo em pontas duras, mãos sem dedos, capuz de poucas faces, câmera 2 corta o topo da cabeça, chão e paredes lisos demais perto do Ryex.
+- **Shorts S01 e S04:** no ar; falta o que o usuário faz no Studio (parte 1, passo 3).
 - **Thumbnails:** os 3 prompts da rodada 2 do Choque do Kromo
   (`roteiros/01-zero-vira-zumbi/thumbnail/prompts-v2.md`) não foram gerados; o usuário
   gerou as da Emoção Dirigida no lugar.
@@ -135,6 +142,12 @@ python3 -I ferramentas/conferir_padrao.py producao/shorts/<nome>/blocos/01-intei
 | Tentado | Por que saiu |
 |---|---|
 | Imagens feitas por código (render 3D no navegador, three.js): o Kromo, o Kromo zumbi e o corredor da cena 1B | O usuário viu o resultado: "Se gerar imagens por código ficar assim como resultado final, esqueça e descarte a ideia". Vale também para os cenários. Não propor de novo. Registro: `producao/testes/2026-12-03-imagens-por-codigo/LEIAME.md` |
+| Teste 3D: os dentes em volta da abertura do capuz do Kromo | "Tire os dentes" [usuário, 10/12/2026] |
+| Teste 3D: render em 720x1280 com 24 amostras nesta máquina | 47 s por quadro: 10 s de vídeo levariam quase 4 h. Feito em 540x960 com 16 amostras (17,8 s por quadro) e ampliado no ffmpeg |
+| Teste 3D: `transform_apply(scale=True)` no Blender | Aplica também a posição: as peças giradas (dentes, curativo) giravam em volta do centro do mundo e sumiam. Use `location=False, rotation=False, scale=True` |
+| Teste 3D: luzes de área de 1500 W e emissões fortes | A imagem ficou estourada (tudo branco). Ficou 130 W por luminária, emissão 1,6 e fundo 0,35 |
+| `pkill -f "nome do script"` dentro do mesmo comando | Mata o próprio shell (a linha de comando contém o texto). Use `pgrep -f "[n]ome"` ou o número do processo |
+| APIs do avatar 3D do Roblox e do Poly Pizza | 403 daqui [medido, 10/12/2026]. Poly Haven e Sketchfab respondem 200 |
 | Gerar imagens pela ElevenLabs | Proibido pelo usuário: os créditos são só para a narração |
 | Imagens do OpenArt | "Evite usar a open art". As do primeiro teste do gancho saíram com as cores fracas (saturação 0,27; as do ChatGPT têm 0,46) |
 | Gerar as imagens pela API da OpenAI | A conta está sem créditos, e o usuário escolheu o ChatGPT ("Vou gerar pelo chat gpt") |
@@ -503,8 +516,25 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
    Testar a outra regra nos próximos Shorts?
 4. **Duas sessões ao mesmo tempo** na branch principal deram conflito em 07/12 (resolvido
    com o ok do usuário). Abrir uma sessão só por vez neste repositório.
+5. **O teste da identidade 3D** (vídeo de 10 s mandado em 10/12): gostou do estilo? Sigo
+   melhorando o boneco e o cenário, ou paro?
+6. **O que o usuário já fez no YouTube Studio** nos 3 vídeos (teste A/B, comentários fixados,
+   tela final, vídeo relacionado)? Não consegui verificar daqui.
+7. **O vídeo 01 longo tem 1 visualização** em 10/12, dois dias depois de publicado [medido].
+   Não sei o motivo (não verifiquei se há restrição, aviso ou erro no Studio). O usuário
+   pode olhar no Studio?
+8. **Computador:** o usuário pediu estimativas (resumo em `docs/computador-para-3d.md`); não
+   disse se vai comprar nem qual. O preço do Pichau Juno IX apareceu como R$ 6.991,92 no PIX
+   na busca e R$ 8.806,82 na foto dele: qual vale?
+9. **Roblox Studio** só roda no computador do usuário; ele não tem avatar do Kromo no Roblox.
+   Se a identidade 3D seguir, fazer no Blender (como o teste) ou no Studio?
 
 ## 7. O que mudou no fim da sessão
+
+- 10/12/2026 (sessão "Canal Kromo 07"): pedido de teste da identidade 3D; Ryex como
+  referência (pasta `ryex` no Drive); 1º teste de 10 s no Blender mandado ao usuário (sem
+  os dentes); estimativas de computador (`docs/computador-para-3d.md`); os 3 vídeos no ar,
+  com os primeiros números. Parte 1 (passos 1 e 2), parte 6 e este registro atualizados.
 
 - 07/12/2026 (sessão "Canal Kromo 07"): respostas do "A confirmar"; `ferramentas/drive.py`
   (Drive, só leitura); Shorts S01 e S04 montados, aprovados e agendados; a Bia nova;
