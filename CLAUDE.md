@@ -14,6 +14,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   e Shorts. Canal: **Kromoverso**, https://youtube.com/@kromoverso (o usuário tem outros canais).
 - O narrador e protagonista de toda história é o avatar do canal, o **Kromo**.
 - Referências: @custki, @msa.official e @tenkaimanhwa. Delas, só números e jeitos de fazer.
+  O canal **Ryex** (10/12/2026) é referência visual e de identidade junto com o Custki
+  (7 vídeos na pasta `ryex` do Drive).
 - Fase atual: o vídeo 01 e os Shorts S01 e S04 estão agendados (07 e 08/12); depois vem a
   história 20.
 
@@ -121,6 +123,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   Efeitos do Mixkit (`producao/efeitos.json`).
 
 **Método**
+- **Identidade 3D em teste** (10/12/2026): modelos 3D animados pela sessão no Blender
+  (`producao/testes/2026-12-10-identidade-3d/`); não substitui a Blocos Vivos. O usuário
+  não tem avatar do Kromo no Roblox.
 - Método de animação da LABS (skill `recriar-animacao`) e método B → C
   (`docs/metodo-b-para-c.md`). Roblox Studio: em aberto, para o futuro.
 
@@ -186,6 +191,8 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
   (https://youtu.be/zO8-M6XoAhE).
 - Falta o usuário, no Studio: teste A/B, comentário fixado e tela final do vídeo 01;
   comentário fixado e vídeo relacionado nos 2 Shorts.
+- Em teste (10/12/2026): identidade 3D no Blender; o 1º teste de 10 s foi mandado ao usuário
+  e espera a opinião dele (`producao/testes/2026-12-10-identidade-3d/LEIAME.md`).
 - Próximo passo: a narração da história 20 com mais falas; depois os Shorts S02 e S03 (com
   as folhas de 2 desenhos).
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.

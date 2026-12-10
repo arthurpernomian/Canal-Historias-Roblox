@@ -36,6 +36,11 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 1. **[eu] Primeira ação:** resumir ao usuário onde paramos (até 8 linhas), fazer as
    perguntas da parte 6, registrar as respostas e esperar o ok.
+   **Teste da identidade 3D (10/12/2026):** o usuário pediu para testar modelos 3D animados
+   pela sessão, no estilo do Custki e do Ryex. O 1º teste (10 s, o Kromo num corredor de
+   escola, Blender por código) está em `producao/testes/2026-12-10-identidade-3d/`
+   (`LEIAME.md` diz como rodar e o que foi medido). Falta a opinião do usuário; se ele
+   gostar, o próximo passo é melhorar o boneco e testar peças prontas (Poly Haven, Sketchfab).
 2. **Agendados no YouTube** [medido, 07/12/2026]:
    - vídeo 01 longo: https://youtu.be/0i1ru2xVGW4, ter 08/12 17h;
    - Short S04: https://youtu.be/5GLvRbUU0fo, seg 07/12 18h, playlist "Shorts";
@@ -362,7 +367,8 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 
 - Pastas do Google Drive do usuário:
   https://drive.google.com/drive/folders/1bkBhU2lMPJQwIOcbz3LDUVN1JT_KCq8u
-  (2 vídeos: Custki e MSA) e
+  (2 vídeos: Custki e MSA; e a pasta `ryex`, ID `1U9iXRGda_UQ8FF8kMApp7o5SboOIPNxW`, com 7
+  Shorts do canal Ryex, referência visual e de identidade desde 10/12/2026) e
   https://drive.google.com/drive/folders/1cMfANGIZmyAF0M8oBYlABE0yzHbHh1S1
   (o tutorial da LABS e mais 3 referências). Como listar e baixar:
   `ferramentas/LEIAME.md` (o gdown lista a pasta; o download vai pelo `curl`
