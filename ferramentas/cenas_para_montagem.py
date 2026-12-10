@@ -20,8 +20,17 @@
 #              "troca": [["brava", "duda-brava"]],  na palavra "brava" da linha, vira outra peça
 #              "acao": [["pulo", "agora"], ["anda", 0.8, "correu"], ["sai", "direita", "foi"]]}],
 #    "efeito": "tremor" | "lembranca",
+#    "texto": [...], "hud": {...},                 letras pintadas no cenário; contador fixo na tela
+#    "camadas": [{"tipo": "clarao", "quando": "raio"}],  opcional: camadas prontas do montar_teste.py,
+#                                                  postas por cima dos personagens (ex.: o clarão do raio)
 #    "divide": {"em": "palavra", "depois": {...}}} o segundo corte da linha, a partir da palavra,
 #                                                  com o que muda ("fundo", "foco", "zoom", "quem")
+# Corpo inteiro ou busto: as peças das folhas 2x2 seguem a lista CORPO_INTEIRO (feita da FOLHAS do
+# avatar_pecas.py). As peças das folhas de 2 desenhos dos Shorts vêm do folhas.json da pasta das imagens
+# (e das "mais_imagens"; a pasta "imagens-ampliadas" usa o da pasta "imagens" ao lado): é de corpo
+# inteiro toda peça cuja folha não tem "expr" no nome (as de expressões, "kromo-expr-1.png" ou
+# "pacoca-expressoes-1.png", são busto). Para acertar uma peça à mão, o short.json pode ter
+# "corpo_inteiro": [peças] e "busto": [peças].
 # O que o programa põe sozinho, para o máximo de movimento: toda peça respira e balança um pouco; a
 # do Kromo pula de leve nas palavras dele ("fala"); a primeira peça de um cenário novo entra na tela
 # (a ação fica no começo do plano, como nos gráficos de movimento do Custki); nas outras, um
@@ -34,7 +43,7 @@ import sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
-from avatar_pecas import FOLHAS  # noqa: E402
+from avatar_pecas import FOLHAS, folhas_da_pasta  # noqa: E402
 from montagem import texto_da_legenda  # noqa: E402
 from roteiro_medir import ler_linhas  # noqa: E402
 
@@ -46,6 +55,17 @@ TAMANHOS = {  # (altura, base) em frações da tela
     False: {'longe': (0.45, 0.98), 'medio': (0.66, 1.03), 'perto': (0.88, 1.10), 'rosto': (1.15, 1.32)},
 }
 LUGARES = {1: [0.5], 2: [0.3, 0.7], 3: [0.2, 0.5, 0.8], 4: [0.15, 0.38, 0.62, 0.85]}
+
+
+def corpo_inteiro_das_pastas(pastas, cfg):
+    """Põe na CORPO_INTEIRO as peças dos folhas.json das pastas (as folhas sem "expr" no nome) e as do
+    "corpo_inteiro" do short.json; tira as do "busto"."""
+    for pasta in pastas:
+        for folha, pecas in folhas_da_pasta(pasta).items():
+            if 'expr' not in folha:
+                CORPO_INTEIRO.update(pecas)
+    CORPO_INTEIRO.update(cfg.get('corpo_inteiro', []))
+    CORPO_INTEIRO.difference_update(cfg.get('busto', []))
 
 
 def eh_kromo(peca):
@@ -190,6 +210,7 @@ def plano_da_cena(cena, narracao, anterior, pasta_imagens, saida, erros):
     # "texto": letras pintadas no cenário (andam com a câmera e ficam atrás dos personagens), como o placar no muro
     pl['camadas'] = [dict(tx, tipo='titulo') for tx in cena.get('texto', [])] + pl['camadas']
     # "hud": o contador ou placar fixo na tela (montar_teste.desenhar_hud)
+    pl['camadas'] += cena.get('camadas', [])  # camadas prontas (ex.: "clarao"), por cima de tudo
     if cena.get('hud'):
         pl['hud'] = cena['hud'] if isinstance(cena['hud'], list) else [cena['hud']]
     return pl
@@ -200,6 +221,7 @@ def main():
     cfg = json.load(open(cfg_arq, encoding='utf-8'))
     raiz_cfg = os.path.dirname(os.path.abspath(cfg_arq))
     caminho = lambda p: os.path.join(RAIZ, p)  # noqa: E731
+    corpo_inteiro_das_pastas([caminho(p) for p in [cfg['imagens']] + cfg.get('mais_imagens', [])], cfg)
     roteiro_txt = open(caminho(cfg['roteiro']), encoding='utf-8').read()
     linhas = ler_linhas(roteiro_txt)
     chaves = []

@@ -42,3 +42,17 @@ def test_linha_comprida_vira_dois_cortes_e_as_acoes_vao_junto():
 def test_linha_curta_nao_divide():
     cena = {'linha': 1, 'fundo': 'x'}
     assert c.dividir_sozinho(cena, 'Eu ri muito', 9) is cena
+
+
+def test_folhas_json_dos_shorts_decidem_corpo_inteiro_ou_busto(tmp_path):
+    (tmp_path / 'folhas.json').write_text(
+        '{"cao-poses-1.png": ["t-cao-correndo", "t-cao-dormindo"], "cao-expr-1.png": ["t-cao-feliz", "t-cao-triste"]}',
+        encoding='utf-8')
+    antes = set(c.CORPO_INTEIRO)
+    try:
+        c.corpo_inteiro_das_pastas([str(tmp_path)], {'corpo_inteiro': ['t-figurante'], 'busto': ['t-cao-dormindo']})
+        assert 't-cao-correndo' in c.CORPO_INTEIRO and 't-figurante' in c.CORPO_INTEIRO
+        assert 't-cao-feliz' not in c.CORPO_INTEIRO and 't-cao-dormindo' not in c.CORPO_INTEIRO
+    finally:
+        c.CORPO_INTEIRO.clear()
+        c.CORPO_INTEIRO.update(antes)

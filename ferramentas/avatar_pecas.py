@@ -16,7 +16,8 @@ O que faz, em cada imagem com fundo transparente:
   com os nomes da lista FOLHAS;
 - corta as folhas de 2 desenhos lado a lado (as dos Shorts, desde 10/12/2026) em 2 arquivos.
   Os nomes vêm do `folhas.json` da pasta de entrada, se houver ({"arquivo.png": ["esquerda",
-  "direita"]}); ele vale só para aquela pasta e tem prioridade sobre a lista FOLHAS.
+  "direita"]}); ele vale só para aquela pasta e tem prioridade sobre a lista FOLHAS. A pasta
+  "imagens-ampliadas" usa o folhas.json da pasta "imagens" ao lado, se não tiver o seu.
 
 As imagens sem transparência (a folha de 4 vistas, os cenários) são copiadas sem mudança.
 Salve a saída fora do repositório (no scratchpad): ela sai de novo a qualquer
@@ -208,12 +209,24 @@ def main(entradas, saida):
         processar_pasta(entrada, saida)
 
 
+def folhas_da_pasta(entrada):
+    """O folhas.json da pasta ({"arquivo.png": ["esquerda", "direita"]}), ou {} se não houver.
+    A pasta das imagens ampliadas ("imagens-ampliadas", fora do git) usa o da pasta "imagens"
+    ao lado dela, se não tiver o seu: assim o ampliar.py não precisa copiar o arquivo."""
+    entrada = os.path.normpath(entrada)
+    candidatos = [os.path.join(entrada, "folhas.json")]
+    if os.path.basename(entrada) == "imagens-ampliadas":
+        candidatos.append(os.path.join(os.path.dirname(entrada), "imagens", "folhas.json"))
+    for arq in candidatos:
+        if os.path.exists(arq):
+            with open(arq, encoding="utf-8") as f:
+                return json.load(f)
+    return {}
+
+
 def processar_pasta(entrada, saida):
     folhas = dict(FOLHAS)
-    extra = os.path.join(entrada, "folhas.json")
-    if os.path.exists(extra):
-        with open(extra, encoding="utf-8") as f:
-            folhas.update(json.load(f))
+    folhas.update(folhas_da_pasta(entrada))
     for nome in sorted(os.listdir(entrada)):
         if not nome.endswith(".png"):
             continue
