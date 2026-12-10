@@ -126,7 +126,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Narrador: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento E (pausa de
   0,35 s entre os períodos, começo mais alto, sem compressor). Escolhas do usuário.
 - Vozes dos Shorts S01 e S04 gravadas com o ok do usuário ("Pode", 06/12/2026, 2.855
-  créditos). S02 e S03: gravadas em 10/12/2026 (2.286 créditos). Para os próximos, pedir o ok e dizer o custo antes. Próximos longos: voz em
+  créditos). S02 e S03: gravadas em 10/12/2026 (2.286 créditos). S05 e S06: gravadas em 10/12/2026 ("Pode", uns 2.461 créditos). Para os próximos, pedir o ok e dizer o custo antes. Próximos longos: voz em
   aberto (o usuário também quer narrar).
 - Música uns 15 dB abaixo da voz (Shorts: 26 dB), provisória (Kevin MacLeod, CC BY 4.0).
   Efeitos do Mixkit (`producao/efeitos.json`).
