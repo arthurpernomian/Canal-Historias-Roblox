@@ -121,7 +121,7 @@ def kromo(tmp):
     M = {'moletom': mat('moletom', verde), 'punho': mat('punho', verde_esc), 'pele': mat('pele', hexa('#f0a868')),
          'calca': mat('calca', hexa('#3a3a40'), 0.8), 'tenis': mat('tenis', hexa('#f2f2f2'), 0.4),
          'sola': mat('sola', hexa('#a6f03c'), 0.4), 'cabelo': mat('cabelo', hexa('#1c1a1a'), 0.7),
-         'dente': mat('dente', hexa('#f3e6c4')), 'olho': mat('olho', hexa('#ffffff'), 0.3),
+         'olho': mat('olho', hexa('#ffffff'), 0.3),
          'pupila': mat('pupila', hexa('#111111'), 0.3), 'curativo': mat('curativo', hexa('#f3b98a')),
          'cordao': mat('cordao', hexa('#1c1a1a'))}
     raiz = junta('kromo', (0, 0, 0))
@@ -162,10 +162,6 @@ def kromo(tmp):
     capuz.modifiers.new('grosso', 'SOLIDIFY').thickness = 0.1
     capuz.data.materials.append(M['moletom'])
     prender(capuz, pesc)
-    for k in range(14):  # os dentes em volta da abertura
-        a = math.radians(-205 + k * (230 / 13))
-        caixa('dente', (0.17, 0.14, 0.2), (1.05 * math.cos(a), -0.92 + 0.25 * abs(math.cos(a)), 5.0 + 0.82 * math.sin(a) - 0.1),
-              M['dente'], pesc, 0.03, rot=(0, -a + math.radians(90), 0))
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.36, segments=16, ring_count=8, location=(-0.52, -0.72, 6.02))
     olho = bpy.context.object
     olho.data.materials.append(M['olho'])
