@@ -53,7 +53,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 **Histórias**
 - Histórias soltas (só o Kromo se repete); séries depois. Escolha do usuário.
 - Ideias preferidas: 01, 20, 21, 22, 18, 23 (`ideias/banco-de-ideias.md`).
-- **A fila:** Shorts S01 (a diretora) e S04 (preso no armário com a crush); depois **a
+- **A fila (10/12/2026, só Shorts):** S02 e S03 (prontos para imagens), **S05, a espiã em
+  Short**, e **S06, "todo mundo nasce velho"** (bases propostas). Antes era: S01 e S04; depois **a
   história 20, da espiã** (base aprovada; a narração precisa de mais falas: 39% → 45 a
   60%); a 21 fica reservada.
 - **Folhas dos Shorts** (07/12/2026): no máximo 2 desenhos por folha, sem diminuir o total

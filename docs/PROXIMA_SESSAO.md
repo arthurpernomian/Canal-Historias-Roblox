@@ -524,6 +524,8 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
    mandar a foto das impressões e da taxa de cliques (Studio, Alcance)?
 3. **Computador:** quer que eu procure a mesma potência mais barata (outras lojas ou em peças)?
    Qual o teto de preço?
+6. **Bases do S05 (a espiã) e do S06 (todo mundo nasce velho)** [proposta, 10/12]: esperam o
+   ok; depois, as narrações (`roteiro.md`) e os prompts.
 5. **2 Shorts por dia [proposta]:** horários (todo dia 12h e 18h?); biblioteca fixa de cenários
    e figurantes para cada Short pedir só uns 12 imagens novas; ok para a voz do S02 e do S03;
    pacotes de 3 a 5 ideias novas por vez, pela skill `cerebro-do-canal`.

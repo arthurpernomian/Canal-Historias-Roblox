@@ -54,10 +54,11 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
 | 17 | Descobri que tinha 3 NAMORADAS (sua ideia) | aprovada |
 | 18 | A GAMER famosa é a menina nova | aprovada, preferida ⭐ |
 | 19 | Minha PROFESSORA é uma SUPER-HEROÍNA | não escolhida |
-| 20 | A menina de trás é uma ESPIÃ | aprovada, preferida ⭐, base da história aprovada e respondida em 04/12/2026 (`roteiros/20-menina-espia/historia.md`); é a próxima história longa, depois dos Shorts S01 e S04 (05/12/2026); falta a narração |
+| 20 | A menina de trás é uma ESPIÃ | aprovada, preferida ⭐, base da história aprovada e respondida em 04/12/2026 (`roteiros/20-menina-espia/historia.md`); é a próxima história longa, depois dos Shorts S01 e S04 (05/12/2026); falta a narração. **10/12/2026: vira o Short S05** ("Vamos fazer o vídeo da espiã em formato de shorts"); base proposta em `roteiros/s05-espia-atras-de-mim/historia.md` |
 | 21 | GUARDA-COSTAS da filha do PREFEITO | aprovada, preferida ⭐, base da história proposta em 03/12/2026 (`roteiros/21-guarda-costas/historia.md`), **reservada** pelo usuário em 04/12/2026: ele quer outra história antes |
 | 22 | Preso no PARQUE com o meu RIVAL | aprovada, preferida ⭐ |
 | 23 | O ZELADOR é um NINJA | aprovada, preferida ⭐ |
+| 32 | Nessa CIDADE todo mundo NASCE VELHO, só eu que não (sua ideia, 10/12/2026) | virou o Short S06; base proposta em `roteiros/s06-todo-mundo-nasce-velho/historia.md` |
 | 24 | O ARMÁRIO sem número | não escolhida |
 | 25 | O BONÉ que mostra pensamentos | não escolhida |
 | 26 | A FASE SECRETA do videogame do AVÔ | não escolhida |
