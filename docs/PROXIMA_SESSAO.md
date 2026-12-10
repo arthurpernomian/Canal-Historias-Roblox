@@ -540,6 +540,11 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
   (fora do git; torch na CPU, uns 4 min por imagem; o lote pula as que já existem);
   `ferramentas/pedidos_zip.py` agora lê o "Anexe" de várias linhas e pedidos que vêm depois.
   A pele do Kromo nos prompts: "morena clara de sempre" (igual à `producao/avatar.md`).
+- 10/12/2026 (mesma sessão, noite): as 30 imagens do S05 e do S06 chegaram e foram conferidas,
+  todas certas (`roteiros/s05-*/imagens/` e `roteiros/s06-*/imagens/`). A `cena-bercario.png`
+  veio 992x1586 (um pouco mais larga que 9:16): a montagem corta as laterais. A ampliação
+  (uns 1,5 min por imagem) roda em lote para S02, S03, S05 e S06; se o contêiner reiniciar,
+  rode de novo: ela pula as prontas.
 
 - 10/12/2026 (sessão "Canal Kromo 08", começo): respostas das 11 perguntas; identidades visuais
   separadas (Blocos Vivos e Blocos em Cena, com a tabela por ponto em `cerebro/identidades.md`);
