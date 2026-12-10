@@ -13,12 +13,16 @@ O que faz, em cada imagem com fundo transparente:
 - pinta os pixels transparentes com a cor da borda mais próxima, para não
   aparecer contorno colorido quando a imagem é aumentada ou diminuída;
 - corta as folhas 2x2 (as de expressões e a folha da aluna do vídeo 01) em 4 arquivos,
-  com os nomes da lista FOLHAS.
+  com os nomes da lista FOLHAS;
+- corta as folhas de 2 desenhos lado a lado (as dos Shorts, desde 10/12/2026) em 2 arquivos.
+  Os nomes vêm do `folhas.json` da pasta de entrada, se houver ({"arquivo.png": ["esquerda",
+  "direita"]}); ele vale só para aquela pasta e tem prioridade sobre a lista FOLHAS.
 
 As imagens sem transparência (a folha de 4 vistas, os cenários) são copiadas sem mudança.
 Salve a saída fora do repositório (no scratchpad): ela sai de novo a qualquer
 momento com este script.
 """
+import json
 import os
 import shutil
 import sys
@@ -163,6 +167,25 @@ def juntar_por_quarto(partes, forma):
     return list(quartos.values())
 
 
+def juntar_por_metade(partes, forma):
+    """Numa folha de 2 desenhos lado a lado, junta as partes soltas ao desenho da sua metade."""
+    metades = {}
+    for p in partes:
+        lado = ndi.center_of_mass(p)[1] > forma[1] / 2
+        metades[lado] = p if lado not in metades else (metades[lado] | p)
+    return list(metades.values())
+
+
+def recortar(rgba, parte, caminho):
+    """Salva um desenho da folha, limpo e cortado com margem."""
+    manter = ndi.binary_dilation(parte, iterations=BORDA)
+    limpa = limpar(rgba, manter)
+    ys, xs = np.nonzero(manter)
+    y0, y1 = max(ys.min() - MARGEM, 0), min(ys.max() + MARGEM + 1, rgba.shape[0])
+    x0, x1 = max(xs.min() - MARGEM, 0), min(xs.max() + MARGEM + 1, rgba.shape[1])
+    salvar(limpa[y0:y1, x0:x1], caminho)
+
+
 def limpar(rgba, manter):
     """Apaga tudo fora de `manter` e acerta o alfa e a cor da borda."""
     saida = rgba.copy()
@@ -186,6 +209,11 @@ def main(entradas, saida):
 
 
 def processar_pasta(entrada, saida):
+    folhas = dict(FOLHAS)
+    extra = os.path.join(entrada, "folhas.json")
+    if os.path.exists(extra):
+        with open(extra, encoding="utf-8") as f:
+            folhas.update(json.load(f))
     for nome in sorted(os.listdir(entrada)):
         if not nome.endswith(".png"):
             continue
@@ -199,7 +227,14 @@ def processar_pasta(entrada, saida):
         partes = partes_do_personagem(rgba[..., 3])
         if not partes:
             sys.exit(f"{nome}: não achei o personagem")
-        if nome in FOLHAS:
+        if nome in folhas and len(folhas[nome]) == 2:
+            partes = juntar_por_metade(partes, rgba.shape[:2])
+            if len(partes) != 2:
+                sys.exit(f"{nome}: esperava 2 desenhos, achei {len(partes)}")
+            ordem = sorted(range(2), key=lambda i: ndi.center_of_mass(partes[i])[1])
+            for peca, i in zip(folhas[nome], ordem):
+                recortar(rgba, partes[i], os.path.join(saida, f"{peca}.png"))
+        elif nome in folhas:
             if len(partes) != 4:
                 partes = juntar_por_quarto(partes, rgba.shape[:2])
             if len(partes) != 4:
@@ -207,13 +242,8 @@ def processar_pasta(entrada, saida):
             centros = [ndi.center_of_mass(p) for p in partes]
             meio = rgba.shape[0] / 2
             ordem = sorted(range(4), key=lambda i: (centros[i][0] > meio, centros[i][1]))
-            for peca, i in zip(FOLHAS[nome], ordem):
-                manter = ndi.binary_dilation(partes[i], iterations=BORDA)
-                limpa = limpar(rgba, manter)
-                ys, xs = np.nonzero(manter)
-                y0, y1 = max(ys.min() - MARGEM, 0), min(ys.max() + MARGEM + 1, rgba.shape[0])
-                x0, x1 = max(xs.min() - MARGEM, 0), min(xs.max() + MARGEM + 1, rgba.shape[1])
-                salvar(limpa[y0:y1, x0:x1], os.path.join(saida, f"{peca}.png"))
+            for peca, i in zip(folhas[nome], ordem):
+                recortar(rgba, partes[i], os.path.join(saida, f"{peca}.png"))
         else:
             manter = ndi.binary_dilation(np.any(partes, axis=0), iterations=BORDA)
             salvar(limpar(rgba, manter), os.path.join(saida, nome))
