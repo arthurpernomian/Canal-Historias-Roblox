@@ -1,7 +1,7 @@
 {
  "canal": "Kromoverso",
  "data": "2026-12-10",
- "dias": 28,
+ "dias": 7,
  "videos": [
   {
    "id": "zO8-M6XoAhE",
@@ -9,7 +9,7 @@
    "publicado": "2026-12-08T21:00:28Z",
    "privacidade": "public",
    "duracao": "PT2M56S",
-   "visualizacoes": 1387,
+   "visualizacoes": 1414,
    "curtidas": 40,
    "comentarios": 1,
    "caracteres": 72,
@@ -17,11 +17,11 @@
    "palavras_em_maiusculas": 3,
    "tem_emoji": true,
    "tem_pergunta": false,
-   "retencao_media_pct": null,
-   "duracao_media_vista_s": null,
-   "minutos_assistidos": null,
-   "inscritos_ganhos": null,
-   "compartilhamentos": null
+   "retencao_media_pct": 32.88,
+   "duracao_media_vista_s": 57,
+   "minutos_assistidos": 958,
+   "inscritos_ganhos": 12,
+   "compartilhamentos": 0
   },
   {
    "id": "0i1ru2xVGW4",
@@ -29,7 +29,7 @@
    "publicado": "2026-12-08T20:00:26Z",
    "privacidade": "public",
    "duracao": "PT26M53S",
-   "visualizacoes": 1,
+   "visualizacoes": 2,
    "curtidas": 0,
    "comentarios": 0,
    "caracteres": 77,
@@ -49,7 +49,7 @@
    "publicado": "2026-12-07T21:00:18Z",
    "privacidade": "public",
    "duracao": "PT2M45S",
-   "visualizacoes": 8165,
+   "visualizacoes": 8232,
    "curtidas": 91,
    "comentarios": 2,
    "caracteres": 70,
@@ -57,18 +57,18 @@
    "palavras_em_maiusculas": 3,
    "tem_emoji": true,
    "tem_pergunta": false,
-   "retencao_media_pct": 60.56,
-   "duracao_media_vista_s": 99,
-   "minutos_assistidos": 3005,
-   "inscritos_ganhos": 15,
-   "compartilhamentos": 0
+   "retencao_media_pct": 70.11,
+   "duracao_media_vista_s": 115,
+   "minutos_assistidos": 8605,
+   "inscritos_ganhos": 19,
+   "compartilhamentos": 2
   }
  ],
  "por_roblox_no_titulo": {
   "True": {
    "videos": 3,
-   "visualizacoes_media": 3184.3,
-   "retencao_media_pct": 60.6
+   "visualizacoes_media": 3216.0,
+   "retencao_media_pct": 51.5
   }
  }
 }
