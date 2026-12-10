@@ -19,7 +19,7 @@ ffmpeg -framerate 30 -i PASTA_SAIDA/q%04d.png -vf scale=1080:1920:flags=lanczos 
 
 ## Medido (máquina da nuvem: sem placa de vídeo, 4 núcleos, 15 GB)
 
-- 540x960, 16 amostras: uns 19 s por quadro (10 s de vídeo = uns 95 min).
+- 540x960, 16 amostras: 17,8 s por quadro (os 10 s do teste levaram 89 min).
 - 720x1280, 24 amostras: uns 47 s por quadro (10 s de vídeo = quase 4 h).
 - Um vídeo longo inteiro em 3D não cabe nesta máquina; cabe em cenas curtas, em Shorts,
   ou com um render mais leve (Eevee precisa de placa de vídeo).
