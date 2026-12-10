@@ -526,12 +526,20 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
    Qual o teto de preço?
 5. **Respondido em 10/12 [usuário]:** bases do S05 e do S06 aprovadas ("sim"); biblioteca
    fixa ("sim", `cerebro/shorts/biblioteca-fixa.md`); Shorts todo dia às 12h e 18h ("pode"); voz
-   do S02 e do S03 liberada ("pode", uns 2.900 créditos). Falta: as narrações do S05 e do S06 e
-   pacotes de ideias novas (pela skill `cerebro-do-canal`).
+   do S02 e do S03 liberada ("pode", uns 2.900 créditos). Depois: narrações do S05 e do S06
+   aprovadas ("Sim"). Falta: pacotes de ideias novas (pela skill `cerebro-do-canal`).
 4. **Sketchfab:** quando criar a conta, avisar para eu pedir a chave pelo formulário seguro do
    ambiente (só quando o 3D voltar).
 
 ## 7. O que mudou no fim da sessão
+
+- 10/12/2026 (sessão "Canal Kromo 08", meio): narrações do S05 e do S06 aprovadas; pedidos de
+  imagem do S05 e do S06 escritos (15 imagens novas cada, `imagens.md`) e zips mandados ao
+  usuário; vozes do S02 e do S03 gravadas (2.286 créditos); 45 imagens do S02/S03 conferidas
+  (10 voltaram para refazer, zip mandado); ampliação das aprovadas para `imagens-ampliadas/`
+  (fora do git; torch na CPU, uns 4 min por imagem; o lote pula as que já existem);
+  `ferramentas/pedidos_zip.py` agora lê o "Anexe" de várias linhas e pedidos que vêm depois.
+  A pele do Kromo nos prompts: "morena clara de sempre" (igual à `producao/avatar.md`).
 
 - 10/12/2026 (sessão "Canal Kromo 08", começo): respostas das 11 perguntas; identidades visuais
   separadas (Blocos Vivos e Blocos em Cena, com a tabela por ponto em `cerebro/identidades.md`);
