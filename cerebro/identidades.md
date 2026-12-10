@@ -26,6 +26,24 @@ com o visual **Blocos Vivos** e a capa **Choque do Kromo**.
 |---|---|---|---|
 | **Blocos Vivos** | padrão | Render 3D de jogo de blocos, no visual do Roblox: plástico liso com facetas low-poly, cores vivas e saturadas, luz suave. Pele de gente de verdade (verde só nos zumbis). Nenhum texto na imagem. Cenário vazio com o personagem recortado por cima. | `cerebro/prompt.md`, `cerebro/biblioteca/`, `producao/avatar/oficial/` |
 | **Blocos Vivos em pé** | padrão dos Shorts | O Blocos Vivos em 9:16 (1080 x 1920), com o mapa da tela do Short e imagens próprias de cada Short. | `cerebro/shorts/identidade.md` (parte visual) |
+| **Blocos em Cena** (nome [minha escolha], 10/12/2026) | **parada** desde 10/12/2026 ("deixe o 3D parado por enquanto"); não substitui a Blocos Vivos | Modelos 3D de verdade, animados (o Kromo e os cenários como objetos 3D, a câmera andando dentro da cena), no estilo do Custki e do Ryex. O 1º teste (10 s, Blender por código) foi feito; se voltar, vai pelo **Roblox Studio**, no computador do usuário [usuário]. | `producao/testes/2026-12-10-identidade-3d/`, `docs/integracoes-3d.md`, `docs/computador-para-3d.md` |
+
+### Cada ponto, em qual identidade visual (10/12/2026)
+
+Pedido do usuário: "crie identidades visuais separadas. A identidade dos primeiros shorts
+do vídeo do Kromo é um. Essa do modelo 3D é outra. Analise cada ponto e separe de acordo
+com cada identidade visual."
+
+| Ponto | Blocos Vivos / Blocos Vivos em pé (imagens do ChatGPT) | Blocos em Cena (3D) |
+|---|---|---|
+| Câmera de lado (pan) | Andando sobre uma imagem parada. Alvo **1 a 8%** da largura por s (`alvos-short.json`); receita `deriva_pan` 0,0055 (`montagem-short.json`). Medido no S01 e no S04: 3 a 7%, aprovado ("está boa") | A câmera anda dentro da cena 3D, como no Custki: alvo **1 a 2,5%** por s (Custki 1,6%). Fica para a receita própria do 3D, quando voltar |
+| Velocidade da voz (`ppm` 180, `fator_maximo` 1,4) | Vale (é da voz, não da imagem; está na receita dos Shorts) | Vale igual: a voz é a mesma (conteúdo Kromo Curto) |
+| No máximo 2 desenhos por folha; ampliar com `ampliar.py` | Vale (só nos Shorts) | Não se aplica: não há folhas nem imagens para ampliar |
+| Título dos Shorts (teste das 2 regras) | Vale | Vale (é da postagem, não do visual) |
+| Soco de 2,5% em todo corte, cortes por minuto, cor e volume | Valem os alvos de hoje | Valem os mesmos números, medidos no Custki, que já é 3D |
+| Onde é feito | Imagens no ChatGPT do usuário; montagem pelos scripts | Roblox Studio no computador do usuário (o Blender ficou só no teste) |
+| Personagens se mexendo | Meta de 30% (recortes que balançam) | Animação de verdade (o Custki: uns 50%) |
+
 
 ## Thumbnail
 

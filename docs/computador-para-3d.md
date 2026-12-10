@@ -4,6 +4,12 @@ O usuário pediu estimativas de computador para editar vídeo e renderizar o 3D 
 **Nada foi comprado e nada foi decidido.** Preços: só os marcados "pesquisado" vieram de
 busca na internet em 10/12/2026; os outros são estimativa da sessão. Conferir na loja.
 
+> **Atualização de 10/12/2026 (sessão seguinte) [usuário]:** o usuário **quer comprar**
+> ("quero sim"), mas achou a Pichau cara: "Está muito caro na Pichau. 8800 já é o valor do
+> pix". Ou seja, o Juno IX custa **R$ 8.806,82 no PIX** (o R$ 6.991,92 da busca não vale).
+> Próximo passo [proposta]: procurar a mesma potência (RTX 5060 Ti 16 GB ou RTX 5060, 32 GB
+> DDR4) mais barata, montada ou em peças, em outras lojas.
+
 ## O que foi dito, em resumo
 
 - No 3D (Blender) quem manda é a placa de vídeo, e tem de ser **NVIDIA**. A memória da placa

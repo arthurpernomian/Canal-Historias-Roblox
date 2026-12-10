@@ -1,11 +1,11 @@
 {
-  "sobre": "A receita dos Shorts, aprovada pelo usuário em 04/12/2026 junto com os alvos (cerebro/modelo/alvos-short.json). Vem da receita do canal (montagem-base.json) e muda o que os Shorts do Custki mostraram (analises/03-custki-shorts/LEIAME.md): em pé, 1080 x 1920; legenda de uma palavra no meio da tela (pé das letras a 69% da altura); câmera com soco de 2,5% em todo corte, aproximando 1,2% e andando 1,6% da largura por segundo (os gráficos de movimento dos 63 Shorts: o soco fecha nos primeiros 0,2 s, depois o zoom sobe devagar e o pan anda em linha quase reta); narração sem as pausas entre os períodos, para chegar a uns 215 palavras por minuto; música uns 26 dB abaixo da voz. Cada Short tem as próprias imagens em pé (regra do usuário). Desde 05/12/2026, \"imagens_em_pe\": as imagens de cena vêm em pé do ChatGPT e entram inteiras (só as bordas da esquerda e da direita são cortadas para ir de 2:3 a 9:16), sem o recorte de uma imagem deitada que o usuário reprovou no trailer (\"a imagem ficou distorcida\"). Mudança autorizada pelo usuário em 05/12/2026.",
+  "sobre": "A receita dos Shorts, aprovada pelo usuário em 04/12/2026 junto com os alvos (cerebro/modelo/alvos-short.json). Vem da receita do canal (montagem-base.json) e muda o que os Shorts do Custki mostraram (analises/03-custki-shorts/LEIAME.md): em pé, 1080 x 1920; legenda de uma palavra no meio da tela (pé das letras a 69% da altura); câmera com soco de 2,5% em todo corte, aproximando 1,2% e andando 1,6% da largura por segundo (os gráficos de movimento dos 63 Shorts: o soco fecha nos primeiros 0,2 s, depois o zoom sobe devagar e o pan anda em linha quase reta); narração sem as pausas entre os períodos, para chegar a uns 215 palavras por minuto; música uns 26 dB abaixo da voz. Cada Short tem as próprias imagens em pé (regra do usuário). Desde 05/12/2026, \"imagens_em_pe\": as imagens de cena vêm em pé do ChatGPT e entram inteiras (só as bordas da esquerda e da direita são cortadas para ir de 2:3 a 9:16), sem o recorte de uma imagem deitada que o usuário reprovou no trailer (\"a imagem ficou distorcida\"). Mudança autorizada pelo usuário em 05/12/2026. Desde 10/12/2026 (usuário: \"crie identidades visuais separadas\"), esta é a receita da identidade Blocos Vivos em pé: deriva_pan 0,0055 (a de 0,016 deu 4,7 a 8% com as imagens em pé; a 0,0055 deu os 3 a 7% aprovados no S01 e no S04) e, na narração, ppm 180 e fator_maximo 1,4 para todos os Shorts (o S01 usou 178 e o S04, 185; cada short.json ainda pode trocar). A identidade 3D (Blocos em Cena) terá a própria receita quando voltar.",
   "base": "cerebro/modelo/montagem-base.json",
   "formato": "vertical",
   "imagens_em_pe": true,
   "camera": {
     "deriva_zoom": 0.012,
-    "deriva_pan": 0.016,
+    "deriva_pan": 0.0055,
     "soco": 0.025
   },
   "legenda": {
@@ -14,7 +14,9 @@
   },
   "narracao": {
     "pausa_reticencias": 0.15,
-    "pausa_entre_periodos": 0.0
+    "pausa_entre_periodos": 0.0,
+    "fator_maximo": 1.4,
+    "ppm": 180
   },
   "musica_geral": {
     "abaixo_da_voz_db": 26

@@ -76,6 +76,11 @@ ele escolhe o próximo horário aprovado livre no canal.
   `referencias/dados/desempenho/`. Depois de uns 6 longos públicos (ou
   antes, se a diferença for grande), o estilo que performar melhor vira o
   padrão aqui, com os números.
+- **Nos Shorts [usuário, 10/12/2026: "Pode"]:** o S01 e o S04 saíram com "| Animação
+  Roblox" (70 e 72 caracteres). Os próximos Shorts testam a outra regra, a da identidade
+  dos Shorts (`cerebro/shorts/identidade.md`): de 3 a 6 palavras em maiúsculas, 1 emoji,
+  sem "| Animação Roblox". Comparar com o `desempenho_youtube.py`; a que for melhor vira o
+  padrão dos Shorts.
 - Regra antiga, guardada: de 45 a 60 caracteres (o título é cortado depois
   de uns 70; nos Shorts, depois de uns 40).
 - 1 ou 2 palavras em MAIÚSCULAS, no máximo 1 emoji.

@@ -2,8 +2,9 @@
 
 > **Drive (06/12/2026):** os arquivos foram copiados para a conta nova do Drive (2 TB) e organizados em `Canais/<canal>/Referências/...`. Os IDs deste repositório já são os novos. As cópias não estão abertas por link (curl/gdown não baixam): baixar com a credencial do Drive (`GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_TOKEN`) e o `python3 -I ferramentas/drive.py baixar ID SAIDA` (instalado neste repositório em 06/12/2026; veio do `Canal-Teorias`). Mapa completo: `Canal-Teorias/docs/drive-mapa-2026-12-06.md`. As pastas antigas continuam lá até o usuário apagar. **Vale só o Drive do e-mail Arthur77atendimento@gmail.com** [usuário, 06/12/2026: "A mudança que a outra sessão fez é a correta"].
 
-Atualizado em 10/12/2026, pela sessão "Canal Kromo 07" (trabalhou na branch principal,
-`claude/cloud-environment-setup-sj2adr`, e mandou tudo também para `claude/gifted-franklin-xr2ka5`).
+Atualizado em 10/12/2026, pela sessão "Canal Kromo 08" (trabalhou na branch principal,
+`claude/cloud-environment-setup-sj2adr`, e mandou tudo também para `claude/amazing-heisenberg-q4qv20`).
+**Uma sessão por vez** neste repositório [usuário, 10/12/2026].
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
@@ -36,38 +37,35 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 1. **[eu] Primeira ação:** resumir ao usuário onde paramos (até 8 linhas), fazer as
    perguntas da parte 6, registrar as respostas e esperar o ok.
-2. **[usuário] Opinião sobre o teste da identidade 3D (10/12/2026).** O usuário pediu para
-   testar modelos 3D animados pela sessão, no estilo do Custki e do Ryex. O 1º teste (10 s, o
-   Kromo num corredor de escola, Blender por código, sem som) foi mandado pelo chat e ele
-   **ainda não disse o que achou**. Tudo em `producao/testes/2026-12-10-identidade-3d/`
-   (`LEIAME.md`: como rodar, o que foi medido, o que está fraco). O vídeo não está no git:
-   para ver de novo, renderizar (89 min) ou pedir ao usuário.
-   - Se ele gostar [eu]: melhorar o boneco (cabelo, mãos, capuz), acertar a câmera 2 (corta o
-     topo da cabeça), testar peças prontas (Poly Haven, Sketchfab; lista em
-     `docs/integracoes-3d.md`) e medir a versão leve (15 quadros por segundo e luz simples).
-   - Se não gostar: registrar em "descartado" e seguir com a Blocos Vivos.
-   - É teste: **não substitui a identidade Blocos Vivos** e não muda a fila dos vídeos.
-   **No ar** [medido, 10/12/2026, `desempenho_youtube.py KROMOVERSO`]: os 3 vídeos estão
-   públicos. Short S04 (https://youtu.be/5GLvRbUU0fo): 8.165 visualizações, retenção 60,56%.
-   Short S01 (https://youtu.be/zO8-M6XoAhE): 1.387 visualizações. Vídeo 01 longo
-   (https://youtu.be/0i1ru2xVGW4): 1 visualização. Dados em
+2. **[eu] Vídeo 01 com poucas visualizações:** o usuário olhou o Studio e não há restrição
+   nem erro [usuário, 10/12]. Ele perguntou se o envio pela API faz o YouTube achar que é
+   "conteúdo em massa de IA" (resposta em `DECISOES.md`, 10/12: não marca; é mais provável
+   canal novo e longo sem público). [proposta] Puxar pela API de estatísticas as origens do
+   tráfego e pedir ao usuário as impressões e a taxa de cliques (Studio, Alcance).
+   **No ar** [medido, 10/12/2026, `desempenho_youtube.py KROMOVERSO`]: S04
+   (https://youtu.be/5GLvRbUU0fo) 8.165 visualizações, retenção 60,56%; S01
+   (https://youtu.be/zO8-M6XoAhE) 1.387; vídeo 01 (https://youtu.be/0i1ru2xVGW4) 1. Dados em
    `referencias/dados/desempenho/2026-12-10-kromoverso.json`.
-3. **[usuário] No YouTube Studio** (não sei se já foi feito; parte 6): no vídeo 01: "Testar e comparar" com
-   `thumb-3-noite-zumbi-branco.jpg`, `emocao-dirigida/thumb-ed-1a-sem-texto.jpg` e
-   `thumb-ed-1b-sem-texto.jpg`; fixar "E você, teria contado para a Duda que era o
-   Fornecedor? 👀"; tela final. Nos Shorts: fixar "E você, aguentaria 24 horas trancado com a
-   sua crush? 🔒" (S04) e "E você, usaria a poção do amor em quem? 💘" (S01); pôr o "vídeo
-   relacionado" levando ao vídeo 01.
-4. **[eu] Depois que forem ao ar:** anotar o teste A/B (o usuário manda foto) em
-   `roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md` e `cerebro/identidades.md`; ver o
-   desempenho (`desempenho_youtube.py KROMOVERSO`; a tarefa semanal roda às segundas).
+3. **[usuário] YouTube Studio:** feito nos 3 vídeos [usuário, 10/12]. Falta só a **foto do
+   resultado do teste A/B** das thumbnails quando sair.
+4. **[eu] Com a foto:** anotar o teste A/B em `roteiros/01-zero-vira-zumbi/thumbnail/teste-ab.md`
+   e `cerebro/identidades.md`; ver o desempenho (a tarefa semanal roda às segundas).
 5. **[eu] História 20:** reescrever `roteiros/20-menina-espia/roteiro.md` com mais falas (39%
    → 45 a 60%) e mandar para aprovar. Imagens novas seguem a regra do cabelo.
 6. **[eu] Shorts S02 e S03** (bases e narrações aprovadas; sem imagens e sem voz): os prompts
-   precisam seguir a regra nova (no máximo 2 desenhos por folha) e o `FOLHAS` do
-   `avatar_pecas.py` precisa aceitar folha de 2 (ainda não aceita). Voz: pedir o ok e dizer o custo.
+   precisam seguir a regra nova (no máximo 2 desenhos por folha; "2 está bom") e o `FOLHAS` do
+   `avatar_pecas.py` precisa aceitar folha de 2 (ainda não aceita). Voz: pedir o ok e dizer o
+   custo. Título: testar 3 a 6 palavras em maiúsculas, sem "| Animação Roblox" (10/12). A
+   receita já traz `ppm` 180, `fator_maximo` 1,4 e `deriva_pan` 0,0055.
 7. **[usuário] Personagens:** Viollet e Neon: gerar as folhas quando quiser.
 8. **[usuário]** O resto do `DECISOES.md`, parte 9.
+9. **[parado] Identidade 3D (Blocos em Cena):** "Para por enquanto" [usuário, 10/12]. Se
+   voltar: pelo Roblox Studio, no computador do usuário; sem máquina com placa na nuvem; o
+   usuário vai criar a conta do Sketchfab (a chave vai no ambiente). O teste no Blender fica em
+   `producao/testes/2026-12-10-identidade-3d/`.
+10. **[eu, se o usuário pedir] Computador:** ele quer comprar, mas o Pichau Juno IX custa
+   R$ 8.806,82 no PIX ("muito caro"). Procurar a mesma potência mais barata
+   (`docs/computador-para-3d.md`).
 
 ### Como montar um Short de novo (a máquina nova não tem os vídeos nem as imagens ampliadas)
 
@@ -94,8 +92,8 @@ python3 -I ferramentas/conferir_padrao.py producao/shorts/<nome>/blocos/01-intei
   letras no cenário (camada `titulo`, atrás dos personagens), como o placar no muro do S04.
 - S01: o brilho passou do limite com a Bia nova (0,76); o vídeo final levou `eq=gamma=0.95`
   pelo ffmpeg depois da montagem (0,75) [minha escolha].
-- A câmera de lado (pan) dos Shorts mede 3 a 7% (alvo 1 a 2,5) e o usuário aceitou ("está
-  boa"); a conferência ainda diz "NÃO PASSOU" só por esse item.
+- A câmera de lado (pan) dos Shorts mede 3 a 7%; desde 10/12 o alvo da Blocos Vivos em pé é
+  1 a 8% (`alvos-short.json`), então a conferência passa nesse item.
 
 **Toda história nova** passa por `cerebro/retencao.md` (longos) ou
 `cerebro/shorts/identidade.md` (Shorts); o caminho inteiro está em `docs/manual-de-producao.md`.
@@ -122,8 +120,8 @@ python3 -I ferramentas/conferir_padrao.py producao/shorts/<nome>/blocos/01-intei
 
 ### Pela metade
 
-- **Identidade 3D (teste):** `producao/testes/2026-12-10-identidade-3d/cena_kromo_corredor.py` roda e gerou o 1º vídeo (300 quadros, 540x960, 16 amostras, 89 min [medido]). Parado esperando a opinião do usuário (parte 1, passo 2). Fraco [observado]: cabelo em pontas duras, mãos sem dedos, capuz de poucas faces, câmera 2 corta o topo da cabeça, chão e paredes lisos demais perto do Ryex.
-- **Shorts S01 e S04:** no ar; falta o que o usuário faz no Studio (parte 1, passo 3).
+- **Identidade 3D (Blocos em Cena), parada pelo usuário em 10/12:** `producao/testes/2026-12-10-identidade-3d/cena_kromo_corredor.py` roda e gerou o 1º vídeo (300 quadros, 540x960, 16 amostras, 89 min [medido]). Fraco [observado]: cabelo em pontas duras, mãos sem dedos, capuz de poucas faces, câmera 2 corta o topo da cabeça, chão e paredes lisos demais perto do Ryex.
+- **Shorts S01 e S04:** no ar; o Studio já foi feito [usuário, 10/12].
 - **Thumbnails:** os 3 prompts da rodada 2 do Choque do Kromo
   (`roteiros/01-zero-vira-zumbi/thumbnail/prompts-v2.md`) não foram gerados; o usuário
   gerou as da Emoção Dirigida no lugar.
@@ -514,33 +512,23 @@ Tudo o que foi definido está nestes arquivos, na íntegra:
 
 ## 6. A confirmar
 
-1. **O alvo do pan dos Shorts** (`cerebro/modelo/alvos-short.json`, 1 a 2,5% por s): os Shorts
-   aprovados medem de 3 a 7% e o usuário gostou. Mudar o alvo (por exemplo, 1 a 8%) para a
-   conferência parar de reprovar? E a receita (`montagem-short.json`): pôr `ppm` 180 e
-   `fator_maximo` 1,4 para todos os Shorts? (Mudar alvo ou receita precisa do ok.)
-2. **Folhas dos Shorts:** ficou "no máximo 2 desenhos por folha" [minha escolha do número].
-   O usuário prefere 1 por imagem sempre?
-3. **Os títulos dos Shorts** saíram com "| Animação Roblox" (70 e 72 caracteres), pelo teste
-   dos títulos; a regra da identidade dos Shorts (3 a 6 palavras em maiúsculas) ficou de fora.
-   Testar a outra regra nos próximos Shorts?
-4. **Duas sessões ao mesmo tempo** na branch principal deram conflito em 07/12 (resolvido
-   com o ok do usuário). Abrir uma sessão só por vez neste repositório.
-5. **O teste da identidade 3D** (vídeo de 10 s mandado em 10/12): gostou do estilo? Sigo
-   melhorando o boneco e o cenário, ou paro?
-6. **O que o usuário já fez no YouTube Studio** nos 3 vídeos (teste A/B, comentários fixados,
-   tela final, vídeo relacionado)? Não consegui verificar daqui.
-7. **O vídeo 01 longo tem 1 visualização** em 10/12, dois dias depois de publicado [medido].
-   Não sei o motivo (não verifiquei se há restrição, aviso ou erro no Studio). O usuário
-   pode olhar no Studio?
-8. **Computador:** o usuário pediu estimativas (resumo em `docs/computador-para-3d.md`); não
-   disse se vai comprar nem qual. O preço do Pichau Juno IX apareceu como R$ 6.991,92 no PIX
-   na busca e R$ 8.806,82 na foto dele: qual vale?
-9. **Sketchfab:** para eu baixar modelos de lá, o usuário precisa criar uma conta gratuita e pôr a chave no ambiente. Quer fazer isso? **Máquina com placa de vídeo na nuvem:** renderia em minutos, mas é mudança no ambiente e pode ter custo; só com o ok.
-10. **A ordem:** o 3D vem antes ou depois da história 20? O usuário não disse.
-11. **Roblox Studio** só roda no computador do usuário; ele não tem avatar do Kromo no Roblox.
-   Se a identidade 3D seguir, fazer no Blender (como o teste) ou no Studio?
+As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (respostas em
+`DECISOES.md`, "Respostas do 'A confirmar' (10/12/2026)"). Ficam:
+
+1. **Nome da identidade 3D:** "Blocos em Cena" foi escolha minha. O usuário prefere outro?
+2. **Vídeo 01:** posso puxar pela API de estatísticas as origens do tráfego? E o usuário pode
+   mandar a foto das impressões e da taxa de cliques (Studio, Alcance)?
+3. **Computador:** quer que eu procure a mesma potência mais barata (outras lojas ou em peças)?
+   Qual o teto de preço?
+4. **Sketchfab:** quando criar a conta, avisar para eu pedir a chave pelo formulário seguro do
+   ambiente (só quando o 3D voltar).
 
 ## 7. O que mudou no fim da sessão
+
+- 10/12/2026 (sessão "Canal Kromo 08", começo): respostas das 11 perguntas; identidades visuais
+  separadas (Blocos Vivos e Blocos em Cena, com a tabela por ponto em `cerebro/identidades.md`);
+  alvo do pan dos Shorts 1 a 8% e receita com `deriva_pan` 0,0055, `ppm` 180 e `fator_maximo`
+  1,4 (159 testes passaram); 3D parado; título dos Shorts em teste. Partes 1, 2 e 6 reescritas.
 
 - 10/12/2026 (sessão "Canal Kromo 07"): pedido de teste da identidade 3D; Ryex como
   referência (pasta `ryex` no Drive); 1º teste de 10 s no Blender mandado ao usuário (sem

@@ -1101,6 +1101,41 @@ perguntar ao usuário].
   nuvem foi trocada; o arquivo fica fora do git). Para postar, montar de novo
   (umas 2 a 3 h) ou o usuário manda o arquivo.
 
+### Respostas do "A confirmar" (10/12/2026, sessão "Canal Kromo 08")
+
+1. [usuário] **Identidades visuais separadas:** "crie identidade visuais separadas. A
+   identidade dos primeiros shorts do vídeo do Kromo é um. Essa do modelo 3D é outra.
+   Analise cada ponto e separe de acordo com cada identidade visual." Feito: a 3D ganhou o
+   nome **Blocos em Cena** [minha escolha do nome] e a tabela "Cada ponto, em qual
+   identidade visual" em `cerebro/identidades.md`. Na Blocos Vivos em pé: alvo do pan de
+   **1 a 8%** (`alvos-short.json`) e receita com `deriva_pan` 0,0055, `ppm` 180 e
+   `fator_maximo` 1,4 (`montagem-short.json`) [minha leitura da resposta: o pan aprovado é
+   o das imagens paradas; o 1 a 2,5% do Custki fica para o 3D, onde a câmera anda dentro
+   da cena]. Os 159 testes passaram depois da mudança [medido].
+2. [usuário] **No máximo 2 desenhos por folha** nos Shorts: "2 está bom".
+3. [usuário] **Títulos dos Shorts:** "Pode": os próximos testam 3 a 6 palavras em
+   maiúsculas, sem "| Animação Roblox" (`cerebro/postagem.md`, parte 3).
+4. [usuário] **Uma sessão por vez** neste repositório: "Pode".
+5. [usuário] **Teste 3D:** "Para por enquanto"; "deixe o 3D parado por enquanto". A fila
+   volta a ser a da Blocos Vivos (história 20, Shorts S02 e S03).
+6. [usuário] **YouTube Studio:** "sim": o teste A/B, os comentários fixados, a tela final e
+   o vídeo relacionado já foram feitos nos 3 vídeos.
+7. [usuário] **Vídeo 01 com 1 visualização:** "Não tem nenhuma restrição ou erro. Será que
+   por você ter subido o vídeo o algoritmo acha que é conteúdo em massa de IA?" Resposta
+   [proposta]: enviar pela API não marca o vídeo (o YouTube trata igual ao envio pelo
+   Studio); a regra de "conteúdo inautêntico" (repetitivo, feito em massa) vale para a
+   monetização, e o canal ainda não é monetizado. O mais provável: canal novo, longo sem
+   público próprio, e quem viu os Shorts não foi para o longo. Para saber, olhar as
+   impressões e a taxa de cliques (Studio, Alcance) e as origens do tráfego (dá para eu
+   puxar pela API de estatísticas).
+8. [usuário] **Computador:** "quero sim. Está muito caro na Pichau. 8800 já é o valor do
+   pix": o Juno IX é R$ 8.806,82 no PIX (`docs/computador-para-3d.md`).
+9. [usuário] **Sketchfab:** "Sim, vou criar uma conta" (a chave vai no ambiente, nunca no
+   chat). **Máquina com placa de vídeo na nuvem: não** ("Não quero").
+10. [usuário] **O 3D fica parado** por enquanto (vem depois da história 20).
+11. [usuário] **Se o 3D voltar, vai pelo Roblox Studio** ("vamos pelo Roblox studio"), no
+    computador do usuário.
+
 ## 9. O que falta decidir
 
 | O quê | Quem decide | Detalhes em |
@@ -1112,7 +1147,7 @@ perguntar ao usuário].
 | O tamanho do gancho do vídeo 01: com a voz E, que fala mais devagar e para entre os períodos, ele foi de 37 s para 50,4 s; o do Custki tem uns 30 (proposta: tirar as linhas 8 e 11 e encurtar algumas das pausas de suspense) | usuário | `producao/testes/2026-12-03-gancho/LEIAME.md` e `producao/testes/2026-12-03-voz-tratada/LEIAME.md` |
 | Os Shorts de história (2 a 3 min): as imagens do S01 e do S04 estão completas; falta o `montagem.json` de cada um; os prompts do S02 e do S03 esperam a vez | usuário gera no ChatGPT | `roteiros/s0*/imagens.md` |
 | O lote 5 do vídeo 01 (2 folhas e a mosca) | usuário gera no ChatGPT | `roteiros/01-zero-vira-zumbi/lote-5-imagens.md` |
-| Animar em 3D no Roblox Studio: em aberto, para o futuro (04/12/2026) | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
+| Animar em 3D (identidade Blocos em Cena): parada desde 10/12/2026; se voltar, pelo Roblox Studio | usuário | `roteiros/s01-*`, `s02-*`, `s03-*` |
 | Se quiser mudar algo na voz E, que o usuário escolheu: a pausa de 0,35 s entre os períodos e o começo dos períodos mais alto ficaram como estavam, porque a escolha veio sem comentário sobre eles | usuário | `producao/testes/2026-12-03-voz-tratada/LEIAME.md` e `cerebro/regras.md`, parte 4 |
 | A voz dos próximos vídeos (no vídeo 01, a voz 3 lendo o texto, gerada em 04/12/2026) | usuário | `producao/voz.md` |
 | Aprovar o cérebro: as regras fixas, os 9 temas e a linha de cada um (a noite de apoio entrou depois do teste; a regra da pele das pessoas, em 03/12/2026) | usuário | `cerebro/LEIAME.md` |
@@ -1404,3 +1439,4 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 10/12/2026: o usuário quer **testar uma identidade visual nova, com modelos 3D animados pela sessão** [usuário]: "Vamos tentar algumas integrações. Roblox studio, blender, sketchfab, poliheaven"; o estilo é o dos vídeos do Custki; ele vai mandar outra referência de estilo pelo Drive. É um teste: não substitui a identidade Blocos Vivos, e é diferente das "imagens por código" descartadas em 03/12 (aquilo era three.js no navegador). [medido nesta máquina] sem placa de vídeo, 4 núcleos, 15 GB; o Blender instala pelo `pip` (`bpy` 5.3.1); as APIs do Poly Haven e do Sketchfab respondem (200); a do avatar 3D do Roblox e o Poly Pizza deram 403 daqui. O Roblox Studio só roda no computador do usuário (Windows ou Mac). Lista de integrações gratuitas mandada [proposta]; falta a referência do Drive e o ok para o primeiro teste.
 - 10/12/2026: "referência é o canal ryex. Ele está no Drive. Mova ele para a pasta correta. Ele servirá como referência visual e de identidade junto com os vídeos do cutski" [usuário]: criada a pasta `ryex` (ID `1U9iXRGda_UQ8FF8kMApp7o5SboOIPNxW`) dentro de `Canais/Histórias Roblox/Referências` e movidos para lá os 7 vídeos que estavam soltos na raiz do Drive; nada apagado [medido]. O Ryex [observado num Short de 159 s, 1080x1920, 60 qps]: Roblox Studio em 3D de verdade, avatares de blocos (R6) com rosto 2D, materiais do Studio, céu claro, sombras e brilho fortes, legenda em maiúsculas brancas com contorno. O usuário **não tem avatar do Kromo no Roblox** ("Não tenho") [usuário]. Primeiro teste aprovado ("ok") [usuário]: 10 s no Blender, o Kromo em 3D andando num corredor de escola, com a câmera e o ritmo do Custki. Feito por código (`producao/testes/2026-12-10-identidade-3d/cena_kromo_corredor.py`): boneco de blocos com capuz de zumbi, rosto 2D que troca, 4 cortes com soco de zoom [minha escolha]. [medido] nesta máquina (sem placa de vídeo): 19 s por quadro em 540x960 com 16 amostras; 47 s por quadro em 720x1280 com 24 amostras. "Tire os dentes" [usuário, 10/12/2026, ao ver um quadro do teste]: o capuz 3D do Kromo fica sem os dentes em volta da abertura. Render final do teste [medido]: 300 quadros em 540x960 com 16 amostras levaram 89 min (17,8 s por quadro); vídeo ampliado para 1080x1920 e mandado ao usuário, que ainda vai opinar. No mesmo dia o usuário pediu estimativas de computador para 3D e edição (não é decisão do projeto; nada comprado).
 - 10/12/2026 (fim da sessão): os 3 vídeos estão públicos [medido]: S04 8.165 visualizações e retenção 60,56%; S01 1.387; vídeo 01 longo 1 visualização (motivo não verificado). Sobre o 3D, o usuário disse: "Vamos montar projetos mais complexos no futuro em 3D" e quer "projetos 3D em até 2horas" [usuário]; pela estimativa da sessão isso pede placa NVIDIA a partir da RTX 5060, e 32 GB DDR4 vale mais que 16 GB DDR5 [proposta; `docs/computador-para-3d.md`]. A lista das integrações gratuitas ficou inteira em `docs/integracoes-3d.md`. Um Short em 3D nesta máquina levaria umas 24 h de render (540x960) [medido por quadro]; ficou prometido medir a versão leve (15 quadros por segundo e luz simples) depois da opinião do usuário.
+- 10/12/2026 (sessão "Canal Kromo 08"): respostas do "A confirmar" [usuário]: identidades visuais separadas (a 3D se chama **Blocos em Cena** [minha escolha]; na Blocos Vivos em pé, alvo do pan de 1 a 8% e receita dos Shorts com `deriva_pan` 0,0055, `ppm` 180 e `fator_maximo` 1,4); 2 desenhos por folha ficam; os próximos Shorts testam o título de 3 a 6 palavras em maiúsculas; uma sessão por vez; o 3D para por enquanto e, se voltar, vai pelo Roblox Studio; o Studio já foi feito nos 3 vídeos; o vídeo 01 não tem restrição nem erro; o computador custa R$ 8.806,82 no PIX na Pichau ("muito caro"); o usuário vai criar a conta do Sketchfab; sem máquina com placa na nuvem. Detalhes na seção "Respostas do 'A confirmar' (10/12/2026)".

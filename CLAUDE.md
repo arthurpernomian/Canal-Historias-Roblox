@@ -1,6 +1,6 @@
 # Projeto: canal de histórias animadas no estilo Roblox
 
-Atualizado em 10/12/2026 (sessão "Canal Kromo 07").
+Atualizado em 10/12/2026 (sessão "Canal Kromo 08").
 
 As sessões não lembram umas das outras: tudo o que foi decidido fica salvo no repositório.
 O projeto mora no repositório **`arthurpernomian/Canal-Historias-Roblox`**. Se a sessão abrir em
@@ -17,7 +17,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   O canal **Ryex** (10/12/2026) é referência visual e de identidade junto com o Custki
   (7 vídeos na pasta `ryex` do Drive).
 - Fase atual: o vídeo 01 e os Shorts S01 e S04 estão no ar (07 e 08/12); depois vem a
-  história 20. Em paralelo, um teste de identidade em 3D.
+  história 20. O teste de identidade em 3D (Blocos em Cena) está parado.
 
 ## Regras e preferências do usuário
 
@@ -41,6 +41,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - **Nada se perde entre sessões:** decisão nova vai no mesmo dia para o `DECISOES.md` (data
   + linha no "Registro") e, se mudar algo, para cá. Arquivos que o usuário manda pelo chat
   vão para o repositório.
+- **Uma sessão por vez** neste repositório (10/12/2026): duas juntas deram conflito.
 - **Arquivos para o usuário ver:** pelo chat (SendUserFile, até 400 MB, copiado antes para
   o scratchpad); ele não abre os caminhos do repositório.
 - **Chaves e tokens:** nunca no chat nem no repositório; o usuário põe no ambiente.
@@ -59,7 +60,9 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   ("É para diminuir a quantidade por folha"); toda imagem do Short passa pelo
   `ferramentas/ampliar.py` antes de montar ("Ficou bom"). Só nos Shorts.
 - No S01, a Bia mudou: cabelo liso platinado, óculos e presilha (referência do usuário).
-- A câmera de lado (pan) dos Shorts fica como está ("está boa"); o alvo não mudou.
+- A câmera de lado (pan) dos Shorts fica como está ("está boa"); desde 10/12 o alvo da
+  Blocos Vivos em pé é 1 a 8% e a receita tem `deriva_pan` 0,0055, `ppm` 180 e
+  `fator_maximo` 1,4. O 1 a 2,5% do Custki fica para o 3D.
 - Shorts de 2 a 3 min (S01 a S04 aprovados): cenas próprias, em pé; o Kromo usa as imagens
   oficiais. Toda ideia nova passa pela skill `cerebro-do-canal`.
 - Vídeo 01: a Duda é a crush do Kromo, de leve, sem beijo; grito de menina no começo
@@ -72,7 +75,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Toda postagem segue `cerebro/postagem.md`: privado com agendamento; horários aprovados
   (longos ter e qui 17h, dom 10h; Shorts seg, qua e sex 18h; nas férias, longos às 14h).
 - **Títulos em teste:** com "| Animação Roblox" e até 90 caracteres (o programa recusa
-  acima); o melhor vira o padrão.
+  acima); o melhor vira o padrão. Nos próximos Shorts, testar 3 a 6 palavras em maiúsculas
+  (10/12/2026).
 - **Canal verificado** (06/12/2026): aceita vídeos de mais de 15 min e thumbnail
   personalizada pela API. Se um dia precisar dividir: `cerebro/partes.md`.
 - Postar: `ferramentas/postar_youtube.py PACOTE` (confere) e `--confirmar` (envia, só com
@@ -86,7 +90,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - **O padrão sai do teste A/B**, não da opinião ("as informações são mais importantes que
   minha opinião"). Rodada 1 do vídeo 01: `thumb-3` contra `ed-1a` e `ed-1b` sem texto.
 - **Identidades com nome** (`cerebro/identidades.md`): conteúdo Kromo Conta e Kromo Curto;
-  visual Blocos Vivos; thumbnail **Choque do Kromo** (padrão) e **Emoção Dirigida** (em
+  visual Blocos Vivos e **Blocos em Cena** (3D, parada; cada ponto separado por identidade
+  em 10/12/2026); thumbnail **Choque do Kromo** (padrão) e **Emoção Dirigida** (em
   teste, não substitui o padrão). Identidade nova entra no catálogo no mesmo dia.
 - A prova fica com "F" ("o 0 saía parecendo a letra o"); render de cinema e olhos maiores
   só nas thumbs. O texto entra na edição, pelo `ferramentas/thumbnail.py` (receitas JSON).
@@ -123,9 +128,11 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   Efeitos do Mixkit (`producao/efeitos.json`).
 
 **Método**
-- **Identidade 3D em teste** (10/12/2026): modelos 3D animados pela sessão no Blender
-  (`producao/testes/2026-12-10-identidade-3d/`); não substitui a Blocos Vivos. O usuário
-  não tem avatar do Kromo no Roblox.
+- **Identidade 3D (Blocos em Cena) parada** (10/12/2026: "Para por enquanto"); o teste no
+  Blender fica em `producao/testes/2026-12-10-identidade-3d/`. Se voltar, vai pelo Roblox
+  Studio, no computador do usuário (ele não tem avatar do Kromo no Roblox). Sem máquina com
+  placa de vídeo na nuvem. O usuário vai criar conta no Sketchfab. Quer comprar um
+  computador (a Pichau, R$ 8.806,82 no PIX, achou caro).
 - Método de animação da LABS (skill `recriar-animacao`) e método B → C
   (`docs/metodo-b-para-c.md`). Roblox Studio: em aberto, para o futuro.
 
@@ -189,9 +196,9 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
 - No ar [medido, 10/12/2026]: Short S04 (https://youtu.be/5GLvRbUU0fo, 8.165 visualizações,
   retenção 60,56%), Short S01 (https://youtu.be/zO8-M6XoAhE, 1.387) e o vídeo 01 longo
   (https://youtu.be/0i1ru2xVGW4, só 1 visualização: a confirmar o motivo).
-- Em teste: identidade 3D no Blender; o 1º teste de 10 s foi mandado e espera a opinião do
-  usuário (`producao/testes/2026-12-10-identidade-3d/LEIAME.md`). Estimativas de computador
-  para 3D: `docs/computador-para-3d.md` (nada decidido).
-- Próximo passo: ouvir o usuário sobre o teste 3D; depois a narração da história 20 com mais
-  falas e os Shorts S02 e S03 (folhas de 2 desenhos).
+- O vídeo 01 não tem restrição nem erro no Studio [usuário]; motivo das poucas visualizações
+  a investigar (impressões, cliques e origens do tráfego). O Studio já foi feito nos 3 vídeos.
+- O 3D está parado. Computador: `docs/computador-para-3d.md` (quer comprar, mais barato).
+- Próximo passo: a narração da história 20 com mais falas e os Shorts S02 e S03 (folhas de
+  2 desenhos, título de 3 a 6 palavras em maiúsculas).
 - Detalhes em docs/PROXIMA_SESSAO.md: leia no início da sessão e atualize antes de encerrar.
