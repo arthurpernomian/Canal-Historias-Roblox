@@ -533,6 +533,10 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 11/12/2026 (tarde): **S03 montado e agendado para 12/12 às 12h** (https://youtu.be/HOsE0SRCmMA).
+  Próximos: S05 e S06 (ampliar, folhas.json, short.json, cenas, montar). Antes de montar, rode o
+  conferidor das palavras de cada corte (texto/ação com palavra que cai no outro corte do "divide"
+  faz o `montar_teste.py` parar): fazer dele uma ferramenta é uma boa ideia.
 - 11/12/2026 (sessão "Canal Kromo 08"): **S02 montado, passou no padrão e agendado para 11/12 às 18h**
   (https://youtu.be/dX95OHvxfpo). Próximo: retomar a ampliação do S03, S05 e S06
   (`ampliar_lote.sh` no scratchpad, ou de novo pelo `ferramentas/ampliar.py`) e montar o S03 do mesmo

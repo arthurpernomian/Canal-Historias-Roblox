@@ -197,7 +197,8 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
 
 ## Onde paramos
 
-- **Short S02 agendado para 11/12 às 18h** (https://youtu.be/dX95OHvxfpo); S03, S05 e S06 a montar.
+- **Shorts agendados:** S02 em 11/12 às 18h (https://youtu.be/dX95OHvxfpo) e S03 em 12/12 às 12h
+  (https://youtu.be/HOsE0SRCmMA). Próximos: S05 e S06 (imagens e vozes prontas; falta ampliar e montar).
 - No ar [medido, 10/12/2026]: Short S04 (https://youtu.be/5GLvRbUU0fo, 8.165 visualizações,
   retenção 60,56%), Short S01 (https://youtu.be/zO8-M6XoAhE, 1.387) e o vídeo 01 longo
   (https://youtu.be/0i1ru2xVGW4, só 1 visualização: a confirmar o motivo).
