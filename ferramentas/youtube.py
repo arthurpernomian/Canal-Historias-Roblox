@@ -24,7 +24,7 @@ PEDACO = 8 * 1024 * 1024  # 8 MB por pedaço no envio do vídeo
 # Os horários aprovados (cerebro/postagem.md, parte 1): dia da semana (0 = segunda) e hora.
 HORARIOS = {
     'longo': [(1, 17), (3, 17), (6, 10)],
-    'short': [(0, 18), (2, 18), (4, 18)],
+    'short': [(d, h) for d in range(7) for h in (12, 18)],  # todo dia 12h e 18h [usuário, 10/12/2026]
 }
 HORA_LONGO_FERIAS = 14
 TITULO_MAX = 90  # o limite do canal [usuário, 05/12/2026]; o do YouTube é 100

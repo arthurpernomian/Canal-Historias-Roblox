@@ -58,14 +58,14 @@ def test_proximo_horario_longo():
 def test_proximo_horario_ferias_e_short():
     # domingo 20/12 (férias): o longo de domingo passa para as 14h
     assert yt.proximo_horario('longo', dt.datetime(2026, 12, 20, 9, tzinfo=B)) == dt.datetime(2026, 12, 20, 14, tzinfo=B)
-    assert yt.proximo_horario('short', AGORA) == dt.datetime(2026, 12, 7, 18, tzinfo=B)  # segunda 07/12
+    assert yt.proximo_horario('short', AGORA) == dt.datetime(2026, 12, 6, 18, tzinfo=B)  # Shorts todo dia 12h e 18h
 
 
 def test_proximo_horario_respeita_2_horas():
-    # terça 08/12 16h30: não tem Short na terça -> quarta 09/12 18h
-    assert yt.proximo_horario('short', dt.datetime(2026, 12, 8, 16, 30, tzinfo=B)) == dt.datetime(2026, 12, 9, 18, tzinfo=B)
-    # quarta 09/12 16h30: 18h fica a menos de 2 h -> sexta 11/12 18h
-    assert yt.proximo_horario('short', dt.datetime(2026, 12, 9, 16, 30, tzinfo=B)) == dt.datetime(2026, 12, 11, 18, tzinfo=B)
+    # terça 08/12 16h30: as 18h ficam a menos de 2 h -> quarta 09/12 12h
+    assert yt.proximo_horario('short', dt.datetime(2026, 12, 8, 16, 30, tzinfo=B)) == dt.datetime(2026, 12, 9, 12, tzinfo=B)
+    # quarta 09/12 16h30: 18h fica a menos de 2 h -> quinta 10/12 12h
+    assert yt.proximo_horario('short', dt.datetime(2026, 12, 9, 16, 30, tzinfo=B)) == dt.datetime(2026, 12, 10, 12, tzinfo=B)
 
 
 def test_srt():
