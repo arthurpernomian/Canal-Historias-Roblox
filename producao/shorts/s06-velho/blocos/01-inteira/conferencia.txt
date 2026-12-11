@@ -1,0 +1,19 @@
+Conferência do padrão do canal: producao/shorts/s06-velho/blocos/01-inteira/01-inteira.mp4
+(alvos: cerebro/modelo/alvos-short.json)
+
+duração (s)                             137.5  (regra: 120 a 180)  ok
+cortes por minuto                        42.8  (regra: 35 a 45)  ok
+plano mediano (s)                        1.27  (regra: 1.1 a 1.7)  ok
+plano mais longo (s)                     2.57  (regra: 3 ou menos)  ok
+soco no corte (%)                         2.9  (regra: 2 a 4)  ok
+planos com soco (%)                        75  (regra: 70 ou mais)  ok
+deriva do zoom (% por s)                 2.16  (regra: 0.8 a 2.6)  ok
+deriva do pan (% da largura por s)       5.55  (regra: 1 a 8)  ok
+saturação média                          0.56  (regra: 0.4 a 0.65)  ok
+brilho médio                             0.74  (regra: 0.52 a 0.75)  ok
+volume (LUFS)                             -14  (regra: -15 a -13)  ok
+música abaixo da voz (dB)                28.6  (regra: 22 a 34)  ok
+palavras por minuto da voz                213  (regra: 200 a 235)  ok
+planos com personagem se mexendo (%)       50  (meta: 30 ou mais)  ok
+
+PASSOU: todas as regras dentro da faixa.

@@ -97,10 +97,6 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "entra": {
-      "de": "pulo",
-      "duracao": 0.35
-     },
      "acoes": [
       {
        "tipo": "treme",
@@ -371,10 +367,6 @@
        "balanca": {
         "graus": 1.5,
         "periodo": 2.2
-       },
-       "entra": {
-        "de": "baixo",
-        "duracao": 0.35
        }
       }
      ]
@@ -463,11 +455,7 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "fala": true,
-     "entra": {
-      "de": "baixo",
-      "duracao": 0.35
-     }
+     "fala": true
     }
    ],
    "divide": {
@@ -488,10 +476,6 @@
         "periodo": 2.2
        },
        "fala": true,
-       "entra": {
-        "de": "pulo",
-        "duracao": 0.35
-       },
        "acoes": [
         {
          "tipo": "pulinho",
@@ -569,11 +553,7 @@
         "graus": 1.0,
         "periodo": 2.2
        },
-       "fala": true,
-       "entra": {
-        "de": "baixo",
-        "duracao": 0.35
-       }
+       "fala": true
       }
      ]
     }
@@ -737,10 +717,6 @@
         "graus": 1.0,
         "periodo": 2.2
        },
-       "entra": {
-        "de": "baixo",
-        "duracao": 0.35
-       },
        "acoes": [
         {
          "tipo": "treme",
@@ -788,10 +764,6 @@
         "graus": 1.0,
         "periodo": 2.2
        },
-       "entra": {
-        "de": "pulo",
-        "duracao": 0.35
-       },
        "acoes": [
         {
          "tipo": "treme",
@@ -817,10 +789,6 @@
      "balanca": {
       "graus": 1.0,
       "periodo": 2.2
-     },
-     "entra": {
-      "de": "pulo",
-      "duracao": 0.35
      }
     }
    ]
@@ -839,10 +807,6 @@
      "balanca": {
       "graus": 1.0,
       "periodo": 2.2
-     },
-     "entra": {
-      "de": "baixo",
-      "duracao": 0.35
      },
      "acoes": [
       {
@@ -899,10 +863,6 @@
      "balanca": {
       "graus": 1.0,
       "periodo": 2.2
-     },
-     "entra": {
-      "de": "baixo",
-      "duracao": 0.35
      }
     }
    ]
@@ -1027,10 +987,6 @@
      "balanca": {
       "graus": 1.0,
       "periodo": 2.2
-     },
-     "entra": {
-      "de": "pulo",
-      "duracao": 0.35
      }
     }
    ]
@@ -1375,10 +1331,6 @@
       "graus": 1.5,
       "periodo": 2.2
      },
-     "entra": {
-      "de": "pulo",
-      "duracao": 0.35
-     },
      "acoes": [
       {
        "tipo": "treme",
@@ -1581,10 +1533,6 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.2
-     },
-     "entra": {
-      "de": "pulo",
-      "duracao": 0.35
      }
     }
    ],
@@ -1623,7 +1571,7 @@
     }
    ],
    "divide": {
-    "em": "e pela",
+    "em": "fantasia",
     "depois": {
      "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-corredor-dia.png",
      "camadas": [
@@ -1675,10 +1623,6 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.2
-     },
-     "entra": {
-      "de": "pulo",
-      "duracao": 0.35
      },
      "acoes": [
       {
@@ -1904,11 +1848,7 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "fala": true,
-     "entra": {
-      "de": "baixo",
-      "duracao": 0.35
-     }
+     "fala": true
     }
    ],
    "hud": [
@@ -1934,10 +1874,6 @@
        "balanca": {
         "graus": 1.5,
         "periodo": 2.2
-       },
-       "entra": {
-        "de": "pulo",
-        "duracao": 0.35
        }
       }
      ],
@@ -2050,11 +1986,7 @@
       "graus": 1.0,
       "periodo": 2.2
      },
-     "fala": true,
-     "entra": {
-      "de": "baixo",
-      "duracao": 0.35
-     }
+     "fala": true
     }
    ],
    "hud": [
@@ -2282,10 +2214,6 @@
         "periodo": 2.2
        },
        "fala": true,
-       "entra": {
-        "de": "pulo",
-        "duracao": 0.35
-       },
        "acoes": [
         {
          "tipo": "treme",
@@ -2536,10 +2464,6 @@
      "balanca": {
       "graus": 1.5,
       "periodo": 2.2
-     },
-     "entra": {
-      "de": "baixo",
-      "duracao": 0.35
      }
     }
    ],
@@ -3332,10 +3256,6 @@
       "periodo": 2.2
      },
      "fala": true,
-     "entra": {
-      "de": "pulo",
-      "duracao": 0.35
-     },
      "acoes": [
       {
        "tipo": "treme",

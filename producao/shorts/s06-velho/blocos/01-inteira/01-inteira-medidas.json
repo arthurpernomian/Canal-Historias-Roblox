@@ -1,0 +1,13 @@
+{
+  "video": "01-inteira.mp4",
+  "duracao_s": 137.5,
+  "cortes": 98,
+  "cortes_por_minuto": 42.8,
+  "plano_mediano_s": 1.27,
+  "plano_mais_curto_s": 0.53,
+  "plano_mais_longo_s": 2.57,
+  "palavras_por_minuto": 213,
+  "ritmo_da_voz": 1.159,
+  "musica_abaixo_da_voz_db": 28.6,
+  "lufs": -14.0
+}
