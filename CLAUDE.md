@@ -27,11 +27,12 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - **Imagens de referência para o ChatGPT vão num .zip** (06/12/2026), pelo chat: as
   referências de cada pedido (número do pedido e ordem de anexar no nome) e os prompts num
   .txt dentro do zip.
-- **Só com a aprovação do usuário:** a base da história (`historia.md`) antes da narração;
-  a narração (`roteiro.md`) antes de gravar a voz e montar; qualquer gasto de créditos da
-  ElevenLabs (diga quanto antes); qualquer mudança no ambiente da nuvem; mudar a receita
-  ou um alvo do padrão (`cerebro/modelo/`); tema novo ou regra nova no cérebro; apagar
-  vídeo no YouTube; postar (o vídeo 01 foi liberado: "Vamos postar o vídeo 1").
+- **Sem pedir aprovação** (11/12/2026): "Não precisa mais pedir aprovação. Quero que você faça
+  tudo sozinho. Me peça apenas as imagens" [usuário]. Eu decido e faço sozinho: bases e
+  narrações, vozes (créditos da ElevenLabs: só dizer depois quanto gastei), montagem, postagem
+  nos horários aprovados, ajustes na receita e no cérebro. **Ao usuário só peço as imagens** (os
+  prompts num zip). Continua valendo: aviso o que fiz e registro tudo; apagar vídeo no YouTube e
+  mudar o ambiente da nuvem continuam pedindo o ok dele (não dá para desfazer) [minha escolha].
 - **Não copiar:** história, falas, personagens, arte, música e voz das referências.
 - **Imagens:** eu escrevo o prompt completo; o usuário gera no ChatGPT e manda. Nunca pela
   ElevenLabs; evitar o OpenArt; imagens por código foram descartadas. Toda imagem que chega

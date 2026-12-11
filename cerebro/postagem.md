@@ -150,7 +150,7 @@ versões**, para o "Testar e comparar".
 ## 8. O que eu mando ao usuário antes de cada postagem
 
 Título, descrição, as 3 thumbnails, a data e a hora, e o comentário para
-fixar. Ele aprova, e o programa agenda.
+fixar. Desde 11/12/2026 eu mesmo ponho `"aprovado": true` e agendo, sem pedir ok ("Não precisa mais pedir aprovação") [usuário].
 
 **Todo Short e todo longo sai da montagem com o pacote pronto** [usuário,
 05/12/2026: "o mesmo pacote pronto para cada Short e cada vídeo longo - Ok"]:

@@ -21,9 +21,9 @@ efeitos. **O estilo não muda.** Tudo o que garante isso está em `cerebro/`
    base é a `roteiros/01-zero-vira-zumbi/historia.md`), no começo da
    `roteiros/NN-nome/historia.md`. Tema principal e de apoio saem da tabela de
    `temas.md`; um tema que não está lá usa o mais parecido, anotado na ficha.
-   **O usuário aprova antes do roteiro.** Se ele já pediu os prompts na mesma
-   mensagem, mande a ficha primeiro e os prompts depois, na mesma resposta,
-   tudo como [proposta].
+   Desde 11/12/2026 o usuário não aprova mais a base nem o roteiro ("Não precisa
+   mais pedir aprovação... Me peça apenas as imagens"): eu decido, sigo e aviso;
+   ao usuário só vão os pedidos de imagem.
 3. **Roteiro** em partes, como no `plano.md` do vídeo 01.
 4. **`imagens.md`** do vídeo: um prompt por imagem, pela receita abaixo. O que
    a biblioteca já tem (peças do Kromo, cenários prontos) não se gera de novo.
