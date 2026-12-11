@@ -648,3 +648,9 @@ python3 -I ferramentas/drive.py baixar ID SAIDA       # baixa um arquivo pelo ID
 o zip dos pedidos de imagem para o usuário gerar no ChatGPT (regra de 06/12/2026): um
 `prompts.txt` com o número de cada pedido, o nome do arquivo, o que anexar e o prompt, e a
 folha de 4 vistas do Kromo com o número do pedido no nome. Pula os cenários da biblioteca fixa.
+
+## checar_palavras.py (11/12/2026)
+
+`python3 -I ferramentas/checar_palavras.py producao/shorts/<nome>/short.json`: antes de montar, confere se
+cada palavra de ação, troca, texto ou camada está no corte certo da linha (com "divide"). Sem saída = certo.
+O `montar_teste.py` para no meio quando isso falha; rodar antes economiza uma montagem.
