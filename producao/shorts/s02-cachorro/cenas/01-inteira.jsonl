@@ -57,7 +57,7 @@
 {"linha": 57, "fundo": "c-sala-ciencias", "quem": [{"p": "s02-professora-entregando", "x": 0.45, "tam": "medio", "entra": "direita", "acao": [["pulinho", "prova"]]}], "hud": {"texto": "00:00", "cor": "vermelho"}}
 {"linha": 58, "fundo": "c-sala-ciencias", "quem": [{"p": "s02-pacoca-piscando", "x": 0.3, "tam": "medio", "entra": "esquerda"}, {"p": "s02-kromo-cadeira-curioso", "x": 0.72, "tam": "medio", "entra": "direita"}]}
 {"linha": 59, "fundo": "c-sala-ciencias", "quem": [{"p": "s02-pacoca-surpreso", "x": 0.5, "tam": "rosto", "entra": "pulo", "acao": [["treme", "au"]]}], "texto": [{"texto": "AU!", "x": 0.5, "y": 0.2, "tamanho": 0.1, "quando": "au"}]}
-{"linha": 60, "fundo": "c-sala-ciencias", "quem": [{"p": "s02-pacoca-triste", "x": 0.5, "tam": "perto", "entra": "pulo"}]}
+{"linha": 60, "fundo": "c-sala-ciencias", "quem": [{"p": "s02-pacoca-triste", "x": 0.5, "tam": "perto", "entra": "pulo"}], "divide": {"em": "não quer", "depois": {"foco": [0.5, 0.45], "zoom": 1.3, "quem": [{"p": "s02-pacoca-exausto", "x": 0.5, "tam": "perto", "entra": false}]}}}
 {"linha": 61, "fundo": "c-sala-ciencias", "quem": [{"p": "s02-kromo-cadeira-curioso", "x": 0.5, "tam": "medio", "entra": "baixo", "acao": [["pulinho", "folha"]]}], "zoom": 1.1}
 {"linha": 62, "fundo": "c-sala-ciencias", "quem": [{"p": "s02-kromo-bobo-lingua", "x": 0.5, "tam": "perto", "entra": "pulo"}]}
 {"linha": 63, "fundo": "c-sala-ciencias", "quem": [{"p": "prova", "x": 0.5, "tam": "longe", "entra": "baixo", "acao": [["treme", "comeu"]]}], "efeito": "tremor"}
