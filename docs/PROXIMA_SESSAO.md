@@ -533,6 +533,11 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 11/12/2026 (sessão "Canal Kromo 08"): **S02 montado, passou no padrão e agendado para 11/12 às 18h**
+  (https://youtu.be/dX95OHvxfpo). Próximo: retomar a ampliação do S03, S05 e S06
+  (`ampliar_lote.sh` no scratchpad, ou de novo pelo `ferramentas/ampliar.py`) e montar o S03 do mesmo
+  jeito (folhas.json, short.json, cenas, `montar_teste.py`, `conferir_padrao.py`). Seu Tonhão do S02
+  ainda sem imagem própria (usado o Gervásio do S04).
 - 10/12/2026 (sessão "Canal Kromo 08", meio): narrações do S05 e do S06 aprovadas; pedidos de
   imagem do S05 e do S06 escritos (15 imagens novas cada, `imagens.md`) e zips mandados ao
   usuário; vozes do S02 e do S03 gravadas (2.286 créditos); 45 imagens do S02/S03 conferidas
