@@ -599,7 +599,8 @@ def nivel_rms(x):
 def carregar_musica(pasta, cfg, n):
     arq = os.path.join(pasta, cfg['arquivo'])
     if not os.path.exists(arq):
-        subprocess.run(['curl', '-s', '--fail', '-o', arq, cfg['url']], check=True)
+        os.makedirs(os.path.dirname(arq), exist_ok=True)  # a pasta das músicas fica fora do git
+        subprocess.run(['curl', '-s', '-L', '--fail', '-o', arq, cfg['url']], check=True)
     mus = ler_audio(arq, canais=2)[int(cfg.get('comeco', 0) * SR):]
     if len(mus) < n:
         mus = np.tile(mus, (n // len(mus) + 1, 1))
