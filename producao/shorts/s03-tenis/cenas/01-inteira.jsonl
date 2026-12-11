@@ -28,7 +28,7 @@
 {"linha": 28, "fundo": "c-pista", "foco": [0.5, 0.78], "zoom": 1.4}
 {"linha": 29, "fundo": "c-pista", "quem": [{"p": "s01-aluno-surpreso", "x": 0.5, "tam": "medio", "entra": "direita", "acao": [["pulinho", "diego"]]}], "texto": [{"texto": "DIEGO", "x": 0.5, "y": 0.16, "tamanho": 0.09, "quando": "diego"}]}
 {"linha": 30, "fundo": "c-pista", "quem": [{"p": "s01-aluno-surpreso", "x": 0.5, "tam": "perto", "entra": "pulo"}], "hud": {"texto": "3 anos invicto", "cor": "amarelo"}}
-{"linha": 31, "fundo": "c-pista", "quem": [{"p": "s01-aluno-surpreso", "x": 0.5, "tam": "medio", "entra": "baixo"}], "texto": [{"texto": "VOVÔ?", "x": 0.5, "y": 0.16, "tamanho": 0.1, "quando": "vovô"}], "divide": {"em": "riu", "depois": {"zoom": 1.15, "quem": [{"p": "tenis", "x": 0.5, "tam": "longe", "entra": "pulo", "acao": [["treme", "vovô"]]}]}}}
+{"linha": 31, "fundo": "c-pista", "quem": [{"p": "s01-aluno-surpreso", "x": 0.5, "tam": "medio", "entra": "baixo"}], "divide": {"em": "riu", "depois": {"zoom": 1.15, "quem": [{"p": "tenis", "x": 0.5, "tam": "longe", "entra": "pulo", "acao": [["treme", "vovô"]]}], "texto": [{"texto": "VOVÔ?", "x": 0.5, "y": 0.16, "tamanho": 0.1, "quando": "vovô"}]}}}
 {"linha": 32, "fundo": "c-pista", "foco": [0.5, 0.6], "zoom": 1.25, "efeito": "tremor", "texto": [{"texto": "PRIIII!", "x": 0.5, "y": 0.16, "tamanho": 0.1, "quando": "apito"}]}
 {"linha": 33, "fundo": "c-pista", "quem": [{"p": "expressao-piscando", "x": 0.5, "tam": "perto", "entra": "baixo", "acao": [["pulinho", "corre"]]}]}
 {"linha": 34, "fundo": "cena-chegada", "foco": [0.5, 0.5], "zoom": 1.05, "efeito": "tremor", "hud": {"texto": "+10 s", "cor": "amarelo"}}

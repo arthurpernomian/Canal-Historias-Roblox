@@ -1106,14 +1106,6 @@
    "fundo": "../../../../../roteiros/s03-tenis-que-corre-sozinho/imagens-ampliadas/c-pista.png",
    "camadas": [
     {
-     "texto": "VOVÔ?",
-     "x": 0.5,
-     "y": 0.16,
-     "tamanho": 0.1,
-     "quando": "vovô",
-     "tipo": "titulo"
-    },
-    {
      "tipo": "peca",
      "peca": "s01-aluno-surpreso",
      "x": 0.5,
