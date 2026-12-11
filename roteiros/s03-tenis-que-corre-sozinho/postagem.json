@@ -1,0 +1,34 @@
+{
+ "sobre": "O pacote de postagem do Short S03 (ferramentas/postar_youtube.py). Só posta com \"aprovado\": true e --confirmar. Músicas a conferir com o short.json antes de postar.",
+ "canal": "KROMOVERSO",
+ "canal_titulo": "Kromoverso",
+ "tipo": "short",
+ "video": "producao/shorts/s03-tenis/blocos/01-inteira/01-inteira.mp4",
+ "titulo": "MEU TÊNIS CORRE SOZINHO 👟 | Animação Roblox",
+ "titulos_teste": [
+  "MEU TÊNIS CORRE SOZINHO 👟 | Animação Roblox",
+  "Meu TÊNIS novo CORRE SOZINHO e não sabe PARAR 👟 | Animação Roblox"
+ ],
+ "descricao": "O meu tênis corre sozinho. E ele não sabe parar.\n\nO meu avô me deu um tênis velho de sola dourada, com três regras. Eu só ouvi a primeira. No dia seguinte eu gritei \"CORRE!\"... e passei por cima de um ônibus, ganhei a gincana, corri por cima do mar e fiz um gol sem querer. Até descobrir o segredo do meu avô.\n\nMúsica: \"Sneaky Snitch\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Run Amok\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Hyperfun\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Heartwarming\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Monkeys Spinning Monkeys\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nEfeitos sonoros: Mixkit\n\nHistórias animadas inventadas, no estilo Roblox, narradas pelo Kromo. Toda semana tem história nova.\n\n#shorts #animacao #kromoverso",
+ "tags": [
+  "kromo",
+  "cromo",
+  "kromoverso",
+  "história animada",
+  "animação roblox",
+  "shorts",
+  "tênis mágico",
+  "corrida"
+ ],
+ "musicas": [
+  "Sneaky Snitch",
+  "Run Amok",
+  "Hyperfun",
+  "Heartwarming",
+  "Monkeys Spinning Monkeys"
+ ],
+ "playlist": "Shorts",
+ "publicar_em": "A DEFINIR",
+ "comentario_fixar": "Se você tivesse esse tênis, pra onde você correria? 👟",
+ "aprovado": false
+}
