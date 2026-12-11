@@ -1,0 +1,32 @@
+{
+ "sobre": "O pacote de postagem do Short S06 (ferramentas/postar_youtube.py). Só posta com \"aprovado\": true e --confirmar. Músicas a conferir com o short.json antes de postar.",
+ "canal": "KROMOVERSO",
+ "canal_titulo": "Kromoverso",
+ "tipo": "short",
+ "video": "producao/shorts/s06-velho/blocos/01-inteira/01-inteira.mp4",
+ "titulo": "TODO MUNDO NASCE VELHO, MENOS EU 👴 | Animação Roblox",
+ "titulos_teste": [
+  "TODO MUNDO NASCE VELHO, MENOS EU 👴 | Animação Roblox",
+  "Na minha cidade todo mundo NASCE VELHO e só eu NASCI CRIANÇA 👴 | Animação Roblox"
+ ],
+ "descricao": "Na minha cidade, todo mundo nasce velho. Só eu que nasci criança.\n\nAqui, os bebês têm cabelo branco, o recreio é bingo e a minha bisa de 98 anos usa fralda. Eu sou o único que corre, pula e não consegue ficar parado. E a minha escola perdeu a gincana 47 vezes seguidas... até a prova final ser estátua.\n\nMúsica: \"Investigations\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Run Amok\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Wholesome\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nEfeitos sonoros: Mixkit\n\nHistórias animadas inventadas, no estilo Roblox, narradas pelo Kromo. Toda semana tem história nova.\n\n#shorts #animacao #kromoverso",
+ "tags": [
+  "kromo",
+  "cromo",
+  "kromoverso",
+  "história animada",
+  "animação roblox",
+  "shorts",
+  "nasce velho",
+  "gincana"
+ ],
+ "musicas": [
+  "Investigations",
+  "Run Amok",
+  "Wholesome"
+ ],
+ "playlist": "Shorts",
+ "publicar_em": "2026-12-13 12:00",
+ "comentario_fixar": "Se na sua cidade todo mundo nascesse velho, o que você ia fazer primeiro? 👴",
+ "aprovado": false
+}

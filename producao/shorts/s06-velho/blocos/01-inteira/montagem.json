@@ -1,0 +1,3397 @@
+{
+ "sobre": "Short S06, bloco 01-inteira (linhas 1 a 57 do roteiro), montado a partir das cenas em cenas/01-inteira.jsonl pelo ferramentas/cenas_para_montagem.py. Não edite à mão: mude a cena e rode o programa de novo.",
+ "base": "cerebro/modelo/montagem-short.json",
+ "roteiro": "roteiros/s06-todo-mundo-nasce-velho/roteiro.md",
+ "linhas_do_roteiro": [
+  1,
+  57
+ ],
+ "saida": "01-inteira.mp4",
+ "folhas": [
+  "roteiros/s06-todo-mundo-nasce-velho/imagens-ampliadas"
+ ],
+ "narracao": {
+  "audio": "../../../../../roteiros/s06-todo-mundo-nasce-velho/narracao/01-inteira/narracao-bruta.mp3",
+  "alinhamento": "../../../../../roteiros/s06-todo-mundo-nasce-velho/narracao/01-inteira/alinhamento.json",
+  "voz": "Kromo - narrador (voz 3), gravada em 10/12/2026 (roteiros/s06-todo-mundo-nasce-velho/narracao)",
+  "fator_maximo": 1.4,
+  "ppm": 180
+ },
+ "legenda": {
+  "chaves": []
+ },
+ "musicas": {
+  "travessa": {
+   "arquivo": "../../../../video-01/musicas/investigations.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
+   "credito": "\"Investigations\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "correria": {
+   "arquivo": "../../../../video-01/musicas/run-amok.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Run%20Amok.mp3",
+   "credito": "\"Run Amok\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  },
+  "doce": {
+   "arquivo": "../../../../video-01/musicas/wholesome.mp3",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3",
+   "credito": "\"Wholesome\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (provisória)"
+  }
+ },
+ "planos": [
+  {
+   "fundo": "../../../../../roteiros/s06-todo-mundo-nasce-velho/imagens-ampliadas/cena-bercario.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "camadas": [],
+   "divide": {
+    "em": "só",
+    "depois": {
+     "fundo": "../../../../../roteiros/s06-todo-mundo-nasce-velho/imagens-ampliadas/cena-bercario.png",
+     "centro": [
+      0.5,
+      0.55
+     ],
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "camadas": []
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s06-todo-mundo-nasce-velho/imagens-ampliadas/cena-bercario.png",
+   "centro": [
+    0.22,
+    0.33
+   ],
+   "zoom": [
+    1.6,
+    1.6640000000000001
+   ],
+   "camadas": [],
+   "divide": {
+    "em": "vai",
+    "depois": {
+     "fundo": "../../../../../roteiros/s06-todo-mundo-nasce-velho/imagens-ampliadas/cena-bercario.png",
+     "centro": [
+      0.8,
+      0.55
+     ],
+     "zoom": [
+      1.5,
+      1.56
+     ],
+     "camadas": []
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-aula.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bento-banguela",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "guarda",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-aula.png",
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bento-banguela",
+       "x": 0.3,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "s06-dentadura-copo",
+       "x": 0.74,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "copo"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-bingo",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "bingo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-patio.png",
+   "centro": [
+    0.5,
+    0.65
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-hidro",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "hidroginástica"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bisavos-bebes",
+     "x": 0.2,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "ate": 0.55,
+       "quando": "fura",
+       "duracao": 1.0
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "porque",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-rua-muro.png",
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bisavos-bebes",
+       "x": 0.55,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "velhos"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-feliz",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "ganhei",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-envergonhado",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "pressão"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "centro": [
+    0.5,
+    0.6
+   ],
+   "zoom": [
+    1.05,
+    1.092
+   ],
+   "camadas": [
+    {
+     "texto": "98 anos",
+     "x": 0.5,
+     "y": 0.18,
+     "tamanho": 0.11,
+     "quando": "noventa",
+     "tipo": "titulo"
+    },
+    {
+     "tipo": "peca",
+     "peca": "s06-bisa-chocalho",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "é um",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+     "centro": [
+      0.5,
+      0.6
+     ],
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bisa-chocalho",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "fralda"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "centro": [
+    0.4,
+    0.5
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bisa-convencida",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "chocalho"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portoes.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-02-correndo",
+     "x": 0.2,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "ate": 0.6,
+       "quando": "corro",
+       "duracao": 1.0
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "pulo",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portoes.png",
+     "zoom": [
+      1.15,
+      1.196
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "pose-06-pulando",
+       "x": 0.5,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "joelho"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portoes.png",
+   "centro": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-bengala",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "menino",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portoes.png",
+     "centro": [
+      0.5,
+      0.55
+     ],
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "pose-10-acenando",
+       "x": 0.5,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "esquisito"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-medico",
+     "x": 0.7,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "pose-03-sentado",
+     "x": 0.3,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     },
+     "fala": true,
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": 0.13
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "esse",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+     "centro": [
+      0.7,
+      0.4
+     ],
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-medico",
+       "x": 0.7,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "estranho"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-bengala",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "pra vila",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.15,
+      1.196
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-time-ligeira",
+       "x": 0.15,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "esquerda",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.6,
+         "quando": "cidade",
+         "duracao": 1.0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "centro": [
+    0.5,
+    0.45
+   ],
+   "zoom": [
+    1.2,
+    1.248
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-capitao",
+     "x": 0.5,
+     "base": 1.22,
+     "altura": 1.0,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "normal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-bengala",
+     "x": 0.25,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "ate": 0.5,
+       "quando": "quarenta",
+       "duracao": 2.0
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "47 derrotas",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "centro": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-triste",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "menino",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.55
+     ],
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bento-bronca",
+       "x": 0.5,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "atrapalha"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quarto-porta.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-confiante",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "velho"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quarto-porta.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-talco",
+     "x": 0.5,
+     "base": 0.98,
+     "altura": 0.45,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "cabelo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quarto-porta.png",
+   "tremor": 0.5,
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-kromo-talco",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "espirrei"
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "fiquei",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-quarto-porta.png",
+     "centro": [
+      0.5,
+      0.45
+     ],
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-kromo-talco",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portoes.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-kromo-bengala-pula",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-portoes.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.2,
+    1.248
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-kromo-bengala-pula",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "virou"
+      },
+      {
+       "tipo": "pulo",
+       "quando": "pula-pula"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-kromo-novelo",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "enrolei"
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "rolei",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+     "zoom": [
+      1.15,
+      1.196
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-kromo-novelo",
+       "x": 0.15,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "esquerda",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.85,
+         "quando": "escada",
+         "duracao": 0.8
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-cantina.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-feliz",
+     "x": 0.35,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "s06-dentadura-copo",
+     "x": 0.76,
+     "base": 0.98,
+     "altura": 0.45,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.5
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulinho",
+       "quando": "emprestada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s01-diretora-apaixonada/imagens-ampliadas/c-cantina.png",
+   "centro": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "tremor": 0.5,
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-dentadura-sopa",
+     "x": 0.5,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "sopa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-aula.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-estatua",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "da uma",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-aula.png",
+     "zoom": [
+      1.15,
+      1.196
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-vovozinhos-estatua",
+       "x": 0.5,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "relogio",
+       "cx": 0.5,
+       "cy": 0.36,
+       "raio": 0.13,
+       "aro": true,
+       "hora": 1,
+       "minuto": 0,
+       "fundo": [
+        250,
+        250,
+        245
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-aula.png",
+   "centro": [
+    0.5,
+    0.6
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bento-dormindo-sentado",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-aula.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-surpreso",
+     "x": 0.4,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "contando",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-aula.png",
+     "zoom": [
+      1.15,
+      1.196
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-surpreso",
+       "x": 0.35,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true
+      },
+      {
+       "tipo": "peca",
+       "peca": "s06-mosca",
+       "x": 0.85,
+       "base": 0.98,
+       "altura": 0.45,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "entra": {
+        "de": "direita",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.62,
+         "quando": "moscas",
+         "duracao": 1.0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bisa-sabia",
+     "x": 0.5,
+     "base": 1.03,
+     "altura": 0.66,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "menino",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bisa-sabia",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "ontem"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-triste",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "esse",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+     "centro": [
+      0.5,
+      0.4
+     ],
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-triste",
+       "x": 0.5,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-aula.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-professora-apontando",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "colocou",
+    "depois": {
+     "fundo": "../../../../../roteiros/s04-preso-no-armario/imagens-ampliadas/c-sala-aula.png",
+     "zoom": [
+      1.1,
+      1.1440000000000001
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-professora-apontando",
+       "x": 0.72,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "expressao-surpreso",
+       "x": 0.28,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.5
+       },
+       "fala": true,
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-14-joinha",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "0 x 0",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "a vila",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.15,
+      1.196
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-time-ligeira",
+       "x": 0.1,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "esquerda",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.6,
+         "quando": "chegou",
+         "duracao": 1.0
+        }
+       ]
+      }
+     ],
+     "hud": [
+      {
+       "texto": "0 x 0",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-time-ligeira",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "corrida"
+      },
+      {
+       "tipo": "pulo",
+       "quando": "saco"
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "0 x 0",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "um a",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-capitao",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "1 x 0",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "centro": [
+    0.5,
+    0.6
+   ],
+   "zoom": [
+    1.05,
+    1.092
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-bengala",
+     "x": 0.75,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "guerra"
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "1 x 0",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "dois",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.6
+     ],
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-vovozinhos-bengala",
+       "x": 0.65,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "anda",
+         "ate": 0.3,
+         "quando": "zero",
+         "duracao": 1.0
+        }
+       ]
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 0",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-02-correndo",
+     "x": 0.1,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "ate": 0.75,
+       "quando": "verdade",
+       "duracao": 1.2
+      }
+     ]
+    },
+    {
+     "tipo": "peca",
+     "peca": "s06-capitao",
+     "x": 0.45,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 0",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "dois",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-rindo",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-pensativo",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "a prova",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "texto": "+2",
+       "x": 0.5,
+       "y": 0.3,
+       "tamanho": 0.14,
+       "quando": "dois",
+       "tipo": "titulo"
+      },
+      {
+       "tipo": "peca",
+       "peca": "s06-capitao",
+       "x": 0.5,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-professora-sorteio",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "sorteou"
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "estátua",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.45
+     ],
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "camadas": [
+      {
+       "texto": "ESTÁTUA!",
+       "x": 0.5,
+       "y": 0.3,
+       "tamanho": 0.13,
+       "quando": "estátua",
+       "tipo": "titulo"
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-capitao",
+     "x": 0.27,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "esquerda",
+      "duracao": 0.35
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-estatua",
+     "x": 0.72,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "perdia",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-capitao",
+       "x": 0.27,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "s06-vovozinhos-estatua",
+       "x": 0.72,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-estatua",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "campeões",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-vovozinhos-estatua",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-assustado",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "nunca",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.4
+     ],
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-assustado",
+       "x": 0.5,
+       "base": 1.32,
+       "altura": 1.15,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "quieto"
+        }
+       ]
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "centro": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.35,
+    1.4040000000000001
+   ],
+   "tremor": 0.5,
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-assustado",
+     "x": 0.5,
+     "base": 1.32,
+     "altura": 1.15,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "texto": "ESTÁTUA!",
+     "x": 0.5,
+     "y": 0.22,
+     "tamanho": 0.12,
+     "quando": "estátua",
+     "tipo": "titulo"
+    },
+    {
+     "tipo": "peca",
+     "peca": "s06-capitao",
+     "x": 0.27,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-estatua",
+     "x": 0.72,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "uma",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-vovozinhos-estatua",
+       "x": 0.5,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "relogio",
+       "cx": 0.5,
+       "cy": 0.36,
+       "raio": 0.13,
+       "aro": true,
+       "hora": 1,
+       "minuto": 0,
+       "fundo": [
+        250,
+        250,
+        245
+       ]
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.1,
+    1.1440000000000001
+   ],
+   "camadas": [
+    {
+     "texto": "10 s",
+     "x": 0.5,
+     "y": 0.2,
+     "tamanho": 0.11,
+     "quando": "dez",
+     "tipo": "titulo"
+    },
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-estatua",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "trinta",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.5
+     ],
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "camadas": [
+      {
+       "texto": "30 s",
+       "x": 0.5,
+       "y": 0.2,
+       "tamanho": 0.11,
+       "quando": "trinta",
+       "tipo": "titulo"
+      },
+      {
+       "texto": "1 min",
+       "x": 0.5,
+       "y": 0.32,
+       "tamanho": 0.11,
+       "quando": "minuto",
+       "tipo": "titulo"
+      },
+      {
+       "tipo": "peca",
+       "peca": "s06-capitao",
+       "x": 0.5,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-time-ligeira",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "sai",
+       "para": "baixo",
+       "quando": "caindo"
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "um coçou",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-time-ligeira",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "treme",
+         "quando": "nariz"
+        }
+       ]
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "centro": [
+    0.5,
+    0.5
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "tremor": 0.5,
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-time-ligeira",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "espelhar": true,
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "sai",
+       "para": "direita",
+       "quando": "espirrou"
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bento-cochilo-em-pe",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "branco"
+    }
+   ],
+   "divide": {
+    "em": "nem",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.4
+     ],
+     "zoom": [
+      1.35,
+      1.4040000000000001
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bento-cochilo-em-pe",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "branco"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-capitao",
+     "x": 0.5,
+     "base": 1.22,
+     "altura": 1.0,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "vermelho"
+    }
+   ],
+   "divide": {
+    "em": "e eu",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.1,
+      1.1440000000000001
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-capitao",
+       "x": 0.28,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      },
+      {
+       "tipo": "peca",
+       "peca": "pose-05-bracos-cruzados",
+       "x": 0.72,
+       "base": 0.96,
+       "altura": 0.68,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.5
+       },
+       "fala": true,
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "vermelho"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "centro": [
+    0.5,
+    0.4
+   ],
+   "zoom": [
+    1.2,
+    1.248
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-mosca",
+     "x": 0.85,
+     "base": 0.98,
+     "altura": 0.45,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "anda",
+       "ate": 0.5,
+       "quando": "pousou",
+       "duracao": 1.0
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "vermelho"
+    }
+   ],
+   "divide": {
+    "em": "no meu",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.35
+     ],
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-kromo-estatua-mosca",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "vermelho"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "centro": [
+    0.5,
+    0.3
+   ],
+   "zoom": [
+    1.2,
+    1.248
+   ],
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-kromo-estatua-mosca",
+     "x": 0.5,
+     "base": 1.5,
+     "altura": 1.3,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "tremeu"
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bento-cochilo-em-pe",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "vermelho"
+    }
+   ],
+   "divide": {
+    "em": "menino",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.35
+     ],
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bento-cochilo-em-pe",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "vermelho"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-kromo-dormindo-em-pe",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "vermelho"
+    }
+   ],
+   "divide": {
+    "em": "em pé",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.4
+     ],
+     "zoom": [
+      1.3,
+      1.352
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-kromo-dormindo-em-pe",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "vermelho"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-capitao",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "direita",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "riu"
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 1",
+     "cor": "vermelho"
+    }
+   ],
+   "divide": {
+    "em": "e se",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "texto": "FORA!",
+       "x": 0.5,
+       "y": 0.2,
+       "tamanho": 0.12,
+       "quando": "mexeu",
+       "tipo": "titulo"
+      },
+      {
+       "tipo": "peca",
+       "peca": "s06-capitao",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulo",
+         "quando": "mexeu"
+        }
+       ]
+      }
+     ],
+     "hud": [
+      {
+       "texto": "2 x 1",
+       "cor": "vermelho"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "pose-06-pulando",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "vitória"
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "2 x 2",
+     "cor": "verde"
+    }
+   ],
+   "divide": {
+    "em": "a primeira",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "expressao-rindo",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "fala": true,
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       }
+      }
+     ],
+     "hud": [
+      {
+       "texto": "VITÓRIA",
+       "cor": "verde"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-vovozinhos-estatua",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    },
+    {
+     "tipo": "peca",
+     "peca": "s06-kromo-no-ar",
+     "x": 0.5,
+     "base": 0.9,
+     "altura": 0.42,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.5
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "pulo",
+       "quando": "alto"
+      }
+     ]
+    }
+   ],
+   "hud": [
+    {
+     "texto": "VITÓRIA",
+     "cor": "verde"
+    }
+   ],
+   "divide": {
+    "em": "bem",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.4
+     ],
+     "zoom": [
+      1.25,
+      1.3
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-kromo-no-ar",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "devagar"
+        }
+       ]
+      }
+     ],
+     "hud": [
+      {
+       "texto": "VITÓRIA",
+       "cor": "verde"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bento-banguela",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "hud": [
+    {
+     "texto": "VITÓRIA",
+     "cor": "verde"
+    }
+   ],
+   "divide": {
+    "em": "sem",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-quadra.png",
+     "centro": [
+      0.5,
+      0.35
+     ],
+     "zoom": [
+      1.4,
+      1.456
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bento-banguela",
+       "x": 0.5,
+       "base": 1.22,
+       "altura": 1.0,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "dentadura"
+        }
+       ]
+      }
+     ],
+     "hud": [
+      {
+       "texto": "VITÓRIA",
+       "cor": "verde"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bisa-chocalho",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "chocalho"
+      }
+     ]
+    }
+   ],
+   "divide": {
+    "em": "no meu",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+     "zoom": [
+      1.2,
+      1.248
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bisa-convencida",
+       "x": 0.5,
+       "base": 1.1,
+       "altura": 0.88,
+       "sombra": false,
+       "respira": true,
+       "balanca": {
+        "graus": 1.0,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "ano"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "expressao-piscando",
+     "x": 0.5,
+     "base": 1.1,
+     "altura": 0.88,
+     "sombra": false,
+     "respira": true,
+     "balanca": {
+      "graus": 1.0,
+      "periodo": 2.2
+     },
+     "fala": true,
+     "entra": {
+      "de": "baixo",
+      "duracao": 0.35
+     }
+    }
+   ],
+   "divide": {
+    "em": "e era",
+    "depois": {
+     "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+     "zoom": [
+      1.15,
+      1.196
+     ],
+     "camadas": [
+      {
+       "tipo": "peca",
+       "peca": "s06-bisa-chocalho",
+       "x": 0.5,
+       "base": 0.9,
+       "altura": 0.42,
+       "sombra": true,
+       "respira": true,
+       "balanca": {
+        "graus": 1.5,
+        "periodo": 2.2
+       },
+       "entra": {
+        "de": "pulo",
+        "duracao": 0.35
+       },
+       "acoes": [
+        {
+         "tipo": "pulinho",
+         "quando": "tamanho"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fundo": "../../../../../roteiros/s02-troquei-com-o-cachorro/imagens-ampliadas/c-sala-casa.png",
+   "centro": [
+    0.5,
+    0.55
+   ],
+   "zoom": [
+    1.15,
+    1.196
+   ],
+   "tremor": 0.5,
+   "camadas": [
+    {
+     "tipo": "peca",
+     "peca": "s06-bisa-cuspindo",
+     "x": 0.5,
+     "base": 0.96,
+     "altura": 0.68,
+     "sombra": true,
+     "respira": true,
+     "balanca": {
+      "graus": 1.5,
+      "periodo": 2.2
+     },
+     "entra": {
+      "de": "pulo",
+      "duracao": 0.35
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "cuspiu"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "deriva_pan": 0.0055
+ }
+}
