@@ -581,7 +581,13 @@
      "entra": {
       "de": "baixo",
       "duracao": 0.35
-     }
+     },
+     "acoes": [
+      {
+       "tipo": "treme",
+       "quando": "corre"
+      }
+     ]
     }
    ],
    "hud": [
@@ -589,56 +595,7 @@
      "texto": "07:58",
      "cor": "vermelho"
     }
-   ],
-   "divide": {
-    "em": "gritei",
-    "depois": {
-     "fundo": "../../../../../roteiros/s03-tenis-que-corre-sozinho/imagens-ampliadas/c-rua.png",
-     "zoom": [
-      1.1,
-      1.1440000000000001
-     ],
-     "camadas": [
-      {
-       "texto": "CORRE!",
-       "x": 0.5,
-       "y": 0.16,
-       "tamanho": 0.11,
-       "quando": "corre",
-       "tipo": "titulo"
-      },
-      {
-       "tipo": "peca",
-       "peca": "s03-kromo-desesperado",
-       "x": 0.5,
-       "base": 1.32,
-       "altura": 1.15,
-       "sombra": false,
-       "respira": true,
-       "balanca": {
-        "graus": 1.0,
-        "periodo": 2.2
-       },
-       "entra": {
-        "de": "pulo",
-        "duracao": 0.35
-       },
-       "acoes": [
-        {
-         "tipo": "treme",
-         "quando": "corre"
-        }
-       ]
-      }
-     ],
-     "hud": [
-      {
-       "texto": "07:58",
-       "cor": "vermelho"
-      }
-     ]
-    }
-   }
+   ]
   },
   {
    "fundo": "../../../../../roteiros/s03-tenis-que-corre-sozinho/imagens-ampliadas/c-rua.png",
@@ -1762,7 +1719,7 @@
    "camadas": [
     {
      "tipo": "peca",
-     "peca": "pose-14-joinha",
+     "peca": "s03-kromo-orgulhoso",
      "x": 0.5,
      "base": 0.96,
      "altura": 0.68,
@@ -1772,7 +1729,6 @@
       "graus": 1.5,
       "periodo": 2.2
      },
-     "fala": true,
      "entra": {
       "de": "pulo",
       "duracao": 0.35
