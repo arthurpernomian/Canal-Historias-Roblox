@@ -199,7 +199,7 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
 ## Onde paramos
 
 - **Shorts agendados:** S02 em 11/12 às 18h (https://youtu.be/dX95OHvxfpo) e S03 em 12/12 às 12h
-  (https://youtu.be/HOsE0SRCmMA) e S06 em 13/12 às 12h (https://youtu.be/TUK85w2Eavo). S05 (12/12 às 18h) sendo montado de novo. Depois: ideias novas pela skill (2 Shorts por dia).
+  (https://youtu.be/HOsE0SRCmMA) e S06 em 13/12 às 12h (https://youtu.be/TUK85w2Eavo). S05 em 12/12 às 18h (https://youtu.be/PHc_8xsxMFw). Depois: ideias novas pela skill (2 Shorts por dia).
 - No ar [medido, 10/12/2026]: Short S04 (https://youtu.be/5GLvRbUU0fo, 8.165 visualizações,
   retenção 60,56%), Short S01 (https://youtu.be/zO8-M6XoAhE, 1.387) e o vídeo 01 longo
   (https://youtu.be/0i1ru2xVGW4, só 1 visualização: a confirmar o motivo).

@@ -533,6 +533,9 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 11/12/2026 (noite, 22h45 UTC): **S05 passou na 2ª montagem e foi agendado para 12/12 às 18h**
+  (https://youtu.be/PHc_8xsxMFw). Fila vazia: próximo passo é criar novos Shorts (S07 em diante) pela
+  skill `cerebro-do-canal` e pedir só as imagens ao usuário.
 - 11/12/2026 (noite): **S06 agendado para 13/12 às 12h** (https://youtu.be/TUK85w2Eavo). O S05 não passou
   na 1ª montagem (plano de 3,07 s e soco medido 1,9%): linha 33 dividida em "fantasia" e 20 entradas
   grandes (rosto/perto pulando ou subindo) trocadas por "entra": false; montando de novo para 12/12 às
