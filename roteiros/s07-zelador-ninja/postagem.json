@@ -1,0 +1,33 @@
+{
+ "sobre": "O pacote de postagem do Short S07 (ferramentas/postar_youtube.py). Só posta com \"aprovado\": true e --confirmar. Músicas provisórias: conferir com o short.json antes de postar.",
+ "canal": "KROMOVERSO",
+ "canal_titulo": "Kromoverso",
+ "tipo": "short",
+ "video": "producao/shorts/s07-zelador/blocos/01-inteira/01-inteira.mp4",
+ "titulo": "NÃO IRRITE O ZELADOR 🥷 | Animação Roblox",
+ "titulos_teste": [
+  "NÃO IRRITE O ZELADOR 🥷 | Animação Roblox",
+  "O ZELADOR da minha escola é um NINJA APOSENTADO 🥷 | Animação Roblox"
+ ],
+ "descricao": "O zelador da minha escola é um ninja aposentado. E só eu sei disso.\n\nEle varre o pátio em três segundos e troca a lâmpada sem escada. Ninguém acreditou em mim, e eu apostei que ia provar até sexta. Aí chegou a merendeira nova... e ela pegou uma bandeja com o pé, sem olhar.\n\nMúsica: \"Sneaky Snitch\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Hidden Agenda\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Run Amok\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Wholesome\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nEfeitos sonoros: Mixkit\n\nHistórias animadas inventadas, no estilo Roblox, narradas pelo Kromo. Toda semana tem história nova.\n\n#shorts #animacao #kromoverso",
+ "tags": [
+  "kromo",
+  "cromo",
+  "kromoverso",
+  "história animada",
+  "animação roblox",
+  "shorts",
+  "ninja",
+  "zelador"
+ ],
+ "musicas": [
+  "Sneaky Snitch",
+  "Hidden Agenda",
+  "Run Amok",
+  "Wholesome"
+ ],
+ "playlist": "Shorts",
+ "publicar_em": "A DEFINIR",
+ "comentario_fixar": "Se o zelador da sua escola fosse um ninja, você contava pra alguém? 🥷",
+ "aprovado": false
+}
