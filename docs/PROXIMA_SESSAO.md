@@ -533,6 +533,11 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 13/12/2026: S07 (`roteiros/s07-zelador-ninja/`) e S08 (`roteiros/s08-gamer-famosa/`) com base, roteiro, voz e
+  `imagens.md` prontos; zips dos pedidos enviados ao usuário. Ao chegar as imagens: conferir, folhas.json,
+  ampliar, short.json, cenas, checar_palavras, montar, conferir e postar nos próximos horários livres
+  (12h e 18h). `publicar_em` está "A DEFINIR" (o postar_youtube.py só confere com data). O S08 traz o
+  cenário novo `c-quarto-pc`: pôr na biblioteca fixa.
 - 11/12/2026 (noite, 22h45 UTC): **S05 passou na 2ª montagem e foi agendado para 12/12 às 18h**
   (https://youtu.be/PHc_8xsxMFw). Fila vazia: próximo passo é criar novos Shorts (S07 em diante) pela
   skill `cerebro-do-canal` e pedir só as imagens ao usuário.

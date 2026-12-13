@@ -1,0 +1,32 @@
+{
+ "sobre": "O pacote de postagem do Short S08 (ferramentas/postar_youtube.py). Só posta com \"aprovado\": true e --confirmar. Músicas a conferir com o short.json antes de postar; o horário entra quando o Short estiver montado.",
+ "canal": "KROMOVERSO",
+ "canal_titulo": "Kromoverso",
+ "tipo": "short",
+ "video": "producao/shorts/s08-gamer/blocos/01-inteira/01-inteira.mp4",
+ "titulo": "NUNCA ZOE NINGUÉM NO JOGO 😭 | Animação Roblox",
+ "titulos_teste": [
+  "NUNCA ZOE NINGUÉM NO JOGO 😭 | Animação Roblox",
+  "Eu ZOEI a GAMER mais famosa do Brasil e ela entrou na MINHA SALA 😭 | Animação Roblox"
+ ],
+ "descricao": "Ontem eu zoei a gamer mais famosa do Brasil. Hoje ela entrou na minha sala.\n\nEu ganhei dela no jogo (tá, o gato dela deitou no teclado), fiz a dancinha da galinha e escrevi no chat: \"volta pro tutorial, vovó\". Agora ela está na carteira da frente, com um caderninho, e até sexta vai descobrir quem é o Zumbi Supremo. 32 suspeitos. E um deles sou eu.\n\nMúsica: \"Monkeys Spinning Monkeys\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Run Amok\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Wholesome\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nEfeitos sonoros: Mixkit\n\nHistórias animadas inventadas, no estilo Roblox, narradas pelo Kromo. Toda semana tem história nova.\n\n#shorts #animacao #kromoverso",
+ "tags": [
+  "kromo",
+  "cromo",
+  "kromoverso",
+  "história animada",
+  "animação roblox",
+  "shorts",
+  "gamer",
+  "zoeira no jogo"
+ ],
+ "musicas": [
+  "Monkeys Spinning Monkeys",
+  "Run Amok",
+  "Wholesome"
+ ],
+ "playlist": "Shorts",
+ "publicar_em": "A DEFINIR",
+ "comentario_fixar": "Você já zoou alguém no jogo e depois se arrependeu? 🎮",
+ "aprovado": false
+}
