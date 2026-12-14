@@ -533,6 +533,10 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 14/12/2026 (sessão "Canal Kromo 09", começo): o PC novo já aparece no Remote Control como
+  **PICHAUP-GJ8S4KT**, pasta **Kromo3D**, mas ainda "not_available" para a nuvem (causas comuns: app do
+  Claude no Windows desatualizado, ou a opção de deixar sessões da nuvem rodarem comandos desligada).
+  Pedido ao usuário para liberar. S07 e S08 seguem esperando as imagens.
 - 14/12/2026 (fim da sessão "Canal Kromo 08", sessão nova aberta por pedido do usuário):
   **3D volta** ("Estou com o pc novo, vamos testar o modelo 3d de edição. Analise os vídeos do
   cutski e do ryex do drive e tente recriar"). Feito: análise dos 7 Shorts do Ryex + comparação
