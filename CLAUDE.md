@@ -46,6 +46,13 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - **Arquivos para o usuário ver:** pelo chat (SendUserFile, até 400 MB, copiado antes para
   o scratchpad); ele não abre os caminhos do repositório.
 - **Chaves e tokens:** nunca no chat nem no repositório; o usuário põe no ambiente.
+- **Troca de sessão e identidade** (14/12/2026, vale para todo projeto do usuário: "Sempre que
+  mudar de sessão salvar as informações definidas e manter a qualidade do projeto para que mesmo
+  após muitas sessões ele não perca a identidade original" [usuário]). Ao começar, ler este arquivo e
+  o `docs/PROXIMA_SESSAO.md`; decisão nova no mesmo dia no `DECISOES.md`; o que foi aprovado é a
+  referência fixa (não muda sem pedido); ao mudar de sessão ou quando ela ficar grande: terminar ou
+  registrar as tarefas, atualizar o estado, commit e push, e só então abrir a nova. A mesma regra
+  está no script de preparo do ambiente da nuvem (vai para o `~/.claude/CLAUDE.md` de toda sessão).
 - Marque cada coisa: [usuário] o usuário decidiu; [minha escolha]; [proposta] espera
   resposta; [medido] ou [observado].
 
