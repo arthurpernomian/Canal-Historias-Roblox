@@ -541,6 +541,10 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
   usa CUDA/OptiX). O `claude` de terminal não está instalado no PC ("não é reconhecido"); a pasta veio
   pelo app: o passo é atualizar o app (claude.ai/download) ou instalar o terminal
   (`irm https://claude.ai/install.ps1 | iex`) e rodar `claude remote-control` na pasta Kromo3D.
+  Feito no mesmo dia: Git e Claude Code 2.1.346 instalados no PC; `claude remote-control` ligado em
+  `C:\Users\Pichau\Desktop\Kromo3D` ("Connected"), mas a pasta continua "not_available" para a sessão
+  da nuvem (Windows). Caminho escolhido: o 3D roda numa sessão aberta no próprio PC (pelo link do
+  remote-control ou pela aba Code), que clona o repositório dentro da Kromo3D e segue a receita.
 - 14/12/2026 (fim da sessão "Canal Kromo 08", sessão nova aberta por pedido do usuário):
   **3D volta** ("Estou com o pc novo, vamos testar o modelo 3d de edição. Analise os vídeos do
   cutski e do ryex do drive e tente recriar"). Feito: análise dos 7 Shorts do Ryex + comparação
