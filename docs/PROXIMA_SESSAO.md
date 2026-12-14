@@ -533,6 +533,17 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 14/12/2026 (fim da sessão "Canal Kromo 08", sessão nova aberta por pedido do usuário):
+  **3D volta** ("Estou com o pc novo, vamos testar o modelo 3d de edição. Analise os vídeos do
+  cutski e do ryex do drive e tente recriar"). Feito: análise dos 7 Shorts do Ryex + comparação
+  com o Custki (`analises/06-ryex/LEIAME.md`) e a receita numérica para o Blender
+  (`cerebro/3d/receita-3d.md`, parte 11 = o que mudar no `producao/testes/2026-12-10-identidade-3d/
+  cena_kromo_corredor.py`). Falta: (1) ligar o PC novo: nenhuma pasta dele está liberada para a
+  nuvem (DESKTOP-AFGHE0A aparece com "not_available"); sem ele, rodar numa sessão do Claude no
+  próprio PC; perguntar a placa de vídeo; (2) aplicar a receita no script e renderizar o 1º teste
+  de uns 10 s no PC; (3) decidir com o usuário: `alvos-3d.json` próprio (o Ryex reprova no
+  conferidor atual: soco ~0, pan 22%/s, brilho 0,34-0,58), capuz liso ou facetado, rostos 2D vindos
+  do ChatGPT. Em paralelo: o S07 e o S08 esperam as imagens do usuário.
 - 13/12/2026: S07 (`roteiros/s07-zelador-ninja/`) e S08 (`roteiros/s08-gamer-famosa/`) com base, roteiro, voz e
   `imagens.md` prontos; zips dos pedidos enviados ao usuário. Ao chegar as imagens: conferir, folhas.json,
   ampliar, short.json, cenas, checar_palavras, montar, conferir e postar nos próximos horários livres
