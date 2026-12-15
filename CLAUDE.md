@@ -59,6 +59,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   o porquê" [usuário]. O 3D usa Blender + modelos do Sketchfab + texturas e luz (HDRI) do Poly Haven; bonecos feitos
   só por código não chegam no padrão. Toda análise quadro a quadro termina com a lista das ferramentas para recriar.
   Antes de entregar, conferir contra o pedido; se algo vai ficar diferente, avisar antes e dizer por quê.
+- **Sem gastar Robux nem dinheiro** no Roblox (15/12/2026: "não é para gastar robux ou dinheiro" [usuário]): só itens
+  grátis (catálogo usado em NPC no Studio, loja de criadores grátis); nada de comprar, publicar com custo ou anunciar.
 - Marque cada coisa: [usuário] o usuário decidiu; [minha escolha]; [proposta] espera
   resposta; [medido] ou [observado].
 
