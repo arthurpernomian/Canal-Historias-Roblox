@@ -50,12 +50,17 @@ Instalado em 15/12/2026: Blender 5.3.1 e ffmpeg (pelo `winget`), e o Pillow para
 
 ```
 blender -b --factory-startup --python cena_kromo_corredor.py -- PASTA_SAIDA --conferir          # só mede o enquadramento
-blender -b --factory-startup --python cena_kromo_corredor.py -- PASTA_SAIDA --quadros 40,300,560 # prévia de alguns quadros
-blender -b --factory-startup --python cena_kromo_corredor.py -- PASTA_SAIDA                     # os 1.800 quadros
-ffmpeg -framerate 60 -i PASTA_SAIDA/q%04d.png -c:v libx264 -crf 16 -pix_fmt yuv420p teste.mp4
+blender -b --factory-startup --python cena_kromo_corredor.py -- PASTA_SAIDA --previa            # rodada de ajuste: 30 qps, 540x960, 16 amostras
+blender -b --factory-startup --python cena_kromo_corredor.py -- PASTA_SAIDA --quadros 40,300,560 # alguns quadros soltos
+blender -b --factory-startup --python cena_kromo_corredor.py -- PASTA_SAIDA                     # versão final: 1.800 quadros, 60 qps, 1080x1920
+ffmpeg -framerate 60 -i PASTA_SAIDA/q%04d.png -c:v libx264 -crf 16 -pix_fmt yuv420p teste.mp4   # na prévia: -framerate 30
 ```
 
-Os PNGs são de 16 bits e o render pula os que já existem (retoma se cair).
+Os PNGs são de 16 bits e o render pula os que já existem (retoma se cair). **Decisão de 15/12/2026
+[usuário]: "Vamos testar o item 1 e 2 nas próximas vezes"**: (1) um trecho seguido de quadros roda no modo
+animação do Blender (a placa fica ocupada; o quadro a quadro deixava ela parada metade do tempo) e (2) as
+rodadas de ajuste usam `--previa`; a versão final fica a 60 qps e 1080x1920. Como tudo na cena é em segundos,
+o qps só muda a quantidade de quadros. Medir o ganho na 1ª rodada e anotar aqui.
 
 ## Medido
 

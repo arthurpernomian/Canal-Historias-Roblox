@@ -652,7 +652,7 @@ def cameras(cena, luz_rosto):
             cam.keyframe_insert('location', frame=f)
             cam.keyframe_insert('rotation_euler', frame=f)
             # soco (só nos cortes de susto e revelação): começa 3% mais aberto e volta em 8 quadros
-            cd.lens = lente / (1 + 0.03 * max(0.0, 1 - (f - fi) / 8)) if soco and f >= fi else lente
+            cd.lens = lente / (1 + 0.03 * max(0.0, 1 - (t - ini) / 0.133)) if soco and f >= fi else lente  # 8 quadros a 60 qps
             cd.keyframe_insert('lens', frame=f)
             if foco is not None:
                 cd.dof.focus_distance = (Vector(foco) - Vector(loc)).length
@@ -791,16 +791,26 @@ def mundo_com_nevoa(cena):
 
 
 def main():
+    global QPS, N
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     p = argparse.ArgumentParser()
     p.add_argument('saida')
     p.add_argument('--motor', choices=('eevee', 'cycles'), default='eevee')
-    p.add_argument('--quadros', default=f'1-{N}')
-    p.add_argument('--res', default='1080x1920')
-    p.add_argument('--amostras', type=int, default=32)
+    p.add_argument('--quadros', help='"1-1800" (padrão: todos) ou uma lista: "40,110,300-302"')
+    p.add_argument('--previa', action='store_true',
+                   help='rodada de ajuste rápida: 30 qps, 540x960 e 16 amostras (o padrão é a versão final)')
+    p.add_argument('--qps', type=int)
+    p.add_argument('--res')
+    p.add_argument('--amostras', type=int)
     p.add_argument('--salvar')
     p.add_argument('--conferir', action='store_true', help='só mede o enquadramento dos planos, sem renderizar')
     a = p.parse_args(argv)
+    QPS = a.qps or (30 if a.previa else 60)  # tudo na cena é em segundos: o qps só muda a quantidade de quadros
+    N = round(DUR * QPS)
+    a.res = a.res or ('540x960' if a.previa else '1080x1920')
+    a.amostras = a.amostras or (16 if a.previa else 32)
+    a.quadros = a.quadros or f'1-{N}'
+    print(f'  {QPS} qps, {a.res}, {a.amostras} amostras, quadros {a.quadros}', flush=True)
     os.makedirs(a.saida, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     cena = bpy.context.scene
@@ -828,12 +838,23 @@ def main():
     if a.conferir:
         print('enquadramento ' + ('ok' if bom else 'com planos a ajustar'), flush=True)
         return
-    quadros = []  # "1-600" ou uma lista: "40,110,300-302"
+    import time
+    t_ini = time.time()
+    if ',' not in a.quadros:
+        # um trecho seguido: o modo animação do Blender, que mantém a placa ocupada (quadro a quadro, ela ficava
+        # parada metade do tempo: medido em 15/12, uso alternando entre 0% e 85%). Pula os quadros que já existem.
+        ini, _, fim = a.quadros.partition('-')
+        cena.frame_start, cena.frame_end = int(ini), int(fim or ini)
+        cena.render.filepath = os.path.join(os.path.abspath(a.saida), 'q')  # vira q0001.png, q0002.png...
+        cena.render.use_overwrite, cena.render.use_placeholder = False, True
+        bpy.ops.render.render(animation=True)
+        n = cena.frame_end - cena.frame_start + 1
+        print(f'total: {time.time() - t_ini:.0f} s ({(time.time() - t_ini) / n:.2f} s por quadro)', flush=True)
+        return
+    quadros = []  # uma lista: "40,110,300-302", quadro a quadro
     for pedaco in a.quadros.split(','):
         ini, _, fim = pedaco.partition('-')
         quadros += range(int(ini), int(fim or ini) + 1)
-    import time
-    t_ini = time.time()
     for f in quadros:
         arq = os.path.join(a.saida, f'q{f:04d}.png')
         if os.path.exists(arq):
