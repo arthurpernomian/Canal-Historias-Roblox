@@ -1,0 +1,19 @@
+{
+ "duracao_s": 7619.58,
+ "qps": 30.0,
+ "bpm": 172.3,
+ "eventos": 3684,
+ "eventos_por_min": 29.0,
+ "palavras": 29324,
+ "palavras_por_min": 230.9,
+ "db_mediano": {
+  "mix": -16.7,
+  "vocals": -16.8,
+  "sem_voz": -46.9,
+  "drums": -45.8,
+  "bass": -48.9,
+  "other": -48.0
+ },
+ "voz_menos_musica_db": 30.1,
+ "lufs_integrado": -14.0
+}

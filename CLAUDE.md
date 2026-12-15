@@ -211,6 +211,7 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
   **15/12/2026:** sessão no próprio PC (RTX 5060 Ti, Blender 5.3.1); itens 1 a 5 da receita aplicados e teste de
   **30 s** renderizado (~0,9 s por quadro). O usuário achou as prévias "ainda ruim" e vai dizer o que ajustar
   (ver `docs/PROXIMA_SESSAO.md`, nota de 15/12). O repositório agora é público [usuário].
+  **15/12, 2ª parte:** os vídeos do Ryex e do Custki foram medidos quadro a quadro, lidos do Drive sem copiar (`analises/07-quadro-a-quadro/`). A bíblia foi adaptada (`cerebro/biblia/kromo-3d.md`). Há identidades novas em teste: **R6 de Cinema** e **Kromo Ligeiro**. O teste com bonecos R6 e áudio está em `producao/testes/2026-12-15-kromo-r6/`. Falta a avaliação do usuário.
 - No ar [medido, 10/12/2026]: Short S04 (https://youtu.be/5GLvRbUU0fo, 8.165 visualizações,
   retenção 60,56%), Short S01 (https://youtu.be/zO8-M6XoAhE, 1.387) e o vídeo 01 longo
   (https://youtu.be/0i1ru2xVGW4, só 1 visualização: a confirmar o motivo).

@@ -19,6 +19,7 @@ com o visual **Blocos Vivos** e a capa **Choque do Kromo**.
 |---|---|---|---|
 | **Kromo Conta** | padrão dos longos | O Kromo narra em 1ª pessoa uma história inventada de uns 25 min. Estrutura e ritmo medidos no Custki (só números e jeitos de fazer, nada copiado): gancho forte, piadas a cada poucos segundos, reviravoltas, mistério resolvido no fim. Voz 3 com o tratamento E. | `cerebro/regras.md`, `cerebro/retencao.md`, `docs/manual-de-producao.md`, `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md` |
 | **Kromo Curto** | padrão dos Shorts (aprovado em 05/12/2026) | A mesma voz e o mesmo Kromo, mas pensado como Short: 2 a 3 min, em pé, com contador e tempos próprios da história. | `cerebro/shorts/identidade.md` (parte de conteúdo) |
+| **Kromo Ligeiro** (nome [minha escolha], 15/12/2026) | **em teste** desde 15/12/2026; não substitui o Kromo Conta nem o Kromo Curto | Nasceu da análise quadro a quadro do Ryex e do Custki com a Bíblia de produção. Narração rápida (alvo de 250 a 280 palavras por minuto; Ryex 271 a 295), música alta o tempo todo que **para** no impacto, efeito a cada ação, volume final −11 a −12 LUFS, curva em degraus até um impacto e gancho no fim. | `cerebro/biblia/kromo-3d.md` (parte 4), `analises/07-quadro-a-quadro/` |
 
 ## Visual
 
@@ -27,6 +28,7 @@ com o visual **Blocos Vivos** e a capa **Choque do Kromo**.
 | **Blocos Vivos** | padrão | Render 3D de jogo de blocos, no visual do Roblox: plástico liso com facetas low-poly, cores vivas e saturadas, luz suave. Pele de gente de verdade (verde só nos zumbis). Nenhum texto na imagem. Cenário vazio com o personagem recortado por cima. | `cerebro/prompt.md`, `cerebro/biblioteca/`, `producao/avatar/oficial/` |
 | **Blocos Vivos em pé** | padrão dos Shorts | O Blocos Vivos em 9:16 (1080 x 1920), com o mapa da tela do Short e imagens próprias de cada Short. | `cerebro/shorts/identidade.md` (parte visual) |
 | **Blocos em Cena** (nome [minha escolha], 10/12/2026) | **parada** desde 10/12/2026 ("deixe o 3D parado por enquanto"); não substitui a Blocos Vivos | Modelos 3D de verdade, animados (o Kromo e os cenários como objetos 3D, a câmera andando dentro da cena), no estilo do Custki e do Ryex. O 1º teste (10 s, Blender por código) foi feito; se voltar, vai pelo **Roblox Studio**, no computador do usuário [usuário]. | `producao/testes/2026-12-10-identidade-3d/`, `docs/integracoes-3d.md`, `docs/computador-para-3d.md` |
+| **R6 de Cinema** (nome [minha escolha], 15/12/2026) | **em teste** desde 15/12/2026; não substitui a Blocos Vivos nem a Blocos em Cena | O Kromo e os personagens em **R6 de medida exata** (blocos retos, roupa pintada, rosto em decalque, acessórios) num mundo em escala Roblox, com câmera sempre em movimento e de mão, luz dura e noites escuras, cor saturada, fundo desfocado, 30 a 40 cortes por minuto e legenda maiúscula com a palavra-chave colorida pelo sentido. Tudo medido no Ryex, quadro a quadro. Feita no Blender por código, no PC do usuário (RTX 5060 Ti). | `cerebro/biblia/kromo-3d.md` (parte 3), `producao/testes/2026-12-15-kromo-r6/`, `analises/07-quadro-a-quadro/` |
 
 ### Cada ponto, em qual identidade visual (10/12/2026)
 

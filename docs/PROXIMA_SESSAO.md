@@ -533,6 +533,8 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 15/12/2026, 2ª parte (sessão "Canal Kromo 10", no PC): o usuário não gostou do 1º teste ("boneco muito grande", "não consegui ouvir nada de audio", "não está no padrão exato do jogo roblox"). Os 10 vídeos de referência (Ryex e Custki) foram medidos quadro a quadro direto do Drive, sem copiar; os resultados estão em `analises/07-quadro-a-quadro/LEIAME.md`. A bíblia do outro projeto foi adaptada em `cerebro/biblia/kromo-3d.md`. Há identidades novas em teste: **R6 de Cinema** (visual) e **Kromo Ligeiro** (conteúdo). O teste novo, `producao/testes/2026-12-15-kromo-r6/`, tem bonecos R6 nas medidas do Roblox e 29 s do S04 com voz, música, efeitos e legenda. O vídeo final foi entregue por página privada. **Próximo:** ouvir a avaliação do usuário. Se aprovar, levar o R6 de Cinema para um Short inteiro. Se não, ajustar pela lista dele. Pendente: o usuário não respondeu se quer o `claude remote-control` ligando sozinho com o Windows.
+
 - 15/12/2026 (sessão "Canal Kromo 10", **rodou no PC do usuário**, `C:\Users\Pichau\Desktop\Kromo3D\Canal-Historias-Roblox`):
   Blender 5.3.1, ffmpeg e Pillow instalados no PC; o repositório agora é **público** (o usuário mudou; o PC
   clona sem login, mas o push pede o login do GitHub no PC). Feito: itens 1 a 5 da parte 11 da receita 3D e a

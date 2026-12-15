@@ -28,3 +28,11 @@ producao/shorts/*/blocos/*/log.txt
 producao/video-01/partes/*.mp4
 producao/video-01/partes/*.log
 roteiros/*/imagens-ampliadas/
+# análise quadro a quadro (15/12/2026): o áudio separado é temporário (apagado no fim de cada vídeo);
+# as tabelas por quadro vão compactadas (.csv.gz)
+analises/07-quadro-a-quadro/*/*-audio/faixas/
+analises/07-quadro-a-quadro/*/*-audio/mix.wav
+analises/07-quadro-a-quadro/*/*-quadros.csv
+analises/07-quadro-a-quadro/*/*-log.txt
+analises/07-quadro-a-quadro/*/*-audio-log.txt
+producao/testes/*/*.mp4
