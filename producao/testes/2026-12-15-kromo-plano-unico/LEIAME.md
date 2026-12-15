@@ -19,7 +19,7 @@
 |---|---|
 | `estilo.py` | Troca o visual do `r6.py` (que fica intacto): blocos de quinas macias e lisas; plástico com verniz e relevo fino; tecido sem facetas. O rosto tem 2 camadas animáveis: `olhos` (7 tipos, incluindo piscar) e `boca` (8 tipos, incluindo falar). Os traços são desenhados a 1024 px e ficaram 1,35x maiores |
 | `boneco.py` | **A base definitiva:** corpo R6 de tecido macio, punho, mão com palma, 4 dedos de 2 gomos e polegar, e cabeça clássica. Poses de mão: `solta`, `aberta`, `punho`, `aponta`, `segura` |
-| `kromo_novo.py` | **O Kromo novo** sobre a base: moletom verde com capuz abaixado, cordões brancos, bolso, punho e barra canelados; alças e mochila; calça preta cargo; tênis preto de sola branca; boné preto virado de lado; cabelo castanho; rosto simples. Fica de fora o texto "ROBLOX" da referência (é marca, e as imagens não levam texto) |
+| `kromo_novo.py` | **O Kromo novo** sobre a base: moletom verde com capuz abaixado, cordões brancos, bolso, punho e barra canelados; alças e mochila; calça preta cargo; tênis preto de sola branca; boné preto virado de lado; cabelo castanho; rosto simples. Fica de fora o texto "ROBLOX" da referência (é marca, e as imagens não levam texto). **Só no 3D** ("Apenas para o 3D", 15/12): os Shorts em 2D seguem com o Kromo do capuz |
 | `retrato.py` | Retrato de conferência (corpo inteiro e close). As provas 1 a 5 foram vistas na sessão |
 
 Como conferir: `blender -b --python retrato.py -- PASTA` (gera `corpo.png`, `dupla.png` e `close.png` em ~1 min).
@@ -52,3 +52,15 @@ Como conferir: `blender -b --python retrato.py -- PASTA` (gera `corpo.png`, `dup
    a partir de 48,2 s) quando ele fala para a câmera. O cenário reaproveita o `cena_s04_armario.py` (corredor,
    sala, porta, luzes), com a luz de fim de tarde mais quente.
 4. Pedidos ao usuário, se precisar: animações de apoio no "ChatGPT astra 6.3" (ele ofereceu) e informações.
+
+## Sessão seguinte (15/12/2026, "Canal Kromo 11")
+
+- Feito: acabamento do Kromo (cabelo sai por baixo da faixa do boné, aba maior e virada para a frente, pose `aponta`
+  conferida de lado), `personagens.py` (Nina, Seu Gervásio e professora na base, com cabelo novo da professora),
+  `conferir.py` (prova dos 4 lado a lado) e `cena_plano_unico.py` (a cena inteira sem cortes: câmera em curva
+  contínua com 34 chaves, socos de zoom nas palavras fortes, piscar, boca pelo volume da voz, furo na ventilação).
+  A cena ainda **não foi renderizada**.
+- **Crítica do usuário, no meio do trabalho: "os bonecos não estão no padrão. O que você está precisando?"** [usuário]
+  Comparado com `base-definitiva.jpg` [observado]: a referência é um modelo esculpido (tecido com dobras, ombros e
+  mangas arredondados, mãos grandes de luva, gola, lapela); os nossos são caixas com quinas macias feitas por
+  código. Por código não chega nesse padrão. Pedido ao usuário: modelos 3D de verdade (ver `docs/PROXIMA_SESSAO.md`).

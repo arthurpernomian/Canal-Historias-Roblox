@@ -281,6 +281,10 @@ Detalhes em `producao/avatar.md`.
 - A voz do Kromo: a voz 3 [usuário, 03/12/2026]. Detalhes em `producao/voz.md`.
   O usuário também quer narrar (parte 8); como fica a voz final ainda está
   em aberto (parte 9).
+- **Kromo do 3D** (15/12/2026): sem o capuz de zumbi, moletom verde de capuz
+  abaixado e boné preto de lado (`producao/testes/2026-12-15-kromo-plano-unico/kromo_novo.py`).
+  **Vale só para o 3D** ("Apenas para o 3D"); nos Shorts em 2D fica o Kromo do
+  capuz de zumbi. [usuário]
 
 ## 7. Som
 
@@ -1475,7 +1479,7 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
   - A versão final foi renderizada em 31 min (1.740 quadros, ~1,07 s cada). O vídeo tem 29 s, 13 MB e −11,8 LUFS [medido]. Foi entregue na página privada https://claude.ai/artifact/J8EjiM1SWyo9Mc6w37bKPX. Falta a avaliação do usuário.
 - 15/12/2026 (sessão "Canal Kromo 10", no PC), 3ª parte: depois do teste R6, o usuário mandou 5 imagens de bonecos Roblox renderizados (`cerebro/biblia/referencias-r6/ref-1..5.jpg`).
   - Pedido: **"Os bonecos ainda estão muito estranhos. Eu preciso que eles se pareçam com isso. O mais importante é a expressão dos personagens, movimentação da camera, quero um vídeo sem cortes, movimentos fluidos, ritmo da edição. O chat gpt astra 6.3 está bom em criar animações. Se você precisar de graficos de movimento peça para mim que eu crio lá. O que você precisar de informações peça para mim."** [usuário] O vídeo 3D passa a ser **sem cortes** (plano único). Isso vale acima do número de cortes por minuto medido no Ryex e no Custki; o ritmo vem do movimento da câmera, dos empurrões de zoom, do som e da legenda [minha escolha].
-  - **Kromo novo:** **"tire o capuz de zumbi do kromo. Ele vai mudar um pouquinho. quero que ele se pareça com isso. Deixe de moletom verde e boné para o lado"** [usuário], com a imagem `referencias-r6/kromo-novo-ref.jpg`. Ele fica sem o capuz de zumbi, com moletom verde (capuz abaixado), boné preto virado de lado, cabelo castanho, calça preta cargo e tênis preto de sola branca. O texto "ROBLOX" da referência ficou de fora (é marca, e as imagens não levam texto) [minha escolha]. **A confirmar:** se o Kromo novo vale também para os Shorts em 2D (as imagens oficiais em `producao/avatar/oficial/` ainda são as do capuz).
+  - **Kromo novo:** **"tire o capuz de zumbi do kromo. Ele vai mudar um pouquinho. quero que ele se pareça com isso. Deixe de moletom verde e boné para o lado"** [usuário], com a imagem `referencias-r6/kromo-novo-ref.jpg`. Ele fica sem o capuz de zumbi, com moletom verde (capuz abaixado), boné preto virado de lado, cabelo castanho, calça preta cargo e tênis preto de sola branca. O texto "ROBLOX" da referência ficou de fora (é marca, e as imagens não levam texto) [minha escolha]. **Respondido em 15/12/2026 (sessão seguinte): o Kromo novo vale só para o 3D** ("Apenas para o 3D") [usuário]. Os Shorts em 2D continuam com o Kromo do capuz de zumbi (`producao/avatar/oficial/`).
   - **Base definitiva dos bonecos 3D:** **"Use esse modelo como base definitiva para os modelos 3D roblox. Gosto das mãos, o corpo tem uma proporção boa e lembra bem os bonecos do roblox"** [usuário], com a imagem `referencias-r6/base-definitiva.jpg`. Feita em `producao/testes/2026-12-15-kromo-plano-unico/boneco.py`: corpo R6 de tecido macio e mão com dedos que mexem. O Kromo novo já está nessa base.
   - **"Termine suas tarefas e mude de sessão."** [usuário] O estado e o que falta (acabamento, outros bonecos, a cena em plano único já planejada) estão no `LEIAME.md` do teste.
-
+- 15/12/2026 (sessão "Canal Kromo 11", no PC): resposta do "A confirmar": o Kromo novo (sem capuz de zumbi, boné de lado) **vale só para o 3D**; os Shorts em 2D seguem com o Kromo oficial do capuz ("Apenas para o 3D") [usuário]. A sessão continua o teste 3D em plano único.

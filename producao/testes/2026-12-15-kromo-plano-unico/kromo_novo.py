@@ -77,33 +77,46 @@ def kromo(base=(0, 0, 0), nome='kromo'):
     bpy.ops.object.shade_smooth()
     _filho(copa, cab)
     _cilindro(nome + '_faixa', 0.63, 0.14, c + Vector((0, 0.02, 0.3)), bone, cab, verts=40)
-    ang = math.radians(-160)          # direção da aba (de cima): -X e um pouco para a frente (-Y)
+    # aba: virada para a direita dele e bem para a frente, mais grossa e inclinada para baixo na ponta
+    # (prova 5, 15/12: a aba quase sumia de frente). Rotação XYZ: primeiro inclina, depois vira.
+    ang = math.radians(-138)          # direção da aba (de cima): -X e para a frente (-Y)
     d = Vector((math.cos(ang), math.sin(ang), 0))
-    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.56, depth=0.07, location=c + d * 0.62 + Vector((0, 0, 0.27)))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.6, depth=0.1, location=c + d * 0.66 + Vector((0, 0, 0.25)))
     aba = bpy.context.object
-    aba.scale = (1.0, 0.7, 1.0)
-    aba.rotation_euler = (0, 0, ang)
-    aba.rotation_mode = 'ZYX'
-    aba.rotation_euler = (0, math.radians(8), ang)
+    aba.name = nome + '_aba'
+    aba.scale = (1.0, 0.72, 1.0)
+    aba.rotation_mode = 'XYZ'
+    aba.rotation_euler = (0, math.radians(11), ang)
+    mod = aba.modifiers.new('arredonda', 'BEVEL')
+    mod.width, mod.segments = 0.035, 3
     aba.data.materials.append(bone)
     bpy.ops.object.shade_smooth()
     _filho(aba, cab)
     _cilindro(nome + '_botao', 0.07, 0.06, c + Vector((0, 0.02, 0.83)), bone, cab)
-    # cabelo castanho bagunçado saindo do boné: franja grossa na testa, mechas cheias nos lados e atrás
-    mechas = [  # (x, y, z) relativos ao centro da cabeça, raio, comprimento, rotação (graus)
-        (-0.42, -0.5, 0.3, 0.22, 0.42, (128, 0, -40)), (0.02, -0.6, 0.36, 0.18, 0.3, (118, 0, 6)),
-        (0.42, -0.48, 0.3, 0.22, 0.46, (128, 0, 48)), (0.56, -0.18, 0.22, 0.25, 0.62, (130, 0, 75)),
-        # a franja fica só na testa e nas têmporas (antes tampava os olhos)
-        (0.6, 0.18, 0.2, 0.26, 0.62, (125, 0, 105)), (0.42, 0.46, 0.2, 0.26, 0.62, (125, 0, 145)),
-        (0.0, 0.6, 0.2, 0.28, 0.62, (125, 0, 180)), (-0.42, 0.46, 0.2, 0.26, 0.62, (125, 0, -145)),
-        (-0.6, 0.12, 0.16, 0.22, 0.5, (130, 0, -100)), (-0.48, -0.3, 0.22, 0.22, 0.5, (135, 0, -55)),
+    # cabelo castanho saindo POR BAIXO da faixa do boné (prova 5: as mechas furavam a copa e pareciam chifres).
+    # Cada mecha nasce dentro da cabeça, logo abaixo da faixa (z 0,26), e sai para fora e para baixo.
+    # (azimute em graus: -90 = frente, 0 = esquerda dele (+X), 180 = direita; inclinação para baixo; comprimento;
+    #  raio da base)
+    mechas = [
+        # franja: curta, quase deitada na testa, puxada para o lado da aba
+        (-118, 32, 0.40, 0.17), (-98, 28, 0.36, 0.16), (-78, 30, 0.34, 0.15), (-60, 36, 0.38, 0.16),
+        # lados (por cima das orelhas) e atrás
+        (-38, 48, 0.46, 0.19), (-12, 55, 0.5, 0.2), (15, 58, 0.5, 0.2), (45, 62, 0.5, 0.21),
+        (80, 64, 0.52, 0.22), (115, 62, 0.5, 0.21), (150, 58, 0.48, 0.2), (178, 54, 0.46, 0.19),
+        (-150, 48, 0.42, 0.18),
     ]
-    for k, (x, y, z, r, comp, rot) in enumerate(mechas):
-        bpy.ops.mesh.primitive_cone_add(vertices=5, radius1=r, radius2=0.02, depth=comp,
-                                        location=c + Vector((x, y, z)),
-                                        rotation=tuple(math.radians(a) for a in rot))
+    for k, (az, incl, comp, r) in enumerate(mechas):
+        a, b = math.radians(az), math.radians(incl)
+        base_ = c + Vector((0.47 * math.cos(a), 0.47 * math.sin(a), 0.26))
+        dirc = Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), -math.sin(b)))
+        bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=r, radius2=0.025, depth=comp,
+                                        location=base_ + dirc * (comp / 2))
         o = bpy.context.object
         o.name = f'{nome}_mecha{k}'
+        o.scale = (1.0, 0.55, 1.0)                       # mecha achatada, não espeto redondo
+        o.rotation_mode = 'QUATERNION'
+        q_ = dirc.to_track_quat('Z', 'Y')
+        o.rotation_quaternion = q_
         o.data.materials.append(cabelo)
         bpy.ops.object.shade_smooth()
         _filho(o, cab)

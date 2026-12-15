@@ -111,6 +111,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 **Visual**
 - O Kromo: uns 11 anos, moletom verde com capuz de cabeça de zumbi, curativo em X, jogger
   cinza-escura, tênis brancos de sola verde-limão. Oficiais em `producao/avatar/oficial/`.
+  **No 3D** (15/12/2026) ele é o Kromo novo: sem o capuz de zumbi, moletom verde e boné de lado.
+  **Só no 3D**; os Shorts em 2D continuam com o do capuz [usuário].
 - Prompt = linha do tema + o que mostra + bloco de estilo inteiro (`cerebro/prompt.md`);
   nenhuma imagem leva texto.
 - Pele: tons reais; verde só nos zumbis; nunca o amarelo do Roblox clássico.
