@@ -1,19 +1,43 @@
-# Os 4 bonecos no Roblox Studio (15/12/2026): 1ª versão, sem avaliação do usuário
+# Os 4 bonecos no Roblox Studio (15/12/2026): 3ª versão, mais fina
 
-Corpo R15 "Blocky com Mãos", cabeça clássica e roupas 3D do catálogo, só vestidas em NPC: nada foi comprado.
-Refazer: com um lugar aberto no Studio, rodar `montar_bonecos.luau` pelo `execute_luau` (modo Edit). Cria
-`Workspace.Bonecos_S04`. Os itens do script foram conferidos contra os bonecos montados; o arquivo em si não foi rodado inteiro.
-O lugar (Place1) não estava salvo: o primeiro salvamento só o usuário faz (Ctrl+S).
+Corpo R15 "Blocky com Mãos", cabeça com expressão (`FaceControls`) e roupas 3D do catálogo, só vestidas em NPC: nada foi comprado.
 
-## Diferente do pedido [observado]
+- `bonecos-s04.rbxlx`: o lugar com os 4 bonecos (cópia; o que fica aberto no Studio é `Projetos/Kromo3D/bonecos-s04.rbxlx`).
+- `montar_bonecos.luau`: refaz os bonecos (`execute_luau`, modo Edit). Rodado nesta versão; só a altura do cabelo e do boné da Nina foi ajustada à mão no Studio e depois posta no script (essa linha não foi rodada).
+- `v3-*.jpg`: fotos desta versão. `v2-*.jpg` e `prova-*.jpg`: as anteriores.
 
-- **Todos:** é R15 (a base definitiva parece R6); mangas muito largas e quadradas; rosto padrão, sem expressão.
-- **Kromo:** boné quase de frente, não de lado; verde escuro; o capuz e a mochila mal aparecem; a sola branca não aparece.
-- **Nina:** faltam sardas, meias listradas e joelheiras; a aba do boné aparece de um lado.
-- **Seu Gervásio:** polo com 2 etiquetas borradas e calça azul mais clara, no lugar do macacão; botina quase preta.
-- **Professora:** moletom roxo fechado, no lugar do casaco aberto com blusa clara; saia até o chão.
+Abrir o Studio direto no arquivo (`RobloxStudioBeta.exe "caminho.rbxlx"`) faz o `save_place` funcionar sozinho.
 
-## Próximo
+## 3ª versão: proporção mais fina (15/12/2026)
 
-1. Ouvir o usuário e trocar as peças acima (busca: `AvatarEditorService:SearchCatalog`, funciona no modo Edit).
-2. Exportar cada boneco ("Export Selection", .obj) e levar ao Blender: ainda não testado.
+"Quero bonecos mais 'finos' com uma proporção adequada" [usuário]. Medida usada: largura (tronco + 2 braços) ÷ altura. A
+referência do Kromo (`cerebro/biblia/referencias-r6/kromo-novo-ref.jpg`) dá uns 0,50 [estimado na imagem].
+
+| Boneco | Largura ÷ altura [medido] | Escalas (largura, profundidade, altura, cabeça, tamanho geral) |
+|---|---|---|
+| Kromo | 0,50 | 0,7 / 0,8 / 1,05 / 0,95 / 0,9 |
+| Nina | 0,49 | 0,7 / 0,8 / 1,05 / 0,95 / 0,88 |
+| Seu Gervásio (mais cheinho) | 0,60 | 0,8 / 0,95 / 1,05 / 0,97 / 1 |
+| Professora | 0,53 | 0,7 / 0,8 / 1,05 / 0,95 / 1 |
+
+Foram comparados 12 corpos e escalas. Os corpos "R15 Magro" afinam mais, mas não têm mãos com dedos. As alças da
+mochila apareceram e a Nina ganhou cabelo com franja.
+
+## O que mudou da 1ª para a 2ª versão
+
+- **Kromo:** boné preto de lado, cabelo castanho, moletom verde com capuz, cordões e bolso, mochila.
+- **Nina:** sardas, meias roxo e amarelo e joelheiras azuis (peças simples feitas por código).
+- **Seu Gervásio:** macacão de verdade e bigode maior. **Professora:** casaco roxo aberto com blusa branca.
+- **Todos:** sorriso.
+
+## Ainda diferente do pedido [observado]
+
+- As mangas ainda têm o ombro quadrado, mas estão mais finas; corpo R15, não R6.
+- Kromo: a sola branca do tênis não aparece.
+- Nina: as joelheiras são blocos lisos.
+- Seu Gervásio: macacão azul-petróleo, não azul-royal; botina quase preta. Professora: saia até o chão, não até o joelho.
+
+## Exportar para o Blender: ainda não feito
+
+"Export Selection" (botão direito no boneco ou menu Arquivo) só aceita o mouse de verdade. Em 15/12 a sessão pediu o
+controle da tela, mas o botão do mouse estava pressionado no PC e o Studio não recebeu os cliques. Tentar de novo com o PC livre.
