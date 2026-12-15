@@ -283,6 +283,13 @@ o mais perto do Ryex:
     O que já está certo: juntas R6 (ombro, quadril, pescoço), rosto 2D que troca, o pulinho
     de susto.
 
+**Feito em 15/12/2026 (itens 1 a 5, no PC do usuário):** ver `producao/testes/2026-12-10-identidade-3d/LEIAME.md`.
+Aprendidos que corrigem esta receita [medido]: (a) só contraluz deixa o Kromo como silhueta preta: precisa de
+um preenchimento suave na frente (AREA 4 x 4, ~260 W, a 6 de distância); (b) com a cabeça grande do Kromo, o
+close com olhos a 34% e folga de 3% deixa o capuz em ~80% da largura, não 30% a 50%; (c) no Eevee de 5.3 na
+RTX 5060 Ti, 32 amostras em 1080 x 1920 levam ~0,9 s por quadro (o chute da parte 2 estava certo); (d) o teto
+do corredor (9) não deixa a câmera "de cima" passar de ~8,5.
+
 Ordem sugerida para o próximo teste: itens 1 a 5 primeiro (câmera, luz e pós dão o maior
 salto e são só código); depois 6, 7 e 9 (o Kromo); por último 10 e 11 (precisam de imagens
 do ChatGPT e de texturas baixadas).

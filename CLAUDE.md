@@ -207,7 +207,10 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
 
 - **Shorts agendados:** S02 em 11/12 às 18h (https://youtu.be/dX95OHvxfpo) e S03 em 12/12 às 12h
   (https://youtu.be/HOsE0SRCmMA) e S06 em 13/12 às 12h (https://youtu.be/TUK85w2Eavo). S05 em 12/12 às 18h (https://youtu.be/PHc_8xsxMFw). Próximos: **S07 (zelador ninja) e S08 (gamer famosa)**: voz gravada, pedidos de imagem enviados em 13/12; falta o usuário mandar as imagens, depois ampliar, montar e postar.
-- **3D de volta (14/12/2026, PC novo):** análise do Ryex e receita prontas (`analises/06-ryex/`, `cerebro/3d/receita-3d.md`); falta ligar o PC e renderizar o 1º teste (ver `docs/PROXIMA_SESSAO.md`, nota de 14/12).
+- **3D de volta (14/12/2026, PC novo):** análise do Ryex e receita prontas (`analises/06-ryex/`, `cerebro/3d/receita-3d.md`).
+  **15/12/2026:** sessão no próprio PC (RTX 5060 Ti, Blender 5.3.1); itens 1 a 5 da receita aplicados e teste de
+  **30 s** renderizado (~0,9 s por quadro). O usuário achou as prévias "ainda ruim" e vai dizer o que ajustar
+  (ver `docs/PROXIMA_SESSAO.md`, nota de 15/12). O repositório agora é público [usuário].
 - No ar [medido, 10/12/2026]: Short S04 (https://youtu.be/5GLvRbUU0fo, 8.165 visualizações,
   retenção 60,56%), Short S01 (https://youtu.be/zO8-M6XoAhE, 1.387) e o vídeo 01 longo
   (https://youtu.be/0i1ru2xVGW4, só 1 visualização: a confirmar o motivo).

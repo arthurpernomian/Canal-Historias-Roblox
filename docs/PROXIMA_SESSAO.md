@@ -533,6 +533,16 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 15/12/2026 (sessão "Canal Kromo 10", **rodou no PC do usuário**, `C:\Users\Pichau\Desktop\Kromo3D\Canal-Historias-Roblox`):
+  Blender 5.3.1, ffmpeg e Pillow instalados no PC; o repositório agora é **público** (o usuário mudou; o PC
+  clona sem login, mas o push pede o login do GitHub no PC). Feito: itens 1 a 5 da parte 11 da receita 3D e a
+  cena estendida para **30 s** (pedido do usuário). O render roda na RTX 5060 Ti a ~0,9 s por quadro (Eevee,
+  32 amostras, 1080x1920, 60 qps); os quadros ficam em `%LOCALAPPDATA%\kromo3d-render\v2` (fora do git).
+  O usuário achou as prévias **"ainda ruim"** e vai avaliar o vídeo de 30 s para ajustarmos. Próximo: ouvir o
+  que ele quer mudar; depois os itens 6 a 12 (o Kromo: cabelo, capuz, cabeça lisa; rostos do ChatGPT; cenário
+  com texturas e alunos; animação). Sugestão de ritmo para os ajustes: prévias a 30 qps e 540x960
+  (uns 4 a 5 min cada), o 60 qps só na versão final [proposta]. Como rodar: `producao/testes/2026-12-10-identidade-3d/LEIAME.md`.
+
 - 14/12/2026 (sessão "Canal Kromo 09", começo): o PC novo já aparece no Remote Control como
   **PICHAUP-GJ8S4KT**, pasta **Kromo3D**, mas ainda "not_available" para a nuvem (causas comuns: app do
   Claude no Windows desatualizado, ou a opção de deixar sessões da nuvem rodarem comandos desligada).
