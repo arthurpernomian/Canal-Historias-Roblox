@@ -542,6 +542,12 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
   que ele quer mudar; depois os itens 6 a 12 (o Kromo: cabelo, capuz, cabeça lisa; rostos do ChatGPT; cenário
   com texturas e alunos; animação). Sugestão de ritmo para os ajustes: prévias a 30 qps e 540x960
   (uns 4 a 5 min cada), o 60 qps só na versão final [proposta]. Como rodar: `producao/testes/2026-12-10-identidade-3d/LEIAME.md`.
+  **Render de 30 s pronto** (1.800 quadros, 30 s, 36 MB): cópia em `C:\Users\Pichau\Desktop\Kromo3D\kromo3d-teste-30s.mp4`
+  e página privada com o vídeo (18 MB) em https://claude.ai/artifact/22Jf2JG2TatQ2L9ZfPUAZe. **Numa sessão aberta no
+  PC, o SendUserFile não entrega** ("not on a project thread"): mandar vídeos por página privada (claude-artifacts)
+  [medido]. Defeitos vistos na conferência [observado]: o plano 16 (por cima do ombro) fica tampado pelo corpo dele,
+  o close 17 tem o braço esticado na frente da câmera, e há faixas de degradê (banding) nas paredes escuras com névoa.
+  Prévias decididas pelo usuário: `--previa` e render em modo animação (ver o LEIAME do teste).
 
 - 14/12/2026 (sessão "Canal Kromo 09", começo): o PC novo já aparece no Remote Control como
   **PICHAUP-GJ8S4KT**, pasta **Kromo3D**, mas ainda "not_available" para a nuvem (causas comuns: app do
