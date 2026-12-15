@@ -19,14 +19,14 @@ pasta.Parent = workspace
 -- it: {id, tipo, ordem da camada (só roupa 3D)}; larg/prof/alt/cab: escalas do corpo; tam: tamanho geral
 -- sobe: studs para cima por tipo; mochila: escala da mochila; tinta: cor sobre a textura do casaco
 local defs = {
-	{n="Kromo", x=6, larg=0.7, prof=0.8, alt=1.05, cab=0.95, tam=0.9, pele=C(226,172,128), sobe={Hair=0.22, Hat=0.16}, mochila=Vector3.new(0.95,1,1.3), tinta=C(150,235,160),
+	{n="Kromo", x=6, larg=0.7, prof=0.8, alt=1.05, cab=0.95, tam=0.85, perna=1.35, pele=C(226,172,128), sobe={Hair=0.22, Hat=0.16}, mochila=Vector3.new(0.95,1,1.3), tinta=C(150,235,160),
 		it={{138701181500409,A.Hat},{7067610701,A.Hair},{11665138858,A.Jacket,3},{86139628413403,A.Pants,2},{6473601330,A.Back},{130788598860582,A.LeftShoe,1},{76205335358629,A.RightShoe,1}}},
 	{n="Nina", x=2, larg=0.7, prof=0.8, alt=1.05, cab=0.95, tam=0.88, pele=C(240,184,140), sobe={Hair=0.24, Hat=0.14}, meias=true, sardas=true,
 		it={{73143972111648,A.Hair},{13854528345,A.Hat},{123169649271847,A.TShirt,2},{134858795099266,A.Shorts,3},{100141544685503,A.LeftShoe,1},{132086120109347,A.RightShoe,1}}},
-	{n="Gervasio", x=-2, larg=0.8, prof=0.95, alt=1.05, cab=0.97, tam=1, pele=C(232,168,120),
+	{n="Gervasio", x=-2, larg=0.8, prof=0.95, alt=1.05, cab=0.97, tam=1, perna=1.35, pele=C(232,168,120),
 		it={{7611015444,A.Hair},{73845073141655,A.Face},{94450164136185,A.Jacket,3},{115596432460909,A.LeftShoe,1},{137596610366589,A.RightShoe,1}}},
-	{n="Professora", x=-6, larg=0.7, prof=0.8, alt=1.05, cab=0.95, tam=1, pele=C(201,138,90),
-		it={{103262813804533,A.Hair},{9342217849,A.Sweater,3},{13842054078,A.Sweater,4},{118395964788909,A.DressSkirt,2},{84907940317256,A.LeftShoe,1},{76395502327280,A.RightShoe,1}}},
+	{n="Professora", x=-6, larg=0.7, prof=0.8, alt=1.05, cab=0.95, tam=1, perna=1.35, pele=C(201,138,90),
+		it={{103262813804533,A.Hair},{9342217849,A.Sweater,3},{13842054078,A.Sweater,4},{100120486998388,A.DressSkirt,2},{84907940317256,A.LeftShoe,1},{76395502327280,A.RightShoe,1}}},
 }
 
 local function bloco(m, parte, nome, tam, desloc, cor, forma)
@@ -38,6 +38,23 @@ local function bloco(m, parte, nome, tam, desloc, cor, forma)
 	p.Parent = m
 	local w = Instance.new("WeldConstraint")
 	w.Part0, w.Part1, w.Parent = parte, p, p
+end
+
+local function alongar(m, f) -- estica coxa e canela e refaz os encaixes do quadril, joelho e tornozelo
+	for _, lado in ipairs({"Left", "Right"}) do
+		local sup, inf, pe = m[lado.."UpperLeg"], m[lado.."LowerLeg"], m[lado.."Foot"]
+		for _, p in ipairs({sup, inf}) do
+			p.Size = p.Size * Vector3.new(1, f, 1)
+			for _, a in ipairs(p:GetChildren()) do
+				if a:IsA("Attachment") then a.Position = a.Position * Vector3.new(1, f, 1) end
+				if a:IsA("Vector3Value") and a.Name == "OriginalSize" then a.Value = a.Value * Vector3.new(1, f, 1) end
+			end
+		end
+		for _, j in ipairs({{m.LowerTorso, sup, "Hip"}, {sup, inf, "Knee"}, {inf, pe, "Ankle"}}) do
+			local n = lado..j[3].."RigAttachment"
+			j[2].CFrame = j[1][n].WorldCFrame * j[2][n].CFrame:Inverse()
+		end
+	end
 end
 
 for _, d in ipairs(defs) do
@@ -87,6 +104,7 @@ for _, d in ipairs(defs) do
 			end
 		end
 	end
+	if d.perna then alongar(m, d.perna) task.wait(0.3) end
 	m:ScaleTo(d.tam)
 	local pe = m.LeftFoot.Position.Y - m.LeftFoot.Size.Y / 2
 	m:PivotTo(CFrame.new(d.x, m:GetPivot().Position.Y - pe, 0)) -- pés no chão (y = 0)

@@ -1,12 +1,26 @@
-# Os 4 bonecos no Roblox Studio (15/12/2026): 3ª versão, mais fina
+# Os 4 bonecos no Roblox Studio (15/12/2026): mais finos e com pernas compridas
 
 Corpo R15 "Blocky com Mãos", cabeça com expressão (`FaceControls`) e roupas 3D do catálogo, só vestidas em NPC: nada foi comprado.
 
 - `bonecos-s04.rbxlx`: o lugar com os 4 bonecos (cópia; o que fica aberto no Studio é `Projetos/Kromo3D/bonecos-s04.rbxlx`).
-- `montar_bonecos.luau`: refaz os bonecos (`execute_luau`, modo Edit). Rodado nesta versão; só a altura do cabelo e do boné da Nina foi ajustada à mão no Studio e depois posta no script (essa linha não foi rodada).
-- `v3-*.jpg`: fotos desta versão. `v2-*.jpg` e `prova-*.jpg`: as anteriores.
+- `montar_bonecos.luau`: refaz os bonecos (`execute_luau`, modo Edit). Os ajustes depois da 3ª versão (cabelo e boné da Nina, saia, pernas) foram feitos direto no Studio e copiados para o script; o script inteiro ainda não foi rodado com eles.
+- `v5-*.jpg`: fotos de agora. `v4-*`, `v3-*`, `v2-*` e `prova-*`: as anteriores.
 
 Abrir o Studio direto no arquivo (`RobloxStudioBeta.exe "caminho.rbxlx"`) faz o `save_place` funcionar sozinho.
+
+## Pernas mais compridas (15/12/2026)
+
+"as pernas deles estâo muito curtas. a da menina está ok, os outros estão cutos" [usuário]. Coxa e canela esticadas 1,35 vez
+no Kromo, no Seu Gervásio e na professora; Nina igual. Os encaixes do esqueleto seguem sem desvio [medido].
+
+| Boneco | Perna ÷ altura | Largura ÷ altura | Altura |
+|---|---|---|---|
+| Kromo (tamanho geral 0,85) | 0,43 → 0,50 | 0,47 | 5,07 |
+| Nina | 0,43 | 0,53 | 4,69 |
+| Seu Gervásio | 0,43 → 0,50 | 0,53 | 5,99 |
+| Professora | 0,43 → 0,50 | 0,47 | 5,97 |
+
+Esta tabela vale no lugar da seguinte.
 
 ## 3ª versão: proporção mais fina (15/12/2026)
 
@@ -35,7 +49,7 @@ mochila apareceram e a Nina ganhou cabelo com franja.
 - As mangas ainda têm o ombro quadrado, mas estão mais finas; corpo R15, não R6.
 - Kromo: a sola branca do tênis não aparece.
 - Nina: as joelheiras são blocos lisos.
-- Seu Gervásio: macacão azul-petróleo, não azul-royal; botina quase preta. Professora: saia até o chão, não até o joelho.
+- Seu Gervásio: macacão azul-petróleo, não azul-royal; botina quase preta.
 
 ## Exportar para o Blender: ainda não feito
 
