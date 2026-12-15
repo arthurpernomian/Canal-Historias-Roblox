@@ -33,3 +33,10 @@ foreach ($r in $repos) { if (-not (Test-Path "$base\$r")) { git clone "https://g
 
 Os privados (Canal-Filosofico01, Canal-Filosofico, Canal-Teorias, Projeto-v-deos, kubo) pedem o login do GitHub na 1ª vez.
 Depois: app do Claude → Configurações → Claude Code → Remote Control → adicionar cada pasta da tabela.
+
+## Situação em 15/12/2026 [observado]
+
+O PC novo aparece como **PICHAUP-GJ8S4KT** e tem 6 pastas na lista: Canal-Historias-Roblox, Recriando-videos, Shorts-3D,
+Canal-shorts-mist-rio, Canal-Teorias e Canal-Filosofico01. As 6 aparecem como "não disponível" para a nuvem.
+O usuário contou: "Quando eu desfixo as pastas elas somem" [usuário]. Por isso as pastas devem continuar fixadas.
+O DESKTOP-AFGHE0A continua na lista com 4 pastas.
