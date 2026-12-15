@@ -39,3 +39,5 @@ Exceção: videoclipe e vídeo de dança começam pela música; vídeo de gamepl
 | Aula | Vídeo | Estado |
 |---|---|---|
 | 01 | (o usuário vai mandar) | esperando o vídeo |
+
+> **Mudou (15/12/2026):** o curso continua no repositório `arthurpernomian/Recriando-videos`. Este arquivo não é mais atualizado.
