@@ -53,6 +53,12 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   referência fixa (não muda sem pedido); ao mudar de sessão ou quando ela ficar grande: terminar ou
   registrar as tarefas, atualizar o estado, commit e push, e só então abrir a nova. A mesma regra
   está no script de preparo do ambiente da nuvem (vai para o `~/.claude/CLAUDE.md` de toda sessão).
+- **Ferramentas do 3D e o que entregar** (15/12/2026): "Use Blender, sketchfab, poliheaven. Quando você analisar um
+  vídeo frame a frame e precisar recriar indique as ferramentas necessárias para usar. Eu quero o resultado e você
+  sabe o meio para alcança-lo. Nunca mande algo diferente do que eu pedir, se for ficar diferente me avise e explique
+  o porquê" [usuário]. O 3D usa Blender + modelos do Sketchfab + texturas e luz (HDRI) do Poly Haven; bonecos feitos
+  só por código não chegam no padrão. Toda análise quadro a quadro termina com a lista das ferramentas para recriar.
+  Antes de entregar, conferir contra o pedido; se algo vai ficar diferente, avisar antes e dizer por quê.
 - Marque cada coisa: [usuário] o usuário decidiu; [minha escolha]; [proposta] espera
   resposta; [medido] ou [observado].
 
