@@ -32,8 +32,8 @@ ElevenLabs. Os quadros e o vídeo ficam fora do git.
 ## Tempos medidos (15/12/2026)
 
 - Prévia: 870 quadros a 0,34 s cada (~5 min).
-- Final: 1.740 quadros (60 qps, 1080x1920, Eevee 32 amostras). O tempo fica anotado no `DECISOES.md` quando
-  o render terminar.
+- Final: 1.740 quadros (60 qps, 1080x1920, Eevee 32 amostras) em 31 min (~1,07 s por quadro). O vídeo tem 13 MB e −11,8 LUFS.
+  Ele está na página privada https://claude.ai/artifact/J8EjiM1SWyo9Mc6w37bKPX.
 
 ## Ajustes feitos depois da prévia
 
