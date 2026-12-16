@@ -222,7 +222,8 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
 
 ## Onde paramos
 
-- **Shorts agendados:** S02 em 11/12 às 18h (https://youtu.be/dX95OHvxfpo) e S03 em 12/12 às 12h
+- **S04 em 3D agendado** (16/12/2026): 17/12 às 12h, https://youtu.be/9-0V0zITXr0. S09 e S10 em 3D com o PC (tarefas 003 e 004).
+- **Shorts agendados (2D, antes):** S02 em 11/12 às 18h (https://youtu.be/dX95OHvxfpo) e S03 em 12/12 às 12h
   (https://youtu.be/HOsE0SRCmMA) e S06 em 13/12 às 12h (https://youtu.be/TUK85w2Eavo). S05 em 12/12 às 18h (https://youtu.be/PHc_8xsxMFw). Próximos: **S07 (zelador ninja) e S08 (gamer famosa)**: voz gravada, pedidos de imagem enviados em 13/12; falta o usuário mandar as imagens, depois ampliar, montar e postar.
 - **3D de volta (14/12/2026, PC novo):** análise do Ryex e receita prontas (`analises/06-ryex/`, `cerebro/3d/receita-3d.md`).
   **15/12/2026:** sessão no próprio PC (RTX 5060 Ti, Blender 5.3.1); itens 1 a 5 da receita aplicados e teste de

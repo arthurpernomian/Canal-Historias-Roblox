@@ -1615,3 +1615,6 @@ virou "Quem não sair... nunca mais volta pra casa" (a série foi ajustada a iss
 suspensa/ação". Trocada por "Volatile Reaction" (Kevin MacLeod), com Five Armies e Hitman em audição; o usuário escolheu: "Fica a opção 1" (a Volatile Reaction).
 - 16/12/2026 (PC): versão final do S04 3D **aprovada para postar**: "O vídeo da crush ficou bom, pode postar" [usuário]. Passado à NUVEM.
 - 16/12/2026 (PC), elenco do 3D [usuário]: "Os personagens não podem ter o mesmo cabelo do kromo. Teste e use variações" e "eu não quero que outro personagem use camiseta verde". O topete e a camiseta verde são só do Kromo, em todo vídeo 3D.
+
+**16/12/2026, S04 3D postado:** [usuário, na conversa da KROMO · PC] "O vídeo da crush ficou bom, pode postar". Agendado por mim no próximo horário livre
+(regra de 11/12): 17/12/2026 às 12h, https://youtu.be/9-0V0zITXr0. A versão final do PC tem a voz mais alta que a trilha v6 (o usuário aprovou o vídeo assim).
