@@ -20,3 +20,13 @@ femininas também e pode ser em outros idiomas".
 - A voz 2 passou pelo Voice Changer com a "Arthur jovem 02" (`y5jlc4QZgxwZaDDpHwNa`, clonada pelo usuário): `a1-vc2` (A), `a2-sts` (B), `a3-sts-fiel` (C);
   `a0-arthur-direto` é a voz dele lendo o texto direto no v4, para comparar. Tom medido: Arthur direto 217 Hz; A 220 Hz e a mais expressiva (variação 75),
   B 209 Hz (33), C 210 Hz (45); voz 2 162 Hz (37) [medido]. Vídeo `mistura-voz2-arthur.mp4` enviado ao usuário. Escolha: (a preencher).
+
+## Correção: a numeração (16/12/2026)
+
+- **Erro meu:** o vídeo da audição numera de 1 a 12 (VOZ 1 = `00-atual-voz3`), mas no chat eu contei de 0. O usuário corrigiu: "Está errado. Aquela não é a voz 2.
+  A voz 2 é a do Matheus" [usuário]. Então, na fala do usuário: **voz 2 = Matheus** (`01-matheus`) e **voz 7 = Criada B** (`06-criada-b`).
+  Os testes `m1`-`m3` (Lax + Keren) e `a1`-`a3` (Lax + Arthur) ficaram com as vozes erradas: guardados só para registro.
+- **Regra daqui para frente [minha escolha]:** em audição, o número que falo ao usuário é o que aparece na tela (o arquivo leva o mesmo número).
+- Refeito com o Matheus: `mb1`-`mb3` (jeito da voz 2 + timbre da Criada B) e `ma1`-`ma3` (jeito da voz 2 + Arthur jovem 02); A = Voice Changer v2,
+  B = v1, C = v1 mais fiel ao timbre. Tom medido: Matheus 222 Hz (variação 51), Criada B 285 Hz; 7A 311 Hz (78), 7B 277 Hz (63), 7C 322 Hz (62);
+  Arthur direto 217 Hz; Arthur A 229 Hz (65), B 213 Hz (42), C 212 Hz (37) [medido]. Vídeo `misturas-voz2-matheus.mp4` (9 telas, com o nome escrito em cada uma). Escolha: (a preencher).
