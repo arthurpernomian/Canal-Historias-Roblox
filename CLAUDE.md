@@ -123,7 +123,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   **Mudou no mesmo dia** [usuário]: no 3D o Kromo é o **de cartola**: corpo liso sem roupas, cartola preta, gravata borboleta
   vermelha, proporção da `kromo-novo-ref.jpg` (`producao/testes/2026-12-15-bonecos-blender/kromo_cartola.py`).
   **Mudou em 16/12/2026** [usuário], e é o que vale no 3D: corpo de **blocos clássico** (para todos os bonecos), camisa e tênis verdes, calça preta,
-  **sem cabelo, com um pintinho amarelo na cabeça**, contorno preto forte só nele e rostos bem expressivos (`producao/testes/2026-12-16-bonecos-blocos/`).
+  **cabelo metade verde-limão e metade branco** (oficial, "Ele será assim a partir de agora"), textura leve nas roupas de todos, contorno preto forte só nele e rostos bem expressivos (`producao/testes/2026-12-16-bonecos-blocos/`).
   **Só no 3D**; os Shorts em 2D continuam com o do capuz [usuário].
 - Prompt = linha do tema + o que mostra + bloco de estilo inteiro (`cerebro/prompt.md`);
   nenhuma imagem leva texto.

@@ -536,6 +536,7 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 16/12/2026, 11ª parte (no PC): **cabelo oficial do Kromo no 3D decidido**: metade verde-limão, metade branco (já é o padrão do `blocos.kromo()`). Em seguida o usuário pediu textura leve nas roupas e, nos secundários, textura, profundidade, luz e sombra, sem o contorno forte. Depois: cena do armário com os bonecos de blocos, ventilação, porta e colisão.
 - 16/12/2026, 10ª parte (no PC): o usuário pediu o mesmo cabelo **também em branco**: `ref-a2-branco`. Falta ele escolher entre o branco e o `ref-a2-limao`.
 - 16/12/2026, 9ª parte (no PC): o usuário pediu o cabelo num **verde-limão vivo** (mandou a cor, uns #77ff00). Versão atual: `ref-a2-limao` (`producao/testes/2026-12-16-bonecos-blocos/estilos.py`). Falta ele avaliar.
 - 16/12/2026, 8ª parte (no PC): o usuário gostou do cabelo A em verde ("tem potencial") e pediu menos volume e as costas mais naturais. Feito: `ref-a2-verde` (`producao/testes/2026-12-16-bonecos-blocos/estilos.py`). Falta ele avaliar; aprovado, é o cabelo do Kromo no 3D.

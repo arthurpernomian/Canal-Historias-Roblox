@@ -83,6 +83,7 @@ class Malha:
         self.r = np.random.default_rng(semente)
         self.sulco, self.gros = sulco, gros
         self.v, self.f, self.uv, self.n = [], [], [], 0
+        self.metade, self.lado_x = [], None      # de que metade é cada face (cabelo de duas cores)
         self.junto = None       # (lado, alto): quanto do volume fica; None = como na referência
 
     def mecha(self, pts, w, ponta=1.6, inicio=0.25, raiz=0.7, N=26, gros=None, giro=0.0, centro=(0, 0, 0.1)):
@@ -120,12 +121,15 @@ class Malha:
             for k in range(M):
                 a, b = b0 + i * M + k, b0 + i * M + (k + 1) % M
                 self.f.append((a, b, b + M, a + M))
+        x = self.lado_x if self.lado_x is not None else float(np.mean([p[0] for p in pts]))
+        self.metade += [int(x > 0)] * (N * M + 2)                 # 1 = esquerda do boneco
         self.f += [tuple(range(b0, b0 + M)), tuple(range(b0 + N * M, b0 + (N + 1) * M))]
 
     def tufo(self, pts, w, lascas=3, abre=0.05, **k):
         """Uma mecha grande com lascas por cima: é o que divide a ponta em várias."""
         r = self.r
         P = [np.array(p, float) for p in pts]
+        self.lado_x = float(np.mean([p[0] for p in P]))         # a mecha inteira fica de uma cor só
         self.mecha(P, w, **k)
         for j in range(lascas):
             u = (j + 0.5) / lascas * 2 - 1 + r.uniform(-0.15, 0.15)
@@ -138,6 +142,7 @@ class Malha:
                 Q.append(p + lado * (u * w * 0.62 * (1 - 0.35 * s) + u * abre * s * s) + fora * w * self.gros * 0.45 * (1 - abs(u) * 0.6) * (1 - 0.5 * s))
             Q[-1] = Q[-1] + (Q[-1] - Q[-2]) * r.uniform(-0.30, 0.12)
             self.mecha(Q, w * r.uniform(0.42, 0.6), **k)
+        self.lado_x = None
 
     def objetos(self, J, nome, mat):
         cen = np.array(J['cabeca'].matrix_world.translation)
@@ -152,7 +157,10 @@ class Malha:
         bm.to_mesh(me)
         bm.free()
         me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
-        me.materials.append(mat)
+        for x in mat if isinstance(mat, (list, tuple)) else (mat,):
+            me.materials.append(x)
+        if isinstance(mat, (list, tuple)):
+            me.polygons.foreach_set('material_index', self.metade)
         o, casca = bpy.data.objects.new(nome, me), bpy.data.objects.new(nome + '_casca', me.copy())
         o['sem_contorno'], casca['so_contorno'], casca.hide_render = True, True, True
         for x in (o, casca):
@@ -234,7 +242,13 @@ def material(nome, cor, riscos):
 
 def _base(J, cor, frente, lado, nuca):
     import cabelos
+    cor, outra = cor if isinstance(cor, tuple) else (cor, None)
     o = cabelos._touca(J, F._fosco('couro_' + cor, CORES[cor][1]), frente, lado, nuca)
+    if outra:
+        o.data.materials.append(F._fosco('couro_' + outra, CORES[outra][1]))
+        x0 = J['cabeca'].matrix_world.translation.x
+        for p in o.data.polygons:
+            p.material_index = int(p.center.x > x0)
     o['sem_contorno'] = True
     return o
 
@@ -313,8 +327,10 @@ def _a(cor, leve=False):
             for lado in (-1, 1):                                         # fecha o vão entre os lados e o topo
                 for th in (66, 80, 94, 108, 122):
                     h.tufo([cranio(lado * (th + 14), 74, 0.05), cranio(lado * (th + 6), 58, 0.17), cranio(lado * th, 44, 0.17), cranio(lado * (th - 6), 28, 0.11)], 0.15, 2, 0.04, ponta=1.5, inicio=0.35)
+            for lado in (-1, 1):                                         # costeleta fina e pontuda
+                h.tufo([polar(lado * 66, 0.66, 0.16), polar(lado * 65, 0.705, -0.02), polar(lado * 62, 0.69, -0.19), polar(lado * 57, 0.655, -0.36)], 0.10, 2, 0.015, ponta=1.15, inicio=0.2)
         nome = 'kromo_estilo_a' + ('2' if leve else '')
-        B._prende(J, [_base(J, cor, 44, 4, 18), *h.objetos(J, nome, material(nome + cor, cor, True))])
+        B._prende(J, [_base(J, cor, 44, 4, 18), *h.objetos(J, nome, [material(nome + c, c, True) for c in cor] if isinstance(cor, tuple) else material(nome + cor, cor, True))])
     return faz
 
 
@@ -356,3 +372,6 @@ def _b(cor):
 
 ESTILOS = {f'ref-{e}-{c}': f(c) for e, f in (('a', _a), ('b', _b)) for c in CORES}
 ESTILOS |= {f'ref-a2-{c}': _a(c, leve=True) for c in CORES}
+# O CABELO OFICIAL do Kromo no 3D (usuário, 16/12/2026): metade verde-limão, metade branco.
+# A primeira cor fica na direita do boneco (esquerda de quem olha de frente).
+oficial = ESTILOS['oficial'] = _a(('limao', 'branco'), leve=True)
