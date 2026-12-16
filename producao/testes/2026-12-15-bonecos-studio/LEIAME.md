@@ -1,19 +1,28 @@
-# Os 4 bonecos no Roblox Studio (15/12/2026): 1ª versão, sem avaliação do usuário
+# Os 4 bonecos no Roblox Studio (15/12/2026): 2ª versão, sem avaliação do usuário
 
-Corpo R15 "Blocky com Mãos", cabeça clássica e roupas 3D do catálogo, só vestidas em NPC: nada foi comprado.
-Refazer: com um lugar aberto no Studio, rodar `montar_bonecos.luau` pelo `execute_luau` (modo Edit). Cria
-`Workspace.Bonecos_S04`. Os itens do script foram conferidos contra os bonecos montados; o arquivo em si não foi rodado inteiro.
-O lugar (Place1) não estava salvo: o primeiro salvamento só o usuário faz (Ctrl+S).
+Corpo R15 "Blocky com Mãos", cabeça com expressão (`FaceControls`) e roupas 3D do catálogo, só vestidas em NPC: nada foi comprado.
 
-## Diferente do pedido [observado]
+- `bonecos-s04.rbxlx`: o lugar com os 4 bonecos (cópia; o que fica aberto no Studio é `Projetos/Kromo3D/bonecos-s04.rbxlx`).
+- `montar_bonecos.luau`: refaz os bonecos (`execute_luau`, modo Edit). Rodado nesta versão [medido].
+- `v2-*.jpg`: fotos desta versão. `prova-*.jpg`: a 1ª versão.
 
-- **Todos:** é R15 (a base definitiva parece R6); mangas muito largas e quadradas; rosto padrão, sem expressão.
-- **Kromo:** boné quase de frente, não de lado; verde escuro; o capuz e a mochila mal aparecem; a sola branca não aparece.
-- **Nina:** faltam sardas, meias listradas e joelheiras; a aba do boné aparece de um lado.
-- **Seu Gervásio:** polo com 2 etiquetas borradas e calça azul mais clara, no lugar do macacão; botina quase preta.
-- **Professora:** moletom roxo fechado, no lugar do casaco aberto com blusa clara; saia até o chão.
+Abrir o Studio direto no arquivo (`RobloxStudioBeta.exe "caminho.rbxlx"`) faz o `save_place` funcionar sozinho.
 
-## Próximo
+## O que mudou da 1ª para a 2ª versão
 
-1. Ouvir o usuário e trocar as peças acima (busca: `AvatarEditorService:SearchCatalog`, funciona no modo Edit).
-2. Exportar cada boneco ("Export Selection", .obj) e levar ao Blender: ainda não testado.
+- **Kromo:** boné preto de lado, cabelo castanho, moletom verde com capuz, cordões e bolso, mochila.
+- **Nina:** sardas, meias roxo e amarelo e joelheiras azuis (peças simples feitas por código).
+- **Seu Gervásio:** macacão de verdade e bigode maior. **Professora:** casaco roxo aberto com blusa branca.
+- **Todos:** sorriso.
+
+## Ainda diferente do pedido [observado]
+
+- Mangas quadradas e largas (o corpo em blocos empurra a roupa); corpo R15, não R6.
+- Kromo: as alças da mochila somem dentro do moletom (sobram pedaços pretos no ombro); a sola branca não aparece.
+- Nina: o cabelo tampa parte do rosto e das sardas de um lado; as joelheiras são blocos lisos.
+- Seu Gervásio: macacão azul-petróleo, não azul-royal; botina quase preta. Professora: saia até o chão, não até o joelho.
+
+## Exportar para o Blender: ainda não feito
+
+"Export Selection" (botão direito no boneco ou menu Arquivo) só aceita o mouse de verdade. Em 15/12 a sessão pediu o
+controle da tela, mas o botão do mouse estava pressionado no PC e o Studio não recebeu os cliques. Tentar de novo com o PC livre.
