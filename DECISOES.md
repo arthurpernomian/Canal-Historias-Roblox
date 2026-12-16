@@ -1544,3 +1544,6 @@ com a Ana, elas precisam ser regravadas.
 **16/12/2026, duas sessões:** [usuário] "Eu preciso rodar o projeto do kromo 3D em sessão com ambiente local e ambiente na nuvem e eu qeuro que cada sessão desempenhe o que tem de melhor...
 Elas precisam conversar e andar juntas. São ambas o mesmo projeto." e "Organize e crie nomes faceis de identificar". Substitui a regra de 10/12 (uma sessão por vez). Regras em
 `COLABORACAO.md`; nomes: KROMO · PC e KROMO · NUVEM [minha escolha].
+
+**16/12/2026, o S04 em 3D vai ao ar:** [usuário] "Short novo no ar" (pergunta da NUVEM: o S04 em 3D entra como Short novo ou fica só como teste?). O S04 3D com a Ana
+será postado como um Short novo; o S04 em 2D continua no ar.

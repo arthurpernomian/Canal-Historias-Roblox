@@ -1,7 +1,7 @@
 # 001: voz do S04 com a Ana e roteiro de cenas
 - para: nuvem
 - de: pc
-- estado: aberta
+- estado: fazendo
 - criada: 2026-12-16
 ## Pedido
 O usuário quer o Short "preso no armário com a minha crush" inteiro no estilo 3D aprovado, agora com a **Ana** no lugar da Nina.
