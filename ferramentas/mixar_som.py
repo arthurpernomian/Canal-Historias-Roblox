@@ -8,7 +8,7 @@
 #   {"voz": "caminho/narracao.mp3", "palavras": "caminho/palavras.json",   (formato {"palavras": [[ini, fim, "palavra"], ...]})
 #    "cache": "producao/som-cache",                                        (onde guardar músicas e efeitos baixados; fora do git)
 #    "musica_db": -9, "duck_db": 4, "lufs_final": -11, "cauda_s": 1.5,
-#    "musicas": {"nome": {"url": "...", "credito": "..."}},
+#    "musicas": {"nome": {"url": "...", "credito": "..."}},   (ou "arquivo": caminho local, fora do git)
 #    "efeitos": {"nome": {"id": 2902, "titulo": "...", "ate_s": 2.0}},   (Mixkit: baixa o -preview.mp3)
 #    "trilha": [{"musica": "nome", "de": 0, "ate": 199, "de_lado": "inicio", "ate_lado": "inicio",
 #                "pos_s": 0, "entra_s": 0.05, "sai_s": 0.4, "db": 0, "corte_seco": false}, ...],
@@ -122,7 +122,10 @@ def main():
             nome = t['musica']
             if nome not in fontes:
                 info = m['musicas'][nome]
-                x = ler(baixar(info['url'], os.path.join(cache, 'musica', os.path.basename(info['url']))))
+                if info.get('url'):
+                    x = ler(baixar(info['url'], os.path.join(cache, 'musica', os.path.basename(info['url']))))
+                else:  # arquivo local (fora do git), caminho relativo ao mapa
+                    x = ler(cam(info['arquivo']))
                 fontes[nome] = x * db(-16 - lufs(x, medidor))
             src = fontes[nome]
             ini = tempo(t['de'], pal, t.get('de_lado', 'inicio')) + t.get('de_desloc_s', 0)

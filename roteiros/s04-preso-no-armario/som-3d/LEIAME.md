@@ -50,3 +50,16 @@ Este trabalho seguiu o guia (mapa de som por cena, assinatura sonora, tema recor
 - Música −3 dB no mapa (medida: −7,0 dB em relação à voz, igual à versão anterior); −11,5 LUFS; transcrição 99% igual à voz sozinha [medido].
 - Não usei música famosa com dono (pop, funk, trilha de jogo): o YouTube bloquearia ou tiraria o dinheiro do vídeo [minha escolha]. Opção a testar se ele quiser
   algo mais "gamer": músicas da NCS (NoCopyrightSounds), livres para YouTube com crédito.
+
+## Versão 4 (16/12/2026): de volta à 1ª, plim mais alto, "Numbers" no começo
+- O usuário: "O primeiro modelo de som que você me mandou está muito bom, só queria trocar a primeira música que aparece nele por outra. E o efeito sonoro
+  que eu comentei do começo ficou bom o que você trocou, mas quero ele mais alto. Na música do começo coloque a mesma música que o cutski e o Ryex usam",
+  "A música é Numbers" e "tire o áudio da pessoa falando, quero só a música de fundo da música" [usuário].
+- Feito: as músicas da versão 2 de volta; o plim 271 ficou **6 dB mais alto** (de −4 para +2 no mapa). O `s04-som-completo.mp3` é esta versão, ainda com a
+  Pixel Peeker Polka no começo, **guardando a vaga**.
+- A música: o Shazam reconheceu nos Shorts r1 e r7 do Ryex **"Numbers", do TEMPOREX** (no r3, "Fallen Down (Slowed/Reverb)", AmazedPSN) [medido].
+  É uma música lançada nas plataformas (álbum "Numbers", 2:07), **com dono**: não achei licença livre. Usar no vídeo pode dar reivindicação de direitos
+  autorais no YouTube (o dinheiro do vídeo vai para o dono, ou o vídeo fica bloqueado em alguns lugares). Não tirei a música do vídeo do Ryex (seria copiar o
+  áudio do vídeo dele, com os efeitos dele junto) [minha escolha].
+- Para pôr: o usuário manda o arquivo da música; o Demucs tira a voz de quem canta (fica só a batida); entra no mapa como `"numbers": {"arquivo": ...}` no
+  lugar da `polka` do 1º trecho (o `mixar_som.py` já aceita arquivo local, fora do git).

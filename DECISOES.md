@@ -1568,3 +1568,8 @@ e `ferramentas/mixar_som.py` (mapa de som preso às palavras). Esperando o ouvid
 **16/12/2026, som do S04 3D, versão 3:** [usuário] "Bem no começo tem um efeito sonoro. quero que substitua ele por um mais curto e mais fino tipo o som do
 minecraft xp. Quero que troque a música de fundo por uma mais conhecida" e "Trocar as músicas". Feito: plim curto do Mixkit (271) no começo e as músicas mais
 conhecidas do Kevin MacLeod (detalhes em `roteiros/s04-preso-no-armario/som-3d/LEIAME.md`).
+
+**16/12/2026, som do S04 3D, versão 4:** [usuário] "O primeiro modelo de som que você me mandou está muito bom, só queria trocar a primeira música... o efeito
+sonoro... do começo ficou bom..., mas quero ele mais alto. Na música do começo coloque a mesma música que o cutski e o Ryex usam", "A música é Numbers",
+"tire o áudio da pessoa falando, quero só a música de fundo da música". A v2 é a base aprovada; plim 6 dB mais alto. A música é "Numbers" (TEMPOREX), com dono:
+muda a regra "não copiar música das referências" a pedido dele; esperando o arquivo e avisado do risco de reivindicação no YouTube.
