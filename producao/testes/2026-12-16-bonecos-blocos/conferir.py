@@ -1,4 +1,4 @@
-"""Fotos de prova. Uso: blender -b --python conferir.py -- SAIDA [kromo|rostos|grupo ...]"""
+"""Fotos de prova. Uso: blender -b --python conferir.py -- SAIDA [kromo|rostos|grupo|cabelos ...]"""
 import os
 import sys
 
@@ -62,8 +62,21 @@ def foto(nome, loc, alvo, lente, res):
     bpy.ops.render.render(write_still=True)
 
 
-K = B.kromo()
 V = (810, 1080)
+if 'cabelos' in quais:
+    import cabelos
+    for n in ('solto', 'espetado', 'panela'):
+        K = B.kromo(topo=cabelos.TOPOS[n])
+        r6.pose(K, 1)
+        estilo.rosto(K, 1, 'confiante', 'lado')
+        if n == 'panela':
+            estilo.rosto(K, 1, 'arregalado', 'o')
+        foto(n + '1', (0, -17, 3.6), (0, 0, 3.0), 72, V)
+        foto(n + '2', (-3.4, -8.2, 5.4), (0, 0, 4.75), 84, V)
+        foto(n + '3', (6, 7.5, 6.2), (0, 0, 4.75), 84, V)
+        for o in [K['raiz'], *K['raiz'].children_recursive]:
+            bpy.data.objects.remove(o, do_unlink=True)
+K = B.kromo()
 if 'kromo' in quais:
     estilo.rosto(K, 1, 'aberto', 'reta')
     foto('k1frente', (0, -17, 3.6), (0, 0, 3.0), 72, V)

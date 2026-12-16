@@ -9,7 +9,8 @@ vermelho, mas com a camisa e tenis verdes. Sem cabelo e um pintinho amarelo na c
 |---|---|
 | `rostos.py` | 10 olhos e 11 bocas desenhados por código (nossos, não copiados); `python -I rostos.py folha.png` gera uma folha |
 | `blocos.py` | `kromo()`, `nina()`, `gervasio()`, `professora()`, `contorno()`, `pintinho()`, `lagrimas()` |
-| `conferir.py` | fotos: `blender -b --python conferir.py -- SAIDA [kromo rostos grupo]` |
+| `cabelos.py` | as 3 opções de cabeça do Kromo: `solto`, `espetado`, `panela` (`kromo(topo=cabelos.TOPOS[nome])`) |
+| `conferir.py` | fotos: `blender -b --python conferir.py -- SAIDA [kromo rostos grupo cabelos]` |
 | `kromo-corpo.png`, `kromo-rostos.png`, `grupo.png` | as fotos desta versão |
 
 - Corpo: tronco 2 x 2 x 1, braços e pernas 1 x 2 x 1, quina quase viva, sem mãos nem dobra de cotovelo e joelho.
@@ -18,7 +19,7 @@ vermelho, mas com a camisa e tenis verdes. Sem cabelo e um pintinho amarelo na c
 - Não usa malhas do Roblox Studio.
 
 ## Falta
-1. O usuário avaliar.
+1. O usuário escolher a cabeça do Kromo: pintinho, `opcao-solto.jpg`, `opcao-espetado.jpg` ou `opcao-panela.jpg`.
 2. Pôr estes bonecos na cena do S04 (`../2026-12-15-bonecos-blender/cena.py`). Eles não têm dedos nem cotovelo: tirar
    `bs.dedos` e `bs.dobra`, e rever cadeado, chaveiro, pizza e câmera.
 3. Erros da cena que o usuário apontou em 16/12: **a menina atravessa a porta** e **a ventilação está bugada**.

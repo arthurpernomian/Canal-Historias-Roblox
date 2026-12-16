@@ -241,7 +241,7 @@ def _membro(faixas, cima, baixo, forte, frente=None, dobras=0):
     return f
 
 
-def kromo(base=(0, 0, 0), nome='kromo'):
+def kromo(base=(0, 0, 0), nome='kromo', topo=None):
     """Camisa e tênis verdes, calça preta, sem cabelo, com o pintinho na cabeça e o contorno preto."""
     F = 1.0
 
@@ -259,7 +259,7 @@ def kromo(base=(0, 0, 0), nome='kromo'):
               face(1, 2, [(1, VERDE)], F, 5, 9), face(2, 1, [(1, VERDE)], F),
               _membro([(0.46, VERDE), (1, PELE)], VERDE, PELE, F, dobras=0),
               _membro([(0.73, PRETO), (0.92, VERDE), (1, '#f1efe8')], PRETO, '#d8d6ce', F, tenis), PELE, F, 'azul')
-    pintinho(J)
+    (topo or pintinho)(J)                            # topo: o que vai na cabeça (ver cabelos.py)
     contorno(J)
     return J
 
