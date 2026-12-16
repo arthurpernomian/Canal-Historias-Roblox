@@ -3,45 +3,45 @@
  "voz": "../narracao/03-kromo-3d/narracao.mp3",
  "palavras": "../narracao/03-kromo-3d/palavras.json",
  "cache": "../../../producao/som-cache",
- "musica_db": -5,
+ "musica_db": -3,
  "duck_db": 4,
  "lufs_final": -11,
  "cauda_s": 2.0,
  "musicas": {
   "polka": {
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pixel%20Peeker%20Polka%20-%20faster.mp3",
-   "credito": "\"Pixel Peeker Polka - faster\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+   "credito": "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
   },
   "misterio": {
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery%204.mp3",
-   "credito": "\"Comfortable Mystery 4\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
+   "credito": "\"Investigations\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
   },
   "noite": {
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bump%20in%20the%20Night.mp3",
-   "credito": "\"Bump in the Night\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+   "credito": "\"Sneaky Snitch\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
   },
   "doninha": {
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Scheming%20Weasel%20faster.mp3",
-   "credito": "\"Scheming Weasel faster\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3",
+   "credito": "\"Fluffing a Duck\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
   },
   "tema": {
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreamy%20Flashback.mp3",
-   "credito": "\"Dreamy Flashback\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+   "credito": "\"Carefree\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
   },
   "festa": {
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Merry%20Go.mp3",
-   "credito": "\"Merry Go\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
-  },
-  "fuga": {
    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Run%20Amok.mp3",
    "credito": "\"Run Amok\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+  },
+  "fuga": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hall%20of%20the%20Mountain%20King.mp3",
+   "credito": "\"Hall of the Mountain King\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
   }
  },
  "efeitos": {
   "abertura": {
-   "id": 2902,
-   "titulo": "Movie impact intro presentation",
-   "ate_s": 2.5
+   "id": 271,
+   "titulo": "Space coin win notification",
+   "ate_s": 0.5
   },
   "brilho": {
    "id": 3083,
@@ -403,7 +403,7 @@
    "musica": "tema",
    "de": 432,
    "ate": 460,
-   "pos_s": 30,
+   "pos_s": 25,
    "entra_s": 1.2,
    "sai_s": 0.3,
    "db": -1,
@@ -422,7 +422,7 @@
    "musica": "festa",
    "de": 538,
    "ate": 596,
-   "pos_s": 40,
+   "pos_s": 0,
    "entra_s": 1.0,
    "sai_s": 0.25,
    "db": -3,
@@ -446,7 +446,7 @@
    "palavra": 0,
    "lado": "inicio",
    "desloc_s": 0,
-   "db": 0
+   "db": -4
   },
   {
    "efeito": "brilho",

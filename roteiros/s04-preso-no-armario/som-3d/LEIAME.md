@@ -38,3 +38,15 @@ Este trabalho seguiu o guia (mapa de som por cena, assinatura sonora, tema recor
   Medido: música −7,2 dB e efeitos −7,9 dB em relação à voz (média).
 - **Conferência:** a transcrição da trilha mixada ficou **99% igual** à da voz sozinha: a música e os efeitos não encobrem palavras [medido].
   Não ouvi (não consigo): o ouvido do usuário decide.
+
+## Versão 3 (16/12/2026): efeito do começo e músicas conhecidas
+- O usuário: "Bem no começo tem um efeito sonoro. quero que substitua ele por um mais curto e mais fino tipo o som do minecraft xp. Quero que troque a
+  música de fundo por uma mais conhecida" [usuário].
+- Começo: no lugar do impacto de cinema (2,5 s), o "Space coin win notification" do Mixkit (271): **0,16 s, nota limpa em 1.567 Hz** [medido], o mais
+  parecido com o XP do Minecraft entre 16 testados. O som do próprio Minecraft não pode (tem dono) [minha escolha].
+- Músicas trocadas pelas **mais conhecidas do Kevin MacLeod** (as de vídeo engraçado do YouTube; CC BY 4.0, sem risco de direitos):
+  abertura **Monkeys Spinning Monkeys**; trancados **Investigations**; 3 da manhã **Sneaky Snitch**; Turbinho **Fluffing a Duck**; Kromo e Ana **Carefree**;
+  livres **Run Amok**; a fuga **Hall of the Mountain King** (Na gruta do rei da montanha); o fim volta para a Monkeys Spinning Monkeys.
+- Música −3 dB no mapa (medida: −7,0 dB em relação à voz, igual à versão anterior); −11,5 LUFS; transcrição 99% igual à voz sozinha [medido].
+- Não usei música famosa com dono (pop, funk, trilha de jogo): o YouTube bloquearia ou tiraria o dinheiro do vídeo [minha escolha]. Opção a testar se ele quiser
+  algo mais "gamer": músicas da NCS (NoCopyrightSounds), livres para YouTube com crédito.
