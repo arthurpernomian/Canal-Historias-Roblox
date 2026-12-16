@@ -1,0 +1,1 @@
+atempo=1.12,highpass=f=70,afftdn=nr=6:nf=-50,equalizer=f=140:t=o:w=1:g=3,equalizer=f=350:t=o:w=1:g=-2,equalizer=f=3000:t=o:w=1:g=1.5,equalizer=f=5500:t=o:w=1:g=3.5,equalizer=f=7500:t=o:w=0.8:g=4,equalizer=f=10500:t=o:w=0.6:g=-3,loudnorm=I=-16:TP=-1.5:LRA=11

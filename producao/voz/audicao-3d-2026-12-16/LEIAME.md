@@ -41,3 +41,12 @@ femininas também e pode ser em outros idiomas".
 - O chiado [medido com `medir_chiado.py`]: não era ruído nas pausas (piso −57 dB), e sim um excesso de agudos entre 8 e 12 kHz na voz trocada (−29 dB, acima dos −32 de 6 a 8 kHz;
   no Matheus os agudos caem de forma suave). Depois do tratamento: 6-8 kHz −35 e 8-12 kHz −35 (sem o pico); presença (2,5-4 kHz) de −19 para −17 dB; 12% mais rápida.
 - Situação: enviada ao usuário para ouvir. Se aprovar, é a receita da voz do Kromo 3D.
+
+## O tratamento refeito (16/12/2026)
+
+- O usuário: "Ficou ruim o áudio que você me mandou. Só faz um tratamento do áudio de forma que ele saia mais limpo e nítido. Assim está abafado o som" [usuário].
+- O erro: o `arthur-final` cortou demais os agudos (−7 dB em 10 kHz e o de-esser): 4 a 12 kHz caíram para −29/−35/−35 dB, mais escuro que a própria voz crua.
+  **Lição [minha escolha]:** não cortar agudos para tirar chiado; igualar o equilíbrio ao de uma voz que soa limpa (o Matheus) e conferir por faixas (`bandas.py`).
+- Novo: `arthur-limpo.mp3`, do mesmo `arthur-rapido-cru.mp3`, com o filtro de `filtro-limpo.txt` (mais corpo em 140 Hz, menos embolado em 350 Hz, agudos de 5 a 8 kHz
+  de volta, só −3 dB estreito em 10,5 kHz, redução de ruído leve, 12% mais rápida). Faixas (0-300 Hz até 12 kHz+): Matheus −5 −3 −8 −22 −25 −25 −28 −43;
+  limpo −10 −2 −8 −16 −23 −26 −27 −41 [medido]. Enviado ao usuário.
