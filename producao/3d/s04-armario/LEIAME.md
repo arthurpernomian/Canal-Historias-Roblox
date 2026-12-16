@@ -19,5 +19,6 @@ Tarefa 002 (pedido do usuário em 16/12/2026). Segue a skill `kromo-blocos-3d`. 
 4. A cena do armário aprovada entra com `KROMO_VOZ=03-kromo-3d KROMO_QPS=30 blender -b --python cena_viva.py -- QUADROS --res 720x1280 --amostras 24`: ela cria só os quadros dela, no ritmo da voz nova.
 
 ## Onde está
-- Todos os planos prontos e conferidos em fotos (16/12/2026). Prévia inteira em 720x1280 na voz nova: em render.
+- Todos os planos prontos e conferidos em fotos (16/12/2026). Prévia inteira em 720x1280 na voz nova, conferida em folhas de quadros: 4.598 quadros (153 s).
+- Corrigido na conferência: o placar fica 148 a 148 depois que a Ana pinta, as mochilas não somem no fim e a abertura não corta os rostos.
 - Falta: o usuário avaliar a prévia; depois a versão final em 1080x1920 a 60 quadros (`--qps 60`, `KROMO_QPS=60`).

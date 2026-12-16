@@ -173,7 +173,9 @@ def grafismo(im, t):
             ini = t0 + 0.13 * k
             u = (t - ini) / 1.1
             if 0 < u < 1:
-                x = 2 * L * r.uniform(0.08, 0.92) + 14 * math.sin(t * 6 + k)
+                q = r.uniform(0.08, 0.92)
+                q = q if t0 > 2 else (0.02 + 0.1 * q if q < 0.5 else 0.88 + 0.1 * q)      # na abertura, só nas bordas: os rostos ficam livres
+                x = 2 * L * q + 14 * math.sin(t * 6 + k)
                 coracao(d, x, 2 * A * (0.62 - 0.42 * u), 2 * L * 0.045 * min(1, u * 6) * r.uniform(0.7, 1.25), (255, 64, 92, int(255 * min(1, (1 - u) * 3))))
             else:
                 r.uniform(0, 1), r.uniform(0, 1)
@@ -223,7 +225,7 @@ def acerta(a):
         lista[:] = [(N(x[0]), *x[1:]) for x in lista]
     for lista in (CORACOES, CONTADOR, TRILHA):
         lista[:] = [(N(x[0]), N(x[1]), *x[2:]) for x in lista]
-    a.ate = min(a.ate, PAL[-1][1] + 0.9)
+    a.ate = min(a.ate, float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a.som], capture_output=True, text=True).stdout) if a.som else PAL[-1][1] + 0.9)
 
 
 def main():
@@ -233,13 +235,17 @@ def main():
     p.add_argument('--de', type=float, default=0.0)
     p.add_argument('--ate', type=float, default=223.9, help='na voz nova, o fim em segundos dela')
     p.add_argument('--voz', default='03-kromo-3d')
+    p.add_argument('--som', default=os.path.join(RAIZ, 'roteiros', 's04-preso-no-armario', 'som-3d', 's04-som-completo.mp3'), help="trilha pronta (voz, música e efeitos, feita pela NUVEM); '' = mixar aqui")
     p.add_argument('--qps', type=int, default=30)
     p.add_argument('--crf', type=int, default=18)
     a = p.parse_args()
     acerta(a)
     tmp = os.path.join(MR.CACHE, 'montagem-s04')
     os.makedirs(tmp, exist_ok=True)
-    audio(os.path.join(tmp, 'audio.wav'), a.de, a.ate)
+    if a.som:
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', str(a.de), '-t', str(a.ate - a.de), '-i', a.som, '-ar', str(SR), os.path.join(tmp, 'audio.wav')], check=True)
+    else:
+        audio(os.path.join(tmp, 'audio.wav'), a.de, a.ate)
     f0, n = round(a.de * a.qps) + 1, round((a.ate - a.de) * a.qps)
     ult = Image.open(os.path.join(a.quadros, f'q{f0:05d}.png')).convert('RGB')
     L, A = ult.size

@@ -150,11 +150,14 @@ HISTORIA = [
 MOSTRA = {'caderno': ['caderno'], 'soprando': ['balao_k', 'balao_a']}     # nome do plano -> objetos de mão que aparecem
 
 
+EMPATE = ('empate', 'mae do kromo', 'mae da ana', 'juntos no fim', 'normal')      # pelo nome: o tempo já vem na voz nova
+
+
 def mostra(J, meus):
     """Esconde os objetos de mão fora dos planos deles; o placar só vira 148 a 148 no fim."""
     for n, o in O.get('placar', {}).items():
         for p in meus:
-            o.hide_render = (n == 148) != (p['t'][0] > 208)
+            o.hide_render = (n == 148) != (p['nome'] in EMPATE)
             chave(o, 'hide_render', p['f'][0])
     for o in O.get('pum', []):                                         # a nuvem só existe no plano da campainha
         for p in meus:
