@@ -1573,3 +1573,6 @@ conhecidas do Kevin MacLeod (detalhes em `roteiros/s04-preso-no-armario/som-3d/L
 sonoro... do começo ficou bom..., mas quero ele mais alto. Na música do começo coloque a mesma música que o cutski e o Ryex usam", "A música é Numbers",
 "tire o áudio da pessoa falando, quero só a música de fundo da música". A v2 é a base aprovada; plim 6 dB mais alto. A música é "Numbers" (TEMPOREX), com dono:
 muda a regra "não copiar música das referências" a pedido dele; esperando o arquivo e avisado do risco de reivindicação no YouTube.
+
+**16/12/2026, a Numbers no S04 3D:** [usuário] "Eu aceito o risco" (da reivindicação de direitos autorais no YouTube por usar "Numbers", do TEMPOREX, no começo).
+Esperando o arquivo da música, mandado pelo usuário; depois: Demucs tira a voz, entra no 1º trecho do `mapa-som.json` e sai a versão final do som.
