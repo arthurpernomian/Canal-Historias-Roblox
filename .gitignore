@@ -36,3 +36,4 @@ analises/07-quadro-a-quadro/*/*-quadros.csv
 analises/07-quadro-a-quadro/*/*-log.txt
 analises/07-quadro-a-quadro/*/*-audio-log.txt
 producao/testes/*/*.mp4
+producao/som-cache/

@@ -1,0 +1,184 @@
+# Uso: python3 -I ferramentas/mixar_som.py MAPA.json SAIDA.mp3 [--sem-efeitos] [--sem-musica]
+#
+# Mixa a trilha completa de um vídeo (voz + música + efeitos) a partir de um mapa de som em JSON,
+# com cada música e cada efeito presos a uma PALAVRA da narração (o índice dela no palavras.json),
+# para o mapa continuar certo se a voz mudar de tempo. Criado em 16/12/2026 para o S04 em 3D.
+#
+# MAPA.json:
+#   {"voz": "caminho/narracao.mp3", "palavras": "caminho/palavras.json",   (formato {"palavras": [[ini, fim, "palavra"], ...]})
+#    "cache": "producao/som-cache",                                        (onde guardar músicas e efeitos baixados; fora do git)
+#    "musica_db": -9, "duck_db": 4, "lufs_final": -11, "cauda_s": 1.5,
+#    "musicas": {"nome": {"url": "...", "credito": "..."}},
+#    "efeitos": {"nome": {"id": 2902, "titulo": "...", "ate_s": 2.0}},   (Mixkit: baixa o -preview.mp3)
+#    "trilha": [{"musica": "nome", "de": 0, "ate": 199, "de_lado": "inicio", "ate_lado": "inicio",
+#                "pos_s": 0, "entra_s": 0.05, "sai_s": 0.4, "db": 0, "corte_seco": false}, ...],
+#    "eventos": [{"efeito": "nome", "palavra": 49, "lado": "inicio|fim", "desloc_s": 0, "db": -6}, ...],
+#    "eco": [{"de": 255, "ate": 258, "atraso_s": 0.28, "repeticoes": 3, "db": -9}]}
+# "de"/"ate" da trilha são índices de palavra (ou segundos, se vierem como texto "12.5s"); "pos_s" é de que segundo da
+# música começar. O volume de cada música é igualado (-16 LUFS) antes do "musica_db" + "db". A música abaixa "duck_db"
+# enquanto a voz fala (sidechain) e volta nas brechas. Cada efeito é igualado pelo pico e recebe o "db".
+# O resultado sai no "lufs_final" (o Ryex fica entre -10 e -12 LUFS), com teto de -1 dBTP. A voz começa no segundo 0,
+# então os tempos do palavras.json valem para o vídeo.
+import argparse
+import json
+import os
+import subprocess
+import urllib.request
+
+import numpy as np
+import pyloudnorm as pyln
+from scipy.ndimage import minimum_filter1d
+
+SR = 48000
+
+
+def ler(caminho):
+    """Lê qualquer áudio como estéreo float32 a 48 kHz (pelo ffmpeg)."""
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', caminho, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
+                       capture_output=True, check=True)
+    return np.frombuffer(p.stdout, dtype=np.float32).reshape(-1, 2).copy()
+
+
+def baixar(url, destino):
+    if not os.path.exists(destino):
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=120) as r, open(destino, 'wb') as f:
+            f.write(r.read())
+    return destino
+
+
+def db(x):
+    return 10 ** (x / 20)
+
+
+def lufs(x, medidor):
+    try:
+        v = medidor.integrated_loudness(x)
+    except Exception:
+        v = -70
+    return v if np.isfinite(v) else -70
+
+
+def tempo(valor, palavras, lado='inicio'):
+    if isinstance(valor, str) and valor.endswith('s'):
+        return float(valor[:-1])
+    if valor >= len(palavras):
+        return palavras[-1][1] + 0.3
+    return palavras[valor][0] if lado == 'inicio' else palavras[valor][1]
+
+
+def rampa(n, entra, sai):
+    g = np.ones(n, dtype=np.float32)
+    a, b = min(n, int(entra * SR)), min(n, int(sai * SR))
+    if a > 0:
+        g[:a] = np.linspace(0, 1, a)
+    if b > 0:
+        g[n - b:] *= np.linspace(1, 0, b)
+    return g
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('mapa')
+    ap.add_argument('saida')
+    ap.add_argument('--sem-efeitos', action='store_true')
+    ap.add_argument('--sem-musica', action='store_true')
+    a = ap.parse_args()
+    base = os.path.dirname(os.path.abspath(a.mapa))
+    with open(a.mapa, encoding='utf-8') as f:
+        m = json.load(f)
+    def cam(p):
+        return p if os.path.isabs(p) else os.path.normpath(os.path.join(base, p))
+    with open(cam(m['palavras']), encoding='utf-8') as f:
+        pal = json.load(f)['palavras']
+    cache = cam(m.get('cache', 'som-cache'))
+    medidor = pyln.Meter(SR)
+
+    voz = ler(cam(m['voz']))
+    total = len(voz) + int(m.get('cauda_s', 1.5) * SR)
+    voz = np.pad(voz, ((0, total - len(voz)), (0, 0)))
+
+    # envelope da voz para abaixar a música enquanto ela fala
+    mono = np.abs(voz.mean(1))
+    jan = int(0.03 * SR)
+    env = np.sqrt(np.convolve(mono ** 2, np.ones(jan) / jan, mode='same'))
+    ativo = (env > db(-38)).astype(np.float32)
+    # ataque rápido, soltura lenta
+    lis = np.zeros_like(ativo)
+    at, so = 1 - np.exp(-1 / (0.03 * SR)), 1 - np.exp(-1 / (0.35 * SR))
+    v = 0.0
+    for i in range(0, len(ativo), 64):
+        alvo = ativo[i:i + 64].max()
+        v += (alvo - v) * (at if alvo > v else so) * 64
+        v = min(1.0, max(0.0, v))
+        lis[i:i + 64] = v
+    duck = db(-m.get('duck_db', 4) * lis)
+
+    musica = np.zeros_like(voz)
+    if not a.sem_musica:
+        fontes = {}
+        for t in m['trilha']:
+            nome = t['musica']
+            if nome not in fontes:
+                info = m['musicas'][nome]
+                x = ler(baixar(info['url'], os.path.join(cache, 'musica', os.path.basename(info['url']))))
+                fontes[nome] = x * db(-16 - lufs(x, medidor))
+            src = fontes[nome]
+            ini = tempo(t['de'], pal, t.get('de_lado', 'inicio')) + t.get('de_desloc_s', 0)
+            fim = tempo(t['ate'], pal, t.get('ate_lado', 'inicio')) + t.get('ate_desloc_s', 0)
+            i0, n = max(0, int(ini * SR)), int((fim - max(0, ini)) * SR)
+            p0 = int(t.get('pos_s', 0) * SR)
+            trecho = src[p0:p0 + n]
+            while len(trecho) < n:  # repete a música se acabar
+                trecho = np.concatenate([trecho, src[:n - len(trecho)]])
+            sai = 0.02 if t.get('corte_seco') else t.get('sai_s', 0.4)
+            trecho = trecho * rampa(n, t.get('entra_s', 0.05), sai)[:, None] * db(m.get('musica_db', -9) + t.get('db', 0))
+            musica[i0:i0 + n] += trecho[:total - i0]
+        musica *= duck[:, None]
+
+    efeitos = np.zeros_like(voz)
+    if not a.sem_efeitos:
+        for e in m['eventos']:
+            info = m['efeitos'][e['efeito']]
+            url = info.get('url') or f"https://assets.mixkit.co/active_storage/sfx/{info['id']}/{info['id']}-preview.mp3"
+            x = ler(baixar(url, os.path.join(cache, 'efeitos', f"{info['id']}.mp3")))
+            x = x[int(info.get('de_s', 0) * SR):]
+            if info.get('ate_s'):
+                x = x[:int(info['ate_s'] * SR)]
+            x = x * rampa(len(x), 0.005, min(0.15, len(x) / SR / 4))[:, None]
+            x = x / (np.abs(x).max() + 1e-9) * db(-6 + e.get('db', 0))
+            t0 = tempo(e['palavra'], pal, e.get('lado', 'inicio')) + e.get('desloc_s', 0)
+            i0 = max(0, int(t0 * SR))
+            n = min(len(x), total - i0)
+            efeitos[i0:i0 + n] += x[:n]
+
+    for e in m.get('eco', []):
+        t0, t1 = tempo(e['de'], pal), tempo(e['ate'], pal, 'fim')
+        seg = voz[int(t0 * SR):int(t1 * SR)]
+        for r in range(1, e.get('repeticoes', 3) + 1):
+            i0 = int((t0 + r * e.get('atraso_s', 0.28)) * SR)
+            n = min(len(seg), total - i0)
+            efeitos[i0:i0 + n] += seg[:n] * db(e.get('db', -9) - 5 * (r - 1))
+
+    mix = voz + musica + efeitos
+    mix *= db(m.get('lufs_final', -11) - lufs(mix, medidor))
+    # limitador simples: segura os picos em -1 dBTP sem mudar o resto
+    teto = db(-1.0)
+    pico = np.abs(mix).max(1)
+    g = np.minimum(1.0, teto / np.maximum(pico, 1e-9))
+    jan = int(0.005 * SR)
+    g = minimum_filter1d(g, jan * 4)  # alarga cada redução para os lados
+    g = np.convolve(g, np.ones(jan * 2) / (jan * 2), mode='same')  # suaviza (sem estalo)
+    mix = np.clip(mix * g[:, None], -teto, teto)
+
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-',
+                        '-b:a', '256k', a.saida], input=mix.astype(np.float32).tobytes(), check=True)
+    final = lufs(mix, medidor)
+    rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
+    print(f'ok: {a.saida} ({len(mix) / SR:.1f} s, {final:.1f} LUFS; música {rms(musica) - rms(voz):+.1f} dB e '
+          f'efeitos {rms(efeitos) - rms(voz):+.1f} dB em relação à voz, {len(m["eventos"])} efeitos)')
+
+
+if __name__ == '__main__':
+    main()

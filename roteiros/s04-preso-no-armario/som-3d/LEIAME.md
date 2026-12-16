@@ -1,0 +1,40 @@
+# S04 em 3D: o som (música, efeitos e mixagem) — 16/12/2026, NUVEM
+
+Pedido: "Eu preciso de uma música no fundo que chame mais a atenção e efeitos sonoros mais chamativos. A parte do audio é extremamente importante...
+eu queria colocar uma música no fundo que chama bastante a atenção igual as que o ryex coloca nos vídeos dele. os efeitos sonoros também" [usuário].
+O usuário mandou um guia de áudio cinematográfico para testar; **não foi salvo no repositório** (pedido dele: "Não salve esse arquivo... Quero testar").
+Este trabalho seguiu o guia (mapa de som por cena, assinatura sonora, tema recorrente, silêncio estratégico, eco, ducking, checklist).
+
+- **`s04-som-completo.mp3`**: a trilha inteira (voz + música + efeitos), 153,3 s, **−11,5 LUFS** (Ryex: −10,3 a −11,9). A voz começa no segundo 0:
+  os tempos do `narracao/03-kromo-3d/palavras.json` valem para o vídeo.
+- **`mapa-som.json`**: o mapa (cada música e cada efeito preso a uma palavra). Mixar de novo: `python3 -I ferramentas/mixar_som.py roteiros/s04-preso-no-armario/som-3d/mapa-som.json SAIDA.mp3`
+  (baixa músicas e efeitos para `producao/som-cache/`, fora do git).
+
+## O som do Ryex [medido em r1, r3 e r7, do Drive; Demucs + classificador AudioSet (AST)]
+- Música **sem bateria**, de teclado, órgão e sintetizador (o classificador ouve "theremin", órgão, teclado e um grave que zumbe), clara (ré maior em r1 e r7),
+  72/144 ou 96/136 BPM; **constante e alta**: a faixa sem voz fica 0,7 a 3,6 dB **acima** da voz (inclui os efeitos).
+- Efeitos de sino, plim, vidro e pancada; volume final −10 a −12 LUFS. Não deu para "ouvir" com um modelo de áudio (a OpenAI está sem créditos).
+
+## O que foi feito
+- **Músicas** (Kevin MacLeod, CC BY 4.0, o compositor já usado no canal; o crédito vai na descrição), uma por virada da história:
+  | Trecho (palavras) | Música | Por quê |
+  |---|---|---|
+  | 0 a "Clec" | Pixel Peeker Polka - faster | abertura engraçada e rápida; **corta seco no "Clec"** (silêncio) |
+  | escola apagou a "Hora dez" | Comfortable Mystery 4 | trancados: mistério de teclado (o timbre mais perto do Ryex) |
+  | 3 da manhã a "Era o Turbinho" | Bump in the Night | medo; corta seco antes da revelação |
+  | Turbinho a "parou de brigar" | Scheming Weasel faster | alívio cômico |
+  | "parou de brigar" a "foi aí que ela viu" | Dreamy Flashback | **tema do Kromo e da Ana**, 1ª vez, interrompido pela descoberta |
+  | "Quem tira a porta" a "Domingo" | Merry Go | livres: festa |
+  | as estrelas | Dreamy Flashback | o tema volta e se completa |
+  | "Segunda, seis da manhã" a "Naquele dia" | Run Amok | a fuga |
+  | a volta para casa | Merry Go (baixa) | para antes do "Normal" (silêncio) |
+  | depois do "Normal" | Pixel Peeker Polka | o tema da abertura fecha o vídeo |
+- **81 efeitos do Mixkit** (licença grátis, aprovada), a cada ~1,9 s: impacto de cinema na abertura, pum, boing, martelo, placar de fliperama, trombone,
+  pulo, balões, tique-taque, disco arranhado no "Calma:", piano de falha, chave e cadeado no "Clec", interruptor, alarme, drone, **um sino de relógio
+  em todo "Hora..."** (assinatura sonora do contador), bola de basquete, batidas na porta, coração acelerado, robô, risada, harpa, coral nos desenhos,
+  riser até as "dobradiças" e impacto épico, fase completa, forno, deslizada de meia, despertador, fritura no "frito", balões, fantasma, ronco, "empate"
+  de videogame e vinheta no fim. **Eco** na voz em "a gente gritou socorro" (o eco gritou junto).
+- **Mixagem:** música −5 dB em relação à voz, abaixando 4 dB enquanto a voz fala e voltando nas brechas; efeitos pelo pico; −11 LUFS e teto −1 dBTP.
+  Medido: música −7,2 dB e efeitos −7,9 dB em relação à voz (média).
+- **Conferência:** a transcrição da trilha mixada ficou **99% igual** à da voz sozinha: a música e os efeitos não encobrem palavras [medido].
+  Não ouvi (não consigo): o ouvido do usuário decide.
