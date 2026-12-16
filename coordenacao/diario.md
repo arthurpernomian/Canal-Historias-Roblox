@@ -11,3 +11,4 @@
 - 16/12/2026 NUVEM: só 3D (decisão do usuário); S09 escrito e com voz; tarefa 003 aberta para o PC.
 - 16/12/2026 NUVEM: trilha do S09 pronta (61 efeitos, músicas livres); postagem.json do S09; recado ao PC.
 - 16/12/2026 NUVEM: S10 (O Labirinto, ep. 1) aprovado pelo usuário com 'nunca mais volta pra casa'; voz, trilha (voz de robô) e postagem prontas; tarefa 004 ao PC.
+- 16/12/2026 NUVEM: a pedido da RECRIAR · PC e com o ok do usuário ("Pode postar assim", avisado do duplo sentido), "Cachorro-quente" agendado no KuBo para 17/12 18h (https://youtu.be/KdLoOpHVYOg), com legenda própria e na playlist Shorts.
