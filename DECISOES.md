@@ -1610,3 +1610,6 @@ Roteiro do episódio 1 escrito (`roteiros/s10-labirinto-ep1/`), com a análise d
 **16/12/2026, O Labirinto ep. 1 aprovado:** [usuário] "Eu gostei, mas eu quero que a consequência seja nunca mais poder voltar para casa. Aprovado". A regra da voz
 virou "Quem não sair... nunca mais volta pra casa" (a série foi ajustada a isso). Voz, trilha e postagem prontas; tarefa 004 ao PC. `mixar_som.py` ganhou a
 "voz_robo" (a sombra) [minha escolha].
+
+**16/12/2026, S10, 2ª música:** [usuário] "Eu quero mudar só a segunda música de fundo que começa no segundo dezesseis mais ou menos. Precisa ser uma musica de
+suspensa/ação". Trocada por "Volatile Reaction" (Kevin MacLeod) [minha escolha], com Five Armies e Hitman em audição.

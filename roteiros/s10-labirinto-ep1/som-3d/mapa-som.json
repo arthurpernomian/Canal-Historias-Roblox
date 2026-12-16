@@ -13,8 +13,8 @@
    "credito": "\"Comfortable Mystery 4\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
   },
   "capuz": {
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hidden%20Agenda.mp3",
-   "credito": "\"Hidden Agenda\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Volatile%20Reaction.mp3",
+   "credito": "\"Volatile Reaction\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
   },
   "quarto": {
    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gathering%20Darkness.mp3",
@@ -501,10 +501,11 @@
    "musica": "capuz",
    "de": 53,
    "ate": 98,
-   "pos_s": 0,
+   "pos_s": 30,
    "entra_s": 0.05,
    "corte_seco": true,
-   "nota": "os homens de capuz; corta seco no escuro"
+   "nota": "os homens de capuz: Volatile Reaction (suspense e ação), pedido do usuário",
+   "db": 1
   },
   {
    "musica": "quarto",

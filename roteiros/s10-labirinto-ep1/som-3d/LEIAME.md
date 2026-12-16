@@ -9,3 +9,6 @@
   saco, tudo escuro, coração, giz, alarme baixo, tela, rádio chiando, porta de pedra, passo gigante e grave, tique-taque e sino de arrepio no relógio.
 - Conferência: transcrição 99,2% igual à voz sozinha; a fala da sombra se entende inteira; o "Kromo?" da Ana tinha sumido debaixo da música e ganhou uma
   baixa de 8 dB [medido]. Não ouvi.
+- **Versão 2 (16/12/2026):** "Eu quero mudar só a segunda música de fundo que começa no segundo dezesseis mais ou menos. Precisa ser uma musica de
+  suspensa/ação" [usuário]. A 2ª música (os homens de capuz, 14,6 a 26,5 s) virou **Volatile Reaction** (Kevin MacLeod, ação com tímpanos, 156 BPM),
+  a partir do segundo 30 dela (onde já está forte), +1 dB. Outras duas mixadas para comparar: Five Armies (do 27 s) e Hitman (do 12 s); audição enviada ao usuário.
