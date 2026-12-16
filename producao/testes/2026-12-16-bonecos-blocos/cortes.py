@@ -38,11 +38,11 @@ def raspado(c, n, dentro, comp=0.05):
         if not dentro(abs(az), el):
             continue
         d = rumo(az, el)
-        p = couro(az, el) + d * 0.026
+        p = couro(az, el) + d * 0.031
         alvo = TRAS * 0.8 - CIMA * 0.6 + rnd.normal(0, 0.12, 3)
         fl = uni(alvo - d * alvo.dot(d))
         L = comp * rnd.uniform(0.7, 1.3)
-        c.fios.append(np.array([p + (fl * s + d * 0.22 * s * (1 - 0.5 * s)) * L for s in np.linspace(0, 1, 5)]))
+        c.fios.append(np.array([p + (fl * s + d * 0.36 * s * (1 - 0.5 * s)) * L for s in np.linspace(0, 1, 5)]))
         c.tons.append(rnd.normal(-3.2, 0.5))
         feito += 1
 
@@ -171,6 +171,104 @@ def chama(J):
     _fim(J, c, 'kromo_cabelo_chama', nuca=13)
 
 
-CORTES = {'n-meio': meio, 'n-lado': lado, 'n-tigela': tigela, 'n-topete': topete, 'n-moicano': moicano, 'n-chama': chama}
-ROSTOS = {'n-meio': ('confiante', 'lado'), 'n-lado': ('aberto', 'sorriso'), 'n-tigela': ('arregalado', 'o'), 'n-topete': ('confiante', 'grin'),
+# ---------------------------------------------------------------- curtos ("Faca cabelos curtos", 16/12/2026)
+
+def _lados(c, comp=0.065, n=30000):
+    c.base = -1.5                                                        # cabelo curto: a ponta não clareia tanto
+    raspado(c, n, lambda q, el: el > _linha(q), comp)
+
+
+def semeia(c, n, dentro, fluxo, comp, larg, lev, gros=0.45):
+    """Mechas curtas espalhadas por igual (sem fileiras, para não parecer escama)."""
+    r = c.rnd
+    for i in range(n):
+        z = 1 - 1.5 * (i + 0.5) / n
+        az = (i * 137.508 + r.uniform(-5, 5) + 180) % 360 - 180
+        el = math.degrees(math.asin(z)) + r.uniform(-2, 2)
+        if not dentro(abs(az), el):
+            continue
+        d = rumo(az, el)
+        alvo = np.array(fluxo(d, r), float)
+        fl = uni(alvo - d * alvo.dot(d) + 1e-4)
+        k = lev * r.uniform(0.75, 1.25)
+        _livre(c, couro(az, el) - d * 0.02, (fl * 0.6 + d * (k + 0.35), fl + d * k, fl + d * k * 0.55 + r.normal(0, 0.12, 3)),
+               comp * r.uniform(0.75, 1.25), larg, gros, 110, 0.9)
+
+
+def raspadinho(J):
+    c = F.Cabelo(31)
+    _lados(c, 0.06, 60000)
+    _fim(J, c, 'kromo_curto_raspado', nuca=17)
+
+
+def franjinha(J):
+    """Curto, penteado para a frente, com a franja reta no meio da testa."""
+    c = F.Cabelo(32)
+    r = c.rnd
+    raspado(c, 22000, lambda q, el: _linha(q) < el < 30, 0.065)
+    c.base = -0.9
+    for vol, n, sobe in ((0.02, 40, 0), (0.04, 38, 5), (0.06, 36, 11), (0.085, 34, 18)):
+        for k in range(n):
+            az = -180 + 360 * (k + 0.5 * (vol in (0.04, 0.085))) / n + r.uniform(-4, 4)
+            el = np.interp(abs(az), (0, 45, 62, 90, 180), (33, 31, 22, 10, -2)) + sobe * r.uniform(0.5, 1.5) + r.uniform(-3, 3)
+            arco(c, rumo(az + r.uniform(-10, 10), 82), rumo(az, el), vol * 0.8, vol, 0.085, -0.15, fios=200, raiz=0.45, solta=0.08)
+    _fim(J, c, 'kromo_curto_franjinha', nuca=17)
+
+
+def baguncado(J):
+    """O cabelo solto em versão curta: mechas em camadas, cada uma para um lado, com pontas viradas."""
+    c = F.Cabelo(33)
+    r = c.rnd
+    raspado(c, 22000, lambda q, el: _linha(q) < el < 30, 0.07)
+    c.base = -0.6
+    for vol, n, sobe, vira in ((0.03, 25, 0, 0.35), (0.075, 24, 9, 0.6), (0.115, 20, 22, 0.8), (0.14, 12, 38, 0.9)):
+        for k in range(n):
+            az = -180 + 360 * (k + 0.5 * (vol in (0.075, 0.14))) / n + r.uniform(-6, 6)
+            el = np.interp(abs(az), (0, 45, 62, 90, 180), (38, 35, 22, 12, 2)) + sobe + r.uniform(-7, 6)
+            gira = r.choice((-1, 1)) * r.uniform(8, 34)
+            arco(c, rumo(az + gira, 84), rumo(az - gira * 0.4, min(el, 76)), vol * 0.7, vol, 0.105, vira, 0.4, 240, 0.45, 0.15)
+    _fim(J, c, 'kromo_curto_baguncado', nuca=17)
+
+
+def arrepiado(J):
+    """Curtinho, com pontinhas para cima."""
+    c = F.Cabelo(34)
+    _lados(c)
+    semeia(c, 1500, lambda q, el: el > max(36 if q > 62 else 44, _linha(q)), lambda d, r: CIMA * 0.8 + TRAS * 0.45 + r.normal(0, 0.22, 3), 0.27, 0.042, 1.2, 0.7)
+    _fim(J, c, 'kromo_curto_arrepiado', nuca=17)
+
+
+def ladinho(J):
+    """Curto, com risca e penteado para o lado."""
+    c = F.Cabelo(35)
+    r = c.rnd
+    _lados(c)
+    for vol, n, sobe in ((0.01, 14, 0), (0.045, 13, 10), (0.07, 11, 22)):
+        for k in range(n):
+            u = k / (n - 1)
+            az = -np.interp(u, (0, 0.2, 0.5, 1), (36, 62, 100, 168)) + r.uniform(-4, 4)
+            el = np.interp(u, (0, 0.2, 0.5, 1), (44, 30, 24, 20)) + sobe * (0.3 if u < 0.15 else 1) + r.uniform(-3, 3)
+            arco(c, (0.36, -0.60 + 1.0 * u, 0.80), rumo(az, el), vol, vol + 0.035, 0.115, 0.15, raiz=0.6, solta=0.10)
+    _fim(J, c, 'kromo_curto_ladinho', nuca=17)
+
+
+def topetinho(J):
+    """Lados raspados e um topete baixo, só na frente."""
+    c = F.Cabelo(36)
+    r = c.rnd
+    _lados(c)
+    for y, n, comp, alto in ((0.36, 7, 0.28, 0.2), (0.20, 8, 0.32, 0.25), (0.04, 8, 0.36, 0.35), (-0.12, 9, 0.42, 0.5), (-0.28, 9, 0.48, 0.8), (-0.42, 10, 0.52, 1.2), (-0.53, 10, 0.54, 1.6)):
+        for k in range(n):
+            x = -0.47 + 0.94 * k / (n - 1) + r.uniform(-0.03, 0.03)
+            jx = x * 0.25 + 0.1 + r.uniform(-0.15, 0.15)
+            _livre(c, casca((x, y, 0.62), 0) * 0.97, ((jx, -0.3 if y < -0.3 else 0.1, alto), (jx, 0.35, alto * 0.8), (jx, 1, 0.25 * alto)), comp * r.uniform(0.85, 1.15), 0.105)
+    _fim(J, c, 'kromo_curto_topetinho', nuca=17)
+
+
+CORTES = {'c-raspadinho': raspadinho, 'c-franjinha': franjinha, 'c-baguncado': baguncado, 'c-arrepiado': arrepiado,
+          'c-ladinho': ladinho, 'c-topetinho': topetinho,
+          'n-meio': meio, 'n-lado': lado, 'n-tigela': tigela, 'n-topete': topete, 'n-moicano': moicano, 'n-chama': chama}
+ROSTOS = {'c-raspadinho': ('confiante', 'lado'), 'c-franjinha': ('aberto', 'sorriso'), 'c-baguncado': ('feliz', 'grin'), 'c-arrepiado': ('arregalado', 'o'),
+          'c-ladinho': ('confiante', 'sorriso'), 'c-topetinho': ('confiante', 'grin'),
+          'n-meio': ('confiante', 'lado'), 'n-lado': ('aberto', 'sorriso'), 'n-tigela': ('arregalado', 'o'), 'n-topete': ('confiante', 'grin'),
           'n-moicano': ('bravo', 'brava'), 'n-chama': ('gargalhada', 'gargalhada')}

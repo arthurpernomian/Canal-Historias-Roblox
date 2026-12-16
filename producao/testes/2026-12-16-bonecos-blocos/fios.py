@@ -55,6 +55,7 @@ class Cabelo:
     def __init__(self, semente):
         self.rnd = np.random.default_rng(semente)
         self.fios, self.tons, self.v, self.vc, self.f = [], [], [], [], []
+        self.base = 0.0                                                  # tom geral: negativo = mais escuro
 
     def mecha(self, pts, larg, gros=0.34, fios=280, ponta=0.015, raiz=0.45):
         rnd, N = self.rnd, self.N
@@ -98,7 +99,7 @@ class Cabelo:
             if solto:
                 p += (g(nor) * rnd.uniform(0.0, 0.03) + g(lado) * rnd.normal(0, 0.03)) * (s ** 2)[:, None]
             self.fios.append(p)
-            self.tons.append((tom * 0.5 + rnd.normal(0, 0.45)))
+            self.tons.append(self.base + tom * 0.5 + rnd.normal(0, 0.45))
 
     def objetos(self, J, nome, raio=0.003):
         cen = np.array(J['cabeca'].matrix_world.translation)

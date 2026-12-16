@@ -112,7 +112,8 @@ def _touca(J, mat, frente, lado, nuca=38):
             q = abs((az + 180) % 360 - 180)
             t = min(1.0, max(0.0, (q - 48) / 22))
             t = t * t * (3 - 2 * t)
-            u = min(1.0, max(0.0, (q - 88) / 25))
+            u = min(1.0, max(0.0, (q - 84) / 40))
+            u = u * u * (3 - 2 * u)
             ini = (frente * (1 - t) + lado * t) * (1 - u) - nuca * u
             vs.append(c + couro(az, ini + (89.9 - ini) * i / E, 0.03)[0])
     for i in range(E):
