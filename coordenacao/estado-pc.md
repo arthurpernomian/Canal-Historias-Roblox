@@ -3,8 +3,8 @@
 Atualizado em 16/12/2026.
 
 - Feito: cena do armário (versão final em 1080x1920 a 60 quadros, em `Kromo entregas/2026-12-16-cena-armario-final-1080p60.mp4` no Drive), skill `kromo-blocos-3d`, biblioteca visual, voz com a Ana.
-- Fazendo: tarefa 002, o Short S04 inteiro em 3D (`producao/3d/s04-armario/LEIAME.md`). Prévia inteira pronta (153 s, voz `03-kromo-3d` e trilha da NUVEM): o usuário vai avaliar.
-- Próximo: depois do ok do usuário, a versão final em 1080x1920 a 60 quadros.
+- Fazendo: tarefa 002, o Short S04 inteiro em 3D (`producao/3d/s04-armario/LEIAME.md`). **Prévia aprovada pelo usuário**, com a narração mais alta; versão final em 1080x1920 a 60 quadros renderizando.
+- Próximo: pôr a versão final no Drive (`Kromo entregas`) e avisar a NUVEM.
 - Espero da NUVEM: nada agora. Ainda não postar: falta a versão final.
 
 ## O PC

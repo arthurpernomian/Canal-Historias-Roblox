@@ -10,6 +10,7 @@ Tarefa 002 (pedido do usuário em 16/12/2026). Segue a skill `kromo-blocos-3d`. 
 | `lugares2.py` | Armário por dentro, corredor à noite e com balões, cantina, quadra, portão, sala de aula; as mães, os alunos, o Turbinho, o carro e o caderno aberto |
 | `historia2.py` | A abertura nova, os planos de 76 s ao fim e a história inteira (`TUDO`) |
 | `ritmo.py` | Passa os tempos para outra gravação, palavra por palavra |
+| `som_voz_alta.py` | O som final, com a narração mais alta |
 | `montar.py` | Grafismos, legenda, contador, voz, música e efeitos |
 
 ## Como rodar
@@ -21,4 +22,7 @@ Tarefa 002 (pedido do usuário em 16/12/2026). Segue a skill `kromo-blocos-3d`. 
 ## Onde está
 - Todos os planos prontos e conferidos em fotos (16/12/2026). Prévia inteira em 720x1280 na voz nova, conferida em folhas de quadros: 4.598 quadros (153 s).
 - Corrigido na conferência: o placar fica 148 a 148 depois que a Ana pinta, as mochilas não somem no fim e a abertura não corta os rostos.
-- Falta: o usuário avaliar a prévia; depois a versão final em 1080x1920 a 60 quadros (`--qps 60`, `KROMO_QPS=60`).
+- **Prévia aprovada** em 16/12/2026: "Está aprovado. Só o meu audio da narração tem que ficar mais alto. não está dando para ouvir direito" [usuário].
+- Som: `som_voz_alta.py` parte do mapa v6 da NUVEM (Numbers no começo) e deixa a voz em média 14 dB acima da música e dos efeitos (era 7) [medido].
+- Versão final em 1080x1920 a 60 quadros: em render, em `Kromo3D/render-s04-final/` (fora do git). `render.sh` continua de onde parou; depois
+  `montar.py QUADROS SAIDA.mp4 --qps 60 --som som-voz-alta.mp3`.
