@@ -1531,3 +1531,7 @@ finos e cabeça menor (medidas nas constantes do arquivo); rosto novo, o modelo 
 volumoso" e, depois, o usuário pediu "Eu quero o kromo 1, do cabelo para cima. Mas arrume a parte de cima", entendido como o primeiro cabelo
 (topete) com o alto refeito: `estilos.topete`. "Eu não quero boca assim nunca": a boca de anime (vermelha, em V, com um dentinho) foi apagada do
 código e fica proibida. O rosto do Kromo continua o modelo 1.
+
+**16/12/2026, vídeo do armário aprovado:** "Está ótimo o vídeo criado" [usuário], sobre a versão 2. Ela é a referência fixa do 3D em blocos. A skill
+`kromo-blocos-3d` (`.claude/skills/`) foi criada com o padrão, as regras, a ordem de trabalho e os erros que já aconteceram.
+Em aberto: o nome da menina e a versão final em 1080x1920 a 60 qps.

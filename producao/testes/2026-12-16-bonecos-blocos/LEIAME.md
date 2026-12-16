@@ -91,3 +91,7 @@ volumoso" e, depois, o usuário pediu "Eu quero o kromo 1, do cabelo para cima. 
 código e fica proibida. O rosto do Kromo continua o modelo 1.
 
 **Versão 2 do vídeo do armário enviada em 16/12/2026** (29 s, 720x1280, 30 qps, menina de cabelo marrom, topete refeito, texturas e acabamento). Colisão: 1 encostão de braço (20,67 s, 0,12), com a porta fechando. Falta: avaliação do usuário, o nome da menina e, aprovada, a versão final em 1080x1920 a 60 qps.
+
+**16/12/2026, vídeo do armário aprovado:** "Está ótimo o vídeo criado" [usuário], sobre a versão 2. Ela é a referência fixa do 3D em blocos. A skill
+`kromo-blocos-3d` (`.claude/skills/`) foi criada com o padrão, as regras, a ordem de trabalho e os erros que já aconteceram.
+Em aberto: o nome da menina e a versão final em 1080x1920 a 60 qps.

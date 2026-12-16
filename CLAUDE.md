@@ -173,7 +173,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 | `producao/video-01/` e `producao/shorts/` | A montagem (cenas, blocos, medidas); os vídeos ficam fora do git |
 | `producao/avatar/`, `producao/voz.md`, `producao/som.md` | O Kromo, a voz e o som |
 | `ferramentas/` (como usar: `ferramentas/LEIAME.md`) | Os scripts |
-| `.claude/skills/` | `cerebro-do-canal` (ideia nova) e `recriar-animacao` (cenas, movimento) |
+| `.claude/skills/` | `cerebro-do-canal` (ideia nova), `recriar-animacao` (cenas, movimento) e `kromo-blocos-3d` (vídeo 3D com bonecos de blocos: o padrão aprovado em 16/12/2026) |
 
 ## Como executar
 
@@ -227,7 +227,7 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
   (ver `docs/PROXIMA_SESSAO.md`, nota de 15/12). O repositório agora é público [usuário].
   **15/12, 2ª parte:** os vídeos do Ryex e do Custki foram medidos quadro a quadro, lidos do Drive sem copiar (`analises/07-quadro-a-quadro/`). A bíblia foi adaptada (`cerebro/biblia/kromo-3d.md`). Há identidades novas em teste: **R6 de Cinema** e **Kromo Ligeiro**. O teste com bonecos R6 e áudio está em `producao/testes/2026-12-15-kromo-r6/`. Avaliado: **"Os bonecos ainda estão muito estranhos"**. A nova direção é vídeo sem cortes; a base definitiva é o boneco de terno (`cerebro/biblia/referencias-r6/`), e o **Kromo novo no 3D** fica sem o capuz de zumbi, com moletom verde e boné de lado. A continuação está em `producao/testes/2026-12-15-kromo-plano-unico/LEIAME.md`.
   **15/12, 9ª parte:** os 4 bonecos do Roblox Studio já atuam no Blender, na cena do S04 em plano único de 29 s (prévia: https://claude.ai/artifact/Q8BNhZmA8EP58gBGAxRYA3). O Kromo virou o de cartola (pedido do usuário; falta ele avaliar); depois, cenário com Sketchfab e Poly Haven e a versão final. Continuação: `producao/testes/2026-12-15-bonecos-blender/LEIAME.md`.
-  **16/12, fim do dia:** elenco com cabelo natural e roupa com volume, Nina sem chapéu, rostos redesenhados quadro a quadro e cena com 19 planos e transições (`cena_viva.py`). Vídeo de 29 s renderizado e enviado. Depois: texturas no cenário, acabamento profissional (`ACABAMENTO.md`), wolfcut, 5 modelos de olhos e boca e **a menina de cabelo marrom no lugar da Nina** (corpo mais fino, rosto próprio, o modelo 6 "suave"). Vídeo novo renderizado em 16/12/2026; falta o usuário avaliar: ver `producao/testes/2026-12-16-bonecos-blocos/LEIAME.md`, "A cena viva".
+  **16/12, fim do dia:** elenco com cabelo natural e roupa com volume, Nina sem chapéu, rostos redesenhados quadro a quadro e cena com 19 planos e transições (`cena_viva.py`). Vídeo de 29 s renderizado e enviado. Depois: texturas no cenário, acabamento profissional (`ACABAMENTO.md`), wolfcut, 5 modelos de olhos e boca e **a menina de cabelo marrom no lugar da Nina** (corpo mais fino, rosto próprio, o modelo 6 "suave"). Vídeo **aprovado** em 16/12/2026 ("Está ótimo o vídeo criado" [usuário]): é a referência fixa do 3D, com a skill `kromo-blocos-3d`. Faltam o nome da menina e a versão final (1080x1920, 60 qps): ver `producao/testes/2026-12-16-bonecos-blocos/LEIAME.md`, "A cena viva".
 - No ar [medido, 10/12/2026]: Short S04 (https://youtu.be/5GLvRbUU0fo, 8.165 visualizações,
   retenção 60,56%), Short S01 (https://youtu.be/zO8-M6XoAhE, 1.387) e o vídeo 01 longo
   (https://youtu.be/0i1ru2xVGW4, só 1 visualização: a confirmar o motivo).
