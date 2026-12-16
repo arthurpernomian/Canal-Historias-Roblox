@@ -120,6 +120,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - O Kromo: uns 11 anos, moletom verde com capuz de cabeça de zumbi, curativo em X, jogger
   cinza-escura, tênis brancos de sola verde-limão. Oficiais em `producao/avatar/oficial/`.
   **No 3D** (15/12/2026) ele é o Kromo novo: sem o capuz de zumbi, moletom verde e boné de lado.
+  **Mudou no mesmo dia** [usuário]: no 3D o Kromo é o **de cartola**: corpo liso sem roupas, cartola preta, gravata borboleta
+  vermelha, proporção da `kromo-novo-ref.jpg` (`producao/testes/2026-12-15-bonecos-blender/kromo_cartola.py`).
   **Só no 3D**; os Shorts em 2D continuam com o do capuz [usuário].
 - Prompt = linha do tema + o que mostra + bloco de estilo inteiro (`cerebro/prompt.md`);
   nenhuma imagem leva texto.
@@ -222,7 +224,7 @@ Comandos em segundo plano morrem em 2 h: divida trabalhos longos em lotes.
   **30 s** renderizado (~0,9 s por quadro). O usuário achou as prévias "ainda ruim" e vai dizer o que ajustar
   (ver `docs/PROXIMA_SESSAO.md`, nota de 15/12). O repositório agora é público [usuário].
   **15/12, 2ª parte:** os vídeos do Ryex e do Custki foram medidos quadro a quadro, lidos do Drive sem copiar (`analises/07-quadro-a-quadro/`). A bíblia foi adaptada (`cerebro/biblia/kromo-3d.md`). Há identidades novas em teste: **R6 de Cinema** e **Kromo Ligeiro**. O teste com bonecos R6 e áudio está em `producao/testes/2026-12-15-kromo-r6/`. Avaliado: **"Os bonecos ainda estão muito estranhos"**. A nova direção é vídeo sem cortes; a base definitiva é o boneco de terno (`cerebro/biblia/referencias-r6/`), e o **Kromo novo no 3D** fica sem o capuz de zumbi, com moletom verde e boné de lado. A continuação está em `producao/testes/2026-12-15-kromo-plano-unico/LEIAME.md`.
-  **15/12, 9ª parte:** os 4 bonecos do Roblox Studio já atuam no Blender, na cena do S04 em plano único de 29 s (prévia: https://claude.ai/artifact/Q8BNhZmA8EP58gBGAxRYA3). Falta a avaliação do usuário; depois, cenário com Sketchfab e Poly Haven e a versão final. Continuação: `producao/testes/2026-12-15-bonecos-blender/LEIAME.md`.
+  **15/12, 9ª parte:** os 4 bonecos do Roblox Studio já atuam no Blender, na cena do S04 em plano único de 29 s (prévia: https://claude.ai/artifact/Q8BNhZmA8EP58gBGAxRYA3). O Kromo virou o de cartola (pedido do usuário; falta ele avaliar); depois, cenário com Sketchfab e Poly Haven e a versão final. Continuação: `producao/testes/2026-12-15-bonecos-blender/LEIAME.md`.
 - No ar [medido, 10/12/2026]: Short S04 (https://youtu.be/5GLvRbUU0fo, 8.165 visualizações,
   retenção 60,56%), Short S01 (https://youtu.be/zO8-M6XoAhE, 1.387) e o vídeo 01 longo
   (https://youtu.be/0i1ru2xVGW4, só 1 visualização: a confirmar o motivo).

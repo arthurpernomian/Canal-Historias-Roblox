@@ -2,7 +2,20 @@
 
 A cena do armário do S04 em **plano único, 29 s**, com os 4 bonecos do Studio no lugar dos que eram feitos por código.
 Vídeo de prévia (540x960, 30 qps, com voz, música, efeitos e legenda). **O usuário ainda não avaliou.**
-Página privada: https://claude.ai/artifact/Q8BNhZmA8EP58gBGAxRYA3 (arquivo `pagina.html`). Cópia do vídeo: `Projetos\Kromo3D\kromo-bonecos-studio-previa.mp4`.
+Página privada: https://claude.ai/artifact/Q8BNhZmA8EP58gBGAxRYA3 (arquivo `pagina.html`). Cópia do vídeo: `Projetos\Kromo3D\kromo-cartola-previa.mp4` (a anterior: `kromo-bonecos-studio-previa.mp4`).
+
+## O Kromo de cartola (15/12/2026)
+
+"Estou achando o kromo muito genérico. Eu quero ele sem roupas com uma cartola pequena. Arrume o cabelo dele para não
+atravessar o chapéu e uma gravata borboleta. A cartola preta e a gravata vermelha" e "Quero a cartola 40% Maior e as pernas
+menores. essa proporção" (a `cerebro/biblia/referencias-r6/kromo-novo-ref.jpg`) [usuário].
+
+- `kromo_cartola.py` monta o boneco; `conferir_cartola.py` tira as fotos. Do modelo exportado ficam só as mãos e o cabelo.
+- Proporção [medido na imagem]: perna 39% da altura, tronco 35%, cabeça 25%, largura com os braços 55%.
+- "Sem roupas" = sem peças 3D de roupa. As cores chapadas do boneco clássico (tronco verde, pernas grafite) são [minha
+  escolha]: ele é um menino de uns 11 anos e não fica com o corpo todo na cor da pele.
+- A legenda desceu de 62% para 74% da altura, para não tapar o rosto. O `cena.py` pula quadros que já existem: apagar antes
+  de refazer um trecho.
 
 ## Como rodar
 
@@ -38,7 +51,6 @@ Roblox Studio (bonecos), Blender 5.3.1 com Eevee (cena e render), ffmpeg (montag
 - O cenário ainda é simples, feito por código: sem modelos do Sketchfab nem texturas e luz (HDRI) do Poly Haven.
 - A cabeça usa os rostos desenhados por código (para mudar de expressão), não o rosto exportado do Studio. As sardas da
   Nina são dessa cabeça.
-- Aos ~11 s a câmera gira pela parede vazia por quase 1 s, até achar a grade de ventilação.
 - Corpo R15 (cotovelo e joelho), não R6.
 - As diferenças de roupa da lista de `../2026-12-15-bonecos-studio/LEIAME.md` continuam.
 

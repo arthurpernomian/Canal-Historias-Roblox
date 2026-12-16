@@ -20,4 +20,12 @@ if __name__ == '__main__':
     spec = importlib.util.spec_from_file_location('montar_r6', arq)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
+    antes = m.legenda_ass
+
+    def legenda(arq, larg, alt):                           # mais baixa (74%): a 62% tapava o rosto do Kromo de cabeça maior
+        antes(arq, larg, alt)
+        txt = open(arq, encoding='utf-8').read()
+        y0, y1 = round(alt * 0.62), round(alt * 0.74)
+        open(arq, 'w', encoding='utf-8').write(txt.replace(f'\\pos({larg // 2},{y0})', f'\\pos({larg // 2},{y1})'))
+    m.legenda_ass = legenda
     sys.exit(m.main())
