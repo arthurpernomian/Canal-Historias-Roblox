@@ -10,6 +10,7 @@ vermelho, mas com a camisa e tenis verdes. Sem cabelo e um pintinho amarelo na c
 | `rostos.py` | 10 olhos e 11 bocas desenhados por código (nossos, não copiados); `python -I rostos.py folha.png` gera uma folha |
 | `blocos.py` | `kromo()`, `nina()`, `gervasio()`, `professora()`, `contorno()`, `pintinho()`, `lagrimas()` |
 | `cabelos.py` | as opções de cabeça do Kromo: `solto`, `espetado`, `panela`, `faixa-espetado`, `faixa-solto`, `touca`, `touca-solto` (`kromo(topo=cabelos.TOPOS[nome])`) |
+| `fios.py` | o cabelo natural e verde do Kromo, com fios de verdade: `natural-solto` e `natural-espetado` (fotos: `opcao-natural-*.jpg`). Os cabelos de `cabelos.py` foram recusados ("aspecto falso") |
 | `conferir.py` | fotos: `blender -b --python conferir.py -- SAIDA [kromo rostos grupo cabelos]` |
 | `kromo-corpo.png`, `kromo-rostos.png`, `grupo.png` | as fotos desta versão |
 

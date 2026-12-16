@@ -536,6 +536,7 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 16/12/2026, 4ª parte (no PC): **cabelo natural e verde** para o Kromo, solto e espetado (`producao/testes/2026-12-16-bonecos-blocos/opcao-natural-*.jpg`, código em `fios.py`). Falta o usuário escolher; se for faixa ou touca, trocar o cabelo antigo delas por este.
 - 16/12/2026, 3ª parte (no PC): **faixa e touca verdes** para o Kromo, em 4 versões (`producao/testes/2026-12-16-bonecos-blocos/opcao-faixa-*.jpg` e `opcao-touca*.jpg`). O usuário ainda vai escolher a cabeça do Kromo entre todas as opções.
 - 16/12/2026, 2ª parte (no PC): **3 opções de cabeça para o Kromo** (cabelo solto, cabelo espetado e panela) feitas a pedido do usuário; ele ainda vai escolher entre elas e o pintinho. Fotos: `producao/testes/2026-12-16-bonecos-blocos/opcao-*.jpg`.
 - 16/12/2026 (no PC): **corpo de blocos clássico para todos os bonecos do 3D** e **Kromo novo**: camisa e tênis verdes, calça preta, sem cabelo, pintinho amarelo na cabeça, contorno preto forte, rostos bem expressivos [usuário]. Substitui o de cartola, o Bacon e os bonecos do Studio. Fotos prontas; o usuário ainda não avaliou. **Próximo:** ouvir a avaliação, pôr os bonecos na cena do S04 e corrigir a porta, a ventilação e a colisão. Tudo em `producao/testes/2026-12-16-bonecos-blocos/LEIAME.md`. O controle da tela do PC só com pedido, e devolver logo que acabar (em 16/12 o usuário ficou preso na tela).

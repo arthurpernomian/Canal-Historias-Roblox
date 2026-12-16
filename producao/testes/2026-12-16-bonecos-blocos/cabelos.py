@@ -102,7 +102,7 @@ def mat_cabelo(nome, escuro, claro, rug=0.38):
     return m
 
 
-def _touca(J, mat, frente, lado):
+def _touca(J, mat, frente, lado, nuca=38):
     """A base colada na cabeça, para não aparecer pele entre as mechas. frente/lado = altura da linha do cabelo."""
     c = J['cabeca'].matrix_world.translation
     vs, fs, A, E = [], [], 72, 22
@@ -113,7 +113,7 @@ def _touca(J, mat, frente, lado):
             t = min(1.0, max(0.0, (q - 48) / 22))
             t = t * t * (3 - 2 * t)
             u = min(1.0, max(0.0, (q - 88) / 25))
-            ini = (frente * (1 - t) + lado * t) * (1 - u) - 38 * u
+            ini = (frente * (1 - t) + lado * t) * (1 - u) - nuca * u
             vs.append(c + couro(az, ini + (89.9 - ini) * i / E, 0.03)[0])
     for i in range(E):
         for k in range(A):
@@ -383,6 +383,8 @@ def _e(*fs):
     return lambda J: [f(J) for f in fs]
 
 
-TOPOS = {'pintinho': B.pintinho, 'solto': solto, 'espetado': espetado, 'panela': panela,
+import fios  # noqa: E402
+
+TOPOS = {'natural-solto': fios.solto, 'natural-espetado': fios.espetado, 'pintinho': B.pintinho, 'solto': solto, 'espetado': espetado, 'panela': panela,
          'faixa-espetado': _e(lambda J: espetado(J, True), faixa), 'faixa-solto': _e(lambda J: solto(J, True), faixa),
          'touca': touca, 'touca-solto': _e(lambda J: solto(J, com_touca=True), touca)}

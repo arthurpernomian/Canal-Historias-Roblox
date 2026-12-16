@@ -136,6 +136,31 @@ def corpo(nome, base, tronco_f, tronco_t, tronco_l, tronco_c, braco, perna, pele
 
 # ---------------------------------------------------------------- contorno preto
 
+def _para_o_fundo(dist=0.45):
+    """Afasta cada ponto da câmera na própria linha de visão: na imagem nada muda de lugar, mas a casca fica atrás do cabelo."""
+    g = bpy.data.node_groups.get('para_o_fundo')
+    if g:
+        return g
+    g = bpy.data.node_groups.new('para_o_fundo', 'GeometryNodeTree')
+    g.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    g.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    n, L = g.nodes.new, g.links.new
+    ent, sai, cam, inf = n('NodeGroupInput'), n('NodeGroupOutput'), n('GeometryNodeInputActiveCamera'), n('GeometryNodeObjectInfo')
+    pos, dif, nor, esc, mov = n('GeometryNodeInputPosition'), n('ShaderNodeVectorMath'), n('ShaderNodeVectorMath'), n('ShaderNodeVectorMath'), n('GeometryNodeSetPosition')
+    inf.transform_space = 'RELATIVE'
+    dif.operation, nor.operation, esc.operation = 'SUBTRACT', 'NORMALIZE', 'SCALE'
+    esc.inputs['Scale'].default_value = dist
+    L(cam.outputs[0], inf.inputs['Object'])
+    L(pos.outputs[0], dif.inputs[0])
+    L(inf.outputs['Location'], dif.inputs[1])
+    L(dif.outputs[0], nor.inputs[0])
+    L(nor.outputs[0], esc.inputs[0])
+    L(ent.outputs[0], mov.inputs['Geometry'])
+    L(esc.outputs[0], mov.inputs['Offset'])
+    L(mov.outputs[0], sai.inputs[0])
+    return g
+
+
 def contorno(J, esp=0.022):
     """Casca preta um pouco maior, visível só pelas costas: a linha preta em volta da silhueta."""
     m = bpy.data.materials.new(J['nome'] + '_contorno')
@@ -150,8 +175,9 @@ def contorno(J, esp=0.022):
     nt.links.new(trans.outputs[0], mix.inputs[1])
     nt.links.new(preto.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], sai.inputs['Surface'])
-    for o in [o for o in J['raiz'].children_recursive if o.type == 'MESH']:
+    for o in [o for o in J['raiz'].children_recursive if o.type == 'MESH' and not o.get('sem_contorno')]:
         c = o.copy()
+        c.hide_render = False                            # 'so_contorno' (o cabelo fundido): a peça some, a casca dela fica
         c.data = o.data.copy()
         c.name = o.name + '_contorno'
         c.data.materials.clear()
@@ -161,6 +187,9 @@ def contorno(J, esp=0.022):
         d = c.modifiers.new('casca', 'DISPLACE')
         d.mid_level, d.strength = 0.0, esp / max(0.2, sum(abs(s) for s in o.scale) / 3)
         c.visible_shadow = False
+        if o.get('so_contorno'):
+            d.strength = esp * 0.8
+            c.modifiers.new('fundo', 'NODES').node_group = _para_o_fundo()
     bpy.context.view_layer.update()
 
 
