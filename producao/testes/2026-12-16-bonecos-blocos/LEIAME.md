@@ -14,6 +14,7 @@ vermelho, mas com a camisa e tenis verdes. Sem cabelo e um pintinho amarelo na c
 | `cortes.py` | mais 6 cortes com a mesma técnica: `n-meio`, `n-lado`, `n-tigela`, `n-topete`, `n-moicano`, `n-chama`. Os 8 juntos e numerados: `cabelos-todos.jpg` |
 | `cortes.py` (curtos) | 6 cabelos curtos: `c-raspadinho`, `c-franjinha`, `c-baguncado`, `c-arrepiado`, `c-ladinho`, `c-topetinho`. Folha numerada de 9 a 14: `cabelos-curtos.jpg` |
 | `estilos.py` | **os 2 cabelos das referências 16 e 17**, mecha por mecha: `ref-a-castanho`, `ref-b-castanho`, `ref-a-verde`, `ref-b-verde`. Análise: `ANALISE-CABELOS.md`; comparação: `ref-comparacao.jpg` |
+| `estilos.py`, `ref-a2-verde` | **o cabelo em ajuste com o usuário**: o A com menos volume e as costas em camadas (antes e depois: `ref-a2-antes-depois.jpg`) |
 | `conferir.py` | fotos: `blender -b --python conferir.py -- SAIDA [kromo rostos grupo cabelos]` |
 | `kromo-corpo.png`, `kromo-rostos.png`, `grupo.png` | as fotos desta versão |
 

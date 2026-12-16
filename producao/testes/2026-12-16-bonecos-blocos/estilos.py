@@ -38,15 +38,53 @@ def polar(th, raio, z):
     return np.array((raio * math.sin(a), -raio * math.cos(a), z))
 
 
+def _aperta(p, lado, alto):
+    """Traz o ponto para perto da cabeça: só encolhe o que passa dela."""
+    x, y, z = p
+    d = math.hypot(x, y)
+    if d > 0.63:
+        x, y = (v * (0.63 + (d - 0.63) * lado) / d for v in (x, y))
+    return np.array((x, y, 0.62 + (z - 0.62) * alto if z > 0.62 else z))
+
+
+def cranio(th, el, vol):
+    """Ponto a uma distância vol da cabeça. th como em polar(); el: 90 = topo, 0 = altura da orelha, negativo = nuca."""
+    e = math.radians(el)
+    c, n = math.cos(e), math.sin(e)
+    d = (abs(c / 0.61) ** 4 + abs(n / 0.60) ** 4) ** -0.25 + vol
+    return polar(th, d * c, d * n) + np.array((0.03, 0.16, 0)) * max(0, n) ** 5         # o redemoinho fica atrás do topo
+
+
+def _costas(h):
+    """Trás: tudo sai do redemoinho e desce em camadas, da nuca para cima, com tamanho, rumo e largura variados."""
+    r = h.r
+    #       de, até, n, abertura, largura, volume no meio, volume na ponta
+    for c, (de, ate, n, abre, w, vm, vp) in enumerate(((8, -31, 15, 78, 0.105, 0.045, 0.01), (30, -22, 12, 84, 0.14, 0.075, 0.04), (52, -9, 10, 90, 0.165, 0.11, 0.08),
+                                                       (70, 8, 9, 98, 0.175, 0.135, 0.11), (87, 27, 8, 120, 0.18, 0.15, 0.14))):
+        for k in range(n):
+            u = 2 * (k + 0.5 * (c % 2)) / (n - 1) - 1                                # camadas desencontradas, como telhas
+            th = 180 + abre * u + r.uniform(-4, 4)
+            fim = ate + (7 if k % 2 else -6) + r.uniform(-4, 4) + (12 * abs(u) if c < 2 else 0)
+            vira = (-9 * u if c < 2 else 9 * u + 7) + r.uniform(-7, 7)              # a nuca fecha no centro; em cima abre e gira um pouco
+            onda = -0.12 * vira + r.uniform(-2.5, 2.5)                                   # curva leve: só a ponta vira
+            solta = r.uniform(0.05, 0.08) if c in (1, 2, 3) and r.random() < 0.3 else 0.0
+            P = [cranio(th, de, 0.0), cranio(th + 0.5 * onda, de + (fim - de) * 0.33, vm),
+                 cranio(th + onda, de + (fim - de) * 0.68, vm * 1.05), cranio(th + vira, fim, vp + solta)]
+            h.tufo(P, w * r.uniform(0.88, 1.12), 2, 0.06, ponta=1.4, inicio=0.4, raiz=0.6, gros=0.62)
+
+
 class Malha:
     def __init__(self, semente, sulco, gros):
         self.r = np.random.default_rng(semente)
         self.sulco, self.gros = sulco, gros
         self.v, self.f, self.uv, self.n = [], [], [], 0
+        self.junto = None       # (lado, alto): quanto do volume fica; None = como na referência
 
     def mecha(self, pts, w, ponta=1.6, inicio=0.25, raiz=0.7, N=26, gros=None, giro=0.0, centro=(0, 0, 0.1)):
         """Faixa curva de seção em lente, com sulcos no comprimento. ponta: maior = afina mais tarde (ponta mais cheia)."""
         M, r = 36, self.r
+        if self.junto:
+            pts, w = [_aperta(p, *self.junto) for p in pts], w * 0.92
         gros = gros or self.gros
         c = passa([np.array(p, float) for p in pts], N)
         t = np.linspace(0, 1, N + 1)
@@ -193,9 +231,11 @@ def _base(J, cor, frente, lado, nuca):
     return o
 
 
-def _a(cor):
+def _a(cor, leve=False):
+    """leve=True: menos volume e a parte de trás em camadas (pedido do usuário, 16/12/2026)."""
     def faz(J):
         h = Malha(5, 0.16, 0.62)
+        h.junto = (0.50, 0.68) if leve else None
         r = h.r
         # ---- andar de cima, frente: (raiz, meio, ..., ponta), meia largura
         cima = [
@@ -215,15 +255,15 @@ def _a(cor):
         for lado in (-1, 1):
             for th, z, w in ((62, 0.42, 0.12), (78, 0.46, 0.13), (95, 0.44, 0.13), (112, 0.46, 0.13)):
                 z += r.uniform(-0.03, 0.03)
-                h.tufo((polar(lado * th, 0.60, z), polar(lado * (th + 3), 0.82, z + 0.08), polar(lado * (th + 8), 0.84, z + 0.26), polar(lado * (th + 12), 0.70 + r.uniform(0, 0.08), z + 0.44)), w, 3, 0.07, ponta=1.45, inicio=0.35)
+                h.tufo((polar(lado * th, 0.60, z), polar(lado * (th + 3), 0.82, z + 0.08), polar(lado * (th + 8), 0.84, z + 0.26), polar(lado * (th + 12), 0.70 + r.uniform(0, 0.08), z + (0.36 if leve else 0.44))), w, 3, 0.07, ponta=1.45, inicio=0.35)
                 h.tufo((polar(lado * th, 0.60, z + 0.02), polar(lado * th, 0.80, z - 0.04), polar(lado * (th - 4), 0.84, z - 0.20), polar(lado * (th - 10), 0.90 + r.uniform(0, 0.08), z - 0.36)), w, 2, 0.05, ponta=1.45, inicio=0.35)
         # ---- topo, atrás da primeira fila: mechas jogadas para trás, com a ponta levantada
-        for y, n, z in ((-0.36, 6, 1.06), (-0.12, 7, 1.06), (0.12, 6, 1.00)):
+        for y, n, z in ((-0.36, 6, 1.06), (-0.12, 7, 1.06), (0.12, 6, 1.00))[:2 if leve else 3]:
             for k in range(n):
                 x = -0.52 + 1.04 * k / (n - 1) + r.uniform(-0.04, 0.04)
-                zz = z - 0.75 * abs(x) ** 2.2
+                zz = z - (1.15 if leve else 0.75) * abs(x) ** 2.2
                 g = r.uniform(-0.14, 0.14)
-                h.tufo(((x * 0.85, y, 0.52), (x * 1.12 + g * 0.3, y - 0.04, zz - 0.14), (x * 1.18 + g, y + 0.14, zz), (x * 1.08 + g * 1.5, y + 0.34, zz + r.uniform(0.02, 0.14))),
+                h.tufo(((x * 0.85, y, 0.52), (x * 1.12 + g * 0.3, y - 0.04, zz - 0.14), (x * 1.18 + g, y + 0.14, zz), (x * 1.08 + g * 1.5, y + 0.34, zz + (r.uniform(-0.12, 0.03) if leve else r.uniform(0.02, 0.14)))),
                        0.13 * r.uniform(0.9, 1.1), 3, 0.06, ponta=1.5, inicio=0.3)
         # ---- franja em garra
         franja = [
@@ -245,17 +285,27 @@ def _a(cor):
         # ---- lados e nuca em volta da cabeça: descem e viram a ponta para fora, na altura da orelha
         for n, ini, w, pts in ((13, 112, 0.15, ((0.36, 0.84), (0.70, 0.82), (0.86, 0.54), (0.86, 0.27))),
                                (19, 58, 0.125, ((0.56, 0.50), (0.80, 0.40), (0.79, 0.14), (0.93, 0.02))),
-                               (20, 66, 0.11, ((0.58, 0.18), (0.71, 0.06), (0.68, -0.12), (0.73, -0.27)))):
+                               (20, 66, 0.11, ((0.58, 0.18), (0.71, 0.06), (0.68, -0.12), (0.73, -0.27))))[1 if leve else 0:]:
             for k in range(n):
                 th = ini + (360 - 2 * ini) * k / (n - 1) + r.uniform(-3, 3)
                 g, dz, q = r.uniform(-9, 9), r.uniform(-0.05, 0.05), abs(th - 180)
+                if leve and q < 72:
+                    continue
                 P = [polar(th + g * i / 3, a, z + dz * i / 2) for i, (a, z) in enumerate(pts)]
                 if w < 0.12 and q > 75:
                     P[-1][2] += 0.12
                 if w == 0.125 and q < 70:                                # na nuca não vira tanto para fora
                     P[-1] = polar(th + g, 0.82, -0.06 + dz)
+                if leve and w == 0.125:                                  # a pontinha virada para fora continua
+                    P[-1] = polar(th + g, 1.06, 0.06 + dz)
                 h.tufo(P, w, 2, 0.05, ponta=1.6, inicio=0.3)
-        nome = 'kromo_estilo_a'
+        if leve:
+            h.junto, h.r = None, np.random.default_rng(3)
+            _costas(h)
+            for lado in (-1, 1):                                         # fecha o vão entre os lados e o topo
+                for th in (66, 80, 94, 108, 122):
+                    h.tufo([cranio(lado * (th + 14), 74, 0.05), cranio(lado * (th + 6), 58, 0.17), cranio(lado * th, 44, 0.17), cranio(lado * (th - 6), 28, 0.11)], 0.15, 2, 0.04, ponta=1.5, inicio=0.35)
+        nome = 'kromo_estilo_a' + ('2' if leve else '')
         B._prende(J, [_base(J, cor, 44, 4, 18), *h.objetos(J, nome, material(nome + cor, cor, True))])
     return faz
 
@@ -297,3 +347,4 @@ def _b(cor):
 
 
 ESTILOS = {f'ref-{e}-{c}': f(c) for e, f in (('a', _a), ('b', _b)) for c in CORES}
+ESTILOS |= {f'ref-a2-{c}': _a(c, leve=True) for c in CORES}
