@@ -78,6 +78,11 @@ if 'cabelos' in quais:
         foto(n + '1', (0, -17, 3.6), (0, 0, 3.0), 72, V)
         foto(n + '2', (-3.4, -8.2, 5.4), (0, 0, 4.75), 84, V)
         foto(n + '3', (6, 7.5, 6.2), (0, 0, 4.75), 84, V)
+        if n.startswith('ref-'):                                         # mesma câmera das referências, para comparar
+            if n.startswith('ref-a'):
+                foto(n + '4', (-0.3, -8.5, 4.35), (0, 0, 4.75), 105, (900, 900))
+            else:
+                foto(n + '4', (1.6, -8.0, 5.0), (0, 0, 4.72), 100, (900, 900))
         for o in [K['raiz'], *K['raiz'].children_recursive]:
             bpy.data.objects.remove(o, do_unlink=True)
 K = B.kromo()

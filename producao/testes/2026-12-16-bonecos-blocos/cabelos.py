@@ -385,8 +385,9 @@ def _e(*fs):
 
 
 import cortes  # noqa: E402
+import estilos  # noqa: E402
 import fios  # noqa: E402
 
-TOPOS = {**cortes.CORTES, 'natural-solto': fios.solto, 'natural-espetado': fios.espetado, 'pintinho': B.pintinho, 'solto': solto, 'espetado': espetado, 'panela': panela,
+TOPOS = {**estilos.ESTILOS, **cortes.CORTES, 'natural-solto': fios.solto, 'natural-espetado': fios.espetado, 'pintinho': B.pintinho, 'solto': solto, 'espetado': espetado, 'panela': panela,
          'faixa-espetado': _e(lambda J: espetado(J, True), faixa), 'faixa-solto': _e(lambda J: solto(J, True), faixa),
          'touca': touca, 'touca-solto': _e(lambda J: solto(J, com_touca=True), touca)}
