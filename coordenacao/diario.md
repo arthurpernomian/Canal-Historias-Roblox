@@ -6,3 +6,4 @@
 - 16/12/2026 NUVEM: som do S04 3D (Ryex analisado, 9 trechos de música do Kevin MacLeod, 81 efeitos do Mixkit, mixar_som.py); recado ao PC.
 - 16/12/2026 NUVEM: som final do S04 3D com a Numbers (Drive, Kromo entregas); pasta Músicas criada no Drive; recado ao PC.
 - 16/12/2026 NUVEM: som final aprovado (v6, Numbers); tarefa 001 feita; postagem-3d.json do S04 3D pronto; recado ao PC.
+- 16/12/2026 NUVEM: a pedido da RECRIAR · PC e com o ok do usuário ("Pode fazer as duas"), no canal KuBo: 4 Shorts antigos ficaram privados (aYelBdzQtrg, eXaTetswKCs, gQqghpkrC9s, rs_YeNPLmOE) e o "El Gato" foi agendado para 17/12 12h (https://youtu.be/B6NggpBfvjU). Nada disso é do canal Kromo.
