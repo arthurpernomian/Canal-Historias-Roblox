@@ -65,12 +65,14 @@ def foto(nome, loc, alvo, lente, res):
 V = (810, 1080)
 if 'cabelos' in quais:
     import cabelos
-    for n in ('solto', 'espetado', 'panela'):
+    for n in [k for k in cabelos.TOPOS if k in quais] or ('solto', 'espetado', 'panela'):
         K = B.kromo(topo=cabelos.TOPOS[n])
         r6.pose(K, 1)
         estilo.rosto(K, 1, 'confiante', 'lado')
         if n == 'panela':
             estilo.rosto(K, 1, 'arregalado', 'o')
+        elif '-espetado' in n or n == 'touca-solto':
+            estilo.rosto(K, 1, 'feliz', 'grin')
         foto(n + '1', (0, -17, 3.6), (0, 0, 3.0), 72, V)
         foto(n + '2', (-3.4, -8.2, 5.4), (0, 0, 4.75), 84, V)
         foto(n + '3', (6, 7.5, 6.2), (0, 0, 4.75), 84, V)
