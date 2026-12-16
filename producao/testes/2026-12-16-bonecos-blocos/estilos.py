@@ -17,6 +17,10 @@ uni = F.uni
 CORES = {  # fundo, corpo, risco claro
     'castanho': ('#060403', '#170f0a', '#4f3828'),
     'verde': ('#010f05', '#063f16', '#259a3c'),
+    'claro1': ('#06300f', '#1c8a34', '#5fd468'),     # "quero um verde mais claro" (16/12/2026): três tons
+    'claro2': ('#0b4a18', '#35b84a', '#92f08c'),
+    'claro3': ('#2a5208', '#7cc926', '#ccf56a'),     # puxado para o limão
+    'limao': ('#2f7a00', '#74fa00', '#b4ff4a'),      # a cor da imagem que o usuário mandou (uns #77ff00, estimado a olho)
 }
 
 
