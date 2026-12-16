@@ -3,3 +3,4 @@
 - 16/12/2026 PC: entregou a versão final da cena do armário (1080p60, no Drive) e começou a tarefa 002: motor, 4 lugares e os planos de 0 a 48 s.
 - 16/12/2026 NUVEM: o usuário pediu voz nova para o Kromo no 3D (Eleven v4); audição em andamento; avisado o PC para não amarrar a animação aos tempos.
 - 16/12/2026 NUVEM: voz do Kromo 3D escolhida pelo usuário; narração do S04 com ela pronta (03-kromo-3d, 151 s); recado ao PC.
+- 16/12/2026 NUVEM: som do S04 3D (Ryex analisado, 9 trechos de música do Kevin MacLeod, 81 efeitos do Mixkit, mixar_som.py); recado ao PC.

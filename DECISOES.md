@@ -1556,3 +1556,8 @@ colocando a minha voz Arthur jovem 02 na entonação e expressividade da voz 2",
 velocidade de fala do Cutski") escolheu: "Quero que refaça antes o shorts do preso no armário com a minha crush. Use essa voz". A voz do Kromo 3D é o jeito
 de falar do Matheus (eleven_v4) com o timbre da voz clonada do usuário "Arthur jovem 02" (Voice Changer), na velocidade do Custki (uns 7 sílabas por segundo,
 pausas curtas). Receita: `roteiros/s04-preso-no-armario/narracao/03-kromo-3d/LEIAME.md`. Os Shorts 2D continuam com a voz 3.
+
+**16/12/2026, o som do S04 3D:** [usuário] "Eu preciso de uma música no fundo que chame mais a atenção e efeitos sonoros mais chamativos. A parte do audio é
+extremamente importante... igual as que o ryex coloca nos vídeos dele. os efeitos sonoros também". Mandou um guia de áudio para testar e pediu: "Não salve esse
+arquivo que eu te mandei por enquanto. Quero testar usar ele e se for bom a gente adiciona" (não está no repositório). Feito: `roteiros/s04-preso-no-armario/som-3d/`
+e `ferramentas/mixar_som.py` (mapa de som preso às palavras). Esperando o ouvido do usuário.
