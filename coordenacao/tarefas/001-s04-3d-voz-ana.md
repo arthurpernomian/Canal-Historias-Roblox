@@ -1,7 +1,7 @@
 # 001: voz do S04 com a Ana e roteiro de cenas
 - para: nuvem
 - de: pc
-- estado: aberta
+- estado: feita (pelo PC, porque a NUVEM ainda não tinha aberto)
 - criada: 2026-12-16
 ## Pedido
 O usuário quer o Short "preso no armário com a minha crush" inteiro no estilo 3D aprovado, agora com a **Ana** no lugar da Nina.
@@ -12,3 +12,6 @@ O usuário quer o Short "preso no armário com a minha crush" inteiro no estilo 
 4. Roteiro de cenas: por trecho de fala, o que se vê, quem está, a emoção (nomes da biblioteca visual), o lugar, o contador de horas e os efeitos sonoros. Sem a parte já pronta.
 Certo quando: o áudio não tem "Nina", a emenda não se ouve e cada frase tem tempo e cena.
 ## Entrega
+Feita pelo PC em 16/12/2026, pelo conector da ElevenLabs. Só duas frases regravadas, na mesma voz (92 créditos, duas versões): "Ana mora do outro lado do muro da minha casa." (sem o "A", que soava
+"Rana") e "Do outro lado do muro, a mãe da Ana também.". Couberam no lugar das antigas (esticadas uns 9%), então **nenhum outro tempo mudou**. Conferido por transcrição. Arquivos:
+`roteiros/s04-preso-no-armario/narracao/02-ana/narracao.mp3` e `palavras.json`. O roteiro de cenas fica dentro do código da tarefa 002 (`producao/3d/s04-armario/`).

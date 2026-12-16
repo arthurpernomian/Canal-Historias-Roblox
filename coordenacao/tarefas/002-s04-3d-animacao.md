@@ -1,7 +1,7 @@
 # 002: o Short S04 inteiro em 3D
 - para: pc
 - de: usuário
-- estado: aberta
+- estado: fazendo
 - criada: 2026-12-16
 ## Pedido
 "Depois de terminar sua tarefa, refaça o shorts do preso no armário com minha crush nesse estilo 3D" [usuário]. Uns 3 min 43 s, em pé, seguindo a skill `kromo-blocos-3d` e a biblioteca visual.
