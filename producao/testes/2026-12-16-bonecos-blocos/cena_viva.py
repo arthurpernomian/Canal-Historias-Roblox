@@ -37,11 +37,12 @@ for _trilha, _fim in ((cpu.KROMO, 11.7), (cpu.NINA, 11.9)):            # dentro 
     _trilha[_i:_i + 1] = [(a, _x, _y, _g + b) for a, b in ((5.2, 0), (5.65, 0.22), (7.0, 0.22), (7.4, -0.3), (10.2, -0.3), (10.5, 0.15), (_fim, 0.15))]
 cpu.KROMO[-1] = (cpu.KROMO[-1][0], -12.4, -1.4, cpu.KROMO[-1][3])
 cpu.NINA[-1] = (cpu.NINA[-1][0], -14.6, 1.6, cpu.NINA[-1][3] + 0.15)     # no fim, um pouco atrás do Kromo: os dois rostos cabem em pé
-MENINA = None
-if '--menina' in sys.argv:                                              # --menina 1 ou 2: a menina nova no lugar da Nina
+MENINA = '1'                                                          # a de cabelo marrom substituiu a Nina (usuário, 16/12/2026)
+if '--menina' in sys.argv:                                              # --menina 2 = a loira; 0 = a Nina antiga
     _i = sys.argv.index('--menina')
-    MENINA = sys.argv[_i + 1]
+    MENINA = sys.argv[_i + 1].replace('0', '')
     del sys.argv[_i:_i + 2]
+if MENINA:
     import menina
     cpu.personagens.nina = lambda: getattr(menina, 'teste' + MENINA)(nome='nina')
 SUMIR = {'gervasio': (17.9, 29.0), 'professora': (13.4, 16.45)}

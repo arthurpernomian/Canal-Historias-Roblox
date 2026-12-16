@@ -139,11 +139,12 @@ def _boca(im, q, fase):
 # Usam os mesmos números das expressões, então qualquer modelo já anima, pisca, fala e chora.
 
 MODELO_OLHOS, MODELO_BOCA = 'classico', 'classica'
-OLHOS_MODELOS, BOCAS_MODELOS = ('classico', 'boneca', 'anime', 'botao', 'gibi', 'suave'), ('classica', 'delicada', 'anime', 'borracha', 'gibi', 'suave')
+OLHOS_MODELOS, BOCAS_MODELOS = ('classico', 'boneca', 'anime', 'botao', 'gibi', 'suave'), ('classica', 'delicada', 'borracha', 'gibi', 'suave')
 
 
 def modelo(olhos='classico', boca='classica'):
     global MODELO_OLHOS, MODELO_BOCA
+    # a boca vermelha com um dentinho ('anime') foi apagada: "Eu não quero boca assim nunca" (usuário, 16/12/2026)
     assert olhos in OLHOS_MODELOS and boca in BOCAS_MODELOS
     MODELO_OLHOS, MODELO_BOCA = olhos, boca
 
@@ -302,22 +303,22 @@ def _boca_modelo(im, q, fase):
     if MODELO_BOCA == 'suave':
         return _boca_suave(im, q, fase)
     mo = MODELO_BOCA
-    larg, esp = {'delicada': (0.60, 11), 'anime': (0.80, 10), 'borracha': (1.12, 24), 'gibi': (1.0, 18)}[mo]
-    k = {'delicada': 0.68, 'anime': 0.95, 'borracha': 1.0, 'gibi': 1.05}[mo]
+    larg, esp = {'delicada': (0.60, 11), 'borracha': (1.12, 24), 'gibi': (1.0, 18)}[mo]
+    k = {'delicada': 0.68, 'borracha': 1.0, 'gibi': 1.05}[mo]
     c, w = 500 + q['bx'] * larg, max(18, q['bw'] * larg)
     bt, bb, tort = q['btopo'] * k, q['bbase'] * k, q['btorta'] * k
     y = BY + q['by'] - (14 if mo == 'delicada' else 0) - max(0, BY + bb - 895)
     tr = q['treme'] * 6
     jit = lambda i: tr * math.sin(i * 2.1 + fase * 1.7) if 2 < i < 22 else 0.0      # noqa: E731
     a, b = (c - w, y + tort * 0.5), (c + w, y - tort * 0.5)
-    red = {'delicada': q['bred'], 'anime': min(1.0, q['bred'] + 0.2), 'borracha': max(0.36, q['bred'] - 0.22), 'gibi': q['bred']}[mo]
+    red = {'delicada': q['bred'], 'borracha': max(0.36, q['bred'] - 0.22), 'gibi': q['bred']}[mo]
     sup = [(px, py + jit(i)) for i, (px, py) in enumerate(_curva(a, b, bt, red))]
     inf = [(px, py + jit(i + 5)) for i, (px, py) in enumerate(_curva(a, b, -bb, red))]
     alt = bt + bb
     if mo == 'gibi' and alt <= 12:                                  # fechada: um risco torto para o lado
         inf = [(px + 14, py) for px, py in inf]
     if alt > 12:
-        fundo_cor = {'delicada': (150, 44, 58, 255), 'anime': (196, 62, 70, 255), 'borracha': (70, 10, 20, 255), 'gibi': (34, 8, 14, 255)}[mo]
+        fundo_cor = {'delicada': (150, 44, 58, 255), 'borracha': (70, 10, 20, 255), 'gibi': (34, 8, 14, 255)}[mo]
         meio = inf[len(inf) // 2][1]
 
         def pinta(f):
@@ -339,9 +340,6 @@ def _boca_modelo(im, q, fase):
                     R._traco(f, [(px, py + h) for px, py in sup[4:21]], 8, P)
             elif mo == 'borracha' and q['dentes'] > 0.4:            # um dentão de cima, inteiriço
                 d.polygon(R._pts(sup[2:23] + [(px, py + alt * 0.3) for px, py in sup[2:23][::-1]]), fill=BR)
-            elif mo == 'anime' and bt < 0:                          # o caninozinho
-                px, py = sup[18]
-                d.polygon(R._pts([(px - 16, py - 6), (px + 16, py - 10), (px + 2, py + 30)]), fill=BR)
         _recorta(im, sup + inf[::-1], fundo_cor, pinta)
         R._traco(im, sup + inf[::-1] + [sup[0]], esp)
     else:
@@ -522,7 +520,7 @@ if __name__ == '__main__':                                                      
         col = ('neutro', 'travesso', 'empolgado', 'riso', 'choque', 'bravo', 'choro')
         from PIL import ImageFont
         f = Image.new('RGB', (len(col) * 260 + 110, 6 * 260), (233, 186, 140))
-        for j, (o, b) in enumerate(zip(OLHOS_MODELOS, BOCAS_MODELOS)):
+        for j, (o, b) in enumerate(zip(OLHOS_MODELOS, ('classica', 'delicada', 'classica', 'borracha', 'gibi', 'suave'))):
             modelo(o, b)
             ImageDraw.Draw(f).text((34, j * 260 + 80), str(j + 1), fill=(40, 24, 20), font=ImageFont.load_default(size=84))
             R.cor_dos_olhos(('azul', 'mel', 'verde', 'castanho', 'azul', 'castanho')[j])

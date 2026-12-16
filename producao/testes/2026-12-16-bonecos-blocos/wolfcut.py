@@ -70,8 +70,25 @@ def _fios(h):
             h.tufo([_risca(v, s, 0.07), _risca(v, s, 0.12) + np.array((s * 0.12, 0, 0)), cranio(s * th, 66, 0.225), cranio(s * (th + 8), 52, 0.21)], 0.12, 2, 0.03, ponta=1.5, **k)
 
 
+def _baixa(p):
+    """"ficou muito volumoso, deixe menos volume" (usuário): aproxima da cabeça o que sobra, num contorno redondo, sem virar caixa."""
+    x, y, z = p
+    d = math.hypot(x, y)
+    if z > 0:
+        n = (d ** 2.7 + z ** 2.7) ** (1 / 2.7)
+        if n > 0.70:
+            k = (0.70 + (n - 0.70) * 0.42) / n
+            x, y, z = x * k, y * k, z * k
+    elif d > 0.70:
+        k = (0.70 + (d - 0.70) * (0.42 + 0.35 * min(1, -z / 0.5))) / d      # na nuca a ponta continua para fora
+        x, y = x * k, y * k
+    return np.array((x, y, z))
+
+
 def wolf(J, cores=CORES):
-    h = E.Malha(91, 0.11, 0.46)
+    h = E.Malha(91, 0.11, 0.40)
+    solta = h.mecha
+    h.mecha = lambda pts, w, **k: solta([_baixa(p) for p in pts], w * 0.92, **k)
     _fios(h)
     nome = 'kromo_wolf'
     mats = [E.material(nome + c, c, True) for c in cores]

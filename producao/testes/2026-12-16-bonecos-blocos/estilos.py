@@ -253,7 +253,35 @@ def _base(J, cor, frente, lado, nuca):
     return o
 
 
-def _a(cor, leve=False):
+def _topo_fluido(h):
+    """O alto do topete, refeito (16/12/2026): "quero o kromo 1, do cabelo para cima. Mas arrume a parte de cima".
+    Fileiras de mechas que nascem perto da testa e correm para trás, todas no mesmo rumo, cada fileira por cima do começo da seguinte."""
+    def alto(x, y, v):
+        R, d = 0.655 + v, math.hypot(x, y)
+        return (max(0.0, R ** 2.7 - min(d, R * 0.97) ** 2.7)) ** (1 / 2.7)
+
+    def p(x, y, v):
+        return np.array((x, y, alto(x, y, v)))
+    k = dict(N=34, inicio=0.40, raiz=0.62, ponta=1.45)
+    for s in (-1, 1):
+        # de trás para a frente: a da frente fica por cima e termina com a ponta levantada
+        for f, (y0, comp, pico, ponta, w) in enumerate(((0.16, 0.44, 0.10, 0.06, 0.135), (-0.06, 0.46, 0.15, 0.12, 0.135), (-0.27, 0.44, 0.19, 0.20, 0.13), (-0.44, 0.40, 0.21, 0.29, 0.12))):
+            for i in range(5):
+                x = 0.045 + 0.118 * i + 0.03 * (f % 2)
+                o = math.sin(i * 1.7 + f * 1.1)                                # vizinhas parecidas: muda devagar
+                c = comp * (1 + 0.10 * o)
+                ab = 1 + 0.10 * i / 4
+                baixa = 1 - 0.45 * (i / 4) ** 2                                # para os lados, mais deitada
+                h.tufo([p(s * x * 0.92, y0 - 0.05, 0.0), p(s * x, y0 + c * 0.22, pico * 0.85 * baixa), p(s * x * ab, y0 + c * 0.58, pico * baixa), p(s * x * ab * 1.04, y0 + c, (ponta + 0.025 * o) * baixa)], w, 3, 0.05, **k)
+        # lados: a mesma corrente, descendo em curva da têmpora para trás da orelha
+        for f, (el, v, w) in enumerate(((30, 0.085, 0.13), (46, 0.115, 0.135))):
+            for i in range(6):
+                th = 58 + 17 * i + 8 * f
+                o = math.sin(i * 1.3 + f)
+                h.tufo([cranio(s * (th - 10), el + 24, v * 0.5), cranio(s * (th - 2), el + 13, v), cranio(s * (th + 9), el, v + 0.015), cranio(s * (th + 21), el - 17 + 4 * o, v + 0.045)], w, 3, 0.05, **k)
+
+
+def _a(cor, leve=False, fluido=False):
     """leve=True: menos volume e a parte de trás em camadas (pedido do usuário, 16/12/2026)."""
     def faz(J):
         h = Malha(5, 0.16, 0.62)
@@ -277,10 +305,11 @@ def _a(cor, leve=False):
         for lado in (-1, 1):
             for th, z, w in ((62, 0.42, 0.12), (78, 0.46, 0.13), (95, 0.44, 0.13), (112, 0.46, 0.13)):
                 z += r.uniform(-0.03, 0.03)
-                h.tufo((polar(lado * th, 0.60, z), polar(lado * (th + 3), 0.82, z + 0.08), polar(lado * (th + 8), 0.84, z + 0.26), polar(lado * (th + 12), 0.70 + r.uniform(0, 0.08), z + (0.36 if leve else 0.44))), w, 3, 0.07, ponta=1.45, inicio=0.35)
+                if not fluido:
+                    h.tufo((polar(lado * th, 0.60, z), polar(lado * (th + 3), 0.82, z + 0.08), polar(lado * (th + 8), 0.84, z + 0.26), polar(lado * (th + 12), 0.70 + r.uniform(0, 0.08), z + (0.36 if leve else 0.44))), w, 3, 0.07, ponta=1.45, inicio=0.35)
                 h.tufo((polar(lado * th, 0.60, z + 0.02), polar(lado * th, 0.80, z - 0.04), polar(lado * (th - 4), 0.84, z - 0.20), polar(lado * (th - 10), 0.90 + r.uniform(0, 0.08), z - 0.36)), w, 2, 0.05, ponta=1.45, inicio=0.35)
         # ---- topo, atrás da primeira fila: mechas jogadas para trás, com a ponta levantada
-        for y, n, z in ((-0.36, 6, 1.06), (-0.12, 7, 1.06), (0.12, 6, 1.00))[:2 if leve else 3]:
+        for y, n, z in ((-0.36, 6, 1.06), (-0.12, 7, 1.06), (0.12, 6, 1.00))[:0 if fluido else 2 if leve else 3]:
             for k in range(n):
                 x = -0.52 + 1.04 * k / (n - 1) + r.uniform(-0.04, 0.04)
                 zz = z - (1.15 if leve else 0.75) * abs(x) ** 2.2
@@ -324,8 +353,10 @@ def _a(cor, leve=False):
         if leve:
             h.junto, h.r = None, np.random.default_rng(3)
             _costas(h)
+            if fluido:
+                _topo_fluido(h)
             for lado in (-1, 1):                                         # fecha o vão entre os lados e o topo
-                for th in (66, 80, 94, 108, 122):
+                for th in () if fluido else (66, 80, 94, 108, 122):
                     h.tufo([cranio(lado * (th + 14), 74, 0.05), cranio(lado * (th + 6), 58, 0.17), cranio(lado * th, 44, 0.17), cranio(lado * (th - 6), 28, 0.11)], 0.15, 2, 0.04, ponta=1.5, inicio=0.35)
             for lado in (-1, 1):                                         # costeleta fina e pontuda
                 h.tufo([polar(lado * 66, 0.66, 0.16), polar(lado * 65, 0.705, -0.02), polar(lado * 62, 0.69, -0.19), polar(lado * 57, 0.655, -0.36)], 0.10, 2, 0.015, ponta=1.15, inicio=0.2)
@@ -375,3 +406,5 @@ ESTILOS |= {f'ref-a2-{c}': _a(c, leve=True) for c in CORES}
 # O CABELO OFICIAL do Kromo no 3D (usuário, 16/12/2026): metade verde-limão, metade branco.
 # A primeira cor fica na direita do boneco (esquerda de quem olha de frente).
 oficial = ESTILOS['oficial'] = _a(('limao', 'branco'), leve=True)
+# O mesmo topete com o alto em mechas corridas para trás: é o que vale (usuário, 16/12/2026). O wolfcut foi testado e não ficou.
+topete = ESTILOS['topete'] = _a(('limao', 'branco'), leve=True, fluido=True)
