@@ -1601,3 +1601,8 @@ esperavam imagens, ficam guardados como estão; nenhum pedido de imagem novo). T
 
 **16/12/2026, som do S09:** [usuário] primeiro "Não quero essas músicas. Use a numbers"; depois, ouvindo: "Eu escutei e até que gostei da música. Esqueça o prompt
 anterior. Deixe assim por enquanto". O S09 fica com o "Hip Hop 03" (Mixkit, livre) na abertura, como estava (`roteiros/s09-ilha-dos-sonhos/som-3d/`).
+
+**16/12/2026, a série "O LABIRINTO" (S10, episódio 1):** [usuário] "O próximo shorts vai ser uma ideia que vai pegar alguns vídeos... o kromo escapando de um
+labirinto, estilo maze runner, scape 60 e jigsaw... homens encapuzados... uma voz misteriosa... 'isso não é um teste. Sobrevivam! Atrás dessa porta o labirinto
+está esperando vocês'... Eu quero ver o roteiro como vai ficar porque eu não sei se esse vídeo vai seguir muito o nosso padrão de identidade de conteudo".
+Roteiro do episódio 1 escrito (`roteiros/s10-labirinto-ep1/`), com a análise do padrão e a proposta de 5 episódios. Esperando o usuário ver; sem voz nem tarefa ao PC.
