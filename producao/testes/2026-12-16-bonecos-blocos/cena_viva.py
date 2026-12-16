@@ -36,7 +36,7 @@ for _trilha, _fim in ((cpu.KROMO, 11.7), (cpu.NINA, 11.9)):            # dentro 
     _x, _y, _g = _trilha[_i][1:]
     _trilha[_i:_i + 1] = [(a, _x, _y, _g + b) for a, b in ((5.2, 0), (5.65, 0.22), (7.0, 0.22), (7.4, -0.3), (10.2, -0.3), (10.5, 0.15), (_fim, 0.15))]
 cpu.KROMO[-1] = (cpu.KROMO[-1][0], -12.4, -1.4, cpu.KROMO[-1][3])
-cpu.NINA[-1] = (cpu.NINA[-1][0], -14.6, 1.6, cpu.NINA[-1][3] + 0.15)     # no fim, um pouco atrás do Kromo: os dois rostos cabem em pé
+cpu.NINA[-1] = (cpu.NINA[-1][0], -14.6, 0.95, cpu.NINA[-1][3] + 0.15)     # no fim, um pouco atrás do Kromo: os dois rostos cabem em pé
 MENINA = '1'                                                          # a de cabelo marrom substituiu a Nina (usuário, 16/12/2026)
 if '--menina' in sys.argv:                                              # --menina 2 = a loira; 0 = a Nina antiga
     _i = sys.argv.index('--menina')
@@ -68,19 +68,19 @@ GESTOS = {
         g(5.55, abre_d=1.45, abre_e=0.0, tronco=-0.10, cab=-0.12, vira=0.45), g(6.5, ombro_d=0.4, abre_d=1.1, abre_e=0.0, vira=0.6, tomba=0.12),
         g(7.1, ombro_d=0.3, abre_d=0.8, abre_e=0.5, vira=0.35, tomba=-0.1), g(8.2, abre_d=0.4, abre_e=0.4, vira=-0.5, cab=-0.1),
         g(8.8, abre_d=1.3, abre_e=0.5, cab=-0.35, vira=-0.6), g(9.6, abre_d=1.0, abre_e=0.5, cab=-0.4, vira=-0.2),
-        g(10.35, ombro_d=2.5, abre_d=0.2, cab=-0.5, tronco=-0.08), g(11.15, ombro_d=2.2, ombro_e=0.2, cab=-0.45, vira=0.7), g(11.9, tronco=0.12),
+        g(10.35, ombro_d=2.5, abre_d=0.2, cab=-0.28, tronco=-0.08), g(11.15, ombro_d=2.2, ombro_e=0.2, cab=-0.45, vira=0.7), g(11.9, tronco=0.12),
         g(12.8, tronco=0.18, cab=-0.1, vira=0.25), g(13.8, tronco=0.2, cab=-0.05, vira=-0.15, tomba=0.12), g(15.5, tronco=0.16, vira=0.5, cab=-0.05),
         g(16.36, tronco=0.18, ombro_d=0.5, ombro_e=0.5, vira=0.1, tomba=-0.14), g(17.42, tronco=0.26, cab=0.15, ombro_d=0.2, ombro_e=0.2),                # encolhe...
         g(17.55, ombro_d=2.35, ombro_e=0.3, abre_d=0.25, tronco=-0.14, cab=-0.12),                                                       # ... e o susto
         g(18.5, ombro_d=0.8, ombro_e=0.8, tronco=0.14, vira=0.5), g(19.6, ombro_d=0.8, ombro_e=0.3, tronco=0.05, vira=-0.2, cab=-0.1),
         g(20.35, ombro_d=1.2, ombro_e=0.2, tronco=-0.1), g(21.0, ombro_d=1.3, ombro_e=0.4), g(23.66, ombro_d=0.6, ombro_e=0.6, cab=-0.1, vira=0.3, tronco=0.08),
-        g(25.5, ombro_d=0.7, ombro_e=0.5, vira=-0.4, cab=-0.15), g(27.2, ombro_d=0.8, ombro_e=0.8, vira=0.2, tronco=0.08),
-        g(28.02, ombro_d=0.5, ombro_e=0.5, vira=1.0, tronco=0.05), g(28.45, ombro_d=2.5, ombro_e=0.3, abre_d=0.3, cab=-0.12, tronco=-0.1)],
+        g(25.5, ombro_d=0.7, ombro_e=0.5, vira=-0.4, cab=-0.15), g(27.2, ombro_d=0.8, ombro_e=0.1, vira=0.2, tronco=0.08),
+        g(28.02, ombro_d=0.5, ombro_e=-0.1, vira=1.0, tronco=0.05), g(28.45, ombro_d=2.5, ombro_e=-0.45, abre_d=0.3, cab=-0.12, tronco=-0.1)],
     'nina': [
         g(0, tronco=0.18, cab=-0.1, vira=-0.3), g(0.9, ombro_e=1.3, tronco=0.05), g(1.3, ombro_e=0.2, vira=-0.6), g(1.7, tronco=0.15),
         g(3.2, vira=-0.3), g(4.2, vira=-0.5, tomba=0.15), g(5.2, tronco=0.1, cab=0.1), g(5.6, ombro_d=0.1, ombro_e=2.6, abre_e=0.3, tronco=-0.1, cab=-0.1),
         g(6.3, ombro_d=0.1, ombro_e=0.6, abre_e=0.4, vira=0.35, tomba=-0.15), g(7.1, ombro_e=0.4, vira=-0.4, tomba=0.14), g(8.8, cab=-0.35, vira=-0.5, ombro_e=0.6, abre_e=0.5),
-        g(9.7, cab=-0.4, vira=-0.15, abre_e=0.7), g(10.45, cab=-0.5, ombro_e=0.8, ombro_d=0.3), g(11.3, cab=-0.4, vira=0.5), g(12.0, tronco=0.12),
+        g(9.7, cab=-0.4, vira=-0.15, abre_e=0.7), g(10.45, cab=-0.25, ombro_e=0.8, ombro_d=0.3), g(11.3, cab=-0.4, vira=0.5), g(12.0, tronco=0.12),
         g(12.9, tronco=0.18, vira=-0.3, cab=-0.08), g(14.0, tronco=0.18, vira=0.1, tomba=-0.12), g(16.4, tronco=0.15, vira=-0.45, tomba=0.12), g(17.5, tronco=0.24, cab=0.14),
         g(17.64, ombro_e=2.4, ombro_d=0.1, abre_e=0.2, tronco=-0.15, cab=-0.12), g(18.6, ombro_e=0.9, tronco=0.1, vira=-0.5), g(19.8, ombro_e=0.9, vira=0.1),
         g(20.4, ombro_e=1.0, tronco=-0.08), g(23.7, ombro_e=0.6, ombro_d=0.6, vira=-0.4, tronco=0.1), g(25.6, ombro_e=0.5, ombro_d=0.7, vira=0.3),
@@ -214,7 +214,7 @@ PLANOS = [
     P(5.52, [(-8.9, 5.0, 2.6), (-8.9, 4.3, 3.0)], [(-13.4, 0.75, 4.7), (-13.4, 0.75, 4.6)], (18, 20), (7, -3), 260, -1),          # apresentam a sala, de baixo
     P(7.08, [(-15.7, -3.8, 6.4), (-15.7, 3.2, 5.2)], [(-19.4, -3.2, 5.6), (-19.4, 3.8, 5.0)], (20, 20), (-4, 4), 60, 1),         # passeio pela prateleira
     P(8.78, [(-9.4, -4.6, 8.4), (-9.4, -5.0, 9.6)], [(-13.8, 0.2, 3.6), (-14.4, 0.6, 2.4)], (20, 16), (5, 0), 300, 'cima'),     # "do tamanho de um quarto": abre
-    P(10.36, [(-8.8, 2.4, 3.0), (-8.9, 2.2, 3.2)], [(-13.6, 0.2, 6.0), (-13.6, 0.2, 6.6)], (16, 17), (-6, -2), 200, 1),        # "luz", de baixo
+    P(10.36, [(-8.8, 2.3, 4.0), (-8.9, 2.1, 4.2)], [(-13.5, 0.45, 5.5), (-13.5, 0.45, 5.9)], (16, 17), (-6, -2), 200, 1),        # "luz", de baixo
     P(11.18, [(-12.6, 0.8, 6.9), (-11.2, 2.4, 7.8)], [(-8.4, 3.3, 8.8), (-8.4, 3.5, 9.0)], (24, 32), (4, 0), 40, 1),             # "ventilação"
     P(12.86, [(-4.4, -2.9, 3.3), (-5.0, -2.5, 3.7)], [(-10.6, -0.5, 4.6), (-10.6, -0.5, 4.7)], (23, 26), (-5, -2), 230, 1),      # espiando
     P(14.3, [(-2.0, -8.6, 2.0), (1.6, -7.2, 2.8)], [(0, 0, 4.1), (0, 0, 4.4)], (24, 27), (5, -4), 420, -1, PR),                 # a professora com a pizza
@@ -227,7 +227,7 @@ PLANOS = [
     P(24.64, [(-2.6, -6.4, 5.4), (-4.4, -3.4, 7.2)], [(-7.7, 0.0, 9.0), (-7.7, 0.0, 9.5)], (21, 30), (10, -4), 0, 'cima', curva='bate'),    # o alarme
     dict(t0=26.14, giro=(6, 0), luz=110, sai=1, voo=[                                                                             # voa pela ventilação até os rostos
         (26.14, (-1.6, -3.0, 7.2), (-8.2, 3.2, 8.9), 22), (26.85, (-5.2, 3.0, 9.0), (-9.5, 3.5, 9.0), 21), (27.2, (-8.2, 3.46, 8.95), (-11.6, 2.4, 7.4), 21),
-        (27.55, (-9.2, 3.4, 7.6), (-13.2, 0.2, 4.7), 20), (28.1, (-8.8, 1.9, 5.3), (-13.6, -0.35, 4.5), 18), (29.1, (-8.9, 1.75, 4.8), (-13.6, -0.45, 4.65), 18.5)]),
+        (27.55, (-9.2, 3.4, 7.6), (-13.2, 0.2, 4.7), 20), (28.1, (-8.8, 1.9, 5.3), (-13.6, -0.45, 4.5), 18), (29.1, (-8.9, 1.75, 4.8), (-13.6, -0.5, 4.65), 18.5)]),
 ]
 SAI, ENTRA, GRAUS = 0.10, 0.17, 34                                                                                              # o chicote
 
@@ -251,6 +251,7 @@ def camera(cena):
             o.data.volume_factor = 0.0
     pref = bpy.context.preferences.edit
     pref.keyframe_new_interpolation_type = 'LINEAR'
+    cena.render.motion_blur_shutter = 0.5 * cs.QPS / 30 * (0.95 if cs.QPS > 30 else 1)                                       # o mesmo borrão da prévia, a 60 quadros também
     cena.render.motion_blur_position = 'START'                                                                                # o borrão não mistura dois planos
     trocas, cinema = [], '--simples' not in ARGS
     onde = {'cam': {}}

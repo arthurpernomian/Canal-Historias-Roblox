@@ -10,14 +10,18 @@ pedido do usuário, registrada aqui e no `DECISOES.md` no mesmo dia.
 
 Código: `producao/testes/2026-12-16-bonecos-blocos/` (chamada aqui de PASTA). Quadros de exemplo: `cena-viva-quadros.jpg`. Histórico: `LEIAME.md` da PASTA.
 
+**Biblioteca visual:** `cerebro/biblioteca/kromo-3d/index.html` (página: https://claude.ai/artifact/HfGLUW5KK79wc3vFNJgFES). Olhar antes de planejar: tem cada personagem, as 17 expressões, os 19 planos, os
+movimentos em clipe, materiais, luz e cores. O usuário copia os nomes de lá para pedir. Mudou um personagem, rosto ou tecido: rodar `biblioteca_fotos.py`, trocar as
+imagens, juntar com `juntar.py` e republicar na mesma página.
+
 ## Regras do usuário (não quebrar)
 
 - **Kromo:** corpo de blocos clássico, camisa e tênis verdes, calça preta, cabelo metade verde-limão (direita dele) e metade branco, em **topete para
   cima** (`estilos.topete`), rosto modelo 1 (`classico`/`classica`).
 - **Contorno preto forte só no Kromo.** Todo o resto (cabelo mecha por mecha, tecido, relevo, sombra) vale também para os secundários.
 - **Boca proibida:** a de anime, vermelha, em V, com um dentinho só ("Eu não quero boca assim nunca").
-- **Mulher não é bloco largo:** corpo fino, cabeça menor e rosto próprio (`menina.afina()`, rosto `suave`/`suave`). A menina de cabelo marrom
-  (`menina.teste1`) é a parceira do Kromo. O nome dela está em aberto; no código é `nina`.
+- **Mulher não é bloco largo:** corpo fino, cabeça menor e rosto próprio (`menina.afina()`, rosto `suave`/`suave`). A parceira do Kromo é a
+  **Ana**, de cabelo marrom (`menina.ana`); só na cena do armário o nome interno dela continua `nina`.
 - **Roupa por cima de roupa tem volume:** peça de verdade, com borda e sombra, nunca só pintada (`elenco.peca`).
 - **Cabelo fluido:** mechas vizinhas no mesmo rumo, mudando aos poucos. Nada de sorteio mecha a mecha, volume demais, buraco no alto ou contorno quadrado.
 - Prioridade: expressão facial extrema, movimento fluido, câmera que anda, ângulo com intenção, transição no ponto certo.

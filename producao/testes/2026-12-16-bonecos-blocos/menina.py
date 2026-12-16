@@ -334,3 +334,9 @@ def teste2(base=(0, 0, 0), nome='menina2'):
         bpy.ops.object.shade_smooth()
         _solto(o, J['cabeca'])
     return afina(J)
+
+
+def ana(base=(0, 0, 0), nome='ana'):
+    """A Ana: o teste 1, escolhido pelo usuário em 16/12/2026 para o lugar da Nina ("A menina se chama Ana").
+    Na cena aprovada (cena_viva.py) ela continua com o nome interno 'nina'."""
+    return teste1(base, nome)

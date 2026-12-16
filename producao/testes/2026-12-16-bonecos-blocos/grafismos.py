@@ -88,7 +88,7 @@ def desenhar(quadros, tela, saida):
             seta(d, 2 * L * x, 2 * A * y, 2 * L, (t - VENT[0]) / (VENT[1] - VENT[0]), t - VENT[0],
                  2 * math.hypot((onde['vent_lado'][0] - x) * L, (onde['vent_lado'][1] - y) * A) if 'vent_lado' in onde else 0.5 * L)
         im = Image.alpha_composite(im, g.resize((L, A), Image.LANCZOS))
-        if any(t - i[0] < 1.5 / qps and i[2] for i, _ in imp):                     # um quadro de clarão na batida
+        if any(t - i[0] < 0.05 and i[2] for i, _ in imp):                     # um quadro de clarão na batida
             im = Image.blend(im, Image.new('RGBA', im.size, (255, 255, 255, 255)), 0.45)
         im.convert('RGB').save(os.path.join(saida, nome), compress_level=2)
         feitos += 1

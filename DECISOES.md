@@ -1535,3 +1535,8 @@ código e fica proibida. O rosto do Kromo continua o modelo 1.
 **16/12/2026, vídeo do armário aprovado:** "Está ótimo o vídeo criado" [usuário], sobre a versão 2. Ela é a referência fixa do 3D em blocos. A skill
 `kromo-blocos-3d` (`.claude/skills/`) foi criada com o padrão, as regras, a ordem de trabalho e os erros que já aconteceram.
 Em aberto: o nome da menina e a versão final em 1080x1920 a 60 qps.
+
+**16/12/2026, Ana, biblioteca e versão final:** [usuário] "Faça uma biblioteca visual também. A menina se chama Ana"; a versão final em 1080x1920 a 60 quadros foi
+autorizada ("pode fazer"), com os planos de 11 s e 28 s corrigidos; "Depois de terminar sua tarefa, refaça o shorts do preso no armário com minha crush nesse estilo
+3D". Biblioteca: `cerebro/biblioteca/kromo-3d/`, página https://claude.ai/artifact/HfGLUW5KK79wc3vFNJgFES. Para o Short: a narração do S04 (224 s) diz "Nina" em duas frases (aos 5,0 s e aos 217,5 s);
+com a Ana, elas precisam ser regravadas.
