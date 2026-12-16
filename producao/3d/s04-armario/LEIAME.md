@@ -24,5 +24,5 @@ Tarefa 002 (pedido do usuário em 16/12/2026). Segue a skill `kromo-blocos-3d`. 
 - Corrigido na conferência: o placar fica 148 a 148 depois que a Ana pinta, as mochilas não somem no fim e a abertura não corta os rostos.
 - **Prévia aprovada** em 16/12/2026: "Está aprovado. Só o meu audio da narração tem que ficar mais alto. não está dando para ouvir direito" [usuário].
 - Som: `som_voz_alta.py` parte do mapa v6 da NUVEM (Numbers no começo) e deixa a voz em média 14 dB acima da música e dos efeitos (era 7) [medido].
-- Versão final em 1080x1920 a 60 quadros: em render, em `Kromo3D/render-s04-final/` (fora do git). `render.sh` continua de onde parou; depois
+- **Versão final pronta** (1080x1920, 60 quadros, 9.195 quadros), no Drive: `Kromo entregas/2026-12-16-s04-3d-final-1080p60.mp4`. Quadros e scripts em `Kromo3D/render-s04-final/` (fora do git). `render.sh` continua de onde parou; depois
   `montar.py QUADROS SAIDA.mp4 --qps 60 --som som-voz-alta.mp3`.
