@@ -6,11 +6,12 @@ Os secundários não têm a borda preta: a profundidade vem de sombra colorida, 
 import numpy as np
 
 PELES = {'#e6b588', '#f0b88c', '#e8a878', '#c98a5a'}
-TIPO = {'#6f9bd6': 'jeans', '#a56be0': 'trico', '#3d6fb5': 'jeans', '#2f57b8': 'brim', '#1c2f6e': 'brim', '#0b0b0d': 'brim', '#3a3550': 'brim', '#8a4fc8': 'trico',
+TIPO = {'#f3f1f1': 'canelado', '#e2e0e2': 'canelado', '#a3a7ae': 'canelado', '#c3c6cc': 'canelado', '#f7f5f3': 'canelado', '#c7c8d1': 'moletom', '#b9bac5': 'moletom', '#8f939b': 'moletom',
+        '#fbfafa': 'couro', '#c99b74': 'couro', '#6f9bd6': 'jeans', '#a56be0': 'trico', '#3d6fb5': 'jeans', '#2f57b8': 'brim', '#1c2f6e': 'brim', '#0b0b0d': 'brim', '#3a3550': 'brim', '#8a4fc8': 'trico',
         '#6a2fb4': 'couro', '#f2f2f2': 'couro', '#f1efe8': 'couro', '#d8d6ce': 'couro', '#e8e8e8': 'couro',
         '#6b4024': 'couro', '#3c2414': 'couro', '#1d1b20': 'couro', '#f0c846': 'metal', '#deb646': 'metal'}      # metal = botões e fivela, sem trama
 #         quanto muda a cor, quanto soma nos tons escuros, altura do relevo
-FORCA = {'malha': (0.10, 0.012, 0.55), 'jeans': (0.20, 0.02, 0.6), 'brim': (0.13, 0.030, 0.7), 'trico': (0.17, 0.015, 1.0),
+FORCA = {'canelado': (0.15, 0.0, 1.0), 'moletom': (0.07, 0.012, 0.45), 'malha': (0.10, 0.012, 0.55), 'jeans': (0.20, 0.02, 0.6), 'brim': (0.13, 0.030, 0.7), 'trico': (0.17, 0.015, 1.0),
          'metal': (0.0, 0.0, 0.0), 'couro': (0.07, 0.012, 0.35)}
 
 
@@ -36,6 +37,8 @@ def trama(tipo, H, W, rnd):
         v = np.abs((x / px) % 1 - 0.5) * 2
         t = np.cos(2 * np.pi * (y / py + 0.55 * v)) * 0.6 + np.where(v > 0.8, -0.6, 0.25)
         return 0.8 * t + 0.25 * fino
+    if tipo == 'canelado':                                          # listras em pé, fundas
+        return 1.5 * np.abs(np.cos(np.pi * x / 22)) ** 0.6 - 1 + 0.15 * fino
     if tipo in ('jeans', 'brim'):                                   # diagonal
         p = 10.0 if tipo == 'jeans' else 8.0
         t = np.cos(2 * np.pi * (x + y) / p)

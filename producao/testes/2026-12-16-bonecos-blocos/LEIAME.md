@@ -65,3 +65,18 @@ O que falta, em ordem:
 com a porta fechando na frente). `grafismos.py` desenha o círculo e a seta da ventilação e as linhas de impacto, e monta com um sopro em cada
 troca de plano. Passos: `cena_viva.py -- QUADROS --previa --res 720x1280 --amostras 24`; `cena_viva.py -- X --previa --tela tela.json`;
 depois, com o Python do Blender, `grafismos.py QUADROS tela.json SAIDA.mp4`. Nunca rodar dois Blender desta cena juntos.
+
+### Menina nova, modelos de rosto, texturas, acabamento e wolfcut (16/12/2026)
+
+Pedidos [usuário]: "Quero testar outros modelos de boca e olhos. Adicione textura nas bolas do armário e em todos os outros objetos. Quero
+outra menina. Faça dois testes da nova menina..." (fotos em `cerebro/biblia/referencias-blocos/18.jpg` e `19.jpg`); "O que uma animação
+profissional tem de parte visual... adicione essas caracteristicas no nosso projeto"; "Faça um corte de cabelo que seja fluido. O estilo do
+cabelo é tipo um wolfcut" (Kromo).
+
+- `menina.py` (teste1, teste2) e `conferir_menina.py`; na cena: `cena_viva.py ... --menina 1` ou `2`. [minha escolha] ombros e coxas cobertos,
+  diferente das fotos: personagem criança.
+- `rosto_vivo.modelo(olhos, boca)`: 1 classico/classica, 2 boneca/delicada, 3 anime/anime, 4 botao/borracha, 5 gibi/gibi; dá para misturar. Folha: `rosto_vivo.py --modelos ARQ.png`.
+- `texturas.py` e `acabamento.py`, ligados na `cena_viva.py` (`--simples` desliga). A lista do que é profissional: `ACABAMENTO.md`.
+- `wolfcut.py`: o cabelo oficial do Kromo agora; o anterior continua em `estilos.oficial`.
+- Colisão conferida com a menina 1: os mesmos 3 encostões de braço de antes. O cabelo comprido não entra na conta.
+- **Falta:** o usuário escolher a menina e o modelo de rosto (dela e do Kromo); depois, render completo com isso e montagem.

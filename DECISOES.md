@@ -1518,3 +1518,7 @@ neles também. Exceto o contorno". [minha escolha] A câmera passou de plano ún
 pendências em `producao/testes/2026-12-16-bonecos-blocos/LEIAME.md`.
 
 **16/12/2026, cena viva:** [minha escolha] motion graphics só na palavra certa (ventilação, cancelada, porta, Clec, grito) e sopro em cada transição. Vídeo enviado; espera a avaliação do usuário.
+
+**16/12/2026, menina nova e acabamento:** [usuário] quer outra menina (dois testes, um por foto), testar outros olhos e bocas, textura em todos os
+objetos, as características visuais de animação profissional no projeto e o cabelo do Kromo em wolfcut fluido (cores iguais). [minha escolha] a
+menina com ombros e coxas cobertos. **Em aberto:** qual menina e qual modelo de rosto.

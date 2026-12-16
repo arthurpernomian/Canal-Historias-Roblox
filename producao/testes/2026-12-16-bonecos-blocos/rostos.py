@@ -34,7 +34,8 @@ def _fim(im):
     return im.crop((m, m + 20 * K, 1000 * K - m, 1000 * K - m + 20 * K)).resize((1000, 1000), Image.LANCZOS)
 
 
-CORES = {'azul': IRIS_TODAS[0], 'castanho': IRIS_TODAS[1]}
+CORES = {'azul': IRIS_TODAS[0], 'castanho': IRIS_TODAS[1], 'mel': ((206, 138, 48, 255), (104, 58, 14, 255), (255, 208, 112, 255)),
+         'verde': ((70, 178, 92, 255), (14, 80, 40, 255), (164, 236, 150, 255))}
 
 
 def cor_dos_olhos(nome):

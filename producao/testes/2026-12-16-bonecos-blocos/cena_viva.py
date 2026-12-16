@@ -21,9 +21,13 @@ from mathutils import Euler, Vector
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import cena_armario as ca  # noqa: E402
+import acabamento  # noqa: E402
 import rosto_vivo as rv  # noqa: E402
 
 cpu, cs = ca.cpu, ca.cs
+ARGS = list(sys.argv)                                              # --simples = sem o acabamento, para comparar
+if '--simples' in sys.argv:
+    sys.argv.remove('--simples')
 V = Vector
 BONECOS = {}
 cpu.PROF[:] = [(13.4, 2.0, 5.0, 0.0), (16.5, 2.0, -9.0, 0.0)]
@@ -33,6 +37,13 @@ for _trilha, _fim in ((cpu.KROMO, 11.7), (cpu.NINA, 11.9)):            # dentro 
     _trilha[_i:_i + 1] = [(a, _x, _y, _g + b) for a, b in ((5.2, 0), (5.65, 0.22), (7.0, 0.22), (7.4, -0.3), (10.2, -0.3), (10.5, 0.15), (_fim, 0.15))]
 cpu.KROMO[-1] = (cpu.KROMO[-1][0], -12.4, -1.4, cpu.KROMO[-1][3])
 cpu.NINA[-1] = (cpu.NINA[-1][0], -14.6, 1.6, cpu.NINA[-1][3] + 0.15)     # no fim, um pouco atrás do Kromo: os dois rostos cabem em pé
+MENINA = None
+if '--menina' in sys.argv:                                              # --menina 1 ou 2: a menina nova no lugar da Nina
+    _i = sys.argv.index('--menina')
+    MENINA = sys.argv[_i + 1]
+    del sys.argv[_i:_i + 2]
+    import menina
+    cpu.personagens.nina = lambda: getattr(menina, 'teste' + MENINA)(nome='nina')
 SUMIR = {'gervasio': (17.9, 29.0), 'professora': (13.4, 16.45)}
 
 # ---------------------------------------------------------------- o corpo
@@ -156,6 +167,10 @@ CARAS = {
 }
 
 
+if MENINA:
+    CARAS['nina'].update({'1': dict(iris='castanho', mod=('boneca', 'delicada')), '2': dict(iris='mel', mod=('anime', 'anime'))}[MENINA])
+
+
 def rostos_vivos():
     pasta = os.path.join(bpy.app.tempdir if '--colisao' in sys.argv else os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache'), 'rostos')
     os.makedirs(pasta, exist_ok=True)
@@ -236,7 +251,8 @@ def camera(cena):
     pref = bpy.context.preferences.edit
     pref.keyframe_new_interpolation_type = 'LINEAR'
     cena.render.motion_blur_position = 'START'                                                                                # o borrão não mistura dois planos
-    trocas = []
+    trocas, cinema = [], '--simples' not in ARGS
+    onde = {'cam': {}}
     for k, p in enumerate(PLANOS):
         fim = PLANOS[k + 1]['t0'] if k + 1 < len(PLANOS) else cs.DUR + 0.1
         f0, f1 = round(p['t0'] * cs.QPS) + 1, min(cs.N + 1, round(fim * cs.QPS))
@@ -272,16 +288,24 @@ def camera(cena):
             cd.lens = lente * (1 + cpu.soco(t))
             cd.dof.focus_distance = (mira - loc).length - (0.75 if p['t0'] == 3.22 else 0) if not p.get('segue') else (p['segue'](t) + V((0, 0, 4)) - loc).length
             ld.energy = p['luz'] * (0.45 if t > cs.APAGA and 'voo' not in p else 1.0)
+            onde['cam'][f] = (loc.copy(), rot.to_matrix())
+            onde[f] = (p['segue'](t) + V((0, 0, 4.2)) if p.get('segue') else mira.copy(), ld.energy)
+            if cinema:
+                ld.energy *= 0.38                                   # vira só preenchimento: quem modela o rosto é a principal
             for o, c in ((cam, 'location'), (cam, 'rotation_euler'), (cd, 'lens'), (cd.dof, 'focus_distance'), (ld, 'energy')):
                 o.keyframe_insert(c, frame=f)
         trocas.append(f1)
-    for dono in (cam, cd, ld):
+    extras = acabamento.ligar_tudo(cena, cs.N, cs.QPS, cs.APAGA, onde) if cinema and '--tela' not in ARGS else []
+    for dono in (cam, cd, ld, *extras):
         for fc in cs.r6.curvas(dono):
             for kp in fc.keyframe_points:
                 if round(kp.co.x) in trocas:
                     kp.interpolation = 'CONSTANT'
     pref.keyframe_new_interpolation_type = 'BEZIER'
     rostos_vivos()
+    if cinema:
+        for J in BONECOS.values():
+            acabamento.pele_e_olhos(J)
     return cam
 
 
@@ -302,7 +326,16 @@ def tela(cena, arq):
     json.dump({'qps': cs.QPS, 'planos': [p['t0'] for p in PLANOS], 'quadros': out}, open(arq, 'w'))
 
 
-cs.animar_r6 = animar
+pos_antes = cs.pos
+
+
+def pos(cena):
+    pos_antes(cena)
+    if '--simples' not in ARGS:
+        acabamento.tratamento(cena)
+
+
+cs.animar_r6, cs.pos = animar, pos
 cpu.rostos = lambda *a, **k: None
 cpu.camera = camera
 cpu.SOCOS[:] = [(3.30, 0.06), (5.6, 0.05), (9.53, 0.05), (14.98, 0.06), (17.57, 0.08), (20.42, 0.07), (22.22, 0.16), (23.66, 0.07), (24.73, 0.08), (28.47, 0.12)]
