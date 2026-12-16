@@ -1598,3 +1598,6 @@ Feito pelo cérebro do canal: `roteiros/s09-ilha-dos-sonhos/` (historia.md com o
 **16/12/2026, só 3D:** [usuário] "Os projetos em 2D eu vou parar por enquanto. Agora só vamos desenvolver projetos 3D". Os Shorts em 2D param (o S07 e o S08, que
 esperavam imagens, ficam guardados como estão; nenhum pedido de imagem novo). Todo vídeo novo é 3D: história e voz na NUVEM, animação no PC
 (skill `kromo-blocos-3d`), voz nova do Kromo e som pelo `mixar_som.py`. O S09 é o primeiro Short novo nesse caminho.
+
+**16/12/2026, som do S09:** [usuário] primeiro "Não quero essas músicas. Use a numbers"; depois, ouvindo: "Eu escutei e até que gostei da música. Esqueça o prompt
+anterior. Deixe assim por enquanto". O S09 fica com o "Hip Hop 03" (Mixkit, livre) na abertura, como estava (`roteiros/s09-ilha-dos-sonhos/som-3d/`).
