@@ -225,7 +225,7 @@ def ligar_tudo(cena, N, qps, apaga, onde):
     poeira(N, qps)
     rebatida(qps, apaga)
     e = cena.eevee
-    for k, v in (('fast_gi_distance', 4.0), ('shadow_ray_count', 2), ('shadow_step_count', 8)):
+    for k, v in (('fast_gi_distance', 4.0), ('shadow_ray_count', 2), ('shadow_step_count', 8), ('shadow_pool_size', '1024')):
         if hasattr(e, k):
             setattr(e, k, v)
     return luzes_de_cinema(N, qps, apaga, onde)

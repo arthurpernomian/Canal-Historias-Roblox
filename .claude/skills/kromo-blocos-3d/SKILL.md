@@ -90,6 +90,7 @@ sobrescreve). Personagem novo: fotografar sozinho antes, como em `conferir_menin
 |---|---|
 | Duas rodadas desta cena ao mesmo tempo | Uma por vez: brigam pelos mesmos arquivos temporários |
 | Fechar todo Blender aberto | Parar só o processo que esta sessão começou; pode haver outro projeto renderizando |
+| "Shadow buffer full" no registro do render | Sombras somem ou piscam, e só aparece em 1080p. Usar `shadow_pool_size` 1024 (já está no `acabamento.py`) e testar algumas fotos no tamanho final antes |
 | Rosto desfocado no close | O foco vai na frente do rosto, não no centro da cabeça |
 | Reduzir o cabelo achatando por igual | Vira caixa; reduzir num contorno redondo |
 | Cabelo comprido preso só na cabeça | Atravessa o braço quando ela vira; usar `_segue_corpo()` |
