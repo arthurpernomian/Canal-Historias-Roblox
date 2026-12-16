@@ -156,6 +156,11 @@ def mostra(J, meus):
         for p in meus:
             o.hide_render = (n == 148) != (p['t'][0] > 208)
             chave(o, 'hide_render', p['f'][0])
+    for o in O.get('pum', []):                                         # a nuvem só existe no plano da campainha
+        for p in meus:
+            if p['nome'] != 'campainha':
+                o.location = (500, 500, 0)
+                chave(o, 'location', p['f'][0])
     for nome, objs in objetos(J).items():
         for p in meus:
             for o in objs:

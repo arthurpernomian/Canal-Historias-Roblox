@@ -20,7 +20,9 @@ from PIL import Image, ImageDraw
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..', '..'))
-NARR = os.path.join(RAIZ, 'roteiros', 's04-preso-no-armario', 'narracao', '02-ana')
+NARRS = os.path.join(RAIZ, 'roteiros', 's04-preso-no-armario', 'narracao')
+NARR = os.path.join(NARRS, '02-ana')                                 # main() troca pela gravação de --voz
+PUM = 12.55
 SR = 48000
 
 
@@ -38,21 +40,28 @@ PAL = json.load(open(os.path.join(NARR, 'palavras.json'), encoding='utf-8'))['pa
 # ---------------------------------------------------------------- o que entra por cima (segundos da narração)
 
 PLANOS = [0.0, 1.85, 3.25, 5.05, 8.0, 10.4, 13.55, 16.25, 18.35, 20.5, 23.35, 24.4, 26.0, 28.05, 31.05, 34.45, 35.65, 37.45, 39.65, 41.0, 42.55, 44.0, 45.7]
-IMPACTOS = [(8.85, 0.45, 'branco'), (12.75, 0.6, 'verde'), (15.05, 0.5, 'branco'), (23.4, 0.45, 'branco'), (33.75, 0.4, 'branco'), (38.0, 0.6, 'amarelo'), (43.2, 0.4, 'branco')]
+IMPACTOS = [(8.85, 0.45, 'branco'), (12.75, 0.6, 'verde'), (15.05, 0.5, 'branco'), (23.4, 0.45, 'branco'), (33.75, 0.4, 'branco'), (38.0, 0.6, 'amarelo'), (43.2, 0.4, 'branco'), (65.77, 0.5, 'branco'), (76.67, 0.4, 'branco'), (88.65, 0.5, 'amarelo'), (92.75, 0.5, 'branco'), (101.4, 0.4, 'branco'), (105.45, 0.45, 'amarelo'), (132.4, 0.6, 'amarelo'), (141.05, 0.5, 'branco'),
+            (148.8, 0.5, 'amarelo'), (151.1, 0.6, 'branco'), (154.6, 0.6, 'verde'), (174.15, 0.5, 'branco'), (178.4, 0.5, 'amarelo'), (183.1, 0.5, 'amarelo'), (208.8, 0.6, 'verde'), (212.45, 0.5, 'amarelo')]
 CORES = {'branco': (255, 255, 255), 'amarelo': (255, 214, 40), 'verde': (190, 240, 70)}
-CORACOES = [(26.6, 28.0)]                                            # de quando a quando sobem corações
-CONTADOR = [(0.35, 3.2, '24 h', '&H002A2AFF')]                         # início, fim, texto, cor (ASS: azul-verde-vermelho)
-GRANDES = [(12.86, 0.75, 'PUM!', '&H0032D25A')]                        # palavra grande, em cima da batida
+CORACOES = [(0.5, 2.9), (26.6, 28.0), (124.8, 126.0), (137.6, 140.0), (168.4, 170.0), (210.3, 212.2)]                                            # de quando a quando sobem corações
+_B, _V, _R = '&H00FFFFFF', '&H0040E05A', '&H002A2AFF'
+CONTADOR = [(0.35, 3.2, '24 h', _R), (83.3, 90.1, '1 h', _B), (90.2, 97.2, '3 h', _B), (97.3, 113.6, '10 h', _R), (113.8, 123.4, '15 h', _B), (123.6, 128.9, '20 h', _B), (129.1, 152.5, '23 h', _B), (152.7, 160.3, '24 h', _V)]                         # início, fim, texto, cor (ASS: azul-verde-vermelho)
+GRANDES = [(12.86, 0.75, 'PUM!', '&H0032D25A'), (88.65, 0.6, 'TÓIN!', '&H00288CFF'), (151.1, 0.7, 'BAM!', '&H0028D6FF')]                        # palavra grande, em cima da batida
 CHAVE = {'ARMÁRIO': 'amarelo', 'CRUSH': 'vermelho', 'TROLAGEM': 'amarelo', 'ANA': 'ciano', 'MURO': 'laranja', 'TROLA': 'amarelo', 'PUM': 'verde', 'BAIXO': 'vermelho', 'MARCENEIRO': 'laranja', 'PLACAR': 'amarelo',
          'PRA': None, 'LEGAL': 'ciano', 'NUNCA': 'vermelho', 'PULOU': 'amarelo', 'TRÉGUA': 'verde', 'MAIOR': 'vermelho', 'BALÕES': 'vermelho', 'CINCO': 'amarelo', 'CARA': 'amarelo'}
 
 MUSICAS = {'travessa': ('https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3', 'monkeys.mp3'), 'doce': ('https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3', 'wholesome.mp3'),
            'curiosa': MR.MUSICA}
-TRILHA = [(0.0, 24.4, 'travessa', -19), (25.3, 31.0, 'doce', -19), (31.1, 77.0, 'curiosa', -19)]      # início, fim, música, dB
+TRILHA = [(0.0, 24.4, 'travessa', -19), (25.3, 31.0, 'doce', -19), (31.1, 65.75, 'curiosa', -19), (66.4, 76.3, 'curiosa', -23), (76.35, 90.1, 'travessa', -19), (90.2, 104.9, 'curiosa', -20), (105.4, 120.9, 'travessa', -19), (121.6, 128.9, 'doce', -18),
+          (129.1, 133.0, 'curiosa', -19), (134.3, 143.2, 'doce', -18), (144.0, 160.2, 'travessa', -18), (160.4, 170.0, 'doce', -18), (170.2, 200.5, 'travessa', -18), (200.7, 212.2, 'doce', -19), (212.3, 223.9, 'travessa', -19)]      # início, fim, música, dB
 
 # (tempo, efeito do producao/efeitos.json, dB, duração máxima, semitons)
 EFEITOS = [(0.25, 'portão rangendo', -15, 1.0, 2), (2.75, 'interruptor', -8, 0.4, -5), (15.0, 'rangido', -14, 0.9, 0), (23.45, 'risada', -16, 0.9, 3), (33.75, 'papel caindo', -12, 0.5, -4),
-           (40.1, 'balão estourando', -16, 0.5, 5), (42.6, 'tique-taque', -10, 1.3, 0), (43.6, 'sinal da escola', -17, 0.9, 0), (47.1, 'risada da turma', -19, 1.0, 2)]
+           (40.1, 'balão estourando', -16, 0.5, 5), (42.6, 'tique-taque', -10, 1.3, 0), (43.6, 'sinal da escola', -17, 0.9, 0), (47.1, 'risada da turma', -19, 1.0, 2),
+           (84.65, 'portão rangendo', -15, 0.8, -2), (66.9, 'chaves balançando', -14, 0.9, 0), (68.6, 'porta batendo', -9, 0.7, 0), (70.42, 'interruptor', -5, 0.4, -5), (72.95, 'bip da mochila', -14, 1.2, 0), (155.9, 'brilho no dente', -14, 0.7, 0), (99.9, 'interruptor', -8, 0.3, -9), (100.5, 'interruptor', -8, 0.3, -9), (101.4, 'interruptor', -6, 0.3, -9), (112.4, 'risada', -15, 0.9, 4),
+           (117.0, 'tique-taque', -13, 0.8, 0), (135.3, 'papel caindo', -12, 0.4, 0), (136.5, 'papel caindo', -12, 0.4, 2), (146.7, 'interruptor', -8, 0.3, 3), (147.6, 'interruptor', -8, 0.3, 5), (148.8, 'interruptor', -7, 0.3, 7),
+           (190.2, 'sinal da escola', -15, 1.1, 0), (186.4, 'balão estourando', -15, 0.4, 3), (188.2, 'balão estourando', -15, 0.4, 6), (192.4, 'risada da turma', -19, 1.0, 0), (201.4, 'risada da turma', -18, 1.2, 2)]
+PANCADAS = [(88.65, 0.5), (105.45, 0.45), (106.0, 0.3), (151.1, 1.0), (174.0, 0.25), (68.62, 0.6)]          # (tempo, força): bola na cabeça, Turbinho na porta, porta caindo
 
 
 # ---------------------------------------------------------------- sons feitos aqui
@@ -66,6 +75,14 @@ def pum(dur=0.62):
     y = np.convolve(y, np.ones(9) / 9, 'same')
     e = np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.12)
     return y / np.abs(y).max() * e * 0.5
+
+
+def pancada(f):
+    """Baque grave e curto."""
+    t = np.arange(int(0.5 * SR)) / SR
+    r = np.random.default_rng(5).standard_normal(len(t))
+    y = np.sin(2 * np.pi * (52 * t + 4.5 * (1 - np.exp(-t * 28)))) * np.exp(-t * 11) + 0.5 * np.convolve(r, np.ones(14) / 14, 'same') * np.exp(-t * 45)
+    return y / np.abs(y).max() * 0.55 * f
 
 
 def sopro(k):
@@ -113,8 +130,11 @@ def audio(saida, de, ate):
         e = ef[nome]
         tom = f'aresample={SR},asetrate={SR}*{2 ** (semi / 12):.4f},aresample={SR},' if semi else ''
         poe(le(MR.baixar(e['url'], f'sfx-{e["id"]}.mp3'), '-af', f'{tom}atrim=0:{dmax},afade=t=out:st={max(0, dmax - 0.12):.2f}:d=0.12'), t, 10 ** (db / 20))
-    if de <= 12.55 < ate:
-        poe(pum(), 12.55)
+    if de <= PUM < ate:
+        poe(pum(), PUM)
+    for t, f in PANCADAS:
+        if de <= t < ate:
+            poe(pancada(f), t)
     for k, t in enumerate(PLANOS[1:]):
         if de <= t < ate:
             poe(sopro(k), t - 0.16)
@@ -188,15 +208,35 @@ def legenda(arq, L, A, de, ate):
     open(arq, 'w', encoding='utf-8').write('\n'.join(h) + '\n')
 
 
+def acerta(a):
+    """Passa todos os tempos acima (escritos na `02-ana`) para a gravação escolhida; as trocas de plano vêm do planos.json do render."""
+    global NARR, PAL, PLANOS, PUM
+    import ritmo
+    r = ritmo.Ritmo(os.path.join(NARR, 'palavras.json'), os.path.join(NARRS, a.voz, 'palavras.json'))
+    NARR, N = os.path.join(NARRS, a.voz), r.novo
+    PAL = json.load(open(os.path.join(NARR, 'palavras.json'), encoding='utf-8'))['palavras']
+    PLANOS = sorted({round(p[2], 3) for p in json.load(open(os.path.join(a.quadros, 'planos.json'), encoding='utf-8'))})
+    PLANOS += [N(48.2 + t) for t in (0, 1.58, 2.55, 3.22, 5.52, 7.08, 8.78, 10.36, 11.18, 12.86, 14.3, 16.32, 17.5, 18.32, 20.2, 21.1, 22.72, 24.64, 26.14)]
+    PLANOS = sorted(PLANOS)
+    PUM = N(PUM)
+    for lista in (IMPACTOS, GRANDES, EFEITOS, PANCADAS):
+        lista[:] = [(N(x[0]), *x[1:]) for x in lista]
+    for lista in (CORACOES, CONTADOR, TRILHA):
+        lista[:] = [(N(x[0]), N(x[1]), *x[2:]) for x in lista]
+    a.ate = min(a.ate, PAL[-1][1] + 0.9)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('quadros')
     p.add_argument('saida')
     p.add_argument('--de', type=float, default=0.0)
-    p.add_argument('--ate', type=float, default=48.2)
+    p.add_argument('--ate', type=float, default=223.9, help='na voz nova, o fim em segundos dela')
+    p.add_argument('--voz', default='03-kromo-3d')
     p.add_argument('--qps', type=int, default=30)
     p.add_argument('--crf', type=int, default=18)
     a = p.parse_args()
+    acerta(a)
     tmp = os.path.join(MR.CACHE, 'montagem-s04')
     os.makedirs(tmp, exist_ok=True)
     audio(os.path.join(tmp, 'audio.wav'), a.de, a.ate)
