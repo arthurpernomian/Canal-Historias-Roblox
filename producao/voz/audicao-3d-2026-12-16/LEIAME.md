@@ -56,3 +56,13 @@ femininas também e pode ser em outros idiomas".
 - Pedido: "Gere mais um áudio mistura Arthur B um pouco mais rápido" [usuário].
 - `arthur-b-rapido.mp3`: a `ma2.mp3` (jeito do Matheus + Arthur jovem 02, `eleven_multilingual_sts_v2`) com `atempo=1.1` (10% mais rápida, mesma altura) e
   volume igualado (`loudnorm=I=-16`); sem equalizador, igual à que o usuário ouviu no vídeo. 17,4 → 15,8 s [medido]. Enviado ao usuário.
+
+## Mistura Arthur B na velocidade do Custki (16/12/2026)
+
+- Pedido: "Adeque na mesma velocidade de fala do Cutski. Me mande para eu escutar" [usuário].
+- Medida (`ferramentas/medir_voz.py`, a mesma da análise do Custki, `analises/01-custki-.../voz/medidas.txt`): Custki 6,99 sílabas por segundo de fala, 237 palavras
+  por minuto, quase sem pausa (0,6 pausa de 0,25 s ou mais por minuto). Tempos das palavras: forced alignment da ElevenLabs.
+- A `arthur-b-rapido` media 6,8 sílabas por segundo com 11,5 pausas por minuto (até 0,48 s). Feito: pausas entre palavras cortadas para no máximo 0,2 s
+  (5 pausas) e `atempo` 1,028 × 1,039 (mesma altura de voz); volume igualado. Resultado `arthur-b-custki.mp3`, 14,4 s: **6,99 sílabas por segundo**,
+  nenhuma pausa de 0,25 s ou mais [medido]. Dá 267 palavras por minuto, contra 237 do Custki: com a mesma velocidade de fala, o número de palavras muda com o
+  tamanho das palavras do texto. Tempos das palavras em `custki2-palavras.json`. Enviado ao usuário.
