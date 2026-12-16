@@ -19,6 +19,8 @@ imagens, juntar com `juntar.py` e republicar na mesma página.
 - **Kromo:** corpo de blocos clássico, camisa e tênis verdes, calça preta, cabelo metade verde-limão (direita dele) e metade branco, em **topete para
   cima** (`estilos.topete`), rosto modelo 1 (`classico`/`classica`).
 - **Contorno preto forte só no Kromo.** Todo o resto (cabelo mecha por mecha, tecido, relevo, sombra) vale também para os secundários.
+- **Cabelo e camiseta do Kromo são só dele** (16/12/2026): nenhum outro personagem usa o topete (`estilos.topete` ou `estilos._a` em qualquer cor) nem camiseta verde. Cabelos prontos para
+  os outros em `producao/3d/s09-ilha/gente.py`: `espetado`, `de_lado`, `tigela`, `cabelo_liso_curto`; testar em foto (`retratos.py`) e variar.
 - **Boca proibida:** a de anime, vermelha, em V, com um dentinho só ("Eu não quero boca assim nunca").
 - **Mulher não é bloco largo:** corpo fino, cabeça menor e rosto próprio (`menina.afina()`, rosto `suave`/`suave`). A parceira do Kromo é a
   **Ana**, de cabelo marrom (`menina.ana`); só na cena do armário o nome interno dela continua `nina`.
