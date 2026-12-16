@@ -1583,3 +1583,6 @@ a Numbers sem voz no começo: Drive `Kromo entregas/2026-12-16-s04-3d-som-final-
 
 **16/12/2026, som do S04 3D, versão 6:** [usuário] "Procure músicas livres no mesmo estilo também. Deixe a música Numbers mais alta no começo. Uns 40% mais alta".
 Numbers +3 dB; 5 músicas livres do Mixkit no estilo dela em audição (detalhes no `som-3d/LEIAME.md`). Esperando a escolha do usuário.
+
+**16/12/2026, som final do S04 3D:** [usuário] "Mantenha a Numbers no começo". O som final é a versão 6 (Drive, `Kromo entregas/2026-12-16-s04-3d-som-final-numbers-v6.mp3`).
+As 5 músicas livres no estilo da Numbers ficam anotadas em `roteiros/s04-preso-no-armario/som-3d/LEIAME.md` para outros vídeos.
