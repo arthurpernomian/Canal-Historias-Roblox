@@ -50,3 +50,9 @@ femininas também e pode ser em outros idiomas".
 - Novo: `arthur-limpo.mp3`, do mesmo `arthur-rapido-cru.mp3`, com o filtro de `filtro-limpo.txt` (mais corpo em 140 Hz, menos embolado em 350 Hz, agudos de 5 a 8 kHz
   de volta, só −3 dB estreito em 10,5 kHz, redução de ruído leve, 12% mais rápida). Faixas (0-300 Hz até 12 kHz+): Matheus −5 −3 −8 −22 −25 −25 −28 −43;
   limpo −10 −2 −8 −16 −23 −26 −27 −41 [medido]. Enviado ao usuário.
+
+## Mistura Arthur B mais rápida (16/12/2026)
+
+- Pedido: "Gere mais um áudio mistura Arthur B um pouco mais rápido" [usuário].
+- `arthur-b-rapido.mp3`: a `ma2.mp3` (jeito do Matheus + Arthur jovem 02, `eleven_multilingual_sts_v2`) com `atempo=1.1` (10% mais rápida, mesma altura) e
+  volume igualado (`loudnorm=I=-16`); sem equalizador, igual à que o usuário ouviu no vídeo. 17,4 → 15,8 s [medido]. Enviado ao usuário.
