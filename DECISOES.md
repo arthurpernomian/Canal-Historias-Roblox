@@ -1606,3 +1606,7 @@ anterior. Deixe assim por enquanto". O S09 fica com o "Hip Hop 03" (Mixkit, livr
 labirinto, estilo maze runner, scape 60 e jigsaw... homens encapuzados... uma voz misteriosa... 'isso não é um teste. Sobrevivam! Atrás dessa porta o labirinto
 está esperando vocês'... Eu quero ver o roteiro como vai ficar porque eu não sei se esse vídeo vai seguir muito o nosso padrão de identidade de conteudo".
 Roteiro do episódio 1 escrito (`roteiros/s10-labirinto-ep1/`), com a análise do padrão e a proposta de 5 episódios. Esperando o usuário ver; sem voz nem tarefa ao PC.
+
+**16/12/2026, O Labirinto ep. 1 aprovado:** [usuário] "Eu gostei, mas eu quero que a consequência seja nunca mais poder voltar para casa. Aprovado". A regra da voz
+virou "Quem não sair... nunca mais volta pra casa" (a série foi ajustada a isso). Voz, trilha e postagem prontas; tarefa 004 ao PC. `mixar_som.py` ganhou a
+"voz_robo" (a sombra) [minha escolha].

@@ -1,0 +1,888 @@
+{
+ "sobre": "Mapa de som do S10 (O Labirinto, ep. 1) em 3D (16/12/2026, NUVEM), preso às palavras de narracao/01-kromo-3d. Mixar: python3 -I ferramentas/mixar_som.py roteiros/s10-labirinto-ep1/som-3d/mapa-som.json SAIDA.mp3",
+ "voz": "../narracao/01-kromo-3d/narracao.mp3",
+ "palavras": "../narracao/01-kromo-3d/palavras.json",
+ "cache": "../../../producao/som-cache",
+ "musica_db": -5,
+ "duck_db": 4,
+ "lufs_final": -11,
+ "cauda_s": 2.5,
+ "musicas": {
+  "misterio": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery%204.mp3",
+   "credito": "\"Comfortable Mystery 4\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+  },
+  "capuz": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hidden%20Agenda.mp3",
+   "credito": "\"Hidden Agenda\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+  },
+  "quarto": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gathering%20Darkness.mp3",
+   "credito": "\"Gathering Darkness\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+  },
+  "voz": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bump%20in%20the%20Night.mp3",
+   "credito": "\"Bump in the Night\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+  },
+  "labirinto": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20of%20Chaos.mp3",
+   "credito": "\"Night of Chaos\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "efeitos": {
+  "abertura": {
+   "id": 271,
+   "titulo": "Space coin win notification",
+   "ate_s": 0.5
+  },
+  "brilho": {
+   "id": 3083,
+   "titulo": "Magic sparkle touch",
+   "ate_s": 1.2
+  },
+  "pop": {
+   "id": 2359,
+   "titulo": "Silly pop cluster",
+   "ate_s": 1.0
+  },
+  "pum": {
+   "id": 2891,
+   "titulo": "Cartoon fart sound",
+   "ate_s": 1.2
+  },
+  "boing": {
+   "id": 2894,
+   "titulo": "Boing hit sound",
+   "ate_s": 1.0
+  },
+  "martelo": {
+   "id": 2182,
+   "titulo": "Wood hard hit",
+   "ate_s": 0.8
+  },
+  "placar": {
+   "id": 217,
+   "titulo": "Arcade score interface",
+   "ate_s": 1.0
+  },
+  "trombone": {
+   "id": 744,
+   "titulo": "Trombone disappoint",
+   "ate_s": 2.2
+  },
+  "fada": {
+   "id": 871,
+   "titulo": "Fairy magic sparkle",
+   "ate_s": 1.5
+  },
+  "pulo": {
+   "id": 2043,
+   "titulo": "Player jumping in a video game",
+   "ate_s": 0.8
+  },
+  "whoosh": {
+   "id": 1490,
+   "titulo": "Fast whoosh transition",
+   "ate_s": 1.0
+  },
+  "epico": {
+   "id": 2909,
+   "titulo": "Cool impact movie trailer",
+   "ate_s": 2.5
+  },
+  "balao_enche": {
+   "id": 3071,
+   "titulo": "Ballon blows up",
+   "ate_s": 1.5
+  },
+  "balao_pop": {
+   "id": 3069,
+   "titulo": "Game balloon or bubble pop",
+   "ate_s": 0.6
+  },
+  "tictac": {
+   "id": 1059,
+   "titulo": "Tick tock clock close up",
+   "ate_s": 1.6
+  },
+  "armario": {
+   "id": 192,
+   "titulo": "Cabinet door closing",
+   "ate_s": 1.0
+  },
+  "disco": {
+   "id": 704,
+   "titulo": "Vinyl stop fast scratch",
+   "ate_s": 1.0
+  },
+  "piano_falha": {
+   "id": 473,
+   "titulo": "Cartoon failure piano",
+   "ate_s": 2.0
+  },
+  "chave": {
+   "id": 2842,
+   "titulo": "Door key in door lock",
+   "ate_s": 1.0
+  },
+  "cadeado": {
+   "id": 2849,
+   "titulo": "Shut and lock",
+   "ate_s": 1.2
+  },
+  "interruptor": {
+   "id": 1808,
+   "titulo": "Electric switch",
+   "ate_s": 0.5
+  },
+  "alarme": {
+   "id": 999,
+   "titulo": "Facility alarm sound",
+   "ate_s": 2.2
+  },
+  "impacto_tenso": {
+   "id": 2917,
+   "titulo": "Suspence cinematic impact",
+   "ate_s": 3.0
+  },
+  "surpresa": {
+   "id": 676,
+   "titulo": "Cartoon surprise suspense",
+   "ate_s": 1.5
+  },
+  "splat": {
+   "id": 2889,
+   "titulo": "Funny cartoon fast splat",
+   "ate_s": 0.8
+  },
+  "hora": {
+   "id": 1046,
+   "titulo": "Bell tick tock timer",
+   "ate_s": 1.3
+  },
+  "falha": {
+   "id": 2876,
+   "titulo": "Funny fail low tone",
+   "ate_s": 1.2
+  },
+  "bola": {
+   "id": 394,
+   "titulo": "Basketball falling indoor",
+   "ate_s": 1.2
+  },
+  "batida_porta": {
+   "id": 197,
+   "titulo": "Knocking on a thick wooden door",
+   "ate_s": 2.5
+  },
+  "coracao": {
+   "id": 493,
+   "titulo": "Fast Heartbeat",
+   "ate_s": 2.6
+  },
+  "robo": {
+   "id": 3172,
+   "titulo": "Cartoon robot sound",
+   "ate_s": 1.5
+  },
+  "eletrico": {
+   "id": 2365,
+   "titulo": "Electric pop",
+   "ate_s": 0.5
+  },
+  "risada": {
+   "id": 2874,
+   "titulo": "Funny cartoon laugh",
+   "ate_s": 1.5
+  },
+  "crocante": {
+   "id": 2072,
+   "titulo": "Small hit in a game",
+   "ate_s": 0.4
+  },
+  "toque": {
+   "id": 2073,
+   "titulo": "Game ball tap",
+   "ate_s": 0.4
+  },
+  "harpa": {
+   "id": 2628,
+   "titulo": "Relaxing harp sweep",
+   "ate_s": 2.5
+  },
+  "zoom": {
+   "id": 772,
+   "titulo": "Quick zoom impact",
+   "ate_s": 1.0
+  },
+  "papel": {
+   "id": 1530,
+   "titulo": "Paper slide",
+   "ate_s": 0.8
+  },
+  "coral": {
+   "id": 658,
+   "titulo": "Choir magic shine",
+   "ate_s": 2.5
+  },
+  "brilho_suave": {
+   "id": 870,
+   "titulo": "Sparkling fairy glow",
+   "ate_s": 2.0
+  },
+  "riser": {
+   "id": 786,
+   "titulo": "Cinematic suspense swell",
+   "ate_s": 4.0
+  },
+  "tabua": {
+   "id": 3141,
+   "titulo": "Small wood plank pile drop",
+   "ate_s": 1.2
+  },
+  "trava_jogo": {
+   "id": 2848,
+   "titulo": "Gaming lock",
+   "ate_s": 0.8
+  },
+  "fase": {
+   "id": 2063,
+   "titulo": "Completion of a level",
+   "ate_s": 2.5
+  },
+  "bonus": {
+   "id": 2060,
+   "titulo": "Winning an extra bonus",
+   "ate_s": 1.5
+  },
+  "forno": {
+   "id": 1838,
+   "titulo": "Kitchen oven ding",
+   "ate_s": 1.2
+  },
+  "deslize": {
+   "id": 2888,
+   "titulo": "Funny video game slide",
+   "ate_s": 1.2
+  },
+  "purpurina": {
+   "id": 867,
+   "titulo": "Fairy glitter",
+   "ate_s": 2.0
+  },
+  "sininhos": {
+   "id": 2256,
+   "titulo": "Kids cartoon close bells",
+   "ate_s": 1.5
+  },
+  "despertador": {
+   "id": 1003,
+   "titulo": "Morning clock alarm",
+   "ate_s": 1.6
+  },
+  "fritura": {
+   "id": 123,
+   "titulo": "Frying fish on a hot pan",
+   "ate_s": 1.2
+  },
+  "porta_range": {
+   "id": 195,
+   "titulo": "Creaky door open",
+   "ate_s": 1.6
+  },
+  "baloes": {
+   "id": 3072,
+   "titulo": "Annoying ballon sounds",
+   "ate_s": 2.5
+  },
+  "fantasma": {
+   "id": 2623,
+   "titulo": "Ghostly whoosh passing",
+   "ate_s": 1.5
+  },
+  "trava": {
+   "id": 2854,
+   "titulo": "Quick lock sound",
+   "ate_s": 0.6
+  },
+  "esvazia": {
+   "id": 3052,
+   "titulo": "Farting balloon deflate",
+   "ate_s": 1.5
+  },
+  "ronco": {
+   "id": 1911,
+   "titulo": "Sleep soft snore",
+   "ate_s": 2.5
+  },
+  "empate": {
+   "id": 2058,
+   "titulo": "Bonus earned in video game",
+   "ate_s": 1.5
+  },
+  "fim": {
+   "id": 2984,
+   "titulo": "Funny melody audio logo",
+   "ate_s": 3.0
+  },
+  "drone": {
+   "id": 2746,
+   "titulo": "Creepy organ drone",
+   "ate_s": 6.0
+  },
+  "fanfarra": {
+   "id": 226,
+   "titulo": "Medieval show fanfare announcement",
+   "ate_s": 2.0
+  },
+  "latido": {
+   "id": 741,
+   "titulo": "Happy puppy barks",
+   "ate_s": 1.5
+  },
+  "folhas": {
+   "id": 751,
+   "titulo": "Falling on tree leaves",
+   "ate_s": 1.2
+  },
+  "passinhos": {
+   "id": 37,
+   "titulo": "Cartoon insect running fast",
+   "ate_s": 1.5
+  },
+  "buzina_triste": {
+   "id": 527,
+   "titulo": "Cartoon sad party horn",
+   "ate_s": 1.5
+  },
+  "corrida": {
+   "id": 1236,
+   "titulo": "Man running in the forest",
+   "ate_s": 2.0
+  },
+  "foguete": {
+   "id": 1714,
+   "titulo": "Fast rocket whoosh",
+   "ate_s": 1.2
+  },
+  "moeda": {
+   "id": 2069,
+   "titulo": "Winning a coin, video game",
+   "ate_s": 0.6
+  },
+  "glitch": {
+   "id": 1035,
+   "titulo": "Robotic glitch",
+   "ate_s": 1.2
+  },
+  "plim_vida": {
+   "id": 2344,
+   "titulo": "Magic notification ring",
+   "ate_s": 1.2
+  },
+  "flecha": {
+   "id": 1491,
+   "titulo": "Arrow whoosh",
+   "ate_s": 0.8
+  },
+  "tapinha": {
+   "id": 2151,
+   "titulo": "Soft quick punch",
+   "ate_s": 0.5
+  },
+  "galo": {
+   "id": 2470,
+   "titulo": "Short rooster crowing",
+   "ate_s": 2.0
+  },
+  "aplauso": {
+   "id": 462,
+   "titulo": "Huge crowd cheering victory",
+   "ate_s": 2.5
+  },
+  "sino_horror": {
+   "id": 598,
+   "titulo": "Horror bell cartoon transition",
+   "ate_s": 3.0
+  },
+  "sinos_ninar": {
+   "id": 945,
+   "titulo": "Sleigh bells suspense",
+   "ate_s": 2.5
+  },
+  "fita": {
+   "id": 711,
+   "titulo": "Vinyl record slow down",
+   "ate_s": 1.5
+  },
+  "mosca": {
+   "id": 332,
+   "titulo": "Robotic insect buzz",
+   "ate_s": 1.2
+  },
+  "porta_medo": {
+   "id": 190,
+   "titulo": "Scary wooden door opening",
+   "ate_s": 2.0
+  },
+  "glitch_tenso": {
+   "id": 679,
+   "titulo": "Glitchy cinematic suspense hit",
+   "ate_s": 2.0
+  },
+  "terror": {
+   "id": 2484,
+   "titulo": "Terror transition",
+   "ate_s": 2.5
+  },
+  "sala_vazia": {
+   "id": 3080,
+   "titulo": "Cinematic room tone",
+   "ate_s": 8.0
+  },
+  "passo_gigante": {
+   "id": 1975,
+   "titulo": "Monster footstep",
+   "ate_s": 1.5
+  },
+  "misterio_sopro": {
+   "id": 2345,
+   "titulo": "Magic spell mystery whoosh",
+   "ate_s": 2.0
+  },
+  "giz": {
+   "id": 2998,
+   "titulo": "Pen marker line",
+   "ate_s": 1.0
+  },
+  "tela": {
+   "id": 2595,
+   "titulo": "Small electric glitch",
+   "ate_s": 0.8
+  },
+  "radio": {
+   "id": 2563,
+   "titulo": "Broken radio frequency signal",
+   "ate_s": 2.0
+  },
+  "porta_pedra": {
+   "id": 1523,
+   "titulo": "Heavy sliding door",
+   "ate_s": 2.5
+  },
+  "vento": {
+   "id": 1168,
+   "titulo": "Woosh wind",
+   "ate_s": 2.0
+  },
+  "ronco_grave": {
+   "id": 2297,
+   "titulo": "Bass rumble hum",
+   "ate_s": 3.0
+  },
+  "alarme_baixo": {
+   "id": 999,
+   "titulo": "Facility alarm sound",
+   "ate_s": 2.5
+  }
+ },
+ "trilha": [
+  {
+   "musica": "misterio",
+   "de": 0,
+   "ate": 53,
+   "pos_s": 0,
+   "entra_s": 0.02,
+   "sai_s": 0.3,
+   "db": 2,
+   "nota": "o tempo para: mistério de teclado"
+  },
+  {
+   "musica": "capuz",
+   "de": 53,
+   "ate": 98,
+   "pos_s": 0,
+   "entra_s": 0.05,
+   "corte_seco": true,
+   "nota": "os homens de capuz; corta seco no escuro"
+  },
+  {
+   "musica": "quarto",
+   "de": 101,
+   "ate": 319,
+   "pos_s": 0,
+   "entra_s": 2.0,
+   "sai_s": 0.5,
+   "db": -2,
+   "nota": "o quarto branco: quase silêncio"
+  },
+  {
+   "musica": "voz",
+   "de": 319,
+   "ate": 415,
+   "pos_s": 0,
+   "entra_s": 0.3,
+   "sai_s": 0.8,
+   "db": -2,
+   "nota": "as luzes vermelhas e a voz"
+  },
+  {
+   "musica": "labirinto",
+   "de": 415,
+   "ate": 465,
+   "pos_s": 0,
+   "entra_s": 0.5,
+   "corte_seco": true,
+   "nota": "a porta abre e o labirinto; corta seco antes do relógio"
+  },
+  {
+   "musica": "misterio",
+   "de": 482,
+   "ate": "135s",
+   "de_lado": "fim",
+   "de_desloc_s": 0.8,
+   "pos_s": 0,
+   "entra_s": 0.02,
+   "sai_s": 1.5,
+   "db": 0,
+   "nota": "o tema do mistério volta (vira o tema da série)"
+  }
+ ],
+ "eventos": [
+  {
+   "efeito": "abertura",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 2
+  },
+  {
+   "efeito": "impacto_tenso",
+   "palavra": 2,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "fita",
+   "palavra": 23,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "tictac",
+   "palavra": 27,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "mosca",
+   "palavra": 30,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -10
+  },
+  {
+   "efeito": "drone",
+   "palavra": 41,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -14
+  },
+  {
+   "efeito": "porta_medo",
+   "palavra": 55,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -5
+  },
+  {
+   "efeito": "brilho",
+   "palavra": 67,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "glitch_tenso",
+   "palavra": 73,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -5
+  },
+  {
+   "efeito": "boing",
+   "palavra": 88,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "tabua",
+   "palavra": 88,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 90,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -5
+  },
+  {
+   "efeito": "terror",
+   "palavra": 100,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "flecha",
+   "palavra": 103,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "sala_vazia",
+   "palavra": 111,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -16
+  },
+  {
+   "efeito": "coracao",
+   "palavra": 122,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "surpresa",
+   "palavra": 130,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "papel",
+   "palavra": 164,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "brilho_suave",
+   "palavra": 180,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -9
+  },
+  {
+   "efeito": "hora",
+   "palavra": 210,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "falha",
+   "palavra": 220,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -7
+  },
+  {
+   "efeito": "martelo",
+   "palavra": 225,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "boing",
+   "palavra": 234,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "trava",
+   "palavra": 244,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -7
+  },
+  {
+   "efeito": "falha",
+   "palavra": 252,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "passo_gigante",
+   "palavra": 269,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "impacto_tenso",
+   "palavra": 272,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "misterio_sopro",
+   "palavra": 284,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "zoom",
+   "palavra": 297,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "giz",
+   "palavra": 308,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "epico",
+   "palavra": 318,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "alarme_baixo",
+   "palavra": 323,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -12
+  },
+  {
+   "efeito": "tela",
+   "palavra": 325,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "fantasma",
+   "palavra": 331,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "radio",
+   "palavra": 340,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "impacto_tenso",
+   "palavra": 378,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -3
+  },
+  {
+   "efeito": "brilho_suave",
+   "palavra": 408,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -10
+  },
+  {
+   "efeito": "porta_pedra",
+   "palavra": 416,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "vento",
+   "palavra": 431,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "passo_gigante",
+   "palavra": 441,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -3
+  },
+  {
+   "efeito": "ronco_grave",
+   "palavra": 443,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 448,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "tictac",
+   "palavra": 474,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "sino_horror",
+   "palavra": 482,
+   "lado": "fim",
+   "desloc_s": 0.05,
+   "db": -3
+  }
+ ],
+ "eco": [
+  {
+   "de": 49,
+   "ate": 49,
+   "atraso_s": 0.3,
+   "repeticoes": 3,
+   "db": -8,
+   "nota": "o grito na sala congelada ecoa"
+  }
+ ],
+ "baixas": [
+  {
+   "de": 189,
+   "ate": 189,
+   "db": -8,
+   "nota": "\"Kromo?\" da Ana saía como \"promo\""
+  }
+ ],
+ "voz_robo": [
+  {
+   "de": 353,
+   "ate": 378,
+   "semitons": -4,
+   "robo_hz": 55,
+   "nota": "a sombra da tela"
+  }
+ ]
+}

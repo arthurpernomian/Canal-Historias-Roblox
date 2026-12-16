@@ -37,8 +37,8 @@ Situação em 16/12/2026: para o usuário ver antes de seguir. Base e análise d
 | 1:25 | A voz era toda enrolada, metade de gente e metade de robô. | Close da tela; a sombra fala |
 | 1:28 | “Isso não é um teste. Sobrevivam.” | A sombra: "Isso não é um teste..." |
 | 1:30 | “Atrás dessa porta, o labirinto está esperando vocês.” | A sombra: "...o labirinto está esperando" |
-| 1:32 | “Vocês têm uma hora. Quem não sair... esquece tudo e volta pra casa.” | A sombra: "...esquece tudo"; contador 60:00 |
-| 1:35 | A Lia parou de escrever. “Esquece tudo? Até o próprio nome?” | A Lia para de escrever |
+| 1:32 | “Vocês têm uma hora. Quem não sair... nunca mais volta pra casa.” | A sombra: "...nunca mais volta pra casa"; contador 60:00 |
+| 1:35 | A Lia parou de escrever. “Nunca mais? Nem pra ver a minha mãe?” | A Lia para de escrever |
 | 1:38 | O Tanque parou de chorar. Ficou branco que nem a parede. | O Tanque branco de medo |
 | 1:41 | A Ana segurou a minha mão. Bem rapidinho. Depois fingiu que não. | A Ana segura a mão do Kromo e solta, disfarçando |
 | 1:44 | A porta abriu sozinha, devagar. | A porta se abre sozinha |

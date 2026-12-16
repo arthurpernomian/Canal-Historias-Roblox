@@ -14,7 +14,8 @@
 #                "pos_s": 0, "entra_s": 0.05, "sai_s": 0.4, "db": 0, "corte_seco": false}, ...],
 #    "eventos": [{"efeito": "nome", "palavra": 49, "lado": "inicio|fim", "desloc_s": 0, "db": -6}, ...],
 #    "eco": [{"de": 255, "ate": 258, "atraso_s": 0.28, "repeticoes": 3, "db": -9}],
-#    "baixas": [{"de": 125, "ate": 126, "db": -6}]}   (abaixa só a música em volta dessas palavras)
+#    "baixas": [{"de": 125, "ate": 126, "db": -6}],   (abaixa só a música em volta dessas palavras)
+#    "voz_robo": [{"de": 300, "ate": 320, "semitons": -4, "robo_hz": 55}]}   (voz "metade gente, metade robô" nesse trecho)
 # "de"/"ate" da trilha são índices de palavra (ou segundos, se vierem como texto "12.5s"); "pos_s" é de que segundo da
 # música começar. O volume de cada música é igualado (-16 LUFS) antes do "musica_db" + "db". A música abaixa "duck_db"
 # enquanto a voz fala (sidechain) e volta nas brechas. Cada efeito é igualado pelo pico e recebe o "db".
@@ -99,6 +100,24 @@ def main():
     voz = ler(cam(m['voz']))
     total = len(voz) + int(m.get('cauda_s', 1.5) * SR)
     voz = np.pad(voz, ((0, total - len(voz)), (0, 0)))
+
+    # "voz_robo": trechos da voz (de palavra a palavra) com a voz "metade gente, metade robô" (mais grave, modulada e com
+    # um eco curto de alto-falante), para personagens misteriosos
+    for r in m.get('voz_robo', []):
+        i0 = max(0, int((tempo(r['de'], pal) - 0.05) * SR))
+        i1 = min(total, int((tempo(r['ate'], pal, 'fim') + 0.15) * SR))
+        seg = voz[i0:i1].mean(1)
+        p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-af',
+                            f"rubberband=pitch={2 ** (r.get('semitons', -4) / 12):.4f},"
+                            'highpass=f=250,lowpass=f=5000,aecho=0.8:0.6:35|70:0.35|0.2',
+                            '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
+                           input=seg.astype(np.float32).tobytes(), capture_output=True, check=True)
+        x = np.frombuffer(p.stdout, dtype=np.float32)[:len(seg)]
+        x = np.pad(x, (0, len(seg) - len(x)))
+        t = np.arange(len(x)) / SR
+        x = 0.55 * x + 0.45 * x * np.sin(2 * np.pi * r.get('robo_hz', 55) * t)  # metade robô
+        x *= np.sqrt(np.mean(seg ** 2) / (np.mean(x ** 2) + 1e-12))
+        voz[i0:i1] = x[:, None]
 
     # envelope da voz para abaixar a música enquanto ela fala
     mono = np.abs(voz.mean(1))
