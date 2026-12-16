@@ -1547,3 +1547,6 @@ Elas precisam conversar e andar juntas. São ambas o mesmo projeto." e "Organize
 
 **16/12/2026, o S04 em 3D vai ao ar:** [usuário] "Short novo no ar" (pergunta da NUVEM: o S04 em 3D entra como Short novo ou fica só como teste?). O S04 3D com a Ana
 será postado como um Short novo; o S04 em 2D continua no ar.
+
+**16/12/2026, voz nova do Kromo no 3D:** [usuário] "Vamos mudar a voz do kromo também nesse novo modelo 3D" e "Mande modelos de vozes jovens rápidas do eleven v4. pode ser
+vozes femininas também e pode ser em outros idiomas". A voz 3 continua nos Shorts 2D; no 3D, a voz sai de uma audição no modelo eleven_v4 (escolha do usuário).
