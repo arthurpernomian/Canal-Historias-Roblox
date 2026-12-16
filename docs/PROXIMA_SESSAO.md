@@ -726,3 +726,9 @@ O que falta, em ordem:
 4. Grafismos (`grafismos.py`, ainda não existe): linhas de impacto no "cancelada", no "Clec" e no grito; seta e círculo na ventilação.
    `cena_viva.py -- SAIDA --previa --tela tela.json` foi escrito para dar a posição de cada rosto na tela, mas nunca foi rodado.
 5. Render completo da prévia (870 quadros), montar com `../2026-12-15-bonecos-blender/montar.py PASTA SAIDA.mp4 --qps 30` e enviar.
+
+**Atualização (16/12/2026, depois): vídeo pronto e enviado, falta o usuário avaliar.** Prévia de 29 s, 720x1280, 30 qps. As pendências
+1 a 5 acima foram feitas. Colisão: sobraram 3 encostões do braço do Kromo no da Nina: 3,13 s (0,07), 10,73 s (0,06) e 20,60 a 20,73 s (0,39,
+com a porta fechando na frente). `grafismos.py` desenha o círculo e a seta da ventilação e as linhas de impacto, e monta com um sopro em cada
+troca de plano. Passos: `cena_viva.py -- QUADROS --previa --res 720x1280 --amostras 24`; `cena_viva.py -- X --previa --tela tela.json`;
+depois, com o Python do Blender, `grafismos.py QUADROS tela.json SAIDA.mp4`. Nunca rodar dois Blender desta cena juntos.

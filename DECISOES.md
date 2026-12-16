@@ -1516,3 +1516,5 @@ movimento e ângulos, transições nos pontos corretos; motion graphics se preci
 (ex.: o macacão da Nina); a Nina sem chapéu; cabelo natural também nos secundários; "todas as aplicações que fizemos com o kromo coloque
 neles também. Exceto o contorno". [minha escolha] A câmera passou de plano único para 19 planos com transição em chicote. Estado e
 pendências em `producao/testes/2026-12-16-bonecos-blocos/LEIAME.md`.
+
+**16/12/2026, cena viva:** [minha escolha] motion graphics só na palavra certa (ventilação, cancelada, porta, Clec, grito) e sopro em cada transição. Vídeo enviado; espera a avaliação do usuário.

@@ -22,10 +22,10 @@ cpu, cs, r6 = cena.cpu, cena.cs, cena.r6
 FX, FR, W = math.pi / 2, math.pi, -math.pi / 2                     # olhando para dentro do corredor, para o fundo e para a parede
 
 # ---------------------------------------------------------------- caminhos (o boneco tem 4 de largura e o vão da porta, 4,5)
-cpu.KROMO[:] = [(0.0, 0.5, -10.6, FR), (1.5, 0.5, -2.6, FR), (1.95, -1.6, 0.0, W), (2.5, -6.6, 0.0, W), (2.9, -11.4, -0.2, W),
+cpu.KROMO[:] = [(0.0, 0.5, -10.6, FR), (1.5, 0.5, -2.6, FR), (1.95, -1.6, 0.0, W), (2.5, -6.6, 0.0, W), (2.9, -11.1, -0.6, W),
                 (3.3, -12.5, -1.3, FX), (11.7, -12.5, -1.3, FX), (12.8, -10.1, -1.5, FX), (20.35, -10.1, -1.5, FX), (20.85, -12.6, -1.3, FX)]
 cpu.NINA[:] = [(0.0, -3.9, -10.0, FR), (1.15, -3.8, -3.4, FR), (1.45, -3.8, -3.0, FR), (1.8, -4.2, 0.0, W), (2.3, -10.6, 0.0, W),
-               (2.7, -14.0, 1.8, W), (3.2, -14.2, 1.9, FX), (11.9, -14.2, 1.9, FX), (12.9, -11.9, 1.3, FX), (20.35, -11.9, 1.3, FX),
+               (2.65, -14.0, 2.2, W), (3.2, -14.2, 2.45, FX), (11.9, -14.2, 2.45, FX), (12.9, -11.9, 1.3, FX), (20.35, -11.9, 1.3, FX),
                (20.85, -14.2, 1.9, FX)]
 cpu.GER[:] = [(18.0, -3.9, -14.0, FR), (19.9, -2.4, -1.6, FR), (20.2, -2.3, -0.3, W), (20.3, -2.3, -0.3, W), (20.85, -5.8, -0.6, W),
               (22.6, -5.8, -0.6, W), (23.1, -3.6, -3.4, 0.0), (27.5, -3.6, -22.0, 0.0)]
@@ -130,7 +130,11 @@ def colisao(passo=2, folga=0.06):
                 for nb, b in outros:
                     s = entra(a, b)
                     if s > folga:
-                        r = ruins.setdefault((na, nb), [t, t, 0.0])
+                        r = ruins.get((na, nb))
+                        if not r or t - r[1] > 0.2:                # outro momento: conta separado
+                            if r:
+                                ruins[na, nb + f' ({r[0]:.1f} s)'] = r
+                            r = ruins[na, nb] = [t, t, 0.0]
                         r[1], r[2] = t, max(r[2], s)
     for (a, b), (t0, t1, s) in sorted(ruins.items(), key=lambda x: x[1][0]):
         print(f'COLIDE {a} x {b}: {t0:.2f} a {t1:.2f} s, entra até {s:.2f}')
