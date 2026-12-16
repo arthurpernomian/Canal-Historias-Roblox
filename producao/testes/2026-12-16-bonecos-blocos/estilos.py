@@ -20,6 +20,7 @@ CORES = {  # fundo, corpo, risco claro
     'claro1': ('#06300f', '#1c8a34', '#5fd468'),     # "quero um verde mais claro" (16/12/2026): três tons
     'claro2': ('#0b4a18', '#35b84a', '#92f08c'),
     'claro3': ('#2a5208', '#7cc926', '#ccf56a'),     # puxado para o limão
+    'branco': ('#aab4c6', '#f6f8fc', '#ffffff'),     # sombra azulada e luz própria, senão vira prateado
     'limao': ('#2f7a00', '#74fa00', '#b4ff4a'),      # a cor da imagem que o usuário mandou (uns #77ff00, estimado a olho)
 }
 
@@ -201,7 +202,7 @@ def material(nome, cor, riscos):
     if riscos:
         fino, medio = ruido(22, 1.3, 4), ruido(3.2, 1.0, 2)
         cor1 = rampa(fino, (0.36, fundo), (0.50, corpo), (0.70, claro))
-        cor2 = rampa(medio, (0.35, (0.35,) * 3), (0.65, (1.25,) * 3))
+        cor2 = rampa(medio, (0.35, (0.55 if cor == 'branco' else 0.35,) * 3), (0.65, (1.25,) * 3))
         final = mistura(1.0, cor1, cor2, 'MULTIPLY')
         sombra = rampa(sep.outputs['Y'], (0.0, (0.30,) * 3), (0.30, (0.9,) * 3), (1.0, (1.0,) * 3))
         final = mistura(1.0, final, sombra, 'MULTIPLY')
@@ -225,6 +226,9 @@ def material(nome, cor, riscos):
         final = mistura(meio.outputs[0], base, alto)
         b.inputs['Roughness'].default_value, b.inputs['Specular IOR Level'].default_value = 0.66, 0.16
     L(final, b.inputs['Base Color'])
+    if cor == 'branco':
+        L(final, b.inputs['Emission Color'])
+        b.inputs['Emission Strength'].default_value = 0.14
     return m
 
 

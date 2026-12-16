@@ -536,6 +536,7 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 16/12/2026, 10ª parte (no PC): o usuário pediu o mesmo cabelo **também em branco**: `ref-a2-branco`. Falta ele escolher entre o branco e o `ref-a2-limao`.
 - 16/12/2026, 9ª parte (no PC): o usuário pediu o cabelo num **verde-limão vivo** (mandou a cor, uns #77ff00). Versão atual: `ref-a2-limao` (`producao/testes/2026-12-16-bonecos-blocos/estilos.py`). Falta ele avaliar.
 - 16/12/2026, 8ª parte (no PC): o usuário gostou do cabelo A em verde ("tem potencial") e pediu menos volume e as costas mais naturais. Feito: `ref-a2-verde` (`producao/testes/2026-12-16-bonecos-blocos/estilos.py`). Falta ele avaliar; aprovado, é o cabelo do Kromo no 3D.
 - 16/12/2026, 7ª parte (no PC): o usuário achou os cabelos 1 a 14 estranhos e pediu para **recriar exatamente os 2 das referências 16 e 17**. Feitos por medida da foto em `producao/testes/2026-12-16-bonecos-blocos/estilos.py` (castanho e verde; ver `ANALISE-CABELOS.md` e `ref-comparacao.jpg`). Falta ele avaliar e escolher estilo e cor.

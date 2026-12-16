@@ -16,6 +16,7 @@ vermelho, mas com a camisa e tenis verdes. Sem cabelo e um pintinho amarelo na c
 | `estilos.py` | **os 2 cabelos das referências 16 e 17**, mecha por mecha: `ref-a-castanho`, `ref-b-castanho`, `ref-a-verde`, `ref-b-verde`. Análise: `ANALISE-CABELOS.md`; comparação: `ref-comparacao.jpg` |
 | `estilos.py`, `ref-a2-verde` | **o cabelo em ajuste com o usuário**: o A com menos volume e as costas em camadas (antes e depois: `ref-a2-antes-depois.jpg`) |
 | `estilos.py`, `ref-a2-limao` | o mesmo cabelo **na cor que o usuário mandou** (verde-limão vivo); é a versão atual |
+| `estilos.py`, `ref-a2-branco` | o mesmo cabelo em branco (lado a lado com o limão: `ref-a2-branco-e-limao.jpg`) |
 | `conferir.py` | fotos: `blender -b --python conferir.py -- SAIDA [kromo rostos grupo cabelos]` |
 | `kromo-corpo.png`, `kromo-rostos.png`, `grupo.png` | as fotos desta versão |
 
