@@ -1522,3 +1522,7 @@ pendências em `producao/testes/2026-12-16-bonecos-blocos/LEIAME.md`.
 **16/12/2026, menina nova e acabamento:** [usuário] quer outra menina (dois testes, um por foto), testar outros olhos e bocas, textura em todos os
 objetos, as características visuais de animação profissional no projeto e o cabelo do Kromo em wolfcut fluido (cores iguais). [minha escolha] a
 menina com ombros e coxas cobertos. **Em aberto:** qual menina e qual modelo de rosto.
+
+**Correção da menina (16/12/2026)** [usuário]: "A menina tá muito estranha. A cabeça enorme os olhos rosto e boca não estão combinando com ela. Ela é
+mulher está muito grande horizontalmente. tem que ser mais fina". Feito em `menina.afina()`: tronco com cintura, ombros, braços e pernas mais
+finos e cabeça menor (medidas nas constantes do arquivo); rosto novo, o modelo 6 (`suave`/`suave`). Vale só para ela; os outros seguem no bloco clássico.

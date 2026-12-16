@@ -139,7 +139,7 @@ def _boca(im, q, fase):
 # Usam os mesmos números das expressões, então qualquer modelo já anima, pisca, fala e chora.
 
 MODELO_OLHOS, MODELO_BOCA = 'classico', 'classica'
-OLHOS_MODELOS, BOCAS_MODELOS = ('classico', 'boneca', 'anime', 'botao', 'gibi'), ('classica', 'delicada', 'anime', 'borracha', 'gibi')
+OLHOS_MODELOS, BOCAS_MODELOS = ('classico', 'boneca', 'anime', 'botao', 'gibi', 'suave'), ('classica', 'delicada', 'anime', 'borracha', 'gibi', 'suave')
 
 
 def modelo(olhos='classico', boca='classica'):
@@ -195,6 +195,23 @@ def _olho_modelo(im, q, s, x):
             p = sup[int(t * (len(sup) - 1))]
             R._traco(im, [p, (p[0] + s * c * 0.6, p[1] - c * 0.45), (p[0] + s * c * 0.85, p[1] - c * 0.95)], lambda u: 13 * (1 - 0.8 * u))
         sobr(17, (74, 46, 36, 255), 26)
+    elif mo == 'suave':                                             # mulher: amêndoa, delineado com a ponta para cima, cílios curtos, dobra da pálpebra
+        L, cima, baixo = L * 0.90, cima * 0.98 + 8, baixo * 0.92 + 4 if baixo > 0 else baixo
+        dentro, fora = (x - s * L, OY + 16 - cai), (x + s * L, OY - 14 + cai)
+        sup = _curva(dentro, fora, max(cima, 24), 0.8)
+        if not fechado:
+            inf = _curva(dentro, fora, -baixo, 0.8)
+            r = q['iris'] * (1.0 if susto else 1.10)
+            _recorta(im, sup + inf[::-1], (252, 250, 248, 255), lambda c: (_iris_alta(c, x + q['dx'] * 0.8, OY + q['dy'], r, q['pup'] * 0.95, 1.08, q['brilho']), _agua(c, x, L, baixo, q),
+                                                                       R._traco(c, [(a, b + 11) for a, b in sup], 16, (96, 70, 84, 110))))
+            R._traco(im, inf[8:], lambda t: 2 + 5 * t, (92, 54, 46, 255))
+            if cima > 34:
+                R._traco(im, [(a + s * 4, b - 20) for a, b in sup[6:21]], R._fino(7), (168, 104, 82, 255))
+        R._traco(im, sup + [(fora[0] + s * 22, fora[1] - 20), (fora[0] + s * 36, fora[1] - 36)], lambda t: 7 + 15 * math.sin(math.pi * min(1, t * 0.95)) if t < 0.9 else 14 * (1 - t) / 0.1 + 2, (30, 18, 20, 255))
+        for t, c in ((0.90, 25), (0.78, 22)):
+            p = sup[int(t * 24)]
+            R._traco(im, [p, (p[0] + s * c * 0.75, p[1] - c * 0.95)], lambda u: 9 * (1 - 0.75 * u), (30, 18, 20, 255))
+        sobr(19, (92, 58, 44, 255), 2)
     elif mo == 'anime':                                             # olho alto, pálpebra de cima pesada, sem contorno embaixo
         L, cima, baixo = L * 0.86, cima * 1.34 + 10, min(165, baixo * 1.5 + 10) if baixo > 0 else baixo
         dentro, fora = (x - s * L, OY + 8 - cai), (x + s * L * 1.05, OY - 12 + cai)
@@ -245,7 +262,45 @@ def _agua(c, x, L, baixo, q):
         ImageDraw.Draw(c).polygon(R._pts([(x - L, y), (x + L, y), (x + L, OY + 400), (x - L, OY + 400)]), fill=R.AGUA)
 
 
+def _boca_suave(im, q, fase):
+    """Lábios de verdade, pequenos e mais perto dos olhos: o de cima com arco, o de baixo mais cheio."""
+    ROSA, ESC, LUZ = (204, 98, 98, 255), (136, 52, 58, 255), (236, 152, 146, 255)
+    k = 0.60
+    c, w = 500 + q['bx'] * k, max(30, q['bw'] * 0.66)
+    bt, bb, tort = q['btopo'] * k, q['bbase'] * k, q['btorta'] * k
+    y = BY - 34 + q['by']
+    tr = q['treme'] * 4
+    a, b = (c - w, y + tort * 0.5), (c + w, y - tort * 0.5)
+    sup, inf = _curva(a, b, bt, 0.8), _curva(a, b, -bb, 0.8)
+    sup = [(px, py + (tr * math.sin(i * 2.1 + fase * 1.7) if 2 < i < 22 else 0)) for i, (px, py) in enumerate(sup)]
+    alt = bt + bb
+    if alt <= 16:                                                   # fechada: uma linha só no meio
+        meio = [((p[0] + o[0]) / 2, (p[1] + o[1]) / 2) for p, o in zip(sup, inf)]
+        sup = inf = meio
+    n = len(sup) - 1
+    cheio = 1 - 0.35 * min(1, w / 120)
+    de_cima = [(px, py - (19 * math.sin(math.pi * i / n) ** 0.7 - 7 * math.exp(-((i / n - 0.5) / 0.07) ** 2)) * cheio) for i, (px, py) in enumerate(sup)]
+    de_baixo = [(px, py + 25 * math.sin(math.pi * i / n) ** 0.9 * cheio) for i, (px, py) in enumerate(inf)]
+    _recorta(im, de_cima + de_baixo[::-1], ROSA, lambda f: R._oval(f, c - w * 0.12, inf[n // 2][1] + 13 * cheio, w * 0.34, 5, LUZ))
+    if alt > 16:
+        def pinta(f):
+            d = ImageDraw.Draw(f)
+            if q['lingua'] > 0.05:
+                R._oval(f, c, inf[n // 2][1], w * 0.6, alt * 0.34 * q['lingua'], (226, 104, 112, 255))
+            h = alt * (1.2 if q['cerra'] > 0.5 else 0.26 * q['dentes'])
+            if h > 3:
+                d.polygon(R._pts(sup + [(px, py + h) for px, py in sup[::-1]]), fill=(252, 250, 248, 255))
+            if q['cerra'] > 0.5:
+                R._traco(f, [((p[0] + o[0]) / 2, (p[1] + o[1]) / 2) for p, o in zip(sup, inf)], 5, (170, 150, 150, 255))
+        _recorta(im, sup + inf[::-1], (104, 26, 38, 255), pinta)
+        R._traco(im, sup + inf[::-1] + [sup[0]], 6, ESC)
+    else:
+        R._traco(im, sup, R._fino(9, 0.5), ESC)
+
+
 def _boca_modelo(im, q, fase):
+    if MODELO_BOCA == 'suave':
+        return _boca_suave(im, q, fase)
     mo = MODELO_BOCA
     larg, esp = {'delicada': (0.60, 11), 'anime': (0.80, 10), 'borracha': (1.12, 24), 'gibi': (1.0, 18)}[mo]
     k = {'delicada': 0.68, 'anime': 0.95, 'borracha': 1.0, 'gibi': 1.05}[mo]
@@ -466,11 +521,11 @@ if __name__ == '__main__':                                                      
     if sys.argv[1] == '--modelos':                                                 # folha: cada linha um modelo, cada coluna uma expressão
         col = ('neutro', 'travesso', 'empolgado', 'riso', 'choque', 'bravo', 'choro')
         from PIL import ImageFont
-        f = Image.new('RGB', (len(col) * 260 + 110, 5 * 260), (233, 186, 140))
+        f = Image.new('RGB', (len(col) * 260 + 110, 6 * 260), (233, 186, 140))
         for j, (o, b) in enumerate(zip(OLHOS_MODELOS, BOCAS_MODELOS)):
             modelo(o, b)
             ImageDraw.Draw(f).text((34, j * 260 + 80), str(j + 1), fill=(40, 24, 20), font=ImageFont.load_default(size=84))
-            R.cor_dos_olhos(('azul', 'mel', 'verde', 'castanho', 'azul')[j])
+            R.cor_dos_olhos(('azul', 'mel', 'verde', 'castanho', 'azul', 'castanho')[j])
             for i, n in enumerate(col):
                 im = desenhar(POSES[n], 4).resize((250, 250), Image.LANCZOS)
                 f.paste(im, (i * 260 + 115, j * 260 + 5), im)

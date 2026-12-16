@@ -168,7 +168,7 @@ CARAS = {
 
 
 if MENINA:
-    CARAS['nina'].update({'1': dict(iris='castanho', mod=('boneca', 'delicada')), '2': dict(iris='mel', mod=('anime', 'anime'))}[MENINA])
+    CARAS['nina'].update({'1': dict(iris='castanho', mod=('suave', 'suave')), '2': dict(iris='mel', mod=('suave', 'suave'))}[MENINA])
 
 
 def rostos_vivos():

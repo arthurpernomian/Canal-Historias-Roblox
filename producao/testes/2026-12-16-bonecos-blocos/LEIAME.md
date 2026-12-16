@@ -80,3 +80,7 @@ cabelo é tipo um wolfcut" (Kromo).
 - `wolfcut.py`: o cabelo oficial do Kromo agora; o anterior continua em `estilos.oficial`.
 - Colisão conferida com a menina 1: os mesmos 3 encostões de braço de antes. O cabelo comprido não entra na conta.
 - **Falta:** o usuário escolher a menina e o modelo de rosto (dela e do Kromo); depois, render completo com isso e montagem.
+
+**Correção da menina (16/12/2026)** [usuário]: "A menina tá muito estranha. A cabeça enorme os olhos rosto e boca não estão combinando com ela. Ela é
+mulher está muito grande horizontalmente. tem que ser mais fina". Feito em `menina.afina()`: tronco com cintura, ombros, braços e pernas mais
+finos e cabeça menor (medidas nas constantes do arquivo); rosto novo, o modelo 6 (`suave`/`suave`). Vale só para ela; os outros seguem no bloco clássico.

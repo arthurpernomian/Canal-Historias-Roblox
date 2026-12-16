@@ -18,7 +18,7 @@ for n, (f, x, iris, caras) in enumerate(((menina.teste1, -3, 'castanho', ('neutr
     if len(sys.argv) > sys.argv.index('--') + 3:
         rv.modelo(*sys.argv[sys.argv.index('--') + 2:][:2])
     else:
-        rv.modelo(*(('boneca', 'delicada'), ('anime', 'anime'))[n])
+        rv.modelo(*('suave', 'suave'))
     for i in (0, 1, 2):
         rv.desenhar(rv.POSES[caras[min(i, 1)]]).save(os.path.join(pasta, f'm{n}_{i + 1:04d}.png'))
     rv.aplicar(J, pasta, f'm{n}', 2)
@@ -30,17 +30,13 @@ for n, (f, x, iris, caras) in enumerate(((menina.teste1, -3, 'castanho', ('neutr
     cena.frame_set(2)
     foto(f'm{n}d', (x + 5, -14, 3.2), (x, 0, 2.95), 68, R)
 
-# os cinco modelos de olhos e boca no Kromo
-K = B.kromo((14, 0, 0))
-r6.pose(K, 1)
-rv.R.cor_dos_olhos('azul')
-n = 0
-for o, b in zip(rv.OLHOS_MODELOS, rv.BOCAS_MODELOS):
-    rv.modelo(o, b)
-    for c in ('neutro', 'empolgado', 'choque'):
-        n += 1
-        rv.desenhar(rv.POSES[c]).save(os.path.join(pasta, f'k_{n:04d}.png'))
-rv.aplicar(K, pasta, 'k', n)
-for f in range(1, n + 1):
-    cena.frame_set(f)
-    foto(f'k{f:02d}', (13.4, -7.0, 5.0), (14, 0, 4.75), 88, (420, 420))
+    # o rosto de perto, em várias emoções
+    caras = ('neutro', 'travesso', 'simpatico', 'choque', 'bravo', 'choro')
+    for i, c in enumerate(caras):
+        rv.desenhar(rv.POSES[c], 4).save(os.path.join(pasta, f'p{n}_{i + 1:04d}.png'))
+    r6.pose(J, 3)
+    rv.aplicar(J, pasta, f'p{n}', 9)
+    for i in range(6):
+        cena.frame_set(i + 1)
+        r6.pose(J, i + 1)
+        foto(f'p{n}{i}', (x - 0.9, -7.2, 4.75), (x, 0, 4.45), 96, (420, 420))

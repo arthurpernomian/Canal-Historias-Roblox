@@ -2,11 +2,12 @@
 
 teste1 = referencias-blocos/18.jpg: cabelo castanho liso até a cintura, risca no meio, tiara branca, presilhas de estrela, colar,
 blusa canelada branca e calça larga de moletom. teste2 = 19.jpg: cabelo loiro-mel ondulado, tiara com babado, blusa cinza com laço,
-polainas brancas. O corpo é o de blocos, como o dos outros. Diferença de propósito: nas fotos ela está de ombros e coxas de fora; aqui a
-blusa cobre os ombros e o teste 2 usa um short (personagem criança, canal infantojuvenil).
+polainas brancas. O corpo é de blocos, mas afinado por afina(): ela é mulher. Diferença de propósito: nas fotos ela está de ombros e coxas de fora; aqui a
+blusa cobre os ombros e o teste 2 usa um short (canal infantojuvenil).
 """
 import math
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -162,6 +163,88 @@ def _segue_corpo(J, alto=-0.30, baixo=-1.15):
     k.matrix_inverse = J['pescoco'].matrix_world.inverted() @ m
 
 
+# ---------------------------------------------------------------- corpo de mulher: mais fino ("tem que ser mais fina", 16/12/2026)
+
+CABECA = (0.76, 0.77, 0.83)                                         # largura, profundidade e altura, contra a cabeça dos outros
+LARGURA = ((0.0, 0.67), (2.0, 0.67), (2.35, 0.585), (2.75, 0.56), (3.4, 0.69), (4.1, 0.71))       # do tronco, por altura: quadril, cintura, ombro
+BRACO, PERNA = (0.45, 0.54), (0.63, 0.70)                           # (largura, profundidade)
+
+
+def afina(J):
+    """Refaz as medidas do boneco de bloco: tronco com cintura, braços e pernas finos, cabeça menor. As juntas vão junto."""
+    bpy.context.view_layer.update()
+    b = J['raiz'].matrix_world.translation.copy()
+    tudo = [o for o in J['raiz'].children_recursive if o.type in ('MESH', 'CURVE')]
+    juntas = {J[k]: k for k in ('ombro_d', 'ombro_e', 'quadril_d', 'quadril_e', 'pescoco')}
+
+    def dono(o):
+        while o and o not in juntas and o != J['tronco']:
+            o = o.parent
+        return juntas.get(o, 'tronco')
+    grupos = {o: dono(o) for o in tudo}
+    ombro = 2.0 * 0.71 / 2 + BRACO[0] / 2 + 0.005
+    quadril = PERNA[0] / 2 + 0.005
+
+    def larg(z):
+        zs, ks = zip(*LARGURA)
+        return float(np.interp(z, zs, ks))
+
+    def leva(p, g):
+        x, y, z = p - b
+        if g == 'cabelo':
+            k = CABECA[2] if z > 4 else 1.0
+            sobe = 0.07 * min(1.0, max(0.0, (z - 3.3) / 0.9))        # o mesmo tanto que a cabeça sobe por causa do pescoço
+            return b + Vector((x * CABECA[0], y * CABECA[1], 4 + (z - 4) * k + sobe))
+        if g.startswith('ombro'):
+            s = -1 if g[-1] == 'd' else 1
+            return b + Vector((s * ombro + (x - s * 1.506) * BRACO[0], y * BRACO[1], z))
+        if g.startswith('quadril'):
+            s = -1 if g[-1] == 'd' else 1
+            return b + Vector((s * quadril + (x - s * 0.5) * PERNA[0], y * PERNA[1], z))
+        return b + Vector((x * larg(z), y * 0.72, z))
+    novos = {}
+    for o in tudo:
+        g = grupos[o]
+        if o.name.startswith(J['nome'] + '_cabelo'):
+            g = 'cabelo'
+        elif g == 'pescoco':
+            continue                                                # a cabeça e os enfeites dela mudam pela escala
+        if o.type == 'MESH' and g == 'tronco' and o.dimensions.z > 0.4:                                  # mais pontos na altura, para a cintura fazer curva
+            bm = bmesh.new()
+            bm.from_mesh(o.data)
+            em_pe = [e for e in bm.edges if abs((e.verts[0].co - e.verts[1].co).normalized().z) > 0.9]
+            bmesh.ops.subdivide_edges(bm, edges=em_pe, cuts=12, use_grid_fill=True)
+            bm.to_mesh(o.data)
+            bm.free()
+        m = o.matrix_world.copy()
+        pts = o.data.vertices if o.type == 'MESH' else [p for sp in o.data.splines for p in sp.points]
+        novos[o] = (m, [leva(m @ Vector(p.co[:3]), g) for p in pts])
+    for j, k in juntas.items():
+        if k != 'pescoco':
+            s = -1 if k[-1] == 'd' else 1
+            j.location.x += s * ((ombro - 1.5) if 'ombro' in k else (quadril - 0.5))
+    J['cabeca'].scale = CABECA
+    J['cabeca'].location.z += 0.6 * CABECA[2] - 0.6
+    bpy.context.view_layer.update()
+    for o, (_, ps) in novos.items():
+        inv = o.matrix_world.inverted()
+        pts = o.data.vertices if o.type == 'MESH' else [p for sp in o.data.splines for p in sp.points]
+        for p, q in zip(pts, ps):
+            c = inv @ q
+            p.co = c if o.type == 'MESH' else (*c, 1)
+        if o.type == 'MESH':
+            o.data.update()
+    # pescoço: a cabeça menor não encosta mais no tronco inteiro
+    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.21, depth=0.22, location=b + Vector((0, 0.02, 4.05)))
+    o = bpy.context.object
+    o.name = J['nome'] + '_gola_pele'
+    o.data.materials.append(B.estilo.mat_cor(J['nome'] + '_pele', PELE, 0.6))
+    bpy.ops.object.shade_smooth()
+    _solto(o, J['tronco'])
+    J['cabeca'].location.z += 0.07
+    return J
+
+
 # ---------------------------------------------------------------- as duas
 
 def _pernas_largas(J, cor, barra):
@@ -206,7 +289,7 @@ def teste1(base=(0, 0, 0), nome='menina1'):
     _estrela(J, (-0.64, -0.66, 0.36), 0.16, (0.1, 0.35, -0.7), prata)
     _estrela(J, (0.67, -0.50, 0.48), 0.15, (0.1, -0.3, 0.9), prata)
     L.calcado(J, '#fbfafa', '#c99b74', 0.34)
-    return J
+    return afina(J)
 
 
 def teste2(base=(0, 0, 0), nome='menina2'):
@@ -250,4 +333,4 @@ def teste2(base=(0, 0, 0), nome='menina2'):
         o.data.materials.append(tiara)
         bpy.ops.object.shade_smooth()
         _solto(o, J['cabeca'])
-    return J
+    return afina(J)
