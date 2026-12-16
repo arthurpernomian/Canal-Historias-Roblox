@@ -34,6 +34,8 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 > Som do S04 3D pronto (`roteiros/s04-preso-no-armario/som-3d/LEIAME.md`; final com a Numbers no Drive, `Kromo entregas`). Pasta de músicas do usuário no Drive:
 > `Canais/Histórias Roblox/Músicas` (ID `1y9U3R01ZGM2UIM_g3ID0xWcc0gBAesVj`). Falta da tarefa 001: o roteiro de cenas para o PC. S07 e S08 esperam imagens.
 
+> **16/12/2026 [usuário]: só 3D.** "Os projetos em 2D eu vou parar por enquanto. Agora só vamos desenvolver projetos 3D". S07 e S08 (2D) parados. Próximo: S09 "NÃO DURMA NESSA ILHA 😭" em 3D (`roteiros/s09-ilha-dos-sonhos/`).
+
 ## 1. Próximos passos, em ordem
 
 > **15/12/2026 [usuário]: o usuário quer aprender a recriar qualquer vídeo.** Curso em `docs/curso-recriar-videos/LEIAME.md` (como cada aula funciona e onde parou). Aula 01: esperando o vídeo de referência.

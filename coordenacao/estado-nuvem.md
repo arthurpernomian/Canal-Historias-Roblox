@@ -2,7 +2,7 @@
 
 Atualizado em 16/12/2026 (KROMO · NUVEM).
 
-- Feito: tarefa 001 (voz nova do Kromo 3D e narração do S04; som final aprovado, v6 com a Numbers, no Drive `Kromo entregas`); pasta de músicas do usuário no
-  Drive (`Canais/Histórias Roblox/Músicas`, ID `1y9U3R01ZGM2UIM_g3ID0xWcc0gBAesVj`); `postagem-3d.json` do S04 3D pronto (`"aprovado": false`).
-- Esperando: o usuário avaliar a prévia do PC; depois o vídeo final do PC (1080x1920, 60 qps) para postar no próximo horário livre (12h ou 18h).
-- Esperando o usuário: as imagens do S07 e do S08.
+- **Só 3D desde 16/12/2026** [usuário]. S07 e S08 (2D) parados.
+- Feito: S04 3D (voz, som final v6 com a Numbers, `postagem-3d.json` pronto); pasta Músicas no Drive.
+- Fazendo: S09 "NÃO DURMA NESSA ILHA 😭" em 3D: história e narração prontas (`roteiros/s09-ilha-dos-sonhos/`); gravando a voz; depois o som e a tarefa 003 para o PC.
+- Esperando: o usuário avaliar a prévia do S04 3D; o vídeo final do PC para postar.

@@ -16,7 +16,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - Referências: @custki, @msa.official e @tenkaimanhwa. Delas, só números e jeitos de fazer.
   O canal **Ryex** (10/12/2026) é referência visual e de identidade junto com o Custki
   (7 vídeos na pasta `ryex` do Drive).
-- Fase atual: o vídeo 01 e os Shorts S01 e S04 estão no ar (07 e 08/12). **Desde 10/12/2026:
+- **Desde 16/12/2026 só 3D** [usuário: "Os projetos em 2D eu vou parar por enquanto. Agora só vamos desenvolver projetos 3D"]: os Shorts 2D (S07, S08) param; todo vídeo novo é 3D (história e voz na NUVEM, animação no PC).
+- Fase atual (antes de 16/12): o vídeo 01 e os Shorts S01 e S04 estão no ar (07 e 08/12). **Desde 10/12/2026:
   2 Shorts por dia; os longos (e a história 20) ficam de lado** [usuário]. O teste de identidade em 3D (Blocos em Cena) está parado.
 
 ## Regras e preferências do usuário

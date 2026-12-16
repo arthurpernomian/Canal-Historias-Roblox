@@ -1594,3 +1594,7 @@ título do S04 2D, que continua no ar). Pacote: `roteiros/s04-preso-no-armario/p
 **16/12/2026, o Short S09 ("NÃO DURMA NESSA ILHA 😭"):** [usuário] "Nessa ilha, todo mundo que entra sai maluco... O kromo vai fugir do padeiro depois de pegar uma
 rosquinha e vai acabar indo para ilha... O Kromo vai resgatar um menino que se perdeu a 20 anos na ilha... Melhore a minha ideia e adeque ao padrão da nossa skill".
 Feito pelo cérebro do canal: `roteiros/s09-ilha-dos-sonhos/` (historia.md com o que melhorei e por quê, roteiro.md, narracao.txt). Falta o usuário escolher 2D ou 3D.
+
+**16/12/2026, só 3D:** [usuário] "Os projetos em 2D eu vou parar por enquanto. Agora só vamos desenvolver projetos 3D". Os Shorts em 2D param (o S07 e o S08, que
+esperavam imagens, ficam guardados como estão; nenhum pedido de imagem novo). Todo vídeo novo é 3D: história e voz na NUVEM, animação no PC
+(skill `kromo-blocos-3d`), voz nova do Kromo e som pelo `mixar_som.py`. O S09 é o primeiro Short novo nesse caminho.
