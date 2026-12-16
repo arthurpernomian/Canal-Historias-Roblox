@@ -32,6 +32,8 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 ## 1. Próximos passos, em ordem
 
+> **15/12/2026 [usuário]: o usuário quer aprender a recriar qualquer vídeo.** Curso em `docs/curso-recriar-videos/LEIAME.md` (como cada aula funciona e onde parou). Aula 01: esperando o vídeo de referência.
+
 > **10/12/2026 [usuário]: "Vamos criar 2 shorts por dia para o canal do Kromo. Deixe os vídeos
 > longos de lado agora."** O passo 5 (história 20) está parado; a prioridade é o passo 6 e os
 > Shorts seguintes. Propostas do ritmo na parte 6.
