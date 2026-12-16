@@ -4,7 +4,7 @@ Corpo R15 "Blocky com Mãos", cabeça com expressão (`FaceControls`) e roupas 3
 
 - `bonecos-s04.rbxlx`: o lugar com os 4 bonecos (cópia; o que fica aberto no Studio é `Projetos/Kromo3D/bonecos-s04.rbxlx`).
 - `montar_bonecos.luau`: refaz os bonecos (`execute_luau`, modo Edit). Rodado nesta versão; só a altura do cabelo e do boné da Nina foi ajustada à mão no Studio e depois posta no script (essa linha não foi rodada).
-- `v3-*.jpg`: fotos desta versão. `v2-*.jpg` e `prova-*.jpg`: as anteriores.
+- `v4-grupo.jpg`: os 4 agora, com a saia da professora no joelho. `v3-*.jpg`: antes da troca da saia. `v2-*.jpg` e `prova-*.jpg`: as anteriores.
 
 Abrir o Studio direto no arquivo (`RobloxStudioBeta.exe "caminho.rbxlx"`) faz o `save_place` funcionar sozinho.
 
@@ -35,7 +35,7 @@ mochila apareceram e a Nina ganhou cabelo com franja.
 - As mangas ainda têm o ombro quadrado, mas estão mais finas; corpo R15, não R6.
 - Kromo: a sola branca do tênis não aparece.
 - Nina: as joelheiras são blocos lisos.
-- Seu Gervásio: macacão azul-petróleo, não azul-royal; botina quase preta. Professora: saia até o chão, não até o joelho.
+- Seu Gervásio: macacão azul-petróleo, não azul-royal; botina quase preta.
 
 ## Exportar para o Blender: ainda não feito
 

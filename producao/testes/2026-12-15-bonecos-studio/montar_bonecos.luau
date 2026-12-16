@@ -26,7 +26,7 @@ local defs = {
 	{n="Gervasio", x=-2, larg=0.8, prof=0.95, alt=1.05, cab=0.97, tam=1, pele=C(232,168,120),
 		it={{7611015444,A.Hair},{73845073141655,A.Face},{94450164136185,A.Jacket,3},{115596432460909,A.LeftShoe,1},{137596610366589,A.RightShoe,1}}},
 	{n="Professora", x=-6, larg=0.7, prof=0.8, alt=1.05, cab=0.95, tam=1, pele=C(201,138,90),
-		it={{103262813804533,A.Hair},{9342217849,A.Sweater,3},{13842054078,A.Sweater,4},{118395964788909,A.DressSkirt,2},{84907940317256,A.LeftShoe,1},{76395502327280,A.RightShoe,1}}},
+		it={{103262813804533,A.Hair},{9342217849,A.Sweater,3},{13842054078,A.Sweater,4},{100120486998388,A.DressSkirt,2},{84907940317256,A.LeftShoe,1},{76395502327280,A.RightShoe,1}}},
 }
 
 local function bloco(m, parte, nome, tam, desloc, cor, forma)
