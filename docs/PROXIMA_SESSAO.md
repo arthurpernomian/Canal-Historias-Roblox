@@ -536,6 +536,7 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 16/12/2026, 5ª parte (no PC): o usuário gostou mais do cabelo natural e pediu outros; agora são **8 cabelos verdes numerados** em `producao/testes/2026-12-16-bonecos-blocos/cabelos-todos.jpg` (1 solto, 2 espetado, 3 ao meio, 4 de lado, 5 tigela, 6 topete, 7 moicano, 8 chama). Falta ele escolher.
 - 16/12/2026, 4ª parte (no PC): **cabelo natural e verde** para o Kromo, solto e espetado (`producao/testes/2026-12-16-bonecos-blocos/opcao-natural-*.jpg`, código em `fios.py`). Falta o usuário escolher; se for faixa ou touca, trocar o cabelo antigo delas por este.
 - 16/12/2026, 3ª parte (no PC): **faixa e touca verdes** para o Kromo, em 4 versões (`producao/testes/2026-12-16-bonecos-blocos/opcao-faixa-*.jpg` e `opcao-touca*.jpg`). O usuário ainda vai escolher a cabeça do Kromo entre todas as opções.
 - 16/12/2026, 2ª parte (no PC): **3 opções de cabeça para o Kromo** (cabelo solto, cabelo espetado e panela) feitas a pedido do usuário; ele ainda vai escolher entre elas e o pintinho. Fotos: `producao/testes/2026-12-16-bonecos-blocos/opcao-*.jpg`.

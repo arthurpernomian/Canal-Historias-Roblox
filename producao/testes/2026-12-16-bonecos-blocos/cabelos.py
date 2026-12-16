@@ -383,8 +383,9 @@ def _e(*fs):
     return lambda J: [f(J) for f in fs]
 
 
+import cortes  # noqa: E402
 import fios  # noqa: E402
 
-TOPOS = {'natural-solto': fios.solto, 'natural-espetado': fios.espetado, 'pintinho': B.pintinho, 'solto': solto, 'espetado': espetado, 'panela': panela,
+TOPOS = {**cortes.CORTES, 'natural-solto': fios.solto, 'natural-espetado': fios.espetado, 'pintinho': B.pintinho, 'solto': solto, 'espetado': espetado, 'panela': panela,
          'faixa-espetado': _e(lambda J: espetado(J, True), faixa), 'faixa-solto': _e(lambda J: solto(J, True), faixa),
          'touca': touca, 'touca-solto': _e(lambda J: solto(J, com_touca=True), touca)}

@@ -73,6 +73,8 @@ if 'cabelos' in quais:
             estilo.rosto(K, 1, 'arregalado', 'o')
         elif '-espetado' in n or n == 'touca-solto':
             estilo.rosto(K, 1, 'feliz', 'grin')
+        if n in cabelos.cortes.ROSTOS:
+            estilo.rosto(K, 1, *cabelos.cortes.ROSTOS[n])
         foto(n + '1', (0, -17, 3.6), (0, 0, 3.0), 72, V)
         foto(n + '2', (-3.4, -8.2, 5.4), (0, 0, 4.75), 84, V)
         foto(n + '3', (6, 7.5, 6.2), (0, 0, 4.75), 84, V)
