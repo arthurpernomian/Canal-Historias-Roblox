@@ -711,3 +711,18 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 - 04/12/2026: a história 20 aprovada e respondida; a 21 reservada; rede sem
   restrição; textura no próximo vídeo; conferir toda imagem e devolver as
   erradas.
+
+**12ª parte (16/12/2026, fim do dia; o usuário precisou desligar o PC):** elenco novo (cabelos, jardineira com volume, Nina sem chapéu) e
+rostos novos prontos; a cena viva está programada e com fotos conferidas, mas **o vídeo ainda não foi renderizado**. Continuar por
+`producao/testes/2026-12-16-bonecos-blocos/LEIAME.md`, seção "A cena viva".
+
+O que falta, em ordem:
+1. Rodar `cena_viva.py -- SAIDA --previa --colisao` sozinho (duas rodadas juntas brigam pelo mesmo arquivo temporário). Na última
+   conferência, antes dos ajustes finais de pose e câmera, sobrou 1 colisão: `kromo_braco_e` x `nina_braco_d`, entre 3,13 e 28,53 s, até 0,58.
+   As poses mudaram depois disso, então é preciso conferir de novo.
+2. Quadros ainda fracos: 9,1 s (a Nina de costas), 17,8 s (o braço do Kromo tapa a boca da Nina), 20,4 s (o zelador de costas),
+   28,7 s (o rosto da Nina cortado à direita e os dois braços encostados).
+3. Conferir se a trama na imagem sumiu em 16,8 s (a correção das luzes `rosto*` entrou no código, mas não foi renderizada).
+4. Grafismos (`grafismos.py`, ainda não existe): linhas de impacto no "cancelada", no "Clec" e no grito; seta e círculo na ventilação.
+   `cena_viva.py -- SAIDA --previa --tela tela.json` foi escrito para dar a posição de cada rosto na tela, mas nunca foi rodado.
+5. Render completo da prévia (870 quadros), montar com `../2026-12-15-bonecos-blender/montar.py PASTA SAIDA.mp4 --qps 30` e enviar.

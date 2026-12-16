@@ -1510,3 +1510,9 @@ O que foi decidido, em ordem. Acrescente uma linha a cada decisão nova.
 - 16/12/2026: **"faça com cabelo branco tambem"** [usuário]. Feito o `ref-a2-branco`, mesmo corte. Falta o usuário escolher entre o branco e o verde-limão.
 - 16/12/2026: **cabelo oficial do Kromo no 3D**: "Faça o cabelo meio verde limao meio brando. divideo na metade. Ele será assim a partir de agora" [usuário]. Verde-limão na direita do boneco (esquerda de quem olha), branco na outra [minha escolha]. O pintinho, a panela, a faixa e a touca saem.
 - 16/12/2026: **"Adicione uma textura leve para as roupas. Os personagens secundários só não vão ter o contorno forte, mas coloque texturas, profundidade, luz, sombra"** [usuário]. Vale para todos os bonecos do 3D.
+
+**16/12/2026, elenco e cena viva:** [usuário] prioridade para expressões faciais extremamente expressivas, fluidez de movimento, câmera com
+movimento e ângulos, transições nos pontos corretos; motion graphics se precisar. Roupa por cima de roupa com profundidade e volume
+(ex.: o macacão da Nina); a Nina sem chapéu; cabelo natural também nos secundários; "todas as aplicações que fizemos com o kromo coloque
+neles também. Exceto o contorno". [minha escolha] A câmera passou de plano único para 19 planos com transição em chicote. Estado e
+pendências em `producao/testes/2026-12-16-bonecos-blocos/LEIAME.md`.

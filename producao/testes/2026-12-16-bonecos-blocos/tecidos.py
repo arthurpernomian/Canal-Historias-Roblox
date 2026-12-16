@@ -6,7 +6,7 @@ Os secundários não têm a borda preta: a profundidade vem de sombra colorida, 
 import numpy as np
 
 PELES = {'#e6b588', '#f0b88c', '#e8a878', '#c98a5a'}
-TIPO = {'#3d6fb5': 'jeans', '#2f57b8': 'brim', '#1c2f6e': 'brim', '#0b0b0d': 'brim', '#3a3550': 'brim', '#8a4fc8': 'trico',
+TIPO = {'#6f9bd6': 'jeans', '#a56be0': 'trico', '#3d6fb5': 'jeans', '#2f57b8': 'brim', '#1c2f6e': 'brim', '#0b0b0d': 'brim', '#3a3550': 'brim', '#8a4fc8': 'trico',
         '#6a2fb4': 'couro', '#f2f2f2': 'couro', '#f1efe8': 'couro', '#d8d6ce': 'couro', '#e8e8e8': 'couro',
         '#6b4024': 'couro', '#3c2414': 'couro', '#1d1b20': 'couro', '#f0c846': 'metal', '#deb646': 'metal'}      # metal = botões e fivela, sem trama
 #         quanto muda a cor, quanto soma nos tons escuros, altura do relevo
@@ -82,7 +82,7 @@ def vestir(chapado, pintado, cores, por_cima, forte, semente, rgb):
     yy = np.linspace(0, 1, H)[:, None]
     if forte < 0.5:
         e = np.minimum(np.minimum(np.arange(W), np.arange(W)[::-1])[None, :], np.minimum(np.arange(H), np.arange(H)[::-1])[:, None]).astype(float)
-        sombra = sombra + 0.42 * np.exp(-(e / 34) ** 1.3) + 0.13 * yy ** 2
+        sombra = sombra + 0.42 * np.exp(-(e / min(34, 0.1 * min(H, W))) ** 1.3) + 0.13 * yy ** 2
         out += (0.16 * np.exp(-((e - 7) / 5) ** 2))[..., None] * (1.1 - out)            # a quina pega luz
         out += (0.09 * np.exp(-((yy - 0.12) / 0.2) ** 2))[..., None] * (1 - out)
     tom = np.where(pele[..., None], np.array((0.42, 0.72, 0.85)), np.array((1.0, 0.95, 0.80)))      # sombra: quente na pele, azulada na roupa

@@ -58,6 +58,8 @@ def _bordas(im, forte):
     for larg, borra, alfa in ((30, 24, 0.62 * forte), (9, 3.0, 0.95 * max(0.0, forte - 0.3) / 0.7)):
         if alfa <= 0:
             continue
+        larg = min(larg, int(min(W, H) * 0.12))                    # peça fina: borda fina
+        borra = min(borra, max(1, larg * 0.9))
         m = Image.new('L', (W + 160, H + 160), 255)
         ImageDraw.Draw(m).rectangle((80 + larg, 80 + larg, 79 + W - larg, 79 + H - larg), fill=0)
         m = m.filter(ImageFilter.GaussianBlur(borra)).crop((80, 80, 80 + W, 80 + H)).point(lambda v: int(v * alfa))
@@ -80,7 +82,7 @@ def face(w, h, faixas, forte, dobras=0, semente=1, desenho=None):
     chapado = np.asarray(im).copy()
     por_cima = np.any(chapado != liso, axis=-1) if forte < 0.5 else np.zeros((H, W), bool)
     if forte < 0.5 and not dobras:
-        dobras = round(2 + 1.2 * w * h)
+        dobras = round(2 + 1.2 * w * h) if w * h > 0.7 else 0
     if dobras:
         im = _dobras(im, dobras, semente, int(78 * forte) if forte > 0.5 else 44)
     cores = {'#%02x%02x%02x' % tuple(c) for c in np.unique(chapado.reshape(-1, 3)[::7], axis=0)}
@@ -341,82 +343,27 @@ def kromo(base=(0, 0, 0), nome='kromo', topo=None):
         import estilos
         topo = estilos.oficial
     topo(J)                                          # outros testes de cabeça: cabelos.py
+    import elenco
+    elenco.mangas(J, VERDE, 3.08, '#17c440')
+    elenco.calcado(J, VERDE, '#f1efe8', 0.46, (150, 240, 165))
     contorno(J)
     return J
 
 
-def _cabelo_liso(J, cor, comprido=True, rabos=False):
-    """Cabelo liso de brinquedo: calota, franja para o lado e a parte de trás caindo reta."""
-    c = J['cabeca'].matrix_world.translation
-    m = _fibra(estilo.mat_cor(J['nome'] + '_cabelo', cor, 0.42, relevo=False), cor)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.665, depth=1.0, location=c + Vector((0, 0.03, 0.2)))
-    o = bpy.context.object
-    b = o.modifiers.new('arredonda', 'BEVEL')
-    b.width, b.segments, b.limit_method = 0.3, 10, 'ANGLE'
-    bpy.ops.object.modifier_apply(modifier='arredonda')
-    for v in o.data.vertices:                                         # abre o rosto: a frente sobe em curva
-        if v.co.z < 0.3 and v.co.y < -0.12:
-            k = min(1.0, (-0.12 - v.co.y) / 0.2)
-            alvo = 0.16 + 0.12 * (v.co.x + 0.2)
-            v.co.z += (max(v.co.z, alvo) - v.co.z) * k
-    bpy.ops.object.shade_smooth()
-    o.data.materials.append(m)
-    p = [o]
-    if comprido:
-        t = r6._bloco_original(J['nome'] + '_tras', (1.22, 0.34, 1.75), c + Vector((0, 0.56, -0.5)), {'frente': m}, None, 0)
-        b = t.modifiers.new('r', 'BEVEL')
-        b.width, b.segments = 0.15, 6
-        for q in t.data.polygons:
-            q.use_smooth = True
-        p.append(t)
-        for s in (-1, 1):
-            t = r6._bloco_original(J['nome'] + '_lado', (0.2, 0.4, 1.35), c + Vector((s * 0.62, -0.02, -0.32)), {'frente': m}, None, 0)
-            b = t.modifiers.new('r', 'BEVEL')
-            b.width, b.segments = 0.09, 5
-            for q in t.data.polygons:
-                q.use_smooth = True
-            p.append(t)
-    _prende(J, p)
-    return m
-
-
 def nina(base=(0, 0, 0), nome='nina'):
-    """Camiseta laranja, jardineira jeans, meias listradas, tênis roxo, boné vermelho para trás e cabelo preto liso."""
+    """Camiseta laranja, jardineira jeans, meias listradas, tênis roxo e cabelo preto liso e comprido (sem chapéu)."""
     F, lar, jeans, pele = 0.32, '#ff7a1a', '#3d6fb5', '#f0b88c'
 
-    def peito(im, d, W, H):
-        d.rectangle((W * 0.17, H * 0.32, W * 0.83, H), fill=r6.rgb(jeans))
-        for x in (0.17, 0.72):
-            d.rectangle((W * x, 0, W * (x + 0.11), H * 0.34), fill=r6.rgb(jeans))
-            d.ellipse((W * (x + 0.02), H * 0.3, W * (x + 0.09), H * 0.37), fill=(240, 200, 70))
-        d.rounded_rectangle((W * 0.34, H * 0.48, W * 0.66, H * 0.74), 16, outline=(42, 85, 144), width=9)
-
-    def costas(im, d, W, H):
-        d.rectangle((W * 0.17, H * 0.5, W * 0.83, H), fill=r6.rgb(jeans))
     meias = [(0.4, jeans), (0.52, pele)] + [(0.52 + 0.08 * (i + 1), ('#7a3fc0', '#ffd23a')[i % 2]) for i in range(4)]
-    J = corpo(nome, base, face(2, 2, [(1, lar)], F, 0, 1, peito), face(2, 2, [(1, lar)], F, 0, 1, costas),
-              face(1, 2, [(0.55, lar), (1, jeans)], F), face(2, 1, [(1, lar)], F),
+    J = corpo(nome, base, face(2, 2, [(1, lar)], F), face(2, 2, [(1, lar)], F),
+              face(1, 2, [(1, lar)], F), face(2, 1, [(1, lar)], F),
               _membro([(0.42, lar), (1, pele)], lar, pele, F),
               _membro(meias + [(0.94, '#6a2fb4'), (1, '#f2f2f2')], jeans, '#e8e8e8', F), pele, F)
-    _cabelo_liso(J, '#17141b')
-    c = J['cabeca'].matrix_world.translation
-    vm = _fibra(estilo.mat_cor(nome + '_bone', '#e02424', 0.75, relevo=False), '#e02424', (34, 34, 34), 1.15, 0.35)
-    copa = _bola(c + Vector((0, 0.04, 0.42)), 0.71, (1, 1, 0.78), vm)
-    for v in copa.data.vertices:                                      # achata embaixo: vira copa de boné, não boina
-        z = v.co.z
-        v.co.z = max(z, -0.04)
-        k = 0.71 / max(0.5, math.hypot(v.co.x, v.co.y)) if 0.0 > z else 1.0
-        if z < 0 and math.hypot(v.co.x, v.co.y) > 0.5:
-            v.co.x *= k
-            v.co.y *= k
-    aba = _bola(c + Vector((0, 0.9, 0.42)), 0.46, (1.15, 0.95, 0.1), vm, (-0.15, 0, 0))
-    botao = _bola(c + Vector((0, 0.04, 0.98)), 0.06, (1, 1, 0.5), vm)
-    branco = estilo.mat_cor(nome + '_bone_fita', '#1c1a20', 0.5, relevo=False)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.705, minor_radius=0.035, major_segments=64, location=c + Vector((0, 0.04, 0.42)))
-    fita = bpy.context.object
-    bpy.ops.object.shade_smooth()
-    fita.data.materials.append(branco)
-    _prende(J, [copa, aba, botao, fita])
+    import elenco
+    elenco.cabelo_longo(J)
+    elenco.mangas(J, lar, 3.16, '#ff9a4d')
+    elenco.jardineira(J)
+    elenco.calcado(J, '#6a2fb4', '#f2f2f2', 0.42, (244, 244, 244))
     return J
 
 
@@ -426,24 +373,15 @@ def gervasio(base=(0, 0, 0), nome='gervasio'):
 
     def peito(im, d, W, H):
         d.polygon([(W * 0.38, 0), (W * 0.62, 0), (W * 0.5, H * 0.16)], fill=(244, 244, 244))
-        d.line((W * 0.5, H * 0.16, W * 0.5, H), fill=r6.rgb(esc), width=9)
-        for x in (0.13, 0.61):
-            d.rectangle((W * x, H * 0.27, W * (x + 0.26), H * 0.47), outline=r6.rgb(esc), width=9)
-        d.rectangle((0, H * 0.8, W, H * 0.88), fill=r6.rgb(esc))
-        d.rectangle((W * 0.44, H * 0.79, W * 0.56, H * 0.89), fill=(222, 182, 70))
     cinto = [(0.8, az), (0.88, esc), (1, az)]
     J = corpo(nome, base, face(2, 2, [(1, az)], F, 0, 1, peito), face(2, 2, cinto, F), face(1, 2, cinto, F),
               face(2, 1, [(1, az)], F), _membro([(0.72, az), (0.78, esc), (1, pele)], az, pele, F),
               _membro([(0.8, az), (0.94, '#6b4024'), (1, '#3c2414')], az, '#3c2414', F), pele, F)
-    c = J['cabeca'].matrix_world.translation
-    m = _fibra(estilo.mat_cor(nome + '_cabelo', '#b4b4bb', 0.6, relevo=False), '#b4b4bb', (22, 22, 2), 1.4)
-    p = [_bola(c + Vector((0, 0.12, -0.02)), 0.69, (1, 0.96, 0.5), m)]
-    for v in p[0].data.vertices:                                      # só a faixa dos lados e da nuca
-        if v.co.y < -0.02:
-            v.co.y = -0.02
-    for s in (-1, 1):
-        p.append(_bola(c + Vector((s * 0.13, -0.6, -0.13)), 0.16, (1.15, 0.55, 0.55), m, (0, s * 0.25, 0)))
-    _prende(J, p)
+    import elenco
+    elenco.calvo_com_bigode(J)
+    elenco.mangas(J, az, 2.46, esc)
+    elenco.macacao(J)
+    elenco.calcado(J, '#6b4024', '#3c2414', 0.46)
     return J
 
 
@@ -453,12 +391,12 @@ def professora(base=(0, 0, 0), nome='professora'):
 
     def peito(im, d, W, H):
         d.rectangle((W * 0.29, 0, W * 0.71, H), fill=r6.rgb('#f4f0e8'))
-        for y in (0.2, 0.42, 0.64, 0.86):
-            d.ellipse((W * 0.485, H * y, W * 0.515, H * (y + 0.03)), fill=(240, 200, 70))
     J = corpo(nome, base, face(2, 2, [(1, rx)], F, 0, 1, peito), face(2, 2, [(1, rx)], F), face(1, 2, [(1, rx)], F),
               face(2, 1, [(1, rx)], F), _membro([(0.78, rx), (1, pele)], rx, pele, F),
               _membro([(0.5, saia), (0.86, pele), (1, '#1d1b20')], saia, '#1d1b20', F), pele, F)
-    m = _cabelo_liso(J, '#4a2a18', comprido=False)
-    c = J['cabeca'].matrix_world.translation
-    _prende(J, [_bola(c + Vector((0, 0.5, 0.72)), 0.34, (1, 1, 0.9), m)])
+    import elenco
+    elenco.coque(J)
+    elenco.mangas(J, rx, 2.46, '#a56be0')
+    elenco.casaco(J)
+    elenco.calcado(J, '#1d1b20', '#0b0b0d', 0.34)
     return J

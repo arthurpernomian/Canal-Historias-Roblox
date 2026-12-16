@@ -35,3 +35,27 @@ vermelho, mas com a camisa e tenis verdes. Sem cabelo e um pintinho amarelo na c
    Ele pediu colisão nos objetos, só nos que têm interação (os armários do corredor não precisam).
    - Porta (`cs.PORTA`, 1,85 a 3,35 s): a Nina passa enquanto a folha ainda abre para o corredor.
    - Ventilação (`furo_ventilacao` em `cena_plano_unico.py`): sobra um pedaço de parede dentro do furo e aparece o amarelo do corredor.
+
+## A cena viva (16/12/2026, fim do dia): EM ANDAMENTO, ainda sem vídeo
+
+Pedido: "O que eu mais preciso são de expressões faciais extremamente expressivas, fluidez de movimento, movimentaçao da camera,
+transições nos pontos corretos e angulos da camera. Se precisar vamos desenvolver motions graphics" [usuário].
+
+- `elenco.py`: cabelo mecha por mecha da Nina (liso e comprido, sem chapéu), da professora (coque) e do zelador; roupa por cima em
+  peças de verdade (jardineira com peitilho, bolso, alças e botões; macacão; casaco; mangas e calçados).
+- `rosto_vivo.py`: 17 expressões feitas de números, redesenhadas quadro a quadro (passam de uma para a outra, piscam, choram, falam com a voz).
+- `cena_viva.py`: corpo com mola, 19 planos com ângulo próprio e transição em chicote (substitui o plano único sem cortes).
+- `cena_armario.py`: caminhos, porta e ventilação corrigidos; `--colisao` confere quadro a quadro e `--porta-antiga` prova que ele
+  acusa a Nina atravessando a porta.
+- Imagens: `elenco-novo.jpg`, `expressoes-novas.jpg`, `cena-viva-quadros.jpg`.
+
+O que falta, em ordem:
+1. Rodar `cena_viva.py -- SAIDA --previa --colisao` sozinho (duas rodadas juntas brigam pelo mesmo arquivo temporário). Na última
+   conferência, antes dos ajustes finais de pose e câmera, sobrou 1 colisão: `kromo_braco_e` x `nina_braco_d`, entre 3,13 e 28,53 s, até 0,58.
+   As poses mudaram depois disso, então é preciso conferir de novo.
+2. Quadros ainda fracos: 9,1 s (a Nina de costas), 17,8 s (o braço do Kromo tapa a boca da Nina), 20,4 s (o zelador de costas),
+   28,7 s (o rosto da Nina cortado à direita e os dois braços encostados).
+3. Conferir se a trama na imagem sumiu em 16,8 s (a correção das luzes `rosto*` entrou no código, mas não foi renderizada).
+4. Grafismos (`grafismos.py`, ainda não existe): linhas de impacto no "cancelada", no "Clec" e no grito; seta e círculo na ventilação.
+   `cena_viva.py -- SAIDA --previa --tela tela.json` foi escrito para dar a posição de cada rosto na tela, mas nunca foi rodado.
+5. Render completo da prévia (870 quadros), montar com `../2026-12-15-bonecos-blender/montar.py PASTA SAIDA.mp4 --qps 30` e enviar.
