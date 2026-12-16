@@ -339,9 +339,9 @@ def kromo(base=(0, 0, 0), nome='kromo', topo=None):
               face(1, 2, [(1, VERDE)], F, 5, 9), face(2, 1, [(1, VERDE)], F),
               _membro([(0.46, VERDE), (1, PELE)], VERDE, PELE, F, dobras=0),
               _membro([(0.73, PRETO), (0.92, VERDE), (1, '#f1efe8')], PRETO, '#d8d6ce', F, tenis), PELE, F, 'azul')
-    if topo is None:                                 # o cabelo oficial: wolfcut, metade verde-limão, metade branco
-        import wolfcut
-        topo = wolfcut.wolf
+    if topo is None:                                 # o cabelo oficial: topete com o alto corrido para trás, metade verde-limão, metade branco
+        import estilos
+        topo = estilos.topete
     topo(J)                                          # outros testes de cabeça: cabelos.py
     import elenco
     elenco.mangas(J, VERDE, 3.08, '#17c440')

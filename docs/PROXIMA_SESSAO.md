@@ -751,3 +751,8 @@ cabelo é tipo um wolfcut" (Kromo).
 **Correção da menina (16/12/2026)** [usuário]: "A menina tá muito estranha. A cabeça enorme os olhos rosto e boca não estão combinando com ela. Ela é
 mulher está muito grande horizontalmente. tem que ser mais fina". Feito em `menina.afina()`: tronco com cintura, ombros, braços e pernas mais
 finos e cabeça menor (medidas nas constantes do arquivo); rosto novo, o modelo 6 (`suave`/`suave`). Vale só para ela; os outros seguem no bloco clássico.
+
+**Escolhas do usuário (16/12/2026):** "Menina de cabelo marrom... substitua a nina" (ela ainda não tem nome; no código continua `nina`); o wolfcut "ficou muito
+volumoso" e, depois, o usuário pediu "Eu quero o kromo 1, do cabelo para cima. Mas arrume a parte de cima", entendido como o primeiro cabelo
+(topete) com o alto refeito: `estilos.topete`. "Eu não quero boca assim nunca": a boca de anime (vermelha, em V, com um dentinho) foi apagada do
+código e fica proibida. O rosto do Kromo continua o modelo 1.
