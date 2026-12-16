@@ -251,18 +251,18 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 		<Item class="Camera" referent="RBXC535E29751CE456D8184746FCF1AA70D">
 			<Properties>
 				<CoordinateFrame name="CFrame">
-					<X>-3.87276483</X>
-					<Y>3.91510272</Y>
-					<Z>-12.4204788</Z>
-					<R00>-0.987137854</R00>
-					<R01>-0.00215993263</R01>
-					<R02>-0.159856707</R02>
-					<R10>2.32830616e-10</R10>
-					<R11>0.999908745</R11>
-					<R12>-0.0135104479</R12>
-					<R20>0.159871295</R20>
-					<R21>-0.0133366743</R21>
-					<R22>-0.987047791</R22>
+					<X>-3.84496665</X>
+					<Y>3.86276364</Y>
+					<Z>-12.4233723</Z>
+					<R00>-0.989273965</R00>
+					<R01>-0.00579615962</R01>
+					<R02>-0.145957664</R02>
+					<R10>4.65661343e-10</R10>
+					<R11>0.999212503</R11>
+					<R12>-0.0396799631</R12>
+					<R20>0.146072716</R20>
+					<R21>-0.0392543562</R21>
+					<R22>-0.988494754</R22>
 				</CoordinateFrame>
 				<Ref name="CameraSubject">null</Ref>
 				<token name="CameraType">0</token>
@@ -430,16 +430,16 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<token name="LevelOfDetail">0</token>
 					<CoordinateFrame name="ModelMeshCFrame">
 						<X>6.00000238</X>
-						<Y>1.13545656</Y>
-						<Z>5.87933664e-06</Z>
+						<Y>2.37940478</Y>
+						<Z>5.87928434e-06</Z>
 						<R00>1.00019956</R00>
-						<R01>-3.29755858e-06</R01>
-						<R02>1.31887491e-05</R02>
-						<R10>-2.93985909e-06</R10>
+						<R01>-3.29749651e-06</R01>
+						<R02>1.31889974e-05</R02>
+						<R10>-2.93979701e-06</R10>
 						<R11>1.00019956</R11>
-						<R12>-3.29720683e-06</R12>
-						<R20>1.17581276e-05</R20>
-						<R21>-2.93954781e-06</R21>
+						<R12>-3.29714476e-06</R12>
+						<R20>1.17583759e-05</R20>
+						<R21>-2.93948574e-06</R21>
 						<R22>1</R22>
 					</CoordinateFrame>
 					<SharedString name="ModelMeshData">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
@@ -451,22 +451,22 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<token name="ModelStreamingMode">0</token>
 					<bool name="NeedsPivotMigration">false</bool>
 					<Ref name="PrimaryPart">RBXC94D50703A9E4853B9BC6B5DECF4C0EF</Ref>
-					<float name="ScaleFactor">0.899999976</float>
+					<float name="ScaleFactor">0.850000024</float>
 					<SharedString name="SlimHash">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 					<SharedString name="SlimNormalizationData">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 					<OptionalCoordinateFrame name="WorldPivotData">
 						<CFrame>
-							<X>6</X>
-							<Y>3.13594341</Y>
-							<Z>0</Z>
+							<X>6.00000048</X>
+							<Y>3.22354984</Y>
+							<Z>1.06712417e-11</Z>
 							<R00>1</R00>
-							<R01>0</R01>
-							<R02>0</R02>
-							<R10>0</R10>
+							<R01>3.10827267e-11</R01>
+							<R02>1.24316557e-10</R02>
+							<R10>3.10827267e-11</R10>
 							<R11>1</R11>
-							<R12>0</R12>
-							<R20>0</R20>
-							<R21>0</R21>
+							<R12>3.10791393e-11</R12>
+							<R20>1.24316557e-10</R20>
+							<R21>3.10791393e-11</R21>
 							<R22>1</R22>
 						</CFrame>
 					</OptionalCoordinateFrame>
@@ -495,17 +495,17 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<token name="BottomSurface">4</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6</X>
-							<Y>3.13594341</Y>
-							<Z>0</Z>
+							<X>6.00000048</X>
+							<Y>3.22354984</Y>
+							<Z>1.06712417e-11</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -567,9 +567,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>1.25999999</X>
-							<Y>1.88999987</Y>
-							<Z>0.719999969</Z>
+							<X>1.19000006</X>
+							<Y>1.78499997</Y>
+							<Z>0.680000007</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -585,7 +585,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>-0.944999814</Y>
+								<Y>-0.892499864</Y>
 								<Z>0</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -702,26 +702,26 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<token name="DisplayDistanceType">0</token>
 						<string name="DisplayName"></string>
 						<bool name="EvaluateStateMachine">true</bool>
-						<float name="HealthDisplayDistance">90</float>
+						<float name="HealthDisplayDistance">85</float>
 						<token name="HealthDisplayType">0</token>
 						<float name="Health_XML">100</float>
-						<float name="HipHeight">1.88999927</float>
+						<float name="HipHeight">1.78499937</float>
 						<Vector3 name="InternalBodyScale">
-							<X>0.629999995</X>
-							<Y>0.944999933</Y>
-							<Z>0.719999969</Z>
+							<X>0.595000029</X>
+							<Y>0.892499983</Y>
+							<Z>0.680000007</Z>
 						</Vector3>
 						<float name="InternalHeadScale">0.949999988</float>
-						<float name="JumpHeight">6.47999954</float>
-						<float name="JumpPower">47.4341621</float>
+						<float name="JumpHeight">6.11999989</float>
+						<float name="JumpPower">46.0977211</float>
 						<float name="MaxHealth">100</float>
 						<float name="MaxSlopeAngle">89</float>
-						<float name="NameDisplayDistance">90</float>
+						<float name="NameDisplayDistance">85</float>
 						<token name="NameOcclusion">2</token>
 						<bool name="RequiresNeck">true</bool>
 						<token name="RigType">1</token>
 						<bool name="UseJumpPower">true</bool>
-						<float name="WalkSpeed">14.3999996</float>
+						<float name="WalkSpeed">13.6000004</float>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -776,7 +776,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					</Item>
 					<Item class="NumberValue" referent="RBXCE3A987731BC4E15AB9C841A663AD3DD">
 						<Properties>
-							<double name="Value">0.62999999523162841797</double>
+							<double name="Value">0.59500002861022949219</double>
 							<BinaryString name="AttributesSerialize"></BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 							<bool name="DefinesCapabilities">false</bool>
@@ -790,7 +790,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					</Item>
 					<Item class="NumberValue" referent="RBX21C8139AC92543C1AF5FB159608EE9F5">
 						<Properties>
-							<double name="Value">0.94499993324279785156</double>
+							<double name="Value">0.89249998331069946289</double>
 							<BinaryString name="AttributesSerialize"></BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 							<bool name="DefinesCapabilities">false</bool>
@@ -804,7 +804,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					</Item>
 					<Item class="NumberValue" referent="RBXAA6DFB11BC7B44B0B90DF95DE49F7107">
 						<Properties>
-							<double name="Value">0.7199999690055847168</double>
+							<double name="Value">0.68000000715255737305</double>
 							<BinaryString name="AttributesSerialize"></BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 							<bool name="DefinesCapabilities">false</bool>
@@ -818,7 +818,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					</Item>
 					<Item class="NumberValue" referent="RBX7E14E4B3178F4B748B5D20FC3FEFFB32">
 						<Properties>
-							<double name="Value">0.85499995946884155273</double>
+							<double name="Value">0.80750000476837158203</double>
 							<BinaryString name="AttributesSerialize"></BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 							<bool name="DefinesCapabilities">false</bool>
@@ -1248,7 +1248,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						</Vector3>
 						<Vector3 name="JointOffset">
 							<X>0</X>
-							<Y>-0.501029968</Y>
+							<Y>-0.473195016</Y>
 							<Z>0</Z>
 						</Vector3>
 						<Content name="MeshContent">
@@ -1291,17 +1291,17 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6</X>
-							<Y>4.58197355</Y>
-							<Z>-1.48775143e-07</Z>
+							<X>6.00000048</X>
+							<Y>4.58924484</Y>
+							<Z>-1.4037181e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -1363,9 +1363,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>1.0227468</X>
-							<Y>1.02851689</Y>
-							<Z>1.02421224</Z>
+							<X>0.965927541</X>
+							<Y>0.971377194</Y>
+							<Z>0.967311561</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1381,7 +1381,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>-0.080369994</Y>
+								<Y>-0.0759050027</Y>
 								<Z>0</Z>
 								<R00>1</R00>
 								<R01>-1.4997599e-32</R01>
@@ -1428,7 +1428,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
 								<Y>0</Y>
-								<Z>-0.512999952</Z>
+								<Z>-0.484500021</Z>
 								<R00>1</R00>
 								<R01>-1.4997599e-32</R01>
 								<R02>0</R02>
@@ -1473,7 +1473,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>0.512999952</Y>
+								<Y>0.484500021</Y>
 								<Z>0</Z>
 								<R00>1</R00>
 								<R01>-1.4997599e-32</R01>
@@ -1519,7 +1519,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>0.512999952</Y>
+								<Y>0.484500021</Y>
 								<Z>0</Z>
 								<R00>1</R00>
 								<R01>-1.4997599e-32</R01>
@@ -1565,7 +1565,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>-0.501029968</Y>
+								<Y>-0.473195016</Y>
 								<Z>0</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -1748,7 +1748,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -1782,8 +1782,8 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<Item class="BallSocketConstraint" referent="RBXA1EDEE1DFFDA469D84DA69749CCB3722">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">25.5488968</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">21.5229321</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-40</float>
@@ -3699,9 +3699,9 @@ end
 							<Z>1.00000286</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>1.50203704e-07</X>
-							<Y>-0.742765069</Y>
-							<Z>1.10106464e-06</Z>
+							<X>1.41859061e-07</X>
+							<Y>-0.701500416</Y>
+							<Z>1.03989441e-06</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://114505623442442</uri>
@@ -3743,17 +3743,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6</X>
-							<Y>3.31170607</Y>
-							<Z>-1.14798547e-06</Z>
+							<X>6.00000048</X>
+							<Y>3.38954782</Y>
+							<Z>-1.08418237e-06</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -3780,9 +3780,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>2.14576716e-07</X>
-							<Y>0.0125916833</Y>
-							<Z>1.25903e-06</Z>
+							<X>2.02655798e-07</X>
+							<Y>0.0118921464</Y>
+							<Z>1.18908395e-06</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -3815,9 +3815,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>1.26000118</X>
-							<Y>1.53847528</Y>
-							<Z>0.720002055</Z>
+							<X>1.19000113</X>
+							<Y>1.45300448</Y>
+							<Z>0.680001974</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3832,9 +3832,9 @@ end
 					<Item class="Attachment" referent="RBX4FF92DB9EB2D4D2595247C564E89B396">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.12652771e-07</X>
-								<Y>-0.175765246</Y>
-								<Z>-0.359998882</Z>
+								<X>1.06394289e-07</X>
+								<Y>-0.166000515</Y>
+								<Z>-0.33999896</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -3878,9 +3878,9 @@ end
 					<Item class="Attachment" referent="RBX4F042832362546FF89B4309AED93943F">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.50203704e-07</X>
-								<Y>-0.742765069</Y>
-								<Z>1.10106464e-06</Z>
+								<X>1.41859061e-07</X>
+								<Y>-0.701500416</Y>
+								<Z>1.03989441e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -3938,9 +3938,9 @@ end
 					<Item class="Attachment" referent="RBX99F2787368054945BECCFF8148C2CA23">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.12652771e-07</X>
-								<Y>-0.17576535</Y>
-								<Z>0.360001028</Z>
+								<X>1.06394289e-07</X>
+								<Y>-0.16600062</Y>
+								<Z>0.340000987</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4037,9 +4037,9 @@ end
 					<Item class="Attachment" referent="RBX0ADF183F2BCA4EE9B75D63FDF0D32B0D">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.781352222</X>
-								<Y>0.707772791</Y>
-								<Z>1.02701119e-06</Z>
+								<X>-0.737943769</X>
+								<Y>0.668452144</Y>
+								<Z>9.69955067e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4129,9 +4129,9 @@ end
 					<Item class="Attachment" referent="RBXB3DB0B14D3ED49FA9BBFA8BB4EED3D60">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.78135252</X>
-								<Y>0.707772732</Y>
-								<Z>1.02701119e-06</Z>
+								<X>0.737944067</X>
+								<Y>0.668452024</Y>
+								<Z>9.69955067e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4221,9 +4221,9 @@ end
 					<Item class="Attachment" referent="RBX92B1507A3D2443B29620661ED51CF2A6">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.12652771e-07</X>
-								<Y>0.769237399</Y>
-								<Z>9.99210329e-07</Z>
+								<X>1.06394289e-07</X>
+								<Y>0.726502061</Y>
+								<Z>9.43698694e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4267,9 +4267,9 @@ end
 					<Item class="Attachment" referent="RBX2B941A376179458AA1298C86EE54FEC0">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.630000114</X>
-								<Y>0.769236922</Y>
-								<Z>9.46592991e-07</Z>
+								<X>0.595000148</X>
+								<Y>0.726501584</Y>
+								<Z>8.94004529e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4313,9 +4313,9 @@ end
 					<Item class="Attachment" referent="RBXC38918177685476DA3BE6DE603E44079">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.18334547e-07</X>
-								<Y>0.769237161</Y>
-								<Z>9.6458416e-07</Z>
+								<X>1.11760414e-07</X>
+								<Y>0.726501763</Y>
+								<Z>9.10996164e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4359,9 +4359,9 @@ end
 					<Item class="Attachment" referent="RBXF3B703FD726649F1B08ACDD4A10614D9">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.629999757</X>
-								<Y>0.769237161</Y>
-								<Z>8.61007152e-07</Z>
+								<X>-0.59499979</X>
+								<Y>0.726501763</Y>
+								<Z>8.13173472e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4522,7 +4522,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -4556,8 +4556,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX416CC5E6C246414CA56EB1C0DECBC0F3">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">16.6459789</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">14.0229273</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-40</float>
@@ -4609,9 +4609,9 @@ end
 							<Z>1.00000215</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>1.87754623e-07</X>
-							<Y>-0.219254315</Y>
-							<Z>1.10507006e-06</Z>
+							<X>1.77323827e-07</X>
+							<Y>-0.207073525</Y>
+							<Z>1.04367734e-06</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://90032859842449</uri>
@@ -4653,17 +4653,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6</X>
-							<Y>2.41019797</Y>
-							<Z>-1.10507006e-06</Z>
+							<X>6.00000048</X>
+							<Y>2.53812361</Y>
+							<Z>-1.04373055e-06</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -4690,9 +4690,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>3.75509245e-07</X>
-							<Y>-0.028838709</Y>
-							<Z>1.35201594e-06</Z>
+							<X>3.54647653e-07</X>
+							<Y>-0.0272365585</Y>
+							<Z>1.27690407e-06</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -4725,9 +4725,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>1.26000082</X>
-							<Y>0.438613653</Y>
-							<Z>0.720001519</Z>
+							<X>1.19000077</X>
+							<Y>0.414246261</Y>
+							<Z>0.680001497</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -4742,9 +4742,9 @@ end
 					<Item class="Attachment" referent="RBX6BD5C0F5B8C04E3FB935694B1E31BF2F">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.314999789</X>
-								<Y>-0.219254419</Y>
-								<Z>1.10507006e-06</Z>
+								<X>-0.297499835</X>
+								<Y>-0.207073629</Y>
+								<Z>1.04367734e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4788,9 +4788,9 @@ end
 					<Item class="Attachment" referent="RBX9336D9B775824916B7AE576B6E4C0486">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.79557958e-07</X>
-								<Y>-0.219254509</Y>
-								<Z>-0.359998912</Z>
+								<X>1.6958252e-07</X>
+								<Y>-0.207073703</Y>
+								<Z>-0.33999899</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4834,9 +4834,9 @@ end
 					<Item class="Attachment" referent="RBX76DA0AE5209C4E688E571887D15A16F2">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-3.00407121e-09</X>
-								<Y>-0.219254419</Y>
-								<Z>1.10507006e-06</Z>
+								<X>-2.83717849e-09</X>
+								<Y>-0.207073629</Y>
+								<Z>1.04367734e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4880,9 +4880,9 @@ end
 					<Item class="Attachment" referent="RBXCE90C74C4A5D46A592AAC57D541139E2">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.70616161e-07</X>
-								<Y>-0.21925436</Y>
-								<Z>0.360001147</Z>
+								<X>1.61137493e-07</X>
+								<Y>-0.207073569</Y>
+								<Z>0.340001106</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4926,9 +4926,9 @@ end
 					<Item class="Attachment" referent="RBX6685C7170C5A4E878F98A5025ACFDFBC">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.87754623e-07</X>
-								<Y>-0.219254315</Y>
-								<Z>1.10507006e-06</Z>
+								<X>1.77323827e-07</X>
+								<Y>-0.207073525</Y>
+								<Z>1.04367734e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -4972,9 +4972,9 @@ end
 					<Item class="Attachment" referent="RBXAADA8F68A7ED4709ABC79C067FA9E7F1">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.87754623e-07</X>
-								<Y>0.158742875</Y>
-								<Z>1.05814922e-06</Z>
+								<X>1.77323827e-07</X>
+								<Y>0.149923831</Y>
+								<Z>9.99363237e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -5071,9 +5071,9 @@ end
 					<Item class="Attachment" referent="RBX4AC613A988204803AC228ECD1CF0C84B">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.315000176</X>
-								<Y>-0.219254419</Y>
-								<Z>-1.26619461e-05</Z>
+								<X>0.297500193</X>
+								<Y>-0.207073629</Y>
+								<Z>-1.19585056e-05</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -5200,7 +5200,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -5261,9 +5261,9 @@ end
 							<Z>1.00000823</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>-0.162639812</X>
-							<Y>0.406367153</Y>
-							<Z>5.06870812e-08</Z>
+							<X>-0.153604284</X>
+							<Y>0.383791208</Y>
+							<Z>4.78711364e-08</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://81405356374781</uri>
@@ -5305,17 +5305,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6.94399214</X>
-							<Y>3.61311173</Y>
-							<Z>-1.71661213e-07</Z>
+							<X>6.89154863</X>
+							<Y>3.67420864</Y>
+							<Z>-1.61739422e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -5342,9 +5342,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>0.00679231854</X>
-							<Y>-0.170522392</Y>
-							<Z>0.0376855284</Z>
+							<X>0.00641496805</X>
+							<Y>-0.161048949</Y>
+							<Z>0.0355918892</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -5377,9 +5377,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.632234871</X>
-							<Y>0.847358048</Y>
-							<Z>0.72000587</Z>
+							<X>0.597110689</X>
+							<Y>0.800282657</Y>
+							<Z>0.68000561</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5394,9 +5394,9 @@ end
 					<Item class="Attachment" referent="RBXEC90104179BB4453AAF8B4BE5DEEAEB1">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.162639812</X>
-								<Y>0.406367153</Y>
-								<Z>5.06870812e-08</Z>
+								<X>-0.153604284</X>
+								<Y>0.383791208</Y>
+								<Z>4.78711364e-08</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -5539,9 +5539,9 @@ end
 					<Item class="Attachment" referent="RBX36B62067DFC64061A3CA3911E2270697">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.0633091331</X>
-								<Y>-0.317609727</Y>
-								<Z>1.14670819e-07</Z>
+								<X>-0.0597919598</X>
+								<Y>-0.299964756</Y>
+								<Z>1.0830022e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -5585,9 +5585,9 @@ end
 					<Item class="Attachment" referent="RBX9F50B950D5114FE3A67815038774DBE5">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.0366398618</X>
-								<Y>0.439371943</Y>
-								<Z>-7.68986013e-08</Z>
+								<X>-0.0346043184</X>
+								<Y>0.414962411</Y>
+								<Z>-7.26264631e-08</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -5666,7 +5666,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -5700,8 +5700,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX76908D62C09F4ADBBEDF75037C4DC5A5">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">13.6252871</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">11.4782314</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-85</float>
@@ -5753,9 +5753,9 @@ end
 							<Z>1.00000823</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>-0.0613304973</X>
-							<Y>0.334328264</Y>
-							<Z>1.14670819e-07</Z>
+							<X>-0.0579232499</X>
+							<Y>0.315754473</Y>
+							<Z>1.0830022e-07</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://127514551073396</uri>
@@ -5797,17 +5797,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6.94201374</X>
-							<Y>2.96117377</Y>
-							<Z>-1.71661227e-07</Z>
+							<X>6.88967991</X>
+							<Y>3.05848932</Y>
+							<Z>-1.6179753e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -5834,9 +5834,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>0.00961893797</X>
-							<Y>0.450370938</Y>
-							<Z>0.0376855284</Z>
+							<X>0.00908455253</X>
+							<Y>0.425350368</Y>
+							<Z>0.0355918892</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -5869,9 +5869,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.637910426</X>
-							<Y>0.788978875</Y>
-							<Z>0.72000587</Z>
+							<X>0.602470994</X>
+							<Y>0.745146751</Y>
+							<Z>0.68000561</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5886,9 +5886,9 @@ end
 					<Item class="Attachment" referent="RBX973D976A756F48EF94DDCEADCC96420B">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.0613304973</X>
-								<Y>0.334328264</Y>
-								<Z>1.14670819e-07</Z>
+								<X>-0.0579232499</X>
+								<Y>0.315754473</Y>
+								<Z>1.0830022e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -5932,9 +5932,9 @@ end
 					<Item class="Attachment" referent="RBX8B87F9EF957D4F37A0F56ACECC2C0AB8">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.0613304228</X>
-								<Y>-0.383509904</Y>
-								<Z>1.39403099e-07</Z>
+								<X>-0.0579231828</X>
+								<Y>-0.362203807</Y>
+								<Z>1.31658481e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -6050,7 +6050,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -6084,8 +6084,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX7A0C0CB7FB6F4030B27E96774B2E8A78">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">15.0595751</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">12.6865063</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">5</float>
@@ -6137,9 +6137,9 @@ end
 							<Z>0.980845273</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>-0.0582958609</X>
-							<Y>0.277006269</Y>
-							<Z>0.0193983689</Z>
+							<X>-0.0550572053</X>
+							<Y>0.261617064</Y>
+							<Z>0.0183206834</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://97539682678606</uri>
@@ -6181,17 +6181,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6.93897915</X>
-							<Y>2.30065775</Y>
-							<Z>-0.0193984006</Z>
+							<X>6.88681412</X>
+							<Y>2.43466854</Y>
+							<Z>-0.0183207132</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -6219,8 +6219,8 @@ end
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
 							<X>0</X>
-							<Y>4.02331324e-08</Y>
-							<Z>2.17929479e-08</Z>
+							<Y>3.79979639e-08</Y>
+							<Z>2.05822293e-08</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -6253,9 +6253,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.635201693</X>
-							<Y>0.659412026</Y>
-							<Z>0.706208587</Z>
+							<X>0.599912763</X>
+							<Y>0.622778058</Y>
+							<Z>0.666974843</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -6270,9 +6270,9 @@ end
 					<Item class="Bone" referent="RBXF5AD65ABA1C443EFA559E299A2CEB26A">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.237822399</X>
-								<Y>0.190201029</Y>
-								<Z>0.28021735</Z>
+								<X>0.22461006</X>
+								<Y>0.179634318</Y>
+								<Z>0.264649719</Z>
 								<R00>-0.704113901</R00>
 								<R01>-0.710009098</R01>
 								<R02>0.0105240438</R02>
@@ -6297,9 +6297,9 @@ end
 						<Item class="Bone" referent="RBXB0EB18CFB962407EB344CC1ACEF75CFD">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-0.0367299914</X>
-									<Y>0.183404267</Y>
-									<Z>-0.000725194695</Z>
+									<X>-0.0346894376</X>
+									<Y>0.173215151</Y>
+									<Z>-0.000684906146</Z>
 									<R00>0.966028869</R00>
 									<R01>0.254642755</R01>
 									<R02>-0.0441062003</R02>
@@ -6324,9 +6324,9 @@ end
 							<Item class="Bone" referent="RBXB66CB532F0DD4FA1AFDED383783F9CDD">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>-0.018749116</X>
-										<Y>0.0974824429</Y>
-										<Z>0.000635681965</Z>
+										<X>-0.0177075006</X>
+										<Y>0.0920667574</Y>
+										<Z>0.000600366329</Z>
 										<R00>0.996453702</R00>
 										<R01>0.0772118419</R01>
 										<R02>0.0334433503</R02>
@@ -6408,9 +6408,9 @@ end
 					<Item class="Bone" referent="RBX01B9F72D09874813B161AF7FDE4C8CFD">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.215162441</X>
-								<Y>0.214467898</Y>
-								<Z>-0.216178671</Z>
+								<X>-0.203208983</X>
+								<Y>0.202553019</Y>
+								<Z>-0.204168752</Z>
 								<R00>-0.999437451</R00>
 								<R01>-0.0058759409</R01>
 								<R02>0.0330209099</R02>
@@ -6435,9 +6435,9 @@ end
 						<Item class="Bone" referent="RBXB6E1805D2E664D6F931D957D9F71D0DD">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-7.54094144e-05</X>
-									<Y>0.124180868</Y>
-									<Z>0.00497928122</Z>
+									<X>-7.12200053e-05</X>
+									<Y>0.117281936</Y>
+									<Z>0.00470265467</Z>
 									<R00>0.95742017</R00>
 									<R01>-0.286586046</R01>
 									<R02>-0.0348601192</R02>
@@ -6462,9 +6462,9 @@ end
 							<Item class="Bone" referent="RBX79CC9F03514245489FE767E536A3E488">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>0.00775499688</X>
-										<Y>0.083346568</Y>
-										<Z>0.00365739735</Z>
+										<X>0.00732416427</X>
+										<Y>0.0787162036</Y>
+										<Z>0.00345420861</Z>
 										<R00>0.993887663</R00>
 										<R01>-0.110370725</R01>
 										<R02>0.00236081053</R02>
@@ -6546,9 +6546,9 @@ end
 					<Item class="Bone" referent="RBX1042ED37245C4E6E8CC030518FF09960">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.236998379</X>
-								<Y>0.189009264</Y>
-								<Z>-0.0385871492</Z>
+								<X>0.223831803</X>
+								<Y>0.178508759</Y>
+								<Z>-0.0364434198</Z>
 								<R00>-0.860431731</R00>
 								<R01>-0.50956589</R01>
 								<R02>-8.17873399e-07</R02>
@@ -6573,9 +6573,9 @@ end
 						<Item class="Bone" referent="RBX39495C15D0324C25AB60EF9BF1D9EEDD">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-0.0413414575</X>
-									<Y>0.258389413</Y>
-									<Z>-2.89942399e-08</Z>
+									<X>-0.0390447117</X>
+									<Y>0.244034469</Y>
+									<Z>-2.73834502e-08</Z>
 									<R00>0.887384593</R00>
 									<R01>0.460861653</R01>
 									<R02>-0.0124610169</R02>
@@ -6600,9 +6600,9 @@ end
 							<Item class="Bone" referent="RBX5BD605AB1FFE4D61AE32E58F43331363">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>-0.0278961938</X>
-										<Y>0.141772419</Y>
-										<Z>-1.7192122e-05</Z>
+										<X>-0.026346406</X>
+										<Y>0.133896187</Y>
+										<Z>-1.62370034e-05</Z>
 										<R00>0.999824166</R00>
 										<R01>0.0186896604</R01>
 										<R02>-0.00153032737</R02>
@@ -6684,9 +6684,9 @@ end
 					<Item class="Bone" referent="RBX995DF2FEB7A74AC9846A4639FEE89D02">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.237509683</X>
-								<Y>0.162877709</Y>
-								<Z>-0.204800889</Z>
+								<X>0.224314719</X>
+								<Y>0.153828964</Y>
+								<Z>-0.193423063</Z>
 								<R00>-0.79948163</R00>
 								<R01>-0.600690544</R01>
 								<R02>-7.18674016e-07</R02>
@@ -6711,9 +6711,9 @@ end
 						<Item class="Bone" referent="RBXE782E653EADD43B9B4CB585ECABCC82D">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-0.0375851691</X>
-									<Y>0.206548885</Y>
-									<Z>-8.04152211e-09</Z>
+									<X>-0.0354971066</X>
+									<Y>0.195073962</Y>
+									<Z>-7.59477192e-09</Z>
 									<R00>0.998146415</R00>
 									<R01>0.0608585477</R01>
 									<R02>-4.74404338e-09</R02>
@@ -6738,9 +6738,9 @@ end
 							<Item class="Bone" referent="RBX9C84EAB1730F41F1B7D2E01F253C5558">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>-0.0300995</X>
-										<Y>0.15731822</Y>
-										<Z>-4.42237322e-08</Z>
+										<X>-0.0284273084</X>
+										<Y>0.148578331</Y>
+										<Z>-4.17668637e-08</Z>
 										<R00>0.947162747</R00>
 										<R01>0.320753425</R01>
 										<R02>-3.77921623e-08</R02>
@@ -6822,9 +6822,9 @@ end
 					<Item class="Attachment" referent="RBX7F2CF591246840DA9287A0EBE07E4241">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.0582958609</X>
-								<Y>0.277006269</Y>
-								<Z>0.0193983689</Z>
+								<X>-0.0550572053</X>
+								<Y>0.261617064</Y>
+								<Z>0.0183206834</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -6868,9 +6868,9 @@ end
 					<Item class="Attachment" referent="RBX637EE413F78C4AC3906930AB6DEF2DC4">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.0582960807</X>
-								<Y>0.0806568787</Y>
-								<Z>-0.0519340783</Z>
+								<X>-0.0550574139</X>
+								<Y>0.076175943</Y>
+								<Z>-0.0490488559</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -6914,9 +6914,9 @@ end
 					<Item class="Bone" referent="RBX7370A770943C4F44A371E0209E42240D">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.23699829</X>
-								<Y>0.184737861</Y>
-								<Z>0.133087233</Z>
+								<X>0.223831728</X>
+								<Y>0.174474657</Y>
+								<Z>0.125693515</Z>
 								<R00>-0.833025396</R00>
 								<R01>-0.553234816</R01>
 								<R02>-7.65243215e-07</R02>
@@ -6941,9 +6941,9 @@ end
 						<Item class="Bone" referent="RBX04677787109F4D30AD812CBE08C7A47F">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-0.0379469655</X>
-									<Y>0.22181651</Y>
-									<Z>-1.27280071e-08</Z>
+									<X>-0.0358388051</X>
+									<Y>0.209493384</Y>
+									<Z>-1.20208963e-08</Z>
 									<R00>0.890675545</R00>
 									<R01>0.45446673</R01>
 									<R02>-0.0125339935</R02>
@@ -6968,9 +6968,9 @@ end
 							<Item class="Bone" referent="RBX168A1805D3954D5AB8ACF5DB849EBEB5">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>-0.0239968318</X>
-										<Y>0.125871271</Y>
-										<Z>2.5960011e-05</Z>
+										<X>-0.0226636752</X>
+										<Y>0.118878424</Y>
+										<Z>2.45177889e-05</Z>
 										<R00>0.997843325</R00>
 										<R01>0.0656225011</R01>
 										<R02>-0.00159467466</R02>
@@ -7393,7 +7393,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -7427,8 +7427,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBXE7A33F9DA8A04983AD3A9F3569D3E803">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">6.08614635</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">5.12709904</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-10</float>
@@ -7480,9 +7480,9 @@ end
 							<Z>0.980845273</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>0.0582958609</X>
-							<Y>0.277006269</Y>
-							<Z>0.0193983689</Z>
+							<X>0.0550572053</X>
+							<Y>0.261617064</Y>
+							<Z>0.0183206834</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://115088490910441</uri>
@@ -7524,17 +7524,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>5.06102085</X>
-							<Y>2.30065727</Y>
-							<Z>-0.0193984024</Z>
+							<X>5.11318731</X>
+							<Y>2.43466854</Y>
+							<Z>-0.0183207151</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -7562,8 +7562,8 @@ end
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
 							<X>0</X>
-							<Y>4.02331324e-08</Y>
-							<Z>2.17929479e-08</Z>
+							<Y>3.79979639e-08</Y>
+							<Z>2.05822293e-08</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -7596,9 +7596,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.635201693</X>
-							<Y>0.659412026</Y>
-							<Z>0.706208587</Z>
+							<X>0.599912763</X>
+							<Y>0.622778058</Y>
+							<Z>0.666974843</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -7666,9 +7666,9 @@ end
 					<Item class="Bone" referent="RBX486F6597820244C791D77848ACBC0F68">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.23699829</X>
-								<Y>0.184737861</Y>
-								<Z>0.133087233</Z>
+								<X>-0.223831728</X>
+								<Y>0.174474657</Y>
+								<Z>0.125693515</Z>
 								<R00>-0.833025396</R00>
 								<R01>0.553234816</R01>
 								<R02>7.65243215e-07</R02>
@@ -7693,9 +7693,9 @@ end
 						<Item class="Bone" referent="RBX7A07F73CAD444C749B9B328FC68E401B">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>0.0379469655</X>
-									<Y>0.22181651</Y>
-									<Z>-1.27280071e-08</Z>
+									<X>0.0358388051</X>
+									<Y>0.209493384</Y>
+									<Z>-1.20208963e-08</Z>
 									<R00>0.890675545</R00>
 									<R01>-0.45446673</R01>
 									<R02>0.0125339935</R02>
@@ -7720,9 +7720,9 @@ end
 							<Item class="Bone" referent="RBX8670DB429171444A88036569DD66558F">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>0.0239968318</X>
-										<Y>0.125871271</Y>
-										<Z>2.5960011e-05</Z>
+										<X>0.0226636752</X>
+										<Y>0.118878424</Y>
+										<Z>2.45177889e-05</Z>
 										<R00>0.997843325</R00>
 										<R01>-0.0656225011</R01>
 										<R02>0.00159467466</R02>
@@ -7818,9 +7818,9 @@ end
 					<Item class="Bone" referent="RBX41577D1BE68F46C29F21E15B80A997FC">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.215162441</X>
-								<Y>0.214467898</Y>
-								<Z>-0.216178671</Z>
+								<X>0.203208983</X>
+								<Y>0.202553019</Y>
+								<Z>-0.204168752</Z>
 								<R00>-0.999437451</R00>
 								<R01>0.0058759409</R01>
 								<R02>-0.0330209099</R02>
@@ -7845,9 +7845,9 @@ end
 						<Item class="Bone" referent="RBX0B7C8450AFC747CAB75D0B728E1E1883">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>7.54094144e-05</X>
-									<Y>0.124180868</Y>
-									<Z>0.00497928122</Z>
+									<X>7.12200053e-05</X>
+									<Y>0.117281936</Y>
+									<Z>0.00470265467</Z>
 									<R00>0.95742017</R00>
 									<R01>0.286586046</R01>
 									<R02>0.0348601192</R02>
@@ -7872,9 +7872,9 @@ end
 							<Item class="Bone" referent="RBX74E49E3CE9954640878E0B522140D958">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>-0.00775499688</X>
-										<Y>0.083346568</Y>
-										<Z>0.00365739735</Z>
+										<X>-0.00732416427</X>
+										<Y>0.0787162036</Y>
+										<Z>0.00345420861</Z>
 										<R00>0.993887663</R00>
 										<R01>0.110370725</R01>
 										<R02>-0.00236081053</R02>
@@ -7956,9 +7956,9 @@ end
 					<Item class="Bone" referent="RBX9CE728B99A3547B68676E172543ABBF7">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.237509683</X>
-								<Y>0.162877709</Y>
-								<Z>-0.204800889</Z>
+								<X>-0.224314719</X>
+								<Y>0.153828964</Y>
+								<Z>-0.193423063</Z>
 								<R00>-0.79948163</R00>
 								<R01>0.600690544</R01>
 								<R02>7.18674016e-07</R02>
@@ -7983,9 +7983,9 @@ end
 						<Item class="Bone" referent="RBX8D254952F22D41138AB8699044C0D669">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>0.0375851691</X>
-									<Y>0.206548885</Y>
-									<Z>-8.04152211e-09</Z>
+									<X>0.0354971066</X>
+									<Y>0.195073962</Y>
+									<Z>-7.59477192e-09</Z>
 									<R00>0.998146415</R00>
 									<R01>-0.0608585477</R01>
 									<R02>4.74404338e-09</R02>
@@ -8010,9 +8010,9 @@ end
 							<Item class="Bone" referent="RBXA7D40D8234C54131B5934B71B848E0C8">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>0.0300995</X>
-										<Y>0.15731822</Y>
-										<Z>-4.42237322e-08</Z>
+										<X>0.0284273084</X>
+										<Y>0.148578331</Y>
+										<Z>-4.17668637e-08</Z>
 										<R00>0.947162747</R00>
 										<R01>-0.320753425</R01>
 										<R02>3.77921623e-08</R02>
@@ -8094,9 +8094,9 @@ end
 					<Item class="Bone" referent="RBX505B02668E8949C3BAF0AB93F6905706">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.236998379</X>
-								<Y>0.189009264</Y>
-								<Z>-0.0385871492</Z>
+								<X>-0.223831803</X>
+								<Y>0.178508759</Y>
+								<Z>-0.0364434198</Z>
 								<R00>-0.860431731</R00>
 								<R01>0.50956589</R01>
 								<R02>8.17873399e-07</R02>
@@ -8121,9 +8121,9 @@ end
 						<Item class="Bone" referent="RBX63F43687DF0F4FC18F145034A9F6CA1D">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>0.0413414575</X>
-									<Y>0.258389413</Y>
-									<Z>-2.89942399e-08</Z>
+									<X>0.0390447117</X>
+									<Y>0.244034469</Y>
+									<Z>-2.73834502e-08</Z>
 									<R00>0.887384593</R00>
 									<R01>-0.460861653</R01>
 									<R02>0.0124610169</R02>
@@ -8148,9 +8148,9 @@ end
 							<Item class="Bone" referent="RBXA4EC74191EE24036A002576F7DF6C6F6">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>0.0278961938</X>
-										<Y>0.141772419</Y>
-										<Z>-1.7192122e-05</Z>
+										<X>0.026346406</X>
+										<Y>0.133896187</Y>
+										<Z>-1.62370034e-05</Z>
 										<R00>0.999824166</R00>
 										<R01>-0.0186896604</R01>
 										<R02>0.00153032737</R02>
@@ -8232,9 +8232,9 @@ end
 					<Item class="Attachment" referent="RBXA603C90B96F74FEF9A8AC364514C5526">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.057994023</X>
-								<Y>0.0805541351</Y>
-								<Z>-0.0519340783</Z>
+								<X>0.0547721386</X>
+								<Y>0.0760789141</Y>
+								<Z>-0.0490488559</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -8278,9 +8278,9 @@ end
 					<Item class="Attachment" referent="RBX73472B28D54D4B8D834978874A1CB18E">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.0582958609</X>
-								<Y>0.277006269</Y>
-								<Z>0.0193983689</Z>
+								<X>0.0550572053</X>
+								<Y>0.261617064</Y>
+								<Z>0.0183206834</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -8324,9 +8324,9 @@ end
 					<Item class="Bone" referent="RBX86CDB1B66C05470FB2CAA1B2E6952631">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>-0.237822399</X>
-								<Y>0.190201029</Y>
-								<Z>0.28021735</Z>
+								<X>-0.22461006</X>
+								<Y>0.179634318</Y>
+								<Z>0.264649719</Z>
 								<R00>-0.704113901</R00>
 								<R01>0.710009098</R01>
 								<R02>-0.0105240438</R02>
@@ -8351,9 +8351,9 @@ end
 						<Item class="Bone" referent="RBX6AC47B7F687D42BB9A98D6EA746DBB0C">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>0.0367299914</X>
-									<Y>0.183404267</Y>
-									<Z>-0.000725194695</Z>
+									<X>0.0346894376</X>
+									<Y>0.173215151</Y>
+									<Z>-0.000684906146</Z>
 									<R00>0.966028869</R00>
 									<R01>-0.254642755</R01>
 									<R02>0.0441062003</R02>
@@ -8378,9 +8378,9 @@ end
 							<Item class="Bone" referent="RBX55360A9112E44C8F819430E110E9CC7F">
 								<Properties>
 									<CoordinateFrame name="CFrame">
-										<X>0.018749116</X>
-										<Y>0.0974824429</Y>
-										<Z>0.000635681965</Z>
+										<X>0.0177075006</X>
+										<Y>0.0920667574</Y>
+										<Z>0.000600366329</Z>
 										<R00>0.996453702</R00>
 										<R01>-0.0772118419</R01>
 										<R02>-0.0334433503</R02>
@@ -8736,7 +8736,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -8770,8 +8770,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX122C393FDA9A463098B4B8EE700F4616">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">6.08614635</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">5.12709904</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-10</float>
@@ -8823,9 +8823,9 @@ end
 							<Z>1.00001001</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>0.162575901</X>
-							<Y>0.406228483</Y>
-							<Z>-5.93043069e-07</Z>
+							<X>0.153543919</X>
+							<Y>0.383660257</Y>
+							<Z>-5.60096282e-07</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://112101017603259</uri>
@@ -8867,17 +8867,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>5.05607176</X>
-							<Y>3.61325026</Y>
-							<Z>4.72068791e-07</Z>
+							<X>5.10851288</X>
+							<Y>3.67433977</Y>
+							<Z>4.45563046e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -8904,9 +8904,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>-0.00634632073</X>
-							<Y>-0.170656726</Y>
-							<Z>0.0380721688</Z>
+							<X>-0.00599374808</X>
+							<Y>-0.161175802</Y>
+							<Z>0.0359570496</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -8939,9 +8939,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.632145107</X>
-							<Y>0.847080708</Y>
-							<Z>0.720007181</Z>
+							<X>0.597025931</X>
+							<Y>0.800020695</Y>
+							<Z>0.680006802</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -8956,9 +8956,9 @@ end
 					<Item class="Attachment" referent="RBXA9E6B3BD817C40DDBA745F0CBF1004FF">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.162575901</X>
-								<Y>0.406228483</Y>
-								<Z>-5.93043069e-07</Z>
+								<X>0.153543919</X>
+								<Y>0.383660257</Y>
+								<Z>-5.60096282e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -9048,9 +9048,9 @@ end
 					<Item class="Attachment" referent="RBXA406CB93E5264330B11066FF971160FD">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.063245222</X>
-								<Y>-0.317748517</Y>
-								<Z>-5.29059321e-07</Z>
+								<X>0.0597315989</X>
+								<Y>-0.300095856</Y>
+								<Z>-4.99667181e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -9161,9 +9161,9 @@ end
 					<Item class="Attachment" referent="RBX5477D1245FA7434E883F1AB519A468E7">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.0365757272</X>
-								<Y>0.439573824</Y>
-								<Z>-7.20671039e-07</Z>
+								<X>0.0345437452</X>
+								<Y>0.415153056</Y>
+								<Z>-6.80633775e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -9228,7 +9228,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -9262,8 +9262,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX82B82EFA8B8246719DA86EF770B882FA">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">13.6206598</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">11.4743328</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-85</float>
@@ -9315,9 +9315,9 @@ end
 							<Z>1.00001001</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>0.0605738461</X>
-							<Y>0.334194243</Y>
-							<Z>-5.29059321e-07</Z>
+							<X>0.0572086349</X>
+							<Y>0.315627933</Y>
+							<Z>-4.99667181e-07</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://87080959475102</uri>
@@ -9359,17 +9359,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>5.058743</X>
-							<Y>2.96130753</Y>
-							<Z>4.72068791e-07</Z>
+							<X>5.11103582</X>
+							<Y>3.05861592</Y>
+							<Z>4.45506572e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -9396,9 +9396,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>-0.0101625677</X>
-							<Y>0.450241178</Y>
-							<Z>0.0380721688</Z>
+							<X>-0.00959798135</X>
+							<Y>0.425227791</Y>
+							<Z>0.0359570496</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -9431,9 +9431,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.638828635</X>
-							<Y>0.789265752</Y>
-							<Z>0.720007181</Z>
+							<X>0.603338182</X>
+							<Y>0.745417655</Y>
+							<Z>0.680006802</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -9515,9 +9515,9 @@ end
 					<Item class="Attachment" referent="RBX7512B6E2811740D6BB8480967F71A363">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.0605737716</X>
-								<Y>-0.383643895</Y>
-								<Z>-5.0432709e-07</Z>
+								<X>0.0572085679</X>
+								<Y>-0.362330377</Y>
+								<Z>-4.76308941e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -9561,9 +9561,9 @@ end
 					<Item class="Attachment" referent="RBXE1319A15A3844B5D9AFD4FAEEBA95541">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>0.0605738461</X>
-								<Y>0.334194243</Y>
-								<Z>-5.29059321e-07</Z>
+								<X>0.0572086349</X>
+								<Y>0.315627933</Y>
+								<Z>-4.99667181e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -9612,7 +9612,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -9646,8 +9646,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBXE8C3FFBF15B34CECBC84BABD9F6A21F5">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">15.079545</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">12.7033291</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">5</float>
@@ -9699,9 +9699,9 @@ end
 							<Z>1.00000179</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>7.51018518e-08</X>
-							<Y>0.329463184</Y>
-							<Z>-8.58306777e-08</Z>
+							<X>7.09295307e-08</X>
+							<Y>0.3111597</Y>
+							<Z>-8.10623177e-08</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://81967138190114</uri>
@@ -9743,17 +9743,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>5.68499994</X>
-							<Y>1.86148036</Y>
-							<Z>8.58307203e-08</Z>
+							<X>5.70250034</X>
+							<Y>1.9109844</Y>
+							<Z>8.08397544e-08</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -9780,9 +9780,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>1.07288358e-07</X>
-							<Y>-0.0649293885</Y>
-							<Z>-4.55896689e-08</Z>
+							<X>1.01327899e-07</X>
+							<Y>-0.0613222085</Y>
+							<Z>-4.30569109e-08</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -9815,9 +9815,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.630001128</X>
-							<Y>1.01330554</Y>
-							<Z>0.72000128</Z>
+							<X>0.595001101</X>
+							<Y>1.29196465</Y>
+							<Z>0.680001259</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -9832,9 +9832,9 @@ end
 					<Item class="Attachment" referent="RBX6FA622AEFB2D41C5822390CA82F778AC">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>7.51018518e-08</X>
-								<Y>0.329463184</Y>
-								<Z>-8.58306777e-08</Z>
+								<X>7.09295307e-08</X>
+								<Y>0.420065582</Y>
+								<Z>-8.10623177e-08</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -9878,9 +9878,9 @@ end
 					<Item class="Attachment" referent="RBXDE330C069B1A42D486080F9A2BD09C7D">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.31428237e-07</X>
-								<Y>-0.447217494</Y>
-								<Z>-2.98359936e-07</Z>
+								<X>1.24126672e-07</X>
+								<Y>-0.570202351</Y>
+								<Z>-2.81784395e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -10024,7 +10024,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.07228112</Y>
+								<Y>1.4475795</Y>
 								<Z>1.00000179</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -10046,7 +10046,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -10080,8 +10080,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX1684F901CC1845DF8F27342AD43DFD3A">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">7.3098321</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">6.15795755</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-5</float>
@@ -10115,9 +10115,9 @@ end
 							<Z>1.00000203</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>1.31428237e-07</X>
-							<Y>0.460834086</Y>
-							<Z>-3.84190628e-07</Z>
+							<X>1.24126672e-07</X>
+							<Y>0.435232192</Y>
+							<Z>-3.62846748e-07</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://73134182137114</uri>
@@ -10159,17 +10159,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>5.68499994</X>
-							<Y>0.953428745</Y>
-							<Z>1.71661398e-07</Z>
+							<X>5.70250034</X>
+							<Y>0.753218532</Y>
+							<Z>1.61794162e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -10196,9 +10196,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>1.07288358e-07</X>
-							<Y>0.799881697</Y>
-							<Z>-1.5287803e-07</Z>
+							<X>1.01327899e-07</X>
+							<Y>0.755443871</Y>
+							<Z>-1.44384828e-07</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -10231,9 +10231,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.630001128</X>
-							<Y>1.02267921</Y>
-							<Z>0.720001459</Z>
+							<X>0.595001101</X>
+							<Y>1.3039161</Y>
+							<Z>0.680001438</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -10315,9 +10315,9 @@ end
 					<Item class="Attachment" referent="RBX9E3586FE1F8D47ADBB17D6146759F853">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>1.31428237e-07</X>
-								<Y>0.460834086</Y>
-								<Z>-3.84190628e-07</Z>
+								<X>1.24126672e-07</X>
+								<Y>0.587563574</Y>
+								<Z>-3.62846748e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -10362,8 +10362,8 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>-0.414401889</Y>
-								<Z>-1.56070018e-06</Z>
+								<Y>-0.528362453</Y>
+								<Z>-1.47399476e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -10408,7 +10408,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.08220029</Y>
+								<Y>1.4609704</Y>
 								<Z>1.00000203</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -10430,7 +10430,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -10464,8 +10464,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX24941267BAC946C8A76CB4D8FC3EC0E0">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">22.6666832</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">19.0948963</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-120</float>
@@ -10500,8 +10500,8 @@ end
 						</Vector3>
 						<Vector3 name="JointOffset">
 							<X>0</X>
-							<Y>0.11158099</Y>
-							<Z>-1.17446211e-06</Z>
+							<Y>0.105382055</Y>
+							<Z>-1.10921428e-06</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://73004162902132</uri>
@@ -10543,17 +10543,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>5.68499994</X>
-							<Y>0.427445889</Y>
-							<Z>-2.14576673e-07</Z>
+							<X>5.70250034</X>
+							<Y>0.119474053</Y>
+							<Z>-2.03045403e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -10580,9 +10580,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>1.07288358e-07</X>
-							<Y>0.0145223374</Y>
-							<Z>-3.18823169e-07</Z>
+							<X>1.01327899e-07</X>
+							<Y>0.0137155419</Y>
+							<Z>-3.01110759e-07</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -10615,9 +10615,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.630001128</X>
-							<Y>0.253003359</Y>
-							<Z>0.720002115</Z>
+							<X>0.595001101</X>
+							<Y>0.23894763</Y>
+							<Z>0.680002034</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -10700,8 +10700,8 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>0.145770773</Y>
-								<Z>-2.74658191e-06</Z>
+								<Y>0.137672409</Y>
+								<Z>-2.59399417e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -10746,8 +10746,8 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>0.11158099</Y>
-								<Z>-1.17446211e-06</Z>
+								<Y>0.105382055</Y>
+								<Z>-1.10921428e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -10814,7 +10814,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -10848,8 +10848,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX7A584B9991814F00A9A4C54FA125A3AB">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">8.15201283</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">6.86742878</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-10</float>
@@ -10883,9 +10883,9 @@ end
 							<Z>1.00000095</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>7.51018518e-08</X>
-							<Y>0.329463243</Y>
-							<Z>-3.65765227e-05</Z>
+							<X>7.09295307e-08</X>
+							<Y>0.31115976</Y>
+							<Z>-3.45444969e-05</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://75894120921435</uri>
@@ -10927,17 +10927,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6.31500006</X>
-							<Y>1.86148024</Y>
-							<Z>2.28095068e-05</Z>
+							<X>6.29750061</X>
+							<Y>1.91098428</Y>
+							<Z>2.15423133e-05</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -10964,9 +10964,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>1.07288358e-07</X>
-							<Y>-0.0649292544</Y>
-							<Z>1.44651603e-05</Z>
+							<X>1.01327899e-07</X>
+							<Y>-0.0613220818</Y>
+							<Z>1.36615417e-05</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -10999,9 +10999,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.630001128</X>
-							<Y>1.01330578</Y>
-							<Z>0.720000684</Z>
+							<X>0.595001101</X>
+							<Y>1.29196501</Y>
+							<Z>0.680000663</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -11016,9 +11016,9 @@ end
 					<Item class="Attachment" referent="RBX0100628987BB4D5FA7E728076DAAE602">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>7.51018518e-08</X>
-								<Y>0.329463243</Y>
-								<Z>-3.65765227e-05</Z>
+								<X>7.09295307e-08</X>
+								<Y>0.420065671</Y>
+								<Z>-3.45444969e-05</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -11062,9 +11062,9 @@ end
 					<Item class="Attachment" referent="RBXF536288526224E1C87A4DB4886742F1F">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>7.51018518e-08</X>
-								<Y>-0.44707036</Y>
-								<Z>-4.13212774e-06</Z>
+								<X>7.09295307e-08</X>
+								<Y>-0.570014775</Y>
+								<Z>-3.90256537e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -11196,7 +11196,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -11230,8 +11230,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX5B5DA0B3055543FFA8CC7981661DC60D">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">7.30985212</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">6.15797472</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-5</float>
@@ -11257,7 +11257,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.07228136</Y>
+								<Y>1.44757986</Y>
 								<Z>1.00000095</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -11283,9 +11283,9 @@ end
 							<Z>0.999970376</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>7.51018518e-08</X>
-							<Y>0.460981339</Y>
-							<Z>6.89711578e-06</Z>
+							<X>7.09295307e-08</X>
+							<Y>0.43537128</Y>
+							<Z>6.51394339e-06</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://71350342896997</uri>
@@ -11327,17 +11327,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6.31500006</X>
-							<Y>0.953428507</Y>
-							<Z>1.17802629e-05</Z>
+							<X>6.29750061</X>
+							<Y>0.753218174</Y>
+							<Z>1.11256968e-05</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -11364,9 +11364,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>1.07288358e-07</X>
-							<Y>0.799881935</Y>
-							<Z>2.8251714e-05</Z>
+							<X>1.01327899e-07</X>
+							<Y>0.755444109</Y>
+							<Z>2.66821771e-05</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -11399,9 +11399,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.630001128</X>
-							<Y>1.02267957</Y>
-							<Z>0.719978631</Z>
+							<X>0.595001101</X>
+							<Y>1.30391657</Y>
+							<Z>0.679979861</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -11469,9 +11469,9 @@ end
 					<Item class="Attachment" referent="RBXBF09BFE16B2841A389B2B74FC8F7C432">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>7.51018518e-08</X>
-								<Y>0.460981339</Y>
-								<Z>6.89711578e-06</Z>
+								<X>7.09295307e-08</X>
+								<Y>0.587751269</Y>
+								<Z>6.51394339e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -11515,9 +11515,9 @@ end
 					<Item class="Attachment" referent="RBX90F8289F407D4AE9A717D197E746ABDB">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>7.51018518e-08</X>
-								<Y>-0.414402008</Y>
-								<Z>4.33384557e-05</Z>
+								<X>7.09295307e-08</X>
+								<Y>-0.528362572</Y>
+								<Z>4.0930765e-05</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -11580,7 +11580,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -11614,8 +11614,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBXA4C6BF8717374488BFE3A6F3421D935D">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">22.6667252</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">19.0949306</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-120</float>
@@ -11641,7 +11641,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.08220077</Y>
+								<Y>1.46097112</Y>
 								<Z>0.999970376</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -11667,9 +11667,9 @@ end
 							<Z>1.00000238</Z>
 						</Vector3>
 						<Vector3 name="JointOffset">
-							<X>7.51018518e-08</X>
-							<Y>0.111580767</Y>
-							<Z>5.48612297e-05</Z>
+							<X>7.09295307e-08</X>
+							<Y>0.105381839</Y>
+							<Z>5.18133857e-05</Z>
 						</Vector3>
 						<Content name="MeshContent">
 							<uri>rbxassetid://102808230602680</uri>
@@ -11711,17 +11711,17 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>6.31500006</X>
-							<Y>0.42744571</Y>
-							<Z>2.57488864e-07</Z>
+							<X>6.29750061</X>
+							<Y>0.119473755</Y>
+							<Z>2.43016984e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -11748,9 +11748,9 @@ end
 						<token name="Material">256</token>
 						<string name="MaterialVariantSerialized"></string>
 						<CoordinateFrame name="PivotOffset">
-							<X>1.07288358e-07</X>
-							<Y>0.0145223374</Y>
-							<Z>-5.06013151e-08</Z>
+							<X>1.01327899e-07</X>
+							<Y>0.0137155419</Y>
+							<Z>-4.7790131e-08</Z>
 							<R00>1</R00>
 							<R01>1.22464685e-16</R01>
 							<R02>-1.22464646e-16</R02>
@@ -11783,9 +11783,9 @@ end
 							<Z>0</Z>
 						</Vector3>
 						<Vector3 name="size">
-							<X>0.630001128</X>
-							<Y>0.25300324</Y>
-							<Z>0.720001698</Z>
+							<X>0.595001101</X>
+							<Y>0.238947526</Y>
+							<Z>0.680001676</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -11801,8 +11801,8 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>0.145918116</Y>
-								<Z>0.000109863278</Z>
+								<Y>0.137811571</Y>
+								<Z>0.000103759769</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -11846,9 +11846,9 @@ end
 					<Item class="Attachment" referent="RBX03A7EB3517D1415B8A05FC8C945A87A4">
 						<Properties>
 							<CoordinateFrame name="CFrame">
-								<X>7.51018518e-08</X>
-								<Y>0.111580767</Y>
-								<Z>5.48612297e-05</Z>
+								<X>7.09295307e-08</X>
+								<Y>0.105381839</Y>
+								<Z>5.18133857e-05</Z>
 								<R00>1</R00>
 								<R01>0</R01>
 								<R02>0</R02>
@@ -11964,7 +11964,7 @@ end
 							<float name="LinearDamping">1</float>
 							<float name="LinearStrength">1</float>
 							<float name="MaxForce">0</float>
-							<float name="MaxTorque">2186.99976</float>
+							<float name="MaxTorque">1842.375</float>
 							<CoordinateFrame name="Transform">
 								<X>0</X>
 								<Y>0</Y>
@@ -11998,8 +11998,8 @@ end
 					<Item class="BallSocketConstraint" referent="RBX70B63AC6FD7643948ACCE9BB13F6AEA4">
 						<Properties>
 							<bool name="LimitsEnabled">true</bool>
-							<float name="MaxFrictionTorqueXml">8.15200615</float>
-							<float name="Radius">0.135000005</float>
+							<float name="MaxFrictionTorqueXml">6.86742306</float>
+							<float name="Radius">0.127500013</float>
 							<float name="Restitution">0</float>
 							<bool name="TwistLimitsEnabled">true</bool>
 							<float name="TwistLowerAngle">-10</float>
@@ -12044,9 +12044,9 @@ end
 					<Properties>
 						<token name="AccessoryType">1</token>
 						<CoordinateFrame name="AttachmentPoint">
-							<X>0.242295653</X>
-							<Y>-0.0589875691</Y>
-							<Z>-0.00439321669</Z>
+							<X>0.228834793</X>
+							<Y>-0.0557104833</Y>
+							<Z>-0.00414914964</Z>
 							<R00>1</R00>
 							<R01>7.87137555e-09</R01>
 							<R02>3.02998127e-15</R02>
@@ -12122,17 +12122,17 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>5.76981926</X>
-								<Y>5.28781176</Y>
-								<Z>0.00417340733</Z>
+								<X>5.78260756</X>
+								<Y>5.25586987</Y>
+								<Z>0.00394155178</Z>
 								<R00>1</R00>
-								<R01>-7.87136045e-09</R01>
-								<R02>5.38134363e-14</R02>
-								<R10>7.87138887e-09</R10>
+								<R01>-7.77812659e-09</R01>
+								<R02>3.72946646e-10</R02>
+								<R10>7.96462274e-09</R10>
 								<R11>1</R11>
-								<R12>1.46252978e-14</R12>
-								<R20>5.9873398e-14</R20>
-								<R21>1.37964117e-14</R21>
+								<R12>9.32378341e-11</R12>
+								<R20>3.72952697e-10</R20>
+								<R21>9.32370015e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -12194,9 +12194,9 @@ end
 								<Z>0</Z>
 							</Vector3>
 							<Vector3 name="size">
-								<X>1.80946386</X>
-								<Y>0.948151946</Y>
-								<Z>1.25611448</Z>
+								<X>1.70893824</X>
+								<Y>0.895476878</Y>
+								<Z>1.18633044</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize">AQAAABIAAABSQlhSZWZpbmVtZW50U2NhbGURAACAPwAAgD8AAIA/</BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -12225,9 +12225,9 @@ end
 						<Item class="Attachment" referent="RBX247E724E701C41FF8B60B369D90598C9">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>0.230180874</X>
-									<Y>-0.192838162</Y>
-									<Z>-0.00417355588</Z>
+									<X>0.217393056</X>
+									<Y>-0.182124943</Y>
+									<Z>-0.00394169195</Z>
 									<R00>1</R00>
 									<R01>7.87137466e-09</R01>
 									<R02>3.02998127e-15</R02>
@@ -12388,17 +12388,17 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>6.00060034</X>
-								<Y>5.06482124</Y>
-								<Z>-0.044706434</Z>
+								<X>6.00056744</X>
+								<Y>5.04526806</Y>
+								<Z>-0.0422227457</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>9.324818e-11</R01>
+								<R02>3.72949671e-10</R02>
+								<R10>9.324818e-11</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>9.32374178e-11</R12>
+								<R20>3.72949671e-10</R20>
+								<R21>9.32374178e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -12460,9 +12460,9 @@ end
 								<Z>0</Z>
 							</Vector3>
 							<Vector3 name="size">
-								<X>1.32092118</X>
-								<Y>1.03894043</Y>
-								<Z>1.52404404</Z>
+								<X>1.24753678</X>
+								<Y>0.981221557</Y>
+								<Z>1.43937492</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize">AQAAABIAAABSQlhSZWZpbmVtZW50U2NhbGURAACAPwAAgD8AAIA/</BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -12491,9 +12491,9 @@ end
 						<Item class="Attachment" referent="RBX78924377149D4A03BE7676CB9640EDD2">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-0.000600128144</X>
-									<Y>0.0301521588</Y>
-									<Z>0.044706285</Z>
+									<X>-0.000566787727</X>
+									<Y>0.0284770411</Y>
+									<Z>0.0422226042</Z>
 									<R00>1</R00>
 									<R01>0</R01>
 									<R02>0</R02>
@@ -12577,8 +12577,8 @@ end
 						<token name="AccessoryType">7</token>
 						<CoordinateFrame name="AttachmentPoint">
 							<X>0</X>
-							<Y>-0.271120459</Y>
-							<Z>0.0352008827</Z>
+							<Y>-0.256058246</Y>
+							<Z>0.0332452767</Z>
 							<R00>-1</R00>
 							<R01>0</R01>
 							<R02>0</R02>
@@ -12654,17 +12654,17 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>6</X>
-								<Y>3.41587925</Y>
-								<Z>0.395291239</Z>
+								<X>6.00000048</X>
+								<Y>3.48793364</Y>
+								<Z>0.373330653</Z>
 								<R00>-1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>8.74227197e-08</R02>
-								<R10>-1.42124963e-14</R10>
+								<R01>9.324818e-11</R01>
+								<R02>8.70498269e-08</R02>
+								<R10>-9.32481869e-11</R10>
 								<R11>1</R11>
-								<R12>-1.42108539e-14</R12>
-								<R20>-8.74228334e-08</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>-9.32374108e-11</R12>
+								<R20>-8.77957262e-08</R20>
+								<R21>9.32374178e-11</R21>
 								<R22>-1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -12726,9 +12726,9 @@ end
 								<Z>0</Z>
 							</Vector3>
 							<Vector3 name="size">
-								<X>1.27556551</X>
-								<Y>2.25198603</Y>
-								<Z>2.02047467</Z>
+								<X>1.20470083</X>
+								<Y>2.12687588</Y>
+								<Z>1.90822625</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize">AQAAABIAAABSQlhSZWZpbmVtZW50U2NhbGURMzNzPwAAgD9mZqY/</BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -12757,9 +12757,9 @@ end
 						<Item class="Attachment" referent="RBX78C3137EE978430D8387FEE00C79559A">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-1.27897689e-14</X>
-									<Y>-0.279938519</Y>
-									<Z>0.0352913775</Z>
+									<X>-1.20792268e-14</X>
+									<Y>-0.264386386</Y>
+									<Z>0.0333307497</Z>
 									<R00>-1</R00>
 									<R01>0</R01>
 									<R02>-8.74227766e-08</R02>
@@ -12920,17 +12920,17 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>6.00276995</X>
-								<Y>2.43381119</Y>
-								<Z>0.164804384</Z>
+								<X>6.00261688</X>
+								<Y>2.5604248</Y>
+								<Z>0.155648604</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>9.324818e-11</R01>
+								<R02>3.72949671e-10</R02>
+								<R10>9.324818e-11</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>9.32374178e-11</R12>
+								<R20>3.72949671e-10</R20>
+								<R21>9.32374178e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -13155,9 +13155,9 @@ end
 						<Item class="Attachment" referent="RBX2F43DDD3E38948B6ACD674E9A07DE6BA">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-0.00276996545</X>
-									<Y>0.702129662</Y>
-									<Z>-0.524804413</Z>
+									<X>-0.00261607859</X>
+									<Y>0.663122475</Y>
+									<Z>-0.495648652</Z>
 									<R00>1</R00>
 									<R01>0</R01>
 									<R02>0</R02>
@@ -13300,17 +13300,17 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>6.00011635</X>
-								<Y>0.991291165</Y>
-								<Z>0.0603936017</Z>
+								<X>6.00011015</X>
+								<Y>1.19804478</Y>
+								<Z>0.057038404</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>9.324818e-11</R01>
+								<R02>3.72949671e-10</R02>
+								<R10>9.324818e-11</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>9.32374178e-11</R12>
+								<R20>3.72949671e-10</R20>
+								<R21>9.32374178e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -13337,9 +13337,9 @@ end
 							<token name="Material">256</token>
 							<string name="MaterialVariantSerialized"></string>
 							<CoordinateFrame name="PivotOffset">
-								<X>-0.000115925068</X>
-								<Y>1.20901299</Y>
-								<Z>-0.060393326</Z>
+								<X>-0.000109484798</X>
+								<Y>1.1418457</Y>
+								<Z>-0.057038147</Z>
 								<R00>1</R00>
 								<R01>-1.99520294e-23</R01>
 								<R02>-1.64822476e-30</R02>
@@ -13490,9 +13490,9 @@ end
 						<Item class="Attachment" referent="RBX796774EBF6FE4F4F9B3D86B145B6BB44">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-0.000116196294</X>
-									<Y>1.19965243</Y>
-									<Z>-0.0603936017</Z>
+									<X>-0.000109740948</X>
+									<Y>1.13300514</Y>
+									<Z>-0.057038404</Z>
 									<R00>1</R00>
 									<R01>0</R01>
 									<R02>0</R02>
@@ -13680,17 +13680,17 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>5.52457333</X>
-								<Y>-0.434211135</Y>
-								<Z>-0.0969574451</Z>
+								<X>5.55098629</X>
+								<Y>-0.694313169</Y>
+								<Z>-0.0915709138</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>9.324818e-11</R01>
+								<R02>3.72949671e-10</R02>
+								<R10>9.324818e-11</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>9.32374178e-11</R12>
+								<R20>3.72949671e-10</R20>
+								<R21>9.32374178e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -13717,9 +13717,9 @@ end
 							<token name="Material">256</token>
 							<string name="MaterialVariantSerialized"></string>
 							<CoordinateFrame name="PivotOffset">
-								<X>0.0181943886</X>
-								<Y>0.0170200113</Y>
-								<Z>-0.00973383058</Z>
+								<X>0.0171835907</X>
+								<Y>0.0160744544</Y>
+								<Z>-0.00919306185</Z>
 								<R00>0.999408841</R00>
 								<R01>0.0031219935</R01>
 								<R02>-0.0342395119</R02>
@@ -13915,9 +13915,9 @@ end
 						<Item class="Attachment" referent="RBXD210065E21A24856843DF06D22147CC7">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>0.160426512</X>
-									<Y>1.00742781</Y>
-									<Z>0.0969544798</Z>
+									<X>0.151513934</X>
+									<Y>0.951459646</Y>
+									<Z>0.0915681198</Z>
 									<R00>1</R00>
 									<R01>0</R01>
 									<R02>0</R02>
@@ -14060,17 +14060,17 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>6.47542715</X>
-								<Y>-0.434211791</Y>
-								<Z>-0.0969575495</Z>
+								<X>6.44901466</X>
+								<Y>-0.694313943</Y>
+								<Z>-0.091571033</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>9.324818e-11</R01>
+								<R02>3.72949671e-10</R02>
+								<R10>9.324818e-11</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>9.32374178e-11</R12>
+								<R20>3.72949671e-10</R20>
+								<R21>9.32374178e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -14097,9 +14097,9 @@ end
 							<token name="Material">256</token>
 							<string name="MaterialVariantSerialized"></string>
 							<CoordinateFrame name="PivotOffset">
-								<X>-0.0181943346</X>
-								<Y>0.0170202255</Y>
-								<Z>-0.00973378308</Z>
+								<X>-0.0171835404</X>
+								<Y>0.0160746574</Y>
+								<Z>-0.00919301808</Z>
 								<R00>0.999408841</R00>
 								<R01>0.0031219935</R01>
 								<R02>-0.0342395119</R02>
@@ -14295,9 +14295,9 @@ end
 						<Item class="Attachment" referent="RBX0F9352E953C64F34A833168C569A36BD">
 							<Properties>
 								<CoordinateFrame name="CFrame">
-									<X>-0.160426885</X>
-									<Y>1.00757563</Y>
-									<Z>0.0970676765</Z>
+									<X>-0.151514292</X>
+									<Y>0.9515993</Y>
+									<Z>0.0916750357</Z>
 									<R00>1</R00>
 									<R01>0</R01>
 									<R02>0</R02>
@@ -15009,7 +15009,7 @@ end
 					<token name="LevelOfDetail">0</token>
 					<CoordinateFrame name="ModelMeshCFrame">
 						<X>2.00000238</X>
-						<Y>1.13264561</Y>
+						<Y>0.771512508</Y>
 						<Z>5.87933664e-06</Z>
 						<R00>1.00019956</R00>
 						<R01>-3.29755858e-06</R01>
@@ -15036,16 +15036,16 @@ end
 					<OptionalCoordinateFrame name="WorldPivotData">
 						<CFrame>
 							<X>2</X>
-							<Y>3.13313246</Y>
+							<Y>2.77199936</Y>
 							<Z>0</Z>
 							<R00>1</R00>
-							<R01>0</R01>
-							<R02>0</R02>
-							<R10>0</R10>
+							<R01>1.42124946e-14</R01>
+							<R02>5.68434189e-14</R02>
+							<R10>1.42124946e-14</R10>
 							<R11>1</R11>
-							<R12>0</R12>
-							<R20>0</R20>
-							<R21>0</R21>
+							<R12>1.42108547e-14</R12>
+							<R20>5.68434189e-14</R20>
+							<R21>1.42108547e-14</R21>
 							<R22>1</R22>
 						</CFrame>
 					</OptionalCoordinateFrame>
@@ -15075,16 +15075,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2</X>
-							<Y>3.13313246</Y>
+							<Y>2.77199936</Y>
 							<Z>0</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -15837,16 +15837,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.99999988</X>
-							<Y>4.54702854</Y>
+							<Y>4.18589497</Y>
 							<Z>-1.4546913e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -18289,16 +18289,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.99999976</X>
-							<Y>3.3049891</Y>
+							<Y>2.943856</Y>
 							<Z>-1.12247483e-06</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -19199,16 +19199,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.99999976</X>
-							<Y>2.4235146</Y>
+							<Y>2.06238151</Y>
 							<Z>-1.08051302e-06</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -19851,16 +19851,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.92301464</X>
-							<Y>3.59969664</Y>
-							<Z>-1.67846906e-07</Z>
+							<Y>3.23856354</Y>
+							<Z>-1.67846792e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -20343,16 +20343,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.92107987</X>
-							<Y>2.96224618</Y>
-							<Z>-1.6784692e-07</Z>
+							<Y>2.60111308</Y>
+							<Z>-1.67846807e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -20727,16 +20727,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.91811275</X>
-							<Y>2.31640816</Y>
+							<Y>1.95527506</Y>
 							<Z>-0.0189673267</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -22070,16 +22070,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.08188713</X>
-							<Y>2.31640816</Y>
+							<Y>1.95527506</Y>
 							<Z>-0.0189673267</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -23413,16 +23413,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.07704782</X>
-							<Y>3.59983253</Y>
-							<Z>4.61578225e-07</Z>
+							<Y>3.23869944</Y>
+							<Z>4.61578111e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -23905,16 +23905,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.07965982</X>
-							<Y>2.96237731</Y>
-							<Z>4.61578225e-07</Z>
+							<Y>2.60124421</Y>
+							<Z>4.61578082e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -24289,16 +24289,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.69199991</X>
-							<Y>1.88699067</Y>
+							<Y>1.52585757</Y>
 							<Z>8.39232825e-08</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -24705,16 +24705,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.69199991</X>
-							<Y>0.99911797</Y>
-							<Z>1.67846608e-07</Z>
+							<Y>0.637984872</Y>
+							<Z>1.67846594e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -25089,16 +25089,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.69199991</X>
-							<Y>0.484823585</Y>
-							<Z>-2.09808448e-07</Z>
+							<Y>0.123690486</Y>
+							<Z>-2.09808491e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -25473,16 +25473,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.30799985</X>
-							<Y>1.88699067</Y>
+							<Y>1.52585757</Y>
 							<Z>2.23026291e-05</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -25873,16 +25873,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.30799985</X>
-							<Y>0.999117911</Y>
+							<Y>0.637984812</Y>
 							<Z>1.15184794e-05</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -26257,16 +26257,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.30799985</X>
-							<Y>0.484823644</Y>
+							<Y>0.123690546</Y>
 							<Z>2.51768142e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>2.84249891e-14</R01>
+							<R02>1.13686838e-13</R02>
+							<R10>2.84249891e-14</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>2.84217094e-14</R12>
+							<R20>1.13686838e-13</R20>
+							<R21>2.84217094e-14</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -26668,16 +26668,16 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>1.99998426</X>
-								<Y>4.18586683</Y>
+								<Y>3.82473302</Y>
 								<Z>0.116100945</Z>
 								<R00>1</R00>
 								<R01>-7.78697813e-06</R01>
-								<R02>4.37114167e-08</R02>
+								<R02>4.37114736e-08</R02>
 								<R10>7.78697813e-06</R10>
 								<R11>1</R11>
-								<R12>3.24234661e-09</R12>
-								<R20>-4.37113279e-08</R20>
-								<R21>-3.2419778e-09</R21>
+								<R12>3.24236082e-09</R12>
+								<R20>-4.3711271e-08</R20>
+								<R21>-3.24196359e-09</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -26934,17 +26934,17 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>1.99999988</X>
-								<Y>5.17952681</Y>
+								<Y>4.81839323</Y>
 								<Z>0.224881485</Z>
-								<R00>1.94707241e-07</R00>
-								<R01>-7.87136045e-09</R01>
+								<R00>1.94707297e-07</R00>
+								<R01>-7.87134624e-09</R01>
 								<R02>-1</R02>
-								<R10>1.5743471e-14</R10>
+								<R10>2.99543275e-14</R10>
 								<R11>1</R11>
-								<R12>-7.87138887e-09</R12>
+								<R12>-7.87140308e-09</R12>
 								<R20>1</R20>
-								<R21>1.42108539e-14</R21>
-								<R22>1.94707127e-07</R22>
+								<R21>2.84217077e-14</R21>
+								<R22>1.9470707e-07</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
 							<bool name="CanQuery">true</bool>
@@ -27200,16 +27200,16 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>2.00445056</X>
-								<Y>5.64673901</Y>
+								<Y>5.28560591</Y>
 								<Z>-0.0564888306</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>2.84249891e-14</R01>
+								<R02>1.13686838e-13</R02>
+								<R10>2.84249891e-14</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>2.84217094e-14</R12>
+								<R20>1.13686838e-13</R20>
+								<R21>2.84217094e-14</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -27580,16 +27580,16 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>1.9965626</X>
-								<Y>2.75304341</Y>
+								<Y>2.39191031</Y>
 								<Z>-0.0549390316</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>2.84249891e-14</R01>
+								<R02>1.13686838e-13</R02>
+								<R10>2.84249891e-14</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>2.84217094e-14</R12>
+								<R20>1.13686838e-13</R20>
+								<R21>2.84217094e-14</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -27960,16 +27960,16 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>1.5375427</X>
-								<Y>-0.368487716</Y>
+								<Y>-0.729620814</Y>
 								<Z>-0.0996676683</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>2.84249891e-14</R01>
+								<R02>1.13686838e-13</R02>
+								<R10>2.84249891e-14</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>2.84217094e-14</R12>
+								<R20>1.13686838e-13</R20>
+								<R21>2.84217094e-14</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -28340,16 +28340,16 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>2.46245742</X>
-								<Y>-0.368488133</Y>
+								<Y>-0.729621232</Y>
 								<Z>-0.0996677354</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>2.84249891e-14</R01>
+								<R02>1.13686838e-13</R02>
+								<R10>2.84249891e-14</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>2.84217094e-14</R12>
+								<R20>1.13686838e-13</R20>
+								<R21>2.84217094e-14</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -29295,16 +29295,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.69199991</X>
-							<Y>0.561135292</Y>
-							<Z>2.20058027e-07</Z>
+							<Y>0.200002193</Y>
+							<Z>2.20058013e-07</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -29427,16 +29427,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.69199991</X>
-							<Y>0.685130358</Y>
-							<Z>2.05276706e-07</Z>
+							<Y>0.323997229</Y>
+							<Z>2.05276677e-07</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -29559,16 +29559,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.69199991</X>
-							<Y>0.809125602</Y>
-							<Z>1.90495385e-07</Z>
+							<Y>0.447992504</Y>
+							<Z>1.90495371e-07</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -29691,16 +29691,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.69199991</X>
-							<Y>0.933120668</Y>
-							<Z>1.75714078e-07</Z>
+							<Y>0.571987569</Y>
+							<Z>1.75714064e-07</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -29823,16 +29823,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.69199991</X>
-							<Y>1.05711567</Y>
+							<Y>0.695982635</Y>
 							<Z>1.60932757e-07</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -29955,16 +29955,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.69199967</X>
-							<Y>1.33910465</Y>
+							<Y>0.977971554</Y>
 							<Z>-0.396000624</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -30087,16 +30087,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.30799985</X>
-							<Y>0.561135054</Y>
+							<Y>0.200001925</Y>
 							<Z>1.15706907e-05</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -30219,16 +30219,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.30799985</X>
-							<Y>0.68513006</Y>
+							<Y>0.323996961</Y>
 							<Z>1.15559087e-05</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -30351,16 +30351,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.30799985</X>
-							<Y>0.809125304</Y>
+							<Y>0.447992235</Y>
 							<Z>1.15411276e-05</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -30483,16 +30483,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.30799985</X>
-							<Y>0.933120608</Y>
+							<Y>0.57198751</Y>
 							<Z>1.15263465e-05</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -30615,16 +30615,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.30799985</X>
-							<Y>1.05711567</Y>
+							<Y>0.695982575</Y>
 							<Z>1.15115663e-05</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -30747,16 +30747,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.30799961</X>
-							<Y>1.33910453</Y>
+							<Y>0.977971435</Y>
 							<Z>-0.395978123</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -30879,16 +30879,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.75359774</X>
-							<Y>4.49422836</Y>
+							<Y>4.13309479</Y>
 							<Z>-0.491926253</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -31011,16 +31011,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.68319726</X>
-							<Y>4.52942848</Y>
+							<Y>4.16829491</Y>
 							<Z>-0.491926253</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -31143,16 +31143,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>1.68319726</X>
-							<Y>4.44142771</Y>
+							<Y>4.08029413</Y>
 							<Z>-0.491926253</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -31275,16 +31275,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.24640155</X>
-							<Y>4.49422836</Y>
+							<Y>4.13309479</Y>
 							<Z>-0.491925985</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -31407,16 +31407,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.31680202</X>
-							<Y>4.52942848</Y>
+							<Y>4.16829491</Y>
 							<Z>-0.491925985</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -31539,16 +31539,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>2.31680202</X>
-							<Y>4.44142771</Y>
+							<Y>4.08029413</Y>
 							<Z>-0.491925925</Z>
 							<R00>1</R00>
-							<R01>1.19209375e-07</R01>
-							<R02>-4.76835226e-07</R02>
-							<R10>-1.1920929e-07</R10>
+							<R01>1.19209389e-07</R01>
+							<R02>-4.76835169e-07</R02>
+							<R10>-1.19209275e-07</R10>
 							<R11>1</R11>
-							<R12>1.19208806e-07</R12>
-							<R20>4.76835339e-07</R20>
-							<R21>-1.19208721e-07</R21>
+							<R12>1.19208821e-07</R12>
+							<R20>4.76835396e-07</R20>
+							<R21>-1.19208707e-07</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -31664,16 +31664,16 @@ end
 					<token name="LevelOfDetail">0</token>
 					<CoordinateFrame name="ModelMeshCFrame">
 						<X>-1.99999774</X>
-						<Y>1.14951253</Y>
-						<Z>5.87933664e-06</Z>
+						<Y>3.07674837</Y>
+						<Z>5.87929253e-06</Z>
 						<R00>1.00019956</R00>
-						<R01>-3.29755858e-06</R01>
-						<R02>1.31887491e-05</R02>
-						<R10>-2.93985909e-06</R10>
+						<R01>-3.29749651e-06</R01>
+						<R02>1.31889974e-05</R02>
+						<R10>-2.93979701e-06</R10>
 						<R11>1.00019956</R11>
-						<R12>-3.29720683e-06</R12>
-						<R20>1.17581276e-05</R20>
-						<R21>-2.93954781e-06</R21>
+						<R12>-3.29714476e-06</R12>
+						<R20>1.17583759e-05</R20>
+						<R21>-2.93948574e-06</R21>
 						<R22>1</R22>
 					</CoordinateFrame>
 					<SharedString name="ModelMeshData">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
@@ -31691,16 +31691,16 @@ end
 					<OptionalCoordinateFrame name="WorldPivotData">
 						<CFrame>
 							<X>-2</X>
-							<Y>3.14999938</Y>
-							<Z>0</Z>
+							<Y>3.79241133</Y>
+							<Z>6.94411195e-12</Z>
 							<R00>1</R00>
-							<R01>0</R01>
-							<R02>0</R02>
-							<R10>0</R10>
+							<R01>3.10827267e-11</R01>
+							<R02>1.24316557e-10</R02>
+							<R10>3.10827267e-11</R10>
 							<R11>1</R11>
-							<R12>0</R12>
-							<R20>0</R20>
-							<R21>0</R21>
+							<R12>3.10791393e-11</R12>
+							<R20>1.24316557e-10</R20>
+							<R21>3.10791393e-11</R21>
 							<R22>1</R22>
 						</CFrame>
 					</OptionalCoordinateFrame>
@@ -31730,16 +31730,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-2</X>
-							<Y>3.14999938</Y>
-							<Z>0</Z>
+							<Y>3.79241133</Y>
+							<Z>6.94411195e-12</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -32458,16 +32458,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-2</X>
-							<Y>4.76841927</Y>
-							<Z>-1.96300562e-07</Z>
+							<Y>5.41083145</Y>
+							<Z>-1.96142764e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -34910,16 +34910,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-2.00000024</X>
-							<Y>3.34529114</Y>
-							<Z>-1.51470306e-06</Z>
+							<Y>3.98770285</Y>
+							<Z>-1.51467793e-06</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -35820,16 +35820,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-2.00000024</X>
-							<Y>2.34361553</Y>
-							<Z>-1.4580786e-06</Z>
+							<Y>2.98602748</Y>
+							<Z>-1.45814681e-06</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">true</bool>
@@ -36472,16 +36472,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-0.801279783</X>
-							<Y>3.68018627</Y>
-							<Z>-2.26497491e-07</Z>
+							<Y>4.32259798</Y>
+							<Z>-2.25994199e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -36964,16 +36964,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-0.803792357</X>
-							<Y>2.95581079</Y>
-							<Z>-2.26497505e-07</Z>
+							<Y>3.59822249</Y>
+							<Z>-2.26062681e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -37348,16 +37348,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-0.807645798</X>
-							<Y>2.2219038</Y>
-							<Z>-0.0255951118</Z>
+							<Y>2.86431551</Y>
+							<Z>-0.0255951099</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -38691,16 +38691,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-3.19235444</X>
-							<Y>2.22190356</Y>
+							<Y>2.86431527</Y>
 							<Z>-0.0255951118</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -40034,16 +40034,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-3.19863915</X>
-							<Y>3.68034029</Y>
-							<Z>6.2286847e-07</Z>
+							<Y>4.322752</Y>
+							<Z>6.22477728e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -40526,16 +40526,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-3.19524693</X>
-							<Y>2.95595932</Y>
-							<Z>6.2286847e-07</Z>
+							<Y>3.59837103</Y>
+							<Z>6.22411449e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -40910,16 +40910,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-2.4000001</X>
-							<Y>1.73392928</Y>
-							<Z>1.13248802e-07</Z>
+							<Y>2.24821663</Y>
+							<Z>1.12962653e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -40982,7 +40982,7 @@ end
 						</Vector3>
 						<Vector3 name="size">
 							<X>0.800001562</X>
-							<Y>1.12589514</Y>
+							<Y>1.5199585</Y>
 							<Z>0.950001657</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
@@ -40999,7 +40999,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>9.53674331e-08</X>
-								<Y>0.366070211</Y>
+								<Y>0.494194806</Y>
 								<Z>-1.13248802e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -41045,7 +41045,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>1.66893003e-07</X>
-								<Y>-0.496908337</Y>
+								<Y>-0.670826256</Y>
 								<Z>-3.93669353e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -41190,7 +41190,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.07228112</Y>
+								<Y>1.4475795</Y>
 								<Z>1.00000179</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -41326,16 +41326,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-2.4000001</X>
-							<Y>0.724983096</Y>
-							<Z>2.26497619e-07</Z>
+							<Y>0.886139154</Y>
+							<Z>2.26084495e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -41398,7 +41398,7 @@ end
 						</Vector3>
 						<Vector3 name="size">
 							<X>0.800001562</X>
-							<Y>1.13631022</Y>
+							<Y>1.53401887</Y>
 							<Z>0.950001895</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
@@ -41482,7 +41482,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>1.66893003e-07</X>
-								<Y>0.512037873</Y>
+								<Y>0.691251159</Y>
 								<Z>-5.06918184e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -41528,7 +41528,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>-0.460446566</Y>
+								<Y>-0.621602893</Y>
 								<Z>-2.05925721e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -41574,7 +41574,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.08220029</Y>
+								<Y>1.4609704</Y>
 								<Z>1.00000203</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -41710,16 +41710,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-2.4000001</X>
-							<Y>0.140557647</Y>
-							<Z>-2.83122063e-07</Z>
+							<Y>0.140557408</Y>
+							<Z>-2.83604692e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -42094,16 +42094,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-1.60000014</X>
-							<Y>1.73392916</Y>
-							<Z>3.00958727e-05</Z>
+							<Y>2.24821663</Y>
+							<Z>3.00958836e-05</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -42166,7 +42166,7 @@ end
 						</Vector3>
 						<Vector3 name="size">
 							<X>0.800001562</X>
-							<Y>1.12589538</Y>
+							<Y>1.51995873</Y>
 							<Z>0.950000882</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
@@ -42183,7 +42183,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>9.53674331e-08</X>
-								<Y>0.366070271</Y>
+								<Y>0.494194865</Y>
 								<Z>-4.82606883e-05</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -42229,7 +42229,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>9.53674331e-08</X>
-								<Y>-0.496744841</Y>
+								<Y>-0.67060554</Y>
 								<Z>-5.45211287e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -42423,7 +42423,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.07228136</Y>
+								<Y>1.44757986</Y>
 								<Z>1.00000095</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -42494,16 +42494,16 @@ end
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
 							<X>-1.60000014</X>
-							<Y>0.724982858</Y>
-							<Z>1.55433991e-05</Z>
+							<Y>0.886139154</Y>
+							<Z>1.55432826e-05</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -42566,7 +42566,7 @@ end
 						</Vector3>
 						<Vector3 name="size">
 							<X>0.800001562</X>
-							<Y>1.1363107</Y>
+							<Y>1.53401947</Y>
 							<Z>0.949971855</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
@@ -42636,7 +42636,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>9.53674331e-08</X>
-								<Y>0.512201488</Y>
+								<Y>0.691471994</Y>
 								<Z>9.10036124e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -42682,7 +42682,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>9.53674331e-08</X>
-								<Y>-0.460446686</Y>
+								<Y>-0.621603012</Y>
 								<Z>5.71826859e-05</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -42807,7 +42807,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.08220077</Y>
+								<Y>1.46097112</Y>
 								<Z>0.999970376</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -42879,15 +42879,15 @@ end
 						<CoordinateFrame name="CFrame">
 							<X>-1.60000014</X>
 							<Y>0.140557528</Y>
-							<Z>3.39743565e-07</Z>
+							<Z>3.39558028e-07</Z>
 							<R00>1</R00>
-							<R01>1.42124946e-14</R01>
-							<R02>5.68434189e-14</R02>
-							<R10>1.42124946e-14</R10>
+							<R01>9.324818e-11</R01>
+							<R02>3.72949671e-10</R02>
+							<R10>9.324818e-11</R10>
 							<R11>1</R11>
-							<R12>1.42108547e-14</R12>
-							<R20>5.68434189e-14</R20>
-							<R21>1.42108547e-14</R21>
+							<R12>9.32374178e-11</R12>
+							<R20>3.72949671e-10</R20>
+							<R21>9.32374178e-11</R21>
 							<R22>1</R22>
 						</CoordinateFrame>
 						<bool name="CanCollide">false</bool>
@@ -43289,16 +43289,16 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>-1.99999988</X>
-								<Y>4.80752325</Y>
+								<Y>5.44993544</Y>
 								<Z>0.130795866</Z>
 								<R00>1</R00>
-								<R01>-7.87136045e-09</R01>
-								<R02>5.38134363e-14</R02>
-								<R10>7.87138887e-09</R10>
+								<R01>-7.77812659e-09</R01>
+								<R02>3.72946646e-10</R02>
+								<R10>7.96462274e-09</R10>
 								<R11>1</R11>
-								<R12>1.46252978e-14</R12>
-								<R20>5.9873398e-14</R20>
-								<R21>1.37964117e-14</R21>
+								<R12>9.32378341e-11</R12>
+								<R20>3.72952697e-10</R20>
+								<R21>9.32370015e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -43555,16 +43555,16 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>-2.00455141</X>
-								<Y>4.65446568</Y>
+								<Y>5.29687786</Y>
 								<Z>-0.613833487</Z>
 								<R00>1</R00>
-								<R01>-7.87136045e-09</R01>
-								<R02>5.38134363e-14</R02>
-								<R10>7.87138887e-09</R10>
+								<R01>-7.77812659e-09</R01>
+								<R02>3.72946646e-10</R02>
+								<R10>7.96462274e-09</R10>
 								<R11>1</R11>
-								<R12>1.46252978e-14</R12>
-								<R20>5.9873398e-14</R20>
-								<R21>1.37964117e-14</R21>
+								<R12>9.32378341e-11</R12>
+								<R20>3.72952697e-10</R20>
+								<R21>9.32370015e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -43821,16 +43821,16 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>-1.99372625</X>
-								<Y>1.71524239</Y>
+								<Y>2.35765409</Y>
 								<Z>-0.0706093535</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>9.324818e-11</R01>
+								<R02>3.72949671e-10</R02>
+								<R10>9.324818e-11</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>9.32374178e-11</R12>
+								<R20>3.72949671e-10</R20>
+								<R21>9.32374178e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -44201,16 +44201,16 @@ end
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
 								<X>-2.26844931</X>
-								<Y>0.409270883</Y>
+								<Y>0.409270644</Y>
 								<Z>-0.185257569</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>9.324818e-11</R01>
+								<R02>3.72949671e-10</R02>
+								<R10>9.324818e-11</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>9.32374178e-11</R12>
+								<R20>3.72949671e-10</R20>
+								<R21>9.32374178e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -44584,13 +44584,13 @@ end
 								<Y>0.409270763</Y>
 								<Z>-0.185257599</Z>
 								<R00>1</R00>
-								<R01>1.42124946e-14</R01>
-								<R02>5.68434189e-14</R02>
-								<R10>1.42124946e-14</R10>
+								<R01>9.324818e-11</R01>
+								<R02>3.72949671e-10</R02>
+								<R10>9.324818e-11</R10>
 								<R11>1</R11>
-								<R12>1.42108547e-14</R12>
-								<R20>5.68434189e-14</R20>
-								<R21>1.42108547e-14</R21>
+								<R12>9.32374178e-11</R12>
+								<R20>3.72949671e-10</R20>
+								<R21>9.32374178e-11</R21>
 								<R22>1</R22>
 							</CoordinateFrame>
 							<bool name="CanCollide">false</bool>
@@ -45529,8 +45529,8 @@ end
 					<token name="LevelOfDetail">0</token>
 					<CoordinateFrame name="ModelMeshCFrame">
 						<X>-5.99999809</X>
-						<Y>1.14951611</Y>
-						<Z>7.62939453e-06</Z>
+						<Y>3.07674122</Y>
+						<Z>7.62939408e-06</Z>
 						<R00>1.00020337</R00>
 						<R01>-3.29757108e-06</R01>
 						<R02>1.31887982e-05</R02>
@@ -45555,17 +45555,17 @@ end
 					<SharedString name="SlimNormalizationData">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 					<OptionalCoordinateFrame name="WorldPivotData">
 						<CFrame>
-							<X>-6</X>
-							<Y>3.15001059</Y>
-							<Z>0</Z>
+							<X>-5.99999952</X>
+							<Y>3.79241133</Y>
+							<Z>1.53165217e-07</Z>
 							<R00>1</R00>
-							<R01>0</R01>
-							<R02>0</R02>
-							<R10>0</R10>
+							<R01>1.19209361e-07</R01>
+							<R02>-4.76835282e-07</R02>
+							<R10>-1.19209304e-07</R10>
 							<R11>1</R11>
-							<R12>0</R12>
-							<R20>0</R20>
-							<R21>0</R21>
+							<R12>1.19208792e-07</R12>
+							<R20>4.76835282e-07</R20>
+							<R21>-1.19208735e-07</R21>
 							<R22>1</R22>
 						</CFrame>
 					</OptionalCoordinateFrame>
@@ -45594,9 +45594,9 @@ end
 						<token name="BottomSurface">4</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-6</X>
-							<Y>3.15001059</Y>
-							<Z>0</Z>
+							<X>-5.99999952</X>
+							<Y>3.79241133</Y>
+							<Z>1.53165217e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -46356,9 +46356,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-6</X>
-							<Y>4.75671005</Y>
-							<Z>-3.56838484e-07</Z>
+							<X>-5.99999952</X>
+							<Y>5.39911079</Y>
+							<Z>-2.03673324e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -48808,9 +48808,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-6.00000048</X>
-							<Y>3.3453021</Y>
-							<Z>-1.29882005e-06</Z>
+							<X>-6</X>
+							<Y>3.98770285</Y>
+							<Z>-1.14565489e-06</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -49718,9 +49718,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-6.00000048</X>
-							<Y>2.34362674</Y>
-							<Z>-1.1317278e-06</Z>
+							<X>-6</X>
+							<Y>2.98602748</Y>
+							<Z>-9.78562639e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -50370,9 +50370,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-4.95112038</X>
-							<Y>3.680197</Y>
-							<Z>2.46205218e-07</Z>
+							<X>-4.95111942</X>
+							<Y>4.32259798</Y>
+							<Z>3.99370379e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -50862,9 +50862,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-4.95331907</X>
-							<Y>2.95582151</Y>
-							<Z>3.31508801e-07</Z>
+							<X>-4.95331812</X>
+							<Y>3.59822249</Y>
+							<Z>4.84673933e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -51246,9 +51246,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-4.95669079</X>
-							<Y>2.22191477</Y>
-							<Z>-0.0215531718</Z>
+							<X>-4.95668983</X>
+							<Y>2.86431551</Y>
+							<Z>-0.0215530191</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -52589,9 +52589,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-7.04331017</X>
-							<Y>2.22191501</Y>
-							<Z>-0.0215541665</Z>
+							<X>-7.04330969</X>
+							<Y>2.86431527</Y>
+							<Z>-0.0215540119</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -53932,9 +53932,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-7.04880953</X>
-							<Y>3.6803515</Y>
-							<Z>-3.88097305e-08</Z>
+							<X>-7.04880905</X>
+							<Y>4.322752</Y>
+							<Z>1.1435543e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -54424,9 +54424,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-7.04584122</X>
-							<Y>2.95597076</Y>
-							<Z>4.89581282e-08</Z>
+							<X>-7.04584074</X>
+							<Y>3.59837103</Y>
+							<Z>2.02123289e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -54808,9 +54808,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-6.35000038</X>
-							<Y>1.7339406</Y>
-							<Z>9.72829639e-08</Z>
+							<X>-6.3499999</X>
+							<Y>2.24821663</Y>
+							<Z>2.65721724e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -54881,7 +54881,7 @@ end
 						</Vector3>
 						<Vector3 name="size">
 							<X>0.700001299</X>
-							<Y>1.12589514</Y>
+							<Y>1.5199585</Y>
 							<Z>0.800001442</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
@@ -54898,7 +54898,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>8.34465013e-08</X>
-								<Y>0.366070211</Y>
+								<Y>0.494194806</Y>
 								<Z>-9.53674189e-08</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -54944,7 +54944,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>1.46031383e-07</X>
-								<Y>-0.496908337</Y>
+								<Y>-0.670826256</Y>
 								<Z>-3.31511046e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -55089,7 +55089,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.07228112</Y>
+								<Y>1.4475795</Y>
 								<Z>1.00000179</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -55224,9 +55224,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-6.35000038</X>
-							<Y>0.724994421</Y>
-							<Z>3.12925579e-07</Z>
+							<X>-6.3499999</X>
+							<Y>0.886139154</Y>
+							<Z>5.23460699e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -55297,7 +55297,7 @@ end
 						</Vector3>
 						<Vector3 name="size">
 							<X>0.700001299</X>
-							<Y>1.13631022</Y>
+							<Y>1.53401887</Y>
 							<Z>0.800001621</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
@@ -55381,7 +55381,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>1.46031383e-07</X>
-								<Y>0.512037873</Y>
+								<Y>0.691251159</Y>
 								<Z>-4.26878472e-07</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -55427,7 +55427,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>0</X>
-								<Y>-0.460446566</Y>
+								<Y>-0.621602893</Y>
 								<Z>-1.73411138e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -55473,7 +55473,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.08220029</Y>
+								<Y>1.4609704</Y>
 								<Z>1.00000203</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -55608,9 +55608,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-6.35000038</X>
-							<Y>0.140568972</Y>
-							<Z>-4.65593075e-08</Z>
+							<X>-6.3499999</X>
+							<Y>0.140557408</Y>
+							<Z>1.83187069e-07</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -55992,9 +55992,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-5.65000057</X>
-							<Y>1.73394036</Y>
-							<Z>2.56795956e-05</Z>
+							<X>-5.6500001</X>
+							<Y>2.24821663</Y>
+							<Z>2.58480359e-05</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -56065,7 +56065,7 @@ end
 						</Vector3>
 						<Vector3 name="size">
 							<X>0.700001299</X>
-							<Y>1.12589538</Y>
+							<Y>1.51995873</Y>
 							<Z>0.800000787</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
@@ -56082,7 +56082,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>8.34465013e-08</X>
-								<Y>0.366070271</Y>
+								<Y>0.494194865</Y>
 								<Z>-4.06405816e-05</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -56128,7 +56128,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>8.34465013e-08</X>
-								<Y>-0.496744841</Y>
+								<Y>-0.67060554</Y>
 								<Z>-4.59125295e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -56322,7 +56322,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.07228136</Y>
+								<Y>1.44757986</Y>
 								<Z>1.00000095</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -56392,9 +56392,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-5.65000057</X>
-							<Y>0.724994063</Y>
-							<Z>1.35451555e-05</Z>
+							<X>-5.6500001</X>
+							<Y>0.886139154</Y>
+							<Z>1.37556917e-05</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -56465,7 +56465,7 @@ end
 						</Vector3>
 						<Vector3 name="size">
 							<X>0.700001299</X>
-							<Y>1.1363107</Y>
+							<Y>1.53401947</Y>
 							<Z>0.799976289</Z>
 						</Vector3>
 						<BinaryString name="AttributesSerialize"></BinaryString>
@@ -56535,7 +56535,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>8.34465013e-08</X>
-								<Y>0.512201488</Y>
+								<Y>0.691471994</Y>
 								<Z>7.66346238e-06</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -56581,7 +56581,7 @@ end
 						<Properties>
 							<CoordinateFrame name="CFrame">
 								<X>8.34465013e-08</X>
-								<Y>-0.460446686</Y>
+								<Y>-0.621603012</Y>
 								<Z>4.81538409e-05</Z>
 								<R00>1</R00>
 								<R01>0</R01>
@@ -56706,7 +56706,7 @@ end
 						<Properties>
 							<Vector3 name="Value">
 								<X>1.00000191</X>
-								<Y>1.08220077</Y>
+								<Y>1.46097112</Y>
 								<Z>0.999970376</Z>
 							</Vector3>
 							<BinaryString name="AttributesSerialize"></BinaryString>
@@ -56776,9 +56776,9 @@ end
 						<token name="BottomSurface">0</token>
 						<token name="BottomSurfaceInput">0</token>
 						<CoordinateFrame name="CFrame">
-							<X>-5.65000057</X>
-							<Y>0.140568733</Y>
-							<Z>8.11743121e-07</Z>
+							<X>-5.6500001</X>
+							<Y>0.140557528</Y>
+							<Z>1.04149058e-06</Z>
 							<R00>1</R00>
 							<R01>1.19209361e-07</R01>
 							<R02>-4.76835282e-07</R02>
@@ -57187,9 +57187,9 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>-6.00013065</X>
-								<Y>5.15328789</Y>
-								<Z>0.155101582</Z>
+								<X>-6.00013018</X>
+								<Y>5.79568863</Y>
+								<Z>0.155101731</Z>
 								<R00>-1</R00>
 								<R01>9.64368212e-08</R01>
 								<R02>8.7420915e-08</R02>
@@ -57453,9 +57453,9 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>-5.99658442</X>
-								<Y>3.08518863</Y>
-								<Z>-0.0687254518</Z>
+								<X>-5.99658394</X>
+								<Y>3.72758937</Y>
+								<Z>-0.0687253028</Z>
 								<R00>1</R00>
 								<R01>1.19209361e-07</R01>
 								<R02>-4.76835282e-07</R02>
@@ -57833,9 +57833,9 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>-6.01364994</X>
-								<Y>2.96905017</Y>
-								<Z>-0.112163194</Z>
+								<X>-6.01364946</X>
+								<Y>3.61145091</Y>
+								<Z>-0.112163045</Z>
 								<R00>1</R00>
 								<R01>1.19209361e-07</R01>
 								<R02>-4.76835282e-07</R02>
@@ -58227,9 +58227,9 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>-6.22581053</X>
-								<Y>0.236154765</Y>
-								<Z>-0.196186155</Z>
+								<X>-6.22581005</X>
+								<Y>0.236143202</Y>
+								<Z>-0.196185932</Z>
 								<R00>1</R00>
 								<R01>1.19209361e-07</R01>
 								<R02>-4.76835282e-07</R02>
@@ -58607,9 +58607,9 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>-5.77418995</X>
-								<Y>0.236154556</Y>
-								<Z>-0.196186081</Z>
+								<X>-5.77418947</X>
+								<Y>0.236143351</Y>
+								<Z>-0.196185842</Z>
 								<R00>1</R00>
 								<R01>1.19209361e-07</R01>
 								<R02>-4.76835282e-07</R02>
@@ -58987,9 +58987,9 @@ end
 							<token name="BottomSurface">0</token>
 							<token name="BottomSurfaceInput">0</token>
 							<CoordinateFrame name="CFrame">
-								<X>-5.96579504</X>
-								<Y>4.492558</Y>
-								<Z>0.111397877</Z>
+								<X>-5.96579456</X>
+								<Y>5.13495874</Y>
+								<Z>0.111398034</Z>
 								<R00>1</R00>
 								<R01>1.19209361e-07</R01>
 								<R02>-4.76835282e-07</R02>
