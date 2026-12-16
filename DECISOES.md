@@ -1614,3 +1614,6 @@ virou "Quem não sair... nunca mais volta pra casa" (a série foi ajustada a iss
 **16/12/2026, S10, 2ª música:** [usuário] "Eu quero mudar só a segunda música de fundo que começa no segundo dezesseis mais ou menos. Precisa ser uma musica de
 suspensa/ação". Trocada por "Volatile Reaction" (Kevin MacLeod), com Five Armies e Hitman em audição; o usuário escolheu: "Fica a opção 1" (a Volatile Reaction).
 - 16/12/2026 (PC): versão final do S04 3D **aprovada para postar**: "O vídeo da crush ficou bom, pode postar" [usuário]. Passado à NUVEM.
+
+**16/12/2026, S04 3D postado:** [usuário, na conversa da KROMO · PC] "O vídeo da crush ficou bom, pode postar". Agendado por mim no próximo horário livre
+(regra de 11/12): 17/12/2026 às 12h, https://youtu.be/9-0V0zITXr0. A versão final do PC tem a voz mais alta que a trilha v6 (o usuário aprovou o vídeo assim).
