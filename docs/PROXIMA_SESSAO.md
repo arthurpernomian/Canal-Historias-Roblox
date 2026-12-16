@@ -756,3 +756,5 @@ finos e cabeça menor (medidas nas constantes do arquivo); rosto novo, o modelo 
 volumoso" e, depois, o usuário pediu "Eu quero o kromo 1, do cabelo para cima. Mas arrume a parte de cima", entendido como o primeiro cabelo
 (topete) com o alto refeito: `estilos.topete`. "Eu não quero boca assim nunca": a boca de anime (vermelha, em V, com um dentinho) foi apagada do
 código e fica proibida. O rosto do Kromo continua o modelo 1.
+
+**Versão 2 do vídeo do armário enviada em 16/12/2026** (29 s, 720x1280, 30 qps, menina de cabelo marrom, topete refeito, texturas e acabamento). Colisão: 1 encostão de braço (20,67 s, 0,12), com a porta fechando. Falta: avaliação do usuário, o nome da menina e, aprovada, a versão final em 1080x1920 a 60 qps.
