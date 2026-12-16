@@ -8,3 +8,4 @@
 - 16/12/2026 NUVEM: som final aprovado (v6, Numbers); tarefa 001 feita; postagem-3d.json do S04 3D pronto; recado ao PC.
 - 16/12/2026 NUVEM: a pedido da RECRIAR · PC e com o ok do usuário ("Pode fazer as duas"), no canal KuBo: 4 Shorts antigos ficaram privados (aYelBdzQtrg, eXaTetswKCs, gQqghpkrC9s, rs_YeNPLmOE) e o "El Gato" foi agendado para 17/12 12h (https://youtu.be/B6NggpBfvjU). Nada disso é do canal Kromo.
 - 16/12/2026 NUVEM: SEO do "El Gato" (KuBo) ajustado com o ok do usuário ("Ajustar o SEO"): legenda própria pt-BR tirada da narração (scribe, 44 blocos), playlist "Shorts" criada no KuBo com o vídeo, tag "ia" a mais ("inteligência artificial" ficou: a história é sobre IAs). Continua agendado para 17/12 12h.
+- 16/12/2026 NUVEM: só 3D (decisão do usuário); S09 escrito e com voz; tarefa 003 aberta para o PC.
