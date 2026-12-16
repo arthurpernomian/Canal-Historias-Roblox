@@ -30,3 +30,14 @@ femininas também e pode ser em outros idiomas".
 - Refeito com o Matheus: `mb1`-`mb3` (jeito da voz 2 + timbre da Criada B) e `ma1`-`ma3` (jeito da voz 2 + Arthur jovem 02); A = Voice Changer v2,
   B = v1, C = v1 mais fiel ao timbre. Tom medido: Matheus 222 Hz (variação 51), Criada B 285 Hz; 7A 311 Hz (78), 7B 277 Hz (63), 7C 322 Hz (62);
   Arthur direto 217 Hz; Arthur A 229 Hz (65), B 213 Hz (42), C 212 Hz (37) [medido]. Vídeo `misturas-voz2-matheus.mp4` (9 telas, com o nome escrito em cada uma). Escolha: (a preencher).
+
+## Versão única com a voz do usuário (16/12/2026)
+
+- Pedido: "Faz um só na minha voz; Arthur jovem 02, mas deixe o som mais nítido. Parece estar meio chiado. Deixe um pouco mais rápido também" [usuário].
+- Receita (`arthur-final.mp3`, 15,3 s):
+  1. Matheus no eleven_v4 com velocidade 1,2 (`matheus-1.2.mp3`; o v4 quase não acelerou: 17,4 → 17,2 s [medido]).
+  2. Voice Changer v2 (`eleven_voice_changer_v2`) para a Arthur jovem 02 (`arthur-rapido-cru.mp3`).
+  3. ffmpeg: `atempo=1.12,highpass=f=70,afftdn=nr=12:nf=-45,equalizer=f=10000:t=o:w=1.2:g=-7,equalizer=f=7000:t=o:w=0.8:g=2,equalizer=f=3200:t=o:w=1:g=3,equalizer=f=160:t=o:w=1:g=3,deesser=i=0.4,loudnorm=I=-16:TP=-1.5:LRA=11`.
+- O chiado [medido com `medir_chiado.py`]: não era ruído nas pausas (piso −57 dB), e sim um excesso de agudos entre 8 e 12 kHz na voz trocada (−29 dB, acima dos −32 de 6 a 8 kHz;
+  no Matheus os agudos caem de forma suave). Depois do tratamento: 6-8 kHz −35 e 8-12 kHz −35 (sem o pico); presença (2,5-4 kHz) de −19 para −17 dB; 12% mais rápida.
+- Situação: enviada ao usuário para ouvir. Se aprovar, é a receita da voz do Kromo 3D.
