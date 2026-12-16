@@ -18,6 +18,7 @@ vermelho, mas com a camisa e tenis verdes. Sem cabelo e um pintinho amarelo na c
 | `estilos.py`, `ref-a2-limao` | o mesmo cabelo **na cor que o usuário mandou** (verde-limão vivo); é a versão atual |
 | `estilos.py`, `ref-a2-branco` | o mesmo cabelo em branco (lado a lado com o limão: `ref-a2-branco-e-limao.jpg`) |
 | `estilos.py`, `oficial` | **O CABELO OFICIAL do Kromo no 3D**: metade verde-limão, metade branco (`kromo-cabelo-oficial.jpg`). É o padrão do `blocos.kromo()` |
+| `tecidos.py` | **a textura das roupas**: malha, jeans, brim, tricô e couro, com relevo, dobras e sombra (`tecidos-de-perto.jpg`, `tecidos-antes-depois.jpg`) |
 | `conferir.py` | fotos: `blender -b --python conferir.py -- SAIDA [kromo rostos grupo cabelos]` |
 | `kromo-corpo.png`, `kromo-rostos.png`, `grupo.png` | as fotos desta versão |
 

@@ -12,12 +12,14 @@ import random
 import sys
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [AQUI, os.path.join(AQUI, '..', '2026-12-15-kromo-plano-unico')]
 import estilo  # noqa: E402
 import rostos  # noqa: E402
+import tecidos  # noqa: E402
 
 estilo.instalar()
 estilo.olhos, estilo.boca, estilo.OLHOS, estilo.BOCAS = rostos.olhos, rostos.boca, rostos.OLHOS, rostos.BOCAS
@@ -72,16 +74,30 @@ def face(w, h, faixas, forte, dobras=0, semente=1, desenho=None):
     for ate, cor in faixas:
         d.rectangle((0, y, W, ate * H), fill=r6.rgb(cor))
         y = ate * H
-    if dobras:
-        im = _dobras(im, dobras, semente, int(78 * forte) if forte > 0.5 else 45)
-    d = ImageDraw.Draw(im)
+    liso = np.asarray(im).copy()
     if desenho:
         desenho(im, d, W, H)
+    chapado = np.asarray(im).copy()
+    por_cima = np.any(chapado != liso, axis=-1) if forte < 0.5 else np.zeros((H, W), bool)
+    if forte < 0.5 and not dobras:
+        dobras = round(2 + 1.2 * w * h)
+    if dobras:
+        im = _dobras(im, dobras, semente, int(78 * forte) if forte > 0.5 else 44)
+    cores = {'#%02x%02x%02x' % tuple(c) for c in np.unique(chapado.reshape(-1, 3)[::7], axis=0)}
+    cor, altura = tecidos.vestir(chapado, np.asarray(im), cores, por_cima, forte, semente, r6.rgb)
+    im = Image.fromarray(cor)
     for ate, _ in faixas[:-1]:                                     # a barra da manga e do tênis
         m = Image.new('L', im.size, 0)
         ImageDraw.Draw(m).rectangle((0, ate * H - 5, W, ate * H + 12), fill=int(200 * forte))
         im = Image.composite(Image.new('RGB', im.size, (6, 4, 4)), im, m.filter(ImageFilter.GaussianBlur(4)))
-    return _bordas(im, forte)
+        m = Image.new('L', im.size, 0)                             # a sombra que a manga e a barra jogam embaixo
+        ImageDraw.Draw(m).rectangle((0, ate * H, W, ate * H + 26), fill=95)
+        m = m.filter(ImageFilter.GaussianBlur(14))
+        ImageDraw.Draw(m).rectangle((0, 0, W, ate * H), fill=0)
+        im = Image.composite(Image.new('RGB', im.size, (70, 22, 20)), im, m)
+    im = _bordas(im, forte) if forte > 0.5 else im
+    im.altura = Image.fromarray(altura)
+    return im
 
 
 def _mat(nome, im):
@@ -90,8 +106,19 @@ def _mat(nome, im):
     b = nt.nodes['Principled BSDF']
     b.inputs['Coat Weight'].default_value = 0.12
     b.inputs['Specular IOR Level'].default_value = 0.35
-    for l in list(b.inputs['Normal'].links):                        # sem granulado: plástico liso
+    for l in list(b.inputs['Normal'].links):
         nt.links.remove(l)
+    if getattr(im, 'altura', None):                                 # o relevo do tecido
+        arq = os.path.join(estilo.TMP, nome + '_relevo.png')
+        im.altura.save(arq)
+        x, bp = nt.nodes.new('ShaderNodeTexImage'), nt.nodes.new('ShaderNodeBump')
+        x.image = bpy.data.images.load(arq)
+        x.image.colorspace_settings.name = 'Non-Color'
+        bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = 0.55, 0.02
+        nt.links.new(x.outputs['Color'], bp.inputs['Height'])
+        nt.links.new(bp.outputs[0], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value, b.inputs['Coat Weight'].default_value = 0.78, 0.0
+    b.inputs['Sheen Weight'].default_value = 0.15                   # a penugem do pano na contraluz
     return m
 
 
@@ -194,6 +221,28 @@ def contorno(J, esp=0.022):
 
 
 # ---------------------------------------------------------------- peças da cabeça
+
+def _fibra(m, cor, escala=(16, 16, 1.2), claro=1.9, relevo=0.5):
+    """Riscos finos e relevo em cima de uma cor: fios de cabelo (compridos em z) ou pano (escala igual nos três eixos)."""
+    nt = m.node_tree
+    n, L, b = nt.nodes.new, nt.links.new, nt.nodes['Principled BSDF']
+    tc, mp, rz, rp, bp = n('ShaderNodeTexCoord'), n('ShaderNodeMapping'), n('ShaderNodeTexNoise'), n('ShaderNodeValToRGB'), n('ShaderNodeBump')
+    mp.inputs['Scale'].default_value = escala
+    rz.inputs['Scale'].default_value, rz.inputs['Detail'].default_value = 1.6, 5
+    c = estilo.lin(cor)
+    e = rp.color_ramp.elements
+    e[0].position, e[0].color = 0.36, (*(v * 0.45 for v in c), 1)
+    e[1].position, e[1].color = 0.68, (*(min(1, v * claro + 0.012) for v in c), 1)
+    L(tc.outputs['Object'], mp.inputs[0])
+    L(mp.outputs[0], rz.inputs['Vector'])
+    L(rz.outputs['Fac'], rp.inputs[0])
+    L(rp.outputs[0], b.inputs['Base Color'])
+    L(rz.outputs['Fac'], bp.inputs['Height'])
+    bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = relevo, 0.03
+    L(bp.outputs[0], b.inputs['Normal'])
+    b.inputs['Coat Weight'].default_value = 0.0
+    return m
+
 
 def _prende(J, pecas):
     cab = J['cabeca']
@@ -299,7 +348,7 @@ def kromo(base=(0, 0, 0), nome='kromo', topo=None):
 def _cabelo_liso(J, cor, comprido=True, rabos=False):
     """Cabelo liso de brinquedo: calota, franja para o lado e a parte de trás caindo reta."""
     c = J['cabeca'].matrix_world.translation
-    m = estilo.mat_cor(J['nome'] + '_cabelo', cor, 0.42, relevo=False)
+    m = _fibra(estilo.mat_cor(J['nome'] + '_cabelo', cor, 0.42, relevo=False), cor)
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.665, depth=1.0, location=c + Vector((0, 0.03, 0.2)))
     o = bpy.context.object
     b = o.modifiers.new('arredonda', 'BEVEL')
@@ -351,7 +400,7 @@ def nina(base=(0, 0, 0), nome='nina'):
               _membro(meias + [(0.94, '#6a2fb4'), (1, '#f2f2f2')], jeans, '#e8e8e8', F), pele, F)
     _cabelo_liso(J, '#17141b')
     c = J['cabeca'].matrix_world.translation
-    vm = estilo.mat_cor(nome + '_bone', '#e02424', 0.5, relevo=False)
+    vm = _fibra(estilo.mat_cor(nome + '_bone', '#e02424', 0.75, relevo=False), '#e02424', (34, 34, 34), 1.15, 0.35)
     copa = _bola(c + Vector((0, 0.04, 0.42)), 0.71, (1, 1, 0.78), vm)
     for v in copa.data.vertices:                                      # achata embaixo: vira copa de boné, não boina
         z = v.co.z
@@ -387,7 +436,7 @@ def gervasio(base=(0, 0, 0), nome='gervasio'):
               face(2, 1, [(1, az)], F), _membro([(0.72, az), (0.78, esc), (1, pele)], az, pele, F),
               _membro([(0.8, az), (0.94, '#6b4024'), (1, '#3c2414')], az, '#3c2414', F), pele, F)
     c = J['cabeca'].matrix_world.translation
-    m = estilo.mat_cor(nome + '_cabelo', '#b4b4bb', 0.6, relevo=False)
+    m = _fibra(estilo.mat_cor(nome + '_cabelo', '#b4b4bb', 0.6, relevo=False), '#b4b4bb', (22, 22, 2), 1.4)
     p = [_bola(c + Vector((0, 0.12, -0.02)), 0.69, (1, 0.96, 0.5), m)]
     for v in p[0].data.vertices:                                      # só a faixa dos lados e da nuca
         if v.co.y < -0.02:
