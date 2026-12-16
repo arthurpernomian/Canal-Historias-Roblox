@@ -3,7 +3,7 @@
 Pedido: "Quero que refaça antes o shorts do preso no armário com a minha crush. Use essa voz" [usuário], sobre a mistura Arthur B na velocidade do Custki
 (`producao/voz/audicao-3d-2026-12-16/`).
 
-- **`narracao.mp3`**: 151,0 s (a antiga tinha 223,4 s). **`palavras.json`**: o tempo de cada uma das 602 palavras (forced alignment da ElevenLabs).
+- **`narracao.mp3`**: 151,0 s (a antiga tinha 223,4 s). **`palavras.json`**: o tempo de cada uma das 602 palavras, no formato do PC (`{"palavras": [[início, fim, "palavra"], ...]}`); o mesmo no formato do `medir_voz.py` em `palavras-elevenlabs.json` (forced alignment da ElevenLabs).
 - Texto (`texto.txt`): o do S04 com a Ana no lugar da Nina ("Ana mora do outro lado do muro da minha casa.", sem o "A", como o PC fez; "a mãe da Ana também").
 - Receita da voz do Kromo 3D:
   1. Matheus (`36rVQA1AOIPwpA3Hg1tC`, biblioteca da ElevenLabs), `eleven_v4`, `language_code` pt, velocidade 1,1 (`gerar.py`; 178 s).
