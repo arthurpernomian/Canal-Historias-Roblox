@@ -1,2 +1,3 @@
 - 16/12/2026 PC: montou a colaboração com a NUVEM (mesmo jeito do Recriando-videos), abriu as tarefas 001 (NUVEM) e 002 (PC).
 - 16/12/2026 NUVEM: começou a tarefa 001; o usuário decidiu que o S04 3D vai ao ar como Short novo.
+- 16/12/2026 PC: entregou a versão final da cena do armário (1080p60, no Drive) e começou a tarefa 002: motor, 4 lugares e os planos de 0 a 48 s.
