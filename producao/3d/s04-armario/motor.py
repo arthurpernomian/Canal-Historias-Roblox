@@ -32,7 +32,8 @@ import cena_s04_armario as cs  # noqa: E402
 
 V = Vector
 estilo, r6 = B.estilo, B.r6
-VOZ = os.path.join(RAIZ, 'roteiros', 's04-preso-no-armario', 'narracao', '02-ana', 'narracao.mp3')
+NARR = os.path.join(RAIZ, 'roteiros', 's04-preso-no-armario', 'narracao')
+VOZ = os.path.join(NARR, '02-ana', 'narracao.mp3')                     # --voz PASTA troca a gravação e ajusta todos os tempos (ritmo.py)
 FX, FR, W = math.pi / 2, math.pi, -math.pi / 2                      # olhar para +X, +Y e -X (0 = para -Y)
 
 # ---------------------------------------------------------------- peças de cenário
@@ -391,8 +392,16 @@ def roda(historia, lugares):
     ap.add_argument('--res', default='540x960')
     ap.add_argument('--amostras', type=int, default=24)
     ap.add_argument('--tela')
+    ap.add_argument('--voz', help='pasta da gravação dentro de narracao/, com narracao.mp3 e palavras.json')
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
     qps = a.qps
+    if a.voz:
+        global VOZ
+        import ritmo
+        VOZ = os.path.join(NARR, a.voz, 'narracao.mp3')
+        r = ritmo.Ritmo(os.path.join(NARR, '02-ana', 'palavras.json'), os.path.join(NARR, a.voz, 'palavras.json'))
+        print(f'voz {a.voz}: {r.iguais:.0%} das palavras iguais')
+        historia = [r.plano(p) for p in historia]
     historia = sorted(historia, key=lambda p: p['t'][0])
     for k, p in enumerate(historia):
         fim = historia[k + 1]['t'][0] if k + 1 < len(historia) and abs(historia[k + 1]['t'][0] - p['t'][1]) < 0.2 else p['t'][1]
