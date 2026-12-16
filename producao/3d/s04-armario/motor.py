@@ -93,6 +93,7 @@ def chave(o, caminho, f):
 
 # ---------------------------------------------------------------- luz por clima
 
+EMIS = []                                                            # (entrada de material que brilha, {clima: força})
 LUZES = []                                                           # (luz, {clima: (energia, cor)})
 
 
@@ -117,8 +118,11 @@ def luz(nome, tipo, pos, alvo, tam, climas, sombra=True, nevoa=1.0):
 
 
 CEU = {}                                                             # clima -> (cor do horizonte, cor do alto, força, névoa)
-CEUS = {'dia': ((0.66, 0.90, 1.0), (0.10, 0.42, 1.0), 1.35, 0.0), 'tarde': ((1.0, 0.62, 0.36), (0.34, 0.34, 0.80), 1.15, 0.0), 'manha': ((1.0, 0.84, 0.62), (0.28, 0.56, 0.96), 1.4, 0.0),
+CEUS = {'dia': ((0.66, 0.90, 1.0), (0.10, 0.42, 1.0), 1.35, 0.0), 'tarde': ((1.0, 0.62, 0.36), (0.34, 0.34, 0.80), 1.15, 0.0), 'manha': ((1.0, 0.72, 0.42), (0.16, 0.46, 0.98), 1.1, 0.0),
         'noite': ((0.16, 0.14, 0.42), (0.02, 0.025, 0.12), 0.55, 0.0), 'dentro': ((0.55, 0.62, 0.8), (0.55, 0.62, 0.8), 0.25, 0.005), 'escuro': ((0.10, 0.13, 0.30), (0.05, 0.07, 0.2), 0.16, 0.004)}
+CEUS.update({'lampada': CEUS['dentro'], 'manha_c': CEUS['dentro'], 'noite_i': ((0.5, 0.45, 0.6), (0.4, 0.4, 0.7), 0.2, 0.005), 'lanterna': ((0.16, 0.16, 0.42), (0.10, 0.11, 0.34), 0.5, 0.005),
+             'noite_c': ((0.16, 0.18, 0.48), (0.09, 0.11, 0.36), 0.25, 0.006)})
+NOITE = ('noite', 'escuro', 'lanterna', 'noite_c')
 
 
 def mundo(cena):
@@ -145,6 +149,15 @@ def mundo(cena):
 CANAIS = ('ombro_d', 'ombro_e', 'abre_d', 'abre_e', 'quadril_d', 'quadril_e', 'tronco', 'lado', 'cab', 'vira', 'tomba', 'z')
 MOLA = {'ombro_d': (2.9, 0.42), 'ombro_e': (2.6, 0.42), 'abre_d': (2.9, 0.45), 'abre_e': (2.6, 0.45), 'quadril_d': (9, 0.9), 'quadril_e': (9, 0.9), 'tronco': (2.6, 0.55), 'lado': (2.4, 0.5),
         'cab': (3.6, 0.5), 'vira': (3.4, 0.55), 'tomba': (2.8, 0.45), 'z': (14, 0.9)}
+# expressões que só esta história usa
+rv.POSES.update({
+    'dorme': rv._p(cima=-34, baixo=34, s_dentro=96, s_fora=84, s_curva=22, bw=46, btopo=16, bbase=34, bred=0.5, dentes=0, lingua=0.3),
+    'vergonha': rv._p(cima=58, baixo=40, dx=34, dy=14, s_dentro=176, s_fora=110, s_curva=10, bw=62, btopo=-16, bbase=18, btorta=26, rubor=1.3, suor=0.7),
+    'apaixonado': rv._p(cima=118, baixo=104, larg=118, red=0.6, iris=84, brilho=1, s_dentro=190, s_fora=160, s_curva=30, bw=120, btopo=-40, bbase=96, lingua=0.8, rubor=1),
+    'tonto': rv._p(cima=60, baixo=52, iris=34, dx=-20, dy=18, s_dentro=150, s_fora=90, s_sobe_e=40, bw=96, btopo=26, bbase=52, btorta=40, treme=0.5, lingua=0.8),
+    'berro': rv._p(cima=104, baixo=-70, larg=112, s_dentro=60, s_fora=170, s_curva=8, s_esp=40, bw=182, btopo=56, bbase=215, bred=0.42, dbaixo=1, lingua=1, treme=0.4, rubor=0.5),
+    'choque2': rv._p(cima=160, baixo=146, larg=146, red=0.54, iris=44, pup=0.55, dy=0, s_dentro=226, s_fora=214, s_curva=32, s_esp=28, bw=64, btopo=44, bbase=84, bred=0.5, rubor=0.8),
+    'grito2': rv._p(cima=150, baixo=130, larg=142, red=0.55, iris=34, s_dentro=232, s_fora=190, s_curva=20, bw=170, btopo=-10, bbase=215, bred=0.45, lingua=1, dbaixo=0.6)})
 JUNTAS = ('raiz', 'tronco', 'pescoco', 'ombro_d', 'ombro_e', 'quadril_d', 'quadril_e')
 
 
@@ -331,7 +344,7 @@ def camera(cena, historia, meus, qps):
             mt = rot.to_matrix()
             dr, ci, tr = mt @ V((1, 0, 0)), V((0, 0, 1)), mt @ V((0, 0, 1))
             tr = V((tr.x, tr.y, 0)).normalized()
-            noite = p['clima'] in ('noite', 'escuro')
+            noite = p['clima'] in NOITE
             for nome, desl, q in (('cine_apoio', None, 0.38), ('cine_principal', -dr * 2.6 + ci * 2.3 + tr * 2.4, 1.7), ('cine_contraluz', dr * 2.2 + ci * 2.6 - tr * 2.6, 2.4)):
                 o = nova[nome]
                 if desl is None:
@@ -341,7 +354,7 @@ def camera(cena, historia, meus, qps):
                 qt = d.to_track_quat('-Z', 'Y')
                 o.rotation_euler = qt.to_euler('XYZ', ant_l[nome]) if nome in ant_l else qt.to_euler()
                 ant_l[nome] = o.rotation_euler.copy()
-                o.data.energy, o.data.color = p['luz'] * q * (0.55 if noite else 1.0), cores[nome][noite]
+                o.data.energy, o.data.color = p['luz'] * q * (1.15 if p['clima'] == 'lanterna' else 0.8 if p['clima'] == 'noite_c' else 0.55 if noite else 1.0), cores[nome][noite]
                 for dono, c in ((o, 'location'), (o, 'rotation_euler'), (o.data, 'energy'), (o.data, 'color')):
                     chave(dono, c, f)
     return cam
@@ -360,6 +373,9 @@ def climas(cena, meus, w):
         f = p['f'][0]
         for s, v in ((mx.inputs[6], (*hor, 1)), (mx.inputs[7], (*alto, 1)), (bg.inputs['Strength'], forca), (vol.inputs['Density'], nevoa)):
             s.default_value = v
+            s.keyframe_insert('default_value', frame=f)
+        for s, c in EMIS:
+            s.default_value = c.get(p['clima'], 0.0)
             s.keyframe_insert('default_value', frame=f)
         for o, c in LUZES:
             e, cor = c.get(p['clima'], (0.0, (1, 1, 1)))
@@ -443,6 +459,8 @@ def roda(historia, lugares):
                     chave(J[n]['raiz'], 'location', f)
     camera(cena, historia, meus, qps)
     climas(cena, meus, w)
+    os.makedirs(a.saida, exist_ok=True)
+    json.dump([(p['nome'], p['lugar'], *p['t']) for p in historia], open(os.path.join(a.saida, 'planos.json'), 'w', encoding='utf-8'))
     ctx = dict(J=J, cena=cena, qps=qps)
     for p in meus:
         if p['acao']:

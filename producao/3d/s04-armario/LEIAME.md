@@ -7,14 +7,18 @@ Tarefa 002 (pedido do usuário em 16/12/2026). Segue a skill `kromo-blocos-3d`. 
 | `motor.py` | O motor de cenas: corpo com mola, rosto, câmera com chicote, luz por clima, para qualquer lugar |
 | `lugares.py` | Os cenários (`rua`, `quarto`, `sala_prof`, `corredor`) e os objetos de mão |
 | `historia.py` | Os planos, em segundos da narração |
+| `lugares2.py` | Armário por dentro, corredor à noite e com balões, cantina, quadra, portão, sala de aula; as mães, os alunos, o Turbinho, o carro e o caderno aberto |
+| `historia2.py` | A abertura nova, os planos de 76 s ao fim e a história inteira (`TUDO`) |
+| `ritmo.py` | Passa os tempos para outra gravação, palavra por palavra |
 | `montar.py` | Grafismos, legenda, contador, voz, música e efeitos |
 
 ## Como rodar
-1. Fotos: `blender -b --python historia.py -- SAIDA --lugar rua --tempos 4.5,9.0` (um lugar por vez).
-2. Render de um lugar: o mesmo sem `--tempos`, com `--res 720x1280 --amostras 24`. Continua de onde parou: quadro pronto não é refeito.
-3. Montagem, com o Python do `kromo3d-venv`: `python montar.py QUADROS SAIDA.mp4 --de 0 --ate 48.2`.
+1. Fotos: `blender -b --python historia2.py -- SAIDA --lugar rua --tempos 4.5,9.0` (um lugar por vez).
+2. Render de um lugar: o mesmo sem `--tempos`, com `--voz 03-kromo-3d --res 720x1280 --amostras 24`. Continua de onde parou: quadro pronto não é refeito.
+3. Montagem, com o Python do `kromo3d-venv`: `python montar.py QUADROS SAIDA.mp4` (já usa a voz nova).
+4. A cena do armário aprovada entra com `KROMO_VOZ=03-kromo-3d KROMO_QPS=30 blender -b --python cena_viva.py -- QUADROS --res 720x1280 --amostras 24`: ela cria só os quadros dela, no ritmo da voz nova.
 
 ## Onde está
-- **0 a 48,2 s:** planos prontos e conferidos em fotos; prévia renderizando em 16/12/2026.
-- **48,2 a 77,2 s:** é a cena do armário aprovada (`producao/testes/2026-12-16-bonecos-blocos/cena_viva.py`); versão final pronta, também no Drive.
-- **77 a 223 s:** falta. Lugares: quintais (mães), armário por dentro (lanterna), cantina, corredor à noite e com balões, quadra à noite, portão, sala de aula. Personagens: as duas mães e o Turbinho.
+- Todos os planos prontos e conferidos em fotos (16/12/2026). Prévia inteira em 720x1280 na voz nova, conferida em folhas de quadros: 4.598 quadros (153 s).
+- Corrigido na conferência: o placar fica 148 a 148 depois que a Ana pinta, as mochilas não somem no fim e a abertura não corta os rostos.
+- Falta: o usuário avaliar a prévia; depois a versão final em 1080x1920 a 60 quadros (`--qps 60`, `KROMO_QPS=60`).

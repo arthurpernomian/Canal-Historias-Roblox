@@ -1557,6 +1557,9 @@ velocidade de fala do Cutski") escolheu: "Quero que refaça antes o shorts do pr
 de falar do Matheus (eleven_v4) com o timbre da voz clonada do usuário "Arthur jovem 02" (Voice Changer), na velocidade do Custki (uns 7 sílabas por segundo,
 pausas curtas). Receita: `roteiros/s04-preso-no-armario/narracao/03-kromo-3d/LEIAME.md`. Os Shorts 2D continuam com a voz 3.
 
+**16/12/2026, a abertura e a voz do S04 em 3D:** [usuário] "Troca o áudio. A primeira cena eu quero que apareça de perto o rosto do Kromo e da Ana envergonhados" e "Eu quero na voz que
+desenvolvemos da mistura acelerada Arthur jovem 03 com o Matheus". A abertura virou três planos de perto (os dois, o Kromo, a Ana). Na conta da ElevenLabs não existe "Arthur jovem 03"; a mistura
+desenvolvida e acelerada é Matheus + "Arthur jovem 02", gravada em `narracao/03-kromo-3d`, e foi a usada [minha escolha, avisada ao usuário].
 **16/12/2026, o som do S04 3D:** [usuário] "Eu preciso de uma música no fundo que chame mais a atenção e efeitos sonoros mais chamativos. A parte do audio é
 extremamente importante... igual as que o ryex coloca nos vídeos dele. os efeitos sonoros também". Mandou um guia de áudio para testar e pediu: "Não salve esse
 arquivo que eu te mandei por enquanto. Quero testar usar ele e se for bom a gente adiciona" (não está no repositório). Feito: `roteiros/s04-preso-no-armario/som-3d/`

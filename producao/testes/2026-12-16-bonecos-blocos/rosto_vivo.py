@@ -199,7 +199,7 @@ def _olho_modelo(im, q, s, x):
     elif mo == 'suave':                                             # mulher: amêndoa, delineado com a ponta para cima, cílios curtos, dobra da pálpebra
         L, cima, baixo = L * 0.90, cima * 0.98 + 8, baixo * 0.92 + 4 if baixo > 0 else baixo
         dentro, fora = (x - s * L, OY + 16 - cai), (x + s * L, OY - 14 + cai)
-        sup = _curva(dentro, fora, max(cima, 24), 0.8)
+        sup = _curva(dentro, fora, cima if q['cima'] < 0 else max(cima, 24), 0.8)                      # cima negativa = olho fechado de sono
         if not fechado:
             inf = _curva(dentro, fora, -baixo, 0.8)
             r = q['iris'] * (1.0 if susto else 1.10)
@@ -410,7 +410,7 @@ def numeros(t, falas, piscadas, olhares, voz=None, qps=30):
         a, e = POSES[falas[i - 1][1]], elastico((t - t0) / dur)
         q = {k: a[k] + (b[k] - a[k]) * e for k in b}
     for k in ('suor', 'lagrima', 'pavor', 'veia', 'rubor', 'olheira', 'brilho', 'ruga', 'dentes', 'dbaixo', 'cerra', 'lingua', 'treme'):
-        q[k] = min(1.0, max(0.0, q[k]))
+        q[k] = min(1.3 if k == 'rubor' and b[k] > 1 else 1.0, max(0.0, q[k]))
     q['red'], q['bred'], q['pup'] = max(0.4, q['red']), max(0.36, q['bred']), min(0.7, max(0.3, q['pup']))
     if i + 1 < len(falas) and 0 < falas[i + 1][0] - t < 0.1:                         # antecipação: aperta os olhos um instante antes
         q['cima'] *= 0.72

@@ -335,6 +335,31 @@ def pos(cena):
     pos_antes(cena)
     if '--simples' not in ARGS:
         acabamento.tratamento(cena)
+    if os.environ.get('KROMO_VOZ'):
+        no_ritmo(cena)
+        os._exit(0)
+
+
+def no_ritmo(cena):
+    """A cena dentro do Short S04: cada quadro da voz nova pega o momento certo da cena (KROMO_VOZ = pasta da gravação, KROMO_QPS)."""
+    import bisect
+    sys.path.insert(0, os.path.join(AQUI, '..', '..', '3d', 's04-armario'))
+    import ritmo
+    narr, qps = os.path.join(AQUI, '..', '..', '..', 'roteiros', 's04-preso-no-armario', 'narracao'), int(os.environ.get('KROMO_QPS', 30))
+    r = ritmo.Ritmo(os.path.join(narr, '02-ana', 'palavras.json'), os.path.join(narr, os.environ['KROMO_VOZ'], 'palavras.json'))
+    saida = os.path.abspath(sys.argv[sys.argv.index('--') + 1])
+    cortes = [round(p['t0'] * cs.QPS) + 1 for p in PLANOS[1:]] + [10 ** 6]
+    for n in range(round(r.novo(48.2) * qps) + 1, round(r.novo(76.35) * qps) + 1):
+        arq = os.path.join(saida, f'q{n:05d}.png')
+        if os.path.exists(arq) and os.path.getsize(arq):
+            continue
+        a, b = (max(0.0, r.velho((n - 1 + k) / qps) - 48.2) * cs.QPS + 1 for k in (0, 1))
+        prox = cortes[bisect.bisect_right(cortes, a)]
+        cena.render.motion_blur_shutter = max(0.01, min(0.5 * (b - a), 0.95 * (prox - a)))         # o borrão não passa do corte
+        cena.frame_set(int(a), subframe=a - int(a))
+        cena.render.filepath = arq
+        bpy.ops.render.render(write_still=True)
+    print('ritmo: cena do armário pronta', flush=True)
 
 
 cs.animar_r6, cs.pos = animar, pos
