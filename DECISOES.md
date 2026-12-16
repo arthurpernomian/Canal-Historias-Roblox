@@ -1586,3 +1586,6 @@ Numbers +3 dB; 5 músicas livres do Mixkit no estilo dela em audição (detalhes
 
 **16/12/2026, som final do S04 3D:** [usuário] "Mantenha a Numbers no começo". O som final é a versão 6 (Drive, `Kromo entregas/2026-12-16-s04-3d-som-final-numbers-v6.mp3`).
 As 5 músicas livres no estilo da Numbers ficam anotadas em `roteiros/s04-preso-no-armario/som-3d/LEIAME.md` para outros vídeos.
+
+**16/12/2026, título do S04 3D [minha escolha]:** "24 HORAS TRANCADO COM A MINHA CRUSH 🔒" (3 a 6 palavras em maiúsculas, como pede o teste de 10/12; diferente do
+título do S04 2D, que continua no ar). Pacote: `roteiros/s04-preso-no-armario/postagem-3d.json`.

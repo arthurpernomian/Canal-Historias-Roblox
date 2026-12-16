@@ -5,3 +5,4 @@
 - 16/12/2026 NUVEM: voz do Kromo 3D escolhida pelo usuário; narração do S04 com ela pronta (03-kromo-3d, 151 s); recado ao PC.
 - 16/12/2026 NUVEM: som do S04 3D (Ryex analisado, 9 trechos de música do Kevin MacLeod, 81 efeitos do Mixkit, mixar_som.py); recado ao PC.
 - 16/12/2026 NUVEM: som final do S04 3D com a Numbers (Drive, Kromo entregas); pasta Músicas criada no Drive; recado ao PC.
+- 16/12/2026 NUVEM: som final aprovado (v6, Numbers); tarefa 001 feita; postagem-3d.json do S04 3D pronto; recado ao PC.
