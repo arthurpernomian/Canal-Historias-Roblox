@@ -2,6 +2,7 @@
 
 Atualizado em 16/12/2026 (KROMO · NUVEM).
 
-- Fazendo: tarefa 001 (voz do S04 com a Ana e roteiro de cenas).
-- Decidido pelo usuário hoje: o S04 em 3D vai ao ar como **Short novo** ("Short novo no ar"); o 2D continua no ar.
-- Esperando o usuário: as imagens do S07 e do S08 (pedidos de 13/12).
+- Feito: voz do Kromo 3D escolhida e narração do S04 (`roteiros/s04-preso-no-armario/narracao/03-kromo-3d/`); som completo do S04 3D (`som-3d/`; final com a
+  Numbers no Drive, `Kromo entregas/2026-12-16-s04-3d-som-final-numbers.mp3`); pasta de músicas do usuário no Drive (`Canais/Histórias Roblox/Músicas`).
+- Fazendo: tarefa 001, falta o roteiro de cenas (`roteiros/s04-preso-no-armario/cenas-3d.md`).
+- Esperando o usuário: as imagens do S07 e do S08.

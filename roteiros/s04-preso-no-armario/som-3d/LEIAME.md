@@ -63,3 +63,14 @@ Este trabalho seguiu o guia (mapa de som por cena, assinatura sonora, tema recor
   áudio do vídeo dele, com os efeitos dele junto) [minha escolha].
 - Para pôr: o usuário manda o arquivo da música; o Demucs tira a voz de quem canta (fica só a batida); entra no mapa como `"numbers": {"arquivo": ...}` no
   lugar da `polka` do 1º trecho (o `mixar_som.py` já aceita arquivo local, fora do git).
+
+## Versão 5, a final (16/12/2026): Numbers no começo
+- O usuário: "Eu aceito o risco"; "Está no Drive. Crie uma pasta para eu mandar músicas também. Está no canal histórias roblox" [usuário].
+- A música veio do Drive (`Canais/Histórias Roblox`, "TEMPOREX - Numbers (Lyrics)...mp4"). O Demucs tirou a voz (na original, canto até uns 55 s; depois só
+  batida); o classificador não acha canto na batida que ficou [medido]. Entra do segundo **10,26** da música, o mesmo ponto em que o Ryex começa (achado pela
+  comparação de acordes, semelhança 0,88), e vai até o "Clec". O resto é a versão 4 (plim alto; o fim continua com a Pixel Peeker Polka).
+- Resultado: 153,3 s, −11,5 LUFS, música −8,3 dB em relação à voz; transcrição 98,7% igual à voz sozinha [medido].
+- **Fora do git** (o repositório é público e a música tem dono): o arquivo final está no Drive, `Kromo entregas/2026-12-16-s04-3d-som-final-numbers.mp3`
+  (ID `13SZjIUtUftFJAHHZCTW2RrE6ZbcPdbll`). A batida fica só em `producao/som-cache/musica/numbers-sem-voz.wav` (fora do git); para mixar de novo,
+  baixar o vídeo do Drive e passar no Demucs (`python3 -m demucs -n htdemucs --two-stems=vocals`). O `s04-som-completo.mp3` do git é a versão 4.
+- Pasta nova para o usuário mandar músicas: Drive `Canais/Histórias Roblox/Músicas` (ID `1y9U3R01ZGM2UIM_g3ID0xWcc0gBAesVj`).

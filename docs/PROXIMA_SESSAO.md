@@ -30,6 +30,10 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 - Responda em português do Brasil, em linguagem simples. O usuário quer a sessão
   independente e rápida, com propostas prontas para aprovar.
 
+> **16/12/2026 (KROMO · NUVEM):** voz do Kromo 3D escolhida (a do usuário, jeito do Matheus, velocidade do Custki; `roteiros/s04-preso-no-armario/narracao/03-kromo-3d/`).
+> Som do S04 3D pronto (`roteiros/s04-preso-no-armario/som-3d/LEIAME.md`; final com a Numbers no Drive, `Kromo entregas`). Pasta de músicas do usuário no Drive:
+> `Canais/Histórias Roblox/Músicas` (ID `1y9U3R01ZGM2UIM_g3ID0xWcc0gBAesVj`). Falta da tarefa 001: o roteiro de cenas para o PC. S07 e S08 esperam imagens.
+
 ## 1. Próximos passos, em ordem
 
 > **15/12/2026 [usuário]: o usuário quer aprender a recriar qualquer vídeo.** Curso em `docs/curso-recriar-videos/LEIAME.md` (como cada aula funciona e onde parou). Aula 01: esperando o vídeo de referência.

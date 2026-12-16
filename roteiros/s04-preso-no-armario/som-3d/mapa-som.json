@@ -37,8 +37,9 @@
    "credito": "\"Run Amok\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
   },
   "numbers": {
-   "arquivo": "(esperando o arquivo da música \"Numbers\", TEMPOREX)",
-   "credito": "Numbers - TEMPOREX"
+   "arquivo": "../../../producao/som-cache/musica/numbers-sem-voz.wav",
+   "credito": "Numbers - TEMPOREX (música com dono; o usuário aceitou o risco de reivindicação, 16/12/2026)",
+   "origem": "Drive, Canais/Histórias Roblox, \"TEMPOREX - Numbers (Lyrics)...mp4\" (ID 1GVXHsurEC6UtUNUpDS-juNtaNd70Cu2n); voz tirada pelo Demucs htdemucs (two-stems)"
   }
  },
  "efeitos": {
@@ -345,13 +346,13 @@
  },
  "trilha": [
   {
-   "musica": "polka",
+   "musica": "numbers",
    "de": 0,
    "ate": 199,
-   "pos_s": 0,
+   "pos_s": 10.26,
    "entra_s": 0.02,
    "corte_seco": true,
-   "nota": "abertura até o Clec: brincadeira, ritmo"
+   "nota": "abertura até o Clec: Numbers (TEMPOREX) sem a voz, do mesmo ponto que o Ryex usa (10,3 s)"
   },
   {
    "musica": "misterio",

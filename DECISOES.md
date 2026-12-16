@@ -1576,3 +1576,7 @@ muda a regra "não copiar música das referências" a pedido dele; esperando o a
 
 **16/12/2026, a Numbers no S04 3D:** [usuário] "Eu aceito o risco" (da reivindicação de direitos autorais no YouTube por usar "Numbers", do TEMPOREX, no começo).
 Esperando o arquivo da música, mandado pelo usuário; depois: Demucs tira a voz, entra no 1º trecho do `mapa-som.json` e sai a versão final do som.
+
+**16/12/2026, pasta de músicas e som final do S04 3D:** [usuário] "Está no Drive. Crie uma pasta para eu mandar músicas também. Está no canal histórias roblox".
+Criada `Canais/Histórias Roblox/Músicas` no Drive (ID `1y9U3R01ZGM2UIM_g3ID0xWcc0gBAesVj`): músicas que o usuário mandar vêm de lá. Som final do S04 3D com
+a Numbers sem voz no começo: Drive `Kromo entregas/2026-12-16-s04-3d-som-final-numbers.mp3` (fora do git, porque a música tem dono e o repositório é público).
