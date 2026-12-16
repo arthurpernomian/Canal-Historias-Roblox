@@ -40,3 +40,21 @@ O PC novo aparece como **PICHAUP-GJ8S4KT** e tem 6 pastas na lista: Canal-Histor
 Canal-shorts-mist-rio, Canal-Teorias e Canal-Filosofico01. As 6 aparecem como "não disponível" para a nuvem.
 O usuário contou: "Quando eu desfixo as pastas elas somem" [usuário]. Por isso as pastas devem continuar fixadas.
 O DESKTOP-AFGHE0A continua na lista com 4 pastas.
+
+## Conferido no PC em 15/12/2026
+
+- **Pastas:** só faltava o `kubo`, que foi baixado [observado]. `Canal-Ciencia` e `Canal-shorts-mist-rio` estão vazias
+  porque os repositórios no GitHub ainda não têm nada [observado].
+- **Versões:** app do Claude 19.9903.1.0 e Claude Code 2.1.347, as últimas em 15/12/2026. Nada para atualizar.
+- **O que funciona:** abrir a sessão no PC e acompanhar pelo celular ou pelo claude.ai. "Connect new sessions to Remote
+  Control" e manter o PC acordado estão ligados [observado].
+- **Por que a nuvem diz "não disponível":** a documentação só fala em **Mac e Linux** para uma sessão da nuvem usar a pasta
+  do computador (teste, desde 30/11/2026); o Windows não é citado. É a causa mais provável, não confirmada.
+- **Para testar mesmo assim:** app do Claude → Configurações → Claude Code → Remote Control; ligar "Let your phone and
+  claude.ai start sessions here" e "Let cloud sessions run commands here in auto mode" (clicar em Allow); deixar o app
+  aberto e testar numa sessão **nova** da nuvem.
+- O comando `claude remote-control` só dá acesso às sessões do PC; não libera pastas para a nuvem.
+
+Fontes: https://code.claude.com/docs/en/remote-control.md ,
+https://code.claude.com/docs/en/claude-code-on-the-web.md e
+https://claude.com/changelog/local-folders-in-cloud-sessions

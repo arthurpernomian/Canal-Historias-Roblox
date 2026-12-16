@@ -356,6 +356,7 @@ requisições. Se um script pedir a chave, use o valor `proxy-injected`.
 
 ### Páginas publicadas (Artifacts)
 
+- Bonecos no Blender (prévia de 29 s, 15/12/2026): https://claude.ai/artifact/Q8BNhZmA8EP58gBGAxRYA3 (privada).
 - Biblioteca visual: https://claude.ai/artifact/KY919mLPwW5QYSrce9oRTp
   (versão 7; qualquer pessoa com o link abre). Para publicar de novo: gere com
   `python3 -I ferramentas/biblioteca_visual.py --assets assets --saida PASTA/biblioteca-visual.html`
@@ -535,6 +536,7 @@ As 11 perguntas de 10/12/2026 foram respondidas na sessão "Canal Kromo 08" (res
 
 ## 7. O que mudou no fim da sessão
 
+- 15/12/2026, 9ª parte (no PC): **os 4 bonecos do Studio foram exportados e atuam no Blender**, na cena do S04 em plano único de 29 s, com voz, música, efeitos e legenda (prévia 540x960, 30 qps; link da página na linha "Bonecos no Blender" da parte 4, "Páginas publicadas"). O usuário ainda não avaliou. **Próximo:** ouvir a avaliação; depois o cenário com Sketchfab e Poly Haven e a versão final em 1080x1920 a 60 qps. Como rodar e defeitos: `producao/testes/2026-12-15-bonecos-blender/LEIAME.md`. As malhas ficam só no PC (`Projetos\Kromo3D\bonecos-export`), porque são de criadores do Roblox e o repositório é público. Também: o `kubo` foi baixado; app do Claude e Claude Code na última versão; resposta sobre o Remote Control em `docs/remote-control-pastas.md`.
 - 15/12/2026, 8ª parte: **3ª versão dos 4 bonecos no Studio** (mais finos, a pedido do usuário; boné de lado, moletom com capuz, macacão, casaco aberto, sorriso), salva em arquivo. O projeto agora fica em `C:\Users\Pichau\Desktop\Projetos\Kromo3D\Canal-Historias-Roblox`. O usuário ainda não avaliou. **Próximo:** exportar para o Blender (precisa do mouse do PC livre) e ajustar pela avaliação. Detalhes: `producao/testes/2026-12-15-bonecos-studio/LEIAME.md`.
 - 15/12/2026, 7ª parte: **1ª versão dos 4 bonecos montada no Roblox Studio** (a ponte MCP funcionou), com corpo em blocos com mãos e roupas 3D do catálogo, sem comprar nada. O usuário ainda não avaliou. Script para refazer, fotos, diferenças e próximos passos: `producao/testes/2026-12-15-bonecos-studio/LEIAME.md`. **Próximo:** ouvir a avaliação, trocar as peças que destoam, exportar e levar ao Blender.
 - 15/12/2026, 6ª parte: **Roblox Studio ligado ao Claude Code** (feito pela sessão, com o controle da tela): no Studio em português, com um lugar aberto, o botão "MCP off" no canto de baixo à direita abre "Configurações do Assistente > Servidores MCP"; ligado "Ativar o Studio como servidor MCP"; "Data access", ChatGPT (codex) e Visual Studio Code ficaram **desligados**. No Claude Code: `claude mcp add --transport stdio -s user Roblox_Studio -- cmd.exe /c C:\Users\Pichau\AppData\Local\Roblox\mcp.bat` (status "Connected"). **A ponte só aparece numa sessão nova**, com o Studio aberto. Próximo: na sessão nova, montar os 4 bonecos no Studio (roupas do catálogo), exportar e levar ao Blender.

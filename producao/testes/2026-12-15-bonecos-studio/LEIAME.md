@@ -51,7 +51,6 @@ mochila apareceram e a Nina ganhou cabelo com franja.
 - Nina: as joelheiras são blocos lisos.
 - Seu Gervásio: macacão azul-petróleo, não azul-royal; botina quase preta.
 
-## Exportar para o Blender: ainda não feito
+## Exportar para o Blender: feito em 15/12/2026
 
-"Export Selection" (botão direito no boneco ou menu Arquivo) só aceita o mouse de verdade. Em 15/12 a sessão pediu o
-controle da tela, mas o botão do mouse estava pressionado no PC e o Studio não recebeu os cliques. Tentar de novo com o PC livre.
+Os 4 foram exportados e já atuam na cena do S04. Como exportar e como rodar: `../2026-12-15-bonecos-blender/LEIAME.md`.
