@@ -237,3 +237,9 @@ de custo abaixo] Escolha do usuário.
 - Vagas de voz na conta: 3 em uso, a Cicero, a Criada 1 e a "Kromo - narrador
   (voz 3)". A Cicero e a Criada 1 não vão mais ser usadas; dá para tirar as
   duas da conta se o usuário quiser.
+
+## A voz do Kromo no 3D (16/12/2026)
+
+Escolhida pelo usuário depois de 4 audições ("Use essa voz"): o jeito de falar do Matheus (eleven_v4) + o timbre da "Arthur jovem 02" (Voice Changer) + a
+velocidade do Custki. Audições em `producao/voz/audicao-3d-2026-12-16/`; receita e primeira narração (S04) em
+`roteiros/s04-preso-no-armario/narracao/03-kromo-3d/`. Só no 3D; os Shorts 2D seguem com a voz 3.

@@ -1550,3 +1550,9 @@ será postado como um Short novo; o S04 em 2D continua no ar.
 
 **16/12/2026, voz nova do Kromo no 3D:** [usuário] "Vamos mudar a voz do kromo também nesse novo modelo 3D" e "Mande modelos de vozes jovens rápidas do eleven v4. pode ser
 vozes femininas também e pode ser em outros idiomas". A voz 3 continua nos Shorts 2D; no 3D, a voz sai de uma audição no modelo eleven_v4 (escolha do usuário).
+
+**16/12/2026, a voz do Kromo no 3D:** [usuário] depois das audições ("Eu gostei do jeito que a voz 2 fala... queria o timbre da voz 7", "Quero que faça o teste
+colocando a minha voz Arthur jovem 02 na entonação e expressividade da voz 2", "Gere mais um áudio mistura Arthur B um pouco mais rápido", "Adeque na mesma
+velocidade de fala do Cutski") escolheu: "Quero que refaça antes o shorts do preso no armário com a minha crush. Use essa voz". A voz do Kromo 3D é o jeito
+de falar do Matheus (eleven_v4) com o timbre da voz clonada do usuário "Arthur jovem 02" (Voice Changer), na velocidade do Custki (uns 7 sílabas por segundo,
+pausas curtas). Receita: `roteiros/s04-preso-no-armario/narracao/03-kromo-3d/LEIAME.md`. Os Shorts 2D continuam com a voz 3.

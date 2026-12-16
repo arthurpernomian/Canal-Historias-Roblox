@@ -1,3 +1,4 @@
 - 16/12/2026 PC: montou a colaboração com a NUVEM (mesmo jeito do Recriando-videos), abriu as tarefas 001 (NUVEM) e 002 (PC).
 - 16/12/2026 NUVEM: começou a tarefa 001; o usuário decidiu que o S04 3D vai ao ar como Short novo.
 - 16/12/2026 NUVEM: o usuário pediu voz nova para o Kromo no 3D (Eleven v4); audição em andamento; avisado o PC para não amarrar a animação aos tempos.
+- 16/12/2026 NUVEM: voz do Kromo 3D escolhida pelo usuário; narração do S04 com ela pronta (03-kromo-3d, 151 s); recado ao PC.
