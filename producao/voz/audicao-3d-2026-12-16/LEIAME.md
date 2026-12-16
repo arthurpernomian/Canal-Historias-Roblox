@@ -13,3 +13,10 @@ femininas também e pode ser em outros idiomas".
 - Feito: a gravação da voz 2 passou pelo Voice Changer (fala para fala) com a voz 7 (Keren): `m1-vc2` (eleven_voice_changer_v2), `m2-sts` e `m3-sts-fiel`
   (eleven_multilingual_sts_v2; a C com similaridade 1,0). Tom medido: voz 2 162 Hz, voz 7 267 Hz, misturas 258 a 275 Hz; a A varia mais (73 Hz, a mais expressiva) [medido].
   O tempo da fala fica igual ao da voz 2 (17,9 s). Vídeo `mistura-voz2-voz7.mp4` enviado ao usuário. Escolha: (a preencher).
+
+## Teste com a voz do usuário (16/12/2026)
+
+- Pedido: "Quero que faça o teste colocando a minha voz Arthur jovem 02 na entonação e expressividade da voz 2" [usuário].
+- A voz 2 passou pelo Voice Changer com a "Arthur jovem 02" (`y5jlc4QZgxwZaDDpHwNa`, clonada pelo usuário): `a1-vc2` (A), `a2-sts` (B), `a3-sts-fiel` (C);
+  `a0-arthur-direto` é a voz dele lendo o texto direto no v4, para comparar. Tom medido: Arthur direto 217 Hz; A 220 Hz e a mais expressiva (variação 75),
+  B 209 Hz (33), C 210 Hz (45); voz 2 162 Hz (37) [medido]. Vídeo `mistura-voz2-arthur.mp4` enviado ao usuário. Escolha: (a preencher).
