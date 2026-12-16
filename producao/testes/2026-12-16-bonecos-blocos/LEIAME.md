@@ -1,0 +1,27 @@
+# Bonecos de blocos (16/12/2026)
+
+Pedido do usuário, com 10 imagens (`cerebro/biblia/referencias-blocos/`): "O que eu gosto: Expressão faciais muito
+expressivas, o formato dos olhos, boca. O personagem principal tem um contorno mais forte de preto, que deixa ele
+destacado. Quero que você use o mesmo modelo de corpo para os nossos avatares. Faça o kromo igual esse personagem de
+vermelho, mas com a camisa e tenis verdes. Sem cabelo e um pintinho amarelo na cabeça."
+
+| Arquivo | O quê |
+|---|---|
+| `rostos.py` | 10 olhos e 11 bocas desenhados por código (nossos, não copiados); `python -I rostos.py folha.png` gera uma folha |
+| `blocos.py` | `kromo()`, `nina()`, `gervasio()`, `professora()`, `contorno()`, `pintinho()`, `lagrimas()` |
+| `conferir.py` | fotos: `blender -b --python conferir.py -- SAIDA [kromo rostos grupo]` |
+| `kromo-corpo.png`, `kromo-rostos.png`, `grupo.png` | as fotos desta versão |
+
+- Corpo: tronco 2 x 2 x 1, braços e pernas 1 x 2 x 1, quina quase viva, sem mãos nem dobra de cotovelo e joelho.
+- Só o Kromo tem borda preta forte (pintada) e contorno preto (casca). Os outros têm só uma sombra leve nas bordas.
+- Olho azul só no Kromo; os outros, castanho [minha escolha].
+- Não usa malhas do Roblox Studio.
+
+## Falta
+1. O usuário avaliar.
+2. Pôr estes bonecos na cena do S04 (`../2026-12-15-bonecos-blender/cena.py`). Eles não têm dedos nem cotovelo: tirar
+   `bs.dedos` e `bs.dobra`, e rever cadeado, chaveiro, pizza e câmera.
+3. Erros da cena que o usuário apontou em 16/12: **a menina atravessa a porta** e **a ventilação está bugada**.
+   Ele pediu colisão nos objetos, só nos que têm interação (os armários do corredor não precisam).
+   - Porta (`cs.PORTA`, 1,85 a 3,35 s): a Nina passa enquanto a folha ainda abre para o corredor.
+   - Ventilação (`furo_ventilacao` em `cena_plano_unico.py`): sobra um pedaço de parede dentro do furo e aparece o amarelo do corredor.
