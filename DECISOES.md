@@ -1618,3 +1618,4 @@ suspensa/ação". Trocada por "Volatile Reaction" (Kevin MacLeod), com Five Armi
 
 **16/12/2026, S04 3D postado:** [usuário, na conversa da KROMO · PC] "O vídeo da crush ficou bom, pode postar". Agendado por mim no próximo horário livre
 (regra de 11/12): 17/12/2026 às 12h, https://youtu.be/9-0V0zITXr0. A versão final do PC tem a voz mais alta que a trilha v6 (o usuário aprovou o vídeo assim).
+- 16/12/2026 (PC), horário do render [usuário]: "Eu vou deixar os vídeos do kromo para renderizar quando estiver dormindo" e "Só volte meia noite a produzir". Renders do canal de madrugada, umas 8 h; o usuário vai criar mais Shorts para encher esse tempo.
