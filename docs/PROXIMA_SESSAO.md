@@ -4,7 +4,7 @@
 
 Atualizado em 10/12/2026, pela sessão "Canal Kromo 08" (trabalhou na branch principal,
 `claude/cloud-environment-setup-sj2adr`, e mandou tudo também para `claude/amazing-heisenberg-q4qv20`).
-**Uma sessão por vez** neste repositório [usuário, 10/12/2026].
+**Duas sessões desde 16/12/2026** [usuário]: KROMO · PC e KROMO · NUVEM. Ler o `COLABORACAO.md` antes de tudo.
 
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os

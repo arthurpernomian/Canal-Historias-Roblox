@@ -1540,3 +1540,7 @@ Em aberto: o nome da menina e a versão final em 1080x1920 a 60 qps.
 autorizada ("pode fazer"), com os planos de 11 s e 28 s corrigidos; "Depois de terminar sua tarefa, refaça o shorts do preso no armário com minha crush nesse estilo
 3D". Biblioteca: `cerebro/biblioteca/kromo-3d/`, página https://claude.ai/artifact/HfGLUW5KK79wc3vFNJgFES. Para o Short: a narração do S04 (224 s) diz "Nina" em duas frases (aos 5,0 s e aos 217,5 s);
 com a Ana, elas precisam ser regravadas.
+
+**16/12/2026, duas sessões:** [usuário] "Eu preciso rodar o projeto do kromo 3D em sessão com ambiente local e ambiente na nuvem e eu qeuro que cada sessão desempenhe o que tem de melhor...
+Elas precisam conversar e andar juntas. São ambas o mesmo projeto." e "Organize e crie nomes faceis de identificar". Substitui a regra de 10/12 (uma sessão por vez). Regras em
+`COLABORACAO.md`; nomes: KROMO · PC e KROMO · NUVEM [minha escolha].

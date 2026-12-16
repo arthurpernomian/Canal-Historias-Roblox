@@ -1,0 +1,3 @@
+# Arquivos em que as duas sessões só ACRESCENTAM linhas no fim: o git junta as duas versões sozinho, sem conflito.
+DECISOES.md merge=union
+coordenacao/diario.md merge=union

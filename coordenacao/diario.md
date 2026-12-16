@@ -1,0 +1,1 @@
+- 16/12/2026 PC: montou a colaboração com a NUVEM (mesmo jeito do Recriando-videos), abriu as tarefas 001 (NUVEM) e 002 (PC).

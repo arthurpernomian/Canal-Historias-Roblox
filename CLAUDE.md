@@ -42,7 +42,8 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - **Nada se perde entre sessões:** decisão nova vai no mesmo dia para o `DECISOES.md` (data
   + linha no "Registro") e, se mudar algo, para cá. Arquivos que o usuário manda pelo chat
   vão para o repositório.
-- **Uma sessão por vez** neste repositório (10/12/2026): duas juntas deram conflito.
+- **Duas sessões, um projeto** (16/12/2026 [usuário]; substitui "uma sessão por vez"): **KROMO · PC** (3D, render, arquivos grandes) e **KROMO · NUVEM** (história, voz, postagem,
+  desempenho). Conversam pelo repositório. **Ler o `COLABORACAO.md` no começo de toda sessão**: diz quem escreve em qual arquivo. Só uma sessão de cada lado por vez.
 - **Arquivos para o usuário ver:** pelo chat (SendUserFile, até 400 MB, copiado antes para
   o scratchpad); ele não abre os caminhos do repositório.
 - **Chaves e tokens:** nunca no chat nem no repositório; o usuário põe no ambiente.
