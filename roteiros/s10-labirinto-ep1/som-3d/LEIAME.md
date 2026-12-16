@@ -12,3 +12,4 @@
 - **Versão 2 (16/12/2026):** "Eu quero mudar só a segunda música de fundo que começa no segundo dezesseis mais ou menos. Precisa ser uma musica de
   suspensa/ação" [usuário]. A 2ª música (os homens de capuz, 14,6 a 26,5 s) virou **Volatile Reaction** (Kevin MacLeod, ação com tímpanos, 156 BPM),
   a partir do segundo 30 dela (onde já está forte), +1 dB. Outras duas mixadas para comparar: Five Armies (do 27 s) e Hitman (do 12 s); audição enviada ao usuário.
+  O usuário escolheu a Volatile Reaction: "Fica a opção 1" (16/12/2026).

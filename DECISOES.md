@@ -1612,4 +1612,4 @@ virou "Quem não sair... nunca mais volta pra casa" (a série foi ajustada a iss
 "voz_robo" (a sombra) [minha escolha].
 
 **16/12/2026, S10, 2ª música:** [usuário] "Eu quero mudar só a segunda música de fundo que começa no segundo dezesseis mais ou menos. Precisa ser uma musica de
-suspensa/ação". Trocada por "Volatile Reaction" (Kevin MacLeod) [minha escolha], com Five Armies e Hitman em audição.
+suspensa/ação". Trocada por "Volatile Reaction" (Kevin MacLeod), com Five Armies e Hitman em audição; o usuário escolheu: "Fica a opção 1" (a Volatile Reaction).
