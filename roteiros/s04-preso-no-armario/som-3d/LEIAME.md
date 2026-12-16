@@ -74,3 +74,14 @@ Este trabalho seguiu o guia (mapa de som por cena, assinatura sonora, tema recor
   (ID `13SZjIUtUftFJAHHZCTW2RrE6ZbcPdbll`). A batida fica só em `producao/som-cache/musica/numbers-sem-voz.wav` (fora do git); para mixar de novo,
   baixar o vídeo do Drive e passar no Demucs (`python3 -m demucs -n htdemucs --two-stems=vocals`). O `s04-som-completo.mp3` do git é a versão 4.
 - Pasta nova para o usuário mandar músicas: Drive `Canais/Histórias Roblox/Músicas` (ID `1y9U3R01ZGM2UIM_g3ID0xWcc0gBAesVj`).
+
+## Versão 6 (16/12/2026): Numbers mais alta e músicas livres no mesmo estilo
+- O usuário: "Procure músicas livres no mesmo estilo também. Deixe a música Numbers mais alta no começo. Uns 40% mais alta" [usuário].
+- Numbers **+3 dB** (40% a mais de volume) no 1º trecho. Com isso o "Às cinco" sumiu debaixo dela (a transcrição ouvia "Assim que"; já acontecia de leve na v5):
+  o tique-taque saiu de cima da palavra e a música abaixa 8 dB só em volta dela (`"baixas"` no mapa; o `mixar_som.py` aceita isso agora).
+  Transcrição: **99,3% igual à voz sozinha** [medido]. Arquivo no Drive: `Kromo entregas/2026-12-16-s04-3d-som-final-numbers-v6.mp3` (ID `1Urx1Gi8a7A0jo7goEVSbJqCFTKIuToxj`).
+- O estilo da Numbers [medido]: batida de 94 BPM, órgão eletrônico, sintetizador e teclado, grave forte (43% da energia abaixo de 150 Hz), quase sem agudo.
+- Músicas livres parecidas (49 do Mixkit de hip-hop e trap + 44 do Kevin MacLeod, comparadas pelo classificador AST, pelo andamento e pelo grave):
+  1 **Hip Hop 03** (Lily J, 94 BPM; https://assets.mixkit.co/music/739/739.mp3), 2 **Smooth Grooves** (Ahjay Stelino, 99 BPM; .../101/101.mp3),
+  3 **Remember Me** (Arulo, 75 BPM; .../375/375.mp3), 4 **Pop 07** (Grigoriy Nuzhny, 89 BPM; .../699/699.mp3), 5 **Lean and Pills** (Arulo, 75 BPM; .../408/408.mp3).
+  Licença do Mixkit: grátis no YouTube, sem crédito obrigatório. Audição (Numbers primeiro, depois as 5) enviada ao usuário: `musicas-livres-estilo-numbers.mp4`.

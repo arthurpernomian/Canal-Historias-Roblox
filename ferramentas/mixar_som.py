@@ -13,7 +13,8 @@
 #    "trilha": [{"musica": "nome", "de": 0, "ate": 199, "de_lado": "inicio", "ate_lado": "inicio",
 #                "pos_s": 0, "entra_s": 0.05, "sai_s": 0.4, "db": 0, "corte_seco": false}, ...],
 #    "eventos": [{"efeito": "nome", "palavra": 49, "lado": "inicio|fim", "desloc_s": 0, "db": -6}, ...],
-#    "eco": [{"de": 255, "ate": 258, "atraso_s": 0.28, "repeticoes": 3, "db": -9}]}
+#    "eco": [{"de": 255, "ate": 258, "atraso_s": 0.28, "repeticoes": 3, "db": -9}],
+#    "baixas": [{"de": 125, "ate": 126, "db": -6}]}   (abaixa só a música em volta dessas palavras)
 # "de"/"ate" da trilha são índices de palavra (ou segundos, se vierem como texto "12.5s"); "pos_s" é de que segundo da
 # música começar. O volume de cada música é igualado (-16 LUFS) antes do "musica_db" + "db". A música abaixa "duck_db"
 # enquanto a voz fala (sidechain) e volta nas brechas. Cada efeito é igualado pelo pico e recebe o "db".
@@ -139,6 +140,16 @@ def main():
             trecho = trecho * rampa(n, t.get('entra_s', 0.05), sai)[:, None] * db(m.get('musica_db', -9) + t.get('db', 0))
             musica[i0:i0 + n] += trecho[:total - i0]
         musica *= duck[:, None]
+        # "baixas": abaixa a música só em volta de palavras que ela encobre (curva suave de 0,15 s)
+        for b in m.get('baixas', []):
+            t0 = tempo(b['de'], pal) - 0.1
+            t1 = tempo(b['ate'], pal, 'fim') + 0.1
+            i0, i1 = max(0, int(t0 * SR)), min(total, int(t1 * SR))
+            g = np.ones(i1 - i0, dtype=np.float32) * db(b.get('db', -5))
+            r = min(int(0.15 * SR), len(g) // 2)
+            g[:r] = np.linspace(1, g[r], r)
+            g[-r:] = np.linspace(g[-r - 1], 1, r)
+            musica[i0:i1] *= g[:, None]
 
     efeitos = np.zeros_like(voz)
     if not a.sem_efeitos:

@@ -1580,3 +1580,6 @@ Esperando o arquivo da música, mandado pelo usuário; depois: Demucs tira a voz
 **16/12/2026, pasta de músicas e som final do S04 3D:** [usuário] "Está no Drive. Crie uma pasta para eu mandar músicas também. Está no canal histórias roblox".
 Criada `Canais/Histórias Roblox/Músicas` no Drive (ID `1y9U3R01ZGM2UIM_g3ID0xWcc0gBAesVj`): músicas que o usuário mandar vêm de lá. Som final do S04 3D com
 a Numbers sem voz no começo: Drive `Kromo entregas/2026-12-16-s04-3d-som-final-numbers.mp3` (fora do git, porque a música tem dono e o repositório é público).
+
+**16/12/2026, som do S04 3D, versão 6:** [usuário] "Procure músicas livres no mesmo estilo também. Deixe a música Numbers mais alta no começo. Uns 40% mais alta".
+Numbers +3 dB; 5 músicas livres do Mixkit no estilo dela em audição (detalhes no `som-3d/LEIAME.md`). Esperando a escolha do usuário.

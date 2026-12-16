@@ -352,7 +352,8 @@
    "pos_s": 10.26,
    "entra_s": 0.02,
    "corte_seco": true,
-   "nota": "abertura até o Clec: Numbers (TEMPOREX) sem a voz, do mesmo ponto que o Ryex usa (10,3 s)"
+   "nota": "abertura até o Clec: Numbers (TEMPOREX) sem a voz, do mesmo ponto que o Ryex usa (10,3 s)",
+   "db": 3.0
   },
   {
    "musica": "misterio",
@@ -560,10 +561,11 @@
   },
   {
    "efeito": "tictac",
-   "palavra": 125,
-   "lado": "inicio",
+   "palavra": 132,
+   "lado": "fim",
    "desloc_s": 0,
-   "db": -8
+   "db": -10,
+   "nota": "depois de \"abrir a porta\", para não cobrir \"Às cinco\""
   },
   {
    "efeito": "armario",
@@ -1022,6 +1024,14 @@
    "repeticoes": 3,
    "db": -8,
    "nota": "\"o eco gritou junto\": a voz ecoa no armário"
+  }
+ ],
+ "baixas": [
+  {
+   "de": 125,
+   "ate": 126,
+   "db": -8,
+   "nota": "\"Às cinco\" some debaixo da Numbers"
   }
  ]
 }
