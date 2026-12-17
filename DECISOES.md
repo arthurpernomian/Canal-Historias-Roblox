@@ -1636,3 +1636,8 @@ Feito: 8 loops das músicas da pasta do usuário (com dono) e 5 criadas por mim 
 **17/12/2026, as músicas dos vídeos 3D:** [usuário] "Use a numbers que o ryex usa e 7weeks and three days. Tem músicas que eu gostei, mas servem para outras coisas.
 Burning memory, se o personagem ver um monstro horripilante ou vale da estranheza, libets delay para cenarios antigos preto e branco, warm nights também para coisas
 creepy". Regra em `cerebro/musicas-3d.md`: fundo padrão = Numbers (a parte do Ryex) e 7 Weeks & 3 Days; as outras três para essas situações.
+- 17/12/2026 (PC), elenco do 3D [usuário]: "Todas as mudanças que usamos para deixar o cabelo do kromo natural use nos outros bonecos"; "quero sempre personagens bonitos e com roupas bonitas"; os sequestradores do S10 em "estilo mafia" (o manto parecia "ceifadores e não sequestrador"). O capuz cinza ficou por baixo do chapéu porque a narração gravada diz "capuz cinza" [minha escolha].
+
+**17/12/2026 (PC), voz do narrador no 3D (mudou):** [usuário] "Está bom, mas eu quero mudar a voz do narrador. Use a voz jovem roblox huss huss". A imagem do S09 e do S10 está aprovada. A voz do
+Kromo 3D passa a ser a "Jovem - Roblox huss huss" (`OnEwwz38XcjRkhNk4du3`) no lugar da "Arthur jovem 02"; o resto da receita fica igual (Matheus, velocidade do Custki) [minha escolha]. S09 e S10 refeitos
+(`narracao/02-kromo-huss/`, trilha remixada no padrão B). O S04 já agendado fica com a voz antiga. Falta o usuário ouvir as prévias novas.

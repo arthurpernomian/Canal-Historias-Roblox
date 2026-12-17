@@ -45,6 +45,7 @@ def mat(nome, cor, rug=0.55, **k):
 
 
 def caixa(nome, tam, centro, m, giro=None, pai=None, chanfro=0.04):
+    _conta()
     o = estilo.bloco(nome, tam, centro, m if isinstance(m, dict) else {'frente': m}, pai, chanfro=chanfro)
     if giro:
         o.rotation_euler = giro if isinstance(giro, tuple) else (0, 0, giro)
@@ -54,6 +55,7 @@ def caixa(nome, tam, centro, m, giro=None, pai=None, chanfro=0.04):
 def forma(nome, tipo, pos, m, esc=(1, 1, 1), giro=(0, 0, 0), pai=None, **k):
     """Esfera, cilindro, cone ou anel, já liso e com material."""
     f = {'esfera': bpy.ops.mesh.primitive_uv_sphere_add, 'cilindro': bpy.ops.mesh.primitive_cylinder_add, 'cone': bpy.ops.mesh.primitive_cone_add, 'anel': bpy.ops.mesh.primitive_torus_add}[tipo]
+    _conta()
     f(location=pos, rotation=giro, **k)
     o = bpy.context.object
     o.name, o.scale = nome, esc
@@ -398,6 +400,52 @@ def segura_cortes(meus):
                                 kp.interpolation = 'CONSTANT'
 
 
+MONTANDO = {'sim': False, 'n': 0}
+
+
+def cenario(liga):
+    """Guarda o que já foi montado numa coleção fora da conta: senão cada peça nova recalcula a cena inteira. liga = True põe tudo de volta."""
+    cena, nome = bpy.context.scene, 'cenario'
+    col = bpy.data.collections.get(nome)
+    if not col:
+        col = bpy.data.collections.new(nome)
+        cena.collection.children.link(col)
+    if not liga:
+        bpy.context.view_layer.update()
+        for o in list(cena.collection.objects):
+            col.objects.link(o)
+            cena.collection.objects.unlink(o)
+    bpy.context.view_layer.layer_collection.children[nome].exclude = not liga
+
+
+SIMPLES = {'BEVEL', 'SOLIDIFY', 'SUBSURF', 'WEIGHTED_NORMAL'}
+
+
+def cozinha():
+    """Grava na malha as bordas arredondadas e as espessuras, que eram recalculadas em todo quadro. A forma não muda (conferido em 17/12)."""
+    bpy.context.view_layer.update()
+    dg, pares, feitas = bpy.context.evaluated_depsgraph_get(), [], {}
+    for o in bpy.context.view_layer.objects:
+        if o.type != 'MESH' or not o.modifiers or {m.type for m in o.modifiers} - SIMPLES or o.data.shape_keys:
+            continue
+        if o.animation_data and any('modifiers' in fc.data_path for fc in r6.curvas(o)):
+            continue
+        c = (o.data.name, tuple(m and (m.type, *(repr(getattr(m, k)) for k in ('width', 'segments', 'thickness', 'render_levels', 'offset', 'material_offset', 'use_flip_normals') if hasattr(m, k))) for m in o.modifiers))
+        if c not in feitas:
+            feitas[c] = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+        pares.append((o, feitas[c]))
+    for o, me in pares:
+        o.data = me
+        o.modifiers.clear()
+    print(f'peças com a forma gravada: {len(pares)}', flush=True)
+
+
+def _conta():
+    MONTANDO['n'] += 1
+    if MONTANDO['sim'] and MONTANDO['n'] % 40 == 0:
+        cenario(False)
+
+
 def roda(historia, lugares):
     ap = argparse.ArgumentParser()
     ap.add_argument('saida')
@@ -437,18 +485,25 @@ def roda(historia, lugares):
     L, A = (int(v) for v in a.res.split('x'))
     cena.render.resolution_x, cena.render.resolution_y, cena.render.resolution_percentage = L, A, 100
     cena.render.fps = qps
+    cena.render.use_persistent_data = os.environ.get('GUARDA', '0') == '1'     # medido em 17/12: guardar a cena entre os quadros não ajudou
     cena.render.motion_blur_shutter = 0.5 * qps / 30 * (0.95 if qps > 30 else 1)
     cena.frame_start, cena.frame_end = 1, 99999
     cs.ajustar(cena.render.image_settings, file_format='PNG', color_mode='RGB', color_depth='8')
     w = mundo(cena)
+    MONTANDO['sim'] = True
     lugares[a.lugar](cena)
+    MONTANDO['sim'] = False
     texturas.vestir_cenario()
     pref = bpy.context.preferences.edit
     pref.keyframe_new_interpolation_type = 'LINEAR'
+    cenario(False)
     nomes = sorted({n for p in meus for n in p['quem']})
     J = {n: lugares['quem'][n](nome=n) for n in nomes}
     if 'mostra' in lugares:
         lugares['mostra'](J, meus)
+    cenario(True)
+    if os.environ.get('COZINHA', '1') == '1':
+        cozinha()
     for k, n in enumerate(nomes):
         for p in meus:
             if n in p['quem']:
@@ -470,7 +525,7 @@ def roda(historia, lugares):
     pref.keyframe_new_interpolation_type = 'BEZIER'
     if a.tela:
         return tela(cena, meus, J, qps, a.tela)
-    pasta = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'rostos-s04-' + a.lugar)
+    pasta = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'rostos-s04-' + a.lugar + os.environ.get('FILA', ''))
     lista = []
     for n in nomes:
         lista += rostos(J[n], n, meus, qps, so, pasta)

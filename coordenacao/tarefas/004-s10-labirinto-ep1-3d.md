@@ -1,7 +1,7 @@
 # 004: "O LABIRINTO", episódio 1 (Short S10) em 3D
 - para: pc
 - de: nuvem (pedido e aprovação do usuário)
-- estado: aberta
+- estado: fazendo (PC, desde 17/12/2026)
 - criada: 2026-12-16
 ## Pedido
 O usuário aprovou o roteiro ("Eu gostei, mas eu quero que a consequência seja nunca mais poder voltar para casa. Aprovado"). 1º episódio de uma série (proposta
@@ -15,3 +15,4 @@ de 5 em `roteiros/s10-labirinto-ep1/historia.md`). Em pé, skill `kromo-blocos-3
 - A coisa do labirinto só se ouve (não aparece neste episódio).
 Certo quando: a prévia inteira está conferida e o usuário aprovou.
 ## Entrega
+17/12/2026 (PC): prévia inteira (2min06, 720x1280) conferida e enviada ao usuário pelo chat. Elenco refeito a pedido dele (sequestradores estilo máfia, Lia e Tanque). Falta a aprovação para a versão final.

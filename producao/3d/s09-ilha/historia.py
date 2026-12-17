@@ -353,7 +353,7 @@ HISTORIA = [
     plano(27.65, 28.28, 'padaria', [(0.7, -7.0, 4.5), (0.4, -6.2, 4.6)], [(0, -3, 4.6), (0, -3, 4.6)], (33, 38), (0, -6), 170, 1, clima='padaria', curva='bate', soco=[(27.75, 0.08)], nome='nao era',
           quem=dict(kromo=ator((0, -3, 0.0), cara=[(0, 'riso'), (27.72, 'panico')], olha=[(27.95, 70, 0)], gestos=[g(27, cab=0.0), g(27.75, cab=-0.08, tronco=-0.06)], treme=0.03))),
     plano(28.28, 29.42, 'padaria', [(-1.9, -10.6, 1.5), (-1.5, -9.8, 2.1)], [(-0.2, -2.8, 4.7), (-0.2, -2.6, 5.0)], (21, 24), (-8, 5), 330, 1, clima='padaria', curva='bate', soco=[(28.46, 0.10), (28.9, 0.07)], treme=0.004, nome='da vitrine',
-          quem=dict(kromo=ator((-2.1, -4.4, 0.15), cara=[(0, 'choque'), (28.9, 'panico')], olha=[(28.5, 60, -30)], gestos=[g(28, cab=-0.1), g(28.5, vira=0.5, cab=-0.15), g(28.95, vira=0.1, ombro_d=1.9, ombro_e=1.9)], treme=0.05),
+          quem=dict(kromo=ator((-2.1, -4.4, 0.15), cara=[(0, 'choque'), (28.9, 'panico')], olha=[(28.5, 60, -30)], gestos=[g(28, cab=-0.1), g(28.5, vira=0.5, cab=-0.15), g(28.95, vira=0.1, ombro_d=1.9, ombro_e=0.35, abre_e=0.1)], treme=0.05),
                     bento=ator(trilha=[(28.1, 1.5, -1.2, -0.2), (28.7, 1.4, -1.9, -0.25)], cara=[(0, 'bravo')], gestos=[g(28, ombro_d=1.6, tronco=0.12), g(28.6, ombro_d=2.5, abre_d=0.2, tronco=0.2, cab=0.12)], treme=0.015))),
     plano(29.42, 31.90, 'praca', [(1.7, -8.6, 1.9), (-0.6, -7.8, 3.1)], [(0.3, 1.0, 4.1), (0.5, 1.5, 4.5)], (20, 23), (-7, 6), 380, 1, segue='kromo', soco=[(30.12, 0.06), (31.12, 0.08)], treme=0.003, nome='correndo atras',
           quem=dict(kromo=ator(trilha=[(28.9, -1.0, 41, 0), (32.4, -1.0, 4, 0)], passo=1.25, cara=[(0, 'panico'), (30.6, 'grito')], gestos=[g(29, ombro_d=1.35, **CORRE), g(30.5, ombro_d=1.35, vira=0.6, **CORRE), g(31.2, ombro_d=1.35, **CORRE)]),
@@ -427,7 +427,7 @@ HISTORIA = [
           quem=dict(tito=ator((0, 2, 0.0), cara=[(0, 'perdido'), (72.6, 'triste')], gestos=[g(71, cab=0.05), g(72.6, tomba=0.16, cab=0.1, vira=0.1)]))),
     plano(73.48, 74.70, 'ilha', [(1.6, -4.4, 3.2), (1.9, -3.6, 3.8)], [(0.7, 2, 4.4), (0.8, 2, 4.6)], (25, 29), (-5, 3), 200, 1, clima='sonho', nome='um cheiro', acao=cheiro(5.0, 0.5, 6.4, 0.35, 1.2, 4.2),
           quem=dict(tito=ator((0, 2, 0.75), cara=[(0, 'triste'), (73.9, 'cantarola')], gestos=[g(73, cab=0.1), g(73.9, cab=-0.28, vira=0.25, tronco=0.08)]))),
-    plano(74.70, 76.32, 'ilha', [(1.4, -7.0, 1.6), (0.8, -6.0, 2.4)], [(0.2, 2, 5.6), (0.1, 2, 6.1)], (20, 22), (5, -4), 260, 1, clima='sonho', soco=[(74.94, 0.07)], nome='pao quentinho', acao=junto(nuvem_do_pao(0.2, 2.6, 8.0, 74.72), cheiro(0.6, 1.8, 7.2, 0.0, 1.2, 4.3)),
+    plano(74.70, 76.32, 'ilha', [(1.4, -7.0, 1.6), (0.8, -6.0, 2.4)], [(0.2, 2, 5.6), (0.1, 2, 6.1)], (20, 22), (5, -4), 260, 1, clima='sonho', soco=[(74.94, 0.07)], nome='pao quentinho', acao=junto(nuvem_do_pao(0.2, 2.6, 8.0, 74.72), cheiro(0.5, 2.4, 7.2, 1.15, 1.9, 4.5)),
           quem=dict(tito=ator((0, 2, 0.1), cara=[(0, 'cantarola'), (75.5, 'apaixonado')], gestos=[g(74, cab=-0.2), g(75.4, cab=-0.3, ombro_d=0.7, ombro_e=0.7)]))),
     plano(76.32, 78.62, 'ilha', [(-2.4, -18.4, 2.2), (-0.8, -16.8, 3.8)], [(0, -9, 4.0), (0, -9, 4.4)], (21, 24), (-5, 3), 330, 1, clima='sonho', soco=[(78.2, 0.07)], nome='pra sair da ilha',
           quem=dict(kromo=ator((-1.9, -9, 0.35), cara=[(0, 'desconfiado'), (77.4, 'psiu')], fala=None, gestos=[g(76, ombro_e=0.4), g(76.9, ombro_e=1.6, vira=0.4), g(78.1, ombro_e=2.2, vira=0.2, cab=-0.05)]), tito=ator((1.9, -9, -0.3), cara=[(0, 'perdido')], gestos=[g(76, vira=-0.3), g(77.8, vira=-0.2, tomba=0.15)]))),
@@ -524,6 +524,34 @@ def balanca(o, forca, escala, semente):
             m.strength, m.scale, m.phase = forca, escala, semente * 13 + fc.array_index * 50
 
 
+CENARIO_DO_CLIMA = {'lua': 'LUA', 'parque_c': 'PARQUE', 'campo_c': 'CAMPO', 'palco_c': 'PALCO', 'posse': 'ESCOLA', 'quintal_c': 'QUINTAL', 'cama_c': 'CAMA'}
+
+
+def so_o_cenario(J, meus):
+    """Nas `vidas` há 7 cenários lado a lado. Esconde os que nenhum plano desta rodada usa (eram recalculados em todo quadro)."""
+    if not all(p['clima'] in CENARIO_DO_CLIMA for p in meus):
+        return
+    import bpy
+    from lugares_ilha import __dict__ as Lu
+    centros = {c: Lu[n] for c, n in CENARIO_DO_CLIMA.items()}
+    usados = {centros[p['clima']] for p in meus}
+    M.cenario(True)
+    bpy.context.view_layer.update()
+    gente = {x for j in J.values() for x in (j['raiz'], *j['raiz'].children_recursive)}
+    n = 0
+    for o in bpy.data.objects:
+        if o in gente or o.type not in ('MESH', 'CURVE', 'FONT'):
+            continue
+        v = o.matrix_world.translation
+        if abs(v.y - 500) < 60 or min(centros.values(), key=lambda c: abs(c - v.x)) in usados:
+            continue
+        if o.animation_data:
+            o.animation_data_clear()
+        o.hide_render = True
+        n += 1
+    print(f'cenários escondidos: {n} peças', flush=True)
+
+
 def mostra(J, meus):
     """Esconde o que não é do plano e devolve ao lugar tudo o que outro plano mexeu."""
     m = M.mat('agua_lagrima', '#8fdcff', 0.06, emissao=0.25, relevo=False)
@@ -544,11 +572,22 @@ def mostra(J, meus):
             for o in O.get(n, []):
                 o.location = FORA
                 chave(o, 'location', f)
+        for o in O.get('brilhos', []):                                  # nenhuma luzinha entre a câmera e o rosto
+            if p['segue']:
+                break
+            b, perto = M.V(o['p']), False
+            for i in (0, 1):
+                eixo = p['mira'][i] - p['cam'][i]
+                u = min(1.0, max(0.0, (b - p['cam'][i]).dot(eixo) / eixo.length_squared))
+                perto |= (b - p['cam'][i] - eixo * u).length < 2.0
+            o.hide_render = perto
+            chave(o, 'hide_render', f)
         for n in ('nuvens', 'nuvens_c'):
             for o in O.get(n, []):
                 o.location, o.scale = o['p'], (1, 1, 1)
                 chave(o, 'location', f)
                 chave(o, 'scale', f)
+    so_o_cenario(J, meus)
     qps = M.cs.QPS
     for k, o in enumerate(O.get('brilhos', [])):
         chave(o, 'location', 1)
