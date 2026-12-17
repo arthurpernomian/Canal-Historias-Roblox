@@ -1642,3 +1642,7 @@ Kromo 3D passa a ser a "Jovem - Roblox huss huss" (`OnEwwz38XcjRkhNk4du3`) no lu
 A voz do Kromo 3D passa a ser a **"Killua"** (`2MC8tbiiH8EO6tQxvS7N`); a "Jovem - Roblox huss huss" (`OnEwwz38XcjRkhNk4du3`) fica guardada como a segunda voz aprovada. O usuário disse que tem autorização das vozes.
 No S09, o Tito ganhou cabelo em camadas saindo do boné, jaqueta jeans com gola clara e jeans dobrado; a Dona Cida, cabelo prateado com coque, cardigã de tricô, blusa de renda, pérolas e saia florida.
 Versões finais (1080x1920, 60 qps) na madrugada de 18/12.
+
+**17/12/2026 (PC), S09 e S10 fechados:** [usuário] "Definido. Voz killua igual esse último vídeo que você mandou como novo padrão"; "Poste hoje o S10 às 18:00 e o amanhã o s09". Os dois começam com a "7 weeks & 3 days"
+no acorde que o usuário mostrou numa gravação: na versão C do loop é `pos_s` **4,45** (antes entrava em 0, no meio da sequência de acordes) [medido pelas notas]. Vale para toda vez que a 7 Weeks abrir um vídeo.
+O S10 sai em 1080x1920 a **30 qps**, e não 60, porque 60 não ficaria pronto até as 18h [minha escolha]; o S09 sai a 60 qps. Horário do S09: 18/12 às 18h [minha escolha].
