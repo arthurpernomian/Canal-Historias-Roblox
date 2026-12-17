@@ -1589,3 +1589,4 @@ As 5 músicas livres no estilo da Numbers ficam anotadas em `roteiros/s04-preso-
 
 **16/12/2026, título do S04 3D [minha escolha]:** "24 HORAS TRANCADO COM A MINHA CRUSH 🔒" (3 a 6 palavras em maiúsculas, como pede o teste de 10/12; diferente do
 título do S04 2D, que continua no ar). Pacote: `roteiros/s04-preso-no-armario/postagem-3d.json`.
+- 16/12/2026 (PC): o Short S04 inteiro em 3D foi **aprovado**: "Está aprovado. Só o meu audio da narração tem que ficar mais alto. não está dando para ouvir direito" [usuário]. A voz passou de 7 para 14 dB, em média, acima da música e dos efeitos, com o mesmo volume final [medido]; vale como ponto de partida do som dos próximos vídeos 3D [minha escolha].
