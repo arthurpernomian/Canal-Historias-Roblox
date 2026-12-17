@@ -15,3 +15,4 @@ de 5 em `roteiros/s10-labirinto-ep1/historia.md`). Em pé, skill `kromo-blocos-3
 - A coisa do labirinto só se ouve (não aparece neste episódio).
 Certo quando: a prévia inteira está conferida e o usuário aprovou.
 ## Entrega
+17/12/2026 (PC): prévia inteira (2min06, 720x1280) conferida e enviada ao usuário pelo chat. Elenco refeito a pedido dele (sequestradores estilo máfia, Lia e Tanque). Falta a aprovação para a versão final.

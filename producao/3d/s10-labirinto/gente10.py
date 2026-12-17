@@ -15,7 +15,7 @@ import motor as M  # noqa: E402
 from motor import B, caixa, forma, mat, prende, rv, texturas  # noqa: E402
 
 V, L, L2, E, menina, Lg, OBJ = Vector, G.L, G.L2, G.E, G.menina, G.Lg, G.OBJ
-E.CORES.update({'noite': ('#05060e', '#191c33', '#5f6da6'), 'tanque': ('#1a0d06', '#4a2a17', '#9a6a44')})       # preto-azulado e castanho quente
+E.CORES.update({'negro': ('#040404', '#17130f', '#4a3c30'), 'noite': ('#05060e', '#191c33', '#5f6da6'), 'tanque': ('#1a0d06', '#4a2a17', '#9a6a44')})       # preto-azulado e castanho quente
 rv.POSES.update({
     'parado_fala': rv._p(cima=62, baixo=50, iris=52, dx=-30, s_dentro=120, s_fora=110, s_curva=18, bw=70, btopo=-8, bbase=50, bred=0.6),
     'parado_riso': rv._p(cima=-30, baixo=-40, s_dentro=130, s_fora=120, s_curva=26, bw=150, btopo=-40, bbase=120, lingua=1),
@@ -354,7 +354,7 @@ for _n in ('lia', 'professora', 'colega2', 'colega4'):
 Lg.QUEM.update({
     'capuz1': capuz, 'capuz2': lambda nome: capuz(nome, porte=(1.26, 1.14, 1.10)), 'capuz3': lambda nome: capuz(nome, True, (1.0, 0.98, 1.10)), 'professora': professora, 'lia': lia,
     'tanque': tanque, 'tanque_b': lambda nome: tanque(nome, '#f4f1ee'),
-    'colega1': lambda nome: colega(nome, '#2f7de1', '#34405c', curto, 'preto', '#c98a5a'),
+    'colega1': lambda nome: colega(nome, '#2f7de1', '#34405c', curto, 'negro', '#c98a5a'),
     'colega2': lambda nome: aluna(nome, liso_franja, 'chocolate', '#6fa8ea', '#3f78c8', '#3a3d5c', '#ffc93a'),
     'colega3': lambda nome: colega(nome, '#f7c62f', '#8a5a34', G.tigela, 'castanho', '#e8a878'),
     'colega4': lambda nome: aluna(nome, liso_franja, 'loiro', '#a884e4', '#7a55c0', '#3a3560', '#ff7aa8')})

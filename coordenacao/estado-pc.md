@@ -5,7 +5,7 @@ Atualizado em 16/12/2026.
 - Feito: cena do armário (versão final em 1080x1920 a 60 quadros, em `Kromo entregas/2026-12-16-cena-armario-final-1080p60.mp4` no Drive), skill `kromo-blocos-3d`, biblioteca visual, voz com a Ana.
 - Feito: tarefa 002, o Short S04 inteiro em 3D, aprovado pelo usuário, com a narração mais alta. Versão final no Drive: `Kromo entregas/2026-12-16-s04-3d-final-1080p60.mp4`.
 - Tarefa 003 (S09): **prévia inteira enviada ao usuário em 17/12, espera a aprovação dele**. Quadros em `Kromo3D/render-s09/previa` (fora do git). Aprovado: versão final 1080x1920 a 60 quadros.
-- Tarefa 004 (S10): fazendo. Código em `producao/3d/s10-labirinto/` (81 planos); prévia em `Kromo3D/render-s10` (`partes.sh`).
+- Tarefa 004 (S10): **prévia inteira enviada ao usuário em 17/12, espera a aprovação dele**. Código em `producao/3d/s10-labirinto/` (81 planos); quadros em `Kromo3D/render-s10/previa` (`partes.sh`).
 - Render 2 a 4 vezes mais rápido desde 17/12 (ver a skill, "Render rápido").
 - Os renders do canal rodam de madrugada, enquanto o usuário dorme (umas 8 h) [usuário, 16/12/2026].
 
