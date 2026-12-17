@@ -1662,3 +1662,4 @@ mude de sessão".
 **17/12/2026, S10 hoje às 18h e S09 amanhã:** [usuário, no chat do PC] "Poste hoje o S10 às 18:00 e o amanhã o s09". Recado do PC: a voz dos dois é a **"Killua"**
 (escolha do usuário; a huss fica guardada) e o vídeo do PC já sai com a trilha certa (não usar as trilhas "voz-huss" do Drive). Como o vídeo do S10 chega perto das
 17h20, o pacote ganhou `"folga_min": 15` (o `youtube.py` aceita agora uma folga menor que 2 h quando o usuário pede; o padrão continua 2 h).
+- 17/12/2026: S10 (O Labirinto, ep. 1) agendado para 17/12 às 18h no Kromoverso, https://youtu.be/ssDoMg_B5_c, como pedido ("Poste hoje o S10 às 18:00 e o amanhã o s09" [usuário, pelo PC]). O vídeo chegou às 17h49; enviado com folga de só 11 min (`folga_min` 5, exceção deste pedido; o padrão continua 2 h). Voz Killua e 7 Weeks já dentro do vídeo do PC. Legenda própria enviada. S09: amanhã, 18/12.

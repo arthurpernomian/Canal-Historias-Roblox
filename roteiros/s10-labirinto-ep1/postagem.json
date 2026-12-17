@@ -33,6 +33,15 @@
  "comentario_fixar": "Quem você acha que está por trás da voz? 👀 Parte 2 em breve.",
  "aprovado": true,
  "aviso": "A música \"7 weeks & 3 days\" tem dono: pode vir reivindicação de direitos autorais; o usuário aceitou o risco (como na Numbers).",
- "folga_min": 15,
- "pedido": "[usuário, 17/12/2026, no chat do PC] \"Poste hoje o S10 às 18:00 e o amanhã o s09\""
+ "folga_min": 5,
+ "pedido": "[usuário, 17/12/2026, no chat do PC] \"Poste hoje o S10 às 18:00 e o amanhã o s09\"",
+ "resultado": {
+  "video_id": "ssDoMg_B5_c",
+  "link": "https://youtu.be/ssDoMg_B5_c",
+  "agendado_para": "2026-12-17 18:00 (Brasília)",
+  "enviado_em": "2026-12-17 17:49 (Brasília)",
+  "legenda": "enviada (pela fala do vídeo final, voz Killua)",
+  "sha256_video": "e1dc2d88c4ccc35d4220d3b7279c08782d4d56049d5d2b99868bd7b27d2ade5b"
+ },
+ "legenda_srt": "roteiros/s10-labirinto-ep1/s10-3d.srt"
 }
