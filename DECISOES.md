@@ -1658,3 +1658,7 @@ Caminho para o Pixabay: o usuário baixa e põe na pasta Músicas do Drive; o re
 **17/12/2026, S09 e S10 finais:** a voz nova do PC ("Jovem - Roblox huss huss") e a abertura com a 7 Weeks foram feitas ao mesmo tempo; as trilhas finais juntam as
 duas (Drive `Kromo entregas/2026-12-17-s09-som-voz-huss-7weeks.mp3` e `...-s10-labirinto-ep1-som-voz-huss-7weeks.mp3`). O usuário pediu: "Termine suas tarefas e
 mude de sessão".
+
+**17/12/2026, S10 hoje às 18h e S09 amanhã:** [usuário, no chat do PC] "Poste hoje o S10 às 18:00 e o amanhã o s09". Recado do PC: a voz dos dois é a **"Killua"**
+(escolha do usuário; a huss fica guardada) e o vídeo do PC já sai com a trilha certa (não usar as trilhas "voz-huss" do Drive). Como o vídeo do S10 chega perto das
+17h20, o pacote ganhou `"folga_min": 15` (o `youtube.py` aceita agora uma folga menor que 2 h quando o usuário pede; o padrão continua 2 h).

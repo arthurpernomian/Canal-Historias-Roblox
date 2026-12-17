@@ -147,8 +147,11 @@ def conferir_pacote(pacote, agora, raiz='.'):
     quando = pacote.get('publicar_em')
     if quando and quando != 'proximo':
         q = ler_hora(quando)
-        if q < agora + dt.timedelta(hours=2):
-            erros.append('a hora marcada tem que ser pelo menos 2 h depois do envio')
+        folga = pacote.get('folga_min', 120)  # 2 h é a regra; menos só com pedido do usuário (anotar no pacote)
+        if q < agora + dt.timedelta(minutes=folga):
+            erros.append('a hora marcada tem que ser pelo menos ' + ('2 h' if folga == 120 else f'{folga} min') + ' depois do envio')
+        elif folga < 120:
+            avisos.append(f'folga de só {folga} min (pedido do usuário): as verificações de direitos podem terminar depois de abrir')
         if q.astimezone(BRASILIA).hour not in horarios_do_dia(tipo, q.astimezone(BRASILIA).date()):
             avisos.append('a hora marcada está fora dos horários aprovados')
     if not pacote.get('aprovado'):

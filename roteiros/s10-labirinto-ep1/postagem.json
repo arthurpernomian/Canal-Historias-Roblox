@@ -3,7 +3,7 @@
  "canal": "KROMOVERSO",
  "canal_titulo": "Kromoverso",
  "tipo": "short",
- "video": "A DEFINIR: o vídeo final do PC (Drive, Kromo entregas)",
+ "video": "/tmp/claude-0/s/675796542526/scratchpad/s10final/2026-12-17-s10-labirinto-ep1-final-1080p30.mp4",
  "titulo": "FUI SEQUESTRADO NA AULA 😭",
  "titulos_teste": [
   "FUI SEQUESTRADO NA AULA 😭",
@@ -29,8 +29,10 @@
   "7 weeks & 3 days"
  ],
  "playlist": "O Labirinto",
- "publicar_em": "proximo",
+ "publicar_em": "2026-12-17 18:00",
  "comentario_fixar": "Quem você acha que está por trás da voz? 👀 Parte 2 em breve.",
- "aprovado": false,
- "aviso": "A música \"7 weeks & 3 days\" tem dono: pode vir reivindicação de direitos autorais; o usuário aceitou o risco (como na Numbers)."
+ "aprovado": true,
+ "aviso": "A música \"7 weeks & 3 days\" tem dono: pode vir reivindicação de direitos autorais; o usuário aceitou o risco (como na Numbers).",
+ "folga_min": 15,
+ "pedido": "[usuário, 17/12/2026, no chat do PC] \"Poste hoje o S10 às 18:00 e o amanhã o s09\""
 }
