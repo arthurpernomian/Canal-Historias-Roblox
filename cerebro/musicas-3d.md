@@ -7,7 +7,7 @@ branco, warm nights também para coisas creepy" [usuário].
 | Loop (Drive `Músicas/Loops`; cópia fora do git em `producao/som-cache/musica/loops/`) | Quando usar |
 |---|---|
 | **`numbers-gancho-loop.wav`** (Numbers, TEMPOREX: a parte que o Ryex usa) | **fundo padrão** dos vídeos |
-| **`seven_weeks-loop.wav`** ("7 weeks & 3 days", intro loop, slowed + reverb) | **fundo padrão** dos vídeos (a outra opção, para variar) |
+| **`seven_weeks-acelerada-C-loop.wav`** ("7 weeks & 3 days", 25% mais rápida e mais aguda, escolha do usuário) | **fundo padrão** dos vídeos (a outra opção, para variar) |
 | `caretaker_burning-loop.wav` (The Caretaker, It's just a burning memory) | quando o personagem vê um **monstro horripilante** ou algo do **vale da estranheza** |
 | `caretaker_libet-loop.wav` (The Caretaker, Libet's Delay) | **cenários antigos, preto e branco** |
 | `warm_nights-loop.wav` (warm nights) | coisas **creepy** (estranhas, de arrepiar) |
@@ -26,4 +26,4 @@ branco, warm nights também para coisas creepy" [usuário].
   lenta por ser "slowed + reverb" (poucas batidas marcadas e eco longo).
 - Três versões com loop perfeito (Drive `Músicas/Loops` e `producao/som-cache/musica/loops/`): **A** `seven_weeks-acelerada-A-loop.wav` (+1,85%, o ritmo exato
   da Numbers, mesmo tom; emenda 0,97), **B** `-B-` (+12%, mesmo tom; emenda 1,41), **C** `-C-` (+25% e mais aguda, quase desfaz o slowed; emenda 0,92).
-  Esperando o usuário escolher; até lá, vale a **A** (o pedido ao pé da letra) [minha escolha].
+  **Escolha do usuário: a C** ("C", 17/12/2026). Nos vídeos, a 7 Weeks entra como `seven_weeks-acelerada-C-loop.wav`.
