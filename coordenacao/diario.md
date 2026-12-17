@@ -17,3 +17,4 @@
 - 17/12/2026 NUVEM: padrão do som 3D virou B (voz alta), a pedido do usuário; S09 e S10 remixados; recado ao PC.
 - 17/12/2026 PC: prévia inteira do S09 enviada ao usuário pelo chat (espera a aprovação); S10 em produção: elenco, sala, quarto branco e labirinto prontos, 81 planos.
 - 17/12/2026 PC: prévia inteira do S10 enviada ao usuário; S09 e S10 esperam a aprovação dele para a versão final.
+- 17/12/2026 PC: voz do narrador trocada para a "Jovem - Roblox huss huss" a pedido do usuário; S09 e S10 remixados e prévias novas enviadas; recado à NUVEM.
