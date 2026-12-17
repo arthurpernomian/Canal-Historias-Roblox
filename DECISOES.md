@@ -1654,3 +1654,7 @@ abertura do S09 e do S10 (O Labirinto, ep. 1), e a Numbers como fundo dos próxi
 Regra: quando um site ou serviço barrar o acesso, eu aviso e pergunto ao usuário (ele entra, baixa ou libera), em vez de só desistir. A trava de segurança da sessão eu não
 mudo: driblar a proteção contra robôs de um site (como a do Pixabay) vai contra as regras do próprio site, e não depende da permissão do usuário [minha escolha].
 Caminho para o Pixabay: o usuário baixa e põe na pasta Músicas do Drive; o resto é automático.
+
+**17/12/2026, S09 e S10 finais:** a voz nova do PC ("Jovem - Roblox huss huss") e a abertura com a 7 Weeks foram feitas ao mesmo tempo; as trilhas finais juntam as
+duas (Drive `Kromo entregas/2026-12-17-s09-som-voz-huss-7weeks.mp3` e `...-s10-labirinto-ep1-som-voz-huss-7weeks.mp3`). O usuário pediu: "Termine suas tarefas e
+mude de sessão".

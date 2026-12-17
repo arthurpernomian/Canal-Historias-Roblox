@@ -18,3 +18,4 @@
   virou o loop da **7 Weeks & 3 Days, versão C** (`seven_weeks-acelerada-C-loop.wav`); o resto igual, no padrão B. Transcrição igual à voz sozinha [medido].
   Como a música tem dono, a trilha **saiu do git** e está no Drive: `Kromo entregas/2026-12-17-s10-labirinto-ep1-som-7weeks.mp3` (ID `1FG2ux3DLalwKyNqB6wtFxjtjCC0c66vE`). Para mixar de novo, precisa do loop em
   `producao/som-cache/musica/loops/` (está no Drive, `Músicas/Loops`).
+- **Final (17/12/2026): voz "Jovem - Roblox huss huss" (do PC, `narracao/02-kromo-huss/`) + abertura com a 7 Weeks (versão C), padrão B.** Drive `Kromo entregas/2026-12-17-s10-labirinto-ep1-som-voz-huss-7weeks.mp3`. As versões "som-7weeks" sem "voz-huss" ficaram com a voz antiga: não usar.
