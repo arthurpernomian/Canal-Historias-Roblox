@@ -1645,3 +1645,7 @@ Kromo 3D passa a ser a "Jovem - Roblox huss huss" (`OnEwwz38XcjRkhNk4du3`) no lu
 **17/12/2026, a 7 Weeks no ritmo da Numbers:** [usuário] "Quando usar a música 7weeks e 3days acelere ela no mesmo ritmo da numbers". Medido: Numbers 94,0 BPM e
 7 Weeks 92,5 a 94,5 (quase iguais). Feitas 3 versões em loop (A +1,85% exato, B +12%, C +25% mais aguda) e mandadas em audição; vale a A até ele escolher.
 Escolha do usuário: **"C"** (17/12/2026): a 7 Weeks entra nos vídeos 25% mais rápida e mais aguda (`seven_weeks-acelerada-C-loop.wav`).
+
+**17/12/2026, a 7 Weeks no S09 e no S10:** [usuário] "Aplica no S09 do labirinto e depois pode deixar o numbers nos outros". Entendido como: a 7 Weeks (versão C) na
+abertura do S09 e do S10 (O Labirinto, ep. 1), e a Numbers como fundo dos próximos [minha leitura]. Trilhas no Drive (`Kromo entregas/2026-12-17-s09-som-7weeks.mp3` e
+`...-s10-labirinto-ep1-som-7weeks.mp3`), fora do git.

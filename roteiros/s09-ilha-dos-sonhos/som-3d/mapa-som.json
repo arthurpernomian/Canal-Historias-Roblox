@@ -31,6 +31,10 @@
   "festa": {
    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Merry%20Go.mp3",
    "credito": "\"Merry Go\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+  },
+  "setewk": {
+   "arquivo": "../../../producao/som-cache/musica/loops/seven_weeks-acelerada-C-loop.wav",
+   "credito": "\"7 weeks & 3 days\" (intro loop, slowed + reverb), acelerada 25% (música com dono; o usuário aceitou o risco)"
   }
  },
  "efeitos": {
@@ -417,14 +421,14 @@
  },
  "trilha": [
   {
-   "musica": "abertura",
+   "musica": "setewk",
    "de": 0,
    "ate": 110,
    "pos_s": 0,
    "entra_s": 0.02,
    "sai_s": 0.05,
    "db": 3,
-   "nota": "o mundo da ilha: no estilo da Numbers, livre (Mixkit)"
+   "nota": "o mundo da ilha: no estilo da Numbers, livre (Mixkit) | 17/12/2026: 7 Weeks & 3 Days (versão C), pedido do usuário"
   },
   {
    "musica": "fuga",
@@ -495,7 +499,7 @@
    "nota": "medalha e rosquinha grátis; para antes do arrepio final"
   },
   {
-   "musica": "abertura",
+   "musica": "setewk",
    "de": 508,
    "ate": "135s",
    "de_lado": "fim",
@@ -503,7 +507,7 @@
    "pos_s": 0,
    "entra_s": 0.02,
    "sai_s": 1.5,
-   "nota": "a música da abertura volta depois da última palavra"
+   "nota": "a música da abertura volta depois da última palavra | 17/12/2026: 7 Weeks & 3 Days (versão C), pedido do usuário"
   }
  ],
  "eventos": [

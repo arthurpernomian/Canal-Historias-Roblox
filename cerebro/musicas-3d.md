@@ -27,3 +27,7 @@ branco, warm nights também para coisas creepy" [usuário].
 - Três versões com loop perfeito (Drive `Músicas/Loops` e `producao/som-cache/musica/loops/`): **A** `seven_weeks-acelerada-A-loop.wav` (+1,85%, o ritmo exato
   da Numbers, mesmo tom; emenda 0,97), **B** `-B-` (+12%, mesmo tom; emenda 1,41), **C** `-C-` (+25% e mais aguda, quase desfaz o slowed; emenda 0,92).
   **Escolha do usuário: a C** ("C", 17/12/2026). Nos vídeos, a 7 Weeks entra como `seven_weeks-acelerada-C-loop.wav`.
+
+## Onde já entrou (17/12/2026)
+- O usuário: "Aplica no S09 do labirinto e depois pode deixar o numbers nos outros" [usuário]. A 7 Weeks (versão C) é a abertura do **S09** e do **S10 (O Labirinto,
+  ep. 1)**; **nos próximos vídeos, o fundo é a Numbers** (a parte do Ryex).
