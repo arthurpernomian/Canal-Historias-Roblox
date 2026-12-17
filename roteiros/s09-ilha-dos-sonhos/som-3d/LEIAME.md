@@ -8,3 +8,4 @@
   abertura volta depois da última palavra. **Assinaturas:** o plim curto do começo (o mesmo do S04) e um "plim de vida" a cada VIDA nova; a rosquinha
   crocante em toda mordida; sino de arrepio no fim.
 - Conferência: transcrição 99,2% igual à voz sozinha [medido]. Não ouvi.
+- **Padrão B (17/12/2026):** "Deixa. mude para o padrão B. Musica mais baixa" [usuário]. Remixado com a medida do S04 aprovado: `musica_db` −9, `duck_db` 10, `efeitos_db` −7 (música e efeitos uns 17 dB abaixo da voz cada um, uns 14 dB somados) [medido].

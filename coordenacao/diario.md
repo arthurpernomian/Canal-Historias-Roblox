@@ -14,4 +14,4 @@
 - 16/12/2026 NUVEM: a pedido da RECRIAR · PC e com o ok do usuário ("Pode postar assim", avisado do duplo sentido), "Cachorro-quente" agendado no KuBo para 17/12 18h (https://youtu.be/KdLoOpHVYOg), com legenda própria e na playlist Shorts.
 - 16/12/2026 NUVEM: S04 3D agendado para 17/12 12h (https://youtu.be/9-0V0zITXr0), com legenda própria; recado ao PC.
 - 16/12/2026 PC: prévia do S09 em 2.190 de 3.843 quadros, parada a pedido do usuário; volta à meia-noite. Renders do canal passam a ser de madrugada.
-- 17/12/2026 NUVEM: padrão do som 3D = A, música alta (escolha do usuário); recado ao PC para S09 e S10 usarem as trilhas do repositório.
+- 17/12/2026 NUVEM: padrão do som 3D virou B (voz alta), a pedido do usuário; S09 e S10 remixados; recado ao PC.

@@ -148,7 +148,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 
 **Voz e som**
 - **Voz do Kromo no 3D** (16/12/2026 [usuário]: "Use essa voz"): o jeito de falar do Matheus (eleven_v4) com o timbre da voz clonada do usuário "Arthur jovem 02" (Voice Changer), na velocidade do Custki (7 sílabas por segundo, pausas de até 0,2 s). Receita em `roteiros/s04-preso-no-armario/narracao/03-kromo-3d/LEIAME.md`.
-- **Som do 3D** (17/12/2026 [usuário]: "Padrão A, música alta"): o do `ferramentas/mixar_som.py`, música uns 7 dB abaixo da voz, efeitos presos às palavras, −11 LUFS (mapas em `roteiros/*/som-3d/`).
+- **Som do 3D** (17/12/2026 [usuário]: "mude para o padrão B. Musica mais baixa"): `ferramentas/mixar_som.py` com `musica_db` −9, `duck_db` 10 e `efeitos_db` −7 (voz uns 14 dB acima do resto, a medida do S04 aprovado), efeitos presos às palavras, −11 LUFS (mapas em `roteiros/*/som-3d/`).
 - Narrador dos Shorts 2D: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento E (pausa de
   0,35 s entre os períodos, começo mais alto, sem compressor). Escolhas do usuário.
 - Vozes dos Shorts S01 e S04 gravadas com o ok do usuário ("Pode", 06/12/2026, 2.855

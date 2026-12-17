@@ -3,8 +3,8 @@
  "voz": "../narracao/01-kromo-3d/narracao.mp3",
  "palavras": "../narracao/01-kromo-3d/palavras.json",
  "cache": "../../../producao/som-cache",
- "musica_db": -5,
- "duck_db": 4,
+ "musica_db": -9,
+ "duck_db": 10,
  "lufs_final": -11,
  "cauda_s": 2.5,
  "musicas": {
@@ -936,5 +936,7 @@
   }
  ],
  "eco": [],
- "baixas": []
+ "baixas": [],
+ "efeitos_db": -7,
+ "padrao": "B (17/12/2026, usuário: \"mude para o padrão B. Musica mais baixa\"): a medida do S04 aprovado"
 }

@@ -1624,3 +1624,6 @@ suspensa/ação". Trocada por "Volatile Reaction" (Kevin MacLeod), com Five Armi
 `mixar_som.py` (música −5 dB no mapa, uns 7 dB abaixo da voz em média, ducking de 4 dB, efeitos sem a baixa de 7 dB, −11 LUFS). A medida "voz alta" do PC
 (uns 14 dB) fica só no S04 já agendado. Antes, na conversa do PC (16/12), ele tinha dito da v6: "Só o meu audio da narração tem que ficar mais alto. não está
 dando para ouvir direito"; se isso voltar, o meio-termo é uns 10 dB [minha proposta].
+
+**17/12/2026, o volume da música no 3D (mudou):** [usuário] "Deixa. mude para o padrão B. Musica mais baixa". Desfaz o "Padrão A" do mesmo dia. O padrão do som 3D
+é o **B**, a medida do S04 aprovado: no mapa, `musica_db` −9, `duck_db` 10 e `efeitos_db` −7 (voz uns 14 dB acima do resto), −11 LUFS. S09 e S10 remixados assim.

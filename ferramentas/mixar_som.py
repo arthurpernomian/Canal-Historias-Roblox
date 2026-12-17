@@ -7,7 +7,7 @@
 # MAPA.json:
 #   {"voz": "caminho/narracao.mp3", "palavras": "caminho/palavras.json",   (formato {"palavras": [[ini, fim, "palavra"], ...]})
 #    "cache": "producao/som-cache",                                        (onde guardar músicas e efeitos baixados; fora do git)
-#    "musica_db": -9, "duck_db": 4, "lufs_final": -11, "cauda_s": 1.5,
+#    "musica_db": -9, "duck_db": 10, "efeitos_db": -7, "lufs_final": -11, "cauda_s": 1.5,   (padrão B, 17/12/2026: voz uns 14 dB acima do resto)
 #    "musicas": {"nome": {"url": "...", "credito": "..."}},   (ou "arquivo": caminho local, fora do git)
 #    "efeitos": {"nome": {"id": 2902, "titulo": "...", "ate_s": 2.0}},   (Mixkit: baixa o -preview.mp3)
 #    "trilha": [{"musica": "nome", "de": 0, "ate": 199, "de_lado": "inicio", "ate_lado": "inicio",
@@ -180,7 +180,7 @@ def main():
             if info.get('ate_s'):
                 x = x[:int(info['ate_s'] * SR)]
             x = x * rampa(len(x), 0.005, min(0.15, len(x) / SR / 4))[:, None]
-            x = x / (np.abs(x).max() + 1e-9) * db(-6 + e.get('db', 0))
+            x = x / (np.abs(x).max() + 1e-9) * db(-6 + m.get('efeitos_db', 0) + e.get('db', 0))
             t0 = tempo(e['palavra'], pal, e.get('lado', 'inicio')) + e.get('desloc_s', 0)
             i0 = max(0, int(t0 * SR))
             n = min(len(x), total - i0)

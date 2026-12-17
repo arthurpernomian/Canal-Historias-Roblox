@@ -13,3 +13,4 @@
   suspensa/ação" [usuário]. A 2ª música (os homens de capuz, 14,6 a 26,5 s) virou **Volatile Reaction** (Kevin MacLeod, ação com tímpanos, 156 BPM),
   a partir do segundo 30 dela (onde já está forte), +1 dB. Outras duas mixadas para comparar: Five Armies (do 27 s) e Hitman (do 12 s); audição enviada ao usuário.
   O usuário escolheu a Volatile Reaction: "Fica a opção 1" (16/12/2026).
+- **Padrão B (17/12/2026):** "Deixa. mude para o padrão B. Musica mais baixa" [usuário]. Remixado com a medida do S04 aprovado: `musica_db` −9, `duck_db` 10, `efeitos_db` −7 (música e efeitos uns 17 dB abaixo da voz cada um, uns 14 dB somados) [medido].
