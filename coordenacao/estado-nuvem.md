@@ -2,6 +2,7 @@
 
 Atualizado em 17/12/2026 (KROMO · NUVEM, fim da sessão "confident-noether").
 
+- **S10 agendado** 17/12 18h no Kromoverso: https://youtu.be/ssDoMg_B5_c (legenda enviada). Falta o S09 em 18/12 (12h ou 18h), quando o final do PC chegar. A voz dos dois é a "Killua" (escolha do usuário, pelo PC); as trilhas "voz-huss" do Drive estão superadas.
 - **Só 3D** (16/12/2026). S07 e S08 (2D) parados.
 - **Agendados:** S04 3D no Kromoverso, 17/12 12h (https://youtu.be/9-0V0zITXr0). No KuBo (a pedido da RECRIAR · PC, com o ok do usuário): El Gato 17/12 12h
   (https://youtu.be/B6NggpBfvjU) e Cachorro-quente 17/12 18h (https://youtu.be/KdLoOpHVYOg).
