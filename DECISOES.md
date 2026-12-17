@@ -1641,3 +1641,6 @@ creepy". Regra em `cerebro/musicas-3d.md`: fundo padrão = Numbers (a parte do R
 **17/12/2026 (PC), voz do narrador no 3D (mudou):** [usuário] "Está bom, mas eu quero mudar a voz do narrador. Use a voz jovem roblox huss huss". A imagem do S09 e do S10 está aprovada. A voz do
 Kromo 3D passa a ser a "Jovem - Roblox huss huss" (`OnEwwz38XcjRkhNk4du3`) no lugar da "Arthur jovem 02"; o resto da receita fica igual (Matheus, velocidade do Custki) [minha escolha]. S09 e S10 refeitos
 (`narracao/02-kromo-huss/`, trilha remixada no padrão B). O S04 já agendado fica com a voz antiga. Falta o usuário ouvir as prévias novas.
+
+**17/12/2026, a 7 Weeks no ritmo da Numbers:** [usuário] "Quando usar a música 7weeks e 3days acelere ela no mesmo ritmo da numbers". Medido: Numbers 94,0 BPM e
+7 Weeks 92,5 a 94,5 (quase iguais). Feitas 3 versões em loop (A +1,85% exato, B +12%, C +25% mais aguda) e mandadas em audição; vale a A até ele escolher.

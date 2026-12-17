@@ -18,3 +18,12 @@ branco, warm nights também para coisas creepy" [usuário].
   repete sem emenda quando o trecho é mais longo que o loop.
 - O volume segue o padrão B (17/12/2026): `musica_db` −9, `duck_db` 10, `efeitos_db` −7.
 - Os 5 loops livres que eu criei (slowed + reverb do Mixkit) ficam guardados para quando o usuário quiser um vídeo sem risco de reivindicação.
+
+## A 7 Weeks & 3 Days no ritmo da Numbers (17/12/2026)
+
+- O usuário: "Quando usar a música 7weeks e 3days acelere ela no mesmo ritmo da numbers" [usuário].
+- Medido (autocorrelação das batidas, 1, 2 e 4 batidas): **Numbers 94,0 BPM**; **7 Weeks 92,5 a 94,5 BPM**. Já estão quase no mesmo ritmo: ela parece mais
+  lenta por ser "slowed + reverb" (poucas batidas marcadas e eco longo).
+- Três versões com loop perfeito (Drive `Músicas/Loops` e `producao/som-cache/musica/loops/`): **A** `seven_weeks-acelerada-A-loop.wav` (+1,85%, o ritmo exato
+  da Numbers, mesmo tom; emenda 0,97), **B** `-B-` (+12%, mesmo tom; emenda 1,41), **C** `-C-` (+25% e mais aguda, quase desfaz o slowed; emenda 0,92).
+  Esperando o usuário escolher; até lá, vale a **A** (o pedido ao pé da letra) [minha escolha].
