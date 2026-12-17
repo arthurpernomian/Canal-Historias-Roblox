@@ -1627,3 +1627,8 @@ dando para ouvir direito"; se isso voltar, o meio-termo é uns 10 dB [minha prop
 
 **17/12/2026, o volume da música no 3D (mudou):** [usuário] "Deixa. mude para o padrão B. Musica mais baixa". Desfaz o "Padrão A" do mesmo dia. O padrão do som 3D
 é o **B**, a medida do S04 aprovado: no mapa, `musica_db` −9, `duck_db` 10 e `efeitos_db` −7 (voz uns 14 dB acima do resto), −11 LUFS. S09 e S10 remixados assim.
+
+**17/12/2026, loops perfeitos:** [usuário] "Crie loopings perfeitos de música... no estilo desses dois canais e mande para eu ouvir e procure na internet também".
+Feito: 8 loops das músicas da pasta do usuário (com dono) e 5 criadas por mim em slowed + reverb a partir de músicas livres do Mixkit; ferramentas
+`loop_perfeito.py` e `slowed_reverb.py`; catálogo em `producao/loops.md`; arquivos no Drive (`Músicas/Loops`). O canal "Sua Vida em 3D" usa
+"S0N6F0RMYD34TH (Ultra Slowed)". Esperando o usuário ouvir e escolher.
