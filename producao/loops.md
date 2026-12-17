@@ -41,4 +41,6 @@ também. Crie no estilo desses dois canais e mande para eu ouvir e procure na in
 | `livre-Romantic_04-slowed-loop.wav` | livre (Mixkit, feita por mim) | 41,1 s, emenda 2,06 (batida mais forte 2,88) | `1KcwEU3Qd0Mv2lO-BdNTLM-AMbOBdY38q` |
 | `livre-Hip_Hop_03-slowed-loop.wav` | livre (Mixkit, feita por mim) | 24,0 s, emenda 0,93 | `1mZTeQw_Wq_mThUK_XMzR6qrGasKaoYlg` |
 
+Escolha do usuário (17/12/2026): ver `cerebro/musicas-3d.md`.
+
 Audição enviada ao usuário: `LOOPS-perfeitos-audicao.mp4` (10 s antes e 10 s depois de cada emenda).

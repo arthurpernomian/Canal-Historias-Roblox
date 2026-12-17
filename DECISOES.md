@@ -1632,3 +1632,7 @@ dando para ouvir direito"; se isso voltar, o meio-termo é uns 10 dB [minha prop
 Feito: 8 loops das músicas da pasta do usuário (com dono) e 5 criadas por mim em slowed + reverb a partir de músicas livres do Mixkit; ferramentas
 `loop_perfeito.py` e `slowed_reverb.py`; catálogo em `producao/loops.md`; arquivos no Drive (`Músicas/Loops`). O canal "Sua Vida em 3D" usa
 "S0N6F0RMYD34TH (Ultra Slowed)". Esperando o usuário ouvir e escolher.
+
+**17/12/2026, as músicas dos vídeos 3D:** [usuário] "Use a numbers que o ryex usa e 7weeks and three days. Tem músicas que eu gostei, mas servem para outras coisas.
+Burning memory, se o personagem ver um monstro horripilante ou vale da estranheza, libets delay para cenarios antigos preto e branco, warm nights também para coisas
+creepy". Regra em `cerebro/musicas-3d.md`: fundo padrão = Numbers (a parte do Ryex) e 7 Weeks & 3 Days; as outras três para essas situações.
