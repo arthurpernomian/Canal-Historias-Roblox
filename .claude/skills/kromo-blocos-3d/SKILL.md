@@ -26,6 +26,11 @@ imagens, juntar com `juntar.py` e republicar na mesma página.
   **Ana**, de cabelo marrom (`menina.ana`); só na cena do armário o nome interno dela continua `nina`.
 - **Roupa por cima de roupa tem volume:** peça de verdade, com borda e sombra, nunca só pintada (`elenco.peca`).
 - **Cabelo fluido:** mechas vizinhas no mesmo rumo, mudando aos poucos. Nada de sorteio mecha a mecha, volume demais, buraco no alto ou contorno quadrado.
+- **Todo personagem é bonito e bem vestido** ("quero sempre personagens bonitos e com roupas bonitas", 17/12/2026): nada de camiseta lisa com calça. Meninas: uniforme de
+  `s10-labirinto/gente10.py` (`aluna`: manga fofa, colete de losangos, laço, saia de pregas, meia-calça) ou algo do mesmo nível; meninos: `jaqueta` de time. Barriga e pernas cobertas.
+- **Cabelo natural em todos, não só no Kromo** ("Todas as mudanças que usamos para deixar o cabelo do kromo natural use nos outros bonecos"): camadas de mechas largas, 2 ou 3 lascas em cada `tufo`,
+  vizinhas no mesmo rumo, franja própria e nuca em camadas (`estilos._costas`). Prontos: `curto` (menino) e `liso_franja` (menina). Mecha solta sem lascas fica estranha.
+- **Sequestradores do Labirinto: estilo máfia** (terno risca de giz, gravata, sobretudo, luvas, chapéu por cima do capuz cinza, óculos de lentes vermelhas). Manto rasgado foi recusado: "está parecendo ceifadores". Mão é o bloco normal, sem dedos.
 - Prioridade: expressão facial extrema, movimento fluido, câmera que anda, ângulo com intenção, transição no ponto certo.
 - Ninguém atravessa porta, parede ou outro boneco. Nada de texto nem marca em cartaz ou roupa. Sem gastar Robux nem dinheiro.
 
@@ -85,6 +90,12 @@ da câmera fica **fora da névoa** (`volume_factor = 0`), senão aparece uma tra
 
 Opções: `--simples` desliga o acabamento (para comparar); `--menina 2` põe a loira; `--quadros 96-166` refaz um trecho (apagar antes os quadros antigos, porque o render não
 sobrescreve). Personagem novo: fotografar sozinho antes, como em `conferir_menina.py`.
+
+## Render rápido (medido em 17/12/2026)
+
+O `motor.py` do S04 já faz: cenário fora da conta enquanto monta (7 min → 30 s de preparação) e bordas gravadas na malha (metade do tempo por quadro), sem mudar a imagem.
+Renderizar **em partes** (`--planos 1,2,3`, agrupando planos com os mesmos bonecos), esconder de vez o cenário que a parte não usa, e no máximo 2 filas ao mesmo tempo (`FILA=a`, `FILA=b`),
+porque o PC só tem 16 GB de memória. Exemplo: `Kromo3D/render-s10/partes.sh`.
 
 ## Erros que já aconteceram
 

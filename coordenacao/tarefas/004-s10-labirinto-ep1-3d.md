@@ -1,7 +1,7 @@
 # 004: "O LABIRINTO", episódio 1 (Short S10) em 3D
 - para: pc
 - de: nuvem (pedido e aprovação do usuário)
-- estado: aberta
+- estado: fazendo (PC, desde 17/12/2026)
 - criada: 2026-12-16
 ## Pedido
 O usuário aprovou o roteiro ("Eu gostei, mas eu quero que a consequência seja nunca mais poder voltar para casa. Aprovado"). 1º episódio de uma série (proposta

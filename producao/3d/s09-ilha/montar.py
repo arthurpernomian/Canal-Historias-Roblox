@@ -20,6 +20,7 @@ spec.loader.exec_module(M4)
 MR = M4.MR
 PAL = json.load(open(os.path.join(RAIZ, 'roteiros', 's09-ilha-dos-sonhos', 'narracao', '01-kromo-3d', 'palavras.json'), encoding='utf-8'))['palavras']
 
+TMP = 'montagem-s09'
 M4.CORACOES = []
 M4.CORES['rosa'], M4.CORES['ciano'] = (255, 190, 235), (150, 235, 255)
 M4.IMPACTOS = [(3.72, 0.4, 'branco'), (19.54, 0.5, 'ciano'), (27.72, 0.4, 'branco'), (28.46, 0.5, 'amarelo'), (38.95, 0.45, 'ciano'), (42.30, 0.45, 'rosa'), (44.22, 0.4, 'rosa'), (46.12, 0.3, 'rosa'), (47.06, 0.3, 'rosa'), (47.60, 0.3, 'rosa'), (48.80, 0.45, 'rosa'),
@@ -71,7 +72,7 @@ def main():
     p.add_argument('--qps', type=int, default=30)
     p.add_argument('--crf', type=int, default=18)
     a = p.parse_args()
-    tmp = os.path.join(MR.CACHE, 'montagem-s09')
+    tmp = os.path.join(MR.CACHE, TMP)
     os.makedirs(tmp, exist_ok=True)
     d = a.ate - a.de
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', str(a.de), '-t', str(d), '-i', a.som, '-af', f'afade=t=out:st={d - 0.35:.2f}:d=0.35', '-ar', '48000', os.path.join(tmp, 'audio.wav')], check=True)

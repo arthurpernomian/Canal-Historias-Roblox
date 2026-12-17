@@ -1632,3 +1632,4 @@ dando para ouvir direito"; se isso voltar, o meio-termo é uns 10 dB [minha prop
 Feito: 8 loops das músicas da pasta do usuário (com dono) e 5 criadas por mim em slowed + reverb a partir de músicas livres do Mixkit; ferramentas
 `loop_perfeito.py` e `slowed_reverb.py`; catálogo em `producao/loops.md`; arquivos no Drive (`Músicas/Loops`). O canal "Sua Vida em 3D" usa
 "S0N6F0RMYD34TH (Ultra Slowed)". Esperando o usuário ouvir e escolher.
+- 17/12/2026 (PC), elenco do 3D [usuário]: "Todas as mudanças que usamos para deixar o cabelo do kromo natural use nos outros bonecos"; "quero sempre personagens bonitos e com roupas bonitas"; os sequestradores do S10 em "estilo mafia" (o manto parecia "ceifadores e não sequestrador"). O capuz cinza ficou por baixo do chapéu porque a narração gravada diz "capuz cinza" [minha escolha].

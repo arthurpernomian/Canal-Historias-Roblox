@@ -15,3 +15,4 @@
 - 16/12/2026 NUVEM: S04 3D agendado para 17/12 12h (https://youtu.be/9-0V0zITXr0), com legenda própria; recado ao PC.
 - 16/12/2026 PC: prévia do S09 em 2.190 de 3.843 quadros, parada a pedido do usuário; volta à meia-noite. Renders do canal passam a ser de madrugada.
 - 17/12/2026 NUVEM: padrão do som 3D virou B (voz alta), a pedido do usuário; S09 e S10 remixados; recado ao PC.
+- 17/12/2026 PC: prévia inteira do S09 enviada ao usuário pelo chat (espera a aprovação); S10 em produção: elenco, sala, quarto branco e labirinto prontos, 81 planos.
