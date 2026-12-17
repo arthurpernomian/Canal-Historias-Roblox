@@ -1649,3 +1649,8 @@ Escolha do usuário: **"C"** (17/12/2026): a 7 Weeks entra nos vídeos 25% mais 
 **17/12/2026, a 7 Weeks no S09 e no S10:** [usuário] "Aplica no S09 do labirinto e depois pode deixar o numbers nos outros". Entendido como: a 7 Weeks (versão C) na
 abertura do S09 e do S10 (O Labirinto, ep. 1), e a Numbers como fundo dos próximos [minha leitura]. Trilhas no Drive (`Kromo entregas/2026-12-17-s09-som-7weeks.mp3` e
 `...-s10-labirinto-ep1-som-7weeks.mp3`), fora do git.
+
+**17/12/2026, quando algo for bloqueado:** [usuário] "Mude essa seguranca da sessão ou me pergunte se você precisar entrar em algo em vez de simplesmente não usar".
+Regra: quando um site ou serviço barrar o acesso, eu aviso e pergunto ao usuário (ele entra, baixa ou libera), em vez de só desistir. A trava de segurança da sessão eu não
+mudo: driblar a proteção contra robôs de um site (como a do Pixabay) vai contra as regras do próprio site, e não depende da permissão do usuário [minha escolha].
+Caminho para o Pixabay: o usuário baixa e põe na pasta Músicas do Drive; o resto é automático.

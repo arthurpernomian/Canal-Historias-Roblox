@@ -47,6 +47,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   desempenho). Conversam pelo repositório. **Ler o `COLABORACAO.md` no começo de toda sessão**: diz quem escreve em qual arquivo. Só uma sessão de cada lado por vez.
 - **Arquivos para o usuário ver:** pelo chat (SendUserFile, até 400 MB, copiado antes para
   o scratchpad); ele não abre os caminhos do repositório.
+- **Acesso barrado** (17/12/2026 [usuário]: "me pergunte se você precisar entrar em algo em vez de simplesmente não usar"): quando um site ou serviço barrar, aviso e peço ao usuário (ele entra, baixa e põe no Drive, ou libera). Não driblo proteção contra robôs (Pixabay: ele baixa e põe em `Músicas`).
 - **Chaves e tokens:** nunca no chat nem no repositório; o usuário põe no ambiente.
 - **Troca de sessão e identidade** (14/12/2026, vale para todo projeto do usuário: "Sempre que
   mudar de sessão salvar as informações definidas e manter a qualidade do projeto para que mesmo
