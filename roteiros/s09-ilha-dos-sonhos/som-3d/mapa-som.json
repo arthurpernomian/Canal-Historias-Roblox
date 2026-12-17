@@ -1,6 +1,6 @@
 {
  "sobre": "Mapa de som do S09 em 3D (16/12/2026, NUVEM), preso às palavras de narracao/01-kromo-3d. Mixar: python3 -I ferramentas/mixar_som.py roteiros/s09-ilha-dos-sonhos/som-3d/mapa-som.json SAIDA.mp3",
- "voz": "../narracao/02-kromo-huss/narracao.mp3",
+ "voz": "../narracao/03-kromo-killua/narracao.mp3",
  "palavras": "../narracao/01-kromo-3d/palavras.json",
  "cache": "../../../producao/som-cache",
  "musica_db": -9,

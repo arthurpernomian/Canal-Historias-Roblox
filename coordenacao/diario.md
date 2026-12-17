@@ -18,3 +18,4 @@
 - 17/12/2026 PC: prévia inteira do S09 enviada ao usuário pelo chat (espera a aprovação); S10 em produção: elenco, sala, quarto branco e labirinto prontos, 81 planos.
 - 17/12/2026 PC: prévia inteira do S10 enviada ao usuário; S09 e S10 esperam a aprovação dele para a versão final.
 - 17/12/2026 PC: voz do narrador trocada para a "Jovem - Roblox huss huss" a pedido do usuário; S09 e S10 remixados e prévias novas enviadas; recado à NUVEM.
+- 17/12/2026 PC: voz escolhida: Killua (huss huss guardada); S09 e S10 remixados; Tito e Dona Cida redesenhados; versões finais marcadas para a madrugada de 18/12; recado à NUVEM.

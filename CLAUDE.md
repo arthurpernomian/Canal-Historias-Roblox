@@ -147,7 +147,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
   receita.
 
 **Voz e som**
-- **Voz do Kromo no 3D** (mudou em 17/12/2026 [usuário]: "Use a voz jovem roblox huss huss"): o timbre agora é o da "Jovem - Roblox huss huss" (`OnEwwz38XcjRkhNk4du3`), no lugar da "Arthur jovem 02"; o resto da receita é o mesmo. Antes (16/12/2026 [usuário]: "Use essa voz"): o jeito de falar do Matheus (eleven_v4) com o timbre da voz clonada do usuário "Arthur jovem 02" (Voice Changer), na velocidade do Custki (7 sílabas por segundo, pausas de até 0,2 s). Receita em `roteiros/s04-preso-no-armario/narracao/03-kromo-3d/LEIAME.md`.
+- **Voz do Kromo no 3D** (mudou em 17/12/2026 [usuário]: "Deixe a voz do killua, mas não descarte a outra"): o timbre agora é o da "Killua" (`2MC8tbiiH8EO6tQxvS7N`), com autorização [usuário]; a "Jovem - Roblox huss huss" (`OnEwwz38XcjRkhNk4du3`) fica guardada para o futuro. O resto da receita é o mesmo. Antes (16/12/2026 [usuário]: "Use essa voz"): o jeito de falar do Matheus (eleven_v4) com o timbre da voz clonada do usuário "Arthur jovem 02" (Voice Changer), na velocidade do Custki (7 sílabas por segundo, pausas de até 0,2 s). Receita em `roteiros/s04-preso-no-armario/narracao/03-kromo-3d/LEIAME.md`.
 - **Som do 3D** (17/12/2026 [usuário]: "mude para o padrão B. Musica mais baixa"): `ferramentas/mixar_som.py` com `musica_db` −9, `duck_db` 10 e `efeitos_db` −7 (voz uns 14 dB acima do resto, a medida do S04 aprovado), efeitos presos às palavras, −11 LUFS (mapas em `roteiros/*/som-3d/`).
 - Narrador dos Shorts 2D: a voz 3 da ElevenLabs ("Kromo - narrador (voz 3)") com o tratamento E (pausa de
   0,35 s entre os períodos, começo mais alto, sem compressor). Escolhas do usuário.
