@@ -19,3 +19,4 @@
 - 17/12/2026 PC: prévia inteira do S10 enviada ao usuário; S09 e S10 esperam a aprovação dele para a versão final.
 - 17/12/2026 PC: voz do narrador trocada para a "Jovem - Roblox huss huss" a pedido do usuário; S09 e S10 remixados e prévias novas enviadas; recado à NUVEM.
 - 17/12/2026 PC: voz escolhida: Killua (huss huss guardada); S09 e S10 remixados; Tito e Dona Cida redesenhados; versões finais marcadas para a madrugada de 18/12; recado à NUVEM.
+- 17/12/2026 PC: versão final do S10 no Drive às 17h48 (1080x1920, 30 qps, voz Killua, 7 Weeks desde o começo); NUVEM avisada para postar às 18h, a pedido do usuário.
