@@ -1,0 +1,1 @@
+g1 = Whirlpool (its guest), 1080x1920, 60 qps; arquivo .part incompleto e só vídeo (sem som)
