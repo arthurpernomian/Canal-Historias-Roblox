@@ -23,7 +23,31 @@ import objetos as Ob  # noqa: E402
 from motor import ator, caixa, chave, forma, mat, plano  # noqa: E402
 
 V = Vector
-M.VOZ = os.path.join(M.RAIZ, 'roteiros', 's11-ilha-do-rolo', 'narracao', 'narracao.mp3')
+NARR = os.path.join(M.RAIZ, 'roteiros', 's11-ilha-do-rolo', 'narracao')
+VOZ_DIR = os.environ.get('VOZ_S11', 'kile-v4')                     # a voz que vale (18/12: Kile no v4 [usuário])
+M.VOZ = os.path.join(NARR, VOZ_DIR, 'narracao.mp3')
+
+
+def _tempos():
+    """Os planos foram escritos nos tempos da gravação huss (narracao/palavras.json). T() leva um tempo de lá para a voz em uso, palavra por palavra."""
+    import json
+    a = [p[0] for p in json.load(open(os.path.join(NARR, 'palavras.json'), encoding='utf-8'))['palavras']]
+    b = [p[0] for p in json.load(open(os.path.join(NARR, VOZ_DIR, 'palavras.json'), encoding='utf-8'))['palavras']]
+    n = min(len(a), len(b))
+    return a[:n], b[:n]
+
+
+_TA, _TB = _tempos()
+
+
+def T(x):
+    if x <= _TA[0]:
+        return x
+    for i in range(1, len(_TA)):
+        if x <= _TA[i]:
+            u = (x - _TA[i - 1]) / max(1e-6, _TA[i] - _TA[i - 1])
+            return _TB[i - 1] + u * (_TB[i] - _TB[i - 1])
+    return _TB[-1] + (x - _TA[-1])
 PH = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'polyhaven')
 
 # ---------------------------------------------------------------- o mundo em números (1 unidade ~ 0,28 m; o Kromo tem ~5,3)
@@ -55,7 +79,7 @@ def giro_de(t, s, r):
     return a + math.pi
 
 
-def corre(s, r, t0=0.0, t1=22.0, passo=1 / 30, vel=VEL, ds=0.0):
+def corre(s, r, t0=0.0, t1=40.0, passo=1 / 30, vel=VEL, ds=0.0):
     """A trilha de quem corre junto com a multidão (s fixo na referência que gira). vel != VEL: anda na fila (ds por segundo)."""
     out, t = [], t0
     while t <= t1 + 1e-6:
@@ -549,7 +573,7 @@ def gira_mundo(ctx, f, t):
         chave(g, 'rotation_euler', f)
     OBJ['multidao'].rotation_euler = (0, 0, fi(t))
     chave(OBJ['multidao'], 'rotation_euler', f)
-    for nome, t0, t1 in (('sanduiche', 11.4, 12.7), ('escova', 12.7, 13.85), ('bolo', 15.9, 19.4)):
+    for nome, t0, t1 in (('sanduiche', T(11.4), T(12.7)), ('escova', T(12.7), T(13.85)), ('bolo', T(15.9), T(19.4))):
         o = PROPS.get(nome)
         if o is not None:
             o.scale = (1.0 if t0 <= t < t1 else 0.001,) * 3
@@ -601,7 +625,9 @@ def abertura(ctx, f, t):
          (3.5, S_K + 18, R_K - 8, 8.0, S_K - 20, R_K + 2, 22.0, 16),
          (5.3, S_K + 48, R_K - 22, 30.0, S_K - 25, R_K + 8, 26.0, 18),
          (6.8, S_K + 70, R_K - 40, 60.0, S_K - 8, R_K + 10, 6.0, 20)]
-    if t <= 6.8:
+    C = [(T(c[0]), *c[1:]) for c in C]
+    t68 = T(6.8)
+    if t <= t68:
         ts = [c[0] for c in C]
         i = max(k for k in range(len(ts)) if ts[k] <= t) if t < ts[-1] else len(ts) - 2
         i = min(i, len(ts) - 2)
@@ -613,7 +639,7 @@ def abertura(ctx, f, t):
         lente = C[i][7] + (C[i + 1][7] - C[i][7]) * u
         loc, mira = mundo_de(t, pc.x, pc.y, pc.z), mundo_de(t, pm.x, pm.y, pm.z)
     else:
-        u = min(1.0, (t - 6.8) / 2.05)
+        u = min(1.0, (t - t68) / (T(8.85) - t68))
         e = u * u * (3 - 2 * u)
         a0 = fi(t) + (S_K - 8) / (R_K + 10)
         alvo0 = V(((R_K + 10) * math.cos(a0), (R_K + 10) * math.sin(a0), 6.0))
@@ -634,7 +660,7 @@ def abertura(ctx, f, t):
     cam.location, cam.rotation_euler = loc, rot
     cam.data.lens = lente
     cam.data.dof.focus_distance = (mira - loc).length
-    cam.data.dof.aperture_fstop = 2.8 if t < 1.5 else 5.6 if t < 6.8 else 22
+    cam.data.dof.aperture_fstop = 2.8 if t < T(1.5) else 5.6 if t < t68 else 22
     for o, c in ((cam, 'location'), (cam, 'rotation_euler'), (cam.data, 'lens'), (cam.data.dof, 'focus_distance'), (cam.data.dof, 'aperture_fstop')):
         chave(o, c, f)
 
@@ -646,7 +672,7 @@ def tropeco(ctx, f, t):
         return
     s_para = S_K + 8 + VEL * 0.0
     contato = 5.4 + (s_para - 14.2 - 0.0) / VEL - (S_K + 8 - S_K) / VEL     # quando a parede do rolo chega nele
-    contato = 5.4 + (8 + S_K - 14.2 - (S_K - 0.0)) / VEL + 0.25
+    contato = T(5.4) + (8 + S_K - 14.2 - (S_K - 0.0)) / VEL + 0.25
     u = min(1.0, max(0.0, (t - contato) / 0.12))
     J['raiz'].scale = (1.0 + 0.6 * u, 1.0 + 0.6 * u, 1.0 - 0.95 * u)
     chave(J['raiz'], 'scale', f)
@@ -654,10 +680,10 @@ def tropeco(ctx, f, t):
 
 def trilha_tropeco():
     """Corre junto até 5,4 s; depois fica parado no mesmo ponto do chão (o mundo continua girando)."""
-    tr = corre(S_K + 8, R_K + 13, 0.0, 5.4)
+    tr = corre(S_K + 8, R_K + 13, 0.0, T(5.4))
     t, x, y, g = tr[-1]
-    tr.append((5.6, x - 0.6 * math.sin(g + math.pi), y + 0.6 * math.cos(g + math.pi), g))
-    tr.append((9.0, tr[-1][1], tr[-1][2], g))
+    tr.append((T(5.4) + 0.2, x - 0.6 * math.sin(g + math.pi), y + 0.6 * math.cos(g + math.pi), g))
+    tr.append((T(9.0), tr[-1][1], tr[-1][2], g))
     return tr
 
 
@@ -671,7 +697,7 @@ CORRE = dict(tronco=0.22)
 
 
 def cam_local(t, ds, dr, dz):
-    return tuple(local(t, ds, dr, dz))
+    return tuple(local(T(t), ds, dr, dz))
 
 
 HISTORIA = [
@@ -697,10 +723,10 @@ HISTORIA = [
           acao=gira_mundo, quem=dict(marcao=ator(trilha=corre(S_K + 1, R_K - 12), cara=[(0, 'dorme')], gestos=[g(-1, tronco=0.18, cab=0.25, tomba=0.2), g(15.1, tronco=0.18, cab=0.35, tomba=-0.15)]))),
     # 5. o aniversário de um segundo (16,0 a 19,3)
     plano(16.00, 19.30, 'rolo', [cam_local(17.6, 7, -9, 4.4), cam_local(17.6, 5, -8.4, 4.2)], [cam_local(17.6, 0, 1.5, 4.0), cam_local(17.6, 0, 1.5, 4.0)], (26, 28), (5, -2), 220, 1,
-          segue='kromo', soco=[(18.2, 0.07)], nome='aniversario', acao=junto(gira_mundo, apaga_vela(18.25)),
+          segue='kromo', soco=[(18.2, 0.07)], nome='aniversario', acao=junto(gira_mundo, apaga_vela(T(18.25))),
           quem=dict(kromo=ator(trilha=corre(S_K, R_K), cara=[(0, 'neutro'), (16.5, 'empolgado'), (18.1, 'psiu'), (18.5, 'riso'), (19.0, 'choque')], olha=[(16.4, 40, 0), (18.9, 70, 0)],
                                gestos=[g(-1, **CORRE), g(18.1, tronco=0.25, vira=0.55), g(18.6, **CORRE)]),
-                    cida=ator(trilha=corre(S_K - 14, R_K + 3.2, 16.0, 19.3, ds=9.0), cara=[(0, 'empolgado'), (18.3, 'cantarola')], gestos=[g(-1, tronco=0.15)]))),
+                    cida=ator(trilha=corre(S_K - 14, R_K + 3.2, T(16.0), T(19.3), ds=9.0 * 3.3 / (T(19.3) - T(16.0))), cara=[(0, 'empolgado'), (18.3, 'cantarola')], gestos=[g(-1, tronco=0.15)]))),
     # 6. só um homem não corre: o prefeito (19,3 a 21,1)
     plano(19.30, 21.10, 'rolo', [(0, 0, 0), (0, 0, 0)], [(0, 0, 0), (0, 0, 0)], (30, 34), (-3, 2), 180, 1, nome='o prefeito', soco=[(20.4, 0.08)], acao=None,
           quem=dict(prefeito=ator((0, 0, 0), cara=[(0, 'orgulho'), (20.4, 'simpatico')], gestos=[g(-1, quadril_d=1.45, quadril_e=1.45, ombro_d=0.4)]))),
@@ -730,6 +756,21 @@ def prefeito_no_topo(historia):
     p['acao'] = gira_mundo
 
 
+def remapeia(historia):
+    """Passa os tempos de cada plano (corte, caras, olhares, gestos, socos) da gravação huss para a voz em uso. Trilhas e câmeras já são funções do tempo."""
+    for p in historia:
+        p['t'] = (T(p['t'][0]), T(p['t'][1]))
+        p['soco'] = [(T(a), b) for a, b in p['soco']]
+        for a in p['quem'].values():
+            a['cara'] = [(T(t) if t > 0 else t, c) for t, c in a['cara']]
+            a['olha'] = [(T(t) if t > 0 else t, *r) for t, *r in a['olha']]
+            a['gestos'] = [(T(t) if t > 0 else t, q) for t, q in a['gestos']]
+            a['pulos'] = [(T(t), d, h) for t, d, h in a['pulos']]
+            if a['fala']:
+                a['fala'] = (T(a['fala'][0]), T(a['fala'][1]))
+
+
+remapeia(HISTORIA)
 prefeito_no_topo(HISTORIA)
 CENA = {'rolo': lugar_ilha, 'quem': dict(G.Lg.QUEM), 'mostra': props}
 CENA['quem']['juca'] = lambda nome: G.escala(G.juca(nome), 0.45)

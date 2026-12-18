@@ -1,7 +1,7 @@
 {
- "sobre": "S11, versão numbers (18/12/2026, PC): voz Kile - Jovem Roblox e a música numbers de fundo [usuário: 'use a voz kile - jovem roblox. Faça duas versões. Use a música numbers de fundo e outra que eu coloquei no drive molina']. Mesmo teste de cama alta do Kromo Lore.",
- "voz": "../narracao/kile/narracao.mp3",
- "palavras": "../narracao/palavras.json",
+ "sobre": "S11, versão numbers (18/12/2026, PC): voz Kile - Jovem Roblox gerada direto no eleven_v4 (18/12: \"use o modelo v4\", \"na melhor qualidade\" [usuário]) e a música numbers de fundo [usuário: 'use a voz kile - jovem roblox. Faça duas versões. Use a música numbers de fundo e outra que eu coloquei no drive molina']. Mesmo teste de cama alta do Kromo Lore.",
+ "voz": "../narracao/kile-v4/narracao.mp3",
+ "palavras": "../narracao/kile-v4/palavras.json",
  "cache": "../../../producao/som-cache",
  "musica_db": 2,
  "duck_db": 4,

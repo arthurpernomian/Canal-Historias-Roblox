@@ -21,3 +21,13 @@
 - **Resultado:** `kile/narracao.mp3` e `kile/palavras.json`, com os mesmos tempos da huss (diferença medida: 0,0 s). Os quadros servem para as duas vozes.
 - **Créditos:** mais uns 1.219.
 - **A huss continua guardada** na raiz desta pasta.
+
+## Versão Kile no v4 (18/12/2026), a que vale agora
+
+- Pedido: "o audio que você gerou está ruim. use o modelo v4" e "na melhor qualidade" [usuário].
+- **Receita:** o texto foi gerado direto na voz "Kile - Jovem Roblox" (`YazSAF6k0vEUami9OEMw`), no `eleven_v4`, em `pt`, sem Voice Changer. O resultado é `kile-v4-bruta.mp3`.
+  O flow do MCP só sai em mp3 de 128 kbps: não aceita outro formato.
+- **Ajuste:** `PAUSA=0.3 preparar.py kile-v4-bruta.mp3 1.0 kile-v4-bruta.mp3 kile-v4`. Não acelera a fala, para não perder qualidade; só corta pausas maiores que 0,3 s (2 foram cortadas). Sai em 320 kbps.
+- **Medido:** 133,3 s, 441 palavras, 199 palavras por minuto (entre o Leviathan, com 186, e o S09, com 232).
+- **Os planos:** foram escritos nos tempos da huss. O `T()` do `historia.py` leva cada tempo para esta voz, palavra por palavra.
+- **Créditos:** mais uns 1.161.

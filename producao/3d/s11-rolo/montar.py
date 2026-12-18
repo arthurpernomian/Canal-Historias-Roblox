@@ -18,15 +18,15 @@ spec = importlib.util.spec_from_file_location('montar_s04', os.path.join(AQUI, '
 M4 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(M4)
 MR = M4.MR
-PAL = json.load(open(os.path.join(RAIZ, 'roteiros', 's11-ilha-do-rolo', 'narracao', 'palavras.json'), encoding='utf-8'))['palavras']
+PAL = json.load(open(os.path.join(RAIZ, 'roteiros', 's11-ilha-do-rolo', 'narracao', os.environ.get('VOZ_S11', 'kile-v4'), 'palavras.json'), encoding='utf-8'))['palavras']
 
 TMP = 'montagem-s11'
 M4.CORACOES = []
 M4.CORES['rosa'], M4.CORES['ciano'] = (255, 190, 235), (150, 235, 255)
-M4.IMPACTOS = [(6.40, 0.45, 'branco'), (20.40, 0.4, 'amarelo')]
+M4.IMPACTOS = [(7.25, 0.45, 'branco'), (22.92, 0.4, 'amarelo')]                  # tempos da voz Kile v4
 B_, V_, R_ = '&H00FFFFFF', '&H0040E05A', '&H002A2AFF'                   # ASS: azul-verde-vermelho
 CONTADOR = []
-GRANDES = [(6.45, 0.6, 'PLOFT!', '&H002A2AFF', 0.16), (15.10, 0.8, 'ZZZ', '&H00FFC8A0', 0.14), (18.30, 0.5, 'FUUU!', '&H00FFD25A', 0.15)]
+GRANDES = [(7.30, 0.6, 'PLOFT!', '&H002A2AFF', 0.16), (16.99, 0.8, 'ZZZ', '&H00FFC8A0', 0.14), (20.68, 0.5, 'FUUU!', '&H00FFD25A', 0.15)]
 CHAVE = dict.fromkeys(('ROLO', 'PANQUECA', 'PROIBIDO', 'PREFEITO', 'CORRENDO'), 'vermelho')
 CHAVE.update(dict.fromkeys(('MIL', 'TÊNIS', 'RONCA', 'BOLO', 'PRÉDIO'), 'amarelo'))
 CHAVE.update({'ILHA': 'verde', 'CIDADE': 'ciano'})
@@ -66,7 +66,7 @@ def main():
     p.add_argument('saida')
     p.add_argument('--som', required=True)
     p.add_argument('--de', type=float, default=0.0)
-    p.add_argument('--ate', type=float, default=21.1)
+    p.add_argument('--ate', type=float, default=23.6)
     p.add_argument('--qps', type=int, default=30)
     p.add_argument('--crf', type=int, default=18)
     a = p.parse_args()
@@ -80,7 +80,7 @@ def main():
     legenda(os.path.join(tmp, 'legenda.ass'), L, A, a.de, a.ate)
     fontes = os.path.relpath(os.path.join(RAIZ, 'ferramentas', 'fontes'), tmp).replace('\\', '/')
     pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{L}x{A}', '-r', str(a.qps), '-i', '-', '-i', 'audio.wav', '-vf', f"subtitles=legenda.ass:fontsdir='{fontes}'",
-                           '-c:v', 'libx264', '-preset', 'slow', '-crf', str(a.crf), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', os.path.abspath(a.saida)], stdin=subprocess.PIPE, cwd=tmp)
+                           '-c:v', 'libx264', '-preset', 'slow', '-crf', str(a.crf), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', os.path.abspath(a.saida)], stdin=subprocess.PIPE, cwd=tmp)
     falta = 0
     for f in range(f0, f0 + n):
         arq = os.path.join(a.quadros, f'q{f:05d}.png')

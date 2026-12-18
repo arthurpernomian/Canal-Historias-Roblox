@@ -22,7 +22,7 @@ def limpa(s): return ''.join(c for c in s.lower() if c.isalnum() or c in 'áéí
 cortes = []
 for i, (a, b) in enumerate(zip(W, W[1:])):
     g = b['start'] - a['end']
-    k = limpa(a['w']); maxp = 0.2
+    k = limpa(a['w']); maxp = float(os_.environ.get('PAUSA', '0.2'))
     if k in ('panqueca', 'ronca', 'centímetro', 'dormindo') or (k == 'dele' and limpa(W[i-1]['w']) == 'bateria') or (k == 'não' and limpa(W[i-1]['w']) == 'também'):
         maxp = 0.6
     if g > maxp:
@@ -38,6 +38,6 @@ sf.write('tmp2.wav', np.concatenate(out), sr)
 def t(x): return x - sum(c1 - c0 for c0, c1 in cortes if x >= c1)
 P = [[round(t(w['start']), 3), round(t(w['end']), 3), w['w']] for w in W]
 json.dump({'palavras': P}, open(os_.path.join(sai, 'palavras.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-subprocess.run(['ffmpeg','-v','error','-y','-i','tmp2.wav','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-ar','44100','-b:a','192k',os_.path.join(sai, 'narracao.mp3')],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','tmp2.wav','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-ar','44100','-b:a','320k',os_.path.join(sai, 'narracao.mp3')],check=True)
 dur = len(np.concatenate(out))/sr
 print(len(cortes), 'pausas encurtadas; duração', round(dur, 2), 's;', len(P), 'palavras;', round(len(P)/dur*60), 'por minuto')
