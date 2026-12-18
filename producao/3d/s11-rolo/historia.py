@@ -595,8 +595,9 @@ def abertura(ctx, f, t):
     e um zoom para trás até ver a ilha inteira, os milhares correndo, o mar e a cidade. Na referência que gira, depois passada para o mundo."""
     cam = ctx['cena'].camera
     # (t, s à frente do eixo do rolo, r, z) da câmera e da mira, e a lente
-    C = [(0.0, S_K + 13, R_K - 3, 3.2, S_K - 4, R_K, 5.4, 17),
-         (2.0, S_K + 12, R_K - 4, 3.6, S_K - 6, R_K, 7.0, 17),
+    C = [(0.0, S_K + 3.4, R_K - 0.3, 4.55, S_K, R_K, 4.45, 34),         # colado no rosto do Kromo, em desespero (pedido do usuário)
+         (1.0, S_K + 4.6, R_K - 0.6, 4.7, S_K, R_K, 4.5, 30),
+         (2.2, S_K + 10, R_K - 2.5, 4.4, S_K - 4, R_K, 6.5, 20),           # afasta: o rolo aparece atrás dele
          (3.5, S_K + 18, R_K - 8, 8.0, S_K - 20, R_K + 2, 22.0, 16),
          (5.3, S_K + 48, R_K - 22, 30.0, S_K - 25, R_K + 8, 26.0, 18),
          (6.8, S_K + 70, R_K - 40, 60.0, S_K - 8, R_K + 10, 6.0, 20)]
@@ -633,7 +634,7 @@ def abertura(ctx, f, t):
     cam.location, cam.rotation_euler = loc, rot
     cam.data.lens = lente
     cam.data.dof.focus_distance = (mira - loc).length
-    cam.data.dof.aperture_fstop = 5.6 if t < 6.8 else 22
+    cam.data.dof.aperture_fstop = 2.8 if t < 1.5 else 5.6 if t < 6.8 else 22
     for o, c in ((cam, 'location'), (cam, 'rotation_euler'), (cam.data, 'lens'), (cam.data.dof, 'focus_distance'), (cam.data.dof, 'aperture_fstop')):
         chave(o, c, f)
 
@@ -676,7 +677,7 @@ def cam_local(t, ds, dr, dz):
 HISTORIA = [
     # 1. a regra, num plano só (0 a 8,9 s)
     plano(0.0, 8.90, 'rolo', [(0, 0, 0), (0, 0, 0)], [(0, 0, 1), (0, 0, 1)], (17, 17), (0, 0), 0, 1, nome='a regra', acao=junto(gira_mundo, abertura, tropeco),
-          quem=dict(kromo=ator(trilha=corre(S_K, R_K), cara=[(0, 'neutro'), (2.1, 'simpatico'), (5.5, 'choque'), (6.9, 'orgulho')], olha=[(5.45, -70, 10), (6.4, 0, 0)],
+          quem=dict(kromo=ator(trilha=corre(S_K, R_K), cara=[(0, 'panico'), (5.5, 'choque'), (6.5, 'panico')], olha=[(0, 0, 0), (5.45, -70, 10), (6.4, 0, 0)], treme=0.01,
                                gestos=[g(-1, **CORRE), g(5.45, tronco=0.12, vira=0.9), g(6.3, **CORRE)]),
                     tito=ator(trilha=trilha_tropeco(), cara=[(0, 'empolgado'), (5.35, 'grito')], gestos=[g(-1, **CORRE), g(5.4, tronco=1.25, ombro_d=2.6, ombro_e=2.6)]),
                     marcao=ator(trilha=corre(S_K + 1, R_K - 12), cara=[(0, 'dorme')], gestos=[g(-1, **CORRE)]),
