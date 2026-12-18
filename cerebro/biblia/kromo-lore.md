@@ -201,6 +201,31 @@ mesmo nos quatro: eles não estão mais altos, estão mais **cheios**.
 
 ---
 
+### 4.1 Direção de arte e cenário: o que faltou no 1º teste (S11, 18/12/2026) [observado, quadro a quadro]
+
+O usuário avaliou o teste do S11 assim: "O resultado da recriação está ruim... Nos vídeos que te mandei, o cenários são realistas e muito bem construidos. O que faltou?" [usuário].
+A parte 4 tinha só números de montagem (cortes, pan, nitidez). Faltava a cenografia. Esta é a comparação:
+
+| Item | Referências (Leviathan, Whirlpool) | S11, 1º teste |
+|---|---|---|
+| Densidade do cenário | Todo quadro é cheio. No Leviathan há píer de madeira com bandeirinhas, cidade inteira no morro com castelo, banheiro com azulejo, banheira, planta e tapete, xícara, balde e placa. No Whirlpool, milhares de bonecos de perto e de longe, boias e placa no mar | Um disco de terra vazio, um cilindro e prédios em caixa. Nenhum objeto no chão, nenhuma casa |
+| Objetos que contam a história | Cada costume tem um objeto próprio: a placa "anos desde o último", a xícara com o bicho, o balde | Só sanduíche, escova e bolo |
+| Peça principal (o "monstro") | Modelo esculpido e detalhado: o Leviathan tem dentes, escamas e tentáculos; os peixes têm olhos grandes | 30 cilindros com sulcos |
+| Água | Mar de verdade: ondas com altura, espuma, respingos, rastro, brilho do sol, transparência perto | Um plano azul com ruído |
+| Luz e cor | Sol quente e forte, céu saturado, névoa na distância (a cidade "some" no ar), brilho (bloom), pôr do sol no fim | Luz chapada, céu escuro, sem névoa: a cidade parece colada |
+| Primeiro plano | Quase sempre há algo perto da câmera: corrimão, gente, bandeira, água | Chão vazio |
+| Multidão | Densa até a beira da câmera, com poses variadas e objetos (boias) | Rala perto da câmera (deixei espaço livre para os atores) e pontos minúsculos de longe |
+| Ferramenta | Modelos de artista (kits de cenário, criaturas) e render de alta qualidade | Só formas feitas por código e EEVEE com 24 amostras |
+
+**A regra que fica (para o Kromo Lore e o Mundo Grande)** [proposta]:
+1. Antes de animar, um **quadro de prova** do cenário, no nível das referências. Ele é aprovado sozinho.
+2. Todo cenário tem **3 camadas cheias**: algo perto da câmera, os atores e um fundo com névoa.
+3. Cada costume da história ganha **o seu objeto**.
+4. A peça principal (rolo, monstro) é **modelo de artista**, do Sketchfab grátis com licença livre, ou esculpida, nunca um cilindro de código.
+5. **Água de verdade:** Ocean Modifier com espuma.
+6. **Luz de cinema:** sol quente, névoa de distância, brilho e cor no fim.
+7. **Kit de cenário grátis:** casas, píer, barris, plantas e placas, do Poly Haven e do Sketchfab.
+
 ## 5. O perfil da obra para o **Kromo Lore** (Bíblia, parte 2) [proposta, salvo onde diz]
 
 | Campo | Decisão |
