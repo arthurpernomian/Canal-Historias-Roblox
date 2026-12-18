@@ -21,3 +21,4 @@
 - 17/12/2026 NUVEM: 7 Weeks (versão C) na abertura do S09 e do S10; trilhas no Drive e fora do git; recado ao PC.
 - 17/12/2026 NUVEM: S09 e S10 remixados com a voz huss + 7 Weeks (finais no Drive); recado ao PC; fim da sessão, estado atualizado.
 - 17/12/2026 NUVEM: S10 agendado para hoje às 18h no Kromoverso (https://youtu.be/ssDoMg_B5_c), com legenda; S09 fica para 18/12, quando chegar o final do PC.
+- 17/12/2026 NUVEM: KuBo "Exército das IAs" enviado (https://youtu.be/VYP38l98-G0, abre 22:24), a pedido da RECRIAR · PC com o ok do usuário.
