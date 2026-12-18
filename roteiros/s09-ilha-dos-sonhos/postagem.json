@@ -1,16 +1,16 @@
 {
- "sobre": "Pacote do Short S09 em 3D. Só posta com \"aprovado\": true e --confirmar. Falta o vídeo final do PC (tarefa 003).",
+ "sobre": "Pacote do Short S09 em 3D. Vídeo final do PC: 2026-12-18-s09-ilha-final-1080p60.mp4.",
  "canal": "KROMOVERSO",
  "canal_titulo": "Kromoverso",
  "tipo": "short",
- "video": "A DEFINIR: o vídeo final do PC (Drive, Kromo entregas)",
+ "video": "/tmp/claude-0/s/675796542526/scratchpad/s09final/s09.mp4",
  "titulo": "NÃO DURMA NESSA ILHA 😭",
  "titulos_teste": [
   "NÃO DURMA NESSA ILHA 😭",
   "A ILHA ONDE É PROIBIDO DORMIR 😭",
   "QUEM DORME AQUI VOLTA CHORANDO 😭"
  ],
- "descricao": "Na minha cidade tem uma ilha onde é proibido dormir. Quem dorme lá volta chorando 😭\nO que tem naquela ilha que faz a gente viver os sonhos?\n\nEu peguei uma rosquinha da padaria do Seu Bento achando que era amostra grátis, fugi num pedalinho e fui parar na ilha. Lá, cada sono é uma vida nova: astronauta, dono de parque, cachorro... até eu não saber mais o que era de verdade. E foi lá que eu achei o Tito, um menino de 11 anos perdido havia 20 anos.\n\nMúsica: \"Run Amok\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Dreamy Flashback\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Comfortable Mystery 4\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Scheming Weasel faster\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Merry Go\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"7 weeks & 3 days\" (intro loop, slowed + reverb)\nEfeitos sonoros: Mixkit\n\nHistórias animadas inventadas, no estilo Roblox, narradas pelo Kromo. Toda semana tem história nova.\n\n#shorts #historia #kromoverso",
+ "descricao": "Na minha cidade tem uma ilha onde é proibido dormir. Quem dorme lá volta chorando 😭\nO que tem naquela ilha que faz a gente viver os sonhos?\n\nEu peguei uma rosquinha da padaria do Seu Bento achando que era amostra grátis, fugi num pedalinho e fui parar na ilha. Lá, cada sono é uma vida nova: astronauta, dono de parque, cachorro... até eu não saber mais o que era de verdade. E foi lá que eu achei o Tito, um menino de 11 anos perdido havia 20 anos.\n\nMúsica: \"Run Amok\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Dreamy Flashback\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Comfortable Mystery 4\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Scheming Weasel faster\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"Merry Go\", Kevin MacLeod (incompetech.com), licença CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMúsica: \"7 weeks & 3 days\" (loop acelerado, na abertura)\nEfeitos sonoros: Mixkit\n\nHistórias animadas inventadas, no estilo Roblox, narradas pelo Kromo. Toda semana tem história nova.\n\n#shorts #historia #kromoverso",
  "tags": [
   "kromo",
   "cromo",
@@ -29,8 +29,17 @@
   "7 weeks & 3 days"
  ],
  "playlist": "Shorts",
- "publicar_em": "proximo",
+ "publicar_em": "2026-12-18 18:00",
  "comentario_fixar": "Se você vivesse uma vida nova a cada sono, qual seria a primeira? 😴",
- "aprovado": false,
- "aviso": "A música \"7 weeks & 3 days\" tem dono: pode vir reivindicação de direitos autorais; o usuário aceitou o risco (como na Numbers)."
+ "aprovado": true,
+ "aviso": "A música \"7 weeks & 3 days\" tem dono: pode vir reivindicação de direitos autorais; o usuário aceitou o risco (como na Numbers).",
+ "legenda_srt": "roteiros/s09-ilha-dos-sonhos/s09-3d.srt",
+ "pedido": "Usuário, 17/12/2026 (pela KROMO · PC): \"Poste hoje o S10 às 18:00 e o amanhã o s09\". Voz Killua; som já no vídeo do PC (sha256 d8e2e550...).",
+ "resultado": {
+  "video_id": "adj1H3RZhO4",
+  "link": "https://youtu.be/adj1H3RZhO4",
+  "agendado_para": "2026-12-18 18:00 (Brasília)",
+  "legenda": "enviada",
+  "sha256_video": "d8e2e550d9a03b4381fd78ed4a466c2163c3472f56d1ca1c344a34a2b5fc3c5a"
+ }
 }
