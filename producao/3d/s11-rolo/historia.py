@@ -20,6 +20,7 @@ sys.path[:0] = [AQUI, os.path.join(AQUI, '..', 's09-ilha'), os.path.join(AQUI, '
 import gente as G  # noqa: E402
 import motor as M  # noqa: E402
 import objetos as Ob  # noqa: E402
+import mundo_grande as MG  # noqa: E402
 from motor import ator, caixa, chave, forma, mat, plano  # noqa: E402
 
 V = Vector
@@ -56,7 +57,8 @@ R_ILHA = 1200.0           # raio da ilha
 RHO = 35.0                # raio do rolo (~20 m de altura: "do tamanho de um prédio")
 R0_ROLO = 95.0            # o rolo começa na torre do centro e vai até a beira
 VEL = 16.0                # velocidade de corrida do Kromo (~4,5 m/s)
-R_K = 500.0               # raio da volta do Kromo
+R_PISTA = 1040.0          # a pista de terra batida; dela para fora, o anel vivo (árvores, barracas, lampiões)
+R_K = 960.0               # raio da volta do Kromo: perto da beira da pista, para o fundo ter vida
 W_GIRO = VEL / R_K        # giro do rolo e da multidão (rad/s)
 S_K = 52.0                # o Kromo corre 52 unidades à frente do eixo do rolo (17 à frente da parede de pedra)
 FI0 = math.pi - S_K / R_K - W_GIRO * 10.0    # aos 10 s o Kromo passa pelo ângulo pi (correndo para -Y)
@@ -109,7 +111,7 @@ def _img(nt, arq, cor=True):
     return n
 
 
-def mat_ph(nome, base, escala, tinta=None, rug_mult=1.0, mistura=None):
+def mat_ph(nome, base, escala, tinta=None, rug_mult=1.0, mistura=None, limiar=(0.45, 0.62)):
     """Material com cor, normal e rugosidade de uma textura do Poly Haven, em projeção de caixa (não precisa de UV)."""
     m = bpy.data.materials.get(nome)
     if m:
@@ -138,7 +140,7 @@ def mat_ph(nome, base, escala, tinta=None, rug_mult=1.0, mistura=None):
         ns.inputs['Scale'].default_value = mistura[0]
         nt.links.new(tc.outputs['Object'], ns.inputs['Vector'])
         rp = nt.nodes.new('ShaderNodeMapRange')
-        rp.inputs['From Min'].default_value, rp.inputs['From Max'].default_value = 0.45, 0.62
+        rp.inputs['From Min'].default_value, rp.inputs['From Max'].default_value = limiar
         nt.links.new(ns.outputs['Fac'], rp.inputs['Value'])
         mx2 = nt.nodes.new('ShaderNodeMix')
         mx2.data_type = 'RGBA'
@@ -235,6 +237,7 @@ def _malha(nome, bm, m, pai=None):
 def ilha():
     """O disco de grama gasta e terra, com a beira de rocha caindo no mar."""
     chao = mat_ph('chao_s11', 'grass_path_2', 0.03, tinta=(1.0, 1.0, 0.95), mistura=(0.0035, (0.26, 0.19, 0.12)))
+    grama = mat_ph('grama_s11', 'grass_path_3', 0.03, tinta=(0.95, 1.05, 0.85))
     rocha = mat_ph('rocha_s11', 'rock_wall_08', 0.03, tinta=(0.85, 0.82, 0.78))
     bm = bmesh.new()
     bmesh.ops.create_circle(bm, cap_ends=True, segments=256, radius=R_ILHA)
@@ -248,6 +251,12 @@ def ilha():
     for f in bm.faces:
         f.material_index = 0 if f.calc_center_median().z > -1 and abs(f.normal.z) > 0.9 else 1
     o = _malha('ilha_s11', bm, [chao, rocha])
+    b2 = bmesh.new()
+    fora = bmesh.ops.create_circle(b2, segments=512, radius=R_ILHA - 1)['verts']
+    dentro = bmesh.ops.create_circle(b2, segments=512, radius=R_PISTA + 8)['verts']
+    bmesh.ops.bridge_loops(b2, edges=b2.edges[:])
+    an = _malha('anel_grama_s11', b2, grama)
+    an.location.z = 0.03
     o.location.z = -0.02
     # a beira: rochas soltas e uma faixa de espuma no mar
     rnd = random.Random(11)
@@ -276,13 +285,14 @@ def mar():
 
 def rolo():
     """O rolo: gomos de pedra no braço que sai da torre do centro. Cada gomo rola na velocidade certa para o seu raio."""
-    pedra = mat_ph('pedra_rolo_s11', 'rock_wall_08', 0.045, tinta=(0.78, 0.76, 0.72))
+    pedra = mat_ph('pedra_rolo_s11', 'rock_wall_08', 0.045, tinta=(0.92, 0.88, 0.8), mistura=(0.02, (0.16, 0.22, 0.1)), limiar=(0.6, 0.75))   # musgo só em manchas
     junta = mat_cor('junta_rolo_s11', '#2a2622', 0.95)
+    ferro = mat_cor('ferro_ferrugem_s11', '#5a3a26', 0.55)
     pivo = bpy.data.objects.new('rolo_pivo', None)
     bpy.context.scene.collection.objects.link(pivo)
     OBJ['pivo'], OBJ['gomos'] = pivo, []
     n, rnd = 30, random.Random(4)
-    larg = (R_ILHA - 8 - R0_ROLO) / n
+    larg = (R_PISTA - R0_ROLO) / n
     for i in range(n):
         x = R0_ROLO + larg * (i + 0.5)
         g = bpy.data.objects.new(f'gomo_{i:02d}', None)
@@ -298,6 +308,8 @@ def rolo():
             s.parent = g
         d = forma(f'gomo_j{i:02d}', 'cilindro', (larg / 2, 0, 0), junta, giro=(0, math.pi / 2, 0), vertices=48, radius=RHO - 2.5, depth=1.6)
         d.parent = g
+        aro = forma(f'gomo_aro{i:02d}', 'anel', (larg / 2, 0, 0), ferro, giro=(0, math.pi / 2, 0), major_radius=raio - 0.2, minor_radius=1.1, major_segments=64, minor_segments=8)
+        aro.parent = g
         OBJ['gomos'].append((g, x))
     # a torre do centro, que segura o eixo, com a poltrona do prefeito em cima
     forma('torre_s11', 'cilindro', (0, 0, 40), pedra, vertices=64, radius=R0_ROLO - 6, depth=80, pai=pivo)
@@ -396,10 +408,15 @@ def corredor(nome, v, pose):
         bloco(V((0.95, 0.95, 1.4)), V((s * 1.48, 0.12, z0 + 3.2)), 1, a, V((0, 0, z0 + 3.85)))
         bloco(V((0.9, 0.9, 0.6)), V((s * 1.48, 0.12, z0 + 2.2)), 0, a, V((0, 0, z0 + 3.85)))
     bloco(V((1.25, 1.25, 1.25)), V((0, 0.2, z0 + 4.65)), 0)                              # cabeça
+    for sx in (-0.26, 0.26):                                                              # olhos
+        bloco(V((0.16, 0.06, 0.26)), V((sx, 0.85, z0 + 4.78)), 5)
+    bloco(V((0.5, 0.06, 0.09)), V((0, 0.85, z0 + 4.38)), 5)                               # boca
+    for sx in (-0.29, 0.29):
+        bloco(V((0.09, 0.06, 0.12)), V((sx, 0.85, z0 + 4.45)), 5)
     bloco(V((1.35, 1.35, 0.45)), V((0, 0.12, z0 + 5.35)), 3)                             # cabelo
     for ed in bm.edges:
         ed.smooth = False
-    o = _malha(nome, bm, [pele, cam, cal, cab, tenis])
+    o = _malha(nome, bm, [pele, cam, cal, cab, tenis, mat_cor('mp_rosto', '#141414', 0.4)])
     bv = o.modifiers.new('b', 'BEVEL')
     bv.width, bv.segments = 0.06, 1
     return o
@@ -416,8 +433,9 @@ def multidao(excluir):
     rnd = random.Random(21)
     pts = []
     N = int(os.environ.get('MULTIDAO', '50000'))
-    while len(pts) < N:
-        r = math.sqrt(rnd.uniform(140 ** 2, (R_ILHA - 25) ** 2))
+    N2 = int(os.environ.get('MULTIDAO_FAIXA', '45000'))         # mais gente na faixa do Kromo (a câmera vive ali)
+    while len(pts) < N + N2:
+        r = math.sqrt(rnd.uniform(140 ** 2, (R_PISTA - 6) ** 2)) if len(pts) < N else rnd.uniform(R_K - 160, R_PISTA - 5)
         s = rnd.uniform(0, 2 * math.pi * r)
         a = s / r
         sv = s if s < math.pi * r else s - 2 * math.pi * r   # arco com sinal, em relação ao eixo do rolo
@@ -491,17 +509,21 @@ PROPS = {}
 
 def lugar_ilha(cena):
     ilha()
-    mar()
+    MG.oceano(cena, R_ILHA)
     rolo()
-    cidade()
+    MG.beira(R_ILHA)
+    MG.anel_vivo(R_PISTA, R_ILHA, densidade=float(os.environ.get('DENSO', '1.0')))
+    MG.tralha_dos_costumes(R_PISTA)
+    MG.pier_e_barcos(R_ILHA, 0.41)
+    MG.cidade_porto((7600 * math.cos(0.41), 7600 * math.sin(0.41)), largura=6000, giro=0.41 + math.pi / 2)
     sol = bpy.data.lights.new('sol_s11', 'SUN')
-    sol.energy, sol.angle, sol.color = 4.2, math.radians(1.2), (1.0, 0.95, 0.88)
+    sol.energy, sol.angle, sol.color = 4.5, math.radians(1.5), (1.0, 0.86, 0.68)   # sol quente de fim de manhã
     s = bpy.data.objects.new('sol_s11', sol)
     cena.collection.objects.link(s)
     s.rotation_euler = (math.radians(42), 0, math.radians(-35))
     # longe dos atores que a câmera mostra
     multidao([(S_K, R_K, 10), (S_K + 4, R_K + 14, 8), (S_K + 30, R_K, 16), (S_K + 60, R_K, 18), (S_K - 8, R_K - 10, 8), (S_K + 2, R_K - 16, 10),
-              (S_K + 70, 470, 12), (S_K - 30, R_K - 6, 14)])
+              (S_K + 70, R_K - 30, 12), (S_K - 30, R_K - 6, 14)])
 
 
 def sobe_mundo():
@@ -521,6 +543,9 @@ def sobe_mundo():
     cena.world = w
     cd = cena.camera.data
     cd.clip_start, cd.clip_end = 0.3, 40000
+    if os.environ.get('MOTOR', 'cycles') == 'cycles':
+        MG.cycles(cena, int(os.environ.get('AMOSTRAS_C', '96')))
+    MG.ar(cena)
     cena.eevee.use_shadows = True if hasattr(cena.eevee, 'use_shadows') else None
 
 
@@ -711,7 +736,7 @@ HISTORIA = [
     # 2. o bebê de tênis (8,9 a 11,45)
     plano(8.90, 11.45, 'rolo', [cam_local(10.2, 9, -4, 1.6), cam_local(10.2, 6.5, -3.2, 1.3)], [cam_local(10.2, 0, 0, 1.2), cam_local(10.2, 0, 0, 1.0)], (24, 28), (-5, 3), 160, 1,
           segue='juca', soco=[(10.5, 0.07)], nome='bebe de tenis', acao=gira_mundo,
-          quem=dict(juca=ator(trilha=corre(S_K + 70, 470), escala=0.45, cara=[(0, 'bravo'), (10.5, 'orgulho')], gestos=[g(-1, tronco=0.3)], passo=1.1))),
+          quem=dict(juca=ator(trilha=corre(S_K + 70, R_K - 30), escala=0.45, cara=[(0, 'bravo'), (10.5, 'orgulho')], gestos=[g(-1, tronco=0.3)], passo=1.1))),
     # 3. almoça e escova os dentes correndo (11,45 a 13,8)
     plano(11.45, 13.80, 'rolo', [cam_local(12.6, 7.5, -8.5, 4.6), cam_local(12.6, 5.5, -9.0, 4.4)], [cam_local(12.6, 0, 0, 4.0), cam_local(12.6, 0, 0, 4.1)], (30, 32), (6, -3), 220, 1,
           segue='kromo', soco=[(12.72, 0.06)], nome='almoca e escova', acao=gira_mundo,
@@ -790,6 +815,19 @@ def _climas_s11(cena, meus, w):
 
 
 M.camera, M.climas = _camera_s11, _climas_s11
+_trat = M.acabamento.tratamento
+
+
+def _trat_s11(cena):
+    _trat(cena)
+    if os.environ.get('SALVA'):                                  # guarda a cena pronta, para testar o render sem montar de novo
+        bpy.ops.wm.save_as_mainfile(filepath=os.environ['SALVA'], compress=False)
+        print('cena salva:', os.environ['SALVA'], flush=True)
+        if os.environ.get('SO_SALVA'):
+            raise SystemExit(0)
+
+
+M.acabamento.tratamento = _trat_s11
 
 if __name__ == '__main__':
     M.roda(HISTORIA, CENA)
