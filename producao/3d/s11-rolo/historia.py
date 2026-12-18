@@ -283,38 +283,81 @@ def mar():
     return o
 
 
+BRACOS = 3                # o rolo tem três braços, como os raios de uma roda (pedido do usuário, 18/12/2026: "Faça o rolo se parecer com isso")
+R_CUBO = 125.0            # o cubo esculpido do centro
+
+
+def _gasta(o, forca=1.4, escala=9.0, sub=2):
+    """Pedra gasta: subdivide e empurra a superfície com um ruído (bordas comidas, gomos tortos)."""
+    sd = o.modifiers.new('sub', 'SUBSURF')
+    sd.levels = sd.render_levels = sub
+    tx = bpy.data.textures.get('gasta_s11') or bpy.data.textures.new('gasta_s11', 'CLOUDS')
+    tx.noise_scale, tx.noise_depth = escala, 3
+    d = o.modifiers.new('gasta', 'DISPLACE')
+    d.texture, d.strength, d.mid_level = tx, forca, 0.5
+    d.texture_coords = 'OBJECT'
+
+
 def rolo():
-    """O rolo: gomos de pedra no braço que sai da torre do centro. Cada gomo rola na velocidade certa para o seu raio."""
-    pedra = mat_ph('pedra_rolo_s11', 'rock_wall_08', 0.045, tinta=(0.92, 0.88, 0.8), mistura=(0.02, (0.16, 0.22, 0.1)), limiar=(0.6, 0.75))   # musgo só em manchas
-    junta = mat_cor('junta_rolo_s11', '#2a2622', 0.95)
-    ferro = mat_cor('ferro_ferrugem_s11', '#5a3a26', 0.55)
+    """O rolo: um cubo de pedra esculpida no centro e três braços de pedra em gomos gastos, deitados como raios de roda.
+    Cada gomo rola na velocidade certa para o seu raio. Os entalhes são desenho nosso (rosáceas e anéis), não a cara esculpida do filme."""
+    pedra = mat_ph('pedra_rolo_s11', 'rock_wall_08', 0.03, tinta=(0.62, 0.66, 0.62), mistura=(0.02, (0.2, 0.24, 0.17)), limiar=(0.55, 0.72))
+    pedra_lisa = mat_ph('pedra_cubo_s11', 'rock_wall_08', 0.012, tinta=(0.66, 0.7, 0.66), mistura=(0.01, (0.22, 0.26, 0.19)), limiar=(0.55, 0.75))
+    junta = mat_cor('junta_rolo_s11', '#26292a', 0.95)
     pivo = bpy.data.objects.new('rolo_pivo', None)
     bpy.context.scene.collection.objects.link(pivo)
     OBJ['pivo'], OBJ['gomos'] = pivo, []
-    n, rnd = 30, random.Random(4)
-    larg = (R_PISTA - R0_ROLO) / n
-    for i in range(n):
-        x = R0_ROLO + larg * (i + 0.5)
-        g = bpy.data.objects.new(f'gomo_{i:02d}', None)
-        bpy.context.scene.collection.objects.link(g)
-        g.parent, g.location = pivo, (x, 0, RHO)
-        raio = RHO + rnd.uniform(-1.2, 0.4)
-        c = forma(f'gomo_p{i:02d}', 'cilindro', (0, 0, 0), pedra, giro=(0, math.pi / 2, 0), vertices=48, radius=raio, depth=larg - 1.4)
-        c.modifiers['r'].width, c.modifiers['r'].segments = 1.6, 3
-        c.parent = g
-        for k in range(6):                                  # blocos: sulcos ao longo do gomo
-            a = k * math.pi / 3 + rnd.uniform(-0.1, 0.1)
-            s = caixa(f'gomo_s{i:02d}{k}', (larg - 1.6, 0.9, 0.9), (0, raio * math.cos(a), raio * math.sin(a)), junta, giro=(a, 0, 0), chanfro=0.2)
-            s.parent = g
-        d = forma(f'gomo_j{i:02d}', 'cilindro', (larg / 2, 0, 0), junta, giro=(0, math.pi / 2, 0), vertices=48, radius=RHO - 2.5, depth=1.6)
-        d.parent = g
-        aro = forma(f'gomo_aro{i:02d}', 'anel', (larg / 2, 0, 0), ferro, giro=(0, math.pi / 2, 0), major_radius=raio - 0.2, minor_radius=1.1, major_segments=64, minor_segments=8)
-        aro.parent = g
-        OBJ['gomos'].append((g, x))
-    # a torre do centro, que segura o eixo, com a poltrona do prefeito em cima
-    forma('torre_s11', 'cilindro', (0, 0, 40), pedra, vertices=64, radius=R0_ROLO - 6, depth=80, pai=pivo)
-    forma('torre_topo_s11', 'cilindro', (0, 0, 82), mat_ph('pedra_topo_s11', 'rock_wall_08', 0.06, tinta=(0.7, 0.68, 0.64)), vertices=64, radius=R0_ROLO - 2, depth=4, pai=pivo)
-    forma('eixo_s11', 'cilindro', (R0_ROLO * 0.5, 0, RHO), mat_cor('ferro_s11', '#3a3c40', 0.35), giro=(0, math.pi / 2, 0), vertices=32, radius=7, depth=R0_ROLO, pai=pivo)
+    n, rnd = 26, random.Random(4)
+    larg = (R_PISTA - R_CUBO) / n
+    for b in range(BRACOS):
+        braco = bpy.data.objects.new(f'braco_{b}', None)
+        bpy.context.scene.collection.objects.link(braco)
+        braco.parent, braco.rotation_euler = pivo, (0, 0, b * 2 * math.pi / BRACOS)
+        for i in range(n):
+            x = R_CUBO + larg * (i + 0.5)
+            g = bpy.data.objects.new(f'gomo_{b}_{i:02d}', None)
+            bpy.context.scene.collection.objects.link(g)
+            g.parent, g.location = braco, (x, 0, RHO)
+            raio = RHO * rnd.uniform(0.93, 1.0)
+            c = forma(f'gomo_p{b}{i:02d}', 'cilindro', (0, 0, 0), pedra, giro=(0, math.pi / 2, 0), vertices=40, radius=raio, depth=larg - 2.6)
+            c.modifiers['r'].width, c.modifiers['r'].segments = 4.5, 3          # gomo abaulado: borda bem arredondada
+            _gasta(c, forca=1.6)
+            c.parent = g
+            d = forma(f'gomo_j{b}{i:02d}', 'cilindro', (larg / 2, 0, 0), junta, giro=(0, math.pi / 2, 0), vertices=40, radius=raio * 0.86, depth=2.8)
+            d.parent = g
+            OBJ['gomos'].append((g, x))
+    # o cubo do centro: base larga, faixa com rosáceas em relevo, segundo andar e tampo com anéis entalhados
+    forma('cubo_base_s11', 'cilindro', (0, 0, 34), pedra_lisa, vertices=96, radius=R_CUBO, depth=68, pai=pivo)
+    _gasta(bpy.data.objects['cubo_base_s11'], forca=2.2, escala=14, sub=1)
+    for k in range(16):                                                       # rosáceas na faixa
+        a = k * 2 * math.pi / 16
+        p = (math.cos(a) * (R_CUBO + 1), math.sin(a) * (R_CUBO + 1), 36)
+        ro = forma(f'rosacea_{k}', 'anel', p, pedra_lisa, giro=(math.pi / 2, 0, a + math.pi / 2), major_radius=11, minor_radius=3.2, major_segments=32, minor_segments=10)
+        ro.parent = pivo
+        mi = forma(f'miolo_{k}', 'esfera', p, pedra_lisa, segments=16, ring_count=10, radius=6.5)
+        mi.scale.y = 0.6
+        mi.parent = pivo
+        for q in range(8):                                                     # pétalas
+            aa = q * math.pi / 4
+            off = (math.cos(a) * 1.5, math.sin(a) * 1.5, 0)
+            pp = (p[0] + off[0] - math.sin(a) * math.cos(aa) * 17, p[1] + off[1] + math.cos(a) * math.cos(aa) * 17, p[2] + math.sin(aa) * 17)
+            pe = forma(f'petala_{k}_{q}', 'esfera', pp, pedra_lisa, segments=12, ring_count=8, radius=4.2)
+            pe.parent = pivo
+    for z, r in ((6, R_CUBO + 5), (66, R_CUBO + 3)):                          # frisos em cima e embaixo da faixa
+        an = forma(f'friso_{z}', 'anel', (0, 0, z), pedra_lisa, major_radius=r, minor_radius=4.5, major_segments=128, minor_segments=12)
+        an.parent = pivo
+    forma('cubo_meio_s11', 'cilindro', (0, 0, 80), pedra_lisa, vertices=96, radius=R_CUBO - 14, depth=24, pai=pivo)
+    _gasta(bpy.data.objects['cubo_meio_s11'], forca=1.6, escala=10, sub=1)
+    forma('cubo_tampo_s11', 'cilindro', (0, 0, 93.5), pedra_lisa, vertices=96, radius=R_CUBO - 18, depth=3, pai=pivo)
+    for k, r in enumerate((R_CUBO - 22, R_CUBO - 40, R_CUBO - 62, R_CUBO - 84)):   # anéis entalhados no tampo
+        an = forma(f'tampo_anel_{k}', 'anel', (0, 0, 95.2), pedra_lisa, major_radius=r, minor_radius=2.2, major_segments=128, minor_segments=8)
+        an.scale.z = 0.5
+        an.parent = pivo
+    for k in range(24):                                                        # raios entalhados entre os anéis
+        a = k * 2 * math.pi / 24
+        rr = R_CUBO - 51
+        cx = caixa(f'tampo_raio_{k}', (18, 2.2, 1.6), (math.cos(a) * rr, math.sin(a) * rr, 95.4), pedra_lisa, giro=a, chanfro=0.5)
+        cx.parent = pivo
     poltrona(pivo)
     return pivo
 
@@ -324,7 +367,7 @@ def poltrona(pai):
     vel, ouro = mat_cor('veludo_s11', '#9c1a28', 0.75), mat_cor('ouro_s11', '#8a6a2a', 0.35)
     e = bpy.data.objects.new('poltrona_s11', None)
     bpy.context.scene.collection.objects.link(e)
-    e.parent, e.location, e.rotation_euler = pai, (84, 0, 84), (0, 0, math.pi / 2)
+    e.parent, e.location, e.rotation_euler = pai, (60, 0, 95.5), (0, 0, math.pi / 2)
     OBJ['poltrona'] = e
     for nome, tam, c in (('assento', (5.2, 4.4, 1.6), (0, 0, 1.4)), ('encosto', (5.2, 1.2, 5.4), (0, 2.0, 4.0)), ('braco_d', (0.9, 4.4, 2.2), (-2.6, 0, 2.6)),
                          ('braco_e', (0.9, 4.4, 2.2), (2.6, 0, 2.6))):
@@ -422,14 +465,82 @@ def corredor(nome, v, pose):
     return o
 
 
+ELENCO_MULTIDAO = ('tito', 'cida', 'marcao', 'juca', 'gervasio', 'professora')   # sem o chapéu de cozinheiro e a coroa: viravam a maioria
+POSES_CORRIDA = (dict(ombro_d=1.0, ombro_e=-0.8, quadril_d=-0.8, quadril_e=0.7, z=0.35), dict(ombro_d=0.2, ombro_e=-0.1, quadril_d=-0.1, quadril_e=0.15, z=0.0),
+                 dict(ombro_d=-0.8, ombro_e=1.0, quadril_d=0.7, quadril_e=-0.8, z=0.35), dict(ombro_d=-0.1, ombro_e=0.2, quadril_d=0.15, quadril_e=-0.1, z=0.0))
+
+
+def _assa(J, nome, pose):
+    """Congela o boneco numa pose de corrida e junta tudo numa malha só, olhando para +Y (como os pontos da multidão)."""
+    for l in 'de':
+        J['ombro_' + l].rotation_euler = (-pose['ombro_' + l], 0, 0)
+        J['quadril_' + l].rotation_euler = (-pose['quadril_' + l], 0, 0)
+    J['tronco'].rotation_euler = (0.22, 0, 0)
+    J['pescoco'].rotation_euler = (-0.08, 0, 0)
+    raiz = J['raiz']
+    raiz.location, raiz.rotation_euler = (0, 0, pose['z']), (0, 0, math.pi)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    pecas = []
+
+    def desce(o):
+        for c in o.children:
+            if c.type in ('MESH', 'CURVE') and not c.hide_render:
+                pecas.append(c)
+            desce(c)
+    desce(raiz)
+    novos = []
+    for o in pecas:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+        me.transform(o.matrix_world)
+        x = bpy.data.objects.new(nome + '_p', me)
+        bpy.context.scene.collection.objects.link(x)
+        novos.append(x)
+    bpy.ops.object.select_all(action='DESELECT')
+    for x in novos:
+        x.select_set(True)
+    bpy.context.view_layer.objects.active = novos[0]
+    bpy.ops.object.join()
+    o = bpy.context.view_layer.objects.active
+    o.name = nome
+    return o
+
+
+def elenco_corredores():
+    """A multidão feita do elenco (cabelo, roupa e rosto de verdade), em 4 poses de corrida. Troca os bonecos de bloco liso (pedido de 18/12/2026)."""
+    global NV
+    M.cenario(True)                                   # o motor guarda peças numa coleção desligada; aqui tudo precisa estar à vista para juntar
+    guarda, M.MONTANDO['sim'] = M.MONTANDO['sim'], False
+    col = bpy.data.collections.new('corredores_s11')
+    feitos = 0
+    for v, nome in enumerate(ELENCO_MULTIDAO):
+        for p, pose in enumerate(POSES_CORRIDA):
+            antes = set(bpy.data.objects)
+            J = G.Lg.QUEM[nome](nome=f'mul_{nome}_{p}')
+            o = _assa(J, f'cr_{v:02d}_{p}', pose)
+            for x in [x for x in bpy.data.objects if x not in antes and x != o]:
+                bpy.data.objects.remove(x, do_unlink=True)
+            for c in list(o.users_collection):
+                c.objects.unlink(o)
+            col.objects.link(o)
+            o['vestido'] = True
+            feitos += 1
+    NV = len(ELENCO_MULTIDAO)
+    M.MONTANDO['sim'] = guarda
+    print(f'multidão do elenco: {feitos} bonecos-modelo', flush=True)
+    return col
+
+
 def multidao(excluir):
     """Pontos na referência que gira, com 'giro' (para onde olha), 'var' (cor) e 'fase' (passo). excluir = [(s, r, raio)]."""
-    col = bpy.data.collections.new('corredores_s11')
-    for v in range(NV):
-        for p in range(NP):
-            o = corredor(f'cr_{v:02d}_{p}', v, p)
-            bpy.context.scene.collection.objects.unlink(o)
-            col.objects.link(o)
+    col = elenco_corredores() if os.environ.get('MULTIDAO_BLOCOS') != '1' else None
+    if col is None:
+        col = bpy.data.collections.new('corredores_s11')
+        for v in range(NV):
+            for p in range(NP):
+                o = corredor(f'cr_{v:02d}_{p}', v, p)
+                bpy.context.scene.collection.objects.unlink(o)
+                col.objects.link(o)
     rnd = random.Random(21)
     pts = []
     N = int(os.environ.get('MULTIDAO', '50000'))
@@ -438,8 +549,13 @@ def multidao(excluir):
         r = math.sqrt(rnd.uniform(140 ** 2, (R_PISTA - 6) ** 2)) if len(pts) < N else rnd.uniform(R_K - 160, R_PISTA - 5)
         s = rnd.uniform(0, 2 * math.pi * r)
         a = s / r
-        sv = s if s < math.pi * r else s - 2 * math.pi * r   # arco com sinal, em relação ao eixo do rolo
-        if -260 < sv < 40 + 12 * rnd.random():               # o rolo e a faixa vazia atrás dele
+        sv = s if s < math.pi * r else s - 2 * math.pi * r   # arco com sinal, em relação ao braço 0 do rolo
+        perto = False
+        for b in range(BRACOS):                             # cada braço e a faixa vazia atrás dele
+            sb = (a - b * 2 * math.pi / BRACOS + math.pi) % (2 * math.pi) - math.pi
+            if -260 < sb * r < 40 + 12 * rnd.random():
+                perto = True
+        if perto or r < R_CUBO + 15:
             continue
         if any(math.hypot(sv - es, r - er) < raio for es, er, raio in excluir):
             continue
@@ -766,18 +882,18 @@ def prefeito_no_topo(historia):
     while tt <= p['t'][1] + 0.3:
         a = fi(tt)
         c, s_ = math.cos(a), math.sin(a)
-        x, y = 84 * c, 84 * s_                                   # a poltrona: (84, 0) no pivô, olhando para fora
+        x, y = 60 * c, 60 * s_                                   # a poltrona: (60, 0) no pivô, olhando para fora
         tr.append((tt, x, y, a + math.pi / 2))
         tt += 0.1
     p['quem']['prefeito']['trilha'] = tr
-    p['quem']['prefeito']['z'] = 85.4
+    p['quem']['prefeito']['z'] = 96.9
     t0, t1 = p['t']
     a = fi(t0)
     f_ = V((math.cos(a), math.sin(a), 0))
     lado = V((-math.sin(a), math.cos(a), 0))
-    base = V((84 * math.cos(a), 84 * math.sin(a), 0))
-    p['cam'] = [base + f_ * 24 + lado * 11 + V((0, 0, 80)), base + f_ * 19 + lado * 8 + V((0, 0, 82))]
-    p['mira'] = [base + V((0, 0, 89.5)), base + V((0, 0, 89.5))]
+    base = V((60 * math.cos(a), 60 * math.sin(a), 0))
+    p['cam'] = [base + f_ * 95 + lado * 40 + V((0, 0, 86)), base + f_ * 78 + lado * 30 + V((0, 0, 92))]
+    p['mira'] = [base + V((0, 0, 100)), base + V((0, 0, 100))]
     p['acao'] = gira_mundo
 
 
