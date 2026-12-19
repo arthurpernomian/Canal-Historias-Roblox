@@ -907,7 +907,7 @@ def prefeito_no_topo(historia):
     f_ = V((math.cos(a), math.sin(a), 0))
     lado = V((-math.sin(a), math.cos(a), 0))
     base = V((60 * K_ROLO * math.cos(a), 60 * K_ROLO * math.sin(a), 0))
-    p['cam'] = [base + f_ * 75 + lado * 35 + V((0, 0, 95.5 * K_ROLO - 18)), base + f_ * 60 + lado * 26 + V((0, 0, 95.5 * K_ROLO - 10))]
+    p['cam'] = [base + f_ * 13 + lado * 6 + V((0, 0, 95.5 * K_ROLO + 2.2)), base + f_ * 9.5 + lado * 4 + V((0, 0, 95.5 * K_ROLO + 2.6))]   # em cima da torre, perto dele: a torre cresceu com o rolo e a câmera de antes ficava dentro da pedra
     p['mira'] = [base + V((0, 0, 95.5 * K_ROLO + 4.5)), base + V((0, 0, 95.5 * K_ROLO + 4.5))]
     p['acao'] = gira_mundo
 
