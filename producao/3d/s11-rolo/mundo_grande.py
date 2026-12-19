@@ -81,7 +81,7 @@ def oceano(cena, raio_ilha, z=-41.0):
     oc.geometry_mode = 'GENERATE'
     oc.resolution = int(os.environ.get('OCEANO_RES', '7'))
     oc.spatial_size = 420
-    oc.repeat_x = oc.repeat_y = 28
+    oc.repeat_x = oc.repeat_y = 46
     oc.wave_scale = 2.4
     oc.choppiness = 1.2
     oc.wind_velocity = 18
@@ -90,7 +90,7 @@ def oceano(cena, raio_ilha, z=-41.0):
     oc.keyframe_insert('time', frame=1)
     oc.time = 60.0
     oc.keyframe_insert('time', frame=1 + 60 * 30)
-    o.location = (-420 * 14, -420 * 14, z)
+    o.location = (-420 * 23, -420 * 23, z)
     m = mat_mar()
     o.data.materials.append(m)
     bpy.ops.object.shade_smooth()
@@ -164,7 +164,7 @@ def beira(raio, semente=5):
         n += 1
     pedras = pecas('rock_moss_set_01')
     lista = list(pedras.values())
-    for k in range(220):
+    for k in range(int(220 * raio / 1200)):
         a = rnd.uniform(0, 2 * math.pi)
         r = raio + rnd.uniform(-30, 40)
         so_uma('pedra', rnd.choice(lista), (r * math.cos(a), r * math.sin(a), rnd.uniform(-44, -2) if r > raio else -0.5),
@@ -179,20 +179,20 @@ def anel_vivo(r0, r1, semente=8, densidade=1.0):
     moita = list(pecas('shrub_02').values())
     pedras = list(pecas('rock_moss_set_01').values()) + list(pecas('boulder_01').values())
     lamp = kit('street_lamp_01')
-    for k in range(int(260 * densidade)):
+    for k in range(int(260 * densidade * r1 / 1200)):
         a = rnd.uniform(0, 2 * math.pi)
         r = rnd.uniform(r0 + 15, r1 - 10)
         poe(rnd.choice(arv), (r * math.cos(a), r * math.sin(a), -0.5), rnd.uniform(0, 6.28), rnd.uniform(1.3, 2.2), 'arvore')
-    for k in range(int(900 * densidade)):
+    for k in range(int(900 * densidade * r1 / 1200)):
         a = rnd.uniform(0, 2 * math.pi)
         r = rnd.uniform(r0 - 8, r1)
         so_uma('moita', rnd.choice(moita), (r * math.cos(a), r * math.sin(a), -0.3), rnd.uniform(0, 6.28), rnd.uniform(1.0, 2.2))
-    for k in range(int(300 * densidade)):
+    for k in range(int(300 * densidade * r1 / 1200)):
         a = rnd.uniform(0, 2 * math.pi)
         r = rnd.uniform(r0 - 5, r1)
         so_uma('rocha', rnd.choice(pedras), (r * math.cos(a), r * math.sin(a), -0.4), rnd.uniform(0, 6.28), rnd.uniform(0.6, 2.0))
-    for k in range(48):                                           # lampiões na beira da pista
-        a = k * 2 * math.pi / 48
+    for k in range(96):                                           # lampiões na beira da pista
+        a = k * 2 * math.pi / 96
         r = r0 + 4
         poe(lamp, (r * math.cos(a), r * math.sin(a), 0), a + math.pi / 2, 1.0, 'lampiao')
 
@@ -223,7 +223,7 @@ def tralha_dos_costumes(r_pista, semente=11):
     """Barracas na beira da pista: comida (cestos, caixotes), água (barris), lanternas. Contam como se vive correndo."""
     rnd = random.Random(semente)
     barris, caixa, cesto, lanterna = kit('wooden_barrels_01'), kit('wooden_crate_01'), kit('wicker_basket_01'), kit('wooden_lantern_01')
-    for k in range(90):
+    for k in range(int(90 * r_pista / 1040)):
         a = rnd.uniform(0, 2 * math.pi)
         r = r_pista + rnd.uniform(5, 22)
         base = V((r * math.cos(a), r * math.sin(a), 0))
@@ -335,13 +335,13 @@ def cycles(cena, amostras=96):
         pass
 
 
-def ar(cena, cor=(0.66, 0.78, 0.95), densidade=0.00009):
+def ar(cena, cor=(0.66, 0.78, 0.95), densidade=0.00005):
     """Névoa leve numa caixa enorme em volta de tudo: o horizonte e a cidade ficam azulados, como nas referências.
     No mundo inteiro ela apagaria o céu e o sol no Cycles (testado em 18/12)."""
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 1400))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 3000))
     cx = bpy.context.object
     cx.name = 'nevoa_s11'
-    cx.scale = (30000, 30000, 2900)
+    cx.scale = (170000, 170000, 7000)
     m = bpy.data.materials.new('nevoa_s11')
     m['vestido'] = True
     m.use_nodes = True

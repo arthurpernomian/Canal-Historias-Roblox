@@ -53,14 +53,15 @@ PH = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'polyhaven')
 
 # ---------------------------------------------------------------- o mundo em números (1 unidade ~ 0,28 m; o Kromo tem ~5,3)
 
-R_ILHA = 1200.0           # raio da ilha
-RHO = 35.0                # raio do rolo (~20 m de altura: "do tamanho de um prédio")
+R_ILHA = 2400.0           # raio da ilha (dobrou em 18/12: o rolo ficou gigante, 'mesma proporção do filme ou mais' [usuário])
+RHO = 90.0                # raio dos braços: 180 de altura, ~34 vezes o Kromo (~50 m) [usuário: 'Ele precisa ser enorme']
+K_ROLO = RHO / 35.0       # quanto o rolo cresceu desde o 1º desenho
 R0_ROLO = 95.0            # o rolo começa na torre do centro e vai até a beira
 VEL = 16.0                # velocidade de corrida do Kromo (~4,5 m/s)
-R_PISTA = 1040.0          # a pista de terra batida; dela para fora, o anel vivo (árvores, barracas, lampiões)
-R_K = 960.0               # raio da volta do Kromo: perto da beira da pista, para o fundo ter vida
+R_PISTA = 2240.0          # a pista de terra batida; dela para fora, o anel vivo (árvores, barracas, lampiões)
+R_K = 2150.0               # raio da volta do Kromo: perto da beira da pista, para o fundo ter vida
 W_GIRO = VEL / R_K        # giro do rolo e da multidão (rad/s)
-S_K = 52.0                # o Kromo corre 52 unidades à frente do eixo do rolo (17 à frente da parede de pedra)
+S_K = RHO + 17.0          # o Kromo corre 17 unidades à frente da parede de pedra
 FI0 = math.pi - S_K / R_K - W_GIRO * 10.0    # aos 10 s o Kromo passa pelo ângulo pi (correndo para -Y)
 
 
@@ -284,7 +285,8 @@ def mar():
 
 
 BRACOS = 3                # o rolo tem três braços, como os raios de uma roda (pedido do usuário, 18/12/2026: "Faça o rolo se parecer com isso")
-R_CUBO = 125.0            # o cubo esculpido do centro
+R_CUBO0 = 125.0           # o cubo esculpido, no tamanho do desenho (depois cresce K_ROLO vezes)
+R_CUBO = R_CUBO0 * K_ROLO
 
 
 def _gasta(o, forca=1.4, escala=9.0, sub=2):
@@ -301,13 +303,15 @@ def _gasta(o, forca=1.4, escala=9.0, sub=2):
 def rolo():
     """O rolo: um cubo de pedra esculpida no centro e três braços de pedra em gomos gastos, deitados como raios de roda.
     Cada gomo rola na velocidade certa para o seu raio. Os entalhes são desenho nosso (rosáceas e anéis), não a cara esculpida do filme."""
-    pedra = mat_ph('pedra_rolo_s11', 'rock_wall_08', 0.03, tinta=(0.62, 0.66, 0.62), mistura=(0.02, (0.2, 0.24, 0.17)), limiar=(0.55, 0.72))
-    pedra_lisa = mat_ph('pedra_cubo_s11', 'rock_wall_08', 0.012, tinta=(0.66, 0.7, 0.66), mistura=(0.01, (0.22, 0.26, 0.19)), limiar=(0.55, 0.75))
-    junta = mat_cor('junta_rolo_s11', '#26292a', 0.95)
+    pedra = mat_ph('pedra_rolo_s11', 'rock_wall_08', 0.012, tinta=(0.40, 0.42, 0.40), mistura=(0.008, (0.07, 0.09, 0.06)), limiar=(0.5, 0.7))   # escura, com musgo quase preto: assusta
+    pedra_lisa = mat_ph('pedra_cubo_s11', 'rock_wall_08', 0.012, tinta=(0.44, 0.47, 0.44), mistura=(0.01, (0.08, 0.1, 0.07)), limiar=(0.5, 0.72))
+    junta = mat_cor('junta_rolo_s11', '#1a1c1c', 0.95)
+    terra_esmagada = mat_ph('terra_esmagada_s11', 'grass_path_2', 0.03, tinta=(0.45, 0.38, 0.32))
     pivo = bpy.data.objects.new('rolo_pivo', None)
     bpy.context.scene.collection.objects.link(pivo)
     OBJ['pivo'], OBJ['gomos'] = pivo, []
-    n, rnd = 26, random.Random(4)
+    rnd = random.Random(4)
+    n = max(8, round((R_PISTA - R_CUBO) / (1.25 * RHO)))
     larg = (R_PISTA - R_CUBO) / n
     for b in range(BRACOS):
         braco = bpy.data.objects.new(f'braco_{b}', None)
@@ -320,18 +324,24 @@ def rolo():
             g.parent, g.location = braco, (x, 0, RHO)
             raio = RHO * rnd.uniform(0.93, 1.0)
             c = forma(f'gomo_p{b}{i:02d}', 'cilindro', (0, 0, 0), pedra, giro=(0, math.pi / 2, 0), vertices=40, radius=raio, depth=larg - 2.6)
-            c.modifiers['r'].width, c.modifiers['r'].segments = 4.5, 3          # gomo abaulado: borda bem arredondada
-            _gasta(c, forca=1.6)
+            c.modifiers['r'].width, c.modifiers['r'].segments = 4.5 * K_ROLO, 3          # gomo abaulado: borda bem arredondada
+            _gasta(c, forca=1.6 * K_ROLO, escala=9.0 * K_ROLO)
             c.parent = g
             d = forma(f'gomo_j{b}{i:02d}', 'cilindro', (larg / 2, 0, 0), junta, giro=(0, math.pi / 2, 0), vertices=40, radius=raio * 0.86, depth=2.8)
             d.parent = g
             OBJ['gomos'].append((g, x))
+        rastro = caixa(f'rastro_{b}', (R_PISTA - R_CUBO, 300, 0.3), ((R_PISTA + R_CUBO) / 2, -150 - RHO * 0.6, 0.12), terra_esmagada, chanfro=0.1)
+        rastro.parent = braco
+    esc = bpy.data.objects.new('cubo_escala', None)
+    bpy.context.scene.collection.objects.link(esc)
+    esc.parent, esc.scale = pivo, (K_ROLO,) * 3
+    antes_cubo = set(bpy.data.objects)
     # o cubo do centro: base larga, faixa com rosáceas em relevo, segundo andar e tampo com anéis entalhados
-    forma('cubo_base_s11', 'cilindro', (0, 0, 34), pedra_lisa, vertices=96, radius=R_CUBO, depth=68, pai=pivo)
+    forma('cubo_base_s11', 'cilindro', (0, 0, 34), pedra_lisa, vertices=96, radius=R_CUBO0, depth=68, pai=pivo)
     _gasta(bpy.data.objects['cubo_base_s11'], forca=2.2, escala=14, sub=1)
     for k in range(16):                                                       # rosáceas na faixa
         a = k * 2 * math.pi / 16
-        p = (math.cos(a) * (R_CUBO + 1), math.sin(a) * (R_CUBO + 1), 36)
+        p = (math.cos(a) * (R_CUBO0 + 1), math.sin(a) * (R_CUBO0 + 1), 36)
         ro = forma(f'rosacea_{k}', 'anel', p, pedra_lisa, giro=(math.pi / 2, 0, a + math.pi / 2), major_radius=11, minor_radius=3.2, major_segments=32, minor_segments=10)
         ro.parent = pivo
         mi = forma(f'miolo_{k}', 'esfera', p, pedra_lisa, segments=16, ring_count=10, radius=6.5)
@@ -343,21 +353,25 @@ def rolo():
             pp = (p[0] + off[0] - math.sin(a) * math.cos(aa) * 17, p[1] + off[1] + math.cos(a) * math.cos(aa) * 17, p[2] + math.sin(aa) * 17)
             pe = forma(f'petala_{k}_{q}', 'esfera', pp, pedra_lisa, segments=12, ring_count=8, radius=4.2)
             pe.parent = pivo
-    for z, r in ((6, R_CUBO + 5), (66, R_CUBO + 3)):                          # frisos em cima e embaixo da faixa
+    for z, r in ((6, R_CUBO0 + 5), (66, R_CUBO0 + 3)):                          # frisos em cima e embaixo da faixa
         an = forma(f'friso_{z}', 'anel', (0, 0, z), pedra_lisa, major_radius=r, minor_radius=4.5, major_segments=128, minor_segments=12)
         an.parent = pivo
-    forma('cubo_meio_s11', 'cilindro', (0, 0, 80), pedra_lisa, vertices=96, radius=R_CUBO - 14, depth=24, pai=pivo)
+    forma('cubo_meio_s11', 'cilindro', (0, 0, 80), pedra_lisa, vertices=96, radius=R_CUBO0 - 14, depth=24, pai=pivo)
     _gasta(bpy.data.objects['cubo_meio_s11'], forca=1.6, escala=10, sub=1)
-    forma('cubo_tampo_s11', 'cilindro', (0, 0, 93.5), pedra_lisa, vertices=96, radius=R_CUBO - 18, depth=3, pai=pivo)
-    for k, r in enumerate((R_CUBO - 22, R_CUBO - 40, R_CUBO - 62, R_CUBO - 84)):   # anéis entalhados no tampo
+    forma('cubo_tampo_s11', 'cilindro', (0, 0, 93.5), pedra_lisa, vertices=96, radius=R_CUBO0 - 18, depth=3, pai=pivo)
+    for k, r in enumerate((R_CUBO0 - 22, R_CUBO0 - 40, R_CUBO0 - 62, R_CUBO0 - 84)):   # anéis entalhados no tampo
         an = forma(f'tampo_anel_{k}', 'anel', (0, 0, 95.2), pedra_lisa, major_radius=r, minor_radius=2.2, major_segments=128, minor_segments=8)
         an.scale.z = 0.5
         an.parent = pivo
     for k in range(24):                                                        # raios entalhados entre os anéis
         a = k * 2 * math.pi / 24
-        rr = R_CUBO - 51
+        rr = R_CUBO0 - 51
         cx = caixa(f'tampo_raio_{k}', (18, 2.2, 1.6), (math.cos(a) * rr, math.sin(a) * rr, 95.4), pedra_lisa, giro=a, chanfro=0.5)
         cx.parent = pivo
+    for o in set(bpy.data.objects) - antes_cubo:
+        if o.parent == pivo:
+            o.parent = esc
+            o.matrix_parent_inverse.identity()
     poltrona(pivo)
     return pivo
 
@@ -367,7 +381,7 @@ def poltrona(pai):
     vel, ouro = mat_cor('veludo_s11', '#9c1a28', 0.75), mat_cor('ouro_s11', '#8a6a2a', 0.35)
     e = bpy.data.objects.new('poltrona_s11', None)
     bpy.context.scene.collection.objects.link(e)
-    e.parent, e.location, e.rotation_euler = pai, (60, 0, 95.5), (0, 0, math.pi / 2)
+    e.parent, e.location, e.rotation_euler = pai, (60 * K_ROLO, 0, 95.5 * K_ROLO), (0, 0, math.pi / 2)
     OBJ['poltrona'] = e
     for nome, tam, c in (('assento', (5.2, 4.4, 1.6), (0, 0, 1.4)), ('encosto', (5.2, 1.2, 5.4), (0, 2.0, 4.0)), ('braco_d', (0.9, 4.4, 2.2), (-2.6, 0, 2.6)),
                          ('braco_e', (0.9, 4.4, 2.2), (2.6, 0, 2.6))):
@@ -543,7 +557,7 @@ def multidao(excluir):
                 col.objects.link(o)
     rnd = random.Random(21)
     pts = []
-    N = int(os.environ.get('MULTIDAO', '50000'))
+    N = int(os.environ.get('MULTIDAO', '150000'))
     N2 = int(os.environ.get('MULTIDAO_FAIXA', '45000'))         # mais gente na faixa do Kromo (a câmera vive ali)
     while len(pts) < N + N2:
         r = math.sqrt(rnd.uniform(140 ** 2, (R_PISTA - 6) ** 2)) if len(pts) < N else rnd.uniform(R_K - 160, R_PISTA - 5)
@@ -631,7 +645,7 @@ def lugar_ilha(cena):
     MG.anel_vivo(R_PISTA, R_ILHA, densidade=float(os.environ.get('DENSO', '1.0')))
     MG.tralha_dos_costumes(R_PISTA)
     MG.pier_e_barcos(R_ILHA, 0.41)
-    MG.cidade_porto((7600 * math.cos(0.41), 7600 * math.sin(0.41)), largura=6000, giro=0.41 + math.pi / 2)
+    MG.cidade_porto((14500 * math.cos(0.41), 14500 * math.sin(0.41)), largura=11000, giro=0.41 + math.pi / 2)
     sol = bpy.data.lights.new('sol_s11', 'SUN')
     sol.energy, sol.angle, sol.color = 4.5, math.radians(1.5), (1.0, 0.86, 0.68)   # sol quente de fim de manhã
     s = bpy.data.objects.new('sol_s11', sol)
@@ -763,9 +777,9 @@ def abertura(ctx, f, t):
     C = [(0.0, S_K + 3.4, R_K - 0.3, 4.55, S_K, R_K, 4.45, 34),         # colado no rosto do Kromo, em desespero (pedido do usuário)
          (1.0, S_K + 4.6, R_K - 0.6, 4.7, S_K, R_K, 4.5, 30),
          (2.2, S_K + 10, R_K - 2.5, 4.4, S_K - 4, R_K, 6.5, 20),           # afasta: o rolo aparece atrás dele
-         (3.5, S_K + 18, R_K - 8, 8.0, S_K - 20, R_K + 2, 22.0, 16),
-         (5.3, S_K + 48, R_K - 22, 30.0, S_K - 25, R_K + 8, 26.0, 18),
-         (6.8, S_K + 70, R_K - 40, 60.0, S_K - 8, R_K + 10, 6.0, 20)]
+         (3.5, S_K + 18 * K_ROLO, R_K - 8 * K_ROLO, 8.0 * K_ROLO, S_K - 20 * K_ROLO, R_K + 2 * K_ROLO, 22.0 * K_ROLO, 16),
+         (5.3, S_K + 48 * K_ROLO, R_K - 22 * K_ROLO, 30.0 * K_ROLO, S_K - 25 * K_ROLO, R_K + 8 * K_ROLO, 26.0 * K_ROLO, 18),
+         (6.8, S_K + 70 * K_ROLO, R_K - 40 * K_ROLO, 60.0 * K_ROLO, S_K - 8, R_K + 10, 6.0, 20)]
     C = [(T(c[0]), *c[1:]) for c in C]
     t68 = T(6.8)
     if t <= t68:
@@ -786,10 +800,10 @@ def abertura(ctx, f, t):
         alvo0 = V(((R_K + 10) * math.cos(a0), (R_K + 10) * math.sin(a0), 6.0))
         alvo1 = V((0, 0, 0))
         mira = alvo0.lerp(alvo1, e)
-        p0 = mundo_de(t, S_K + 70, R_K - 40, 60.0)
+        p0 = mundo_de(t, S_K + 70 * K_ROLO, R_K - 40 * K_ROLO, 60.0 * K_ROLO)
         d0 = p0 - alvo0
         ang = fi(t) + 0.55                                     # a vista do alto fica de frente para a cidade
-        d1 = V((math.cos(ang) * 0.9, math.sin(ang) * 0.9, 0.42)).normalized() * 2700
+        d1 = V((math.cos(ang) * 0.9, math.sin(ang) * 0.9, 0.42)).normalized() * 5600
         dist = math.exp(math.log(d0.length) + (math.log(d1.length) - math.log(d0.length)) * e)
         dirc = d0.normalized().slerp(d1.normalized(), e) if hasattr(d0, 'slerp') else d0.normalized().lerp(d1.normalized(), e).normalized()
         loc = mira + dirc * dist
@@ -813,7 +827,8 @@ def tropeco(ctx, f, t):
         return
     s_para = S_K + 8 + VEL * 0.0
     contato = 5.4 + (s_para - 14.2 - 0.0) / VEL - (S_K + 8 - S_K) / VEL     # quando a parede do rolo chega nele
-    contato = T(5.4) + (8 + S_K - 14.2 - (S_K - 0.0)) / VEL + 0.25
+    toque = math.sqrt(RHO ** 2 - (RHO - 3) ** 2)
+    contato = T(5.4) + (8 + S_K - toque - (S_K - 0.0)) / VEL + 0.25
     u = min(1.0, max(0.0, (t - contato) / 0.12))
     J['raiz'].scale = (1.0 + 0.6 * u, 1.0 + 0.6 * u, 1.0 - 0.95 * u)
     chave(J['raiz'], 'scale', f)
@@ -882,18 +897,18 @@ def prefeito_no_topo(historia):
     while tt <= p['t'][1] + 0.3:
         a = fi(tt)
         c, s_ = math.cos(a), math.sin(a)
-        x, y = 60 * c, 60 * s_                                   # a poltrona: (60, 0) no pivô, olhando para fora
+        x, y = 60 * K_ROLO * c, 60 * K_ROLO * s_                                   # a poltrona: (60, 0) no pivô, olhando para fora
         tr.append((tt, x, y, a + math.pi / 2))
         tt += 0.1
     p['quem']['prefeito']['trilha'] = tr
-    p['quem']['prefeito']['z'] = 96.9
+    p['quem']['prefeito']['z'] = 95.5 * K_ROLO + 1.4
     t0, t1 = p['t']
     a = fi(t0)
     f_ = V((math.cos(a), math.sin(a), 0))
     lado = V((-math.sin(a), math.cos(a), 0))
-    base = V((60 * math.cos(a), 60 * math.sin(a), 0))
-    p['cam'] = [base + f_ * 95 + lado * 40 + V((0, 0, 86)), base + f_ * 78 + lado * 30 + V((0, 0, 92))]
-    p['mira'] = [base + V((0, 0, 100)), base + V((0, 0, 100))]
+    base = V((60 * K_ROLO * math.cos(a), 60 * K_ROLO * math.sin(a), 0))
+    p['cam'] = [base + f_ * 75 + lado * 35 + V((0, 0, 95.5 * K_ROLO - 18)), base + f_ * 60 + lado * 26 + V((0, 0, 95.5 * K_ROLO - 10))]
+    p['mira'] = [base + V((0, 0, 95.5 * K_ROLO + 4.5)), base + V((0, 0, 95.5 * K_ROLO + 4.5))]
     p['acao'] = gira_mundo
 
 
@@ -921,7 +936,7 @@ _camera, _climas = M.camera, M.climas
 
 def _camera_s11(cena, historia, meus, qps):
     c = _camera(cena, historia, meus, qps)
-    c.data.clip_end = 40000
+    c.data.clip_end = 200000
     return c
 
 
