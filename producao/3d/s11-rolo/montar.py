@@ -18,18 +18,24 @@ spec = importlib.util.spec_from_file_location('montar_s04', os.path.join(AQUI, '
 M4 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(M4)
 MR = M4.MR
-PAL = json.load(open(os.path.join(RAIZ, 'roteiros', 's11-ilha-do-rolo', 'narracao', os.environ.get('VOZ_S11', 'kile-v4'), 'palavras.json'), encoding='utf-8'))['palavras']
+PAL = json.load(open(os.path.join(RAIZ, 'roteiros', 's11-ilha-do-rolo', 'narracao', os.environ.get('VOZ_S11', 'kile-v4-rapida'), 'palavras.json'), encoding='utf-8'))['palavras']
 
 TMP = 'montagem-s11'
 M4.CORACOES = []
 M4.CORES['rosa'], M4.CORES['ciano'] = (255, 190, 235), (150, 235, 255)
-M4.IMPACTOS = [(7.25, 0.45, 'branco'), (22.92, 0.4, 'amarelo')]                  # tempos da voz Kile v4
+def W(i):
+    return PAL[i][0]
+
+
+M4.IMPACTOS = [(W(25) - 0.05, 0.45, 'branco'), (W(93), 0.4, 'amarelo'), (W(238), 0.4, 'branco'), (W(297), 0.4, 'amarelo'), (W(336), 0.45, 'branco'),
+               (W(393), 0.4, 'branco')]     # presos às palavras: panqueca, proibido, pulei, bateria, parem, apagou
 B_, V_, R_ = '&H00FFFFFF', '&H0040E05A', '&H002A2AFF'                   # ASS: azul-verde-vermelho
 CONTADOR = []
-GRANDES = [(7.30, 0.6, 'PLOFT!', '&H002A2AFF', 0.16), (16.99, 0.8, 'ZZZ', '&H00FFC8A0', 0.14), (20.68, 0.5, 'FUUU!', '&H00FFD25A', 0.15)]
-CHAVE = dict.fromkeys(('ROLO', 'PANQUECA', 'PROIBIDO', 'PREFEITO', 'CORRENDO'), 'vermelho')
-CHAVE.update(dict.fromkeys(('MIL', 'TÊNIS', 'RONCA', 'BOLO', 'PRÉDIO'), 'amarelo'))
-CHAVE.update({'ILHA': 'verde', 'CIDADE': 'ciano'})
+GRANDES = [(W(25) + 0.04, 0.6, 'PLOFT!', '&H002A2AFF', 0.16), (W(60), 0.8, 'ZZZ', '&H00FFC8A0', 0.14), (W(69) + 0.1, 0.5, 'FUUU!', '&H00FFD25A', 0.15),
+           (W(197), 0.6, 'BUM!', '&H0040C8FF', 0.15), (W(426), 0.8, 'ZZZ', '&H00FFC8A0', 0.14)]
+CHAVE = dict.fromkeys(('ROLO', 'PANQUECA', 'PROIBIDO', 'PREFEITO', 'CORRENDO', 'BATERIA', 'CABO', 'RICO', 'PAREM'), 'vermelho')
+CHAVE.update(dict.fromkeys(('MIL', 'TÊNIS', 'RONCA', 'BOLO', 'PRÉDIO', 'PEDRA', 'FESTA', 'OITENTA', 'ACELEROU', 'APAGOU'), 'amarelo'))
+CHAVE.update({'ILHA': 'verde', 'CIDADE': 'ciano', 'CHÃO': 'verde'})
 
 
 def legenda(arq, L, A, de, ate):
@@ -66,9 +72,9 @@ def main():
     p.add_argument('saida')
     p.add_argument('--som', required=True)
     p.add_argument('--de', type=float, default=0.0)
-    p.add_argument('--ate', type=float, default=23.6)
+    p.add_argument('--ate', type=float, default=round(PAL[-1][1] + 0.8, 2))
     p.add_argument('--qps', type=int, default=30)
-    p.add_argument('--crf', type=int, default=18)
+    p.add_argument('--crf', type=int, default=23)          # arquivo mais leve (20/12: 'ele já está muito grande de tamanho' [usuário])
     a = p.parse_args()
     tmp = os.path.join(MR.CACHE, TMP)
     os.makedirs(tmp, exist_ok=True)
@@ -80,7 +86,7 @@ def main():
     legenda(os.path.join(tmp, 'legenda.ass'), L, A, a.de, a.ate)
     fontes = os.path.relpath(os.path.join(RAIZ, 'ferramentas', 'fontes'), tmp).replace('\\', '/')
     pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{L}x{A}', '-r', str(a.qps), '-i', '-', '-i', 'audio.wav', '-vf', f"subtitles=legenda.ass:fontsdir='{fontes}'",
-                           '-c:v', 'libx264', '-preset', 'slow', '-crf', str(a.crf), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', os.path.abspath(a.saida)], stdin=subprocess.PIPE, cwd=tmp)
+                           '-c:v', 'libx264', '-preset', 'slow', '-crf', str(a.crf), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', os.path.abspath(a.saida)], stdin=subprocess.PIPE, cwd=tmp)
     falta = 0
     for f in range(f0, f0 + n):
         arq = os.path.join(a.quadros, f'q{f:05d}.png')

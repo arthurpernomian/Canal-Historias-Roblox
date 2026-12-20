@@ -24,7 +24,7 @@ for i, (a, b) in enumerate(zip(W, W[1:])):
     g = b['start'] - a['end']
     k = limpa(a['w']); maxp = float(os_.environ.get('PAUSA', '0.2'))
     if k in ('panqueca', 'ronca', 'centímetro', 'dormindo') or (k == 'dele' and limpa(W[i-1]['w']) == 'bateria') or (k == 'não' and limpa(W[i-1]['w']) == 'também'):
-        maxp = 0.6
+        maxp = float(os_.environ.get('PAUSA_LONGA', '0.6'))
     if g > maxp:
         mm = (a['end'] + b['start']) / 2; t = g - maxp; cortes.append((mm - t/2, mm + t/2))
 out, last, fd = [], 0, int(0.005*sr)

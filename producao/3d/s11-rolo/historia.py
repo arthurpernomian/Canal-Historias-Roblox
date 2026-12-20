@@ -25,7 +25,7 @@ from motor import ator, caixa, chave, forma, mat, plano  # noqa: E402
 
 V = Vector
 NARR = os.path.join(M.RAIZ, 'roteiros', 's11-ilha-do-rolo', 'narracao')
-VOZ_DIR = os.environ.get('VOZ_S11', 'kile-v4')                     # a voz que vale (18/12: Kile no v4 [usuário])
+VOZ_DIR = os.environ.get('VOZ_S11', 'kile-v4-rapida')              # a voz que vale: Kile no v4 [usuário, 18/12], mais rápida [usuário, 20/12]
 M.VOZ = os.path.join(NARR, VOZ_DIR, 'narracao.mp3')
 
 
@@ -65,9 +65,15 @@ S_K = RHO + 17.0          # o Kromo corre 17 unidades à frente da parede de ped
 FI0 = math.pi - S_K / R_K - W_GIRO * 10.0    # aos 10 s o Kromo passa pelo ângulo pi (correndo para -Y)
 
 
+T_PARA0, T_PARA1 = 101.0, 102.9           # "o chão foi parando, parando... e parou" (tempos da voz rápida)
+
+
 def fi(t):
-    """Ângulo do rolo (e da multidão) no tempo t."""
-    return FI0 + W_GIRO * t
+    """Ângulo do rolo (e da multidão) no tempo t. Gira igual até T_PARA0 e freia até parar em T_PARA1."""
+    if t <= T_PARA0:
+        return FI0 + W_GIRO * t
+    u = min(1.0, (t - T_PARA0) / (T_PARA1 - T_PARA0))
+    return FI0 + W_GIRO * T_PARA0 + W_GIRO * (T_PARA1 - T_PARA0) * (u - u * u / 2)
 
 
 def mundo_de(t, s, r, z=0.0):
@@ -270,9 +276,6 @@ def ilha():
         c.location = (r * math.cos(a), r * math.sin(a), rnd.uniform(-45, -25))
         c.scale = (rnd.uniform(10, 26), rnd.uniform(10, 26), rnd.uniform(8, 22))
         c.rotation_euler = (rnd.random(), rnd.random(), rnd.random())
-    espuma = mat_cor('espuma_s11', '#e8eef0', 0.9)
-    an = forma('espuma_s11', 'anel', (0, 0, -40.5), espuma, major_radius=R_ILHA + 22, minor_radius=14, major_segments=256, minor_segments=6)
-    an.scale.z = 0.05
     return o
 
 
@@ -313,7 +316,7 @@ def rolo():
     rnd = random.Random(4)
     n = max(8, round((R_PISTA - R_CUBO) / (1.25 * RHO)))
     larg = (R_PISTA - R_CUBO) / n
-    for b in range(BRACOS):
+    for b in range(int(os.environ.get('BRACOS_VIS', '1'))):
         braco = bpy.data.objects.new(f'braco_{b}', None)
         bpy.context.scene.collection.objects.link(braco)
         braco.parent, braco.rotation_euler = pivo, (0, 0, b * 2 * math.pi / BRACOS)
@@ -557,30 +560,26 @@ def multidao(excluir):
                 col.objects.link(o)
     rnd = random.Random(21)
     pts = []
-    N = int(os.environ.get('MULTIDAO', '150000'))
-    N2 = int(os.environ.get('MULTIDAO_FAIXA', '45000'))         # mais gente na faixa do Kromo (a câmera vive ali)
+    N = int(os.environ.get('MULTIDAO', '12000'))
+    N2 = int(os.environ.get('MULTIDAO_FAIXA', '5000'))          # mais gente na faixa do Kromo (a câmera vive ali)
+    S1 = float(os.environ.get('JANELA_S', '900'))              # só na frente do braço 0, até S1 de arco: é o que a câmera vê (pedido de 20/12)
     while len(pts) < N + N2:
-        r = math.sqrt(rnd.uniform(140 ** 2, (R_PISTA - 6) ** 2)) if len(pts) < N else rnd.uniform(R_K - 160, R_PISTA - 5)
-        s = rnd.uniform(0, 2 * math.pi * r)
+        r = math.sqrt(rnd.uniform((R_CUBO + 15) ** 2, (R_PISTA - 6) ** 2)) if len(pts) < N else rnd.uniform(R_K - 160, R_PISTA - 5)
+        s = rnd.uniform(40 + 12 * rnd.random(), min(S1, 0.6 * r))
         a = s / r
-        sv = s if s < math.pi * r else s - 2 * math.pi * r   # arco com sinal, em relação ao braço 0 do rolo
-        perto = False
-        for b in range(BRACOS):                             # cada braço e a faixa vazia atrás dele
-            sb = (a - b * 2 * math.pi / BRACOS + math.pi) % (2 * math.pi) - math.pi
-            if -260 < sb * r < 40 + 12 * rnd.random():
-                perto = True
-        if perto or r < R_CUBO + 15:
+        if any(math.hypot(s - es, r - er) < raio for es, er, raio in excluir):
             continue
-        if any(math.hypot(sv - es, r - er) < raio for es, er, raio in excluir):
-            continue
-        pts.append((r * math.cos(a), r * math.sin(a), a + math.pi / 2 - math.pi / 2, rnd.randrange(NV), rnd.randrange(NP)))
+        perto_k = math.hypot(s - S_K, r - R_K)
+        para = 98.6 + 1.9 * min(1.0, perto_k / 700.0) + rnd.uniform(-0.25, 0.25)   # "dez pessoas, cem, dez mil": param de perto para longe
+        pts.append((r * math.cos(a), r * math.sin(a), a, rnd.randrange(NV), rnd.randrange(NP), para))
     me = bpy.data.meshes.new('multidao_pts')
     me.from_pydata([(x, y, 0) for x, y, *_ in pts], [], [])
     at_g = me.attributes.new('giro', 'FLOAT', 'POINT')
     at_v = me.attributes.new('var', 'INT', 'POINT')
     at_f = me.attributes.new('fase', 'INT', 'POINT')
-    for i, (_, _, g, v, f) in enumerate(pts):
-        at_g.data[i].value, at_v.data[i].value, at_f.data[i].value = g, v, f
+    at_p = me.attributes.new('para', 'FLOAT', 'POINT')
+    for i, (_, _, g, v, f, pa) in enumerate(pts):
+        at_g.data[i].value, at_v.data[i].value, at_f.data[i].value, at_p.data[i].value = g, v, f, pa * 30 + 1
     o = bpy.data.objects.new('multidao_s11', me)
     bpy.context.scene.collection.objects.link(o)
     o.modifiers.new('gn', 'NODES').node_group = _nos_multidao(col)
@@ -619,7 +618,9 @@ def _nos_multidao(col):
             m.inputs[1].default_value = val
         return m.outputs[0]
     passo = op('FLOOR', op('ADD', op('DIVIDE', tempo.outputs['Frame'], val=3.0), fase.outputs['Attribute']))
-    pose = op('FLOORED_MODULO', passo, val=float(NP))
+    pose0 = op('FLOORED_MODULO', passo, val=float(NP))
+    parou = op('GREATER_THAN', tempo.outputs['Frame'], attr('para', 'FLOAT').outputs['Attribute'])   # 1 depois que parou: fica na pose 1 (quase em pé)
+    pose = op('ADD', pose0, op('MULTIPLY', parou, op('SUBTRACT', op('MULTIPLY', pose0, val=0.0), op('SUBTRACT', pose0, val=1.0))))
     idx = op('ADD', op('MULTIPLY', var.outputs['Attribute'], val=float(NP)), pose)
     cxyz = n('ShaderNodeCombineXYZ')
     L(giro.outputs['Attribute'], cxyz.inputs['Z'])
@@ -651,9 +652,14 @@ def lugar_ilha(cena):
     s = bpy.data.objects.new('sol_s11', sol)
     cena.collection.objects.link(s)
     s.rotation_euler = (math.radians(42), 0, math.radians(-35))
+    OBJ['sol'] = sol
+    extras()
     # longe dos atores que a câmera mostra
     multidao([(S_K, R_K, 10), (S_K + 4, R_K + 14, 8), (S_K + 30, R_K, 16), (S_K + 60, R_K, 18), (S_K - 8, R_K - 10, 8), (S_K + 2, R_K - 16, 10),
-              (S_K + 70, R_K - 30, 12), (S_K - 30, R_K - 6, 14)])
+              (S_K + 70, R_K - 30, 12), (S_K - 30, R_K - 6, 14), (S_K - 3, R_K + 22, 7)]
+             + [(ss, RV - 2, 9) for ss in range(30, 125, 8)]                      # o caminho do vovô até o rolo e o pulo do Kromo
+             + [(S_K + 2, R_K + 6 + k * 6, 9) for k in range(13)]                 # a volta para casa, andando
+             + [(ss, R_K - 12, 6) for ss in range(int(S_K) - 34, int(S_K) + 24, 6)] + [(S_K - 6, R_K - 4, 6)])   # o tio correndo dormindo; o Tito
 
 
 def sobe_mundo():
@@ -670,12 +676,14 @@ def sobe_mundo():
     nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
     nt.links.new(env.outputs['Color'], nt.nodes['Background'].inputs['Color'])
     nt.nodes['Background'].inputs['Strength'].default_value = 1.0
+    OBJ['ceu'] = nt.nodes['Background'].inputs['Strength']
     cena.world = w
     cd = cena.camera.data
     cd.clip_start, cd.clip_end = 0.3, 40000
     if os.environ.get('MOTOR', 'cycles') == 'cycles':
         MG.cycles(cena, int(os.environ.get('AMOSTRAS_C', '96')))
-    MG.ar(cena)
+    if os.environ.get('NEVOA', '0') == '1':                     # a caixa de névoa deixava uma faixa no céu e pesava o render (tirada em 20/12)
+        MG.ar(cena)
     cena.eevee.use_shadows = True if hasattr(cena.eevee, 'use_shadows') else None
 
 
@@ -708,6 +716,9 @@ def props(J, meus):
         ch.parent = bolo
         PROPS['chama'] = ch
         PROPS['bolo'] = Ob.poe_em(bolo, c, 'tronco', (0, -1.35, 2.55))
+    if 'prefeito' in J:
+        tel = caixa('telefone', (0.32, 0.18, 0.95), (0, 0, 0), mat_cor('telefone_preto', '#16171a', 0.3), chanfro=0.06)
+        PROPS['telefone'] = Ob.poe_em(tel, J['prefeito'], 'pescoco', (-1.0, -0.15, 4.0), (0, 0, 0))
     if 'juca' in J:                                   # o bebê: fralda e chupeta
         b = J['juca']
         caixa('fralda', (2.15 * 0.45, 1.15 * 0.45, 1.0 * 0.45), (0, 0, 0), mat_cor('fralda', '#f7f9fb', 0.8), chanfro=0.1).parent = None
@@ -724,11 +735,12 @@ def gira_mundo(ctx, f, t):
     OBJ['pivo'].rotation_euler = (0, 0, fi(t))
     chave(OBJ['pivo'], 'rotation_euler', f)
     for g, x in OBJ['gomos']:
-        g.rotation_euler = (-W_GIRO * x * t / RHO, 0, 0)
+        g.rotation_euler = (-(fi(t) - FI0) * x / RHO, 0, 0)
         chave(g, 'rotation_euler', f)
     OBJ['multidao'].rotation_euler = (0, 0, fi(t))
     chave(OBJ['multidao'], 'rotation_euler', f)
-    for nome, t0, t1 in (('sanduiche', T(11.4), T(12.7)), ('escova', T(12.7), T(13.85)), ('bolo', T(15.9), T(19.4))):
+    dia_e_noite(f, t)
+    for nome, t0, t1 in (('sanduiche', T(11.4), T(12.7)), ('escova', T(12.7), T(13.85)), ('bolo', T(15.9), T(19.4)), ('telefone', 66.9, 72.0)):
         o = PROPS.get(nome)
         if o is not None:
             o.scale = (1.0 if t0 <= t < t1 else 0.001,) * 3
@@ -774,40 +786,24 @@ def abertura(ctx, f, t):
     e um zoom para trás até ver a ilha inteira, os milhares correndo, o mar e a cidade. Na referência que gira, depois passada para o mundo."""
     cam = ctx['cena'].camera
     # (t, s à frente do eixo do rolo, r, z) da câmera e da mira, e a lente
-    C = [(0.0, S_K + 3.4, R_K - 0.3, 4.55, S_K, R_K, 4.45, 34),         # colado no rosto do Kromo, em desespero (pedido do usuário)
-         (1.0, S_K + 4.6, R_K - 0.6, 4.7, S_K, R_K, 4.5, 30),
-         (2.2, S_K + 10, R_K - 2.5, 4.4, S_K - 4, R_K, 6.5, 20),           # afasta: o rolo aparece atrás dele
-         (3.5, S_K + 18 * K_ROLO, R_K - 8 * K_ROLO, 8.0 * K_ROLO, S_K - 20 * K_ROLO, R_K + 2 * K_ROLO, 22.0 * K_ROLO, 16),
+    C = [(0.0, S_K + 4.2, R_K - 1.2, 2.4, S_K - 20, R_K + 1, 22, 17),     # de baixo, colado no rosto em desespero, e o rolo enorme atrás dele
+         (1.3, S_K + 5.2, R_K - 1.9, 2.3, S_K - 22, R_K + 1, 26, 16),
+         (2.9, S_K + 13, R_K - 6, 2.0, S_K - 30, R_K, 48, 14),            # "vem o rolo": o rolo inteiro de pé, o Kromo pequeno
+         (4.0, S_K + 18 * K_ROLO, R_K - 8 * K_ROLO, 8.0 * K_ROLO, S_K - 20 * K_ROLO, R_K + 2 * K_ROLO, 22.0 * K_ROLO, 16),
          (5.3, S_K + 48 * K_ROLO, R_K - 22 * K_ROLO, 30.0 * K_ROLO, S_K - 25 * K_ROLO, R_K + 8 * K_ROLO, 26.0 * K_ROLO, 18),
-         (6.8, S_K + 70 * K_ROLO, R_K - 40 * K_ROLO, 60.0 * K_ROLO, S_K - 8, R_K + 10, 6.0, 20)]
+         (6.8, S_K + 70 * K_ROLO, R_K - 40 * K_ROLO, 60.0 * K_ROLO, S_K - 8, R_K + 10, 6.0, 20),
+         (8.9, S_K + 260, R_K - 520, 430, S_K + 80, R_K - 260, 0, 20)]     # "a gente é dez mil": do alto, a multidão na frente do braço
     C = [(T(c[0]), *c[1:]) for c in C]
+    ts = [c[0] for c in C]
+    i = min(len(ts) - 2, max(k for k in range(len(ts)) if ts[k] <= t)) if t > ts[0] else 0
+    u = min(1.0, max(0.0, (t - ts[i]) / (ts[i + 1] - ts[i])))
+    u = 0.5 - 0.5 * math.cos(math.pi * u)
+    gg = (i + u) / (len(ts) - 1)
+    pc = _catmull([V((c[1], c[2], c[3])) for c in C], gg)
+    pm = _catmull([V((c[4], c[5], c[6])) for c in C], gg)
+    lente = C[i][7] + (C[i + 1][7] - C[i][7]) * u
+    loc, mira = mundo_de(t, pc.x, pc.y, pc.z), mundo_de(t, pm.x, pm.y, pm.z)
     t68 = T(6.8)
-    if t <= t68:
-        ts = [c[0] for c in C]
-        i = max(k for k in range(len(ts)) if ts[k] <= t) if t < ts[-1] else len(ts) - 2
-        i = min(i, len(ts) - 2)
-        u = (t - ts[i]) / (ts[i + 1] - ts[i])
-        u = 0.5 - 0.5 * math.cos(math.pi * u)
-        g = (i + u) / (len(ts) - 1)
-        pc = _catmull([V((c[1], c[2], c[3])) for c in C], g)
-        pm = _catmull([V((c[4], c[5], c[6])) for c in C], g)
-        lente = C[i][7] + (C[i + 1][7] - C[i][7]) * u
-        loc, mira = mundo_de(t, pc.x, pc.y, pc.z), mundo_de(t, pm.x, pm.y, pm.z)
-    else:
-        u = min(1.0, (t - t68) / (T(8.85) - t68))
-        e = u * u * (3 - 2 * u)
-        a0 = fi(t) + (S_K - 8) / (R_K + 10)
-        alvo0 = V(((R_K + 10) * math.cos(a0), (R_K + 10) * math.sin(a0), 6.0))
-        alvo1 = V((0, 0, 0))
-        mira = alvo0.lerp(alvo1, e)
-        p0 = mundo_de(t, S_K + 70 * K_ROLO, R_K - 40 * K_ROLO, 60.0 * K_ROLO)
-        d0 = p0 - alvo0
-        ang = fi(t) + 0.55                                     # a vista do alto fica de frente para a cidade
-        d1 = V((math.cos(ang) * 0.9, math.sin(ang) * 0.9, 0.42)).normalized() * 5600
-        dist = math.exp(math.log(d0.length) + (math.log(d1.length) - math.log(d0.length)) * e)
-        dirc = d0.normalized().slerp(d1.normalized(), e) if hasattr(d0, 'slerp') else d0.normalized().lerp(d1.normalized(), e).normalized()
-        loc = mira + dirc * dist
-        lente = 20 + 4 * e
     m = M.cs.mirar(loc, mira).to_matrix()
     ant = cam.get('ant')
     rot = m.to_euler('XYZ', Euler(ant)) if ant else m.to_euler('XYZ')
@@ -815,7 +811,7 @@ def abertura(ctx, f, t):
     cam.location, cam.rotation_euler = loc, rot
     cam.data.lens = lente
     cam.data.dof.focus_distance = (mira - loc).length
-    cam.data.dof.aperture_fstop = 2.8 if t < T(1.5) else 5.6 if t < t68 else 22
+    cam.data.dof.aperture_fstop = 4.0 if t < T(1.5) else 5.6 if t < t68 else 22
     for o, c in ((cam, 'location'), (cam, 'rotation_euler'), (cam.data, 'lens'), (cam.data.dof, 'focus_distance'), (cam.data.dof, 'aperture_fstop')):
         chave(o, c, f)
 
@@ -912,6 +908,387 @@ def prefeito_no_topo(historia):
     p['acao'] = gira_mundo
 
 
+# ================================================================ do 21 s ao fim (20/12/2026): a história inteira, na voz rápida (tempos da voz, sem T())
+
+Z_TOPO = 95.0 * K_ROLO                    # o tampo da torre do centro
+Z_POLT = 95.5 * K_ROLO
+R_POLT = 60 * K_ROLO
+SV, RV = S_K + 3.5, R_K + 6.5             # o vovô corre do lado do Kromo
+CID = V((14500 * math.cos(0.41), 14500 * math.sin(0.41), 0))
+LADO_CID = V((-math.sin(0.41), math.cos(0.41), 0))
+
+
+def _pedra(n):
+    """As duas pedras rachadas: ficam paradas no chão, onde o pé do Kromo (1) e a multidão (2) passam."""
+    t, ss, r = (47.4, S_K + 0.4, R_K) if n == 1 else (83.6, 180.0, R_K)
+    a = fi(t) + ss / r
+    return a, V((r * math.cos(a), r * math.sin(a), 0))
+
+
+def PEDRAS_P(n, dfr, dfora, z):
+    """Um ponto perto da pedra n: dfr para a frente da corrida, dfora para fora da ilha."""
+    a, p = _pedra(n)
+    return p + V((-math.sin(a), math.cos(a), 0)) * dfr + V((math.cos(a), math.sin(a), 0)) * dfora + V((0, 0, z))
+
+
+def pedra_rachada(nome, pos):
+    """A pedra rachada do chão: mais clara que a terra, com uma rachadura escura atravessando."""
+    clara = mat_ph('pedra_rachada_s11', 'rock_wall_08', 0.05, tinta=(1.25, 1.2, 1.1))
+    o = forma(nome, 'cilindro', (pos.x, pos.y, 0.05), clara, vertices=24, radius=1.6, depth=0.22)
+    o.scale = (1.35, 1.0, 1.0)
+    o.rotation_euler.z = math.atan2(pos.y, pos.x)
+    _gasta(o, forca=0.25, escala=1.2, sub=2)
+    r = caixa(nome + '_racha', (3.8, 0.32, 0.12), (pos.x, pos.y, 0.2), mat_cor('racha_s11', '#141414', 0.9), giro=math.atan2(pos.y, pos.x) + 0.5, chanfro=0.04)
+    return o
+
+
+def extras():
+    """O que a segunda metade da história pede: as pedras rachadas, o cabo gigante até a cidade, as luzes da cidade e os fogos da festa."""
+    for n in (1, 2):
+        pedra_rachada(f'pedra_rachada_{n}', _pedra(n)[1])
+    # o cabo: sai de um eixo no meio da torre, atrás da poltrona, e vai pelo alto até a cidade
+    metal = mat_cor('eixo_s11', '#2a2c30', 0.35)
+    forma('eixo_s11', 'cilindro', (0, 0, Z_TOPO + 14), metal, vertices=48, radius=11, depth=28)
+    forma('eixo_anel_s11', 'anel', (0, 0, Z_TOPO + 22), mat_cor('cobre_s11', '#b8662a', 0.3), major_radius=11.5, minor_radius=1.6, major_segments=48, minor_segments=8)
+    cu = bpy.data.curves.new('cabo_s11', 'CURVE')
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution = '3D', 9.0, 4
+    sp = cu.splines.new('BEZIER')
+    pts = [V((0, 0, Z_TOPO + 26)), V((0, 0, Z_TOPO + 26)).lerp(CID, 0.08) + V((0, 0, 60)), V((0, 0, 0)).lerp(CID, 0.5) + V((0, 0, 380)), CID + V((0, 0, 420))]
+    sp.bezier_points.add(len(pts) - 1)
+    for bp, q in zip(sp.bezier_points, pts):
+        bp.co, bp.handle_left_type, bp.handle_right_type = q, 'AUTO', 'AUTO'
+    ob = bpy.data.objects.new('cabo_s11', cu)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.data.materials.append(mat_cor('cabo_borracha_s11', '#101113', 0.55))
+    OBJ['cabo'] = pts
+    # as luzes da cidade, em quatro grupos que apagam um depois do outro
+    rnd = random.Random(31)
+    OBJ['luzes'] = []
+    for k in range(4):
+        m = mat_cor(f'luz_cidade_{k}', '#ffc870', 0.4, emite=60.0)
+        OBJ['luzes'].append(next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'])
+    quant = (220, 110, 90, 60)
+    for k, q in enumerate(quant):
+        base = forma(f'luz_base_{k}', 'esfera', (0, 0, -900), bpy.data.materials[f'luz_cidade_{k}'], segments=8, ring_count=6, radius=1)
+        for j in range(q):
+            c = base.copy()
+            bpy.context.scene.collection.objects.link(c)
+            p = CID + LADO_CID * rnd.uniform(-4200, 4200) + (CID.normalized()) * rnd.uniform(-1200, 900)
+            c.location = (p.x, p.y, rnd.uniform(20, 600))
+            c.scale = (rnd.uniform(9, 16),) * 3
+    # os fogos da festa: bolas de pontos de luz que abrem no céu da cidade
+    OBJ['fogos'] = []
+    cores = ('#ff4060', '#40c8ff', '#ffd040', '#a060ff', '#60ff90')
+    for k, tf in enumerate((50.2, 50.75, 51.3, 51.65, 52.05, 52.55, 54.15, 54.55, 54.95, 55.3)):
+        e = bpy.data.objects.new(f'fogo_{k}', None)
+        bpy.context.scene.collection.objects.link(e)
+        p = CID + LADO_CID * rnd.uniform(-3200, 3200) + V((0, 0, rnd.uniform(900, 1700)))
+        e.location = p
+        m = mat_cor(f'fogo_cor_{k}', cores[k % len(cores)], 0.4, emite=90.0)
+        for j in range(40):
+            z = rnd.uniform(-1, 1)
+            ang = rnd.uniform(0, 2 * math.pi)
+            q = V((math.sqrt(1 - z * z) * math.cos(ang), math.sqrt(1 - z * z) * math.sin(ang), z))
+            b = forma(f'fogo_{k}_{j}', 'esfera', tuple(q), m, segments=8, ring_count=6, radius=0.05)
+            b.parent = e
+        e.scale = (0.001,) * 3
+        OBJ['fogos'].append((e, tf))
+
+
+def dia_e_noite(f, t):
+    """Dia até a cidade apagar; o fim da tarde quando ela apaga; a noite no fim. E os fogos e as luzes da cidade."""
+    if t < 103.2:
+        ceu, sol, cor = 1.0, 4.5, (1.0, 0.86, 0.68)
+    elif t < 108.15:
+        ceu, sol, cor = 0.16, 1.1, (1.0, 0.48, 0.28)
+    else:
+        ceu, sol, cor = 0.035, 0.22, (0.55, 0.65, 1.0)
+    if 'ceu' in OBJ:
+        OBJ['ceu'].default_value = ceu
+        OBJ['ceu'].keyframe_insert('default_value', frame=f)
+    if 'sol' in OBJ:
+        OBJ['sol'].energy, OBJ['sol'].color = sol, cor
+        chave(OBJ['sol'], 'energy', f)
+        chave(OBJ['sol'], 'color', f)
+    for k, (e, tf) in enumerate(OBJ.get('fogos', ())):
+        d = t - tf
+        esc = 0.001 if d < 0 or d > 1.3 else 420 * (1 - (1 - min(1.0, d / 0.45)) ** 3)
+        e.scale = (esc,) * 3
+        chave(e, 'scale', f)
+    apaga = (105.62, 106.32, 106.88, 107.68)          # "apagou. Uma luz. Dez luzes. Todas."
+    for k, ent in enumerate(OBJ.get('luzes', ())):
+        festa = 1.0 + 0.8 * (49.9 < t < 56.6) * (0.5 + 0.5 * math.sin(t * 9 + k))
+        ent.default_value = 0.0 if t >= apaga[k] else 60.0 * festa * (2.5 if t >= 103.2 else 1.0)
+        ent.keyframe_insert('default_value', frame=f)
+
+
+def R(t, s, r, z):
+    return tuple(mundo_de(t, s, r, z))
+
+
+def _pt(t, p):
+    return tuple(p) if isinstance(p, Vector) else R(t, *p)
+
+
+def pl(t0, t1, nome, cam, mira, lente=(24, 26), giro=(0, 0), luz=200, sai=1, quem=None, acao=None, **k):
+    """Um plano com câmera e mira na referência que gira (s, r, z) ou em pontos do mundo (Vector), no começo e no fim."""
+    return plano(t0, t1, 'rolo', [_pt(t0, cam[0]), _pt(t1, cam[1])], [_pt(t0, mira[0]), _pt(t1, mira[1])], lente, giro, luz, sai, nome=nome, quem=quem,
+                 acao=junto(gira_mundo, acao), **k)
+
+
+def fica(s, r, t0, t1, vira=0.0, ds=0.0, dr=0.0):
+    """Parado (ou andando ds, dr por segundo) na referência que gira; vira = quanto gira o corpo (pi: de costas para onde corre)."""
+    out, t = [], t0
+    while t <= t1 + 1e-6:
+        ss, rr = s + ds * (t - t0), r + dr * (t - t0)
+        p = mundo_de(t, ss, rr)
+        out.append((t, p.x, p.y, giro_de(t, ss, rr) + vira))
+        t += 1 / 30
+    return out
+
+
+def trilha_prefeito(t0, t1):
+    out, t = [], t0
+    while t <= t1 + 1e-6:
+        a = fi(t)
+        out.append((t, R_POLT * math.cos(a), R_POLT * math.sin(a), a + math.pi / 2))
+        t += 1 / 30
+    return out
+
+
+SENTA = dict(quadril_d=1.45, quadril_e=1.45)
+FONE = dict(quadril_d=1.45, quadril_e=1.45, ombro_e=2.5, abre_e=0.3)
+
+
+def prefeito_s(t0, t1, cara, gestos=None, fala=None, olha=()):
+    return ator(trilha=trilha_prefeito(t0 - 0.4, t1 + 0.4), z=Z_POLT + 1.4, cara=cara, gestos=gestos or [g(-1, ombro_d=0.4, **SENTA)], fala=fala, olha=olha, passo=0.0)
+
+
+def kromo_c(t0, t1, **k):
+    return ator(trilha=corre(S_K, R_K, t0 - 0.4, t1 + 0.4), **k)
+
+
+def vovo_c(t0, t1, **k):
+    return ator(trilha=corre(SV, RV, t0 - 0.4, t1 + 0.4), **k)
+
+
+def no_topo(t0, t1, s=14, r=150, vira=math.pi, **k):
+    """O Kromo em pé no tampo da torre, perto da poltrona."""
+    return ator(trilha=fica(s, r, t0 - 0.4, t1 + 0.4, vira=vira), z=Z_TOPO, passo=0.0, **k)
+
+
+def s_parede(z):
+    """Onde fica a parede do rolo (arco à frente do eixo) na altura z."""
+    return math.sqrt(max(0.0, RHO ** 2 - (RHO - z) ** 2))
+
+
+def escalada(t0, t1, z0, z1, r):
+    """O Kromo subindo a parede do rolo: a trilha colada na pedra e a altura em degraus, um braço de cada vez."""
+    tr, gs, t, k = [], [], t0 - 0.4, 0
+    while t <= t1 + 0.4:
+        u = min(1.0, max(0.0, (t - t0) / (t1 - t0)))
+        z = z0 + (z1 - z0) * u
+        zc = min(z + 5.0, RHO) if z < RHO else z            # abaixo do eixo a parede avança por cima da cabeça; acima, o pé é o mais largo
+        ss = s_parede(zc) + 1.8
+        p = mundo_de(t, ss, r)
+        tr.append((t, p.x, p.y, giro_de(t, ss, r) + math.pi))
+        t += 1 / 30
+    t = t0
+    while t <= t1 + 0.2:
+        u = min(1.0, (t - t0) / (t1 - t0))
+        z = z0 + (z1 - z0) * u
+        gs.append(g(t, z=z, tronco=-0.15, ombro_d=2.9 if k % 2 else 1.6, ombro_e=1.6 if k % 2 else 2.9, quadril_d=0.6 if k % 2 else -0.2, quadril_e=-0.2 if k % 2 else 0.6))
+        t += 0.2
+        k += 1
+    return tr, gs
+
+
+def _anda(s, r, t0, t1, vel=4.0, fora=True):
+    """Andando no chão parado (depois que tudo parou), para fora da ilha."""
+    out, t = [], t0
+    while t <= t1 + 1e-6:
+        rr = r + vel * (t - t0)
+        a = fi(t) + s / rr
+        out.append((t, rr * math.cos(a), rr * math.sin(a), a + math.pi / 2))
+        t += 1 / 30
+    return out
+
+
+def corre_parado_chao(s, r, t0, t1):
+    """O tio: continua correndo no chão que parou (anda VEL por segundo na volta)."""
+    return corre(s, r, t0, t1, ds=VEL)
+
+
+def cabo(u):
+    p = OBJ.get('cabo') or [V((0, 0, Z_TOPO + 26)), V((0, 0, 0)).lerp(CID, 0.5) + V((0, 0, 380)), CID + V((0, 0, 420))]
+    return p[0].lerp(p[-1], u) + V((0, 0, 60 * math.sin(math.pi * u)))
+
+
+_t21 = T(21.10)
+_e1 = escalada(64.18, 65.40, 9.0, 48.0, RV - 3)
+_e2 = escalada(65.44, 66.70, 118.0, 178.0, RV - 3)
+TOPO_K = (14, 150)
+PRE = (0, R_POLT, Z_POLT + 5.4)              # a cabeça do prefeito sentado
+
+
+def tito_inteiro(ctx, f, t):
+    """O Tito vira panqueca no começo; nos planos seguintes ele volta inteiro."""
+    J = ctx['J'].get('tito')
+    if J:
+        J['raiz'].scale = (1, 1, 1)
+        chave(J['raiz'], 'scale', f)
+
+
+def pulo_trilha(t0, t1):
+    """O Kromo volta correndo até o vovô e pula na parede (de frente para o rolo), sem entrar na pedra."""
+    out, t = [], t0
+    while t <= t1 + 1e-6:
+        ss = max(44.0, 60 - 14 * max(0.0, t - 62.5))
+        p = mundo_de(t, ss, RV - 3)
+        out.append((t, p.x, p.y, giro_de(t, ss, RV - 3) + math.pi))
+        t += 1 / 30
+    return out
+
+RESTO = [
+    # 7. ele mora lá em cima do rolo, numa poltrona
+    pl(_t21, 23.70, 'mora la em cima', [(22, R_POLT + 55, Z_TOPO + 14), (12, R_POLT + 32, Z_TOPO + 9)], [PRE, PRE], (26, 30), (-4, 2), 220, -1, soco=[(23.16, 0.06)],
+       quem=dict(prefeito=prefeito_s(_t21, 23.7, [(0, 'orgulho'), (22.4, 'simpatico')]))),
+    # 8. subir no rolo é proibido
+    pl(23.74, 25.32, 'proibido', [(S_K + 6, R_K - 2.6, 1.6), (S_K + 5.2, R_K - 2.2, 1.3)], [(S_K - 10, R_K + 0.5, 12), (S_K - 12, R_K, 17)], (18, 17), (5, -2), 200, 1, soco=[(24.7, 0.08)],
+       quem=dict(kromo=kromo_c(23.74, 25.32, cara=[(0, 'desconfiado'), (24.6, 'bravo')], olha=[(0, -40, 25)], gestos=[g(-1, **CORRE)]))),
+    # 9. do outro lado da ilha, a cidade mais bonita do mundo
+    pl(25.36, 29.12, 'a cidade', [(S_K - 2, R_K + 8, 5.2), (S_K + 10, R_K + 70, 330)], [(S_K, R_K, 4.4), CID + V((0, 0, 300))], (22, 30), (0, 0), 220, -1,
+       quem=dict(kromo=kromo_c(25.36, 29.12, cara=[(0, 'uau'), (28.3, 'apaixonado')], olha=[(0, 0, 10)], gestos=[g(-1, **CORRE)]))),
+    # 10. é pra lá que a gente corre, a vida inteira
+    pl(29.16, 31.40, 'a vida inteira', [(S_K + 2, R_K - 9, 3.0), (S_K + 4, R_K - 8, 3.4)], [(S_K, R_K, 3.8), (S_K + 1, R_K, 3.8)], (28, 30), (3, -1), 200, 1, acao=tito_inteiro,
+       quem=dict(kromo=kromo_c(29.16, 31.40, cara=[(0, 'calma'), (30.5, 'choro')], gestos=[g(-1, **CORRE)]),
+                 tito=ator(trilha=corre(S_K - 6, R_K - 4, 28.8, 31.8), cara=[(0, 'calma')], gestos=[g(-1, **CORRE)]))),
+    # 11. meu avô corre há oitenta anos; o mais rápido; o mais teimoso
+    pl(31.42, 35.32, 'o avo', [(SV + 8, RV + 3, 4.0), (SV + 5.5, RV + 2.2, 4.5)], [(SV, RV, 4.4), (SV, RV, 4.4)], (26, 32), (-4, 2), 200, -1, soco=[(33.44, 0.06), (34.74, 0.08)],
+       quem=dict(vovo=vovo_c(31.42, 35.32, cara=[(0, 'simpatico'), (33.1, 'orgulho'), (34.5, 'bravo')], gestos=[g(-1, **CORRE), g(33.2, tronco=0.3, ombro_d=0.9, ombro_e=0.9)]),
+                 kromo=kromo_c(31.42, 35.32, cara=[(0, 'riso')], gestos=[g(-1, **CORRE)]))),
+    # 12. um dia, ele me disse uma coisa estranha
+    pl(35.36, 37.20, 'coisa estranha', [(S_K + 12, R_K + 3, 4.8), (S_K + 10, R_K + 3.2, 4.6)], [(S_K + 1.5, R_K + 3.2, 4.2), (S_K + 1.5, R_K + 3.2, 4.2)], (26, 28), (4, -2), 200, 1,
+       quem=dict(vovo=vovo_c(35.36, 37.2, cara=[(0, 'desconfiado')], olha=[(0, -50, 0)], gestos=[g(-1, **CORRE)]),
+                 kromo=kromo_c(35.36, 37.2, cara=[(0, 'simpatico')], olha=[(0, 50, 0)], gestos=[g(-1, **CORRE)]))),
+    # 13. "Kromo, em oitenta anos, a cidade nunca chegou mais perto. E o rolo também não."
+    pl(37.24, 41.42, 'fala do avo', [(SV + 4.8, RV + 0.8, 4.7), (SV + 4.2, RV + 0.6, 4.6)], [(SV, RV, 4.5), (SV, RV, 4.5)], (32, 36), (-3, 1), 200, -1, soco=[(41.12, 0.08)],
+       quem=dict(vovo=vovo_c(37.24, 41.42, cara=[(0, 'desconfiado'), (40.4, 'calma')], fala=(37.24, 41.3), olha=[(0, -40, 0), (40.4, 30, 15)], gestos=[g(-1, **CORRE)]))),
+    # 14. eu ri, ele riu, mas ficou olhando pro rolo
+    pl(41.46, 43.72, 'riram', [(S_K + 3, R_K + 16, 4.5), (S_K + 2, R_K + 14, 4.6)], [(S_K + 1.5, R_K + 3, 4.2), (S_K + 1, R_K + 3.5, 4.4)], (26, 30), (2, -2), 200, 1,
+       quem=dict(kromo=kromo_c(41.46, 43.72, cara=[(0, 'riso')], gestos=[g(-1, **CORRE)]),
+                 vovo=vovo_c(41.46, 43.72, cara=[(0, 'calma'), (41.98, 'riso'), (42.6, 'desconfiado')], olha=[(0, -40, 0), (42.6, 80, 10)], gestos=[g(-1, **CORRE), g(42.6, tronco=0.15, vira=0.8)]))),
+    # 15. no chão tem uma pedra rachada
+    plano(43.74, 46.26, 'rolo', [tuple(PEDRAS_P(1, 6.5, -2.4, 1.1)), tuple(PEDRAS_P(1, 4.5, -1.8, 0.8))], [tuple(PEDRAS_P(1, 0, 0, 0.2)), tuple(PEDRAS_P(1, 0, 0, 0.2))], (30, 34), (3, -1), 160, -1,
+          nome='pedra rachada', soco=[(45.68, 0.08)], acao=gira_mundo, quem=dict()),
+    # 16. toda manhã ela passa debaixo do meu pé; a mesma pedra
+    plano(46.28, 49.92, 'rolo', [tuple(PEDRAS_P(1, 3.5, -5.5, 1.3)), tuple(PEDRAS_P(1, 2.5, -4.8, 1.0))], [tuple(PEDRAS_P(1, 0, 0, 0.6)), tuple(PEDRAS_P(1, 0, 0, 0.4))], (24, 30), (-2, 2), 180, 1,
+          nome='mesma pedra', soco=[(47.98, 0.07)], acao=gira_mundo,
+          quem=dict(kromo=kromo_c(46.28, 49.92, cara=[(0, 'desconfiado'), (48.9, 'choque')], olha=[(0, 0, -35)], gestos=[g(-1, **CORRE)]))),
+    # 17. um dia a cidade fez festa: fogos, luzes, música
+    pl(49.94, 53.06, 'festa', [(S_K + 30, R_K + 40, 700), (S_K + 40, R_K + 40, 720)], [CID + V((0, 0, 750)), CID + V((0, 0, 800))], (85, 95), (0, 0), 200, -1, quem=dict()),
+    # 18. e o rolo acelerou
+    pl(53.08, 54.02, 'acelerou', [(S_K + 5, R_K - 1.6, 3.0), (S_K + 4.4, R_K - 1.3, 2.7)], [(S_K - 15, R_K + 0.5, 14), (S_K - 15, R_K + 0.5, 16)], (18, 16), (6, -6), 220, 1, curva='bate', treme=0.025,
+       soco=[(53.48, 0.1)], quem=dict(kromo=kromo_c(53.08, 54.02, cara=[(0, 'panico')], treme=0.015, gestos=[g(-1, tronco=0.35)]))),
+    # 19. no outro dia, outra festa
+    pl(54.06, 55.52, 'outra festa', [(S_K + 60, R_K + 30, 700), (S_K + 64, R_K + 30, 710)], [CID + LADO_CID * 1500 + V((0, 0, 900)), CID + LADO_CID * 1300 + V((0, 0, 950))], (110, 120), (0, 0), 200, -1,
+       quem=dict()),
+    # 20. o rolo acelerou de novo
+    pl(55.54, 56.66, 'acelerou de novo', [(S_K + 42, R_K - 30, 2.0), (S_K + 36, R_K - 28, 2.4)], [(S_K - 10, R_K - 10, 60), (S_K - 10, R_K - 10, 66)], (16, 15), (-5, 5), 220, 1, curva='bate', treme=0.03,
+       soco=[(55.9, 0.1)], quem=dict(kromo=kromo_c(55.54, 56.66, cara=[(0, 'panico')], gestos=[g(-1, tronco=0.4)]))),
+    # 21. no terceiro dia, o vovô começou a ficar pra trás
+    pl(56.68, 59.16, 'vovo cansa', [(S_K - 2, R_K + 19, 4.2), (S_K - 5, R_K + 17, 4.4)], [(S_K - 2, R_K + 5, 4.0), (S_K - 8, R_K + 5, 4.0)], (28, 30), (3, -2), 200, -1,
+       quem=dict(vovo=ator(trilha=corre(SV, RV, 56.3, 59.6, ds=-4.0), cara=[(0, 'calma'), (57.8, 'choro')], gestos=[g(-1, **CORRE), g(57.8, tronco=0.45, cab=0.3)]),
+                 kromo=kromo_c(56.68, 59.16, cara=[(0, 'calma'), (58.7, 'choque')], olha=[(58.6, -70, 0)], gestos=[g(-1, **CORRE), g(58.6, tronco=0.15, vira=0.7)]))),
+    # 22. um passo, dois passos; o rolo encostando no calcanhar dele
+    pl(59.20, 62.46, 'calcanhar', [(58, RV - 8, 1.6), (47, RV - 7, 1.2)], [(46, RV, 6), (33, RV, 9)], (20, 18), (-4, 3), 520, 1, soco=[(59.34, 0.05), (60.02, 0.06), (61.74, 0.1)],
+       quem=dict(vovo=ator(trilha=corre(48, RV, 58.8, 62.9, ds=-(48 - 33) / 3.0), cara=[(0, 'choro'), (61.0, 'panico')],
+                           gestos=[g(-1, tronco=0.5, cab=0.3), g(61.0, tronco=0.6, cab=0.4, ombro_d=0.6, ombro_e=0.6)]))),
+    # 23. eu não pensei; eu pulei no rolo
+    pl(62.50, 64.16, 'pulei', [(64, RV - 14, 6.0), (60, RV - 12, 9.0)], [(44, RV - 3, 7), (42, RV - 3, 13)], (20, 22), (4, -3), 220, -1, curva='bate', soco=[(63.34, 0.1)],
+       quem=dict(kromo=ator(trilha=pulo_trilha(62.1, 64.6), cara=[(0, 'bravo'), (63.3, 'berro')],
+                            gestos=[g(-1, tronco=0.4, ombro_d=-0.6, ombro_e=0.6), g(63.2, tronco=-0.1, ombro_d=2.9, ombro_e=2.9, z=9.0)]),
+                 vovo=ator(trilha=fica(33, RV, 62.1, 64.6), passo=0.6, cara=[(0, 'panico'), (63.5, 'choque2')], gestos=[g(-1, tronco=0.6, cab=0.4)]))),
+    # 24. o proibido. subi, subi
+    pl(64.18, 65.42, 'subi', [(62, R_PISTA + 90, 40), (72, R_PISTA + 90, 56)], [(s_parede(14) + 2, RV - 3, 14), (s_parede(50) + 2, RV - 3, 50)], (30, 32), (-3, 3), 650, 1,
+       quem=dict(kromo=ator(trilha=_e1[0], gestos=_e1[1], cara=[(0, 'bravo')], olha=[(0, 0, 30)], passo=0.0),
+                 vovo=ator(trilha=fica(33, RV, 63.8, 65.8), passo=0.0, cara=[(0, 'choque')], olha=[(0, 0, 40)], gestos=[g(-1, cab=-0.4)]))),
+    # 25. subi até o topo
+    pl(65.44, 66.96, 'ate o topo', [(70, R_PISTA + 90, 150), (40, R_PISTA + 80, 196)], [(s_parede(120) + 2, RV - 3, 125), (4, RV - 3, 181)], (30, 30), (3, -3), 650, -1, soco=[(66.58, 0.08)],
+       quem=dict(kromo=ator(trilha=_e2[0], gestos=_e2[1], cara=[(0, 'bravo'), (66.5, 'uau')], olha=[(0, 0, 30)], passo=0.0))),
+    # 26. lá em cima, o prefeito tava no telefone
+    pl(66.98, 68.82, 'no telefone', [(20, 146.5, Z_TOPO + 6.2), (18.5, 147.5, Z_TOPO + 6.0)], [PRE, PRE], (30, 34), (-3, 1), 200, 1,
+       quem=dict(prefeito=prefeito_s(66.98, 68.82, [(0, 'simpatico')], gestos=[g(-1, **FONE)]),
+                 kromo=no_topo(66.98, 68.82, cara=[(0, 'desconfiado')], gestos=[g(-1, tronco=0.35, ombro_d=0.3, ombro_e=0.3)]))),
+    # 27. "Pode ligar as luzes da festa. Os corredores tão rápidos hoje."
+    pl(68.86, 71.72, 'pode ligar', [(3.2, R_POLT + 9, Z_POLT + 5.6), (2.4, R_POLT + 7.4, Z_POLT + 5.4)], [PRE, PRE], (32, 36), (3, -2), 200, -1, soco=[(70.94, 0.07)],
+       quem=dict(prefeito=prefeito_s(68.86, 71.72, [(0, 'maldoso'), (70.4, 'riso')], gestos=[g(-1, **FONE)], fala=(68.86, 71.6)))),
+    # 28. atrás da poltrona, um cabo gigante; ia direto até a cidade
+    pl(71.76, 74.96, 'cabo gigante', [V((0, 0, Z_TOPO + 34)) - LADO_CID * 70 - CID.normalized() * 45, V((0, 0, Z_TOPO + 60)) - LADO_CID * 110 - CID.normalized() * 80], [V((0, 0, Z_TOPO + 24)), cabo(0.25)], (24, 30), (0, 0), 200, 1, soco=[(73.16, 0.08)],
+       quem=dict(prefeito=prefeito_s(71.76, 74.96, [(0, 'maldoso')], gestos=[g(-1, **FONE)]))),
+    # 29. ele não era prefeito de ninguém: era o homem mais rico da cidade
+    pl(74.98, 77.74, 'mais rico', [(-4, R_POLT + 6, Z_POLT + 2.6), (-3, R_POLT + 5, Z_POLT + 3.0)], [PRE, PRE], (26, 30), (-5, 2), 200, -1, soco=[(76.92, 0.08)],
+       quem=dict(prefeito=prefeito_s(74.98, 77.74, [(0, 'maldoso'), (76.6, 'riso')], gestos=[g(-1, ombro_d=0.5, ombro_e=0.5, abre_d=0.6, abre_e=0.6, **SENTA)]))),
+    # 30. e a gente era a bateria dele
+    pl(77.78, 79.32, 'bateria', [(9.5, 150.6, Z_TOPO + 4.6), (10.3, 150.4, Z_TOPO + 4.5)], [(14, 150, Z_TOPO + 4.4), (14, 150, Z_TOPO + 4.4)], (32, 36), (4, -3), 200, 1, soco=[(78.74, 0.1)],
+       quem=dict(kromo=no_topo(77.78, 79.32, cara=[(0, 'choque'), (78.7, 'choque2')], gestos=[g(-1, tronco=-0.1, ombro_d=0.4, ombro_e=0.4)]))),
+    # 31. aí eu juntei tudo: a cidade nunca chega, o rolo nunca chega
+    pl(79.34, 82.96, 'juntei tudo', [(10.5, 147, Z_TOPO + 4.8), (12.5, 154, Z_TOPO + 5.0)], [(14, 150, Z_TOPO + 4.4), (14, 150, Z_TOPO + 4.4)], (30, 34), (-6, 6), 200, -1,
+       soco=[(81.2, 0.06), (82.48, 0.07)], quem=dict(kromo=no_topo(79.34, 82.96, cara=[(0, 'desconfiado'), (80.6, 'calma'), (82.1, 'desconfiado')], olha=[(0, 30, 10), (81.7, -30, -10)]))),
+    # 32. a pedra sempre volta
+    plano(82.98, 84.30, 'rolo', [tuple(PEDRAS_P(2, 5.0, -3.0, 1.1)), tuple(PEDRAS_P(2, 4.0, -2.4, 0.8))], [tuple(PEDRAS_P(2, 0, 0, 0.2)), tuple(PEDRAS_P(2, 0, 0, 0.2))], (32, 36), (2, -2), 160, 1,
+          nome='pedra volta', soco=[(83.82, 0.08)], acao=gira_mundo, quem=dict()),
+    # 33. o rolo nunca correu atrás da gente
+    pl(84.32, 86.12, 'nunca correu', [(S_K + 24, R_K - 42, 6), (S_K + 20, R_K - 36, 9)], [(0, R_K - 20, 60), (0, R_K - 20, 70)], (18, 18), (-3, 3), 220, -1, quem=dict()),
+    # 34. quem gira é o chão; e quem gira o chão somos nós
+    pl(86.14, 89.06, 'quem gira', [(45, R_K - 170, 230), (52, R_K - 170, 236)], [(120, R_K - 60, 0), (140, R_K - 60, 0)], (24, 26), (0, 0), 220, 1, soco=[(86.98, 0.08), (88.6, 0.1)], quem=dict()),
+    # 35. eu gritei: PAREM DE CORRER!
+    pl(89.08, 90.46, 'parem', [(22, 150, Z_TOPO + 1.4), (21.4, 150, Z_TOPO + 1.2)], [(14, 150, Z_TOPO + 4.8), (14, 150, Z_TOPO + 5.0)], (20, 18), (6, -4), 220, -1, curva='bate', treme=0.02,
+       soco=[(89.72, 0.12)], quem=dict(kromo=no_topo(89.08, 90.46, vira=0.0, cara=[(0, 'bravo'), (89.7, 'berro')], gestos=[g(-1, tronco=-0.2, ombro_d=2.6, ombro_e=2.6, abre_d=0.6, abre_e=0.6)]))),
+    # 36. "Tá maluco? Vai todo mundo virar panqueca!"
+    pl(90.50, 93.72, 'ta maluco', [(S_K + 14, R_K + 11, 4.3), (S_K + 13, R_K + 12, 4.5)], [(S_K + 8, R_K + 13, 4.6), (S_K + 8, R_K + 13, 4.6)], (28, 32), (-4, 3), 200, 1, soco=[(93.12, 0.1)], acao=tito_inteiro,
+       quem=dict(tito=ator(trilha=corre(S_K + 8, R_K + 13, 90.1, 94.1), cara=[(0, 'bravo'), (91.6, 'grito')], fala=(91.62, 93.6), olha=[(0, 0, 30)], gestos=[g(-1, **CORRE), g(92.3, tronco=0.1, ombro_d=2.0)]))),
+    # 37. o primeiro a parar foi o vovô
+    pl(93.76, 95.16, 'vovo parou', [(SV + 9, RV + 2, 4.0), (SV + 8, RV + 1.6, 4.2)], [(SV, RV, 4.2), (SV, RV, 4.2)], (26, 30), (3, -2), 200, -1, soco=[(94.82, 0.08)],
+       quem=dict(vovo=vovo_c(93.76, 95.16, cara=[(0, 'calma'), (94.6, 'orgulho')], gestos=[g(-1, **CORRE), g(94.6, tronco=-0.1, ombro_d=0.1, ombro_e=0.1)]))),
+    # 38. o rolo não andou um centímetro
+    pl(95.18, 96.92, 'nem um centimetro', [(SV + 10, RV - 6, 3.0), (SV + 9, RV - 5.5, 3.2)], [(SV - 14, RV, 9), (SV - 14, RV, 9)], (20, 22), (0, 0), 200, 1, soco=[(96.2, 0.08)],
+       quem=dict(vovo=ator(trilha=corre(SV, RV, 94.8, 97.4), passo=0.0, cara=[(0, 'orgulho')], gestos=[g(-1, ombro_d=0.1, ombro_e=0.1)]))),
+    # 39. depois parou a minha mãe
+    pl(96.96, 98.12, 'mae parou', [(S_K + 4, R_K + 20, 4.4), (S_K + 3.6, R_K + 20.4, 4.5)], [(S_K - 3, R_K + 22, 4.3), (S_K - 3, R_K + 22, 4.3)], (28, 30), (-3, 2), 200, -1,
+       quem=dict(cida=ator(trilha=corre(S_K - 3, R_K + 22, 96.6, 98.5), passo=0.0, cara=[(0, 'calma'), (97.6, 'simpatico')], gestos=[g(-1, ombro_d=0.1, ombro_e=0.1)]))),
+    # 40. dez pessoas, cem, dez mil
+    pl(98.14, 100.82, 'dez mil param', [(S_K + 10, R_K - 2, 10), (S_K + 70, R_K - 90, 170)], [(S_K + 40, R_K - 30, 2), (S_K + 140, R_K - 160, 0)], (24, 22), (0, 0), 220, 1, soco=[(100.38, 0.08)],
+       quem=dict()),
+    # 41. o chão foi parando, parando... e parou
+    pl(100.86, 103.24, 'chao parou', [(S_K + 30, R_K - 20, 2.4), (S_K + 31, R_K - 20, 2.3)], [(S_K + 60, R_K - 22, 1.0), (S_K + 60, R_K - 22, 1.0)], (24, 26), (0, 0), 200, -1, soco=[(102.86, 0.1)],
+       quem=dict()),
+    # 42. e lá longe, a cidade mais iluminada do mundo apagou
+    pl(103.28, 106.26, 'cidade apagou', [(S_K - 40, R_K - 260, 360), (S_K - 40, R_K - 270, 362)], [CID + V((0, 0, 200)), CID + V((0, 0, 190))], (40, 46), (0, 0), 200, 1, soco=[(105.6, 0.08)], quem=dict()),
+    # 43. uma luz, dez luzes, todas
+    pl(106.30, 108.14, 'todas', [(S_K - 40, R_K - 270, 362), (S_K - 40, R_K - 272, 362)], [CID + LADO_CID * 800 + V((0, 0, 140)), CID + LADO_CID * 700 + V((0, 0, 140))], (85, 95), (0, 0), 200, -1,
+       soco=[(106.4, 0.06), (107.1, 0.07), (107.66, 0.1)], quem=dict()),
+    # 44. o prefeito ficou lá em cima, sozinho, no escuro; sentado, como sempre
+    pl(108.18, 111.92, 'sozinho', [(3, R_POLT + 8, Z_POLT + 5.4), (40, R_POLT + 120, Z_POLT + 40)], [PRE, PRE], (30, 24), (0, 0), 120, 1,
+       quem=dict(prefeito=prefeito_s(108.18, 111.92, [(0, 'bravo'), (109.6, 'choro'), (110.8, 'calma')]))),
+    # 45. naquela noite, a gente atravessou a ilha andando
+    pl(111.96, 114.30, 'andando', [(S_K + 2, R_K + 30, 3.6), (S_K + 2, R_K + 38, 4.0)], [(S_K + 1, R_K + 14, 4.0), (S_K + 1, R_K + 22, 4.0)], (24, 26), (0, 0), 260, -1,
+       quem=dict(kromo=ator(trilha=_anda(S_K, R_K + 6, 111.6, 114.7), cara=[(0, 'simpatico')]), vovo=ator(trilha=_anda(S_K + 4, R_K + 8, 111.6, 114.7), cara=[(0, 'orgulho')]),
+                 cida=ator(trilha=_anda(S_K - 3, R_K + 4, 111.6, 114.7), cara=[(0, 'simpatico')]))),
+    # 46. meu tio continua correndo; mas ele tá dormindo
+    plano(114.32, 116.52, 'rolo', [R(114.32, S_K - 30 + 8, R_K - 18, 4.6), R(116.52, S_K - 30 + 8 + VEL * 2.2, R_K - 18, 4.8)],
+          [R(114.32, S_K - 30, R_K - 12, 4.4), R(116.52, S_K - 30 + VEL * 2.2, R_K - 12, 4.4)], (26, 28), (0, 0), 320, 1, nome='tio dormindo', soco=[(116.02, 0.08)], acao=gira_mundo,
+          quem=dict(marcao=ator(trilha=corre_parado_chao(S_K - 30 - VEL * 0.42, R_K - 12, 113.9, 116.9), cara=[(0, 'dorme')], gestos=[g(-1, tronco=0.18, cab=0.3, tomba=0.2)]))),
+    # 47. o vovô levou 80 anos correndo pra chegar na cidade
+    pl(116.54, 119.38, 'oitenta anos', [(S_K + 8, R_K + 52, 4.2), (S_K + 6, R_K + 58, 4.4)], [(S_K + 3, R_K + 44, 4.3), (S_K + 3, R_K + 50, 4.3)], (28, 30), (-2, 2), 260, -1,
+       quem=dict(kromo=ator(trilha=_anda(S_K, R_K + 36, 116.2, 119.8), cara=[(0, 'simpatico')], olha=[(0, 40, 0)]),
+                 vovo=ator(trilha=_anda(S_K + 4, R_K + 38, 116.2, 119.8), cara=[(0, 'calma'), (118.1, 'orgulho')], olha=[(0, -40, 0)]))),
+    # 48. andando, levou dez minutos
+    pl(119.40, 121.60, 'dez minutos', [(S_K + 1, R_K + 78, 3.6), (S_K - 4, R_K + 96, 8)], [(S_K + 2, R_K + 64, 4.2), (S_K + 2, R_K + 72, 4.2)], (26, 22), (0, 0), 260, 1, soco=[(120.24, 0.08)],
+       quem=dict(kromo=ator(trilha=_anda(S_K, R_K + 60, 119.0, 122.0), cara=[(0, 'riso')]), vovo=ator(trilha=_anda(S_K + 4, R_K + 62, 119.0, 122.0), cara=[(0, 'riso')]))),
+]
+
+
 def remapeia(historia):
     """Passa os tempos de cada plano (corte, caras, olhares, gestos, socos) da gravação huss para a voz em uso. Trilhas e câmeras já são funções do tempo."""
     for p in historia:
@@ -928,8 +1305,10 @@ def remapeia(historia):
 
 remapeia(HISTORIA)
 prefeito_no_topo(HISTORIA)
+HISTORIA += RESTO
 CENA = {'rolo': lugar_ilha, 'quem': dict(G.Lg.QUEM), 'mostra': props}
 CENA['quem']['juca'] = lambda nome: G.escala(G.juca(nome), 0.45)
+CENA['quem']['vovo'] = lambda nome: G.Lg.QUEM['gervasio'](nome=nome)          # o vovô: o grisalho de bigode
 
 _camera, _climas = M.camera, M.climas
 
