@@ -36,6 +36,17 @@ detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolh
 
 > **16/12/2026 [usuário]: só 3D.** "Os projetos em 2D eu vou parar por enquanto. Agora só vamos desenvolver projetos 3D". S07 e S08 (2D) parados. Próximo: S09 "NÃO DURMA NESSA ILHA 😭" em 3D (`roteiros/s09-ilha-dos-sonhos/`).
 
+> **17/12/2026, fim da sessão KROMO · NUVEM "confident-noether" (leia `coordenacao/estado-nuvem.md`):**
+> - Agendados hoje: S04 3D (Kromoverso, 12h, https://youtu.be/9-0V0zITXr0); no KuBo, El Gato (12h) e Cachorro-quente (18h).
+> - S09 ("NÃO DURMA NESSA ILHA 😭") e S10 ("O Labirinto", ep. 1): história, voz (huss), trilha final (Drive) e `postagem.json` prontos; falta o vídeo final do
+>   PC (tarefas 003 e 004) e o ok do usuário nas prévias. Quando chegar no Drive (`Kromo entregas`): baixar, conferir (tamanho, 1080x1920, voz clara), pôr
+>   a legenda própria (pelos `palavras.json` de `narracao/01-kromo-3d/`, tempos iguais), agendar no próximo horário livre (12h/18h).
+> - Regras novas de 16 e 17/12 no `CLAUDE.md`: só 3D; voz huss; som padrão B (`mixar_som.py`: musica_db −9, duck_db 10, efeitos_db −7); músicas
+>   (`cerebro/musicas-3d.md`: Numbers de fundo nos próximos); acesso barrado = perguntar ao usuário; músicas com dono nunca no git.
+> - Ferramentas novas: `mixar_som.py` (mapa de som preso às palavras, voz_robo, baixas), `loop_perfeito.py`, `slowed_reverb.py`. Na máquina nova, instalar:
+>   `pip install pyloudnorm torch torchaudio --index-url https://download.pytorch.org/whl/cpu` e `pip install demucs transformers shazamio` (só se for analisar).
+> - A série "O Labirinto" (5 episódios propostos em `roteiros/s10-labirinto-ep1/historia.md`): o ep. 2 é o próximo a escrever.
+
 ## 1. Próximos passos, em ordem
 
 > **15/12/2026 [usuário]: o usuário quer aprender a recriar qualquer vídeo.** Curso em `docs/curso-recriar-videos/LEIAME.md` (como cada aula funciona e onde parou). Aula 01: esperando o vídeo de referência.

@@ -27,6 +27,10 @@
   "labirinto": {
    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20of%20Chaos.mp3",
    "credito": "\"Night of Chaos\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/"
+  },
+  "setewk": {
+   "arquivo": "../../../producao/som-cache/musica/loops/seven_weeks-acelerada-C-loop.wav",
+   "credito": "\"7 weeks & 3 days\" (intro loop, slowed + reverb), acelerada 25% (música com dono; o usuário aceitou o risco)"
   }
  },
  "efeitos": {
@@ -488,14 +492,14 @@
  },
  "trilha": [
   {
-   "musica": "misterio",
+   "musica": "setewk",
    "de": 0,
    "ate": 53,
    "pos_s": 0,
    "entra_s": 0.02,
    "sai_s": 0.3,
    "db": 2,
-   "nota": "o tempo para: mistério de teclado"
+   "nota": "o tempo para: mistério de teclado | 17/12/2026: 7 Weeks & 3 Days (versão C), pedido do usuário"
   },
   {
    "musica": "capuz",
@@ -537,7 +541,7 @@
    "nota": "a porta abre e o labirinto; corta seco antes do relógio"
   },
   {
-   "musica": "misterio",
+   "musica": "setewk",
    "de": 482,
    "ate": "135s",
    "de_lado": "fim",
@@ -546,7 +550,7 @@
    "entra_s": 0.02,
    "sai_s": 1.5,
    "db": 0,
-   "nota": "o tema do mistério volta (vira o tema da série)"
+   "nota": "o tema do mistério volta (vira o tema da série) | 17/12/2026: 7 Weeks & 3 Days (versão C), pedido do usuário"
   }
  ],
  "eventos": [

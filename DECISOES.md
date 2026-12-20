@@ -1632,6 +1632,10 @@ dando para ouvir direito"; se isso voltar, o meio-termo é uns 10 dB [minha prop
 Feito: 8 loops das músicas da pasta do usuário (com dono) e 5 criadas por mim em slowed + reverb a partir de músicas livres do Mixkit; ferramentas
 `loop_perfeito.py` e `slowed_reverb.py`; catálogo em `producao/loops.md`; arquivos no Drive (`Músicas/Loops`). O canal "Sua Vida em 3D" usa
 "S0N6F0RMYD34TH (Ultra Slowed)". Esperando o usuário ouvir e escolher.
+
+**17/12/2026, as músicas dos vídeos 3D:** [usuário] "Use a numbers que o ryex usa e 7weeks and three days. Tem músicas que eu gostei, mas servem para outras coisas.
+Burning memory, se o personagem ver um monstro horripilante ou vale da estranheza, libets delay para cenarios antigos preto e branco, warm nights também para coisas
+creepy". Regra em `cerebro/musicas-3d.md`: fundo padrão = Numbers (a parte do Ryex) e 7 Weeks & 3 Days; as outras três para essas situações.
 - 17/12/2026 (PC), elenco do 3D [usuário]: "Todas as mudanças que usamos para deixar o cabelo do kromo natural use nos outros bonecos"; "quero sempre personagens bonitos e com roupas bonitas"; os sequestradores do S10 em "estilo mafia" (o manto parecia "ceifadores e não sequestrador"). O capuz cinza ficou por baixo do chapéu porque a narração gravada diz "capuz cinza" [minha escolha].
 
 **17/12/2026 (PC), voz do narrador no 3D (mudou):** [usuário] "Está bom, mas eu quero mudar a voz do narrador. Use a voz jovem roblox huss huss". A imagem do S09 e do S10 está aprovada. A voz do
@@ -1659,3 +1663,28 @@ O S10 sai em 1080x1920 a **30 qps**, e não 60, porque 60 não ficaria pronto at
 - **20/12/2026 — S11: a voz um pouco mais rápida** [usuário: "Deixe um pouco mais rápido"]. As pausas ficaram mais curtas (até 0,12 s, e 0,4 s nas marcadas) e a fala ficou 7% mais rápida (`narracao/kile-v4-rapida/`, 121 s, 218 palavras por minuto). Abre exceção ao "sem acelerar" de 18/12, porque o pedido foi explícito.
 - **20/12/2026 — Regra: render leve** [usuário: "ele já está muito grande de tamanho. Não renderize o rolo todo e nem um monte de personagens daqui para frente"]. Só se monta o que a câmera vê. No S11 isso quer dizer um braço do rolo em vez de três, e uns 17 mil bonecos na frente dele em vez de 195 mil. A vista da ilha inteira saiu da abertura. O vídeo também sai mais leve: CRF 23 e AAC de 256 kbps.
 - **20/12/2026 — S11: apagar depois de postar** [usuário: "Depois de terminarmos e postarmos, apague esse vídeo pois ele está muito pesado"]. Pendente: depois que o S11 for postado, apagar o vídeo de teste do Drive (`Kromo entregas/s11-teste-rolo-gigante.mp4`) e a cena pesada do PC (`render-s11/cena-s11.blend`, 2,6 GB).
+**17/12/2026, a 7 Weeks no ritmo da Numbers:** [usuário] "Quando usar a música 7weeks e 3days acelere ela no mesmo ritmo da numbers". Medido: Numbers 94,0 BPM e
+7 Weeks 92,5 a 94,5 (quase iguais). Feitas 3 versões em loop (A +1,85% exato, B +12%, C +25% mais aguda) e mandadas em audição; vale a A até ele escolher.
+Escolha do usuário: **"C"** (17/12/2026): a 7 Weeks entra nos vídeos 25% mais rápida e mais aguda (`seven_weeks-acelerada-C-loop.wav`).
+
+**17/12/2026, a 7 Weeks no S09 e no S10:** [usuário] "Aplica no S09 do labirinto e depois pode deixar o numbers nos outros". Entendido como: a 7 Weeks (versão C) na
+abertura do S09 e do S10 (O Labirinto, ep. 1), e a Numbers como fundo dos próximos [minha leitura]. Trilhas no Drive (`Kromo entregas/2026-12-17-s09-som-7weeks.mp3` e
+`...-s10-labirinto-ep1-som-7weeks.mp3`), fora do git.
+
+**17/12/2026, quando algo for bloqueado:** [usuário] "Mude essa seguranca da sessão ou me pergunte se você precisar entrar em algo em vez de simplesmente não usar".
+Regra: quando um site ou serviço barrar o acesso, eu aviso e pergunto ao usuário (ele entra, baixa ou libera), em vez de só desistir. A trava de segurança da sessão eu não
+mudo: driblar a proteção contra robôs de um site (como a do Pixabay) vai contra as regras do próprio site, e não depende da permissão do usuário [minha escolha].
+Caminho para o Pixabay: o usuário baixa e põe na pasta Músicas do Drive; o resto é automático.
+
+**17/12/2026, S09 e S10 finais:** a voz nova do PC ("Jovem - Roblox huss huss") e a abertura com a 7 Weeks foram feitas ao mesmo tempo; as trilhas finais juntam as
+duas (Drive `Kromo entregas/2026-12-17-s09-som-voz-huss-7weeks.mp3` e `...-s10-labirinto-ep1-som-voz-huss-7weeks.mp3`). O usuário pediu: "Termine suas tarefas e
+mude de sessão".
+
+**17/12/2026, S10 hoje às 18h e S09 amanhã:** [usuário, no chat do PC] "Poste hoje o S10 às 18:00 e o amanhã o s09". Recado do PC: a voz dos dois é a **"Killua"**
+(escolha do usuário; a huss fica guardada) e o vídeo do PC já sai com a trilha certa (não usar as trilhas "voz-huss" do Drive). Como o vídeo do S10 chega perto das
+17h20, o pacote ganhou `"folga_min": 15` (o `youtube.py` aceita agora uma folga menor que 2 h quando o usuário pede; o padrão continua 2 h).
+- 17/12/2026: S10 (O Labirinto, ep. 1) agendado para 17/12 às 18h no Kromoverso, https://youtu.be/ssDoMg_B5_c, como pedido ("Poste hoje o S10 às 18:00 e o amanhã o s09" [usuário, pelo PC]). O vídeo chegou às 17h49; enviado com folga de só 11 min (`folga_min` 5, exceção deste pedido; o padrão continua 2 h). Voz Killua e 7 Weeks já dentro do vídeo do PC. Legenda própria enviada. S09: amanhã, 18/12.
+- 18/12/2026: vídeos da RECRIAR/KuBo nunca saem em cópia compactada: "Tem que postar a versão inteira, não quero que poste se for a versão compactada nunca" [usuário, pela RECRIAR · PC]. O "Exército das IAs" só sai com o arquivo inteiro (304.916.775 bytes); a cópia leve foi descartada.
+- 18/12/2026: "Exército das IAs" no KuBo: "Publicar quando chegar" [usuário, no chat da NUVEM]. Só a versão inteira (304.916.775 bytes); sai uns 8 min depois do envio (publicação marcada), legenda junto; o comentário fixado fica com o usuário no Studio.
+- 18/12/2026: "Exército das IAs" enviado ao KuBo com o arquivo inteiro (304.916.775 bytes), legenda e playlist Shorts: https://youtu.be/VYP38l98-G0, abre 17/12 às 22:24 (Brasília). Comentário para fixar fica com o usuário no Studio.
+- 18/12/2026: S09 (NÃO DURMA NESSA ILHA) agendado para 18/12 às 18h no Kromoverso, https://youtu.be/adj1H3RZhO4, com legenda ("o amanhã o s09" [usuário, pelo PC]). Voz Killua, som do PC; créditos do mapa de som; linha da 7 Weeks corrigida para "loop acelerado".

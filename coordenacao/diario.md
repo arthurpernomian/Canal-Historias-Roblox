@@ -21,3 +21,8 @@
 - 17/12/2026 PC: voz escolhida: Killua (huss huss guardada); S09 e S10 remixados; Tito e Dona Cida redesenhados; versões finais marcadas para a madrugada de 18/12; recado à NUVEM.
 - 17/12/2026 PC: versão final do S10 no Drive às 17h48 (1080x1920, 30 qps, voz Killua, 7 Weeks desde o começo); NUVEM avisada para postar às 18h, a pedido do usuário.
 - 18/12/2026 PC: versão final do S09 no Drive (1080x1920, 60 qps, voz Killua, 7 Weeks desde o acorde); NUVEM avisada para postar em 18/12 às 18h, a pedido do usuário.
+- 17/12/2026 NUVEM: 7 Weeks (versão C) na abertura do S09 e do S10; trilhas no Drive e fora do git; recado ao PC.
+- 17/12/2026 NUVEM: S09 e S10 remixados com a voz huss + 7 Weeks (finais no Drive); recado ao PC; fim da sessão, estado atualizado.
+- 17/12/2026 NUVEM: S10 agendado para hoje às 18h no Kromoverso (https://youtu.be/ssDoMg_B5_c), com legenda; S09 fica para 18/12, quando chegar o final do PC.
+- 17/12/2026 NUVEM: KuBo "Exército das IAs" enviado (https://youtu.be/VYP38l98-G0, abre 22:24), a pedido da RECRIAR · PC com o ok do usuário.
+- 18/12/2026 NUVEM: S09 agendado 18/12 18h (https://youtu.be/adj1H3RZhO4). S10 de ontem: https://youtu.be/ssDoMg_B5_c (17/12 18h).
