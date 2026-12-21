@@ -4,7 +4,7 @@ Atualizado em 21/12/2026, 14h UTC (KROMO · NUVEM, sessão nova).
 
 - **21/12, 14h UTC:** conferido o Drive (`Kromo entregas`): a versão 1080p do S11 **ainda não chegou** (só o `s11-completo.mp4` de 720x1280 e as prévias). Regras de voz e da Numbers (18/12) passadas para o `CLAUDE.md`; recados antigos movidos para `lidas/`.
 
-- **S11 (ilha do rolo): postar hoje, 21/12, às 18h** [usuário: "Postar às 18h"], quando chegar a versão 1080x1920 do PC (o PC confirmou que vai fazer e mandar recado com nome, tamanho e sha256). Pacote `roteiros/s11-ilha-do-rolo/postagem.json` já com 18h e `"aprovado": false` até conferir o vídeo. Nada foi enviado ao YouTube. Se não chegar até ~17h30, avisar o usuário (não escolher outra hora).
+- **S11 agendado** 21/12 18h no Kromoverso: https://youtu.be/NgdyyP7ZI3E (1080x1920, legenda e playlist ok; cópia local apagada). Depois das 18h: confirmar que está público e avisar o PC, que apaga os `s11-*` do Drive e a cena.
 - **KuBo:** "Exército das IAs" saiu em 17/12 22h24 (https://youtu.be/VYP38l98-G0). Nunca postar versão compactada (18/12).
 - **Qualidade:** exportação dos Shorts fica como está (21/12, "Manter como está").
 

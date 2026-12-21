@@ -28,3 +28,4 @@
 - 18/12/2026 NUVEM: S09 agendado 18/12 18h (https://youtu.be/adj1H3RZhO4). S10 de ontem: https://youtu.be/ssDoMg_B5_c (17/12 18h).
 - 21/12/2026 NUVEM: sessão nova "KROMO · NUVEM" aberta a pedido do usuário (session_013mA3F7xWR1kAjw3gEdd2AR); esta (confident-noether) encerra.
 - 21/12/2026 NUVEM: S11 segue esperando o 1080p do PC (não chegou); regras de 18/12 no CLAUDE.md.
+- 21/12/2026 NUVEM: S11 (1080p) agendado para 18h: https://youtu.be/NgdyyP7ZI3E
