@@ -26,9 +26,10 @@
  "playlist": "Shorts",
  "publicar_em": "2026-12-21 12:00",
  "comentario_fixar": "Se você nascesse nessa ilha, ia correr ou subir no rolo? 👀",
- "aprovado": true,
+ "aprovado": false,
  "folga_min": 5,
  "aviso": "A música \"Hey Kids\" (Molina) tem dono: pode vir reivindicação de direitos autorais.",
  "legenda_srt": "roteiros/s11-ilha-do-rolo/s11-3d.srt",
- "pedido": "[usuário, 21/12/2026, no chat do PC] \"Está aprovado, pode postar 12:00 de hoje. Depois apague ele porque está muito pesado. Apague copias dele também\""
+ "pedido": "[usuário, 21/12/2026, no chat do PC] \"Está aprovado, pode postar 12:00 de hoje. Depois apague ele porque está muito pesado. Apague copias dele também\"",
+ "espera": "21/12/2026: o usuário escolheu \"Esperar 1080p\" (o render é 720x1280). Não postar até chegar a versão 1080x1920 do PC; o novo horário fica com o usuário."
 }
