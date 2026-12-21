@@ -21,6 +21,7 @@ import gente as G  # noqa: E402
 import motor as M  # noqa: E402
 import objetos as Ob  # noqa: E402
 import mundo_grande as MG  # noqa: E402
+import solo_e_ponta as SP  # noqa: E402
 from motor import ator, caixa, chave, forma, mat, plano  # noqa: E402
 
 V = Vector
@@ -642,6 +643,7 @@ def lugar_ilha(cena):
     ilha()
     MG.oceano(cena, R_ILHA)
     rolo()
+    SP.melhora(fi(0) - 0.05, fi(T_PARA1) + 0.2)
     MG.beira(R_ILHA)
     MG.anel_vivo(R_PISTA, R_ILHA, densidade=float(os.environ.get('DENSO', '1.0')))
     MG.tralha_dos_costumes(R_PISTA)
