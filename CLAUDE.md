@@ -48,6 +48,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 - **Arquivos para o usuário ver:** pelo chat (SendUserFile, até 400 MB, copiado antes para
   o scratchpad); ele não abre os caminhos do repositório.
 - **Acesso barrado** (17/12/2026 [usuário]: "me pergunte se você precisar entrar em algo em vez de simplesmente não usar"): quando um site ou serviço barrar, aviso e peço ao usuário (ele entra, baixa e põe no Drive, ou libera). Não driblo proteção contra robôs (Pixabay: ele baixa e põe em `Músicas`).
+- **Mudar de sessão: eu mesmo abro a nova** (21/12/2026 [usuário]: "Sempre que eu pedir para mudar de sessao, eu quero que voce mude de sessão para mim, Sempre"). Quando ele pedir: termino ou registro as tarefas, atualizo o estado (`coordenacao/estado-nuvem.md`, `docs/PROXIMA_SESSAO.md`), commit e push nas duas branches, e **crio a sessão nova** com o `create_session` (mesmo ambiente, este repositório, branch principal, título "KROMO · NUVEM"), com um pedido curto que manda ler o `CLAUDE.md`, o `COLABORACAO.md`, o `docs/PROXIMA_SESSAO.md` e o estado. Depois aviso o usuário com o nome da sessão nova. Não arquivo a antiga sem ele pedir.
 - **Chaves e tokens:** nunca no chat nem no repositório; o usuário põe no ambiente.
 - **Troca de sessão e identidade** (14/12/2026, vale para todo projeto do usuário: "Sempre que
   mudar de sessão salvar as informações definidas e manter a qualidade do projeto para que mesmo

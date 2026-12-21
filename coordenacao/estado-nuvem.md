@@ -1,6 +1,10 @@
 # Estado da NUVEM
 
-Atualizado em 17/12/2026 (KROMO · NUVEM, fim da sessão "confident-noether").
+Atualizado em 21/12/2026 (KROMO · NUVEM, sessão "confident-noether").
+
+- **S11 (ilha do rolo) parado:** o render é 720x1280; o usuário escolheu "Esperar 1080p" (21/12). Pacote `roteiros/s11-ilha-do-rolo/postagem.json` com `"aprovado": false`; pedido ao PC em `coordenacao/mensagens/para-pc/20261221-1105-s11-esperar-1080p.md`. Quando chegar o 1080p: conferir e agendar no horário que o usuário escolher.
+- **KuBo:** "Exército das IAs" saiu em 17/12 22h24 (https://youtu.be/VYP38l98-G0). Nunca postar versão compactada (18/12).
+- **Qualidade:** exportação dos Shorts fica como está (21/12, "Manter como está").
 
 - **S10 agendado** 17/12 18h no Kromoverso: https://youtu.be/ssDoMg_B5_c (legenda enviada). Falta o S09 em 18/12 (12h ou 18h), quando o final do PC chegar. A voz dos dois é a "Killua" (escolha do usuário, pelo PC); as trilhas "voz-huss" do Drive estão superadas.
 - **S09 agendado** 18/12 18h no Kromoverso: https://youtu.be/adj1H3RZhO4 (legenda enviada).
