@@ -1,6 +1,6 @@
 # S11 em 3D: "A ILHA DO ROLO GIGANTE" (vídeo completo)
 
-> **Estado em 21/12/2026:** vídeo completo montado (48 planos, 121,6 s) e entregue no Drive (`Kromo entregas/s11-completo.mp4`), aprovado pelo usuário em 720x1280; **versão em 1080x1920 entregue em 21/12 às 14h23** (`s11-final-1080p30.mp4`). O texto
+> **Estado em 21/12/2026:** vídeo completo montado (48 planos, 121,6 s) e entregue no Drive (`Kromo entregas/s11-completo.mp4`), aprovado pelo usuário em 720x1280; **versão em 1080x1920 público no YouTube desde 21/12 às 18h** (https://youtu.be/NgdyyP7ZI3E). O texto
 > abaixo descreve o primeiro teste, de 21 s; o que mudou depois:
 > - **Mundo:** um braço do rolo em vez de três, ponta maciça de pedra e chão novo (`solo_e_ponta.py`), 17 mil bonecos do elenco na janela da câmera, sem névoa.
 > - **Render:** `leve.py` simplifica a cena salva; `fatia.sh` reparte os quadros entre dois `lote.py`; `subida.py` faz a escalada (quadros 1926 a 2009).
