@@ -6,6 +6,9 @@ Atualizado em 10/12/2026, pela sessão "Canal Kromo 08" (trabalhou na branch pri
 `claude/cloud-environment-setup-sj2adr`, e mandou tudo também para `claude/amazing-heisenberg-q4qv20`).
 **Duas sessões desde 16/12/2026** [usuário]: KROMO · PC e KROMO · NUVEM. Ler o `COLABORACAO.md` antes de tudo.
 
+> **S11, a ilha do rolo (21/12/2026):** vídeo completo no Drive (`Kromo entregas/s11-completo.mp4`, 74.463.266 bytes), esperando a avaliação do usuário. Aprovado: a NUVEM
+> posta; depois de postado, o PC apaga a cena pesada (`render-s11/*.blend`) e o teste do Drive. Detalhes: `producao/3d/s11-rolo/LEIAME.md`.
+
 Leia este arquivo inteiro no começo da sessão e atualize antes de encerrar.
 As regras e as decisões estão no `CLAUDE.md`; cada decisão, com a data e os
 detalhes, no `DECISOES.md`. Marcas: [usuário] o usuário decidiu; [minha escolha];

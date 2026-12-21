@@ -53,7 +53,7 @@ def legenda(arq, L, A, de, ate):
         fim = min(g[-1][1] + 0.5, gs[k + 1][0][0] - 0.03) if k + 1 < len(gs) else g[-1][1] + 0.6
         partes = []
         for _, _, w in g:
-            W = w.upper().strip('.,:;')
+            W = re.sub(r'\bCROMO\b', 'KROMO', w.upper().strip('.,:;'))   # a voz lê "Cromo"; na tela é o nome do canal
             c = CHAVE.get(W.strip('!?'))
             partes.append(f'{{\\c{MR.CORES[c]}&}}{W}{{\\c&H00FFFFFF&}}' if c else W)
         h.append(f'Dialogue: 0,{MR.ts(g[0][0] - 0.03)},{MR.ts(fim)},Leg,,0,0,0,,{{\\pos({x},{y})\\fscx118\\fscy118\\blur6\\t(0,90,\\fscx100\\fscy100\\blur0)}}{" ".join(partes)}')

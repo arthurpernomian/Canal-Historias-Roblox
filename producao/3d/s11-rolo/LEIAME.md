@@ -1,4 +1,13 @@
-# S11 em 3D: "A ILHA DO ROLO GIGANTE" (teste dos 21 primeiros segundos)
+# S11 em 3D: "A ILHA DO ROLO GIGANTE" (vídeo completo)
+
+> **Estado em 21/12/2026:** vídeo completo montado (48 planos, 121,6 s) e entregue no Drive (`Kromo entregas/s11-completo.mp4`); falta o usuário avaliar. O texto
+> abaixo descreve o primeiro teste, de 21 s; o que mudou depois:
+> - **Mundo:** um braço do rolo em vez de três, ponta maciça de pedra e chão novo (`solo_e_ponta.py`), 17 mil bonecos do elenco na janela da câmera, sem névoa.
+> - **Render:** `leve.py` simplifica a cena salva; `fatia.sh` reparte os quadros entre dois `lote.py`; `subida.py` faz a escalada (quadros 1926 a 2009).
+> - **Planos refeitos por cima:** `refaz.py` (quadros 1118–1243, 1667–1700, 3431–3496) e `refaz2.py` (944–1060, 1062–1117, 2716–2812, 3247–3358). Quem renderizar tudo de novo
+>   precisa rodar os dois depois do `lote.py`, porque as câmeras do `historia.py` continuam as antigas nesses trechos.
+> - **Som:** voz `kile-v4-rapida` e molina instrumental (`roteiros/s11-ilha-do-rolo/som-3d/mapa-som-molina.json`).
+> - **Depois de postar:** apagar a cena pesada do PC e o teste do Drive [usuário].
 
 Pedidos de 18/12/2026:
 - "quero que faça com a voz jovem roblox huss huss. A imagem faça realista como os vídeos de referencia" [usuário];
