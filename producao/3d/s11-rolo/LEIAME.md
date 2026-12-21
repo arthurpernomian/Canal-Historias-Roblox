@@ -1,6 +1,6 @@
 # S11 em 3D: "A ILHA DO ROLO GIGANTE" (vídeo completo)
 
-> **Estado em 21/12/2026:** vídeo completo montado (48 planos, 121,6 s) e entregue no Drive (`Kromo entregas/s11-completo.mp4`); falta o usuário avaliar. O texto
+> **Estado em 21/12/2026:** vídeo completo montado (48 planos, 121,6 s) e entregue no Drive (`Kromo entregas/s11-completo.mp4`), aprovado pelo usuário em 720x1280; **falta refazer em 1080x1920 para postar** (ver "Versão em 1080"). O texto
 > abaixo descreve o primeiro teste, de 21 s; o que mudou depois:
 > - **Mundo:** um braço do rolo em vez de três, ponta maciça de pedra e chão novo (`solo_e_ponta.py`), 17 mil bonecos do elenco na janela da câmera, sem névoa.
 > - **Render:** `leve.py` simplifica a cena salva; `fatia.sh` reparte os quadros entre dois `lote.py`; `subida.py` faz a escalada (quadros 1926 a 2009).
@@ -8,6 +8,19 @@
 >   precisa rodar os dois depois do `lote.py`, porque as câmeras do `historia.py` continuam as antigas nesses trechos.
 > - **Som:** voz `kile-v4-rapida` e molina instrumental (`roteiros/s11-ilha-do-rolo/som-3d/mapa-som-molina.json`).
 > - **Depois de postar:** apagar a cena pesada do PC e o teste do Drive [usuário].
+
+## Versão em 1080 (pendente, 21/12/2026)
+
+"Não será postado em 720p, vai esperar chegar no 1080 para postar, depois apaga" [usuário]. Mesma imagem aprovada, só com mais resolução: não mudar cena, câmera, luz nem som.
+
+1. **Pasta nova:** `render-s11/quadros-1080/` e `render-s11/trava-1080/`. Os scripts pulam quadro que já existe; em `quadros/` estão os de 720, que servem para comparar.
+2. **Resolução:** a cena salva está em 720x1280. `refaz.py` e `refaz2.py` aceitam a escala em % (150 = 1080x1920); `lote.py`, `subida.py` e `fatia.sh` ainda não: acrescentar.
+3. **Ordem:** `fatia.sh` (`subida.py` nos quadros 1926 a 2009 e `lote.py` no resto) e depois `refaz.py` e `refaz2.py` por cima dos 608 quadros refeitos, senão voltam as câmeras com defeito.
+   Melhor ainda: pular esses 608 no `lote.py`, para não renderizar duas vezes.
+4. **Provar antes:** uns 6 quadros em 1080 lado a lado com os de 720 e a memória da placa medida. Um Blender reserva uns 21 GB; dois só sem outro projeto pesado aberto.
+5. **Montar** com `montar.py` (legenda e grafismos seguem o tamanho do quadro) e o som `render-s11/som-s11-molina.wav`; conferir 3648 quadros, duração 121,6 s e volume.
+6. **Entregar** no Drive (`Kromo entregas`), conferir o tamanho pelo conector, apagar a cópia do PC e avisar a NUVEM com nome, tamanho e sha256.
+7. Depois de público: a limpeza que está em `coordenacao/estado-pc.md`.
 
 Pedidos de 18/12/2026:
 - "quero que faça com a voz jovem roblox huss huss. A imagem faça realista como os vídeos de referencia" [usuário];

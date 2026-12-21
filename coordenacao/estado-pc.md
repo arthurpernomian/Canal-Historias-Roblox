@@ -1,6 +1,9 @@
 # Estado do PC
 
-Atualizado em 17/12/2026.
+Atualizado em 21/12/2026 (fim da sessão que fez o S11).
+
+- **S11 (a ilha do rolo): falta a versão em 1080x1920.** O vídeo completo em 720x1280 foi aprovado pelo usuário em 21/12 (história, imagem, som), mas "Não será postado em 720p, vai esperar chegar no 1080 para postar, depois apaga" [usuário]. O próximo PC renderiza em 1080x1920, põe no Drive e avisa a NUVEM, que posta (o pacote `roteiros/s11-ilha-do-rolo/postagem.json` está pronto; hora a definir com o usuário). Passo a passo em `producao/3d/s11-rolo/LEIAME.md`, "Versão em 1080".
+- **Só depois de o S11 estar público:** apagar o vídeo e as prévias `s11-*` do Drive (pelo `G:`; o conector não tem permissão) e a cena, os quadros e as provas de `Kromo3D/render-s11/`. Antes disso, não apagar nada.
 
 - Feito: cena do armário (versão final em 1080x1920 a 60 quadros, em `Kromo entregas/2026-12-16-cena-armario-final-1080p60.mp4` no Drive), skill `kromo-blocos-3d`, biblioteca visual, voz com a Ana.
 - Feito: tarefa 002, o Short S04 inteiro em 3D, aprovado pelo usuário, com a narração mais alta. Versão final no Drive: `Kromo entregas/2026-12-16-s04-3d-final-1080p60.mp4`.
