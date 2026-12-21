@@ -27,3 +27,4 @@
 - 17/12/2026 NUVEM: KuBo "Exército das IAs" enviado (https://youtu.be/VYP38l98-G0, abre 22:24), a pedido da RECRIAR · PC com o ok do usuário.
 - 18/12/2026 NUVEM: S09 agendado 18/12 18h (https://youtu.be/adj1H3RZhO4). S10 de ontem: https://youtu.be/ssDoMg_B5_c (17/12 18h).
 - 21/12/2026 NUVEM: sessão nova "KROMO · NUVEM" aberta a pedido do usuário (session_013mA3F7xWR1kAjw3gEdd2AR); esta (confident-noether) encerra.
+- 21/12/2026 NUVEM: S11 segue esperando o 1080p do PC (não chegou); regras de 18/12 no CLAUDE.md.
