@@ -1,4 +1,4 @@
-# A subida (quadros 1926 a 2009) com a câmera nova, na cena já salva. Uso: blender -b cena-s11.blend --python subida.py -- PASTA f1,f2 | todos
+# A subida (quadros 1926 a 2009) com a câmera nova, na cena já salva. Uso: blender -b cena-s11.blend --python subida.py -- PASTA f1,f2|todos [ESCALA%]
 import sys, os, bpy
 a = sys.argv[sys.argv.index('--') + 1:]
 REPO = 'C:/Users/Pichau/Desktop/Projetos/Kromo3D/Canal-Historias-Roblox/producao/3d/s11-rolo'
@@ -10,6 +10,7 @@ pr.compute_device_type = 'OPTIX'; pr.get_devices()
 for d in pr.devices: d.use = d.type != 'CPU'
 c.cycles.device, c.cycles.samples, c.cycles.denoising_use_gpu = 'GPU', 24, True
 c.render.use_motion_blur, c.render.use_persistent_data = False, True
+if len(a) > 2: c.render.resolution_percentage = int(a[2])
 cam = c.camera
 for x in (cam, cam.data): x.animation_data_clear()
 luzes = [bpy.data.objects[n] for n in ('cine_apoio', 'cine_principal', 'cine_contraluz')]
