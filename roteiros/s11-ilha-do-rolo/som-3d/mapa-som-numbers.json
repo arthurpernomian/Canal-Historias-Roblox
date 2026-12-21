@@ -1,0 +1,158 @@
+{
+ "sobre": "S11, versão numbers (18/12/2026, PC): voz Kile - Jovem Roblox gerada direto no eleven_v4 (18/12: \"use o modelo v4\", \"na melhor qualidade\" [usuário]) e a música numbers de fundo [usuário: 'use a voz kile - jovem roblox. Faça duas versões. Use a música numbers de fundo e outra que eu coloquei no drive molina']. Mesmo teste de cama alta do Kromo Lore.",
+ "voz": "../narracao/kile-v4/narracao.mp3",
+ "palavras": "../narracao/kile-v4/palavras.json",
+ "cache": "../../../producao/som-cache",
+ "musica_db": 2,
+ "duck_db": 4,
+ "efeitos_db": -6,
+ "lufs_final": -11,
+ "cauda_s": 1.0,
+ "musicas": {
+  "numbers": {
+   "arquivo": "G:/Meu Drive/Canais/Histórias Roblox/Músicas/Loops/numbers-loop.wav",
+   "credito": "TEMPOREX - Numbers (loop do usuário, no Drive; música com dono: fica fora do git)"
+  }
+ },
+ "efeitos": {
+  "rolo": {
+   "id": 2297,
+   "titulo": "Bass rumble hum",
+   "ate_s": 9.0
+  },
+  "passos": {
+   "id": 1236,
+   "titulo": "Man running in the forest",
+   "ate_s": 9.0
+  },
+  "impacto": {
+   "id": 2782,
+   "titulo": "Epic impact afar explosion",
+   "ate_s": 2.5
+  },
+  "splat": {
+   "id": 2889,
+   "titulo": "Funny cartoon fast splat",
+   "ate_s": 1.0
+  },
+  "whoosh": {
+   "id": 1490,
+   "titulo": "Fast whoosh transition",
+   "ate_s": 0.8
+  },
+  "ronco": {
+   "id": 1911,
+   "titulo": "Sleep soft snore",
+   "ate_s": 2.0
+  },
+  "sopro": {
+   "id": 3052,
+   "titulo": "Farting balloon deflate",
+   "ate_s": 0.8
+  },
+  "pop": {
+   "id": 2359,
+   "titulo": "Silly pop cluster",
+   "ate_s": 1.0
+  }
+ },
+ "trilha": [
+  {
+   "musica": "numbers",
+   "de": 0,
+   "ate": 79,
+   "de_lado": "inicio",
+   "ate_lado": "fim",
+   "pos_s": 0,
+   "entra_s": 0.05,
+   "sai_s": 0.5,
+   "db": 2
+  }
+ ],
+ "eventos": [
+  {
+   "efeito": "rolo",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 2
+  },
+  {
+   "efeito": "passos",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "impacto",
+   "palavra": 21,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "splat",
+   "palavra": 25,
+   "lado": "inicio",
+   "desloc_s": 0.05,
+   "db": 0
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 36,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  },
+  {
+   "efeito": "pop",
+   "palavra": 45,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 46,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 54,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  },
+  {
+   "efeito": "ronco",
+   "palavra": 59,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 61,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  },
+  {
+   "efeito": "sopro",
+   "palavra": 69,
+   "lado": "inicio",
+   "desloc_s": 0.05,
+   "db": -2
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 73,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  }
+ ]
+}

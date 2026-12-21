@@ -1,0 +1,62 @@
+# S11 em 3D: "A ILHA DO ROLO GIGANTE" (teste dos 21 primeiros segundos)
+
+Pedidos de 18/12/2026:
+- "quero que faça com a voz jovem roblox huss huss. A imagem faça realista como os vídeos de referencia" [usuário];
+- "Mande um teste dos 20 primeiros segundos para eu ver" [usuário].
+
+O teste segue o motor de `../s04-armario/motor.py`, com os bonecos de blocos aprovados e o elenco do S09 (`../s09-ilha/gente.py`).
+
+| Arquivo | O que é |
+|---|---|
+| `historia.py` | O mundo, a multidão, as ações e os 6 planos dos 21 primeiros segundos |
+| `montar.py` | Legenda, grafismos (PLOFT!, ZZZ, FUUU!) e som. É cópia do `montar.py` do S09 |
+
+## O mundo realista (identidade Mundo Grande)
+
+**Céu e texturas do Poly Haven** (CC0). Ficam fora do git, em `%LOCALAPPDATA%\kromo3d-cache\polyhaven`:
+- `kloofendal_48d_partly_cloudy_puresky` (céu);
+- `grass_path_2` (chão);
+- `rock_wall_08` (rolo e beira).
+
+**A ilha:** um disco de raio 1.200, com 1 unidade ≈ 0,28 m (uns 340 m de raio). A beira é de rocha, com espuma em volta. O mar é um material com ondas
+que se mexem.
+
+**O rolo:** 30 gomos de pedra presos à torre do centro. Cada gomo rola na velocidade do seu próprio raio. O rolo é do mesmo tipo do filme, mas com
+desenho nosso, sem a cabeça esculpida.
+
+**A multidão:** 50 mil bonecos de blocos sem rosto, feitos em Geometry Nodes:
+- 12 combinações de cor (nenhuma com camiseta verde) e 4 poses de passo;
+- giram junto com o rolo, todos na mesma velocidade de giro, por isso ninguém se aproxima dele. Isso é o segredo da história;
+- cada ator principal tem um espaço livre na multidão.
+
+**A cidade:** 70 prédios de vidro do outro lado do mar.
+
+**As trocas no motor:** o céu do motor (degradê de estúdio) dá lugar ao céu do Poly Haven, e a câmera passa a ver até 40.000 unidades.
+
+## Os planos
+
+| Tempo | Plano | Quem aparece |
+|---|---|---|
+| 0–8,9 s | Plano único pedido pelo usuário (`abertura()`): a câmera vai na frente do Kromo com o rolo atrás, sobe mostrando o rolo inteiro e dá um zoom para trás até a ilha toda, o mar e a cidade | O Tito tropeça e vira panqueca |
+| 8,9–11,45 s | O bebê de tênis | O Juca em escala 0,45, de fralda e chupeta |
+| 11,45–13,8 s | O Kromo almoça e escova os dentes correndo | O sanduíche e a escova aparecem na palavra |
+| 13,8–16 s | O tio dorme correndo | O Marcão, com a cara `dorme` |
+| 16–19,3 s | O aniversário de um segundo | A Dona Cida passa com o bolo; a vela apaga no "sopra" |
+| 19,3–21,1 s | "Só um homem não corre: o prefeito" | O prefeito na poltrona, no alto da torre, filmado de baixo |
+
+## Como rodar
+
+```
+blender -b --python historia.py -- SAIDA --lugar rolo [--tempos 0.5,8.8] [--res 720x1280] [--amostras 24]
+python montar.py QUADROS SAIDA.mp4 --som SOM.mp3 --ate 21.1
+```
+
+Rode o `montar.py` com o Python do `kromo3d-venv`. O som sai do `ferramentas/mixar_som.py roteiros/s11-ilha-do-rolo/som-3d/mapa-som.json`, com o
+`PYTHONPATH` apontando para `render-s04-final/pylibs`.
+
+## Erros que aconteceram aqui
+
+| Erro | O que foi feito |
+|---|---|
+| O chão saiu com a textura de rocha | Ao virar as faces, o material ia para o lado errado. O material agora é escolhido pela altura da face |
+| Um lugar chamado `ilha`, como o do S09 | Os dois dividiam a pasta de rostos. O lugar daqui se chama `rolo` |

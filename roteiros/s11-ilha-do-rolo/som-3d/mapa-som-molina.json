@@ -1,0 +1,585 @@
+{
+ "sobre": "S11, versão molina (18/12/2026, PC): voz Kile - Jovem Roblox gerada direto no eleven_v4 (18/12: \"use o modelo v4\", \"na melhor qualidade\" [usuário]) e a música molina de fundo [usuário: 'use a voz kile - jovem roblox. Faça duas versões. Use a música numbers de fundo e outra que eu coloquei no drive molina']. Mesmo teste de cama alta do Kromo Lore. Escolhida pelo usuário em 18/12: \"Eu prefiro com a molina. Deixe mais alto\" (+3,5 dB). 20/12/2026: só o instrumental da molina (separado da voz com o Demucs; \"O áudio Molina é só o instrumental\" [usuário]), a voz mais rápida (kile-v4-rapida) e a história inteira.",
+ "voz": "../narracao/kile-v4-rapida/narracao.mp3",
+ "palavras": "../narracao/kile-v4-rapida/palavras.json",
+ "cache": "../../../producao/som-cache",
+ "musica_db": 2,
+ "duck_db": 4,
+ "efeitos_db": -6,
+ "lufs_final": -11,
+ "cauda_s": 1.0,
+ "musicas": {
+  "molina": {
+   "arquivo": "C:/Users/Pichau/AppData/Local/kromo3d-cache/musica/molina-instrumental.wav",
+   "credito": "molina - hey kids (slowed), do Drive do usuário, só o instrumental (Demucs htdemucs); música com dono: fica fora do git"
+  }
+ },
+ "efeitos": {
+  "rolo": {
+   "id": 2297,
+   "titulo": "Bass rumble hum",
+   "ate_s": 9.0
+  },
+  "passos": {
+   "id": 1236,
+   "titulo": "Man running in the forest",
+   "ate_s": 9.0
+  },
+  "impacto": {
+   "id": 2782,
+   "titulo": "Epic impact afar explosion",
+   "ate_s": 2.5
+  },
+  "splat": {
+   "id": 2889,
+   "titulo": "Funny cartoon fast splat",
+   "ate_s": 1.0
+  },
+  "whoosh": {
+   "id": 1490,
+   "titulo": "Fast whoosh transition",
+   "ate_s": 0.8
+  },
+  "ronco": {
+   "id": 1911,
+   "titulo": "Sleep soft snore",
+   "ate_s": 2.0
+  },
+  "sopro": {
+   "id": 3052,
+   "titulo": "Farting balloon deflate",
+   "ate_s": 0.8
+  },
+  "pop": {
+   "id": 2359,
+   "titulo": "Silly pop cluster",
+   "ate_s": 1.0
+  }
+ },
+ "trilha": [
+  {
+   "musica": "molina",
+   "de": 0,
+   "ate": 440,
+   "de_lado": "inicio",
+   "ate_lado": "fim",
+   "pos_s": 30,
+   "entra_s": 0.05,
+   "sai_s": 0.5,
+   "db": -4.5
+  }
+ ],
+ "eventos": [
+  {
+   "efeito": "rolo",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 2
+  },
+  {
+   "efeito": "passos",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "impacto",
+   "palavra": 21,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "splat",
+   "palavra": 25,
+   "lado": "inicio",
+   "desloc_s": 0.05,
+   "db": 0
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 36,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  },
+  {
+   "efeito": "pop",
+   "palavra": 45,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 46,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 54,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  },
+  {
+   "efeito": "ronco",
+   "palavra": 59,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 61,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  },
+  {
+   "efeito": "sopro",
+   "palavra": 69,
+   "lado": "inicio",
+   "desloc_s": 0.05,
+   "db": -2
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 73,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -4
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 80,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 89,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 94,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 117,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 120,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 136,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 144,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 159,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 168,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 178,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 191,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 204,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 214,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 224,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 234,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 249,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 257,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 268,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 279,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 292,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 299,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 311,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 315,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 322,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 334,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 339,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 351,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 358,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 364,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 369,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 377,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 384,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 394,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 399,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 411,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 419,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 427,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 437,
+   "lado": "inicio",
+   "desloc_s": -0.1,
+   "db": -7
+  },
+  {
+   "efeito": "pop",
+   "palavra": 197,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -4
+  },
+  {
+   "efeito": "pop",
+   "palavra": 198,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -4
+  },
+  {
+   "efeito": "pop",
+   "palavra": 199,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -4
+  },
+  {
+   "efeito": "pop",
+   "palavra": 207,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -4
+  },
+  {
+   "efeito": "rolo",
+   "palavra": 200,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": 0
+  },
+  {
+   "efeito": "rolo",
+   "palavra": 209,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": 0
+  },
+  {
+   "efeito": "impacto",
+   "palavra": 238,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -3
+  },
+  {
+   "efeito": "impacto",
+   "palavra": 272,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -4
+  },
+  {
+   "efeito": "impacto",
+   "palavra": 297,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -2
+  },
+  {
+   "efeito": "impacto",
+   "palavra": 336,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": 0
+  },
+  {
+   "efeito": "impacto",
+   "palavra": 383,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -4
+  },
+  {
+   "efeito": "impacto",
+   "palavra": 393,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -6
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 243,
+   "lado": "inicio",
+   "desloc_s": -0.05,
+   "db": -6
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 244,
+   "lado": "inicio",
+   "desloc_s": -0.05,
+   "db": -6
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 245,
+   "lado": "inicio",
+   "desloc_s": -0.05,
+   "db": -6
+  },
+  {
+   "efeito": "whoosh",
+   "palavra": 323,
+   "lado": "inicio",
+   "desloc_s": -0.05,
+   "db": -6
+  },
+  {
+   "efeito": "pop",
+   "palavra": 256,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -8
+  },
+  {
+   "efeito": "splat",
+   "palavra": 350,
+   "lado": "inicio",
+   "desloc_s": 0.05,
+   "db": 0
+  },
+  {
+   "efeito": "ronco",
+   "palavra": 426,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": 0
+  },
+  {
+   "efeito": "pop",
+   "palavra": 395,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -6
+  },
+  {
+   "efeito": "pop",
+   "palavra": 397,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -6
+  },
+  {
+   "efeito": "pop",
+   "palavra": 398,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -6
+  },
+  {
+   "efeito": "pop",
+   "palavra": 440,
+   "lado": "inicio",
+   "desloc_s": 0.0,
+   "db": -4
+  }
+ ]
+}

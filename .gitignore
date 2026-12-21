@@ -37,3 +37,10 @@ analises/07-quadro-a-quadro/*/*-log.txt
 analises/07-quadro-a-quadro/*/*-audio-log.txt
 producao/testes/*/*.mp4
 producao/som-cache/
+analises/08-loremaxing-itsguest/*/*-audio/faixas/
+analises/08-loremaxing-itsguest/*/*-audio/mix.wav
+analises/08-loremaxing-itsguest/*/*-quadros.csv
+analises/08-loremaxing-itsguest/*/*-log.txt
+analises/08-loremaxing-itsguest/*/*-audio-log.txt
+analises/08-loremaxing-itsguest/loremaxing/*-audio/palavras.csv
+analises/08-loremaxing-itsguest/itsguest/*-audio/palavras.csv

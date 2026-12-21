@@ -1,0 +1,1 @@
+l1 = The Leviathan (lore maxing), 1080x1920, 30 qps, 157 s

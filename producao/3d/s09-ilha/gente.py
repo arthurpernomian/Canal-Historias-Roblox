@@ -20,7 +20,7 @@ from motor import B, caixa, forma, mat, prende, rv, texturas  # noqa: E402
 
 V, L, menina = Vector, L2.L, M.menina
 OBJ = Lg.OBJ
-E.CORES.update({'loiro': ('#8a5a06', '#f2b81e', '#ffe27a'), 'castgris': ('#2c2019', '#6e5848', '#b5a596')})
+E.CORES.update({'loiro': ('#8a5a06', '#f2b81e', '#ffe27a'), 'castgris': ('#2c2019', '#6e5848', '#b5a596'), 'prata': ('#6f6a86', '#c9c5da', '#ffffff')})
 texturas.REGRAS = (('massa', texturas._concreto), *texturas.REGRAS)
 
 rv.POSES.update({
@@ -99,18 +99,58 @@ def _tronco(nome, frente, F, pele, braco, perna, iris='castanho', desenho=None):
     return B.corpo(nome, (0, 0, 0), f(2, 2, fx, F, 0, 1, desenho), f(2, 2, fx, F), f(1, 2, fx, F), f(2, 1, [(1, fx[0][1])], F), braco, perna, pele, F, iris)
 
 
-def cabelo_liso_curto(J, cor):
-    """Liso, com franja reta (o Tito): mechas do alto para baixo, iguais em toda a volta."""
-    h = E.Malha(17, 0.10, 0.45)
+def solto_do_bone(J, cor):
+    """O cabelo do Tito: cheio e solto, saindo de baixo do boné. A técnica do topete do Kromo: camadas, mechas largas com lascas, vizinhas no mesmo
+    rumo [usuário, 17/12/2026: cabelo natural em todos]."""
+    h = E.Malha(17, 0.14, 0.55)
     r = h.r
-    for c, vol in enumerate((0.05, 0.09)):
-        for i in range(34):
-            th = -180 + 360 * (i + 0.5 * c) / 34
-            q = abs(th)
-            fim = 0.27 if q < 48 else 0.27 - 0.50 * min(1, (q - 48) / 22)
-            fim += r.uniform(-0.025, 0.025) - 0.03 * c
-            h.tufo([(0.0, 0.03, 0.66), E.cranio(th, 55, vol), E.polar(th, 0.66 + vol, 0.42), E.polar(th + r.uniform(-1.5, 1.5), 0.645 + vol, fim)], 0.115, 1, 0.0, ponta=7.0, inicio=0.7, raiz=0.8)
+    k = dict(N=30, inicio=0.35, raiz=0.7, ponta=1.45)
+    for c, (de, ate, n, abre, w, vm, vp) in enumerate(((6, -33, 13, 80, 0.12, 0.05, 0.02), (22, -24, 12, 92, 0.15, 0.085, 0.06), (36, -12, 11, 100, 0.165, 0.115, 0.11))):      # nuca e atrás, de baixo para cima
+        for i in range(n):
+            u = 2 * (i + 0.5 * (c % 2)) / (n - 1) - 1
+            th, vira = 180 + abre * u + r.uniform(-3, 3), (-8 if c < 2 else 8) * u + r.uniform(-5, 5)
+            fim = ate + (6 if i % 2 else -5) + r.uniform(-3, 3)
+            h.tufo([E.cranio(th, de, 0.0), E.cranio(th, de + (fim - de) * 0.35, vm), E.cranio(th + vira * 0.5, de + (fim - de) * 0.7, vm * 1.05), E.cranio(th + vira, fim, vp)], w, 3, 0.05, **k)
+    for l in (-1, 1):                                                    # lados: cobrem o alto da orelha e viram para trás
+        for c, (z1, v, w) in enumerate(((-0.16, 0.055, 0.12), (-0.02, 0.095, 0.125))):
+            for i in range(5):
+                th, o = 58 + 13 * i + 6 * c, math.sin(i * 1.7 + c)
+                h.tufo([E.polar(l * (th - 5), 0.60, 0.44), E.polar(l * (th - 3), 0.645 + v, 0.28), E.polar(l * (th + 3), 0.64 + v, 0.08), E.polar(l * (th + 12), 0.625 + v, z1 + 0.04 * o)], w, 3, 0.045, **k)
+    for c, (n, z1, v, w) in enumerate(((9, 0.25, 0.045, 0.105), (8, 0.31, 0.085, 0.115))):      # a franja: duas camadas varridas para a esquerda dele
+        for i in range(n):
+            th, o = -58 + 104 * (i + 0.5 * c) / (n - 1), math.sin(i * 1.9 + c)
+            h.tufo([E.polar(th - 12, 0.56, 0.48), E.polar(th - 6, 0.615 + v * 0.6, 0.42), E.polar(th + 4, 0.645 + v, 0.33), E.polar(th + 17, 0.625 + v * 0.8, z1 + 0.035 * o + 0.00003 * th * th)], w, 3, 0.045, **k)
     L._fecha(J, h, cor, '_cabelo', (46, 0, 20))
+
+
+def coque_fofo(J, cor):
+    """O cabelo da Dona Cida: ondas largas penteadas para trás, com volume, risca de lado e um coque enrolado."""
+    h = E.Malha(29, 0.14, 0.45)
+    r = h.r
+    k = dict(N=34, inicio=0.5, raiz=0.75, ponta=3.2)
+    alvo = np.array((0.0, 0.42, 0.66))
+    for c, vol in enumerate((0.07, 0.125)):                              # atrás e dos lados, subindo da nuca até o coque
+        for i in range(15):
+            th = 78 + 204 * (i + 0.5 * c) / 14.5
+            b = -38 + 34 * abs(th - 180) / 102
+            h.tufo([E.cranio(th, b + 10 * c, 0.01), E.cranio(th, b + 26, vol), E.cranio(th, 34, vol + 0.02), alvo + 0.13 * E.polar(th, 1, 0)], 0.15, 3, 0.02, **k)
+    for l, n, x0 in ((1, 9, -0.22), (-1, 6, -0.22)):                     # a frente: sai da risca, sobe em onda e vai para trás da orelha
+        for i in range(n):
+            u = i / (n - 1)
+            y = -0.50 + 0.62 * u
+            lado = 0.60 if l > 0 else -0.60
+            o = 0.02 * math.sin(i * 1.4)
+            h.tufo([(x0, y * 0.92, 0.62 + 0.06 * u), (x0 + (lado - x0) * 0.40, y - 0.16 * (1 - u), (0.76 if l > 0 else 0.69) + o), (x0 + (lado - x0) * 0.82, y - 0.12 * (1 - u), (0.60 if l > 0 else 0.54) + o), (lado * 1.11, y * 0.80 + 0.04, 0.26), (lado * 1.07, 0.10 + 0.18 * u, 0.02)], 0.125, 3, 0.03, **k)
+    c = np.array((0.0, 0.44, 0.94))
+    for i in range(12):                                                  # o coque: mechas torcidas em volta de uma bola
+        a0, P = 30 * i, []
+        for j in range(6):
+            e = math.radians(-62 + 135 * j / 5)
+            P.append(c + E.polar(a0 + 165 * j / 5, 0.34 * math.cos(e), 0.29 * math.sin(e)))
+        h.mecha(P, 0.14 * r.uniform(0.9, 1.1), ponta=4.0, inicio=0.6, raiz=0.8, centro=tuple(c))
+    for s in (-1, 1):                                                    # mechinhas soltas em curva no rosto
+        h.tufo([(s * 0.42, -0.44, 0.56), (s * 0.64, -0.50, 0.36), (s * 0.69, -0.42, 0.06), (s * 0.60, -0.50, -0.16), (s * 0.66, -0.46, -0.30)], 0.06, 2, 0.02, ponta=1.4, inicio=0.3)
+    L._fecha(J, h, cor, '_cabelo', (50, 6, 22))
 
 
 def _escova(h, n, linhas, w, **k):
@@ -291,20 +331,64 @@ def bento(nome):
     return escala(J, 1.22, 1.18, 1.14)
 
 
+def bone_tras(J, cor, aba, cabelo):
+    """Boné para trás: gomos com costura, botão, a abertura com a tira na testa e a aba curva na nuca."""
+    def f(c):
+        m, m2, cs = mat('lona_bone' + cor, cor, 0.75), mat('lona_bone' + aba, aba, 0.75), mat('lona_cost' + cor, '#8e141c', 0.8)
+        o = forma(J['nome'] + '_bone', 'esfera', c + V((0, 0.04, 0.42)), m, (1, 1.02, 0.76), radius=0.775, segments=48, ring_count=24)
+        for v in o.data.vertices:
+            v.co.z = max(v.co.z, 0.0)
+        for k in range(3):                                               # as costuras dos gomos
+            g = forma(J['nome'] + '_gomo', 'anel', c + V((0, 0.04, 0.42)), cs, (1, 0.76, 1), giro=(math.pi / 2, 0, math.pi * (k + 0.5) / 3), major_radius=0.778, minor_radius=0.009, major_segments=96, minor_segments=6)
+            for v in g.data.vertices:
+                v.co.y = max(v.co.y, 0.0)
+        forma(J['nome'] + '_bone_b', 'anel', c + V((0, 0.04, 0.43)), m2, (1, 1.02, 1.7), major_radius=0.768, minor_radius=0.036, major_segments=48, minor_segments=10)
+        vao = forma(J['nome'] + '_vao', 'esfera', c + V((0, -0.60, 0.44)), mat('liso_vao', cabelo, 0.8), (1.0, 0.72, 1.05), giro=(-0.18, 0, 0), radius=0.25, segments=28, ring_count=16)      # a abertura, com o cabelo aparecendo
+        arco = forma(J['nome'] + '_vao_b', 'anel', c + V((0, -0.735, 0.45)), m2, (1, 1.02, 1), giro=(math.pi / 2 - 0.30, 0, 0), major_radius=0.245, minor_radius=0.028, major_segments=48, minor_segments=8)
+        for v in vao.data.vertices:
+            v.co.z = max(v.co.z, 0.0)
+        for v in arco.data.vertices:
+            v.co.y = max(v.co.y, 0.0)
+        forma(J['nome'] + '_aba', 'esfera', c + V((0, 0.94, 0.37)), m2, (1, 0.98, 0.12), giro=(-0.20, 0, 0), radius=0.52, segments=32, ring_count=16)
+        forma(J['nome'] + '_bone_t', 'esfera', c + V((0, 0.04, 1.01)), m2, (1, 1, 0.5), radius=0.085)
+    na_cabeca(J, f)
+
+
+def _jeans(im, d, W, H):
+    """Pesponto claro em volta da peça."""
+    for x in (10, W - 10):
+        for y in range(8, int(H), 16):
+            d.line((x, y, x, y + 9), fill=(232, 178, 92), width=3)
+
+
 def tito(nome):
-    """11 anos, roupa de vinte anos atrás: listrada larga, bermuda jeans comprida, cano alto vermelho e boné para trás."""
-    F, am, az, p, j = 0.32, '#ffc928', '#2f62c8', '#e8a878', '#3d6fb5'
-    lis = [(0.16, am), (0.32, az), (0.5, am), (0.66, az), (0.84, am), (1, az)]
-    J = _tronco(nome, lis, F, p, B._membro([(0.5, am), (1, p)], am, p, F), B._membro([(0.66, j), (0.78, p), (0.94, '#d8262c'), (1, '#f2f2f2')], j, '#e8e8e8', F))
-    cabelo_liso_curto(J, 'chocolate')
-    bone(J, '#d8262c', '#2f62c8')
-    for l, s in (('d', -1), ('e', 1)):                                  # manga larga, listrada
-        L.peca(J, 'manga_' + l, (1.10, 1.16, 1.15), (s * 1.545, 0, 3.46), [(0.35, am), (0.68, az), (1, am)], 'ombro_' + l, redondo=0.06)
-        L.peca(J, 'berm_' + l, (1.02, 1.16, 1.45), (s * 0.515, 0, 1.36), j, 'quadril_' + l, redondo=0.06)
-        L.peca(J, 'barra_' + l, (1.04, 1.21, 0.16), (s * 0.52, 0, 0.70), '#6f9bd6', 'quadril_' + l, redondo=0.05)
-    L.peca(J, 'camisao', (2.10, 1.14, 1.95), (0, 0, 3.0), lis, redondo=0.06)
-    L.peca(J, 'decote', (0.8, 0.06, 0.16), (0, -0.56, 3.93), p, redondo=0.03)
-    L.calcado(J, '#d8262c', '#f2f2f2', 0.62, (250, 250, 250))
+    """11 anos, roupa de vinte anos atrás: boné para trás, camiseta listrada, jaqueta jeans aberta com gola de pelinho, jeans dobrado e cano alto vermelho."""
+    F, am, az, p, j, j2, cr = 0.32, '#ffc83a', '#2f62c8', '#e8a878', '#4f86cc', '#35619f', '#f6ecd8'
+    lis = listras((am, '#fff3d6', az, '#fff3d6'), 12)
+    J = _tronco(nome, lis, F, p, B._membro([(0.82, j), (1, p)], j, p, F), B._membro([(0.66, j2), (0.94, '#d8262c'), (1, '#f7f5f3')], j2, '#e8e8e8', F))
+    solto_do_bone(J, 'chocolate')
+    bone_tras(J, '#d8262c', '#2f62c8', '#4a2514')
+    L.mangas(J, j, 2.62)
+    for l, s in (('d', -1), ('e', 1)):
+        L.peca(J, 'dobra_m' + l, (1.12, 1.18, 0.30), (s * 1.545, 0, 2.62), cr, 'ombro_' + l, redondo=0.10)      # o punho dobrado, com o forro claro
+        L.peca(J, 'ombreira_' + l, (1.10, 1.14, 0.10), (s * 1.54, 0, 3.52), j2, 'ombro_' + l, redondo=0.04)
+        L.peca(J, f'jq{s}', (0.60, 0.17, 1.72), (s * 0.73, -0.55, 3.10), j, desenho=_jeans, redondo=0.07)
+        L.peca(J, f'jq_b{s}', (0.63, 0.21, 0.22), (s * 0.73, -0.55, 2.28), j2, redondo=0.07)
+        L.peca(J, f'jq_bolso{s}', (0.40, 0.07, 0.40), (s * 0.76, -0.645, 3.12), j2, redondo=0.04)
+        L.peca(J, f'jq_aba{s}', (0.43, 0.09, 0.15), (s * 0.76, -0.655, 3.32), j, redondo=0.04)
+        L.botao(J, (s * 0.76, -0.71, 3.30), 0.045)
+        L.peca(J, f'gola_p{s}', (0.44, 0.34, 0.62), (s * 0.60, -0.53, 3.82), cr, redondo=0.13, giro=(0, s * 0.42, 0))      # a gola de pelinho
+        L.peca(J, 'jeans_' + l, (1.03, 1.15, 1.50), (s * 0.516, 0, 1.40), j2, 'quadril_' + l, _jeans, 0.06)
+        L.peca(J, 'dobra_' + l, (1.06, 1.22, 0.24), (s * 0.52, 0, 0.74), '#b9d3f0', 'quadril_' + l, redondo=0.07)
+    for z in (2.90, 2.55):
+        L.botao(J, (0.52, -0.65, z), 0.05)
+    L.peca(J, 'jq_c', (2.07, 0.17, 1.72), (0, 0.54, 3.10), j, desenho=_jeans, redondo=0.07)
+    L.peca(J, 'jq_bc', (2.09, 0.21, 0.22), (0, 0.54, 2.28), j2, redondo=0.07)
+    L.peca(J, 'gola_pc', (1.50, 0.40, 0.30), (0, 0.42, 3.98), cr, redondo=0.14)
+    L.peca(J, 'decote', (0.66, 0.08, 0.14), (0, -0.50, 3.95), '#d8262c', redondo=0.05)
+    L.calcado(J, '#d8262c', '#f7f5f3', 0.62, (250, 250, 250))
+    for l, s in (('d', -1), ('e', 1)):
+        L.peca(J, 'bico_' + l, (0.96, 0.30, 0.26), (s * 0.508, -0.50, 0.24), '#f7f5f3', 'quadril_' + l, redondo=0.11)
     return escala(J, 0.93)
 
 
@@ -320,17 +404,64 @@ def zeca(nome):
     return J
 
 
-def cida(nome):
-    J = L2._mulher(nome, '#e85a9a', '#6a4fb0', '#a56be0', L.coque, 'grisalho', '#c8342c')
-    L.peca(J, 'avental', (1.7, 0.10, 1.2), (0, -0.60, 1.72), '#ffe9a8', redondo=0.05)
-    J = menina.afina(J)
+def _florido(im, d, W, H):
+    """Florzinhas espalhadas na saia."""
+    r, q0 = random.Random(7), W / 3.2
+    for k in range(int(W * H / (q0 * q0))):
+        x, y, q = ((k % 3) + 0.6 + 0.5 * (k // 3 % 2) + r.uniform(-0.12, 0.12)) * q0, (k // 3 + 0.5 + r.uniform(-0.14, 0.14)) * q0 * 0.9, r.uniform(9, 13)
+        c = ((255, 214, 228), (255, 236, 170), (214, 226, 255))[k % 3]
+        for a in range(5):
+            px, py = x + q * math.cos(a * 1.257), y + q * math.sin(a * 1.257)
+            d.ellipse((px - q * 0.62, py - q * 0.62, px + q * 0.62, py + q * 0.62), fill=c)
+        d.ellipse((x - q * 0.42, y - q * 0.42, x + q * 0.42, y + q * 0.42), fill=(240, 160, 40))
 
-    def oculos(c):
-        m = mat('plast_oculos', '#8a2be2', 0.3)
+
+def _trico(im, d, W, H):
+    """Tranças finas de tricô, de cima a baixo."""
+    for x in range(14, int(W), 30):
+        for y in range(0, int(H), 14):
+            d.line((x - 7, y, x, y + 8), fill=(250, 190, 208), width=2)
+            d.line((x + 7, y, x, y + 8), fill=(250, 190, 208), width=2)
+
+
+def cida(nome):
+    """Avó elegante: cabelo prateado com coque, óculos dourados, cardigã rosa de tricô, blusa de renda, pérolas e saia comprida florida."""
+    F, P, ro, ro2, br, sa = 0.32, menina.PELE, '#e2749a', '#c4527c', '#fdf8f0', '#4b4a94'
+    f = B.face
+    J = B.corpo(nome, (0, 0, 0), f(2, 2, [(1, br)], F), f(2, 2, [(1, ro)], F), f(1, 2, [(1, ro)], F), f(2, 1, [(1, br)], F), B._membro([(0.86, ro), (1, P)], ro, P, F), B._membro([(0.86, '#f1e4dc'), (1, '#8e2f52')], '#f1e4dc', '#8e2f52', F), P, F)
+    coque_fofo(J, 'prata')
+    for l, s in (('d', -1), ('e', 1)):
+        menina._afunila(L.peca(J, 'manga_' + l, (1.05, 1.10, 1.50), (s * 1.53, 0, 3.28), ro, 'ombro_' + l, _trico, 0.09), (0, 0, 0, 0), (0.06, 0.06, 0.06, 0.06))
+        L.peca(J, 'punho_' + l, (1.10, 1.14, 0.24), (s * 1.53, 0, 2.48), ro2, 'ombro_' + l, redondo=0.09)
+        L.peca(J, 'renda_m' + l, (1.04, 1.08, 0.12), (s * 1.52, 0, 2.32), br, 'ombro_' + l, redondo=0.05)
+        L.peca(J, f'card{s}', (0.62, 0.15, 2.10), (s * 0.72, -0.55, 2.94), ro, desenho=_trico, redondo=0.07)
+        L.peca(J, f'card_b{s}', (0.14, 0.19, 2.10), (s * 0.42, -0.56, 2.94), ro2, redondo=0.06)
+        L.peca(J, f'card_p{s}', (0.40, 0.08, 0.10), (s * 0.76, -0.64, 2.62), ro2, redondo=0.04)
+        menina._afunila(L.peca(J, 'saia_' + l, (1.03, 1.14, 1.54), (s * 0.515, 0, 1.27), sa, 'quadril_' + l, _florido, 0.07), (0, 0, 0, 0), (0.0 if s > 0 else 0.20, 0.0 if s < 0 else 0.20, 0.20, 0.20))
+        menina._afunila(L.peca(J, 'saia_b' + l, (1.05, 1.56, 0.12), (s * 0.52, 0, 0.52), '#f3d3de', 'quadril_' + l, redondo=0.05), (0, 0, 0, 0), (0.0 if s > 0 else 0.20, 0.0 if s < 0 else 0.20, 0, 0))
+        menina._afunila(L.peca(J, f'gola{s}', (0.60, 0.15, 0.34), (s * 0.33, -0.57, 3.88), '#ffffff', redondo=0.10, giro=(0, s * 0.32, 0)), (0, 0, 0, 0), (0.04, 0.04, 0, 0))
+    L.peca(J, 'card_c', (2.06, 0.15, 2.10), (0, 0.54, 2.94), ro, desenho=_trico, redondo=0.07)
+    L.peca(J, 'card_bc', (2.10, 1.26, 0.22), (0, 0, 2.00), ro2, redondo=0.08)
+    for k in range(4):
+        L.botao(J, (0.42, -0.67, 3.38 - 0.36 * k), 0.05, '#f7e3a8')
+    for k in range(6):                                                   # o babado de renda na frente da blusa
+        L.peca(J, f'renda{k}', (0.74, 0.08 + 0.02 * (k % 2), 0.26), (0, -0.53, 3.46 - 0.21 * k), '#ffffff', redondo=0.05)
+    L.calcado(J, '#8e2f52', '#4a1c30', 0.26)
+    J = menina.afina(J)
+    b = J['raiz'].matrix_world.translation
+    per, ouro = mat('plast_perola', '#fff4ea', 0.16), mat('metal_coroa', '#f0c030', 0.22, metal=1.0)
+    for k in range(13):                                                  # o colar de pérolas
+        a = math.pi * (k / 12)
+        prende(forma(nome + '_perola', 'esfera', b + V((0.31 * math.cos(a), -0.50 - 0.02 * math.sin(a), 3.94 - 0.36 * math.sin(a))), per, radius=0.042, segments=16, ring_count=10), J['tronco'])
+    prende(forma(nome + '_broche', 'esfera', b + V((-0.46, -0.52, 3.42)), ouro, (1, 0.4, 1), radius=0.075, segments=20, ring_count=10), J['tronco'])
+    prende(forma(nome + '_broche_p', 'esfera', b + V((-0.46, -0.55, 3.42)), mat('plast_rubi', '#c8143c', 0.1), (1, 0.5, 1), radius=0.045, segments=16, ring_count=8), J['tronco'])
+
+    def enfeites(c):
         for s in (-1, 1):
-            forma(nome + '_lente', 'anel', c + V((s * 0.185, -0.52, 0.06)), m, giro=(math.pi / 2, 0, s * 0.30), major_radius=0.155, minor_radius=0.02, major_segments=32, minor_segments=8)
-        forma(nome + '_ponte', 'cilindro', c + V((0, -0.555, 0.08)), m, giro=(0, math.pi / 2, 0), vertices=10, radius=0.018, depth=0.08)
-    na_cabeca(J, oculos)
+            forma(nome + '_lente', 'anel', c + V((s * 0.185, -0.52, 0.04)), ouro, giro=(math.pi / 2, 0, s * 0.30), major_radius=0.160, minor_radius=0.015, major_segments=40, minor_segments=8)
+            forma(nome + '_brinco', 'esfera', c + V((s * 0.50, -0.12, -0.17)), per, radius=0.05, segments=16, ring_count=10)
+        forma(nome + '_ponte', 'cilindro', c + V((0, -0.555, 0.06)), ouro, giro=(0, math.pi / 2, 0), vertices=10, radius=0.014, depth=0.07)
+    na_cabeca(J, enfeites)
     return J
 
 
