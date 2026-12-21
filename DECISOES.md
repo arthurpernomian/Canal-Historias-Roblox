@@ -1698,3 +1698,4 @@ mude de sessão".
 - 21/12/2026: mudança de sessão: "Sempre que eu pedir para mudar de sessao, eu quero que voce mude de sessão para mim, Sempre" [usuário]. Eu mesmo crio a sessão nova (create_session), depois de salvar o estado; regra no CLAUDE.md.
 - **21/12/2026 — S11 aprovado, mas só vai ao ar em 1080x1920** [usuário: "Está aprovado..."; depois, "Não será postado em 720p, vai esperar chegar no 1080 para postar, depois apaga"]. O PC refaz em 1080 e a NUVEM posta; a cena pesada, o vídeo e as cópias só são apagados depois de público. **Vídeo final do canal é sempre 1080x1920**; 720 só para prévia.
 - **21/12/2026 — Mudar de sessão:** "Crie a nova sessão sempre que eu pedir para mudar de sessão" [usuário]. A própria sessão termina ou registra as tarefas, faz o push e abre a nova.
+- **21/12/2026 — S11 às 18h de hoje** [usuário: "Postar às 18h"]: assim que chegar a versão 1080x1920 do PC. Se não chegar a tempo, avisar (não escolher outra hora).
