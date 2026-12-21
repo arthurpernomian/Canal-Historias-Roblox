@@ -2,6 +2,7 @@
 
 Atualizado em 21/12/2026 (fim da sessão que fez o S11).
 
+- **21/12, 11h53: S11 em 1080x1920 renderizando** desde as 11h10 (`fatia-1080.sh`, dois Blenders, quadros em `render-s11/quadros-1080/`): 717 de 3648 prontos, uns 18 por minuto, fim previsto entre 14h30 e 15h. Prova de 8 quadros igual à versão aprovada. Entrega no Drive como `s11-final-1080p30.mp4`; a NUVEM agenda para as 18h de hoje [usuário].
 - **S11 (a ilha do rolo): falta a versão em 1080x1920.** O vídeo completo em 720x1280 foi aprovado pelo usuário em 21/12 (história, imagem, som), mas "Não será postado em 720p, vai esperar chegar no 1080 para postar, depois apaga" [usuário]. O próximo PC renderiza em 1080x1920, põe no Drive e avisa a NUVEM, que posta (o pacote `roteiros/s11-ilha-do-rolo/postagem.json` está pronto; hora a definir com o usuário). Passo a passo em `producao/3d/s11-rolo/LEIAME.md`, "Versão em 1080".
 - **Só depois de o S11 estar público:** apagar o vídeo e as prévias `s11-*` do Drive (pelo `G:`; o conector não tem permissão) e a cena, os quadros e as provas de `Kromo3D/render-s11/`. Antes disso, não apagar nada.
 
