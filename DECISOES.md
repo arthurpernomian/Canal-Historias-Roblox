@@ -1696,3 +1696,4 @@ mude de sessão".
 - **21/12/2026 — Render em paralelo:** cada Blender do S11 reserva uns 21 GB de memória; dois ao mesmo tempo só cabem sem outro projeto pesado aberto. Em 20/12 às 23h43 os dois pararam juntos; causa provável, não confirmada: falta de memória com outro render no PC [observado].
 - 21/12/2026: S11 em 720x1280 não sai às 12h: "Esperar 1080p" [usuário, no chat da NUVEM]. O PC renderiza de novo em 1080x1920; nada do S11 se apaga antes disso.
 - 21/12/2026: mudança de sessão: "Sempre que eu pedir para mudar de sessao, eu quero que voce mude de sessão para mim, Sempre" [usuário]. Eu mesmo crio a sessão nova (create_session), depois de salvar o estado; regra no CLAUDE.md.
+- **21/12/2026 — S11 às 18h de hoje** [usuário: "Postar às 18h"]: assim que chegar a versão 1080x1920 do PC. Se não chegar a tempo, avisar (não escolher outra hora).
