@@ -1,6 +1,6 @@
 # S11 em 3D: "A ILHA DO ROLO GIGANTE" (vídeo completo)
 
-> **Estado em 21/12/2026:** vídeo completo montado (48 planos, 121,6 s) e entregue no Drive (`Kromo entregas/s11-completo.mp4`), aprovado pelo usuário em 720x1280; **falta refazer em 1080x1920 para postar** (ver "Versão em 1080"). O texto
+> **Estado em 21/12/2026:** vídeo completo montado (48 planos, 121,6 s) e entregue no Drive (`Kromo entregas/s11-completo.mp4`), aprovado pelo usuário em 720x1280; **versão em 1080x1920 entregue em 21/12 às 14h23** (`s11-final-1080p30.mp4`). O texto
 > abaixo descreve o primeiro teste, de 21 s; o que mudou depois:
 > - **Mundo:** um braço do rolo em vez de três, ponta maciça de pedra e chão novo (`solo_e_ponta.py`), 17 mil bonecos do elenco na janela da câmera, sem névoa.
 > - **Render:** `leve.py` simplifica a cena salva; `fatia.sh` reparte os quadros entre dois `lote.py`; `subida.py` faz a escalada (quadros 1926 a 2009).
@@ -9,7 +9,7 @@
 > - **Som:** voz `kile-v4-rapida` e molina instrumental (`roteiros/s11-ilha-do-rolo/som-3d/mapa-som-molina.json`).
 > - **Depois de postar:** apagar a cena pesada do PC e o teste do Drive [usuário].
 
-## Versão em 1080 (pendente, 21/12/2026)
+## Versão em 1080 (feita em 21/12/2026: `fatia-1080.sh` em dois Blenders, 3 h; `montar.py` com `--ate 121.6`)
 
 "Não será postado em 720p, vai esperar chegar no 1080 para postar, depois apaga" [usuário]. Mesma imagem aprovada, só com mais resolução: não mudar cena, câmera, luz nem som.
 
