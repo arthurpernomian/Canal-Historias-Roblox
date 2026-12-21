@@ -1103,6 +1103,28 @@ def escalada(t0, t1, z0, z1, r):
     return tr, gs
 
 
+def cam_subida(t):
+    """A câmera da subida anda junto com o Kromo, de lado e um pouco para fora da pedra: (câmera, mira, lente). Longe, ele sumia no rolo."""
+    baixo = t < 65.43
+    t0, t1, z0, z1 = (64.18, 65.40, 9.0, 48.0) if baixo else (65.44, 66.70, 118.0, 178.0)
+    u = min(1.0, max(0.0, (t - t0) / (t1 - t0)))
+    z = z0 + (z1 - z0) * u
+    ss = s_parede(min(z + 5.0, RHO) if z < RHO else z) + 1.8
+    k = mundo_de(t, ss, RV - 3, z)
+    a = fi(t) + ss / (RV - 3)
+    fr, fora = V((-math.sin(a), math.cos(a), 0)), V((math.cos(a), math.sin(a), 0))
+    d = (fr * 13 - fora * (13 - 4 * u) + V((0, 0, -5 + 3 * u))) if baixo else (fr * (15 - 3 * u) - fora * (12 - 3 * u) + V((0, 0, 3 + 4 * u)))
+    return k + V((0, 0, 3)) + d, k + V((0, 0, 3.4)), 27.0 + 3 * u
+
+
+def filma_subida(ctx, f, t):
+    cam = ctx['cena'].camera
+    loc, mira, lente = cam_subida(t)
+    cam.location, cam.rotation_euler = loc, M.cs.mirar(loc, mira)
+    cam.data.lens, cam.data.dof.focus_distance = lente, (mira - loc).length
+    for o, c in ((cam, 'location'), (cam, 'rotation_euler'), (cam.data, 'lens'), (cam.data.dof, 'focus_distance')):
+        chave(o, c, f)
+
 def _anda(s, r, t0, t1, vel=4.0, fora=True):
     """Andando no chão parado (depois que tudo parou), para fora da ilha."""
     out, t = [], t0
@@ -1210,11 +1232,11 @@ RESTO = [
                             gestos=[g(-1, tronco=0.4, ombro_d=-0.6, ombro_e=0.6), g(63.2, tronco=-0.1, ombro_d=2.9, ombro_e=2.9, z=9.0)]),
                  vovo=ator(trilha=fica(33, RV, 62.1, 64.6), passo=0.6, cara=[(0, 'panico'), (63.5, 'choque2')], gestos=[g(-1, tronco=0.6, cab=0.4)]))),
     # 24. o proibido. subi, subi
-    pl(64.18, 65.42, 'subi', [(62, R_PISTA + 90, 40), (72, R_PISTA + 90, 56)], [(s_parede(14) + 2, RV - 3, 14), (s_parede(50) + 2, RV - 3, 50)], (30, 32), (-3, 3), 650, 1,
+    pl(64.18, 65.42, 'subi', [(62, R_PISTA + 90, 40), (72, R_PISTA + 90, 56)], [(s_parede(14) + 2, RV - 3, 14), (s_parede(50) + 2, RV - 3, 50)], (30, 32), (-3, 3), 650, 1, acao=filma_subida,
        quem=dict(kromo=ator(trilha=_e1[0], gestos=_e1[1], cara=[(0, 'bravo')], olha=[(0, 0, 30)], passo=0.0),
                  vovo=ator(trilha=fica(33, RV, 63.8, 65.8), passo=0.0, cara=[(0, 'choque')], olha=[(0, 0, 40)], gestos=[g(-1, cab=-0.4)]))),
     # 25. subi até o topo
-    pl(65.44, 66.96, 'ate o topo', [(70, R_PISTA + 90, 150), (40, R_PISTA + 80, 196)], [(s_parede(120) + 2, RV - 3, 125), (4, RV - 3, 181)], (30, 30), (3, -3), 650, -1, soco=[(66.58, 0.08)],
+    pl(65.44, 66.96, 'ate o topo', [(70, R_PISTA + 90, 150), (40, R_PISTA + 80, 196)], [(s_parede(120) + 2, RV - 3, 125), (4, RV - 3, 181)], (30, 30), (3, -3), 650, -1, acao=filma_subida, soco=[(66.58, 0.08)],
        quem=dict(kromo=ator(trilha=_e2[0], gestos=_e2[1], cara=[(0, 'bravo'), (66.5, 'uau')], olha=[(0, 0, 30)], passo=0.0))),
     # 26. lá em cima, o prefeito tava no telefone
     pl(66.98, 68.82, 'no telefone', [(20, 146.5, Z_TOPO + 6.2), (18.5, 147.5, Z_TOPO + 6.0)], [PRE, PRE], (30, 34), (-3, 1), 200, 1,
