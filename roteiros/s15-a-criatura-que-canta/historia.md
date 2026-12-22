@@ -161,8 +161,8 @@ A música começa no 1º segundo (regra do Kromo Lore).
 
 - **Fundo de monstro:** a **Burning Memory** (`cerebro/musicas-3d.md`: "monstro horripilante ou vale da estranheza") nas partes 1, 4 e 5. Na casa e no
   final, base calma.
-- **A canção dela:** uma melodia **nossa**, de ninar, sem letra, numa voz aguda e distante ("lá-lá-lá" com eco). Gerada na ElevenLabs (música ou efeito
-  sonoro), nunca copiada de uma canção que já existe.
+- **A canção dela:** uma melodia **nossa**, de ninar, sem letra, numa voz aguda e distante ("lá-lá-lá" com eco). Feita **por código** (`som-3d/cancao.py`, caixinha de música desafinada com eco, 93 s; os créditos da ElevenLabs são só para a
+  narração), nunca copiada de uma canção que já existe.
 - **O canto do Kromo:** a voz do Kromo cantarolando desafinado.
 
 | Trecho | Camadas da música | Efeitos presos à palavra |
