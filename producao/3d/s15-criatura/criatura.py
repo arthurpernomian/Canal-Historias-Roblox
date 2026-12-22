@@ -29,7 +29,7 @@ import rostos as R  # noqa: E402
 import rosto_vivo as rv  # noqa: E402
 from estilos import cranio, polar  # noqa: E402
 
-PELE, VEST, VEST2 = '#8b9585', '#3a413d', '#262b28'
+PELE, VEST, VEST2 = '#d9dcd6', '#3a413d', '#262b28'
 TMP = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'rostos-s15')
 
 
@@ -50,29 +50,41 @@ def rosto_png(arq, boca_aberta=0.0):
             pts = [(x0, R.OY + 95), (x0 + s * 6 + rnd.uniform(-6, 6), R.OY + 170), (x0 + s * 2 + rnd.uniform(-8, 8), R.OY + 240 + 40 * rnd.random())]
             R._traco(riscos, pts, lambda t: 14 * (1 - 0.8 * t), (40, 34, 40, 170))
     im = R.Image.alpha_composite(im, riscos.filter(B.ImageFilter.GaussianBlur(2 * R.K)))
-    for x in R.OX:                                                             # olhos: redondos, claros, pupila de ponto
-        R._oval(im, x, R.OY, 112, 116, R.P)
-        R._oval(im, x, R.OY, 100, 104, (226, 230, 218, 255))
-        R._oval(im, x, R.OY + 4, 46, 46, (186, 194, 186, 255))                 # íris leitosa, quase da cor do branco
-        R._oval(im, x, R.OY + 4, 13, 13, R.P)
-        R._oval(im, x - 30, R.OY - 34, 12, 12, (255, 255, 255, 255))
-    # o sorriso: fino e comprido demais, sobe nas pontas; uma fresta com dentinhos
-    a, b = (135, R.BY - 95), (865, R.BY - 95)
-    sup = [(a[0] + (b[0] - a[0]) * t, a[1] + 105 * math.sin(math.pi * t) ** 0.7) for t in (i / 32 for i in range(33))]
-    gap = 22 + 60 * boca_aberta
-    inf = [(px, py + gap * math.sin(math.pi * t) ** 1.2) for (px, py), t in zip(sup, (i / 32 for i in range(33)))]
+    for s, x in zip((-1, 1), R.OX):                                            # olhos de predador: redondos, pupila de ponto, pálpebra pesada caindo para dentro
+        o = R.Image.new('RGBA', im.size, (232, 234, 226, 255))
+        R._oval(o, x - s * 8, R.OY + 12, 38, 38, (196, 202, 192, 255))
+        R._oval(o, x - s * 8, R.OY + 12, 8, 12, R.P)
+        R._oval(o, x - 28, R.OY - 4, 8, 8, (255, 255, 255, 255))
+        dentro, fora = x - s * 120, x + s * 120
+        pal = [(dentro, R.OY - 140), (fora, R.OY - 140), (fora, R.OY - 70), (x, R.OY - 52), (dentro, R.OY - 4)]
+        R.ImageDraw.Draw(o).polygon(R._pts(pal), fill=(30, 26, 32, 255))
+        R._traco(o, [(dentro, R.OY + 2), (x, R.OY - 47), (fora, R.OY - 64)], 8, (12, 10, 14, 255))
+        m = R.Image.new('L', im.size, 0)
+        R.ImageDraw.Draw(m).ellipse(((x - 96) * R.K, (R.OY - 100) * R.K, (x + 96) * R.K, (R.OY + 100) * R.K), fill=255)
+        R._oval(im, x, R.OY, 108, 112, R.P)
+        im.paste(o, (0, 0), m)
+    # o sorriso: de orelha a orelha, aberto, com duas fileiras de dentes finos e pontudos
+    n = 40
+    ts = [i / n for i in range(n + 1)]
+    sup = [(55 + 890 * t, R.BY - 210 + 190 * math.sin(math.pi * t) ** 0.5) for t in ts]
+    gap = 120 + 60 * boca_aberta
+    inf = [(px, py + gap * math.sin(math.pi * t) ** 0.9) for (px, py), t in zip(sup, ts)]
     m = R.Image.new('L', im.size, 0)
     R.ImageDraw.Draw(m).polygon(R._pts(sup + inf[::-1]), fill=255)
-    f = R.Image.new('RGBA', im.size, (30, 10, 14, 255))
+    f = R.Image.new('RGBA', im.size, (40, 8, 14, 255))
     d = R.ImageDraw.Draw(f)
-    for i in range(4, 29):                                                     # dentinhos miúdos e iguais demais
+    DEN = (236, 230, 208, 255)
+    for i in range(1, n - 1):                                                  # muitos dentes, finos, de cima e de baixo
         (x1, y1), (x2, y2) = sup[i], sup[i + 1]
-        d.polygon(R._pts([(x1 + 1, y1), (x2 - 1, y2), (x2 - 1, y2 + gap * 0.42), (x1 + 1, y1 + gap * 0.42)]), fill=(214, 206, 186, 255))
+        h = gap * math.sin(math.pi * ts[i]) ** 0.9
+        d.polygon(R._pts([(x1, y1 - 4), (x2, y2 - 4), ((x1 + x2) / 2, (y1 + y2) / 2 + h * 0.62)]), fill=DEN)
+        (x1, y1), (x2, y2) = inf[i], inf[i + 1]
+        d.polygon(R._pts([(x1, y1 + 4), (x2, y2 + 4), ((x1 + x2) / 2, (y1 + y2) / 2 - h * 0.5)]), fill=DEN)
     im.paste(f, (0, 0), m)
-    R._traco(im, sup, lambda t: 6 + 6 * math.sin(math.pi * t))
-    R._traco(im, inf, lambda t: 4 + 5 * math.sin(math.pi * t))
+    R._traco(im, sup, lambda t: 8 + 6 * math.sin(math.pi * t))
+    R._traco(im, inf, lambda t: 6 + 6 * math.sin(math.pi * t))
     for s, p in ((-1, sup[0]), (1, sup[-1])):                                  # o canto sobe e vira uma ruga fina
-        R._traco(im, [(p[0], p[1]), (p[0] + s * 18, p[1] - 34), (p[0] + s * 14, p[1] - 70)], lambda t: 8 * (1 - 0.7 * t))
+        R._traco(im, [(p[0], p[1]), (p[0] + s * 14, p[1] - 40), (p[0] + s * 6, p[1] - 80)], lambda t: 10 * (1 - 0.7 * t))
     R._fim(im).save(arq)
 
 
