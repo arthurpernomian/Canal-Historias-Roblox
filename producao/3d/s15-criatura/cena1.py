@@ -17,7 +17,8 @@ from mathutils import Matrix, Vector
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [AQUI, os.path.join(AQUI, '..', 's11-rolo'), os.path.join(AQUI, '..', '..', 'testes', '2026-12-16-bonecos-blocos')]
-import criatura_scp as CR  # noqa: E402
+import criatura_scp as CR
+import ilha_s15 as ILHA  # noqa: E402  # noqa: E402
 import mundo_grande as MG  # noqa: E402
 
 V = Vector
@@ -131,17 +132,17 @@ def ceu(cena):
     en = nt.nodes.new('ShaderNodeTexEnvironment')
     en.image = bpy.data.images.load(os.path.join(MG.PHM.replace('modelos', ''), 'kloofendal_48d_partly_cloudy_puresky_4k.hdr'))
     hs = nt.nodes.new('ShaderNodeHueSaturation')                        # o céu ensolarado vira nublado e frio
-    hs.inputs['Saturation'].default_value, hs.inputs['Value'].default_value = 0.25, 0.55
+    hs.inputs['Saturation'].default_value, hs.inputs['Value'].default_value = 0.25, 0.42
     nt.links.new(en.outputs['Color'], hs.inputs['Color'])
     mi = nt.nodes.new('ShaderNodeMix')
     mi.data_type, mi.blend_type = 'RGBA', 'MULTIPLY'
     mi.inputs['Factor'].default_value = 1.0
-    mi.inputs[7].default_value = (0.80, 0.88, 0.95, 1)
+    mi.inputs[7].default_value = (0.55, 0.80, 0.74, 1)                  # verde-azulado, misterioso [usuário, 22/12/2026]
     nt.links.new(hs.outputs[0], mi.inputs[6])
     nt.links.new(mi.outputs[2], bg.inputs['Color'])
     bg.inputs['Strength'].default_value = 0.9
     sol = bpy.data.lights.new('sol_s15', 'SUN')
-    sol.energy, sol.color, sol.angle = 1.6, (0.85, 0.9, 1.0), math.radians(12)
+    sol.energy, sol.color, sol.angle = 1.2, (0.75, 0.95, 0.9), math.radians(12)
     o = bpy.data.objects.new('sol_s15', sol)
     cena.collection.objects.link(o)
     o.rotation_euler = (math.radians(58), 0, math.radians(200))       # luz de trás dela, rasante
@@ -158,7 +159,7 @@ def nevoa(cena):
     for n in [n for n in at.nodes if n.type == 'BSDF_PRINCIPLED']:
         at.nodes.remove(n)
     va = at.nodes.new('ShaderNodeVolumePrincipled')
-    va.inputs['Color'].default_value = (0.70, 0.76, 0.82, 1)
+    va.inputs['Color'].default_value = (0.48, 0.64, 0.60, 1)
     va.inputs['Anisotropy'].default_value = 0.5
     ta = at.nodes.new('ShaderNodeTexCoord')
     za = at.nodes.new('ShaderNodeSeparateXYZ')
@@ -183,7 +184,7 @@ def nevoa(cena):
     for n in [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED']:
         nt.nodes.remove(n)
     v = nt.nodes.new('ShaderNodeVolumePrincipled')
-    v.inputs['Color'].default_value = (0.78, 0.82, 0.86, 1)
+    v.inputs['Color'].default_value = (0.55, 0.70, 0.66, 1)
     ns = nt.nodes.new('ShaderNodeTexNoise')
     ns.inputs['Scale'].default_value, ns.inputs['Detail'].default_value = 0.0006, 3
     tc = nt.nodes.new('ShaderNodeTexCoord')
@@ -450,7 +451,7 @@ def quarto():
     bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=2.6, radius2=1.4, depth=3, location=(-26, y - 14, piso + 11))
     bpy.context.object.data.materials.append(mat('abajur', (0.95, 0.85, 0.6), 0.6, emite=(1.0, 0.75, 0.45), forca=4.0))
     caixa('tapete', (24, 16, 0.2), (0, y - 14, piso + 0.1), mat('tapete', (0.35, 0.18, 0.12), 0.95))
-    for nome, pos, en, cor in (('luz_quarto', V((-20, y - 25, piso + 30)), 900, (1.0, 0.75, 0.5)), ('luz_abajur', V((-26, y - 14, piso + 13)), 120, (1.0, 0.7, 0.4))):
+    for nome, pos, en, cor in (('luz_quarto', V((-20, y - 25, piso + 30)), 2600, (1.0, 0.75, 0.5)), ('luz_abajur', V((-26, y - 14, piso + 13)), 300, (1.0, 0.7, 0.4)), ('luz_kromo', V((14, y - 40, piso + 24)), 1400, (1.0, 0.82, 0.62))):
         l = bpy.data.lights.new(nome, 'POINT')
         l.energy, l.color, l.shadow_soft_size = en, cor, 3
         o = bpy.data.objects.new(nome, l)
@@ -458,15 +459,24 @@ def quarto():
         o.location = pos
         o.visible_camera = False                                       # a lâmpada não aparece como bola branca
     # telhado e fachada de fora (a câmera chega pelo mar e vê a casa)
-    fach = madeira('fachada', (0.18, 0.32, 0.45), 9)
+    fach = ILHA.mat_reboco()                                            # por fora, igual às casas da vila
     for sx in (-1, 1):                                                # fachada em quatro partes, em volta da janela
         caixa('fach_l', (33, 1, 36), (sx * (L / 2 + 16.5 + 3), y + 1.6, piso + 17), fach)
     caixa('fach_b', (L + 6, 1, 15 - Hj / 2 - 1.2), (0, y + 1.6, piso + (15 - Hj / 2 - 1.2) / 2), fach)
     caixa('fach_c', (L + 6, 1, 34 - 15 - Hj / 2 - 1.2), (0, y + 1.6, piso + 15 + Hj / 2 + 1.2 + (34 - 15 - Hj / 2 - 1.2) / 2), fach)
-    telha = mat('telha', (0.35, 0.12, 0.08), 0.8)
+    # dois andares por cima do quarto, com janelas acesas, e o telhado de ardósia (a casa é alta e estreita como as vizinhas)
+    jan_m = mat('janela_vizinha', (0.03, 0.03, 0.03), 0.1, emite=(1.0, 0.62, 0.28), forca=6.0)
+    caixa('andares', (L + 72, 62, 44), (0, y - 29.4, piso + 34 + 22), fach)
+    for k, zz in enumerate((piso + 46, piso + 66)):
+        for xx in (-30, -10, 10, 30):
+            if (k + xx) % 3:
+                caixa('janela_cima', (6, 1, 9), (xx, y + 1.65, zz), jan_m)
+    caixa('janela_cima', (6, 1, 9), (-30, y + 1.65, piso + 18), jan_m)
+    caixa('janela_cima', (6, 1, 9), (30, y + 1.65, piso + 18), jan_m)
+    ard = ILHA.mat_telhado()
     for sy in (-1, 1):
-        t = caixa('telhado', (92, 38, 1.5), (0, y - 30 + sy * 16, piso + 42), telha)
-        t.rotation_euler.x = sy * math.radians(32)
+        t = caixa('telhado', (L + 80, 42, 1.5), (0, y - 29.4 + sy * 15.5, piso + 78 + 13), ard)
+        t.rotation_euler.x = sy * math.radians(-40)
     novos = [o for o in bpy.data.objects if o not in antes]
     caixa_q = bpy.data.objects.new('quarto', None)
     bpy.context.scene.collection.objects.link(caixa_q)
@@ -529,11 +539,10 @@ def monta():
     ceu(cena)
     nevoa(cena)
     global JANELA
-    JANELA = V((0, 400, chao(0, 400) + 5.2))
+    JANELA = V((0, 400, ILHA.chao(0, 400) + 5.2))
     MG.oceano(cena, 600, z=0.0)
     raiz, cabeca, s = gigante()
-    ilha()
-    porto()
+    ILHA.monta((0, 400), [(-38, 38, 380, 1200), (-18, 18, 360, 402)])   # a ilha nova, no arranjo das imagens do usuário
     quarto()
     cam = camera(cena, cabeca, s)
     arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
