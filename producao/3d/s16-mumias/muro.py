@@ -19,7 +19,16 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 PH = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'polyhaven')
 ALTURA, METADE, ESPESSURA = 260.0, 5000.0, 80.0          # o muro: uns 73 m de alto
-PEDRAS_X = 2400.0                                         # pedras de verdade de -2400 a 2400; fora disso, a caixa
+PEDRAS_X = 2400.0                                         # pedras de verdade de -2400 a 2400 (ao longo do muro); fora disso, só o anel
+RAIO = 2600.0                                             # o muro é um círculo em volta da cidade [usuário, 22/12/2026: "eu quero que o muro tenha formado circualar"]
+CENTRO = V((0.0, -ESPESSURA / 2 + RAIO))                  # a face de fora passa por (0, FACE_Y): perto da câmera nada muda
+
+
+def polar(x, d):
+    """(x ao longo do muro, d para fora da face) -> ponto no chão, e o giro de quem olha para o muro."""
+    a = x / RAIO
+    p = CENTRO + V((math.sin(a), -math.cos(a))) * (RAIO + d)
+    return (p.x, p.y), a
 FACE_Y = -ESPESSURA / 2
 QPS = 30
 BATIDA = 36                                               # uma picaretada a cada 1,2 s
@@ -206,44 +215,76 @@ def mat_pedra():
 
 
 def muro(mp, r):
-    """Muro de pedra natural [usuário, 22/12/2026, foto de referência]: fiadas tortas de pedras grandes e arredondadas, juntas fundas
-    e escuras, topo irregular. Pedras de verdade só no trecho que a câmera vê de perto; o resto do muro é a caixa com a mesma pedra."""
-    nucleo = caixa('muro', (2 * METADE, ESPESSURA, ALTURA), (0, 0, ALTURA / 2), mat_cor('junta', (0.035, 0.03, 0.026), 1.0))
-    moldes = [_pedra_malha(f'pedra{k}', r) for k in range(10)]
-    pedra = mat_pedra()
-    for me in moldes:
-        me.materials.append(pedra)
-    longe = caixa('muro_longe', (2 * METADE, ESPESSURA, ALTURA), (0, 0.6, ALTURA / 2), mp)   # fica para trás das pedras de verdade
-    col = bpy.data.collections.new('pedras')
+    """Muro de pedra natural em círculo [usuário: "Use algum modelo pronto de muro natural"; "não quero um muro que a parte de cima pareça
+    um liso chapado"]: o "Stone Wall Nr.1" (3DandVR, Sketchfab, CC BY) em painéis que se sobrepõem na face de fora e deitados no alto,
+    com pedras soltas por cima para o contorno ficar irregular. O anel por baixo tem a mesma cor de pedra."""
+    import bmesh
+    bm = bmesh.new()
+    n = 512
+    ro, ri = RAIO, RAIO - ESPESSURA
+    vs = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        c, s_ = math.sin(a), -math.cos(a)
+        vs.append([bm.verts.new((CENTRO.x + c * rr, CENTRO.y + s_ * rr, z)) for rr, z in ((ro, 0), (ro, ALTURA), (ri, ALTURA), (ri, 0))])
+    for i in range(n):
+        u, w = vs[i], vs[(i + 1) % n]
+        for k in range(4):
+            bm.faces.new((u[k], w[k], w[(k + 1) % 4], u[(k + 1) % 4]))
+    me = bpy.data.meshes.new('muro_anel')
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mp)
+    o = bpy.data.objects.new('muro', me)
+    bpy.context.scene.collection.objects.link(o)
+    arq = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 's16', 'muro_pedra.blend')
+    with bpy.data.libraries.load(arq) as (de, para):
+        para.meshes = ['muro_pedra']
+    painel = para.meshes[0]
+    ESC = 9.0                                                    # o painel mede 15 x 8,7 m no arquivo: vira 136 x 78 studs
+    larg, alt = 15.14 * ESC, 8.67 * ESC
+    col = bpy.data.collections.new('paineis')
     bpy.context.scene.collection.children.link(col)
-    n = 0
-    z = 0.0
-    while z < ALTURA:
-        h = r.uniform(12, 22)
-        x = -PEDRAS_X - r.uniform(0, 30)
-        while x < PEDRAS_X:
-            w = r.uniform(16, 38)
-            for face_y, sinal in ((FACE_Y, -1), (-FACE_Y, 1)):
-                if sinal > 0 and abs(x) > 600:
-                    continue                                              # o lado de dentro só perto da brecha
-                o = bpy.data.objects.new('pedra', moldes[r.randrange(len(moldes))])
-                o.location = (x + w / 2, face_y + sinal * r.uniform(3, 7), z + h / 2 + r.uniform(-1.2, 1.2))
-                o.scale = (w * r.uniform(1.02, 1.12), r.uniform(14, 20), h * r.uniform(1.04, 1.16))   # o molde mede 1: encostam umas nas outras
-                o.rotation_euler = (r.uniform(-0.05, 0.05), r.uniform(-0.08, 0.08), r.uniform(-0.03, 0.03))
-                col.objects.link(o)
-                n += 1
-            x += w + r.uniform(0.6, 2.2)
-        z += h + r.uniform(0.5, 1.6)
-    for x in range(int(-PEDRAS_X), int(PEDRAS_X), 26):                    # o topo: pedras soltas em cima, contorno irregular
-        if r.random() < 0.8:
+
+    def poe(x, dfora, z, giro_x, esc_y):
+        (px, py), a = polar(x, dfora)
+        o = bpy.data.objects.new('painel', painel)
+        o.location = (px, py, z)
+        vira = r.random() < 0.5
+        o.rotation_euler = (giro_x, math.pi if vira and giro_x == 0 else 0, a + r.uniform(-0.02, 0.02))
+        s = ESC * r.uniform(0.95, 1.08)
+        o.scale = (s, esc_y, s)
+        col.objects.link(o)
+    VOLTA = math.pi * RAIO                                             # a volta inteira do anel
+    z, linha = alt * 0.42, 0
+    while z < ALTURA + alt * 0.05:                                     # a face de fora
+        x = -VOLTA + (larg * 0.4 if linha % 2 else 0)
+        while x < VOLTA:
+            poe(x, r.uniform(-3.0, 0.0), z, 0, ESC * r.uniform(1.0, 1.6))
+            x += larg * r.uniform(0.72, 0.82)
+        z += alt * r.uniform(0.62, 0.72)
+        linha += 1
+    x = -VOLTA                                                         # o alto: painéis deitados (pedra virada para cima)
+    while x < VOLTA:
+        for dd in (-ESPESSURA * 0.25, -ESPESSURA * 0.75):
+            poe(x + r.uniform(-10, 10), dd, ALTURA - 2, -math.pi / 2, ESC * r.uniform(0.8, 1.2))
+        x += larg * 0.7
+    moldes = [_pedra_malha(f'pedra{k}', r) for k in range(8)]             # pedras soltas por cima: contorno irregular contra o céu
+    pedra = mat_pedra()
+    for m_ in moldes:
+        m_.materials.append(pedra)
+    x = -VOLTA
+    while x < VOLTA:
+        if r.random() < 0.75:
+            (px, py), a = polar(x, -r.uniform(4, ESPESSURA - 4))
             o = bpy.data.objects.new('pedra_topo', moldes[r.randrange(len(moldes))])
-            s = r.uniform(10, 18)
-            o.location = (x + r.uniform(-4, 4), r.uniform(-20, 20), ALTURA + s * 0.45)
-            o.scale = (2 * s * r.uniform(0.9, 1.4), 2 * s * r.uniform(0.9, 1.3), 2 * s * r.uniform(0.7, 1.0))
-            o.rotation_euler = (0, 0, r.uniform(0, 3.14))
+            s = r.uniform(10, 24)
+            o.location = (px, py, ALTURA + s * 0.25)
+            o.scale = (s * r.uniform(1.0, 1.8), s * r.uniform(1.0, 1.5), s * r.uniform(0.6, 1.0))
+            o.rotation_euler = (r.uniform(-0.1, 0.1), r.uniform(-0.1, 0.1), a + r.uniform(-0.4, 0.4))
             col.objects.link(o)
-    print('pedras', n, flush=True)
-    return nucleo, longe
+        x += r.uniform(12, 30)
+    print('paineis', len(col.objects), flush=True)
 
 
 def buracos(r, pedra):
@@ -251,10 +292,6 @@ def buracos(r, pedra):
     tirar = []
     for i in range(140):
         tirar.append((r.uniform(-PEDRAS_X, PEDRAS_X), r.uniform(14, 40), r.uniform(10, 34)))
-    for o in [o for o in bpy.data.objects if o.name.startswith('pedra.') or o.name == 'pedra']:
-        x, y, z = o.location
-        if y < 0 and any(abs(x - bx) < bw / 2 and z < bh for bx, bw, bh in tirar):
-            bpy.data.objects.remove(o)
     import bmesh
     entulho = bpy.data.meshes.new('entulho')
     bm = bmesh.new()
@@ -262,7 +299,7 @@ def buracos(r, pedra):
         for i in range(int(bw * bh / 30)):
             s = r.uniform(0.8, 3.6)
             rr = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=s)
-            x, y = bx + r.gauss(0, bw * 0.6), FACE_Y - 6 - abs(r.gauss(0, 16))
+            (x, y), _ = polar(bx + r.gauss(0, bw * 0.6), 6 + abs(r.gauss(0, 16)))
             for v in rr['verts']:
                 v.co = V((v.co.x * r.uniform(0.8, 1.4) + x, v.co.y + y, v.co.z * 0.7 + s * 0.3))
     bm.to_mesh(entulho)
@@ -318,8 +355,8 @@ def mat_areia():
     grao.inputs['Scale'].default_value = 2.5
     nt.links.new(tc.outputs['Object'], grao.inputs['Vector'])
     rmp = _no(nt, 'ShaderNodeValToRGB')
-    rmp.color_ramp.elements[0].color = (0.34, 0.13, 0.03, 1)
-    rmp.color_ramp.elements[1].color = (0.58, 0.27, 0.08, 1)
+    rmp.color_ramp.elements[0].color = (0.42, 0.15, 0.025, 1)
+    rmp.color_ramp.elements[1].color = (0.70, 0.33, 0.06, 1)
     soma = _no(nt, 'ShaderNodeMath', operation='MULTIPLY_ADD')
     nt.links.new(mancha.outputs['Fac'], soma.inputs[0])
     soma.inputs[1].default_value = 0.8
@@ -341,10 +378,10 @@ def chao():
     m = mat_areia()
     me = bpy.data.meshes.new('areia')
     bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=360, y_segments=260, size=0.5)
+    bmesh.ops.create_grid(bm, x_segments=600, y_segments=600, size=0.5)       # areia em volta do anel inteiro
     for v in bm.verts:
-        x, y = v.co.x * 16000, -40 - (v.co.y + 0.5) * 11000
-        d = -y - 40
+        x, y = CENTRO.x + v.co.x * 26000, CENTRO.y + v.co.y * 26000
+        d = (V((x, y)) - CENTRO).length - RAIO
         sobe = min(1.0, max(0.0, (d - 500) / 1800)) ** 1.5
         h = sobe * (90 * noise.noise(V((x * 0.00045, y * 0.0007, 0.3))) + 60 + 25 * noise.noise(V((x * 0.0013, y * 0.0013, 2.0))))
         h += 2.5 * noise.noise(V((x * 0.004, y * 0.004, 5.0)))
@@ -356,10 +393,6 @@ def chao():
     o = bpy.data.objects.new('areia', me)
     bpy.context.scene.collection.objects.link(o)
     o.data.materials.append(m)
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 4000, 0.2))      # o lado de dentro
-    bpy.context.object.scale = (20000, 8000, 1)
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    bpy.context.object.data.materials.append(m)
 
 
 # ---------------------------------------------------------------- multidão
@@ -402,59 +435,309 @@ def molde_mumia(k, tons, ferro, cabo):
     return col
 
 
-def molde_completo(k, pasta):
-    """A múmia do padrão aprovado (gente16: faixas, rosto cansado, chifres, picareta) como molde da multidão: rosto parado
-    desenhado uma vez, o braço da picareta batendo numa fase própria."""
+# o elenco da horda [usuário, 22/12/2026: "vamos manter os mosntros estilo roblox, mas colocar zumbis e mumias"]: (nome, construtor, rosto, olhos, bate)
+ELENCO = [
+    ('mc_m1', lambda G, n: G.mumia(n, G.TONS[0], 1, (1.0, 1.0, 1.06), pega=150), 'mumia_olhar', 'vermelho', True),
+    ('mc_m2', lambda G, n: G.mumia(n, G.TONS[1], 2, (1.1, 1.05, 1.12), pega=150), 'mumia_olhar', 'amarelo', True),
+    ('mc_m3', lambda G, n: G.mumia(n, G.TONS[2], 3, (0.95, 1.0, 0.98), pega=150), 'mumia_olhar', 'vermelho', True),
+    ('mc_z1', lambda G, n: G.zumbi(n, '#5b6b7a', '#3a3f48', '#7f9a7a', 4, pega=150), 'zumbi', 'castanho', True),
+    ('mc_z2', lambda G, n: G.zumbi(n, '#7a6a52', '#2f3a4a', '#8aa088', 5, (1.05, 1.0, 1.03), pega=150), 'zumbi', 'castanho', True),
+    ('mc_z3', lambda G, n: G.zumbi(n, '#6b3a3a', '#3b3b30', '#7c967a', 7, pega=150), 'zumbi', 'castanho', True),
+]
+GIGANTES = [
+    ('mc_gm', lambda G, n: G.gigante(n, 'mumia', 9, 'mao', pega=150), 'mumia_olhar', 'amarelo', True),
+    ('mc_gz', lambda G, n: G.gigante(n, 'zumbi', 6, 'costas'), 'zumbi', 'castanho', False),
+]
+ALTURA_COMUM = 6.07 / 5.3                                   # 1,70 m (1 stud = 0,28 m); o boneco mede uns 5,3 studs
+
+
+def molde_completo(k, item, pasta):
+    """Um boneco do elenco como molde da multidão: rosto desenhado uma vez, o braço da picareta batendo numa fase própria."""
     import gente16 as G16
     rv = G16.rv
-    nome = f'mc{k}'
+    nome, faz, cara, olhos, bate = item
     antes = set(bpy.data.objects)
-    portes = [(1.0, 1.0, 1.06), (1.1, 1.05, 1.12), (0.95, 1.0, 0.98)]
-    J = G16.mumia(nome, G16.TONS[k % 3], k + 1, portes[k % 3], pega=150)
+    J = faz(G16, nome)
     rv.modelo('classico', 'classica')
-    rv.R.cor_dos_olhos('castanho')
+    rv.R.cor_dos_olhos(olhos)
     arq = os.path.join(pasta, f'{nome}_0001.png')
-    rv.desenhar(rv.POSES['cansado' if k % 2 == 0 else 'cansado_fala'], 0).resize((640, 640)).save(arq)
+    rv.desenhar(rv.POSES[cara], 0).resize((640, 640)).save(arq)
     rv.aplicar(J, pasta, nome, 1)
     for n in J['cabeca'].data.materials[0].node_tree.nodes:
         if n.type == 'TEX_IMAGE':
             n.image.source = 'FILE'
-    col = bpy.data.collections.new(f'mumia_completa{k}')
+    col = bpy.data.collections.new(f'molde_{nome}')
     bpy.context.scene.collection.children.link(col)
     for o in set(bpy.data.objects) - antes:
         for c in list(o.users_collection):
             c.objects.unlink(o)
         col.objects.link(o)
-    om = J['ombro_d']
-    om.rotation_mode = 'XYZ'
-    fase = (k * BATIDA * 5) // 12
-    for ciclo in range(-1, 40):
-        f0 = ciclo * BATIDA + fase
-        for df, ang in ((0, -60), (int(BATIDA * 0.62), -175), (int(BATIDA * 0.8), -178), (BATIDA, -60)):
-            om.rotation_euler.x = math.radians(ang)
-            om.keyframe_insert('rotation_euler', index=0, frame=f0 + df)
+    if bate:
+        om = J['ombro_d']
+        om.rotation_mode = 'XYZ'
+        fase = (k * BATIDA * 5) // 12
+        for ciclo in range(-1, 40):
+            f0 = ciclo * BATIDA + fase
+            for df, ang in ((0, -60), (int(BATIDA * 0.62), -175), (int(BATIDA * 0.8), -178), (BATIDA, -60)):
+                om.rotation_euler.x = math.radians(ang)
+                om.keyframe_insert('rotation_euler', index=0, frame=f0 + df)
     bpy.context.view_layer.layer_collection.children[col.name].exclude = True
     return col
 
 
-def multidao(r, moldes, n=9000):
+# versões simples de longe [usuário, 22/12/2026: "De longe use modelos ruins para não pesar o render que tenham so o corpo no formato
+# correto [...] quando for aproximando coloque os detalhes"]: blocos com as cores certas, sem rosto, cabelo de mechas nem faixas soltas.
+# (cabeça, tronco, braço, perna, extra): extra = 'chifre' (múmia) ou 'cabelo' (zumbi)
+SIMPLES = [('#cfc3a6', '#d8ccb0', '#cfc3a6', '#c4b796', 'chifre'), ('#c6bdaa', '#cfc6b4', '#c6bdaa', '#bbb19c', 'chifre'),
+           ('#cdbd94', '#d9c9a0', '#cdbd94', '#c0ad80', 'chifre'), ('#7f9a7a', '#5b6b7a', '#7f9a7a', '#3a3f48', 'cabelo'),
+           ('#8aa088', '#7a6a52', '#8aa088', '#2f3a4a', 'cabelo'), ('#7c967a', '#6b3a3a', '#7c967a', '#3b3b30', 'cabelo')]
+SIMPLES_G = [('#cdbd94', '#d9c9a0', '#cdbd94', '#c0ad80', 'chifre'), ('#7a9474', '#4b5a3c', '#7a9474', '#2e3238', 'cabelo')]
+
+
+def _hex(h):
+    return tuple(((int(h[i:i + 2], 16) / 255) ** 2.2) for i in (1, 3, 5))
+
+
+def molde_simples(k, cores, gigante=False, bate=True):
+    import bmesh
+    cab, tro, bra, per, extra = cores
+    col = bpy.data.collections.new(f'simples{k}{"g" if gigante else ""}')
+    bpy.context.scene.collection.children.link(col)
+    mats = [mat_cor(f's{k}{gigante}_{i}', _hex(c), 0.9) for i, c in enumerate((cab, tro, bra, per))] + [mat_cor('s_escuro', (0.02, 0.02, 0.02), 0.9)]
+    g = 1.25 if gigante else 1.0                                        # gigante: braços e ombros mais grossos
+
+    def malha(nome, partes):
+        bm = bmesh.new()
+        for t, c, mi in partes:
+            r_ = bmesh.ops.create_cube(bm, size=1.0)
+            for v in r_['verts']:
+                v.co = V((c[0] + v.co.x * t[0], c[1] + v.co.y * t[1], c[2] + v.co.z * t[2]))
+            for f in {f for v in r_['verts'] for f in v.link_faces}:
+                f.material_index = mi
+        me = bpy.data.meshes.new(nome)
+        bm.to_mesh(me)
+        bm.free()
+        for m in mats:
+            me.materials.append(m)
+        o = bpy.data.objects.new(nome, me)
+        col.objects.link(o)
+        return o
+    partes = [((2, 1, 2), (0, 0, 3), 1), ((1, 1, 2), (-0.5, 0, 1), 3), ((1, 1, 2), (0.5, 0, 1), 3), ((g, g, 2), (1.5, 0, 3), 2),
+              ((1.2, 1.2, 1.2), (0, 0, 4.6), 0)]
+    if extra == 'cabelo':
+        partes.append(((1.3, 1.3, 0.45), (0, 0.05, 5.25), 4))
+    else:
+        for sx in (-1, 1):
+            partes += [((0.7, 0.3, 0.3), (sx * 0.9, 0, 4.9), 0), ((0.3, 0.3, 0.6), (sx * 1.15, 0, 5.3), 0)]
+    malha(f's{k}_corpo', partes)
+    om = bpy.data.objects.new(f's{k}_ombro', None)
+    col.objects.link(om)
+    om.location = (-1.5, 0, 3.9)
+    braco = malha(f's{k}_braco', [((g, g, 2), (-1.5, 0, 3), 2)])
+    braco.parent = om
+    braco.matrix_parent_inverse = om.matrix_world.inverted()
+    if bate:
+        e = 1.7 if gigante else 1.0
+        for nome, t, c in (('cabo', (0.16 * e, 0.16 * e, 3.0 * e), (-1.5, -1.1 * e, 2.15)), ('ferro', (0.18 * e, 0.2 * e, 1.6 * e), (-1.5, -2.5 * e, 2.15))):
+            o = caixa(f's{k}_{nome}', t, c, bpy.data.materials.get('cabo') if nome == 'cabo' else bpy.data.materials.get('ferro'), col,
+                      (math.radians(90), 0, 0) if nome == 'cabo' else (0, 0, 0))
+            o.parent = om
+            o.matrix_parent_inverse = om.matrix_world.inverted()
+        fase = (k * BATIDA * 5) // 12
+        om.rotation_mode = 'XYZ'
+        for ciclo in range(-1, 40):
+            f0 = ciclo * BATIDA + fase
+            for df, ang in ((0, -60), (int(BATIDA * 0.62), -175), (int(BATIDA * 0.8), -178), (BATIDA, -60)):
+                om.rotation_euler.x = math.radians(ang)
+                om.keyframe_insert('rotation_euler', index=0, frame=f0 + df)
+    if gigante:
+        for o in col.objects:
+            if o.parent is None:
+                o.scale = (1.42, 1.36, 1.35)
+                o.location = V(o.location) * 1.0
+        om.location = V((-1.5 * 1.42, 0, 3.9 * 1.35))
+    bpy.context.view_layer.layer_collection.children[col.name].exclude = True
+    return col
+
+
+PERTO = 240                                                 # a menos disso do fim do caminho da câmera ou de uma vista, boneco completo
+
+
+def _perto(p, pontos):
+    return any((V((p[0], p[1], 0)) - V((c.x, c.y, 0))).length < PERTO for c in pontos)
+
+
+def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
     alvo = bpy.data.collections.new('multidao')
     bpy.context.scene.collection.children.link(alvo)
-    cams = [V(v[0]) for v in VISTAS.values()]
+    cams = [V(v[0]) for v in VISTAS.values()] + [V(a).lerp(V(b), t / 8) for (_, a, _, _), (_, b, _, _) in zip(CENA1, CENA1[1:]) for t in range(9)]
+    pontos_perto = [V(v[0]) for v in VISTAS.values()] + [V(CENA1[0][1]), V(CENA1[1][1])] + \
+        [V(a).lerp(V(b), t / 8) for (_, a, _, _), (_, b, _, _) in zip(CENA1[3:], CENA1[4:]) for t in range(9)]
+    conta = [0, 0]
+
+    def escolhe(p, gig):
+        k = r.randrange(len(moldes)) if not gig else r.randrange(len(gigantes))
+        if simples is None or _perto(p, pontos_perto):
+            conta[0] += 1
+            return (gigantes if gig else moldes)[k]
+        conta[1] += 1
+        return (simples_g if gig else simples)[k]
     for i in range(n):
         x = r.uniform(-1800, 1800) if r.random() < 0.85 else r.uniform(-4000, 4000)
         d = 28 + abs(r.gauss(0, 1)) * 180 if r.random() < 0.8 else r.uniform(60, 1600)
-        if any((V((x, FACE_Y - d, 0)) - V((c.x, c.y, 0))).length < 14 for c in cams):
+        if any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 14 for c in cams):
             continue                                              # nenhuma múmia em cima da câmera
         e = bpy.data.objects.new('mumia', None)
-        e.instance_type, e.instance_collection = 'COLLECTION', r.choice(moldes)
-        e.location = (x, FACE_Y - d, 0)
+        gig = r.random() < 0.05                                   # uns gigantes espalhados no meio da horda
+        e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], gig)
+        (px, py), ang = polar(x, d)
+        e.location = (px, py, 0)
         perto = d < 120
-        e.rotation_euler.z = math.pi + (r.uniform(-0.35, 0.35) if perto else r.uniform(-1.2, 1.2))   # perto do muro, de frente para ele
-        s = r.uniform(0.92, 1.12)
-        e.scale = (s, s, s * r.uniform(0.95, 1.08))
+        e.rotation_euler.z = math.pi + ang + (r.uniform(-0.35, 0.35) if perto else r.uniform(-1.2, 1.2))   # perto do muro, de frente para ele
+        s = r.uniform(0.95, 1.06) * ALTURA_COMUM
+        e.scale = (s, s, s * r.uniform(0.97, 1.04))
         alvo.objects.link(e)
+    for i in range(7000):                                           # a mancha da horda à esquerda da vista de cima [usuário: "uma concentração
+        x = r.gauss(-650, 230)                                      # maior da horda no pedaço esquerdo [...] para dar um impacto visual maior"]
+        d = 26 + abs(r.gauss(0, 1)) * 260
+        if any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 14 for c in cams):
+            continue
+        e = bpy.data.objects.new('mumia', None)
+        e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], r.random() < 0.05)
+        (px, py), ang = polar(x, d)
+        e.location = (px, py, 0)
+        e.rotation_euler.z = math.pi + ang + r.uniform(-0.6, 0.6)
+        s = r.uniform(0.95, 1.06) * ALTURA_COMUM
+        e.scale = (s, s, s)
+        alvo.objects.link(e)
+    for i in range(9000):                                           # a horda que a cena 1 atravessa: densa do muro até longe
+        x = r.uniform(-900, 900)
+        d = 26 + 1600 * r.random() ** 1.6
+        if any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 16 for c in cams):
+            continue
+        e = bpy.data.objects.new('mumia', None)
+        e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], r.random() < 0.04)
+        (px, py), ang = polar(x, d)
+        e.location = (px, py, 0)
+        e.rotation_euler.z = math.pi + ang + r.uniform(-0.5, 0.5)
+        s = r.uniform(0.95, 1.06) * ALTURA_COMUM
+        e.scale = (s, s, s)
+        alvo.objects.link(e)
+    e = bpy.data.objects.new('gigante_inicio', None)                # o zumbi gigante do começo da cena 1 (completo)
+    e.instance_type, e.instance_collection = 'COLLECTION', gigantes[1]
+    e.location = (*GIGANTE_INICIO, 0)
+    e.rotation_euler.z = math.pi + 0.35
+    e.scale = (ALTURA_COMUM,) * 3
+    alvo.objects.link(e)
+    e = bpy.data.objects.new('gigante_perto', None)                 # o gigante do fim da cena 1
+    e.instance_type, e.instance_collection = 'COLLECTION', gigantes[0]
+    e.location = (*GIGANTE_PERTO, 0)
+    e.rotation_euler.z = math.pi - 0.25
+    e.scale = (ALTURA_COMUM,) * 3
+    alvo.objects.link(e)
+    print('bonecos completos', conta[0], 'simples', conta[1], flush=True)
     return alvo
+
+
+# ---------------------------------------------------------------- a cidade do outro lado
+
+def mat_adobe():
+    """Barro/reboco de cidade de deserto: cada casa num tom (areia, ocre, terracota, branco gasto), com manchas e relevo leve."""
+    m = bpy.data.materials.new('adobe')
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    info = _no(nt, 'ShaderNodeObjectInfo')
+    tom = _no(nt, 'ShaderNodeValToRGB')
+    el = tom.color_ramp.elements
+    el[0].color, el[0].position = (0.62, 0.42, 0.24, 1), 0.0
+    el[1].color, el[1].position = (0.86, 0.74, 0.56, 1), 1.0
+    for pos, cor in ((0.35, (0.55, 0.28, 0.14, 1)), (0.7, (0.80, 0.58, 0.36, 1))):
+        e = el.new(pos)
+        e.color = cor
+    nt.links.new(info.outputs['Random'], tom.inputs['Fac'])
+    tc, ru = _no(nt, 'ShaderNodeTexCoord'), _no(nt, 'ShaderNodeTexNoise')
+    ru.inputs['Scale'].default_value = 0.15
+    nt.links.new(tc.outputs['Object'], ru.inputs['Vector'])
+    mx = _no(nt, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY')
+    mx.inputs['Factor'].default_value = 0.35
+    nt.links.new(tom.outputs['Color'], mx.inputs[6])
+    nt.links.new(ru.outputs['Color'], mx.inputs[7])
+    nt.links.new(mx.outputs[2], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.95
+    return m
+
+
+def _molde_casa(nome, w, d, h, cupula, torre, mats):
+    """Casa de deserto em uma malha: caixa, mureta no teto, janelinhas escuras, às vezes cúpula ou torre."""
+    import bmesh
+    bm = bmesh.new()
+
+    def bloco(c, t, mi):
+        r = bmesh.ops.create_cube(bm, size=1.0)
+        for v in r['verts']:
+            v.co = V((c[0] + v.co.x * t[0], c[1] + v.co.y * t[1], c[2] + v.co.z * t[2]))
+        for f in {f for v in r['verts'] for f in v.link_faces}:
+            f.material_index = mi
+    bloco((0, 0, h / 2), (w, d, h), 0)
+    for sx, sy, tw, td in ((0, d / 2, w, 1), (0, -d / 2, w, 1), (w / 2, 0, 1, d), (-w / 2, 0, 1, d)):   # mureta do terraço
+        bloco((sx, sy, h + 1.2), (tw, td, 2.4), 0)
+    andares = max(1, int(h / 14))
+    for k in range(andares):                                             # janelinhas escuras na frente e atrás
+        for i in range(max(1, int(w / 12))):
+            x = -w / 2 + (i + 0.5) * w / max(1, int(w / 12))
+            for y in (-d / 2 - 0.2, d / 2 + 0.2):
+                bloco((x, y, 7 + k * 14), (3, 0.6, 4.5), 1)
+    if cupula:
+        r = bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=8, radius=min(w, d) * 0.32)
+        for v in r['verts']:
+            v.co.z = max(v.co.z, 0) * 1.15 + h
+        for f in {f for v in r['verts'] for f in v.link_faces}:
+            f.material_index = 2
+    if torre:
+        bloco((w * 0.3, d * 0.2, h + 14), (5, 5, 28), 0)
+        r = bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=6, radius=3.4)
+        for v in r['verts']:
+            v.co = V((v.co.x + w * 0.3, v.co.y + d * 0.2, max(v.co.z, 0) * 1.4 + h + 28))
+        for f in {f for v in r['verts'] for f in v.link_faces}:
+            f.material_index = 2
+    me = bpy.data.meshes.new(nome)
+    bm.to_mesh(me)
+    bm.free()
+    for m in mats:
+        me.materials.append(m)
+    return me
+
+
+def cidade(r):
+    """A cidade falsa do lado de dentro [usuário, 22/12/2026: "do outro lado do muro, faça uma cidade falsa. nem coloque muitos detalhes.
+    é só para prencher. use uma cidade estilo deserto"]: 10 moldes de casa repetidos (malha compartilhada), mais altos no meio."""
+    mats = [mat_adobe(), mat_cor('janela_escura', (0.03, 0.025, 0.02), 1.0), mat_cor('cupula', (0.78, 0.62, 0.36), 0.5)]
+    moldes = [_molde_casa(f'casa_deserto{k}', r.uniform(24, 46), r.uniform(22, 40), r.choice((14, 28, 28, 42)), k % 4 == 1, k % 5 == 3, mats) for k in range(10)]
+    col = bpy.data.collections.new('cidade')
+    bpy.context.scene.collection.children.link(col)
+    n = 0
+    y = ESPESSURA / 2 + 60
+    while y < CENTRO.y + RAIO:
+        x = -RAIO + r.uniform(0, 30)
+        while x < RAIO:
+            if r.random() < 0.88 and (V((x, y)) - CENTRO).length < RAIO - ESPESSURA - 70:
+                o = bpy.data.objects.new('casa', r.choice(moldes))
+                meio = max(0.0, 1 - (V((x, y)) - CENTRO).length / RAIO)
+                s = r.uniform(0.9, 1.15)
+                o.location = (x + r.uniform(-6, 6), y + r.uniform(-6, 6), 0)
+                o.rotation_euler.z = r.choice((0, math.pi / 2, math.pi, -math.pi / 2)) + r.uniform(-0.05, 0.05)
+                o.scale = (s, s, s * (1 + meio * r.uniform(0, 1.6)))
+                col.objects.link(o)
+                n += 1
+            x += r.uniform(46, 62)
+        y += r.uniform(48, 64)
+    for k in range(7):                                                   # uns palácios com cúpula grande, para a silhueta
+        o = bpy.data.objects.new('palacio', moldes[1])
+        o.location = (*(CENTRO + V((r.uniform(-900, 900), r.uniform(-900, 900)))), 0)
+        o.scale = (3.2, 3.2, 3.0)
+        col.objects.link(o)
+    print('casas', n, flush=True)
 
 
 # ---------------------------------------------------------------- luz e câmera
@@ -474,7 +757,7 @@ def ceu(cena):
     nt.links.new(mx.outputs[2], bg.inputs['Color'])
     bg.inputs['Strength'].default_value = 1.0
     sol = bpy.data.lights.new('sol', 'SUN')
-    sol.energy, sol.color, sol.angle = 5.0, (1.0, 0.90, 0.76), math.radians(1.5)
+    sol.energy, sol.color, sol.angle = 4.2, (1.0, 0.86, 0.68), math.radians(1.5)
     o = bpy.data.objects.new('sol', sol)
     cena.collection.objects.link(o)
     o.rotation_euler = (math.radians(55), 0, math.radians(-38))         # sol alto de lado: sombras duras e compridas, como na referência
@@ -511,7 +794,36 @@ VISTAS = {
     '2-base': ((40, -150, 7), (-30, FACE_Y, 60), 20),
     '3-de-cima': ((-900, -900, 520), (200, -60, 60), 28),
     '4-multidao': ((-80, -130, 16), (500, -50, 70), 24),
+    '5-anel': ((-1400, -2600, 1900), (0, 2300, 0), 24),
 }
+
+
+# cena 1 [usuário, 22/12/2026]: "mostrar a horda [...] com a camera de longe, ai a camera vai chegando perto indo em direcao ao muro.
+# Coloque umas [...] fortes no meio também [...] e depois vai aproximando para elas cavando a parede."  (quadro, posição, mira, lente)
+CENA1 = [(1, (-66, -726, 4), (-30, -640, 26), 20),           # [usuário: "ela começa a sair de baixo. do lado de um zumbi gigante. ai ela sobe um pouco,
+         (45, (-62, -712, 46), (-10, -300, 70), 22),          #  vai mostra a horda, o muro e depois ela já desse indo nos zumbis e mumias cavando a parede"]
+         (95, (-40, -560, 150), (0, -40, 110), 24),
+         (150, (-26, -220, 32), (10, FACE_Y - 20, 25), 26),
+         (190, (-22, -118, 9), (6, FACE_Y - 8, 14), 28)]
+GIGANTE_INICIO = (-44, -704)                               # o zumbi gigante do lado da câmera no começo
+GIGANTE_PERTO = (14, FACE_Y - 46)                          # um gigante bem no fim do caminho da câmera
+
+
+def camera_cena1(cena):
+    c = bpy.data.cameras.new('cam_cena1')
+    c.clip_end = 40000
+    o = bpy.data.objects.new('cam_cena1', c)
+    cena.collection.objects.link(o)
+    for f, pos, mira, lente in CENA1:
+        o.location = pos
+        o.rotation_euler = (V(mira) - V(pos)).to_track_quat('-Z', 'Y').to_euler()
+        c.lens = lente
+        o.keyframe_insert('location', frame=f)
+        o.keyframe_insert('rotation_euler', frame=f)
+        c.keyframe_insert('lens', frame=f)
+    cena.camera = o
+    cena.frame_start, cena.frame_end = 1, CENA1[-1][0]
+    return o
 
 
 def monta():
@@ -521,14 +833,18 @@ def monta():
     r = random.Random(16)
     mp = mat_muro()
     muro(mp, r)
-    buracos(r, bpy.data.materials['pedra_natural'])
+    buracos(r, mat_pedra())
     chao()
+    cidade(r)
     ferro, cabo = mat_cor('ferro', (0.06, 0.06, 0.065), 0.45), mat_cor('cabo', (0.22, 0.12, 0.05), 0.7)
     tons = [(0.31, 0.26, 0.18), (0.27, 0.24, 0.19), (0.32, 0.25, 0.16), (0.29, 0.245, 0.18)]
     pasta = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'rostos-s16')
     os.makedirs(pasta, exist_ok=True)
-    moldes = [molde_completo(k, pasta) for k in range(6)]      # o padrão aprovado; o molde simples ficou só de reserva
-    multidao(r, moldes)
+    moldes = [molde_completo(k, it, pasta) for k, it in enumerate(ELENCO)]
+    gigantes = [molde_completo(k + 3, it, pasta) for k, it in enumerate(GIGANTES)]
+    simples = [molde_simples(k, c) for k, c in enumerate(SIMPLES)]
+    simples_g = [molde_simples(k, c, True, bate=(k == 0)) for k, c in enumerate(SIMPLES_G)]
+    multidao(r, moldes, gigantes, simples=simples, simples_g=simples_g)
     ceu(cena)
     cena.render.engine = 'CYCLES'
     cena.cycles.device = 'GPU'
@@ -536,7 +852,7 @@ def monta():
     cena.cycles.max_bounces, cena.cycles.volume_bounces = 6, 0
     cena.render.fps = QPS
     cena.view_settings.view_transform = 'AgX'
-    cena.view_settings.look = 'AgX - Medium High Contrast'
+    cena.view_settings.look = 'AgX - Punchy'
     pref = bpy.context.preferences.addons['cycles'].preferences
     pref.compute_device_type = 'OPTIX'
     pref.get_devices()
@@ -552,12 +868,30 @@ if __name__ == '__main__':
     ap.add_argument('--amostras', type=int, default=32)
     ap.add_argument('--quadro', type=int, default=20)
     ap.add_argument('--vistas', default=','.join(VISTAS))
+    ap.add_argument('--cena1', action='store_true', help='renderiza a cena 1 em quadros q0001.png...')
+    ap.add_argument('--quadros', default='', help='lista (1,60,120) ou faixa (1-90)')
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
     cena = monta()
     cena.render.resolution_x, cena.render.resolution_y = map(int, a.res.split('x'))
     cena.cycles.samples = a.amostras
-    cena.frame_set(a.quadro)
     os.makedirs(a.saida, exist_ok=True)
+    if a.cena1:
+        camera_cena1(cena)
+        if '-' in a.quadros:
+            i, j = map(int, a.quadros.split('-'))
+            lista = range(i, j + 1)
+        else:
+            lista = [int(x) for x in a.quadros.split(',')] if a.quadros else range(1, CENA1[-1][0] + 1)
+        for f in lista:
+            arq = os.path.join(a.saida, f'q{f:04d}.png')
+            if os.path.exists(arq):
+                continue
+            cena.frame_set(f)
+            cena.render.filepath = arq
+            bpy.ops.render.render(write_still=True)
+            print('OK', f, flush=True)
+        sys.exit(0)
+    cena.frame_set(a.quadro)
     for nome in a.vistas.split(','):
         camera(cena, *VISTAS[nome])
         cena.render.filepath = os.path.join(a.saida, nome + '.png')

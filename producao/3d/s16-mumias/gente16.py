@@ -124,7 +124,7 @@ def picareta(J, lado='d', graus=16, esc=1.0):
         prende(o, J['ombro_' + lado])
 
 
-def zumbi(nome, roupa='#5b6b7a', calca='#3a3f48', pele='#7f9a7a', semente=4, porte=(1.0, 1.0, 1.0), picareta_=True):
+def zumbi(nome, roupa='#5b6b7a', calca='#3a3f48', pele='#7f9a7a', semente=4, porte=(1.0, 1.0, 1.0), picareta_=True, pega=16):
     """Zumbi no estilo da referência do usuário ("Zombies Chase Sounds", no Drive): pele cinza-esverdeada, cabelo escuro bagunçado,
     olho branco de pupila pequena, boca aberta com dentes, roupa desbotada rasgada e manchada."""
     F = 0.32
@@ -153,11 +153,11 @@ def zumbi(nome, roupa='#5b6b7a', calca='#3a3f48', pele='#7f9a7a', semente=4, por
                 f(1, 2, [(1, roupa)], F, 0, semente + 2, rasgado(pele)), f(2, 1, [(1, roupa)], F), membro(roupa, 0.55, 3), membro(calca, 0.92, 4), pele, F, 'castanho')
     (G.espetado if r0.random() < 0.5 else G.tigela)(J, 'negro')
     if picareta_:
-        picareta(J, graus=16)
+        picareta(J, graus=pega)
     return G.escala(J, *porte)
 
 
-def gigante(nome, base='mumia', semente=9, ferramenta='mao'):
+def gigante(nome, base='mumia', semente=9, ferramenta='mao', pega=16):
     """Gigante do meio da horda [usuário, 22/12/2026: "é só fazer o boneco maior e um pouco mais forte, com uma ferramenta maior nas costas
     ou sendo segurada na mão"]: o mesmo boneco com ombros e braços mais grossos, 1,35 vez mais alto (2,30 m contra 1,70 m), e uma
     picareta enorme na mão ou uma marreta nas costas."""
@@ -174,7 +174,7 @@ def gigante(nome, base='mumia', semente=9, ferramenta='mao'):
     b = J['raiz'].matrix_world.translation
     mad, fer = mat('picareta_cabo', '#6b4a2b', 0.7), mat('picareta_ferro', '#3d3f44', 0.4, metal=1.0)
     if ferramenta == 'mao':                                                 # picareta enorme na mão
-        picareta(J, graus=16, esc=1.7)
+        picareta(J, graus=pega, esc=1.7)
     else:                                                                   # marreta enorme atravessada nas costas
         cabo = forma(nome + '_marreta_cabo', 'cilindro', b + V((0, 0.75, 3.1)), mad, giro=(0, math.radians(50), 0), vertices=12, radius=0.12, depth=4.6)
         prende(cabo, J['tronco'])
