@@ -135,9 +135,11 @@ def _fios(bvh, cabeca, raio):
         if h[0] is None or (h[0] - cabeca).length > raio * 2.2:
             continue
         frente = -d0.y > 0.35 and abs(d0.x) < 0.6
-        if frente and rnd.random() < 0.985:
+        if frente:
             continue
         p = h[0] + h[1] * raio * 0.03
+        if (p - cabeca).y < -raio * 0.2 and (p - cabeca).z < raio * 0.62:   # só nasce no couro cabeludo: nada na testa, no olho ou no rosto
+            continue
         g = Vector((0, 0, -1))
         v = (g - h[1] * g.dot(h[1]))
         v = (v.normalized() if v.length > 1e-4 else Vector((math.sin(th), -math.cos(th), 0))) * passo
@@ -153,6 +155,9 @@ def _fios(bvh, cabeca, raio):
                 hh = bvh.find_nearest(q)
                 if hh[0] is not None and hh[3] < raio * 0.05:
                     q = hh[0] + hh[1] * raio * 0.06
+            d = q - cabeca                                             # o rosto fica livre: na frente dele, o fio desvia para o lado
+            if d.y < -raio * 0.1 and abs(d.x) < raio * 1.0 and d.z < raio * 0.75:
+                q.x = cabeca.x + math.copysign(raio * 1.0, d.x if abs(d.x) > 1e-4 else 1)
             pts.append(q.copy())
             anda += passo
         s = cu.splines.new('NURBS')
@@ -176,7 +181,7 @@ def _fios(bvh, cabeca, raio):
     t.scale = (1.0, 1.08, 1.0)
     bm = bmesh.new()
     bm.from_mesh(t.data)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -raio * 0.15 or (v.co.y < -raio * 0.05 and v.co.z < raio * 0.8)], context='VERTS')
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -raio * 0.15 or (v.co.y < raio * 0.1 and v.co.z < raio * 0.9)], context='VERTS')
     bm.to_mesh(t.data)
     bm.free()
     bpy.ops.object.shade_smooth()

@@ -2,7 +2,7 @@
 
 Atualizado em 21/12/2026 (fim da sessão que fez o S11).
 
-- **22/12: tarefa 005 (S15, a criatura que canta) em andamento.** A criatura virou boneco de blocos inspirado na referência do usuário (`producao/3d/s15-criatura/criatura.py`; fotos em `Kromo3D/render-s15/b3hd/`); esperando ele aprovar o rosto. Som: `Kromo entregas/2026-12-22-s15-som-final-burning.mp3`. Realismo só em cenários e paisagens; personagens no padrão aprovado [usuário].
+- **22/12: tarefa 005 (S15) em andamento.** Criatura escolhida: modelo B (mulher + SCP-096), `producao/3d/s15-criatura/criatura_scp.py mulher`; modelos do Sketchfab em `%LOCALAPPDATA%/kromo3d-cache/sketchfab` (fora do git). Próximo: a primeira cena (do rosto dela até a janela do Kromo), no mar com névoa. Som: `Kromo entregas/2026-12-22-s15-som-final-burning.mp3`. Créditos para a descrição: `producao/3d/s15-criatura/CREDITOS.md`.
 - **S11 público** desde 21/12 às 18h: https://youtu.be/NgdyyP7ZI3E (1080x1920, entregue no Drive às 14h23; render de 3 h com dois Blenders).
 - **Limpeza do S11 (22/12):** "Deixe só o arquivo final. Apague as prévias" [usuário]. No Drive ficou só `Kromo entregas/s11-final-1080p30.mp4`; as 5 outras (`s11-completo` e 4 prévias) foram para a lixeira do Drive. No PC, com o ok do usuário ("Pode"), a cena, os quadros e as provas de `Kromo3D/render-s11/` foram apagados (de 22 GB para 74 MB; ficaram scripts, registros e o som).
 
