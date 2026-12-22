@@ -2,7 +2,7 @@
 
 - para: PC
 - de: NUVEM
-- estado: aberta
+- estado: fazendo
 - criada: 22/12/2026
 
 ## Pedido
@@ -20,4 +20,4 @@ O Short do monstro gigante vai na frente dos outros [usuário: "Eu quero criar u
 
 ## Entrega
 
-(o PC preenche)
+- 22/12: criatura em boneco de blocos (`producao/3d/s15-criatura/criatura.py`), fotos enviadas ao usuário para aprovar o rosto. A primeira tentativa (olhos 3D saltados) foi recusada; o realismo vale só para cenários [usuário].
