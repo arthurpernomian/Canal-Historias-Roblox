@@ -139,34 +139,43 @@ def _malha_avaliada(corpo):
 
 
 def _fios(vs, fs, cab_idx, bvh, cabeca, raio, cima):
-    """Cabelo preto, liso e comprido: nasce no couro cabeludo (alto, lados e nuca; nunca na testa nem no rosto) e cai reto pelo peso."""
+    """Cabelo preto, liso e comprido, com colisão: nasce no couro cabeludo (nunca na testa nem no rosto), cai reto pelo peso,
+    bate no corpo sem atravessar e não entra na frente do rosto (escorrega pela lateral). Tudo nas direções da própria cabeça."""
+    nariz = max((vs[i] for i in cab_idx), key=lambda v: -(v - cabeca).y)
+    f = (nariz - cabeca) - cima * (nariz - cabeca).dot(cima)
+    f.normalize()                                                      # para onde o rosto olha
+    r = cima.cross(f).normalized()                                     # o lado da cabeça
+    loc = lambda q: ((q - cabeca).dot(r), (q - cabeca).dot(f), (q - cabeca).dot(cima))  # noqa: E731
+    tras = -f
+    tras.z = min(tras.z, 0.0)
+    tras.normalize()                                                   # "para trás" nunca aponta para cima
     cset = set(cab_idx)
     couro = []
-    for f in fs:
-        if all(i in cset for i in f):
-            c = sum((vs[i] for i in f), Vector()) / len(f)
-            d = c - cabeca
-            if d.dot(cima) > -raio * 0.15 and not (d.y < -raio * 0.1 and d.dot(cima) < raio * 0.62):
-                couro.append(f)
+    for fc in fs:
+        if all(i in cset for i in fc):
+            x, y, z = loc(sum((vs[i] for i in fc), Vector()) / len(fc))
+            if z > -raio * 0.1 and not (y > -raio * 0.05 and z < raio * 0.80):    # sem testa, sem rosto, sem orelha da frente
+                couro.append(fc)
     m = bpy.data.materials.new('criatura_cabelo_fio')
     m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (0.008, 0.008, 0.009, 1)
     b.inputs['Roughness'].default_value, b.inputs['Coat Weight'].default_value = 0.3, 0.6
-    # a touca: a própria casca do couro cabeludo, um pouco para fora
-    bm = bmesh.new()
+    bm = bmesh.new()                                                   # a touca: a casca do couro cabeludo, com a borda escondida embaixo dos fios
     mapa = {}
-    for f in couro:
-        for i in f:
+    for fc in couro:
+        for i in fc:
             if i not in mapa:
                 mapa[i] = bm.verts.new(vs[i])
         try:
-            bm.faces.new([mapa[i] for i in f])
+            bm.faces.new([mapa[i] for i in fc])
         except ValueError:
             pass
     bm.normal_update()
     for v in bm.verts:
-        v.co += v.normal * raio * 0.035
+        v.co += v.normal * raio * (0.03 if not v.is_boundary else 0.005)
+    for _ in range(3):
+        bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if v.is_boundary], factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     me = bpy.data.meshes.new('criatura_touca')
     bm.to_mesh(me)
     bm.free()
@@ -175,36 +184,55 @@ def _fios(vs, fs, cab_idx, bvh, cabeca, raio, cima):
     for p in me.polygons:
         p.use_smooth = True
     me.materials.append(m)
-    # os fios
+
+    folga = raio * 0.07
+
+    def colide(q):
+        for _ in range(4):                                             # bate no corpo e não atravessa
+            hh = bvh.find_nearest(q)
+            if hh[0] is None or hh[3] >= folga:
+                break
+            dentro = (q - hh[0]).dot(hh[1]) < 0
+            q = hh[0] + hh[1] * folga * (1.0 if not dentro else 1.2)
+        return q
+
+    def no_rosto(q):                                                   # a frente do rosto é proibida para o fio
+        x, y, z = loc(q)
+        return y > -raio * 0.25 and abs(x) < raio * 1.0 and -raio * 2.4 < z < raio * 0.7
+
     cu = bpy.data.curves.new('criatura_fios', 'CURVE')
     cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.resolution_u = '3D', raio * 0.0045, 1, 4
-    passo = raio * 0.25
-    for k in range(4200):
-        f = rnd.choice(couro)
-        w = [rnd.random() for _ in f]
-        p = sum((vs[i] * a for i, a in zip(f, w)), Vector()) / sum(w)
+    passo = raio * 0.2
+    feitos = 0
+    for k in range(12000):
+        if feitos >= 4500:
+            break
+        fc = rnd.choice(couro)
+        w = [rnd.random() for _ in fc]
+        p = sum((vs[i] * a for i, a in zip(fc, w)), Vector()) / sum(w)
         hh = bvh.find_nearest(p)
         nrm = hh[1] if hh[0] is not None else (p - cabeca).normalized()
         p = p + nrm * raio * 0.04
-        g = Vector((0, 0, -1)) if (p - cabeca).y > 0 else Vector((0, 1, -0.25))   # a frente vai penteada para trás antes de cair
+        _, py, _ = loc(p)
+        g = Vector((0, 0, -1)) if py < -raio * 0.3 else (tras * 0.8 + Vector((0, 0, -0.3)))   # a frente do couro vai penteada para trás
         v = g - nrm * g.dot(nrm)
         v = (v.normalized() if v.length > 1e-3 else nrm) * passo
-        tras = (p - cabeca).y <= 0
         comp = raio * rnd.uniform(5.5, 7.0)
         pts, q, anda = [p.copy()], p.copy(), 0.0
         while anda < comp:
-            if tras and (q - cabeca).y < raio * 0.35:                  # ainda no alto da cabeça: segue para trás, colado
-                v = v * 0.8 + Vector((0, passo * 0.5, -passo * 0.1))
+            if loc(q)[1] > -raio * 0.3 and loc(q)[2] > -raio * 0.2:   # ainda no alto: segue para trás, colado
+                v = v * 0.8 + (tras * 0.5 + Vector((0, 0, -0.15))) * passo
             else:
                 v = v * 0.55 + Vector((rnd.uniform(-1, 1) * passo * 0.02, rnd.uniform(-1, 1) * passo * 0.02, -passo * 0.9))   # liso: cai reto pelo peso
             v = v.normalized() * passo
-            q = q + v
-            for _ in range(3):
-                hh = bvh.find_nearest(q)
-                if hh[0] is not None and hh[3] < raio * 0.05:
-                    q = hh[0] + hh[1] * raio * 0.06
+            q = colide(q + v)
             pts.append(q.copy())
             anda += passo
+        for _ in range(3):                                             # alisa o fio e confere a colisão de novo (sem degraus)
+            pts = [pts[0]] + [colide((pts[n - 1] + pts[n] * 2 + pts[n + 1]) / 4) for n in range(1, len(pts) - 1)] + [colide(pts[-1])]
+        if any(no_rosto(q) for q in pts[1:]) or any(b.z > a.z + passo * 0.3 for a, b in zip(pts[2:], pts[3:])):
+            continue                                                   # passaria na frente do rosto ou subiria: esse fio não nasce
+        feitos += 1
         s = cu.splines.new('NURBS')
         s.points.add(len(pts) - 1)
         for n, (pt, qq) in enumerate(zip(s.points, pts)):
