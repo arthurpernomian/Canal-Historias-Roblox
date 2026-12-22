@@ -1710,3 +1710,4 @@ mude de sessão".
 - **22/12/2026 — S15: fundo Molina** [usuário: "Fundo Molina"]. Trilha final no Drive: `Kromo entregas/2026-12-22-s15-som-final-molina.mp3` (133,0 s, −11,4 LUFS).
 - **22/12/2026 — S15: o fundo muda para a Burning Memory** [usuário: "Eu quero o burning memory"], no lugar da Molina. Trilha final: Drive `Kromo entregas/2026-12-22-s15-som-final-burning.mp3`. A da Molina fica no Drive, mas **não vale**.
 - 22/12/2026 [PC]: S11: cena, quadros e provas de `Kromo3D/render-s11/` apagados do PC ("Pode" [usuário]); 22 GB liberados.
+- **22/12/2026 — Regra: nunca apagar o vídeo pronto**, em todas as sessões e em todos os projetos [usuário: "Na regra sobre apagar os arquivos, eu quero que você sempre deixe o vídeo pronto sem apagar. Apenas isso. Em todas as sessões e em todos os projetos"]. Na limpeza, só saem cenas, quadros, testes, prévias e cópias; o vídeo final fica. O `s11-final-1080p30.mp4` (Drive, `Kromo entregas`) fica guardado.
