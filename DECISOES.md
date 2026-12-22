@@ -1704,3 +1704,4 @@ mude de sessão".
 - **22/12/2026 — S15 "A criatura que canta"** (ideia do usuário, nas palavras dele em `roteiros/s15-a-criatura-que-canta/historia.md`). O rosto da criatura fica **nosso** e não o da Momo (aprovado: "Rosto nosso" [usuário]): a Momo tem dono e virou a "Momo challenge", que o YouTube derruba. As crianças que somem voltam no fim (sem morte). Voz Kile v4 gerada (132 s). Tarefa 005 para o PC.
 - **22/12/2026 — S15: rosto da criatura nosso, não o da Momo** [usuário: "Rosto nosso"].
 - **22/12/2026 — S15: roteiro aprovado** [usuário: "está aprovado o roteiro"].
+- **22/12/2026 — S15: a canção da criatura é a Isabella's Lullaby, mais assustadora** [usuário: "use a canção isabella lubally, mas deixe um pouco mais assustadora"]. Duas versões (A e B) mandadas para ele escolher; receita em `roteiros/s15-a-criatura-que-canta/som-3d/LEIAME.md`. A melodia feita por código ficou guardada.

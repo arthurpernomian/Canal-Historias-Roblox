@@ -161,8 +161,7 @@ A música começa no 1º segundo (regra do Kromo Lore).
 
 - **Fundo de monstro:** a **Burning Memory** (`cerebro/musicas-3d.md`: "monstro horripilante ou vale da estranheza") nas partes 1, 4 e 5. Na casa e no
   final, base calma.
-- **A canção dela:** uma melodia **nossa**, de ninar, sem letra, numa caixinha de música distante. Feita **por código** (`som-3d/cancao.py`, caixinha de música desafinada com eco, 93 s; os créditos da ElevenLabs são só para a
-  narração), nunca copiada de uma canção que já existe.
+- **A canção dela:** a **Isabella's Lullaby**, mais grave, mais lenta e com eco, para ficar mais assustadora [usuário, 22/12]. Receita em `som-3d/LEIAME.md`.
 - **O canto do Kromo:** a voz do Kromo cantarolando desafinado.
 
 | Trecho | Camadas da música | Efeitos presos à palavra |
