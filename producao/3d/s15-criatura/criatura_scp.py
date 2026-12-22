@@ -345,6 +345,7 @@ def _vestido(vs, fs, tronco, quadril, joelho, z_barra):
 
 
 SEM_CABELO = bool(os.environ.get('SEM_CABELO'))
+OLHOS = os.environ.get('CRIATURA_OLHOS', 'leitoso')                # 'leitoso' ou 'preto'
 
 
 # ---------------------------------------------------------------- olhos que observam, boca com cor e dentes [usuário, 22/12/2026]
@@ -499,6 +500,20 @@ def _olhos(corpo):
     xs = sorted(p.x - p.z for p in pts)                                # a cabeça tombada: um olho fica acima e à esquerda do outro
     corte = xs[len(xs) // 2]
     branco = _mat('olho_branco', (0.70, 0.67, 0.58), 0.15, 0.1, 1.0)
+    if OLHOS == 'preto':                                                 # olho todo preto e molhado [usuário: "deixe os olhos totalmente pretos para eu ver"]
+        branco = _mat('olho_preto', (0.004, 0.004, 0.005), 0.08, 0.0, 1.0)
+        eo.data.materials.clear()
+        eo.data.materials.append(branco)
+        olhares = []
+        for lado in (0, 1):
+            g = [p for p in pts if (p.x - p.z > corte) == bool(lado)]
+            c = sum(g, Vector()) / len(g)
+            olhar = bpy.data.objects.new('olhar', None)
+            bpy.context.scene.collection.objects.link(olhar)
+            olhar.location = c
+            olhar['raio'] = sum((p - c).length for p in g) / len(g)
+            olhares.append(olhar)
+        return olhares
     eo.data.materials.clear()
     eo.data.materials.append(branco)
     iris_m = bpy.data.materials.new('iris')
