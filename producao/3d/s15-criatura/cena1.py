@@ -402,6 +402,107 @@ def porto():
 
 # ---------------------------------------------------------------- o quarto do Kromo, com a janela para o mar
 
+def _tri(nome, a, b, c, m):
+    me = bpy.data.meshes.new(nome)
+    me.from_pydata([a, b, c], [], [(0, 1, 2)])
+    o = bpy.data.objects.new(nome, me)
+    bpy.context.scene.collection.objects.link(o)
+    me.materials.append(m)
+    o['vestido'] = True
+    return o
+
+
+def casa_kromo_fora(y, piso, L, Hj, jz):
+    """A casa do Kromo por fora [usuário, 22/12/2026: "quero uma casa maior nesse mesmo estilo medieval. mas a dele vai ser mais bonita"].
+    Maior que as vizinhas: o quarto no térreo e mais três andares que avançam sobre a frente, reboco claro com vigas de madeira aparentes
+    (enxaimel), janelas com venezianas verdes e floreiras, lampiões na parede, telhado de ardósia com duas janelinhas e chaminé de pedra.
+    Medidas no tamanho do quarto (a casa toda depois fica com 0,3)."""
+    W, D, H = 130, 84, 34                                                # largura, fundo, altura de cada andar
+    reboco = mat('kromo_reboco', (0.66, 0.60, 0.50), 0.9)
+    viga = madeira('kromo_viga', (0.10, 0.06, 0.035), 3)
+    verde = mat('kromo_veneziana', (0.06, 0.20, 0.09), 0.6)
+    branco = mat('kromo_moldura', (0.80, 0.78, 0.72), 0.6)
+    jan_m = mat('kromo_janela', (0.03, 0.03, 0.03), 0.1, emite=(1.0, 0.62, 0.28), forca=6.0)
+    pedra = ILHA.mat_textura('kromo_pedra', 'rock_wall_08', 0.08)
+    ard = ILHA.mat_telhado()
+    flor = [mat('flor_vermelha', (0.55, 0.04, 0.05), 0.7), mat('flor_amarela', (0.7, 0.55, 0.08), 0.7), mat('folha', (0.06, 0.18, 0.05), 0.8)]
+    luz = mat('kromo_lampiao', (1, 0.8, 0.5), 0.3, emite=(1.0, 0.65, 0.3), forca=14.0)
+    fy = y + 1.6                                                         # a frente do térreo
+    # térreo: base de pedra, fachada em volta da janela, vigas
+    caixa('k_base', (W + 4, D + 4, 8), (0, fy - D / 2, piso - 3), pedra)
+    lado = (W - L - 6) / 2
+    for sx in (-1, 1):
+        caixa('k_fach_l', (lado, 1.2, H), (sx * (L / 2 + 3 + lado / 2), fy, piso + H / 2), reboco)
+    caixa('k_fach_b', (L + 6, 1.2, 15 - Hj / 2 - 1.2), (0, fy, piso + (15 - Hj / 2 - 1.2) / 2), reboco)
+    caixa('k_fach_c', (L + 6, 1.2, H - 15 - Hj / 2 - 1.2), (0, fy, piso + 15 + Hj / 2 + 1.2 + (H - 15 - Hj / 2 - 1.2) / 2), reboco)
+    for sx in (-1, 1):                                                   # paredes de lado e de trás do térreo
+        caixa('k_lado', (1.2, D, H), (sx * W / 2, fy - D / 2, piso + H / 2), reboco)
+    caixa('k_tras', (W, 1.2, H), (0, fy - D, piso + H / 2), reboco)
+
+    def vigas(z0, frente, larg, h):
+        caixa('k_viga_h', (larg + 2, 2.4, 2.6), (0, frente + 0.9, z0 + 1.3), viga)
+        caixa('k_viga_h', (larg + 2, 2.4, 2.6), (0, frente + 0.9, z0 + h - 1.3), viga)
+        n = 8
+        for i in range(n + 1):
+            x = -larg / 2 + larg * i / n
+            if abs(x) < L / 2 + 5 and z0 == piso:
+                continue                                                 # a janela do Kromo fica livre
+            caixa('k_viga_v', (2.2, 2.4, h), (x, frente + 0.9, z0 + h / 2), viga)
+            if i < n and i % 2 == 0 and not (z0 == piso and abs(x + larg / n / 2) < L / 2 + 10):
+                d = caixa('k_viga_d', (2.0, 2.2, math.hypot(larg / n, h) - 3), (x + larg / n / 2, frente + 0.9, z0 + h / 2), viga)
+                d.rotation_euler.y = math.atan2(larg / n, h) * (1 if (i // 2) % 2 else -1)
+
+    vigas(piso, fy, W, H)
+    # três andares, cada um avança 4 para a frente
+    for k in range(1, 4):
+        z0 = piso + H * k
+        frente = fy + 4 * k
+        caixa('k_andar', (W + 2 * k, D + 4 * k, H), (0, frente - (D + 4 * k) / 2, z0 + H / 2), reboco)
+        caixa('k_mao_francesa', (W + 2 * k + 3, 3, 3), (0, frente - 1, z0 - 1), viga)   # a viga que segura o andar que avança
+        vigas(z0, frente, W + 2 * k, H)
+        for xi, x in enumerate((-48, -16, 16, 48)):
+            zc = z0 + H * 0.52
+            caixa('k_janela', (10, 1, 15), (x, frente + 0.8, zc), jan_m)
+            caixa('k_moldura', (12.5, 1.6, 1.4), (x, frente + 1.0, zc + 8), branco)
+            caixa('k_moldura', (12.5, 1.6, 1.4), (x, frente + 1.0, zc - 8), branco)
+            caixa('k_moldura', (1.2, 1.4, 15), (x, frente + 1.2, zc), branco)
+            for sx in (-1, 1):
+                v = caixa('k_veneziana', (5, 0.8, 15.5), (x + sx * 8.8, frente + 1.4, zc), verde)
+                v.rotation_euler.z = sx * math.radians(18)
+            caixa('k_floreira', (12, 3.5, 3), (x, frente + 2.6, zc - 10), viga)
+            for f in range(7):
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rnd.uniform(1.0, 1.6),
+                                                      location=(x - 5 + f * 1.7, frente + 2.6 + rnd.uniform(-0.8, 0.8), zc - 8 + rnd.uniform(0, 1.2)))
+                bpy.context.object.data.materials.append(flor[(f + xi + k) % 3])
+    # lampiões de parede dos dois lados da janela do Kromo
+    for sx in (-1, 1):
+        caixa('k_lampiao_braco', (1, 5, 1), (sx * (L / 2 + 12), fy + 2.5, piso + 27), viga)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=1.8, depth=4.5, location=(sx * (L / 2 + 12), fy + 5, piso + 24.5))
+        bpy.context.object.data.materials.append(luz)
+    # telhado: duas águas bem inclinadas, cumeeira ao longo da frente
+    topo = piso + H * 4
+    fr, tr = fy + 12, fy - D - 12
+    sub = 58
+    meio = (fr + tr) / 2
+    meia = (fr - tr) / 2 + 6
+    ang = math.atan2(sub, meia)
+    for sy in (-1, 1):
+        t = caixa('k_telhado', (W + 22, math.hypot(meia, sub) + 4, 2.2), (0, meio + sy * meia / 2, topo + sub / 2), ard)
+        t.rotation_euler.x = -sy * ang
+    for sx in (-1, 1):                                                   # as empenas
+        _tri('k_empena', (sx * (W / 2 + 3), fr - 4, topo), (sx * (W / 2 + 3), tr + 4, topo), (sx * (W / 2 + 3), meio, topo + sub - 3), reboco)
+    for x in (-34, 34):                                                  # duas janelinhas no telhado (água da frente)
+        zc = topo + 16
+        yc = fr - 16
+        caixa('k_agua_furtada', (16, 16, 16), (x, yc, zc), reboco)
+        caixa('k_jan_tel', (8, 1, 9), (x, yc + 8.2, zc), jan_m)
+        for sx in (-1, 1):
+            t = caixa('k_tel_agua', (13, 22, 1.6), (x + sx * 5.5, yc - 2, zc + 11), ard)
+            t.rotation_euler.y = sx * math.radians(42)
+    caixa('k_chamine', (10, 10, 50), (W / 2 - 22, meio - 10, topo + sub - 5), pedra)
+    caixa('k_chamine_topo', (13, 13, 3), (W / 2 - 22, meio - 10, topo + sub + 21), pedra)
+
+
 def quarto():
     """Parede de tábuas com a janela (moldura, vidro e cortinas), cama, prateleira, luminária; o Kromo de costas, olhando o mar."""
     antes = set(bpy.data.objects)
@@ -458,25 +559,7 @@ def quarto():
         bpy.context.scene.collection.objects.link(o)
         o.location = pos
         o.visible_camera = False                                       # a lâmpada não aparece como bola branca
-    # telhado e fachada de fora (a câmera chega pelo mar e vê a casa)
-    fach = ILHA.mat_reboco()                                            # por fora, igual às casas da vila
-    for sx in (-1, 1):                                                # fachada em quatro partes, em volta da janela
-        caixa('fach_l', (33, 1, 36), (sx * (L / 2 + 16.5 + 3), y + 1.6, piso + 17), fach)
-    caixa('fach_b', (L + 6, 1, 15 - Hj / 2 - 1.2), (0, y + 1.6, piso + (15 - Hj / 2 - 1.2) / 2), fach)
-    caixa('fach_c', (L + 6, 1, 34 - 15 - Hj / 2 - 1.2), (0, y + 1.6, piso + 15 + Hj / 2 + 1.2 + (34 - 15 - Hj / 2 - 1.2) / 2), fach)
-    # dois andares por cima do quarto, com janelas acesas, e o telhado de ardósia (a casa é alta e estreita como as vizinhas)
-    jan_m = mat('janela_vizinha', (0.03, 0.03, 0.03), 0.1, emite=(1.0, 0.62, 0.28), forca=6.0)
-    caixa('andares', (L + 72, 62, 44), (0, y - 29.4, piso + 34 + 22), fach)
-    for k, zz in enumerate((piso + 46, piso + 66)):
-        for xx in (-30, -10, 10, 30):
-            if (k + xx) % 3:
-                caixa('janela_cima', (6, 1, 9), (xx, y + 1.65, zz), jan_m)
-    caixa('janela_cima', (6, 1, 9), (-30, y + 1.65, piso + 18), jan_m)
-    caixa('janela_cima', (6, 1, 9), (30, y + 1.65, piso + 18), jan_m)
-    ard = ILHA.mat_telhado()
-    for sy in (-1, 1):
-        t = caixa('telhado', (L + 80, 42, 1.5), (0, y - 29.4 + sy * 15.5, piso + 78 + 13), ard)
-        t.rotation_euler.x = sy * math.radians(-40)
+    casa_kromo_fora(y, piso, L, Hj, j.z)
     novos = [o for o in bpy.data.objects if o not in antes]
     caixa_q = bpy.data.objects.new('quarto', None)
     bpy.context.scene.collection.objects.link(caixa_q)
@@ -542,7 +625,7 @@ def monta():
     JANELA = V((0, 400, ILHA.chao(0, 400) + 5.2))
     MG.oceano(cena, 600, z=0.0)
     raiz, cabeca, s = gigante()
-    ILHA.monta((0, 400), [(-38, 38, 380, 1200), (-18, 18, 360, 402)])   # a ilha nova, no arranjo das imagens do usuário
+    ILHA.monta((0, 400), [(-38, 38, 380, 1200), (-27, 27, 352, 412)])   # a ilha nova, no arranjo das imagens do usuário
     quarto()
     cam = camera(cena, cabeca, s)
     arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')

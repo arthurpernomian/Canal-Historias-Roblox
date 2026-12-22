@@ -329,6 +329,51 @@ def _copia(ob, pos, giro, esc=1.0):
 
 # ---------------------------------------------------------------- a ilha
 
+def _paralelepipedo(nt):
+    """Chão de paralelepípedo [usuário: "pedras de paralelepipedo no chão"]: pedras de uns 15 cm (Voronoi), cada uma num tom,
+    rejunte escuro e fundo, relevo. Feito em nós, sem baixar textura."""
+    b = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    tc = _no(nt, 'ShaderNodeTexCoord')
+    mp = _no(nt, 'ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (1.0, 1.6, 1.0)
+    nt.links.new(tc.outputs['Object'], mp.inputs[0])
+    vo = _no(nt, 'ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE')
+    vo.inputs['Scale'].default_value, vo.inputs['Randomness'].default_value = 1.7, 0.85
+    nt.links.new(mp.outputs[0], vo.inputs['Vector'])
+    vc = _no(nt, 'ShaderNodeTexVoronoi')
+    vc.inputs['Scale'].default_value, vc.inputs['Randomness'].default_value = 1.7, 0.85
+    nt.links.new(mp.outputs[0], vc.inputs['Vector'])
+    junta = _no(nt, 'ShaderNodeMapRange')
+    nt.links.new(vo.outputs['Distance'], junta.inputs[0])
+    junta.inputs[1].default_value, junta.inputs[2].default_value = 0.03, 0.12
+    tom = _no(nt, 'ShaderNodeValToRGB')
+    el = tom.color_ramp.elements
+    el[0].color, el[1].color = (0.10, 0.10, 0.10, 1), (0.30, 0.29, 0.26, 1)
+    x = el.new(0.5)
+    x.color = (0.18, 0.19, 0.18, 1)
+    nt.links.new(vc.outputs['Color'], tom.inputs[0])
+    ns = _no(nt, 'ShaderNodeTexNoise')
+    ns.inputs['Scale'].default_value, ns.inputs['Detail'].default_value = 0.4, 6
+    sujo = _no(nt, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY')
+    sujo.inputs['Factor'].default_value = 0.6
+    nt.links.new(tom.outputs[0], sujo.inputs[6])
+    nt.links.new(ns.outputs['Color'], sujo.inputs[7])
+    rj = _no(nt, 'ShaderNodeMix', data_type='RGBA')
+    nt.links.new(junta.outputs[0], rj.inputs['Factor'])
+    rj.inputs[6].default_value = (0.03, 0.03, 0.025, 1)
+    nt.links.new(sujo.outputs[2], rj.inputs[7])
+    nt.links.new(rj.outputs[2], b.inputs['Base Color'])
+    rg = _no(nt, 'ShaderNodeMapRange')                                   # pedra úmida brilha um pouco, o rejunte não
+    nt.links.new(junta.outputs[0], rg.inputs[0])
+    rg.inputs[3].default_value, rg.inputs[4].default_value = 0.95, 0.5
+    nt.links.new(rg.outputs[0], b.inputs['Roughness'])
+    bp = _no(nt, 'ShaderNodeBump')
+    bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = 0.8, 0.3
+    nt.links.new(junta.outputs[0], bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return b
+
+
 def terreno():
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=420, y_subdivisions=300, size=1, location=(0, -120, 0))
     g = bpy.context.object
@@ -343,7 +388,7 @@ def terreno():
     # pedra nas paredes dos degraus, chão de terra e pedrinha nos patamares
     m = bpy.data.materials.new('ilha_chao_s15')
     m.use_nodes, m['vestido'] = True, True
-    pedra, rua = mat_textura('pedra_tmp', 'rock_wall_08', 0.03), mat_textura('rua_tmp', 'stony_dirt_path', 0.02)
+    pedra, terra = mat_textura('pedra_tmp', 'rock_wall_08', 0.03), mat_textura('terra_tmp', 'stony_dirt_path', 0.02)
     nt = m.node_tree
     nt.nodes.remove(nt.nodes['Principled BSDF'])
     out = nt.nodes['Material Output']
@@ -371,9 +416,21 @@ def terreno():
                 nt.links.new(a.outputs[l.from_socket.identifier], b.inputs[l.to_socket.identifier])
         return next(mapa[n.name] for n in src.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
 
-    bp, br = copia_arvore(pedra), copia_arvore(rua)
+    bp, bt, bc = copia_arvore(pedra), copia_arvore(terra), _paralelepipedo(nt)
+    bpy.data.materials.remove(terra)
+    # terra e paralelepípedo misturados em manchas [usuário: "o chão misture esse chão de terra com o paralelepipedo"]
+    tcm = _no(nt, 'ShaderNodeTexCoord')
+    nm = _no(nt, 'ShaderNodeTexNoise')
+    nm.inputs['Scale'].default_value, nm.inputs['Detail'].default_value, nm.inputs['Roughness'].default_value = 0.035, 4, 0.6
+    nt.links.new(tcm.outputs['Object'], nm.inputs['Vector'])
+    mm = _no(nt, 'ShaderNodeMapRange')
+    nt.links.new(nm.outputs['Fac'], mm.inputs[0])
+    mm.inputs[1].default_value, mm.inputs[2].default_value = 0.46, 0.54
+    br = _no(nt, 'ShaderNodeMixShader')
+    nt.links.new(mm.outputs[0], br.inputs[0])
+    nt.links.new(bt.outputs[0], br.inputs[1])
+    nt.links.new(bc.outputs[0], br.inputs[2])
     bpy.data.materials.remove(pedra)
-    bpy.data.materials.remove(rua)
     geo = _no(nt, 'ShaderNodeNewGeometry')
     sz = _no(nt, 'ShaderNodeSeparateXYZ')
     nt.links.new(geo.outputs['Normal'], sz.inputs[0])
@@ -382,7 +439,7 @@ def terreno():
     rg.inputs[1].default_value, rg.inputs[2].default_value, rg.inputs[3].default_value, rg.inputs[4].default_value = 0.55, 0.85, 1.0, 0.0
     mix = _no(nt, 'ShaderNodeMixShader')
     nt.links.new(rg.outputs[0], mix.inputs[0])
-    nt.links.new(br.outputs[0], mix.inputs[1])
+    nt.links.new(br.outputs['Shader'], mix.inputs[1])
     nt.links.new(bp.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs['Surface'])
     g.data.materials.append(m)
@@ -411,7 +468,7 @@ def vila(foco, raio_detalhe, cam_livre):
     det, simp = moldes(12, True, mats), moldes(12, False, mats)
     for ob, *_ in det + simp:
         pass                                                             # os moldes ficam fora da cena
-    casas, livres = [], []
+    casas, livres, cargas = [], [], []
     passo = 21.0                                                         # grudadas umas nas outras
     y = -1050.0
     fila = 0
@@ -427,6 +484,9 @@ def vila(foco, raio_detalhe, cam_livre):
                     fora = math.atan2(py - CENTRO.y, px - CENTRO.x) + math.pi / 2   # frente para fora do morro
                     giro = math.atan2(math.sin(fora), math.cos(fora)) + rnd.uniform(-0.18, 0.18)
                     casas.append(_copia(ob, (px, py, z - 0.5), giro + math.pi, rnd.uniform(0.92, 1.1)))
+                    if perto and rnd.random() < 0.4:                              # barris e caixotes na frente das casas
+                        f = V((math.cos(giro - math.pi / 2), math.sin(giro - math.pi / 2)))
+                        cargas.append((px + f.x * (d / 2 + 5), py + f.y * (d / 2 + 5)))
                 else:
                     livres.append((px, py, z))
             elif z > 0.8:
@@ -434,7 +494,20 @@ def vila(foco, raio_detalhe, cam_livre):
             x += passo
         y += passo * 0.9
         fila += 1
+    for (x, y_) in [(l[0], l[1]) for l in livres if (V((l[0], l[1])) - foco).length < raio_detalhe] + cargas:
+        rua_cheia(x, y_, cam_livre)
     return casas, livres
+
+
+def rua_cheia(x, y, cam_livre):
+    """Um grupinho de barris, caixotes e sacos no chão da rua [usuário: "preencha com barris, caixotes"]."""
+    if any(a <= x <= b and c <= y <= d for (a, b, c, d) in cam_livre) or chao(x, y) < 1:
+        return
+    kits = [MG.kit('wooden_barrels_01'), MG.kit('wooden_crate_01'), MG.kit('wicker_basket_01')]
+    for i in range(rnd.randint(1, 4)):
+        px, py = x + rnd.uniform(-5, 5), y + rnd.uniform(-5, 5)
+        k = rnd.choices(kits, (5, 4, 2))[0]
+        MG.poe(k, (px, py, chao(px, py)), rnd.uniform(0, 6.3), rnd.uniform(0.85, 1.1), 'carga')
 
 
 def MG_madeira():
