@@ -332,3 +332,24 @@ segredos que se veem, os dois ganchos que mais seguram no Custki.
   cai toda vez que ela chega perto de uma certa colega.
 - **Pergunta:** quem está gastando a bateria dela?
 - **Short:** "NÃO DEIXE SUA BATERIA ZERAR 🔋"
+
+## Shorts 3D guardados (21/12/2026, ideias do usuário, palavras dele)
+
+O usuário mandou três ideias para fazer "uma de cada vez". Depois disse: "deixe essasa histórias salvas. Eu quero criar uma história com um monstro
+gigante primeiro" [usuário]. As três ficam guardadas na ordem em que ele mandou.
+
+- **S12, a cidade no céu** (roteiro pronto em `roteiros/s12-cidade-no-ceu/historia.md`; a voz Kile v4 foi gerada; referências em `referencias/`):
+  "Nessa cidade todo mundo mora no céu. A primeira cena vai mostrar nos primeiros segundos um zoom out do kromo mostrando uma ilha gigantesca no céu.
+  precisa ser muito grande. Essa cidade tem uma corrente que segura ela no chão, mas ninguém sabe que segura e nem como essa ilha flutua. além dessa ilha,
+  tem outras ilhas e todas elas se ligam no mesmo lugar. O kromo vai descer e o mundo vai ser um oceano gigante com varias criaturas do mar e uma cobra do
+  mar gigante" [usuário].
+- **S13, o muro da dança** (referência: `ideias/referencias/s13-muro-da-danca/01-cidade-cinza-x-natureza.png`, um lado cinza e outro florido):
+  "Nessa cidade tem um muro que separa todo mundo. De um lado fica só quem dança bem e do outro lado quem não consegue nem fazer um passinho. Nesse eu
+  quero que você faça os personagens dançarem estilo dancinhas e coloque músicas famosas por cima enquanto eles estiverem dançando. eu acho que no drive
+  tem um video de exemplo. Tem um portão bem no meio da cidade. Voce so pode dancar uma vez, depois uma marca fica em você e o portão nunca mais analisa a
+  sua dança. o kromo vai dancar tanto que algumas pessoas vão se juntar e fazer uma coreografia juntos. o portão vai acabar quebrando e no fim todo mundo
+  vai dançar junto" [usuário]. Atenção: música famosa tem dono e pode render reivindicação de direitos autorais, como a "Hey Kids" no S11.
+- **S14, a linha do roubo:** "Nessa cidade todo mundo tem uma linha que liga todo mundo, essa linha fica colorida toda vez que voce rouvba alguma coisa.
+  A primeira cena é a cena do kromo com a linha na cabeça e um zoom out mostrando milhares de linhas até o ceu de todos os moradores da cidade. O Rafa é um
+  menino da minha escola e o único que tem a linha colorida. Depois a gente vai descobrir que ele precisou roubar um remédio pro cachorrinho dele porque
+  ele mora sem os pais. agora, mais ninguém olha para a cor da sua linha e não julga o próximo sem conhecer a sua história" [usuário].
