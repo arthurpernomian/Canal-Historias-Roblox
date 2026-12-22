@@ -4,6 +4,7 @@ Atualizado em 21/12/2026, 14h UTC (KROMO · NUVEM, sessão nova).
 
 - **21/12, 14h UTC:** conferido o Drive (`Kromo entregas`): a versão 1080p do S11 **ainda não chegou** (só o `s11-completo.mp4` de 720x1280 e as prévias). Regras de voz e da Numbers (18/12) passadas para o `CLAUDE.md`; recados antigos movidos para `lidas/`.
 
+- **Próximo Short: um monstro gigante** [usuário, 21/12]; esperando a ideia dele. S12 (cidade no céu, roteiro e voz bruta), S13 (muro da dança) e S14 (linha do roubo) guardados em `ideias/banco-de-ideias.md`.
 - **S11 no ar** desde 21/12 18h no Kromoverso: https://youtu.be/NgdyyP7ZI3E (público às 18h10). Recado ao PC liberando a limpeza dos `s11-*` do Drive e da cena.
 - **KuBo:** "Exército das IAs" saiu em 17/12 22h24 (https://youtu.be/VYP38l98-G0). Nunca postar versão compactada (18/12).
 - **Qualidade:** exportação dos Shorts fica como está (21/12, "Manter como está").
