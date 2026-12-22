@@ -1700,3 +1700,4 @@ mude de sessão".
 - **21/12/2026 — Mudar de sessão:** "Crie a nova sessão sempre que eu pedir para mudar de sessão" [usuário]. A própria sessão termina ou registra as tarefas, faz o push e abre a nova.
 - **21/12/2026 — S11 às 18h de hoje** [usuário: "Postar às 18h"]: assim que chegar a versão 1080x1920 do PC. Se não chegar a tempo, avisar (não escolher outra hora).
 - 21/12/2026 [PC]: S11 refeito em 1080x1920 (mesma cena, câmera, luz e som do vídeo aprovado em 720) e público às 18h: https://youtu.be/NgdyyP7ZI3E [usuário: "Não será postado em 720p"; "Postar às 18h"]. Render em 3 h com dois Blenders (`fatia-1080.sh`). A limpeza pedida espera o ok do usuário, porque a permissão automática barrou o apagamento.
+- 22/12/2026 [PC]: S11: "Deixe só o arquivo final. Apague as prévias" [usuário]. O `s11-final-1080p30.mp4` fica no Drive; `s11-completo` e as 4 prévias foram para a lixeira do Drive.
