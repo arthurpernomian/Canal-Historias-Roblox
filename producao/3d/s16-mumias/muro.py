@@ -18,7 +18,7 @@ from mathutils import Vector as V
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 PH = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'polyhaven')
-ALTURA, METADE, ESPESSURA = 260.0, 5000.0, 80.0          # o muro: uns 73 m de alto
+ALTURA, METADE, ESPESSURA = 650.0, 5000.0, 80.0          # o muro: uns 180 m; o alto nunca entra no quadro da cena 1 [usuário: "não quero que mostre a cidade e nem o topo do muro"]
 PEDRAS_X = 2400.0                                         # pedras de verdade de -2400 a 2400 (ao longo do muro); fora disso, só o anel
 RAIO = 2600.0                                             # o muro é um círculo em volta da cidade [usuário, 22/12/2026: "eu quero que o muro tenha formado circualar"]
 CENTRO = V((0.0, -ESPESSURA / 2 + RAIO))                  # a face de fora passa por (0, FACE_Y): perto da câmera nada muda
@@ -808,9 +808,9 @@ VISTAS = {
 
 # cena 1 [usuário, 22/12/2026]: "mostrar a horda [...] com a camera de longe, ai a camera vai chegando perto indo em direcao ao muro.
 # Coloque umas [...] fortes no meio também [...] e depois vai aproximando para elas cavando a parede."  (quadro, posição, mira, lente)
-CENA1 = [(1, (-58, -716, 2.5), (-30, -620, 42), 20),           # [usuário: "ela começa a sair de baixo. do lado de um zumbi gigante. ai ela sobe um pouco,
-         (45, (-58, -706, 40), (-10, -300, 70), 22),          #  vai mostra a horda, o muro e depois ela já desse indo nos zumbis e mumias cavando a parede"]
-         (95, (-40, -560, 150), (0, -40, 110), 24),
+CENA1 = [(1, (-58, -716, 2.5), (-14, -620, 1), 22),           # [usuário: "ela começa a sair de baixo. do lado de um zumbi gigante. ai ela sobe um pouco,
+         (45, (-58, -706, 40), (-10, -300, 40), 22),          #  vai mostra a horda, o muro e depois ela já desse indo nos zumbis e mumias cavando a parede"]
+         (95, (-40, -560, 150), (0, -40, 105), 24),
          (150, (-26, -220, 32), (10, FACE_Y - 20, 25), 26),
          (190, (-22, -118, 9), (6, FACE_Y - 8, 14), 28)]
 GIGANTE_INICIO = (-47, -699)                               # o zumbi gigante do lado da câmera no começo
