@@ -1706,3 +1706,4 @@ mude de sessão".
 - **22/12/2026 — S15: roteiro aprovado** [usuário: "está aprovado o roteiro"].
 - **22/12/2026 — S15: a canção da criatura é a Isabella's Lullaby, mais assustadora** [usuário: "use a canção isabella lubally, mas deixe um pouco mais assustadora"]. Duas versões (A e B) mandadas para ele escolher; receita em `roteiros/s15-a-criatura-que-canta/som-3d/LEIAME.md`. A melodia feita por código ficou guardada.
 - **22/12/2026 — S15: testar dois fundos** (Molina e Burning Memory), a canção na **versão A**, entrando direto no trecho dos 28 s quando ela canta [usuário]. Duas mixagens mandadas para ele escolher (`roteiros/s15-a-criatura-que-canta/som-3d/`).
+- **22/12/2026 — S15: fundo Molina** [usuário: "Fundo Molina"]. Trilha final no Drive: `Kromo entregas/2026-12-22-s15-som-final-molina.mp3` (133,0 s, −11,4 LUFS).
