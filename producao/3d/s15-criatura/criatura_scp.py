@@ -66,6 +66,17 @@ def _mira_osso(arm, nome, alvo):
     bpy.context.view_layer.update()
 
 
+def _gira_osso(arm, nome, eixo, graus):
+    """Gira o osso em volta de `eixo` (mundo), pela base dele."""
+    pb = arm.pose.bones[nome]
+    bpy.context.view_layer.update()
+    mw = arm.matrix_world @ pb.matrix
+    c = mw.translation.copy()
+    g = Matrix.Rotation(math.radians(graus), 4, eixo)
+    pb.matrix = arm.matrix_world.inverted() @ (Matrix.Translation(c) @ g @ Matrix.Translation(-c) @ mw)
+    bpy.context.view_layer.update()
+
+
 def _corpo():
     antes = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=MODELO, guess_original_bind_pose=False)
@@ -93,6 +104,11 @@ def _corpo():
         _mira_osso(arm, f'{l}.Arm_U_0' + ('18' if l == 'L' else '40'), Vector((s * 0.10, -0.18, -1)))
         _mira_osso(arm, f'{l}.Arm_L_0' + ('19' if l == 'L' else '41'), Vector((s * 0.04, -0.12, -1)))
         _mira_osso(arm, f'{l}.Hand_0' + ('20' if l == 'L' else '42'), Vector((s * 0.02, -0.05, -1)))
+    # a cabeça tombada uns 60 graus para o lado [usuário, 22/12/2026]: parte no pescoço, parte na cabeça
+    for nome, graus in (('Neck02_064', -5), ('head_065', -8)):          # o rosto sobe e olha para a frente (curvada, ele olhava o chão)
+        _gira_osso(arm, nome, Vector((1, 0, 0)), graus)
+    for nome, graus in (('Neck02_064', 12), ('head_065', 38)):
+        _gira_osso(arm, nome, Vector((0, 1, 0)), graus)
     bpy.context.view_layer.update()
     return raiz, arm, corpo
 
@@ -122,70 +138,82 @@ def _malha_avaliada(corpo):
     return vs, fs
 
 
-def _fios(bvh, cabeca, raio):
-    """Cabelo preto, molhado e descabelado: fios soltos do alto da cabeça até a cintura; poucos caem na cara."""
+def _fios(vs, fs, cab_idx, bvh, cabeca, raio, cima):
+    """Cabelo preto, liso e comprido: nasce no couro cabeludo (alto, lados e nuca; nunca na testa nem no rosto) e cai reto pelo peso."""
+    cset = set(cab_idx)
+    couro = []
+    for f in fs:
+        if all(i in cset for i in f):
+            c = sum((vs[i] for i in f), Vector()) / len(f)
+            d = c - cabeca
+            if d.dot(cima) > -raio * 0.15 and not (d.y < -raio * 0.1 and d.dot(cima) < raio * 0.62):
+                couro.append(f)
+    m = bpy.data.materials.new('criatura_cabelo_fio')
+    m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.008, 0.008, 0.009, 1)
+    b.inputs['Roughness'].default_value, b.inputs['Coat Weight'].default_value = 0.3, 0.6
+    # a touca: a própria casca do couro cabeludo, um pouco para fora
+    bm = bmesh.new()
+    mapa = {}
+    for f in couro:
+        for i in f:
+            if i not in mapa:
+                mapa[i] = bm.verts.new(vs[i])
+        try:
+            bm.faces.new([mapa[i] for i in f])
+        except ValueError:
+            pass
+    bm.normal_update()
+    for v in bm.verts:
+        v.co += v.normal * raio * 0.035
+    me = bpy.data.meshes.new('criatura_touca')
+    bm.to_mesh(me)
+    bm.free()
+    t = bpy.data.objects.new('criatura_touca', me)
+    bpy.context.scene.collection.objects.link(t)
+    for p in me.polygons:
+        p.use_smooth = True
+    me.materials.append(m)
+    # os fios
     cu = bpy.data.curves.new('criatura_fios', 'CURVE')
-    cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.resolution_u = '3D', raio * 0.006, 1, 3
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.resolution_u = '3D', raio * 0.0045, 1, 4
     passo = raio * 0.25
-    for i in range(1700):
-        th = rnd.uniform(-math.pi, math.pi)
-        fi = rnd.uniform(0.0, 1.25)
-        d0 = Vector((math.sin(fi) * math.sin(th), -math.sin(fi) * math.cos(th), math.cos(fi)))
-        h = bvh.ray_cast(cabeca + d0 * raio * 4, -d0)
-        if h[0] is None or (h[0] - cabeca).length > raio * 2.2:
-            continue
-        frente = -d0.y > 0.35 and abs(d0.x) < 0.6
-        if frente:
-            continue
-        p = h[0] + h[1] * raio * 0.03
-        if (p - cabeca).y < -raio * 0.2 and (p - cabeca).z < raio * 0.62:   # só nasce no couro cabeludo: nada na testa, no olho ou no rosto
-            continue
-        g = Vector((0, 0, -1))
-        v = (g - h[1] * g.dot(h[1]))
-        v = (v.normalized() if v.length > 1e-4 else Vector((math.sin(th), -math.cos(th), 0))) * passo
-        if d0.y < 0 and not frente:                                    # risca no meio: abre para os lados
-            v = (v + Vector((math.copysign(passo, d0.x if abs(d0.x) > 1e-3 else 1), 0, 0))).normalized() * passo
-        comp = raio * (rnd.uniform(1.5, 2.6) if frente else rnd.uniform(3.0, 7.5))
+    for k in range(4200):
+        f = rnd.choice(couro)
+        w = [rnd.random() for _ in f]
+        p = sum((vs[i] * a for i, a in zip(f, w)), Vector()) / sum(w)
+        hh = bvh.find_nearest(p)
+        nrm = hh[1] if hh[0] is not None else (p - cabeca).normalized()
+        p = p + nrm * raio * 0.04
+        g = Vector((0, 0, -1)) if (p - cabeca).y > 0 else Vector((0, 1, -0.25))   # a frente vai penteada para trás antes de cair
+        v = g - nrm * g.dot(nrm)
+        v = (v.normalized() if v.length > 1e-3 else nrm) * passo
+        tras = (p - cabeca).y <= 0
+        comp = raio * rnd.uniform(5.5, 7.0)
         pts, q, anda = [p.copy()], p.copy(), 0.0
         while anda < comp:
-            v = v * 0.7 + Vector((rnd.uniform(-1, 1) * passo * 0.15, rnd.uniform(-1, 1) * passo * 0.15, -passo * 0.4))
+            if tras and (q - cabeca).y < raio * 0.35:                  # ainda no alto da cabeça: segue para trás, colado
+                v = v * 0.8 + Vector((0, passo * 0.5, -passo * 0.1))
+            else:
+                v = v * 0.55 + Vector((rnd.uniform(-1, 1) * passo * 0.02, rnd.uniform(-1, 1) * passo * 0.02, -passo * 0.9))   # liso: cai reto pelo peso
             v = v.normalized() * passo
             q = q + v
             for _ in range(3):
                 hh = bvh.find_nearest(q)
                 if hh[0] is not None and hh[3] < raio * 0.05:
                     q = hh[0] + hh[1] * raio * 0.06
-            d = q - cabeca                                             # o rosto fica livre: na frente dele, o fio desvia para o lado
-            if d.y < -raio * 0.1 and abs(d.x) < raio * 1.0 and d.z < raio * 0.75:
-                q.x = cabeca.x + math.copysign(raio * 1.0, d.x if abs(d.x) > 1e-4 else 1)
             pts.append(q.copy())
             anda += passo
         s = cu.splines.new('NURBS')
         s.points.add(len(pts) - 1)
-        for k, (pt, qq) in enumerate(zip(s.points, pts)):
+        for n, (pt, qq) in enumerate(zip(s.points, pts)):
             pt.co = (*qq, 1)
-            pt.radius = 1.0 - 0.7 * k / len(pts)
+            pt.radius = 1.0 - 0.6 * n / len(pts)
         s.use_endpoint_u, s.order_u = True, 3
     ob = bpy.data.objects.new('criatura_fios', cu)
     bpy.context.scene.collection.objects.link(ob)
-    m = bpy.data.materials.new('criatura_cabelo_fio')
-    m.use_nodes = True
-    b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (0.008, 0.008, 0.009, 1)
-    b.inputs['Roughness'].default_value, b.inputs['Coat Weight'].default_value = 0.3, 0.6
     cu.materials.append(m)
-    # uma touca de cabelo colada ao crânio, para não aparecer careca entre os fios
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=raio * 1.03, location=cabeca + Vector((0, raio * 0.05, raio * 0.05)))
-    t = bpy.context.object
-    t.name = 'criatura_touca'
-    t.scale = (1.0, 1.08, 1.0)
-    bm = bmesh.new()
-    bm.from_mesh(t.data)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -raio * 0.15 or (v.co.y < raio * 0.1 and v.co.z < raio * 0.9)], context='VERTS')
-    bm.to_mesh(t.data)
-    bm.free()
-    bpy.ops.object.shade_smooth()
-    t.data.materials.append(m)
 
 
 def _pano():
@@ -287,7 +315,8 @@ def criar(qual='scp'):
         cab = _pontos_do_osso(corpo, vs, {'head_065', 'Face.Jaw_066'}, 0.6)
         c = sum((vs[i] for i in cab), Vector()) / len(cab)
         raio = sorted((vs[i] - c).length for i in cab)[int(len(cab) * 0.8)]
-        _fios(bvh, c, raio)
+        cima = ((arm.matrix_world @ arm.pose.bones['head_065'].matrix).to_3x3() @ Vector((0, 1, 0))).normalized()
+        _fios(vs, fs, cab, bvh, c, raio, cima)
         tronco = _pontos_do_osso(corpo, vs, {'Spine01_015', 'Spine02_016', 'Spine03_062', 'Hips_04', 'L.Shoulder_017', 'R.Shoulder_039'}, 0.6)
         P = lambda n: arm.matrix_world @ arm.pose.bones[n].head  # noqa: E731
         quadril, joelho = P('Hips_04'), (P('L.Calf_06') + P('R.Calf_011')) / 2
