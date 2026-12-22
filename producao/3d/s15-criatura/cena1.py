@@ -572,6 +572,7 @@ def quarto():
     import blocos as B
     J = B.kromo(base=(JANELA.x - 1.2, JANELA.y - 2.0, JANELA.z - 4.5), nome='kromo')   # um pouco de lado: a câmera passa por cima do ombro
     J['raiz'].rotation_euler.z = math.pi                               # de frente para +y (o mar)
+    _contorno_so_na_camera()
     return JANELA.z - 4.5
 
 
@@ -610,6 +611,21 @@ def camera(cena, cabeca, s):
                 k.handle_left_type = k.handle_right_type = 'AUTO_CLAMPED'
     cam_d.dof.use_dof, cam_d.dof.focus_object, cam_d.dof.aperture_fstop = True, mira, 8
     return cam
+
+
+def _contorno_so_na_camera():
+    """No Cycles a casca preta do contorno fazia sombra no próprio Kromo (ele saía todo preto, 22/12/2026): a casca só vale para o raio da câmera."""
+    for m in bpy.data.materials:
+        if not m.name.endswith('_contorno') or not m.use_nodes:
+            continue
+        nt = m.node_tree
+        mix = next(n for n in nt.nodes if n.type == 'MIX_SHADER')
+        geo = next(n for n in nt.nodes if n.type == 'NEW_GEOMETRY')
+        lp, vezes = nt.nodes.new('ShaderNodeLightPath'), nt.nodes.new('ShaderNodeMath')
+        vezes.operation = 'MULTIPLY'
+        nt.links.new(geo.outputs['Backfacing'], vezes.inputs[0])
+        nt.links.new(lp.outputs['Is Camera Ray'], vezes.inputs[1])
+        nt.links.new(vezes.outputs[0], mix.inputs[0])
 
 
 def monta():

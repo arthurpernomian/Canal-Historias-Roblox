@@ -636,14 +636,18 @@ def espasmos(arm, de, ate, qps=30, semente=7):
 
     f = de
     chave(f, {})
+    primeiro = True                                                     # o 1º tranco já no quadro 1 [usuário: "um espasmo literalmente no começo do vídeo"]
     while f < ate - 12:
-        f += r.randint(int(qps * 0.35), int(qps * 1.1))
+        if not primeiro:
+            f += r.randint(int(qps * 0.35), int(qps * 1.1))
         if f >= ate - 12:
             break
         eixo = Vector((r.uniform(-1, 1), r.uniform(-0.4, 0.4), r.uniform(-1, 1))).normalized()
         g = r.choice((-1, 1)) * r.uniform(5, 11)
+        if primeiro:
+            g = math.copysign(12, g)
         chave(f, {})
-        if r.random() < 0.35:                                           # tremida: vai e volta várias vezes, rápido
+        if r.random() < 0.35 and not primeiro:                                           # tremida: vai e volta várias vezes, rápido
             for k in range(1, 5):
                 chave(f + k, {'head_065': [(eixo, g * 0.45 * (1 if k % 2 else -1))]})
             chave(f + 5, {})
@@ -655,6 +659,7 @@ def espasmos(arm, de, ate, qps=30, semente=7):
             chave(f + 2 + segura, alvo)
             chave(f + 6 + segura, {})
             f += 6 + segura
+        primeiro = False
     chave(ate, {})
     for a in (arm.animation_data.action,):
         fcs = a.layers[0].strips[0].channelbags[0].fcurves if hasattr(a, 'layers') and a.layers else a.fcurves
