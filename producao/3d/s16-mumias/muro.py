@@ -214,14 +214,18 @@ def mat_pedra():
     return m
 
 
+KIT_X = 1300.0                                              # o kit só onde a câmera da cena 1 enxerga (ela vê uns ±600)
+
+
 def muro(mp, r):
-    """Muro de pedra natural em círculo [usuário: "Use algum modelo pronto de muro natural"; "não quero um muro que a parte de cima pareça
-    um liso chapado"]: o "Stone Wall Nr.1" (3DandVR, Sketchfab, CC BY) em painéis que se sobrepõem na face de fora e deitados no alto,
-    com pedras soltas por cima para o contorno ficar irregular. O anel por baixo tem a mesma cor de pedra."""
+    """Muro em anel feito com o kit "Desert Fortress" (Walls, Towers e Gates, Sketchfab, CC BY) [usuário, 22/12/2026: "Troque o muro
+    pelo kit. 1,2,3"; "Quero que o muro tenha relevo, profundidade, sombra"; "Não renderize o que não vai estar no campo de visão"]:
+    fileiras de blocos, muro alto e muro angulado empilhadas, torres e pilares saindo da parede e um portão, só no trecho que a câmera vê;
+    atrás, o anel liso (nunca aparece)."""
     import bmesh
     bm = bmesh.new()
     n = 512
-    ro, ri = RAIO, RAIO - ESPESSURA
+    ro, ri = RAIO - 2, RAIO - ESPESSURA
     vs = []
     for i in range(n):
         a = 2 * math.pi * i / n
@@ -234,65 +238,49 @@ def muro(mp, r):
     me = bpy.data.meshes.new('muro_anel')
     bm.to_mesh(me)
     bm.free()
-    me.materials.append(mp)
+    me.materials.append(mat_cor('arenito', (0.42, 0.30, 0.18), 0.9))
     o = bpy.data.objects.new('muro', me)
     bpy.context.scene.collection.objects.link(o)
-    arq = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 's16', 'muro_pedra.blend')
+    arq = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 's16', 'kit_deserto.blend')
     with bpy.data.libraries.load(arq) as (de, para):
-        para.meshes = ['muro_pedra']
-    painel = para.meshes[0]
-    ESC = 9.0                                                    # o painel mede 15 x 8,7 m no arquivo: vira 136 x 78 studs
-    larg, alt = 15.14 * ESC, 8.67 * ESC
-    col = bpy.data.collections.new('paineis')
+        para.meshes = [m for m in de.meshes if m.startswith('kit_')]
+    K = {m.name: m for m in para.meshes}
+    E = 9.0                                                      # 1 m do kit = 9 studs (o muro fica gigante, com o detalhe na mesma proporção)
+    col = bpy.data.collections.new('kit_muro')
     bpy.context.scene.collection.children.link(col)
 
-    def poe(x, dfora, z, giro_x, esc_y, dentro=False):
+    def tam(nome):
+        vs_ = [v.co for v in K[nome].vertices]
+        return (max(v.x for v in vs_) - min(v.x for v in vs_)) * E, (max(v.z for v in vs_) - min(v.z for v in vs_)) * E
+
+    def poe(nome, x, z, dfora=0.0, esc=1.0, gira=0.0):
         (px, py), a = polar(x, dfora)
-        o = bpy.data.objects.new('painel', painel)
+        o = bpy.data.objects.new('kit', K[nome])
         o.location = (px, py, z)
-        vira = r.random() < 0.5
-        o.rotation_euler = (giro_x, math.pi if vira and giro_x == 0 else 0, a + r.uniform(-0.02, 0.02) + (math.pi if dentro else 0))
-        s = ESC * r.uniform(0.95, 1.08)
-        o.scale = (s, esc_y, s)
+        o.rotation_euler = (0, 0, a + gira)
+        o.scale = (E * esc,) * 3
         col.objects.link(o)
-    VOLTA = math.pi * RAIO                                             # a volta inteira do anel
-    z, linha = alt * 0.42, 0
-    while z < ALTURA + alt * 0.05:                                     # a face de fora
-        x = -VOLTA + (larg * 0.4 if linha % 2 else 0)
-        while x < VOLTA:
-            poe(x, r.uniform(-3.0, 0.0), z, 0, ESC * r.uniform(1.0, 1.6))
-            x += larg * r.uniform(0.72, 0.82)
-        z += alt * r.uniform(0.62, 0.72)
-        linha += 1
-    z, linha = alt * 0.42, 0
-    while z < ALTURA + alt * 0.05:                                     # a face de dentro (aparece nas vistas do alto)
-        x = -VOLTA + (larg * 0.4 if linha % 2 else 0)
-        while x < VOLTA:
-            poe(x, -ESPESSURA + r.uniform(0.0, 3.0), z, 0, ESC * r.uniform(1.0, 1.4), dentro=True)
-            x += larg * r.uniform(0.80, 0.9) * RAIO / (RAIO - ESPESSURA)
-        z += alt * r.uniform(0.66, 0.74)
-        linha += 1
-    x = -VOLTA                                                         # o alto: painéis deitados (pedra virada para cima)
-    while x < VOLTA:
-        for dd in (-ESPESSURA * 0.25, -ESPESSURA * 0.75):
-            poe(x + r.uniform(-10, 10), dd, ALTURA - 2, -math.pi / 2, ESC * r.uniform(0.8, 1.2))
-        x += larg * 0.7
-    moldes = [_pedra_malha(f'pedra{k}', r) for k in range(8)]             # pedras soltas por cima: contorno irregular contra o céu
-    pedra = mat_pedra()
-    for m_ in moldes:
-        m_.materials.append(pedra)
-    x = -VOLTA
-    while x < VOLTA:
-        if r.random() < 0.75:
-            (px, py), a = polar(x, -r.uniform(4, ESPESSURA - 4))
-            o = bpy.data.objects.new('pedra_topo', moldes[r.randrange(len(moldes))])
-            s = r.uniform(10, 24)
-            o.location = (px, py, ALTURA + s * 0.25)
-            o.scale = (s * r.uniform(1.0, 1.8), s * r.uniform(1.0, 1.5), s * r.uniform(0.6, 1.0))
-            o.rotation_euler = (r.uniform(-0.1, 0.1), r.uniform(-0.1, 0.1), a + r.uniform(-0.4, 0.4))
-            col.objects.link(o)
-        x += r.uniform(12, 30)
-    print('paineis', len(col.objects), flush=True)
+        return o
+    faixas = [('kit_WallBlock', 'kit_WallBlock'), ('kit_Wall_Angled', 'kit_Wall_Angled.001'), ('kit_Wall_Tall', 'kit_Wall_Tall')]
+    z, k = 0.0, 0
+    while z < ALTURA:
+        nomes = faixas[k % 3] if z > 0 else faixas[0]
+        w, h = tam(nomes[0])
+        x = -KIT_X - r.uniform(0, w)
+        while x < KIT_X:
+            poe(r.choice(nomes), x + w / 2, z, r.uniform(-2, 0))
+            x += w * 0.995
+        z += h * 0.985
+        k += 1
+    tw, th = tam('kit_Tower_Medium')
+    for i, x in enumerate(range(int(-KIT_X), int(KIT_X), 460)):          # torres saindo da parede: relevo e sombra comprida
+        x += r.uniform(-40, 40)
+        for andar in range(3):
+            poe('kit_Tower_Medium', x, andar * th * 0.98, tw * 0.25)
+        for sx in (-1, 1):
+            poe('kit_Pillar_Bulb', x + sx * (tw * 0.75 + 30), 0, 10)
+    poe('kit_Entrance_Frame', 760, 0, 0, 1.0)                          # um portão grande (fechado por trás pelo anel)
+    print('pecas do kit', len(col.objects), flush=True)
 
 
 def buracos(r, pedra):
@@ -326,7 +314,7 @@ def mat_areia():
     tc = _no(nt, 'ShaderNodeTexCoord')
     # ondas do vento
     onda = _no(nt, 'ShaderNodeTexWave', wave_type='BANDS', bands_direction='X')
-    onda.inputs['Scale'].default_value = 0.055
+    onda.inputs['Scale'].default_value = 0.22
     onda.inputs['Distortion'].default_value = 6.0
     onda.inputs['Detail'].default_value = 2.0
     onda.inputs['Detail Scale'].default_value = 1.2
@@ -355,7 +343,7 @@ def mat_areia():
     alt.inputs[1].default_value = 0.35
     nt.links.new(covas.outputs[0], alt.inputs[2])
     bump = _no(nt, 'ShaderNodeBump')
-    bump.inputs['Strength'].default_value, bump.inputs['Distance'].default_value = 0.6, 0.6
+    bump.inputs['Strength'].default_value, bump.inputs['Distance'].default_value = 0.9, 0.9
     nt.links.new(alt.outputs[0], bump.inputs['Height'])
     nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
     # cor: dourado com variação grande e grãos
@@ -379,28 +367,45 @@ def mat_areia():
     return m
 
 
-def chao():
-    """Areia: perto do muro, chão quase plano e pisado; longe, dunas que sobem devagar."""
-    import bmesh
+def altura(x, y):
+    """Altura da areia [usuário, 22/12/2026: "Faça umas dunas pequenas"; "Não deixe nesse estilo liso"]: dunas pequenas de crista
+    (1 a 2 m) em todo lugar, que somem rente ao muro; longe, as dunas grandes."""
     from mathutils import noise
-    m = mat_areia()
-    me = bpy.data.meshes.new('areia')
+    d = (V((x, y)) - CENTRO).length - RAIO
+    if d < 0:
+        return 0.0
+    sobe = min(1.0, max(0.0, (d - 500) / 1800)) ** 1.5
+    h = sobe * (90 * noise.noise(V((x * 0.00045, y * 0.0007, 0.3))) + 60 + 25 * noise.noise(V((x * 0.0013, y * 0.0013, 2.0))))
+    crista = (1 - abs(noise.noise(V((x * 0.0065 + 0.37 * noise.noise(V((x * 0.002, y * 0.002, 9.0))), y * 0.011, 3.0))))) ** 2.2
+    miuda = noise.noise(V((x * 0.02, y * 0.03, 5.0)))
+    perto = min(1.0, max(0.0, (d - 15) / 90))                           # rente ao muro, chão pisado e plano
+    return max(h, 0.0) + perto * (6.5 * crista + 1.4 * miuda)
+
+
+def _grade(nome, cx, cy, lx, ly, nx, ny, desce=0.0):
+    import bmesh
+    me = bpy.data.meshes.new(nome)
     bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=700, y_segments=700, size=0.5)       # areia em volta do anel inteiro, até o horizonte
+    bmesh.ops.create_grid(bm, x_segments=nx, y_segments=ny, size=0.5)
     for v in bm.verts:
-        x, y = CENTRO.x + v.co.x * 70000, CENTRO.y + v.co.y * 70000
-        d = (V((x, y)) - CENTRO).length - RAIO
-        sobe = min(1.0, max(0.0, (d - 500) / 1800)) ** 1.5
-        h = sobe * (90 * noise.noise(V((x * 0.00045, y * 0.0007, 0.3))) + 60 + 25 * noise.noise(V((x * 0.0013, y * 0.0013, 2.0))))
-        h += 2.5 * noise.noise(V((x * 0.004, y * 0.004, 5.0)))
-        v.co = V((x, y, max(h, 0) if d > 0 else 0))
+        x, y = cx + v.co.x * lx, cy + v.co.y * ly
+        v.co = V((x, y, altura(x, y) - desce))
     bm.to_mesh(me)
     bm.free()
     for p in me.polygons:
         p.use_smooth = True
-    o = bpy.data.objects.new('areia', me)
+    o = bpy.data.objects.new(nome, me)
     bpy.context.scene.collection.objects.link(o)
-    o.data.materials.append(m)
+    return o
+
+
+def chao():
+    """Areia: uma grade fina onde a câmera passa (as dunas pequenas aparecem de verdade) e uma grossa até o horizonte."""
+    m = mat_areia()
+    perto = _grade('areia_perto', 0, -1150, 2600, 2300, 520, 460)            # 5 studs por quadradinho
+    longe = _grade('areia', CENTRO.x, CENTRO.y, 70000, 70000, 700, 700, desce=1.5)   # fica um pouco abaixo da fina, para não brigar
+    for o in (perto, longe):
+        o.data.materials.append(m)
 
 
 # ---------------------------------------------------------------- multidão
@@ -599,7 +604,7 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
         gig = r.random() < 0.05                                   # uns gigantes espalhados no meio da horda
         e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], gig)
         (px, py), ang = polar(x, d)
-        e.location = (px, py, 0)
+        e.location = (px, py, altura(px, py) - 0.3)
         perto = d < 120
         e.rotation_euler.z = math.pi + ang + (r.uniform(-0.35, 0.35) if perto else r.uniform(-1.2, 1.2))   # perto do muro, de frente para ele
         s = r.uniform(0.95, 1.06) * ALTURA_COMUM
@@ -613,7 +618,7 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
         e = bpy.data.objects.new('mumia', None)
         e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], r.random() < 0.05)
         (px, py), ang = polar(x, d)
-        e.location = (px, py, 0)
+        e.location = (px, py, altura(px, py) - 0.3)
         e.rotation_euler.z = math.pi + ang + r.uniform(-0.6, 0.6)
         s = r.uniform(0.95, 1.06) * ALTURA_COMUM
         e.scale = (s, s, s)
@@ -626,20 +631,20 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
         e = bpy.data.objects.new('mumia', None)
         e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], r.random() < 0.04)
         (px, py), ang = polar(x, d)
-        e.location = (px, py, 0)
+        e.location = (px, py, altura(px, py) - 0.3)
         e.rotation_euler.z = math.pi + ang + r.uniform(-0.5, 0.5)
         s = r.uniform(0.95, 1.06) * ALTURA_COMUM
         e.scale = (s, s, s)
         alvo.objects.link(e)
     e = bpy.data.objects.new('gigante_inicio', None)                # o zumbi gigante do começo da cena 1 (completo)
     e.instance_type, e.instance_collection = 'COLLECTION', gigantes[1]
-    e.location = (*GIGANTE_INICIO, 0)
+    e.location = (*GIGANTE_INICIO, altura(*GIGANTE_INICIO) - 0.3)
     e.rotation_euler.z = math.pi - 1.15                            # de perfil para a câmera
     e.scale = (ALTURA_COMUM,) * 3
     alvo.objects.link(e)
     e = bpy.data.objects.new('gigante_perto', None)                 # o gigante do fim da cena 1
     e.instance_type, e.instance_collection = 'COLLECTION', gigantes[0]
-    e.location = (*GIGANTE_PERTO, 0)
+    e.location = (*GIGANTE_PERTO, altura(*GIGANTE_PERTO) - 0.3)
     e.rotation_euler.z = math.pi - 0.25
     e.scale = (ALTURA_COMUM,) * 3
     alvo.objects.link(e)
