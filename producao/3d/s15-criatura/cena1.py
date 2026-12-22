@@ -148,7 +148,30 @@ def ceu(cena):
 
 
 def nevoa(cena):
-    MG.ar(cena, cor=(0.70, 0.76, 0.82), densidade=0.00009)
+    # névoa geral: a do S11 tinha o topo reto (aparecia uma faixa no céu); aqui a caixa é alta e a névoa some aos poucos subindo
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 4500))
+    ar = bpy.context.object
+    ar.name, ar.scale = 'nevoa_s15', (170000, 170000, 10000)
+    ma = bpy.data.materials.new('nevoa_s15')
+    ma.use_nodes, ma['vestido'] = True, True
+    at = ma.node_tree
+    for n in [n for n in at.nodes if n.type == 'BSDF_PRINCIPLED']:
+        at.nodes.remove(n)
+    va = at.nodes.new('ShaderNodeVolumePrincipled')
+    va.inputs['Color'].default_value = (0.70, 0.76, 0.82, 1)
+    va.inputs['Anisotropy'].default_value = 0.5
+    ta = at.nodes.new('ShaderNodeTexCoord')
+    za = at.nodes.new('ShaderNodeSeparateXYZ')
+    at.links.new(ta.outputs['Object'], za.inputs[0])
+    fa = at.nodes.new('ShaderNodeMapRange')                            # cheia até uns 3000 de altura, zero antes do topo (9500)
+    fa.interpolation_type = 'SMOOTHERSTEP'
+    at.links.new(za.outputs['Z'], fa.inputs[0])
+    fa.inputs[1].default_value, fa.inputs[2].default_value = (3000 - 4500) / 10000, (8000 - 4500) / 10000
+    fa.inputs[3].default_value, fa.inputs[4].default_value = 0.00009, 0.0
+    at.links.new(fa.outputs[0], va.inputs['Density'])
+    at.links.new(va.outputs['Volume'], next(n for n in at.nodes if n.type == 'OUTPUT_MATERIAL').inputs['Volume'])
+    ar.data.materials.append(ma)
+    ar.visible_shadow = False
     # névoa baixa sobre a água
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 1000))
     cx = bpy.context.object
@@ -386,7 +409,7 @@ def quarto():
     mold = madeira('moldura', (0.85, 0.83, 0.78), 3)
     piso = j.z - 15
     y = j.y
-    L, Hj = 18, 14                                                    # a janela
+    L, Hj = 20, 22                                                    # a janela
     caixa('parede_esq', (40, 2, 34), (-L / 2 - 20, y, piso + 17), pa)
     caixa('parede_dir', (40, 2, 34), (L / 2 + 20, y, piso + 17), pa)
     caixa('parede_baixo', (L, 2, 15 - Hj / 2 + 0.01), (0, y, piso + (15 - Hj / 2) / 2), pa)
@@ -408,6 +431,7 @@ def quarto():
     b = mv.node_tree.nodes['Principled BSDF']
     b.inputs['Transmission Weight'].default_value, b.inputs['Roughness'].default_value, b.inputs['IOR'].default_value = 1.0, 0.02, 1.05
     v.data.materials.append(mv)
+    bpy.data.objects.remove(v)                                         # janela aberta: o vidro refletia a lâmpada como uma bola branca
     cort = mat('cortina', (0.42, 0.10, 0.10), 0.9)
     for s in (-1, 1):                                                 # cortinas abertas, com dobras
         for k in range(7):
@@ -432,6 +456,7 @@ def quarto():
         o = bpy.data.objects.new(nome, l)
         bpy.context.scene.collection.objects.link(o)
         o.location = pos
+        o.visible_camera = False                                       # a lâmpada não aparece como bola branca
     # telhado e fachada de fora (a câmera chega pelo mar e vê a casa)
     fach = madeira('fachada', (0.18, 0.32, 0.45), 9)
     for sx in (-1, 1):                                                # fachada em quatro partes, em volta da janela
@@ -452,7 +477,7 @@ def quarto():
     caixa_q.location = JANELA
     # o Kromo, de costas, olhando pela janela
     import blocos as B
-    J = B.kromo(base=(JANELA.x - 1.1, JANELA.y - 3.6, JANELA.z - 4.5), nome='kromo')   # um pouco de lado: a câmera passa por cima do ombro
+    J = B.kromo(base=(JANELA.x - 1.2, JANELA.y - 2.0, JANELA.z - 4.5), nome='kromo')   # um pouco de lado: a câmera passa por cima do ombro
     J['raiz'].rotation_euler.z = math.pi                               # de frente para +y (o mar)
     return JANELA.z - 4.5
 
@@ -471,15 +496,15 @@ def camera(cena, cabeca, s):
     tr.target, tr.track_axis, tr.up_axis = mira, 'TRACK_NEGATIVE_Z', 'UP_Y'
     olhos = cabeca + V((0, -0.12 * s, -0.02 * s))
     peito = V((cabeca.x, cabeca.y, ALTURA * 0.28))
-    fim = JANELA + V((0.5, -9.5, 1.0))
+    fim = JANELA + V((1.0, -8.5, -0.7))
     chaves = [  # quadro, posição, mira, lente
         (1, olhos + V((0, -0.55 * s, 0.02 * s)), olhos, 45),
         (60, olhos + V((0, -0.95 * s, 0.0)), olhos, 40),
         (110, V((cabeca.x * 0.6, LONGE - 900, 120)), cabeca, 30),
         (180, V((0, 2400, 22)), peito + V((0, 0, 150)), 24),
         (232, V((0, 900, 60)), peito + V((0, 0, 260)), 26),
-        (266, JANELA + V((0.3, 40, 1.5)), peito + V((0, 0, 300)), 24),
-        (ULTIMO, fim, peito + V((0, 0, 300)), 22)]
+        (258, JANELA + V((1.0, 40, -0.4)), peito + V((0, 0, 260)), 26),   # passa pela abertura da janela, de costas
+        (ULTIMO, fim, peito + V((-150, 0, 300)), 28)]
     for f, p, m, l in chaves:
         cam.location, mira.location, cam_d.lens = p, m, l
         cam.keyframe_insert('location', frame=f)
@@ -511,6 +536,9 @@ def monta():
     porto()
     quarto()
     camera(cena, cabeca, s)
+    for o in bpy.data.objects:                                         # nenhuma lâmpada aparece como bola branca na câmera
+        if o.type == 'LIGHT' and o.data.type != 'SUN':
+            o.visible_camera = False
     return cena
 
 
