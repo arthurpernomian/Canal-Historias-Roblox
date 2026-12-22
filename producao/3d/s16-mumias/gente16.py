@@ -15,9 +15,16 @@ import motor as M  # noqa: E402
 from motor import B, caixa, forma, mat, prende, rv  # noqa: E402
 
 V, L, Lg = Vector, G.L, G.Lg
+G.E.CORES.update({'negro': ('#040404', '#17130f', '#4a3c30')})
 rv.POSES.update({
     'cansado': rv._p(cima=30, baixo=46, iris=58, dy=18, s_dentro=170, s_fora=80, s_curva=10, s_esp=34, bw=70, btopo=20, bbase=-24, bred=0.5, dentes=0, olheira=1),
     'cansado_fala': rv._p(cima=40, baixo=48, iris=58, dy=14, s_dentro=176, s_fora=84, s_curva=10, s_esp=34, bw=72, btopo=30, bbase=40, bred=0.5, dentes=0.3, olheira=1)})
+
+rv.POSES.update({
+    'mumia_olhar': rv._p(cima=52, baixo=44, iris=74, pup=0.22, dy=10, s_dentro=150, s_fora=70, s_curva=10, s_esp=38, bw=70, btopo=20, bbase=-24, bred=0.5, dentes=0, olheira=1),
+    'zumbi': rv._p(cima=78, baixo=66, larg=118, iris=20, pup=0.95, cima_e=-14, s_dentro=60, s_fora=150, s_curva=8, s_esp=40, bw=150, btopo=26, bbase=96, bred=0.45, dentes=1, cerra=0.8, olheira=1, ruga=0.4)})   # zumbi: dentes cerrados à mostra, careta (nunca a boca vermelha em V)
+rv.R.CORES.update({'vermelho': ((236, 28, 18, 255), (120, 0, 0, 255), (255, 150, 120, 255)),     # múmias: olhos vermelhos ou amarelos [usuário, 22/12/2026]
+                   'amarelo': ((255, 206, 20, 255), (160, 96, 0, 255), (255, 244, 150, 255))})
 
 TONS = [('#d8ccb0', '#bfb08f', '#a8987a'), ('#cfc6b4', '#b4aa94', '#958a74'), ('#d9c9a0', '#c0ad80', '#9c8a62')]
 
@@ -46,7 +53,7 @@ def _face(w, h, tons, semente, F=0.32):
     return B.face(w, h, [(1, tons[0])], F, 0, semente, _panos(tons, semente))
 
 
-def mumia(nome, tons=TONS[0], semente=1, porte=(1.0, 1.0, 1.06), picareta_=True):
+def mumia(nome, tons=TONS[0], semente=1, porte=(1.0, 1.0, 1.06), picareta_=True, chifres_=True, pega=16):
     F = 0.32
 
     def membro(n):
@@ -67,33 +74,123 @@ def mumia(nome, tons=TONS[0], semente=1, porte=(1.0, 1.0, 1.06), picareta_=True)
     for l, s in (('d', -1), ('e', 1)):                                   # pontas de faixa soltas nos pulsos
         o = caixa(f'{nome}_solta_{l}', (0.14, 0.03, 0.5), V((s * 1.55, 0.42, 1.9)) + J['raiz'].matrix_world.translation, pano[2], (0.25, 0, 0), chanfro=0.005)
         prende(o, J['ombro_' + l])
+    if chifres_:
+        chifres(J, c, semente)
     if picareta_:
-        picareta(J)
+        picareta(J, graus=pega)
     return G.escala(J, *porte)
 
 
-def picareta(J, lado='d'):
+def chifres(J, c, semente=1):
+    """Chifres [usuário, 22/12/2026: "coloque chifres nelas"]: saem dos lados da cabeça por entre as faixas, abrem para fora e sobem
+    curvando, cor de osso velho com a ponta escura. Cada múmia com um tamanho e uma curva um pouco diferentes."""
+    r = random.Random(semente * 7)
+    osso = mat('chifre_osso', '#cdbb94', 0.55)
+    ponta = mat('chifre_ponta', '#3b2f25', 0.45)
+    tam = r.uniform(0.85, 1.15)
+    for s in (-1, 1):
+        p = c + V((s * 0.56, 0.02, 0.30))
+        d = V((s * 1.0, -0.15, -0.05)).normalized()
+        raio = 0.27 * tam
+        for i in range(8):
+            passo = 0.19 * tam
+            fim = p + d * passo
+            meio = (p + fim) / 2
+            m = ponta if i >= 6 else osso
+            o = forma(J['nome'] + '_chifre', 'cone', meio, m, giro=d.to_track_quat('Z', 'Y').to_euler(), vertices=14,
+                      radius1=raio, radius2=raio * 0.82, depth=passo * 1.08)
+            prende(o, J['cabeca'])
+            p, raio = fim, raio * 0.84
+            ang = math.radians(r.uniform(13, 17))                          # vira para cima aos poucos
+            d = (d * math.cos(ang) + V((0, 0, 1)) * math.sin(ang) + V((0, -0.08, 0))).normalized()
+
+
+def picareta(J, lado='d', graus=16, esc=1.0):
     """Cabo de madeira saindo da mão para cima e para a frente; ferro curvo atravessado no alto."""
     b = J['raiz'].matrix_world.translation
     s = -1 if lado == 'd' else 1
     mao = b + V((s * 1.52, -0.62, 2.15))
     mad, fer = mat('picareta_cabo', '#6b4a2b', 0.7), mat('picareta_ferro', '#3d3f44', 0.4, metal=1.0)
-    th = math.radians(16)
+    th = math.radians(graus)                                          # 16: cabo para cima (parada); 150: para a frente e para baixo (cavando)
     eixo = V((0, -math.sin(th), math.cos(th)))
-    cabo = forma(J['nome'] + '_cabo', 'cilindro', mao + eixo * 1.2, mad, giro=(th, 0, 0), vertices=12, radius=0.08, depth=3.0)
+    cabo = forma(J['nome'] + '_cabo', 'cilindro', mao + eixo * 1.2 * esc, mad, giro=(th, 0, 0), vertices=12, radius=0.08 * esc, depth=3.0 * esc)
     prende(cabo, J['ombro_' + lado])
-    topo = mao + eixo * 2.65
+    topo = mao + eixo * 2.65 * esc
     lado_y = V((0, math.cos(th), math.sin(th)))                            # perpendicular ao cabo, no plano dele
     for i in range(-3, 4):
         t = i / 3
-        p = topo + lado_y * (0.34 * i) - eixo * (0.28 * t * t)
-        o = caixa(J['nome'] + '_ferro', (0.13, 0.36, 0.17 - 0.05 * abs(t)), p, fer, (th - 0.5 * t, 0, 0), chanfro=0.02)
+        p = topo + lado_y * (0.24 * i * esc) - eixo * (0.12 * t * t * esc)
+        o = caixa(J['nome'] + '_ferro', (0.15 * esc, 0.28 * esc, (0.19 - 0.07 * abs(t)) * esc), p, fer, (th - 0.25 * t, 0, 0), chanfro=0.02)
         prende(o, J['ombro_' + lado])
 
 
-for _n in ('mumia1', 'mumia2', 'mumia3'):
-    M.MODELO[_n] = ('castanho', ('classico', 'classica'))
+def zumbi(nome, roupa='#5b6b7a', calca='#3a3f48', pele='#7f9a7a', semente=4, porte=(1.0, 1.0, 1.0), picareta_=True):
+    """Zumbi no estilo da referência do usuário ("Zombies Chase Sounds", no Drive): pele cinza-esverdeada, cabelo escuro bagunçado,
+    olho branco de pupila pequena, boca aberta com dentes, roupa desbotada rasgada e manchada."""
+    F = 0.32
+    r0 = random.Random(semente)
+
+    def rasgado(cor_buraco):
+        def des(im, d, W, H):
+            r = random.Random(semente * 13 + W + H)
+            for _ in range(r.randint(1, 3)):                                # manchas de terra, tortas e escorridas
+                x, y, s_ = r.uniform(0, W), r.uniform(0, H), r.uniform(W * 0.08, W * 0.2)
+                pts = [(x + s_ * math.cos(a) * r.uniform(0.5, 1.2), y + s_ * math.sin(a) * r.uniform(0.4, 1.0) + (s_ * 0.8 if math.sin(a) > 0.5 else 0))
+                       for a in [k * 0.7 for k in range(9)]]
+                d.polygon(pts, fill='#4a4536')
+            for _ in range(r.randint(1, 3)):                                # rasgos mostrando a pele
+                x, y, s_ = r.uniform(0, W), r.uniform(0, H), r.uniform(W * 0.05, W * 0.12)
+                d.polygon([(x, y - s_), (x + s_ * 0.8, y), (x + s_ * 0.2, y + s_ * 1.2), (x - s_ * 0.7, y + s_ * 0.3)], fill=cor_buraco)
+            for i in range(14):                                             # barra esfiapada
+                x = W * i / 14
+                d.polygon([(x, H), (x + W / 28, H - r.uniform(0.02, 0.09) * H), (x + W / 14, H)], fill=cor_buraco)
+        return des
+
+    def membro(cor, ate, n):
+        return lambda q: B.face(1, 2, [(ate, cor), (1, pele)], F, 0, semente + n, rasgado(pele)) if q in ('frente', 'lado') else B.face(1, 1, [(1, cor if q == 'cima' else pele)], F)
+    f = B.face
+    J = B.corpo(nome, (0, 0, 0), f(2, 2, [(1, roupa)], F, 0, semente, rasgado(pele)), f(2, 2, [(1, roupa)], F, 0, semente + 1, rasgado(pele)),
+                f(1, 2, [(1, roupa)], F, 0, semente + 2, rasgado(pele)), f(2, 1, [(1, roupa)], F), membro(roupa, 0.55, 3), membro(calca, 0.92, 4), pele, F, 'castanho')
+    (G.espetado if r0.random() < 0.5 else G.tigela)(J, 'negro')
+    if picareta_:
+        picareta(J, graus=16)
+    return G.escala(J, *porte)
+
+
+def gigante(nome, base='mumia', semente=9, ferramenta='mao'):
+    """Gigante do meio da horda [usuário, 22/12/2026: "é só fazer o boneco maior e um pouco mais forte, com uma ferramenta maior nas costas
+    ou sendo segurada na mão"]: o mesmo boneco com ombros e braços mais grossos, 1,35 vez mais alto (2,30 m contra 1,70 m), e uma
+    picareta enorme na mão ou uma marreta nas costas."""
+    if base == 'mumia':
+        tons = TONS[semente % 3]
+        J = mumia(nome, tons, semente, (1, 1, 1), picareta_=False)
+        cor, des = tons[0], _panos(tons, semente + 20)
+    else:
+        J = zumbi(nome, '#4b5a3c', '#2e3238', '#7a9474', semente, picareta_=False)
+        cor, des = '#4b5a3c', None
+    for l, x in (('d', -1), ('e', 1)):
+        L.peca(J, 'ombrao_' + l, (1.2, 1.22, 0.75), (x * 1.55, 0, 3.72), cor, 'ombro_' + l, des, redondo=0.2)
+        L.peca(J, 'braco_g_' + l, (1.12, 1.14, 1.1), (x * 1.55, 0, 2.75), cor, 'ombro_' + l, des, redondo=0.18)
+    b = J['raiz'].matrix_world.translation
+    mad, fer = mat('picareta_cabo', '#6b4a2b', 0.7), mat('picareta_ferro', '#3d3f44', 0.4, metal=1.0)
+    if ferramenta == 'mao':                                                 # picareta enorme na mão
+        picareta(J, graus=16, esc=1.7)
+    else:                                                                   # marreta enorme atravessada nas costas
+        cabo = forma(nome + '_marreta_cabo', 'cilindro', b + V((0, 0.75, 3.1)), mad, giro=(0, math.radians(50), 0), vertices=12, radius=0.12, depth=4.6)
+        prende(cabo, J['tronco'])
+        cab = caixa(nome + '_marreta', (1.2, 0.9, 0.9), b + V((1.55, 0.75, 4.55)), fer, (0, math.radians(50), 0), chanfro=0.08)
+        prende(cab, J['tronco'])
+    return G.escala(J, 1.42, 1.36, 1.35)
+
+
+M.MODELO.update({'mumia1': ('vermelho', ('classico', 'classica')), 'mumia2': ('amarelo', ('classico', 'classica')), 'mumia3': ('vermelho', ('classico', 'classica')),
+                 'zumbi1': ('castanho', ('classico', 'classica')), 'zumbi2': ('castanho', ('classico', 'classica')),
+                 'gigante_m': ('amarelo', ('classico', 'classica')), 'gigante_z': ('castanho', ('classico', 'classica'))})
 Lg.QUEM.update({
     'mumia1': lambda nome: mumia(nome, TONS[0], 1),
     'mumia2': lambda nome: mumia(nome, TONS[1], 2, (1.1, 1.05, 1.12)),
-    'mumia3': lambda nome: mumia(nome, TONS[2], 3, (0.95, 1.0, 0.98))})
+    'mumia3': lambda nome: mumia(nome, TONS[2], 3, (0.95, 1.0, 0.98)),
+    'zumbi1': lambda nome: zumbi(nome, '#5b6b7a', '#3a3f48', '#7f9a7a', 4),
+    'zumbi2': lambda nome: zumbi(nome, '#7a6a52', '#2f3a4a', '#8aa088', 5, (1.05, 1.0, 1.03)),
+    'gigante_m': lambda nome: gigante(nome, 'mumia', 9, 'mao'),
+    'gigante_z': lambda nome: gigante(nome, 'zumbi', 6, 'costas')})
