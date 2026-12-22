@@ -499,8 +499,8 @@ def camera(cena, cabeca, s):
     fim = JANELA + V((1.0, -8.5, -0.7))
     chaves = [  # quadro, posição, mira, lente
         (1, olhos + V((0, -0.55 * s, 0.02 * s)), olhos, 45),
-        (60, olhos + V((0, -0.95 * s, 0.0)), olhos, 40),
-        (110, V((cabeca.x * 0.6, LONGE - 900, 120)), cabeca, 30),
+        (40, olhos + V((0, -0.95 * s, 0.0)), olhos, 40),               # um pouco mais rápida no começo [usuário, 22/12/2026]
+        (85, V((cabeca.x * 0.6, LONGE - 900, 120)), cabeca, 30),
         (180, V((0, 2400, 22)), peito + V((0, 0, 150)), 24),
         (232, V((0, 900, 60)), peito + V((0, 0, 260)), 26),
         (258, JANELA + V((1.0, 40, -0.4)), peito + V((0, 0, 260)), 26),   # passa pela abertura da janela, de costas
@@ -535,7 +535,10 @@ def monta():
     ilha()
     porto()
     quarto()
-    camera(cena, cabeca, s)
+    cam = camera(cena, cabeca, s)
+    arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
+    CR.espasmos(arm, 1, 150, QPS)                                       # tiques e espasmos no começo [usuário, 22/12/2026]
+    CR.olhar_para([o for o in bpy.data.objects if o.name.startswith('olhar')], cam)   # ela observa a câmera
     for o in bpy.data.objects:                                         # nenhuma lâmpada aparece como bola branca na câmera
         if o.type == 'LIGHT' and o.data.type != 'SUN':
             o.visible_camera = False

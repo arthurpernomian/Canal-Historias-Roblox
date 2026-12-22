@@ -347,6 +347,308 @@ def _vestido(vs, fs, tronco, quadril, joelho, z_barra):
 SEM_CABELO = bool(os.environ.get('SEM_CABELO'))
 
 
+# ---------------------------------------------------------------- olhos que observam, boca com cor e dentes [usuário, 22/12/2026]
+# "coloque um olho assustador como de alguém que fica observando e coloque cor na lingua e dentro da boca. coloque dentes também"
+# Os pontos da boca foram marcados numa foto de frente (ortográfica, 0,5 de largura em 600 px, centrada no ponto mais à frente do rosto).
+
+BOCA = [(156, 372), (175, 350), (200, 330), (225, 312), (250, 306), (266, 318), (264, 345), (252, 372), (232, 392), (205, 400), (178, 396), (160, 385)]
+DENTES_CIMA = [(160, 370), (178, 348), (205, 327), (230, 312), (252, 308), (264, 322)]
+DENTES_BAIXO = [(165, 388), (190, 398), (215, 396), (238, 384), (255, 366)]
+CENTRO_BOCA = (215, 358)
+
+
+def _rosto(vs):
+    mx = max(v.z for v in vs)
+    h = mx - min(v.z for v in vs)
+    return max((v for v in vs if v.z > mx - h * 0.15), key=lambda v: -v.y)
+
+
+def _px(rosto, x, z):
+    return (x - rosto.x) / 0.5 * 600 + 300, 300 - (z - rosto.z) / 0.5 * 600
+
+
+def _de_px(rosto, bvh, px, py):
+    """O ponto da pele que aparece no pixel (px, py) da foto de frente."""
+    o = Vector((rosto.x + (px - 300) / 600 * 0.5, rosto.y - 1.0, rosto.z - (py - 300) / 600 * 0.5))
+    hit = bvh.ray_cast(o, Vector((0, 1, 0)))[0]
+    return hit
+
+
+def _dentro(pt, poli):
+    x, y = pt
+    d = False
+    for (x1, y1), (x2, y2) in zip(poli, poli[1:] + poli[:1]):
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            d = not d
+    return d
+
+
+def _mat(nome, cor, rug, sss=0.0, coat=0.0):
+    m = bpy.data.materials.new(nome)
+    m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*cor, 1)
+    b.inputs['Roughness'].default_value = rug
+    b.inputs['Subsurface Weight'].default_value = sss
+    b.inputs['Coat Weight'].default_value = coat
+    return m
+
+
+def _seg_dist(p, a, b):
+    ax, ay = b[0] - a[0], b[1] - a[1]
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * ax + (p[1] - a[1]) * ay) / (ax * ax + ay * ay)))
+    return math.hypot(p[0] - a[0] - ax * t, p[1] - a[1] - ay * t)
+
+
+def _boca(corpo, rosto):
+    """Dentro da boca vermelho-escuro e língua rosada, com passagem suave (atributos 'boca' e 'lingua' em cada ponto, misturados no material da pele)."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    mats = set()
+    for o in corpo:
+        if o.name.startswith('Object_106'):
+            continue
+        e = o.evaluated_get(dg)
+        me = e.to_mesh()
+        wb, wl = [0.0] * len(me.vertices), [0.0] * len(me.vertices)
+        for v in me.vertices:
+            c = e.matrix_world @ v.co
+            pt = _px(rosto, c.x, c.z)
+            if not _dentro(pt, BOCA):
+                continue
+            borda = min(_seg_dist(pt, a, b) for a, b in zip(BOCA, BOCA[1:] + BOCA[:1]))
+            fundo = min(1.0, max(0.0, (c.y - rosto.y - 0.03) / 0.03))         # só atrás dos lábios
+            wb[v.index] = min(1.0, borda / 7) * fundo
+            linha = 382 - (pt[0] - 160) * 0.22
+            wl[v.index] = wb[v.index] * min(1.0, max(0.0, (pt[1] - linha + 4) / 10))
+        e.to_mesh_clear()
+        for nome, w in (('boca', wb), ('lingua', wl)):
+            at = o.data.attributes.get(nome) or o.data.attributes.new(nome, 'FLOAT', 'POINT')
+            at.data.foreach_set('value', w)
+        mats.update(m for m in o.data.materials if m)
+    for m in mats:
+        nt = m.node_tree
+        b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+        base = b.inputs['Base Color'].links[0].from_socket if b.inputs['Base Color'].links else None
+        ultimo = base
+        for nome, cor in (('boca', (0.15, 0.02, 0.025, 1)), ('lingua', (0.52, 0.12, 0.14, 1))):
+            at = nt.nodes.new('ShaderNodeAttribute')
+            at.attribute_name = nome
+            mx = nt.nodes.new('ShaderNodeMix')
+            mx.data_type = 'RGBA'
+            nt.links.new(at.outputs['Fac'], mx.inputs['Factor'])
+            if ultimo is not None:
+                nt.links.new(ultimo, mx.inputs[6])
+            else:
+                mx.inputs[6].default_value = b.inputs['Base Color'].default_value
+            mx.inputs[7].default_value = cor
+            ultimo = mx.outputs[2]
+        nt.links.new(ultimo, b.inputs['Base Color'])
+        at = nt.nodes.new('ShaderNodeAttribute')                         # molhado dentro da boca
+        at.attribute_name = 'boca'
+        rg = nt.nodes.new('ShaderNodeMapRange')
+        nt.links.new(at.outputs['Fac'], rg.inputs[0])
+        rg.inputs[3].default_value, rg.inputs[4].default_value = b.inputs['Roughness'].default_value, 0.3
+        if not b.inputs['Roughness'].links:
+            nt.links.new(rg.outputs[0], b.inputs['Roughness'])
+
+
+def _dentes(rosto, bvh):
+    """Dentes de verdade (3D), finos e pontudos, nas duas arcadas, apontando para dentro da boca."""
+    esmalte = _mat('dente', (0.82, 0.77, 0.64), 0.28, 0.15, 0.4)
+    cen = _de_px(rosto, bvh, *CENTRO_BOCA)
+    out = []
+    for linha, n in ((DENTES_CIMA, 15), (DENTES_BAIXO, 12)):
+        segs = list(zip(linha, linha[1:]))
+        tot = sum(math.dist(a, b) for a, b in segs)
+        for k in range(n):
+            t, alvo = (k + 0.5) / n * tot, None
+            for a, b in segs:
+                L = math.dist(a, b)
+                if t <= L:
+                    alvo = (a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L)
+                    break
+                t -= L
+            alvo = alvo or linha[-1]
+            dx, dy = CENTRO_BOCA[0] - alvo[0], CENTRO_BOCA[1] - alvo[1]
+            dd = math.hypot(dx, dy) or 1
+            q = _de_px(rosto, bvh, alvo[0] + dx / dd * 4, alvo[1] + dy / dd * 4)
+            if q is None or cen is None:
+                continue
+            q = q + Vector((0, 0.004, 0))                               # um pouco para dentro da gengiva
+            rumo = (cen - q).normalized()
+            tam = rnd.uniform(0.8, 1.25)
+            bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.0042 * tam, radius2=0.0004, depth=0.016 * tam, location=q + rumo * 0.006 * tam)
+            d = bpy.context.object
+            d.name = 'dente'
+            d.rotation_euler = rumo.to_track_quat('Z', 'Y').to_euler()
+            d.scale.y = 0.7
+            bpy.ops.object.shade_smooth()
+            d.data.materials.append(esmalte)
+            out.append(d)
+    return out
+
+
+def _olhos(corpo):
+    """Branco úmido nos globos e uma íris escura com pupila, que giram para olhar a câmera (o `olhar` em cada olho)."""
+    eo = next(o for o in corpo if o.name.startswith('Object_106'))
+    dg = bpy.context.evaluated_depsgraph_get()
+    e = eo.evaluated_get(dg)
+    me = e.to_mesh()
+    pts = [e.matrix_world @ v.co for v in me.vertices]
+    e.to_mesh_clear()
+    xs = sorted(p.x - p.z for p in pts)                                # a cabeça tombada: um olho fica acima e à esquerda do outro
+    corte = xs[len(xs) // 2]
+    branco = _mat('olho_branco', (0.70, 0.67, 0.58), 0.15, 0.1, 1.0)
+    eo.data.materials.clear()
+    eo.data.materials.append(branco)
+    iris_m = bpy.data.materials.new('iris')
+    iris_m.use_nodes = True
+    nt = iris_m.node_tree
+    b = nt.nodes['Principled BSDF']
+    b.inputs['Roughness'].default_value, b.inputs['Coat Weight'].default_value = 0.2, 1.0
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    gr = nt.nodes.new('ShaderNodeTexGradient')
+    gr.gradient_type = 'SPHERICAL'
+    mp = nt.nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (2.0, 0.0, 2.0)                   # só a largura e a altura do disco contam
+    mp.inputs['Location'].default_value = (-1.0, 0.0, -1.0)
+    nt.links.new(tc.outputs['Generated'], mp.inputs[0])
+    nt.links.new(mp.outputs[0], gr.inputs[0])
+    rp = nt.nodes.new('ShaderNodeValToRGB')                              # estranheza [usuário: "os olhos redondos são simpaticos"]:
+    el = rp.color_ramp.elements                                          # íris branca-leitosa e uma pupila que é só um ponto preto
+    el[0].position, el[0].color = 0.0, (0.50, 0.53, 0.54, 1)
+    el[1].position, el[1].color = 0.80, (0.40, 0.42, 0.43, 1)
+    x = el.new(0.86)
+    x.color = (0.0, 0.0, 0.0, 1)
+    x = el.new(1.0)
+    x.color = (0.0, 0.0, 0.0, 1)
+    nt.links.new(gr.outputs['Fac'], rp.inputs[0])
+    nt.links.new(rp.outputs[0], b.inputs['Base Color'])
+    olhares = []
+    for lado in (0, 1):
+        g = [p for p in pts if (p.x - p.z > corte) == bool(lado)]
+        c = sum(g, Vector()) / len(g)
+        r = sum((p - c).length for p in g) / len(g)
+        olhar = bpy.data.objects.new('olhar', None)
+        bpy.context.scene.collection.objects.link(olhar)
+        olhar.location = c
+        olhar.rotation_euler = Vector((0, -1, 0)).to_track_quat('Y', 'Z').to_euler()   # olha para a frente (-y) até ganhar o alvo
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=r * (0.50 if lado else 0.40), location=c)   # uma maior que a outra
+        ir = bpy.context.object
+        ir.name = 'iris'
+        ir.scale = (1, 0.32, 1)
+        ir.data.materials.append(iris_m)
+        bpy.ops.object.shade_smooth()
+        ir.parent = olhar
+        ir.location = Vector((0, r * 0.93, 0))
+        ir.rotation_euler = (0, 0, 0)
+        olhar['raio'] = r
+        olhares.append(olhar)
+    return olhares
+
+
+def olhar_para(olhares, alvo):
+    """Os dois olhos seguem `alvo` (a câmera): é ela observando."""
+    for k, o in enumerate(olhares):
+        t = o.constraints.new('DAMPED_TRACK')
+        t.target, t.track_axis = alvo, 'TRACK_Y'
+        t.influence = 1.0 if k == 0 else 0.7                            # o outro olho fica um pouco para trás: olhar torto
+
+
+def _olheiras(corpo, olhares):
+    """Olheiras fundas e escuras em volta dos dois olhos (atributo 'olheira' misturado na cor da pele)."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    mats = set()
+    for o in corpo:
+        if o.name.startswith('Object_106'):
+            continue
+        e = o.evaluated_get(dg)
+        me = e.to_mesh()
+        w = [0.0] * len(me.vertices)
+        for v in me.vertices:
+            c = e.matrix_world @ v.co
+            for ol in olhares:
+                d = (c - ol.location).length / ol['raio']
+                w[v.index] = max(w[v.index], min(1.0, max(0.0, (2.3 - d) / 1.0)))
+        e.to_mesh_clear()
+        at = o.data.attributes.get('olheira') or o.data.attributes.new('olheira', 'FLOAT', 'POINT')
+        at.data.foreach_set('value', w)
+        mats.update(m for m in o.data.materials if m)
+    for m in mats:
+        nt = m.node_tree
+        b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+        if not b.inputs['Base Color'].links:
+            continue
+        ant = b.inputs['Base Color'].links[0].from_socket
+        at = nt.nodes.new('ShaderNodeAttribute')
+        at.attribute_name = 'olheira'
+        mx = nt.nodes.new('ShaderNodeMix')
+        mx.data_type, mx.blend_type = 'RGBA', 'MULTIPLY'
+        nt.links.new(at.outputs['Fac'], mx.inputs['Factor'])
+        nt.links.new(ant, mx.inputs[6])
+        mx.inputs[7].default_value = (0.32, 0.26, 0.30, 1)
+        nt.links.new(mx.outputs[2], b.inputs['Base Color'])
+
+
+def _prende_na_cabeca(arm):
+    """Cabelo, dentes e olhos seguem o osso da cabeça (para os tiques)."""
+    bpy.context.view_layer.update()
+    for o in [o for o in bpy.data.objects if o.parent is None and o.name.split('.')[0] in ('criatura_touca', 'criatura_fios', 'dente', 'olhar')]:
+        mw = o.matrix_world.copy()
+        o.parent, o.parent_type, o.parent_bone = arm, 'BONE', 'head_065'
+        bpy.context.view_layer.update()
+        o.matrix_world = mw
+
+
+def espasmos(arm, de, ate, qps=30, semente=7):
+    """Tiques e espasmos [usuário, 22/12/2026: "pequenos movimentos estilo tique e espasmos"]: trancos rápidos da cabeça e do
+    pescoço (2 quadros para ir), uma pausa parada, volta em 4 quadros; no meio, tremidinhas de 1 quadro."""
+    from mathutils import Quaternion
+    r = random.Random(semente)
+    ossos = {n: arm.pose.bones[n] for n in ('head_065', 'Neck02_064')}
+    base = {}
+    for n, pb in ossos.items():
+        pb.rotation_mode = 'QUATERNION'
+        base[n] = pb.rotation_quaternion.copy()
+
+    def chave(f, giros):
+        for n, pb in ossos.items():
+            q = base[n].copy()
+            for eixo, g in giros.get(n, []):
+                q = q @ Quaternion(eixo, math.radians(g))
+            pb.rotation_quaternion = q
+            pb.keyframe_insert('rotation_quaternion', frame=f)
+
+    f = de
+    chave(f, {})
+    while f < ate - 12:
+        f += r.randint(int(qps * 0.35), int(qps * 1.1))
+        if f >= ate - 12:
+            break
+        eixo = Vector((r.uniform(-1, 1), r.uniform(-0.4, 0.4), r.uniform(-1, 1))).normalized()
+        g = r.choice((-1, 1)) * r.uniform(5, 11)
+        chave(f, {})
+        if r.random() < 0.35:                                           # tremida: vai e volta várias vezes, rápido
+            for k in range(1, 5):
+                chave(f + k, {'head_065': [(eixo, g * 0.45 * (1 if k % 2 else -1))]})
+            chave(f + 5, {})
+            f += 5
+        else:                                                           # tranco: vai em 2 quadros, segura, volta devagar
+            alvo = {'head_065': [(eixo, g)], 'Neck02_064': [(eixo, g * 0.35)]}
+            chave(f + 2, alvo)
+            segura = r.randint(3, 8)
+            chave(f + 2 + segura, alvo)
+            chave(f + 6 + segura, {})
+            f += 6 + segura
+    chave(ate, {})
+    for a in (arm.animation_data.action,):
+        fcs = a.layers[0].strips[0].channelbags[0].fcurves if hasattr(a, 'layers') and a.layers else a.fcurves
+        for fc in fcs:
+            for k in fc.keyframe_points:
+                k.interpolation = 'BEZIER'
+                k.handle_left_type = k.handle_right_type = 'AUTO_CLAMPED'
+
+
 def criar(qual='scp'):
     raiz, arm, corpo = _corpo()
     vs, fs = _malha_avaliada(corpo)
@@ -363,6 +665,11 @@ def criar(qual='scp'):
         quadril, joelho = P('Hips_04'), (P('L.Calf_06') + P('R.Calf_011')) / 2
         pe = min(v.z for v in vs)
         _vestido(vs, fs, tronco, quadril, joelho, joelho.z - (joelho.z - pe) * 0.55)
+        rosto = _rosto(vs)
+        _boca(corpo, rosto)
+        _dentes(rosto, bvh)
+        _olheiras(corpo, _olhos(corpo))
+        _prende_na_cabeca(arm)
     return raiz, vs
 
 
