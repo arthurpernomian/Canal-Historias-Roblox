@@ -1709,3 +1709,4 @@ mude de sessão".
 - **22/12/2026 — S15: testar dois fundos** (Molina e Burning Memory), a canção na **versão A**, entrando direto no trecho dos 28 s quando ela canta [usuário]. Duas mixagens mandadas para ele escolher (`roteiros/s15-a-criatura-que-canta/som-3d/`).
 - **22/12/2026 — S15: fundo Molina** [usuário: "Fundo Molina"]. Trilha final no Drive: `Kromo entregas/2026-12-22-s15-som-final-molina.mp3` (133,0 s, −11,4 LUFS).
 - **22/12/2026 — S15: o fundo muda para a Burning Memory** [usuário: "Eu quero o burning memory"], no lugar da Molina. Trilha final: Drive `Kromo entregas/2026-12-22-s15-som-final-burning.mp3`. A da Molina fica no Drive, mas **não vale**.
+- 22/12/2026 [PC]: S11: cena, quadros e provas de `Kromo3D/render-s11/` apagados do PC ("Pode" [usuário]); 22 GB liberados.

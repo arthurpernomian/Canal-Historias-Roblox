@@ -3,7 +3,7 @@
 Atualizado em 21/12/2026 (fim da sessão que fez o S11).
 
 - **S11 público** desde 21/12 às 18h: https://youtu.be/NgdyyP7ZI3E (1080x1920, entregue no Drive às 14h23; render de 3 h com dois Blenders).
-- **Limpeza do S11 (22/12):** "Deixe só o arquivo final. Apague as prévias" [usuário]. No Drive ficou só `Kromo entregas/s11-final-1080p30.mp4`; as 5 outras (`s11-completo` e 4 prévias) foram para a lixeira do Drive. No PC, a cena e os quadros de `Kromo3D/render-s11/` (uns 22 GB) esperam o ok do usuário.
+- **Limpeza do S11 (22/12):** "Deixe só o arquivo final. Apague as prévias" [usuário]. No Drive ficou só `Kromo entregas/s11-final-1080p30.mp4`; as 5 outras (`s11-completo` e 4 prévias) foram para a lixeira do Drive. No PC, com o ok do usuário ("Pode"), a cena, os quadros e as provas de `Kromo3D/render-s11/` foram apagados (de 22 GB para 74 MB; ficaram scripts, registros e o som).
 
 - Feito: cena do armário (versão final em 1080x1920 a 60 quadros, em `Kromo entregas/2026-12-16-cena-armario-final-1080p60.mp4` no Drive), skill `kromo-blocos-3d`, biblioteca visual, voz com a Ana.
 - Feito: tarefa 002, o Short S04 inteiro em 3D, aprovado pelo usuário, com a narração mais alta. Versão final no Drive: `Kromo entregas/2026-12-16-s04-3d-final-1080p60.mp4`.

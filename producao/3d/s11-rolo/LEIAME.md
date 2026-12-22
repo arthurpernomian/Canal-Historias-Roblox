@@ -7,7 +7,7 @@
 > - **Planos refeitos por cima:** `refaz.py` (quadros 1118–1243, 1667–1700, 3431–3496) e `refaz2.py` (944–1060, 1062–1117, 2716–2812, 3247–3358). Quem renderizar tudo de novo
 >   precisa rodar os dois depois do `lote.py`, porque as câmeras do `historia.py` continuam as antigas nesses trechos.
 > - **Som:** voz `kile-v4-rapida` e molina instrumental (`roteiros/s11-ilha-do-rolo/som-3d/mapa-som-molina.json`).
-> - **Depois de postar:** apagar a cena pesada do PC e o teste do Drive [usuário].
+> - **Depois de postar (22/12, feito):** no Drive ficou só `s11-final-1080p30.mp4`; a cena e os quadros do PC foram apagados [usuário]. Refazer exige salvar a cena de novo com `historia.py`.
 
 ## Versão em 1080 (feita em 21/12/2026: `fatia-1080.sh` em dois Blenders, 3 h; `montar.py` com `--ate 121.6`)
 
