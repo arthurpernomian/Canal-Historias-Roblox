@@ -1,6 +1,6 @@
 # Short S15 (Kromo Lore, 3º): "A CRIATURA QUE CANTA"
 
-Situação em 22/12/2026: **roteiro escrito** pela NUVEM. Faltam a voz, o som e o 3D no PC. Vai na frente do S12, S13 e S14 [usuário: "Eu quero criar uma
+Situação em 22/12/2026: **roteiro aprovado** [usuário: "está aprovado o roteiro"] e voz gerada; rosto da criatura nosso [usuário: "Rosto nosso"]. Faltam a voz, o som e o 3D no PC. Vai na frente do S12, S13 e S14 [usuário: "Eu quero criar uma
 história com um monstro gigante primeiro"]. É Kromo Lore com Mundo Grande, como o S11, com os bonecos de blocos aprovados em 16/12.
 Tudo o que não é do usuário é [minha escolha].
 
