@@ -246,12 +246,12 @@ def muro(mp, r):
     col = bpy.data.collections.new('paineis')
     bpy.context.scene.collection.children.link(col)
 
-    def poe(x, dfora, z, giro_x, esc_y):
+    def poe(x, dfora, z, giro_x, esc_y, dentro=False):
         (px, py), a = polar(x, dfora)
         o = bpy.data.objects.new('painel', painel)
         o.location = (px, py, z)
         vira = r.random() < 0.5
-        o.rotation_euler = (giro_x, math.pi if vira and giro_x == 0 else 0, a + r.uniform(-0.02, 0.02))
+        o.rotation_euler = (giro_x, math.pi if vira and giro_x == 0 else 0, a + r.uniform(-0.02, 0.02) + (math.pi if dentro else 0))
         s = ESC * r.uniform(0.95, 1.08)
         o.scale = (s, esc_y, s)
         col.objects.link(o)
@@ -263,6 +263,14 @@ def muro(mp, r):
             poe(x, r.uniform(-3.0, 0.0), z, 0, ESC * r.uniform(1.0, 1.6))
             x += larg * r.uniform(0.72, 0.82)
         z += alt * r.uniform(0.62, 0.72)
+        linha += 1
+    z, linha = alt * 0.42, 0
+    while z < ALTURA + alt * 0.05:                                     # a face de dentro (aparece nas vistas do alto)
+        x = -VOLTA + (larg * 0.4 if linha % 2 else 0)
+        while x < VOLTA:
+            poe(x, -ESPESSURA + r.uniform(0.0, 3.0), z, 0, ESC * r.uniform(1.0, 1.4), dentro=True)
+            x += larg * r.uniform(0.80, 0.9) * RAIO / (RAIO - ESPESSURA)
+        z += alt * r.uniform(0.66, 0.74)
         linha += 1
     x = -VOLTA                                                         # o alto: painéis deitados (pedra virada para cima)
     while x < VOLTA:
@@ -378,9 +386,9 @@ def chao():
     m = mat_areia()
     me = bpy.data.meshes.new('areia')
     bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=600, y_segments=600, size=0.5)       # areia em volta do anel inteiro
+    bmesh.ops.create_grid(bm, x_segments=700, y_segments=700, size=0.5)       # areia em volta do anel inteiro, até o horizonte
     for v in bm.verts:
-        x, y = CENTRO.x + v.co.x * 26000, CENTRO.y + v.co.y * 26000
+        x, y = CENTRO.x + v.co.x * 70000, CENTRO.y + v.co.y * 70000
         d = (V((x, y)) - CENTRO).length - RAIO
         sobe = min(1.0, max(0.0, (d - 500) / 1800)) ** 1.5
         h = sobe * (90 * noise.noise(V((x * 0.00045, y * 0.0007, 0.3))) + 60 + 25 * noise.noise(V((x * 0.0013, y * 0.0013, 2.0))))
@@ -626,7 +634,7 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
     e = bpy.data.objects.new('gigante_inicio', None)                # o zumbi gigante do começo da cena 1 (completo)
     e.instance_type, e.instance_collection = 'COLLECTION', gigantes[1]
     e.location = (*GIGANTE_INICIO, 0)
-    e.rotation_euler.z = math.pi + 0.35
+    e.rotation_euler.z = math.pi - 1.15                            # de perfil para a câmera
     e.scale = (ALTURA_COMUM,) * 3
     alvo.objects.link(e)
     e = bpy.data.objects.new('gigante_perto', None)                 # o gigante do fim da cena 1
@@ -800,12 +808,12 @@ VISTAS = {
 
 # cena 1 [usuário, 22/12/2026]: "mostrar a horda [...] com a camera de longe, ai a camera vai chegando perto indo em direcao ao muro.
 # Coloque umas [...] fortes no meio também [...] e depois vai aproximando para elas cavando a parede."  (quadro, posição, mira, lente)
-CENA1 = [(1, (-66, -726, 4), (-30, -640, 26), 20),           # [usuário: "ela começa a sair de baixo. do lado de um zumbi gigante. ai ela sobe um pouco,
-         (45, (-62, -712, 46), (-10, -300, 70), 22),          #  vai mostra a horda, o muro e depois ela já desse indo nos zumbis e mumias cavando a parede"]
+CENA1 = [(1, (-58, -716, 2.5), (-30, -620, 42), 20),           # [usuário: "ela começa a sair de baixo. do lado de um zumbi gigante. ai ela sobe um pouco,
+         (45, (-58, -706, 40), (-10, -300, 70), 22),          #  vai mostra a horda, o muro e depois ela já desse indo nos zumbis e mumias cavando a parede"]
          (95, (-40, -560, 150), (0, -40, 110), 24),
          (150, (-26, -220, 32), (10, FACE_Y - 20, 25), 26),
          (190, (-22, -118, 9), (6, FACE_Y - 8, 14), 28)]
-GIGANTE_INICIO = (-44, -704)                               # o zumbi gigante do lado da câmera no começo
+GIGANTE_INICIO = (-47, -699)                               # o zumbi gigante do lado da câmera no começo
 GIGANTE_PERTO = (14, FACE_Y - 46)                          # um gigante bem no fim do caminho da câmera
 
 
