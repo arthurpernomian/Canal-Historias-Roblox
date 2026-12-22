@@ -150,36 +150,43 @@ def _fios(vs, fs, cab_idx, bvh, cabeca, raio, cima):
     tras.z = min(tras.z, 0.0)
     tras.normalize()                                                   # "para trás" nunca aponta para cima
     cset = set(cab_idx)
-    couro = []
+    couro, touca = [], []
     for fc in fs:
         if all(i in cset for i in fc):
             x, y, z = loc(sum((vs[i] for i in fc), Vector()) / len(fc))
-            if z > -raio * 0.1 and not (y > -raio * 0.05 and z < raio * 0.80):    # sem testa, sem rosto, sem orelha da frente
+            if z > -raio * 0.1 and not (y > -raio * 0.05 and z < raio * 0.80):    # raízes: sem testa, sem rosto, sem orelha da frente
                 couro.append(fc)
+            if z > -raio * 0.1 and not (y > -raio * 0.05 and z < raio * 0.68 and abs(x) < raio * 0.52):   # a touca cobre também as têmporas, sem descer na testa
+                touca.append(fc)
     m = bpy.data.materials.new('criatura_cabelo_fio')
     m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (0.008, 0.008, 0.009, 1)
     b.inputs['Roughness'].default_value, b.inputs['Coat Weight'].default_value = 0.3, 0.6
-    bm = bmesh.new()                                                   # a touca: a casca do couro cabeludo, com a borda escondida embaixo dos fios
+    bm = bmesh.new()                                                   # a touca: a cabeça inteira, cortada por um plano na linha do cabelo (corte liso)
     mapa = {}
-    for fc in couro:
-        for i in fc:
-            if i not in mapa:
-                mapa[i] = bm.verts.new(vs[i])
-        try:
-            bm.faces.new([mapa[i] for i in fc])
-        except ValueError:
-            pass
+    for fc in fs:
+        if all(i in cset for i in fc):
+            for i in fc:
+                if i not in mapa:
+                    mapa[i] = bm.verts.new(vs[i])
+            try:
+                bm.faces.new([mapa[i] for i in fc])
+            except ValueError:
+                pass
     bm.normal_update()
     for v in bm.verts:
-        v.co += v.normal * raio * (0.03 if not v.is_boundary else 0.005)
-    for _ in range(3):
-        bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if v.is_boundary], factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        v.co += v.normal * raio * 0.035
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True, smooth=1.0)
+    for no, ponto in ((f * 1.0 - cima * 0.3, cabeca + f * raio * 0.3 + cima * raio * 0.70),   # testa e rosto
+                      (-cima, cabeca - cima * raio * 0.10)):                                # embaixo da cabeça
+        no = no.normalized()
+        r_ = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=ponto, plane_no=no, clear_outer=True)
     me = bpy.data.meshes.new('criatura_touca')
     bm.to_mesh(me)
     bm.free()
     t = bpy.data.objects.new('criatura_touca', me)
+    t.modifiers.new('liso', 'SUBSURF').levels = 1
     bpy.context.scene.collection.objects.link(t)
     for p in me.polygons:
         p.use_smooth = True
@@ -204,12 +211,14 @@ def _fios(vs, fs, cab_idx, bvh, cabeca, raio, cima):
     cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.resolution_u = '3D', raio * 0.0045, 1, 4
     passo = raio * 0.2
     feitos = 0
-    for k in range(12000):
-        if feitos >= 4500:
+    for k in range(26000):
+        if feitos >= 9000:
             break
         fc = rnd.choice(couro)
         w = [rnd.random() for _ in fc]
         p = sum((vs[i] * a for i, a in zip(fc, w)), Vector()) / sum(w)
+        if (p - (cabeca + f * raio * 0.3 + cima * raio * 0.70)).dot((f - cima * 0.3).normalized()) > -raio * 0.12:
+            continue                                                   # longe da linha do cabelo: lá só a touca lisa
         hh = bvh.find_nearest(p)
         nrm = hh[1] if hh[0] is not None else (p - cabeca).normalized()
         p = p + nrm * raio * 0.04
@@ -335,6 +344,9 @@ def _vestido(vs, fs, tronco, quadril, joelho, z_barra):
     return cima, saia
 
 
+SEM_CABELO = bool(os.environ.get('SEM_CABELO'))
+
+
 def criar(qual='scp'):
     raiz, arm, corpo = _corpo()
     vs, fs = _malha_avaliada(corpo)
@@ -344,7 +356,8 @@ def criar(qual='scp'):
         c = sum((vs[i] for i in cab), Vector()) / len(cab)
         raio = sorted((vs[i] - c).length for i in cab)[int(len(cab) * 0.8)]
         cima = ((arm.matrix_world @ arm.pose.bones['head_065'].matrix).to_3x3() @ Vector((0, 1, 0))).normalized()
-        _fios(vs, fs, cab, bvh, c, raio, cima)
+        if not SEM_CABELO:
+            _fios(vs, fs, cab, bvh, c, raio, cima)
         tronco = _pontos_do_osso(corpo, vs, {'Spine01_015', 'Spine02_016', 'Spine03_062', 'Hips_04', 'L.Shoulder_017', 'R.Shoulder_039'}, 0.6)
         P = lambda n: arm.matrix_world @ arm.pose.bones[n].head  # noqa: E731
         quadril, joelho = P('Hips_04'), (P('L.Calf_06') + P('R.Calf_011')) / 2
