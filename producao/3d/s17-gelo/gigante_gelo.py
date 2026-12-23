@@ -102,7 +102,8 @@ def gigante(cena, centro, altura=46.0, semente=17):
         for k in range(4):
             _espinho(bm, mao + V((s * (k - 1.5) * h * 0.03, -h * 0.03, h * 0.04)), (0, -1, 0.4), h * 0.08, h * 0.018, 4)
     # pescoço, elmo e coroa de chifres de gelo
-    _bloco(bm, c + V((0, 2, h * 0.55)), (h * 0.12, h * 0.12, h * 0.06))
+    _bloco(bm, c + V((0, 2, h * 0.48)), (h * 0.34, h * 0.2, h * 0.07))             # o alto do peito, que liga os ombros
+    _bloco(bm, c + V((0, 2, h * 0.53)), (h * 0.16, h * 0.15, h * 0.12))            # o pescoço encostado na cabeça (antes ela flutuava)
     _bloco(bm, c + V((0, 1, h * 0.66)), (h * 0.2, h * 0.2, h * 0.17))
     _bloco(bm, c + V((0, -h * 0.095, h * 0.62)), (h * 0.17, h * 0.03, h * 0.06))         # a viseira
     for k in range(7):

@@ -27,3 +27,11 @@ O usuário foi dormir e pediu: "Deixe a maquina operando no máximo. mesmo que v
 - Se algum plano precisa de outra ideia (por exemplo, as piadas das invasões ou o livro).
 - Se o Kromo na fenda de noite deve aparecer maior.
 - Título e postagem: a NUVEM faz (recado deixado no repositório).
+
+## Resultado da noite (23/12/2026, 07h34)
+- Todos os 30 trechos renderizados em 1080x1920 (40 amostras); vídeo final montado: 1min52 (111,9 s), 30 qps, -11,8 LUFS, 66.541.238 bytes,
+  sha256 `44b3a6ab…23cc14`. No Drive: `Kromo entregas/2026-12-23-s16-final-1080p30.mp4`.
+- Três quadros do livro saíram estragados (duas filas gravando o mesmo arquivo); foram refeitos. Lição: nunca duas filas no mesmo plano
+  sem dividir os quadros (`--quadros`).
+- No tempo livre da placa: primeira versão do gigante de gelo do S17 (`producao/3d/s17-gelo/teste_gigante.py`): guerreiro de blocos de gelo
+  translúcido, olhos acesos, ombros de cristal, névoa na cintura. Ainda com cara de robô quadrado: falta o usuário dizer a direção.
