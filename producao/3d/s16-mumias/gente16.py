@@ -183,6 +183,25 @@ def gigante(nome, base='mumia', semente=9, ferramenta='mao', pega=16):
     return G.escala(J, 1.42, 1.36, 1.35)
 
 
+def radio(J, lado='e'):
+    """O rádio do Kromo [história do S16: "eu aviso todo mundo de lá por um rádio"]: rádio comunicador preto e amarelo, com antena e
+    luzinha verde, na mão; o braço sobe até o lado da boca."""
+    b = J['raiz'].matrix_world.translation
+    s = 1 if lado == 'e' else -1
+    om = J['ombro_' + lado]
+    corpo = caixa(J['nome'] + '_radio', (0.42, 0.26, 0.85), b + V((s * 1.52, -0.55, 1.95)), mat('radio_preto', '#1b1c20', 0.45), chanfro=0.06)
+    prende(corpo, om)
+    faixa = caixa(J['nome'] + '_radio_f', (0.44, 0.27, 0.22), b + V((s * 1.52, -0.55, 2.2)), mat('radio_amarelo', '#f2c230', 0.4), chanfro=0.03)
+    prende(faixa, om)
+    ant = forma(J['nome'] + '_antena', 'cilindro', b + V((s * 1.62, -0.55, 2.7)), mat('radio_preto', '#1b1c20', 0.45), vertices=8, radius=0.045, depth=0.7)
+    prende(ant, om)
+    luz = forma(J['nome'] + '_radio_luz', 'esfera', b + V((s * 1.44, -0.69, 2.32)), mat('radio_luz', '#3dff6a', 0.3, emissao=3.0), radius=0.05, segments=10, ring_count=6)
+    prende(luz, om)
+    om.rotation_euler.x = math.radians(-118)                           # o braço sobe e traz o rádio para perto da boca
+    om.rotation_euler.z = math.radians(-s * 28)
+    return J
+
+
 M.MODELO.update({'mumia1': ('vermelho', ('classico', 'classica')), 'mumia2': ('amarelo', ('classico', 'classica')), 'mumia3': ('vermelho', ('classico', 'classica')),
                  'zumbi1': ('castanho', ('classico', 'classica')), 'zumbi2': ('castanho', ('classico', 'classica')),
                  'gigante_m': ('amarelo', ('classico', 'classica')), 'gigante_z': ('castanho', ('classico', 'classica'))})

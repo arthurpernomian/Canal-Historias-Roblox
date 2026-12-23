@@ -594,6 +594,9 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
     conta = [0, 0]
 
     def livre(x, d):
+        p = polar(x, d)[0]
+        if os.environ.get('S16_KROMO') and (V(p) - V(KROMO_POS)).length < 13:
+            return False
         return not any(abs(x - tx) < 70 and d < 60 for tx in TORRES)
 
     def escolhe(p, gig):
@@ -816,6 +819,8 @@ VISTAS = {
     '3-de-cima': ((-900, -900, 520), (200, -60, 60), 28),
     '4-multidao': ((-80, -130, 16), (500, -50, 70), 24),
     '5-anel': ((-1400, -2600, 1900), (0, 2300, 0), 24),
+    '6-kromo': ((-189, -114, 8.0), (-200, -96, 7.0), 30),
+    '7-kromo-longe': ((-178, -140, 12), (-200, -96, 8), 26),
 }
 
 
@@ -849,6 +854,30 @@ def camera_cena1(cena):
     return o
 
 
+KROMO_POS = (-200, -96)                                     # o Kromo no meio da horda, perto do muro
+
+
+def kromo_infiltrado(pasta):
+    """O Kromo no meio dos monstros falando escondido no rádio [história do S16]."""
+    import gente16 as G16
+    rv = G16.rv
+    antes = set(bpy.data.objects)
+    J = G16.B.kromo(nome='kromo')
+    G16.radio(J)
+    rv.modelo('classico', 'classica')
+    rv.R.cor_dos_olhos('azul')
+    arq = os.path.join(pasta, 'kromo_0001.png')
+    rv.desenhar(rv.POSES['psiu'], 0).resize((640, 640)).save(arq)
+    rv.aplicar(J, pasta, 'kromo', 1)
+    for n in J['cabeca'].data.materials[0].node_tree.nodes:
+        if n.type == 'TEX_IMAGE':
+            n.image.source = 'FILE'
+    J['raiz'].location = (*KROMO_POS, altura(*KROMO_POS))
+    J['raiz'].scale = (ALTURA_COMUM,) * 3
+    J['raiz'].rotation_euler.z = 0.15                                # de três quartos para a câmera: rosto e rádio à mostra
+    return J
+
+
 def monta():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
@@ -868,6 +897,8 @@ def monta():
     simples = [molde_simples(k, c) for k, c in enumerate(SIMPLES)]
     simples_g = [molde_simples(k, c, True, bate=(k == 0)) for k, c in enumerate(SIMPLES_G)]
     multidao(r, moldes, gigantes, simples=simples, simples_g=simples_g)
+    if os.environ.get('S16_KROMO'):
+        kromo_infiltrado(pasta)
     ceu(cena)
     cena.render.engine = 'CYCLES'
     cena.cycles.device = 'GPU'
