@@ -177,3 +177,32 @@ def gigante(cena, centro, altura=46.0, semente=17):
     lo.location = c + V((0, -h * 0.4, h * 0.45))
     cena.collection.objects.link(lo)
     return o
+
+
+def golem(cena, centro, altura=46.0, giro_z=0.0):
+    """O gigante de gelo pronto [usuário, 23/12/2026: "A armadura de gelo tem que parecer gelo mesmo"; escolheu o modelo 2]: "Icy Snow Golem with
+    Frozen Spikes" (Pigcraft, Sketchfab, CC BY), preparado pelo preparar_golem.py. Fica de pé em `centro`, com `altura` unidades, virado para -y
+    (mais `giro_z`). O material do modelo (textura de gelo) fica; ganha um brilho azul fraco por dentro e nas bordas. Devolve o objeto."""
+    import os
+    arq = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 's17', 'golem.blend')
+    with bpy.data.libraries.load(arq) as (de, para):
+        para.objects = ['golem_gelo']
+    o = para.objects[0]
+    cena.collection.objects.link(o)
+    alto = o.dimensions.z
+    o.scale = (altura / alto,) * 3
+    o.rotation_mode = 'XYZ'                                    # o glTF vem em quaternion
+    o.rotation_euler = (0, 0, math.pi / 2 + giro_z)          # o modelo vem olhando para -x
+    o.location = V(centro)
+    for m in o.data.materials:
+        b = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if b is None:
+            continue
+        b.inputs['Subsurface Weight'].default_value = 0.35
+        b.inputs['Subsurface Radius'].default_value = (0.4, 0.8, 1.6)
+        b.inputs['Subsurface Scale'].default_value = altura * 0.01
+        b.inputs['Coat Weight'].default_value = 0.6
+        b.inputs['Coat Roughness'].default_value = 0.08
+        b.inputs['Emission Color'].default_value = (0.3, 0.7, 1.0, 1)
+        b.inputs['Emission Strength'].default_value = 0.15
+    return o
