@@ -23,7 +23,7 @@ rv.POSES.update({
 rv.POSES.update({
     'mumia_olhar': rv._p(cima=52, baixo=44, iris=74, pup=0.22, dy=10, s_dentro=150, s_fora=70, s_curva=10, s_esp=38, bw=70, btopo=20, bbase=-24, bred=0.5, dentes=0, olheira=1),
     'velho': rv._p(cima=34, baixo=40, iris=48, dy=10, s_dentro=96, s_fora=120, s_curva=10, s_esp=44, bw=90, btopo=-6, bbase=14, bred=0.5, olheira=1, ruga=1),
-    'zumbi': rv._p(cima=78, baixo=66, larg=118, iris=20, pup=0.95, cima_e=-14, s_dentro=60, s_fora=150, s_curva=8, s_esp=40, bw=150, btopo=26, bbase=96, bred=0.45, dentes=1, cerra=0.8, olheira=1, ruga=0.4)})   # zumbi: dentes cerrados à mostra, careta (nunca a boca vermelha em V)
+    'zumbi': rv._p(cima=58, baixo=50, iris=30, pup=0.9, dy=16, s_dentro=210, s_fora=60, s_curva=8, s_esp=36, bw=96, btopo=46, bbase=-46, bred=0.5, dentes=0, olheira=1, ruga=0.3)})   # zumbi triste [usuário, 23/12/2026: "A cara do zumbi não é de triste, está estranho"]; antes era careta de dentes cerrados
 rv.R.CORES.update({'vermelho': ((236, 28, 18, 255), (120, 0, 0, 255), (255, 150, 120, 255)),     # múmias: olhos vermelhos ou amarelos [usuário, 22/12/2026]
                    'amarelo': ((255, 206, 20, 255), (160, 96, 0, 255), (255, 244, 150, 255))})
 
@@ -281,3 +281,25 @@ Lg.QUEM.update({
     'gigante_m': lambda nome: gigante(nome, 'mumia', 9, 'mao'),
     'gigante_z': lambda nome: gigante(nome, 'zumbi', 6, 'costas'),
     'rico': rico, 'conselheiro': conselheiro})
+
+
+def anima_cava(J, fase=0, batida=36, ciclos=40, lean=7.0):
+    """Picaretada de verdade na parede [usuário, 23/12/2026: "Os zumbis e mumias não cavam a parede"]: os dois braços sobem por cima da
+    cabeça (devagar), descem rápido até a picareta bater na pedra (quadro `fase` + k*batida), tremem no tranco e voltam a subir.
+    O tronco inclina para a frente na batida e para trás no alto. Devolve a lista dos quadros de batida."""
+    bate = []
+    for l in ('d', 'e'):
+        J['ombro_' + l].rotation_mode = 'XYZ'
+    tr = J['tronco']
+    tr.rotation_mode = 'XYZ'
+    for ciclo in range(-1, ciclos):
+        f0 = ciclo * batida + fase
+        bate.append(f0)
+        for df, ang, inc in ((0, -64, lean), (3, -58, lean * 0.8), (6, -66, lean * 0.6), (int(batida * 0.62), -192, -lean * 0.5),
+                             (int(batida * 0.8), -196, -lean * 0.6), (batida, -64, lean)):
+            for l in ('d', 'e'):
+                J['ombro_' + l].rotation_euler.x = math.radians(ang + (0 if l == 'd' else 6))
+                J['ombro_' + l].keyframe_insert('rotation_euler', index=0, frame=f0 + df)
+            tr.rotation_euler.x = math.radians(inc)
+            tr.keyframe_insert('rotation_euler', index=0, frame=f0 + df)
+    return bate

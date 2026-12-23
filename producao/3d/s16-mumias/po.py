@@ -31,13 +31,36 @@ def _grao():
     return g
 
 
-def desfaz(objs, ini, fim, grao, semente):
-    """Cada material dos objetos ganha o 'apagar' animado (ruído contra um limite que sobe) e cada peça solta grãos de areia."""
+def _parte(o, J):
+    """De que parte do corpo é a peça: braço, perna, cabeça ou tronco (subindo pelos pais)."""
+    p = o
+    while p is not None:
+        if p in (J['ombro_d'], J['ombro_e']):
+            return 'braco'
+        if p in (J['quadril_d'], J['quadril_e']):
+            return 'perna'
+        if p == J['pescoco']:
+            return 'cabeca'
+        p = p.parent
+    return 'tronco'
+
+
+# [usuário, 23/12/2026: "Os bonecos quando viram po parecem robos. tem que dar movimeto para eles, um pouco. olhar para os bracos sumindo"]:
+# primeiro somem as mãos e os braços (da ponta para o ombro), depois as pernas, o tronco e por último a cabeça (fração do tempo de cada uma)
+HORAS = {'braco': (0.0, 0.45), 'perna': (0.30, 0.70), 'tronco': (0.40, 0.85), 'cabeca': (0.55, 1.0)}
+
+
+def desfaz(objs, ini, fim, grao, semente, J=None):
+    """Cada material das peças ganha o 'apagar' animado (ruído contra um limite) na hora da parte do corpo dela, e cada peça solta areia."""
     feitos = {}
+    dur = fim - ini
     for o in objs:
+        parte = _parte(o, J) if J else 'tronco'
+        a, b = HORAS[parte]
+        i0, i1 = int(ini + dur * a), int(ini + dur * b)
         if o.type != 'MESH':                                           # cabelo e outras peças que não são malha: somem junto com a cabeça
             if o.type in ('CURVES', 'CURVE'):
-                quando = int(ini + (fim - ini) * 0.35)
+                quando = int(ini + dur * 0.75)
                 o.hide_render = False
                 o.keyframe_insert('hide_render', frame=quando - 1)
                 o.hide_render = True
@@ -46,14 +69,15 @@ def desfaz(objs, ini, fim, grao, semente):
         for i, m in enumerate(o.data.materials):
             if m is None:
                 continue
-            if m.name not in feitos:
+            chave = (m.name, parte)
+            if chave not in feitos:
                 n = m.copy()
-                n.name = m.name + f'_po{semente}'
-                _apaga(n, ini, fim)
-                feitos[m.name] = n
-            o.data.materials[i] = feitos[m.name]
+                n.name = m.name + f'_po{semente}_{parte}'
+                _apaga(n, i0, i1, parte == 'braco')
+                feitos[chave] = n
+            o.data.materials[i] = feitos[chave]
         if '_cabelo' in o.name or '_barba' in o.name:                   # o cabelo some junto com a cabeça
-            quando = int(ini + (fim - ini) * 0.35)
+            quando = int(ini + dur * 0.75)
             o.hide_render = False
             o.keyframe_insert('hide_render', frame=quando - 1)
             o.hide_render = True
@@ -61,7 +85,7 @@ def desfaz(objs, ini, fim, grao, semente):
         ps = o.modifiers.new('po', 'PARTICLE_SYSTEM').particle_system.settings
         area = max(1.0, o.dimensions.x * o.dimensions.y + o.dimensions.y * o.dimensions.z + o.dimensions.x * o.dimensions.z)
         ps.count = int(min(2500, 160 * area))
-        ps.frame_start, ps.frame_end = ini, fim
+        ps.frame_start, ps.frame_end = i0, i1 + 4
         ps.lifetime, ps.lifetime_random = 55, 0.5
         ps.normal_factor, ps.factor_random = 0.6, 0.8
         ps.object_align_factor = (1.5, 0, 1.2)                         # o vento leva para o lado e para cima
@@ -74,7 +98,38 @@ def desfaz(objs, ini, fim, grao, semente):
         o.show_instancer_for_render = True
 
 
-def _apaga(m, ini, fim):
+def movimento(J, ini, fim, lado=1, semente=1):
+    """O boneco percebe: levanta o braço que está sumindo na frente do rosto e olha para ele, depois o outro; treme; os joelhos cedem."""
+    r = random.Random(semente)
+    dur = fim - ini
+    d1, d2 = ('d', 'e') if lado > 0 else ('e', 'd')
+    vira = -0.45 if d1 == 'd' else 0.45                                  # a cabeça vira para o lado do braço
+    for n in ('ombro_d', 'ombro_e', 'pescoco', 'tronco', 'quadril_d', 'quadril_e'):
+        J[n].rotation_mode = 'XYZ'
+
+    def chave(o, idx, pares):
+        for f, v in pares:
+            o.rotation_euler[idx] = v
+            o.keyframe_insert('rotation_euler', index=idx, frame=int(f))
+    R_ = math.radians
+    chave(J['ombro_' + d1], 0, [(ini - 14, R_(-8)), (ini - 2, R_(-88)), (ini + dur * 0.25, R_(-96)), (ini + dur * 0.45, R_(-90))])
+    chave(J['ombro_' + d1], 1, [(ini - 14, 0.0), (ini - 2, R_(-25 if d1 == 'd' else 25))])          # traz a mão para a frente do rosto
+    chave(J['ombro_' + d2], 0, [(ini + dur * 0.12, R_(-8)), (ini + dur * 0.25, R_(-70)), (ini + dur * 0.45, R_(-78))])
+    chave(J['pescoco'], 2, [(ini - 10, 0.0), (ini + 2, vira), (ini + dur * 0.22, vira), (ini + dur * 0.32, -vira * 0.7), (ini + dur * 0.5, 0.0)])
+    chave(J['pescoco'], 0, [(ini - 10, 0.0), (ini + 2, R_(10)), (ini + dur * 0.5, R_(16)), (ini + dur * 0.7, R_(-8))])   # olha para baixo; no fim, para o céu
+    tremor = [(ini + k * 3, R_(r.uniform(-2.5, 2.5))) for k in range(int(dur / 3))]                  # treme
+    chave(J['tronco'], 1, [(ini - 1, 0.0)] + tremor + [(fim, 0.0)])
+    chave(J['tronco'], 0, [(ini - 1, 0.0), (ini + dur * 0.5, R_(-6)), (ini + dur * 0.8, R_(4))])      # recua com susto, depois desaba
+    for l in ('d', 'e'):
+        chave(J['quadril_' + l], 0, [(ini + dur * 0.3, 0.0), (ini + dur * 0.6, R_(-18))])
+    z0 = J['raiz'].location.z
+    J['raiz'].keyframe_insert('location', index=2, frame=int(ini + dur * 0.3))
+    J['raiz'].location.z = z0 - 0.5
+    J['raiz'].keyframe_insert('location', index=2, frame=int(ini + dur * 0.6))
+    J['raiz'].location.z = z0
+
+
+def _apaga(m, ini, fim, de_baixo=False):
     m.use_nodes = True
     m.blend_method = 'HASHED' if hasattr(m, 'blend_method') else None
     nt = m.node_tree
@@ -90,7 +145,14 @@ def _apaga(m, ini, fim):
     nt.links.new(tc.outputs['Generated'], sep.inputs[0])
     soma = nt.nodes.new('ShaderNodeMath')
     soma.operation = 'MULTIPLY_ADD'
-    nt.links.new(sep.outputs['Z'], soma.inputs[0])
+    if de_baixo:                                                      # braço: a mão (a ponta de baixo da peça) some primeiro
+        inv = nt.nodes.new('ShaderNodeMath')
+        inv.operation = 'SUBTRACT'
+        inv.inputs[0].default_value = 1.0
+        nt.links.new(sep.outputs['Z'], inv.inputs[1])
+        nt.links.new(inv.outputs[0], soma.inputs[0])
+    else:
+        nt.links.new(sep.outputs['Z'], soma.inputs[0])
     soma.inputs[1].default_value = 0.7
     nt.links.new(ru.outputs['Fac'], soma.inputs[2])
     lim = nt.nodes.new('ShaderNodeValue')
@@ -151,8 +213,10 @@ def monta():
         J['raiz'].location = (*pos, MU.altura(*pos))
         J['raiz'].rotation_euler.z = giro
         J['raiz'].scale = (MU.ALTURA_COMUM,) * 3
+        MU.tira_picareta(J)
         bpy.context.view_layer.update()
-        desfaz([o for o in set(bpy.data.objects) - antes], COMECA + atraso, ACABA - 24 + atraso, grao, k + 1)
+        movimento(J, COMECA + atraso, ACABA - 24 + atraso, (1, -1, 1)[k], k + 1)
+        desfaz([o for o in bpy.data.objects if o not in antes], COMECA + atraso, ACABA - 24 + atraso, grao, k + 1, J)
     cam = MU.camera(cena, (2, -141, 5.0), (2, -118, 4.6), 30)
     cena.render.engine = 'CYCLES'
     cena.cycles.device = 'GPU'

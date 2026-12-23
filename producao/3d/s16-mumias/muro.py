@@ -356,12 +356,14 @@ def buracos(r, pedra):
     entulho = bpy.data.meshes.new('entulho')
     bm = bmesh.new()
     for bx, bw, bh in tirar:
-        for i in range(int(bw * bh / 30)):
-            s = r.uniform(0.8, 3.6)
+        for i in range(int(bw * bh / 22)):                              # pedras soltas de verdade (antes eram placas chatas)
+            s = r.uniform(0.35, 1.5)
             rr = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=s)
-            (x, y), _ = polar(bx + r.gauss(0, bw * 0.6), 6 + abs(r.gauss(0, 16)))
+            (x, y), _ = polar(bx + r.gauss(0, bw * 0.6), 4 + abs(r.gauss(0, 14)))
+            sx, sy, sz = r.uniform(0.8, 1.3), r.uniform(0.8, 1.3), r.uniform(0.75, 1.0)
             for v in rr['verts']:
-                v.co = V((v.co.x * r.uniform(0.8, 1.4) + x, v.co.y + y, v.co.z * 0.7 + s * 0.3))
+                j = r.uniform(0.85, 1.15)                                   # quina irregular
+                v.co = V((v.co.x * sx * j + x, v.co.y * sy * j + y, v.co.z * sz * j + s * 0.55 + altura(x, y)))
     bm.to_mesh(entulho)
     o = bpy.data.objects.new('entulho', entulho)
     bpy.context.scene.collection.objects.link(o)
@@ -512,6 +514,129 @@ def molde_mumia(k, tons, ferro, cabo):
     return col
 
 
+# ---------------------------------------------------------------- o que cada um faz [usuário, 23/12/2026: "nas cenas que eles estão cavando,
+# não deixe todos os monstros cavando na cena. coloque alguns levando as pedras também, outros só andando na cena"]
+
+def _fcurvas(o):
+    ad = o.animation_data
+    if not ad or not ad.action:
+        return []
+    acao = ad.action
+    if hasattr(acao, 'fcurves'):
+        return list(acao.fcurves)
+    out = []
+    for cam in getattr(acao, 'layers', []):
+        for st in cam.strips:
+            for cb in st.channelbags:
+                out += list(cb.fcurves)
+    return out
+
+
+def tira_chaves(objs, f0, f1):
+    """Apaga as chaves entre f0 e f1 (para trocar um trecho da animação por outro)."""
+    for o in objs:
+        for fc in _fcurvas(o):
+            for k in [k for k in fc.keyframe_points if f0 <= k.co.x <= f1][::-1]:
+                fc.keyframe_points.remove(k)
+
+
+def _ferros(J):
+    return [o for o in bpy.data.objects if o.name.startswith(J['nome'] + '_ferro')]
+
+
+def ponta_local(J, quadro):
+    """Onde está a ponta da picareta no quadro dado, nas coordenadas da raiz do boneco (y negativo = para a frente)."""
+    cena = bpy.context.scene
+    cena.frame_set(quadro)
+    bpy.context.view_layer.update()
+    inv = J['raiz'].matrix_world.inverted()
+    pts = [inv @ (o.matrix_world @ V(c)) for o in _ferros(J) for c in o.bound_box]
+    return min(pts, key=lambda p: p.y) if pts else None
+
+
+def poeira_picareta(J, bates, col=None, semente=1):
+    """Na batida, sai da parede onde a picareta bate um jato de grãos de areia e lasquinhas de pedra, que caem."""
+    if len(bates) < 2:
+        return
+    p = ponta_local(J, bates[1])
+    if p is None:
+        return
+    r = random.Random(semente)
+    po = bpy.data.materials.get('po_batida') or mat_cor('po_batida', (0.55, 0.40, 0.24), 1.0)
+    lasca = bpy.data.materials.get('lasca_batida') or mat_cor('lasca_batida', (0.30, 0.25, 0.19), 0.9)
+    raiz = J['raiz']
+    for i in range(12):
+        e_lasca = i >= 8
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.12 if e_lasca else 0.07)
+        o = bpy.context.object
+        o.name = f'{J["nome"]}_po{i}'
+        o.data.materials.append(lasca if e_lasca else po)
+        if col:
+            for c in list(o.users_collection):
+                c.objects.unlink(o)
+            col.objects.link(o)
+        o.parent = raiz
+        o.matrix_parent_inverse.identity()
+        sai = V((r.uniform(-0.9, 0.9), r.uniform(0.4, 1.3), r.uniform(0.1, 1.0))) * (2.2 if e_lasca else 1.4)
+        cai = V((0, 0, -p.z + 0.05))
+        for b in bates:
+            for df, pos, esc in ((-1, p, 0.0), (0, p, 0.6), (5, p + sai * 0.7, 1.0), (10, p + sai + V((0, 0, -0.6)), 0.9),
+                                 (16, p + sai * 1.15 + cai * (0.8 if e_lasca else 0.5), 0.0)):
+                o.location, o.scale = pos, (esc,) * 3
+                o.keyframe_insert('location', frame=b + df)
+                o.keyframe_insert('scale', frame=b + df)
+
+
+def tira_picareta(J):
+    for o in [o for o in bpy.data.objects if o.name.startswith(J['nome'] + '_cabo') or o.name.startswith(J['nome'] + '_ferro')]:
+        bpy.data.objects.remove(o)
+
+
+def anima_anda(J, fase=0, passo=28, ate=520, carrega=False):
+    """Andar: pernas e braços alternando, o corpo sobe um pouco a cada passo. Carregando: braços para a frente segurando a pedra."""
+    for n in ('quadril_d', 'quadril_e', 'ombro_d', 'ombro_e', 'tronco'):
+        J[n].rotation_mode = 'XYZ'
+    tr = J['tronco']
+    z0 = tr.location.z
+    for c in range(-1, ate // passo + 2):
+        f0 = c * passo + fase
+        for df, s in ((0, 1), (passo // 2, -1)):
+            J['quadril_d'].rotation_euler.x = math.radians(24 * s)
+            J['quadril_e'].rotation_euler.x = math.radians(-24 * s)
+            J['quadril_d'].keyframe_insert('rotation_euler', index=0, frame=f0 + df)
+            J['quadril_e'].keyframe_insert('rotation_euler', index=0, frame=f0 + df)
+            for l, sl in (('d', -1), ('e', 1)):
+                J['ombro_' + l].rotation_euler.x = math.radians(-76 + 3 * s) if carrega else math.radians(20 * s * sl)
+                J['ombro_' + l].keyframe_insert('rotation_euler', index=0, frame=f0 + df)
+        for df, dz in ((0, 0.0), (passo // 4, 0.14), (passo // 2, 0.0), (3 * passo // 4, 0.14)):
+            tr.location.z = z0 + dz
+            tr.keyframe_insert('location', index=2, frame=f0 + df)
+        tr.rotation_euler.x = math.radians(6 if carrega else 3)              # inclinado para a frente (o peso)
+    tr.keyframe_insert('rotation_euler', index=0, frame=0)
+    if carrega:
+        pedra = bpy.data.materials.get('pedra_natural') or mat_cor('pedra_carregada', (0.42, 0.36, 0.28), 0.9)
+        bpy.context.view_layer.update()
+        base = J['raiz'].matrix_world.translation
+        o = caixa(J['nome'] + '_pedra', (2.1, 1.3, 1.3), base + V((0, -1.9, 2.9)), pedra, None, (0.1, 0.05, 0.12))
+        o.parent = tr
+        o.matrix_parent_inverse = tr.matrix_world.inverted()
+
+
+def anima_parado(J, fase=0, ate=520):
+    """Parado, apoiado na picareta (a ponta no chão), respirando e de cabeça baixa: cansado."""
+    for n in ('ombro_d', 'ombro_e', 'tronco', 'pescoco'):
+        J[n].rotation_mode = 'XYZ'
+    J['ombro_d'].rotation_euler.x = math.radians(-14)
+    J['ombro_e'].rotation_euler.x = math.radians(-22)
+    J['pescoco'].rotation_euler.x = math.radians(10)
+    for n in ('ombro_d', 'ombro_e', 'pescoco'):
+        J[n].keyframe_insert('rotation_euler', index=0, frame=0)
+    for c in range(-1, ate // 90 + 2):
+        for df, a in ((0, 0.0), (45, 2.0)):
+            J['tronco'].rotation_euler.x = math.radians(a)
+            J['tronco'].keyframe_insert('rotation_euler', index=0, frame=c * 90 + fase + df)
+
+
 # o elenco da horda [usuário, 22/12/2026: "vamos manter os mosntros estilo roblox, mas colocar zumbis e mumias"]: (nome, construtor, rosto, olhos, bate)
 ELENCO = [
     ('mc_m1', lambda G, n: G.mumia(n, G.TONS[0], 1, (1.0, 1.0, 1.06), pega=150), 'mumia_olhar', 'vermelho', True),
@@ -528,11 +653,13 @@ GIGANTES = [
 ALTURA_COMUM = 6.07 / 5.3                                   # 1,70 m (1 stud = 0,28 m); o boneco mede uns 5,3 studs
 
 
-def molde_completo(k, item, pasta):
-    """Um boneco do elenco como molde da multidão: rosto desenhado uma vez, o braço da picareta batendo numa fase própria."""
+def molde_completo(k, item, pasta, modo='cava'):
+    """Um boneco do elenco como molde da multidão: rosto desenhado uma vez e o que ele faz (`modo`): 'cava' (encostado na parede, a
+    picareta bate na pedra e solta pó), 'parado' (apoiado na picareta), 'anda' (sem picareta) ou 'carrega' (levando uma pedra)."""
     import gente16 as G16
     rv = G16.rv
-    nome, faz, cara, olhos, bate = item
+    nome0, faz, cara, olhos, bate = item
+    nome = f'{nome0}_{modo}'
     antes = set(bpy.data.objects)
     J = faz(G16, nome)
     rv.modelo('classico', 'classica')
@@ -545,21 +672,25 @@ def molde_completo(k, item, pasta):
             n.image.source = 'FILE'
     col = bpy.data.collections.new(f'molde_{nome}')
     bpy.context.scene.collection.children.link(col)
+    fase = (k * BATIDA * 5) // 12
+    if modo == 'cava' and bate:
+        bates = G16.anima_cava(J, fase, BATIDA)
+        poeira_picareta(J, bates, None, k)
+    elif modo in ('anda', 'carrega'):
+        tira_picareta(J)
+        anima_anda(J, fase=k * 7, carrega=(modo == 'carrega'))
+    else:
+        anima_parado(J, fase=k * 23)
     for o in set(bpy.data.objects) - antes:
         for c in list(o.users_collection):
             c.objects.unlink(o)
         col.objects.link(o)
-    if bate:
-        om = J['ombro_d']
-        om.rotation_mode = 'XYZ'
-        fase = (k * BATIDA * 5) // 12
-        for ciclo in range(-1, 40):
-            f0 = ciclo * BATIDA + fase
-            for df, ang in ((0, -60), (int(BATIDA * 0.62), -175), (int(BATIDA * 0.8), -178), (BATIDA, -60)):
-                om.rotation_euler.x = math.radians(ang)
-                om.keyframe_insert('rotation_euler', index=0, frame=f0 + df)
     bpy.context.view_layer.layer_collection.children[col.name].exclude = True
     return col
+
+
+ALCANCE = 4.6                                               # da raiz do boneco até a ponta da picareta na batida (medido: 4,08 x 1,145)
+FILA_D = ALCANCE - 1.7                                      # a face do muro fica em d = -1 a -3: a fila que cava fica aqui
 
 
 # versões simples de longe [usuário, 22/12/2026: "De longe use modelos ruins para não pesar o render que tenham so o corpo no formato
@@ -643,13 +774,26 @@ def _perto(p, pontos):
     return any((V((p[0], p[1], 0)) - V((c.x, c.y, 0))).length < PERTO for c in pontos)
 
 
+def _seg_dist(p, a, b):
+    ab = b - a
+    t = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-9)))
+    return (a + ab * t - p).length
+
+
+ANDA_QUADROS = 230                                          # os que andam: o caminho cobre a cena mais longa (cena 1: 190 quadros)
+
+
 def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
+    """moldes / simples: dicionários modo -> lista de coleções ('cava', 'parado', 'anda', 'carrega'; os simples só 'cava' e 'parado').
+    Uma fila encostada na parede cava; atrás dela uns levam pedras para longe do muro, outros andam, e o resto da horda espera parado."""
     alvo = bpy.data.collections.new('multidao')
     bpy.context.scene.collection.children.link(alvo)
     cams = [V(v[0]) for v in VISTAS.values()] + [V(a).lerp(V(b), t / 8) for (_, a, _, _), (_, b, _, _) in zip(CENA1, CENA1[1:]) for t in range(9)]
+    for ch in (c_ for c_ in CENAS.values() if c_):
+        cams += [V(c[1]) for c in ch]
     pontos_perto = [V(v[0]) for v in VISTAS.values()] + [V(CENA1[0][1]), V(CENA1[1][1])] + \
         [V(a).lerp(V(b), t / 8) for (_, a, _, _), (_, b, _, _) in zip(CENA1[3:], CENA1[4:]) for t in range(9)]
-    conta = [0, 0]
+    conta = {'completos': 0, 'simples': 0, 'fila': 0, 'andam': 0, 'carregam': 0}
 
     def livre(x, d):
         p = polar(x, d)[0]
@@ -659,53 +803,96 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
             return False                                            # o caminho até a brecha fica livre
         return not any(abs(x - tx) < 70 and d < 60 for tx in TORRES)
 
-    def escolhe(p, gig):
-        k = r.randrange(len(moldes)) if not gig else r.randrange(len(gigantes))
-        if simples is None or _perto(p, pontos_perto):
-            conta[0] += 1
-            return (gigantes if gig else moldes)[k]
-        conta[1] += 1
-        return (simples_g if gig else simples)[k]
+    def longe_da_camera(x, d, folga=14):
+        q = V((*polar(x, d)[0], 0))
+        return all((q - V((c.x, c.y, 0))).length >= folga for c in cams)
+
+    def molde(p, modo, gig=False):
+        perto = _perto(p, pontos_perto)
+        if gig:
+            return r.choice(gigantes if (perto or not simples_g) else simples_g), perto
+        if perto or simples is None:
+            return r.choice(moldes[modo]), perto
+        return r.choice(simples['cava' if modo == 'cava' else 'parado']), perto
+
+    itens = []                                                       # (x, d, giro, modo, gigante, direção ou None)
+    # 1) a fila que cava, encostada na parede
+    x = -1800.0
+    while x < 1800:
+        x += r.uniform(4.3, 5.6)
+        d = FILA_D + r.uniform(-0.2, 0.2)
+        if livre(x, d) and longe_da_camera(x, d, 6):
+            itens.append((x, d, r.uniform(-0.06, 0.06), 'cava', False, None))
+    # 2) a horda que espera atrás (as mesmas manchas de antes)
+    tras = []
     for i in range(n):
-        x = r.uniform(-1800, 1800) if r.random() < 0.85 else r.uniform(-4000, 4000)
+        xx = r.uniform(-1800, 1800) if r.random() < 0.85 else r.uniform(-4000, 4000)
         d = 28 + abs(r.gauss(0, 1)) * 180 if r.random() < 0.8 else r.uniform(60, 1600)
-        if not livre(x, d) or any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 14 for c in cams):
-            continue                                              # nenhuma múmia em cima da câmera
-        e = bpy.data.objects.new('mumia', None)
-        gig = r.random() < 0.05                                   # uns gigantes espalhados no meio da horda
-        e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], gig)
-        (px, py), ang = polar(x, d)
-        e.location = (px, py, altura(px, py) - 0.3)
-        perto = d < 120
-        e.rotation_euler.z = math.pi + ang + (r.uniform(-0.35, 0.35) if perto else r.uniform(-1.2, 1.2))   # perto do muro, de frente para ele
-        s = r.uniform(0.95, 1.06) * ALTURA_COMUM
-        e.scale = (s, s, s * r.uniform(0.97, 1.04))
-        alvo.objects.link(e)
-    for i in range(7000):                                           # a mancha da horda à esquerda da vista de cima [usuário: "uma concentração
-        x = r.gauss(-650, 230)                                      # maior da horda no pedaço esquerdo [...] para dar um impacto visual maior"]
-        d = 26 + abs(r.gauss(0, 1)) * 260
-        if not livre(x, d) or any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 14 for c in cams):
+        tras.append((xx, d))
+    for i in range(7000):                                            # a mancha da horda à esquerda da vista de cima
+        tras.append((r.gauss(-650, 230), 26 + abs(r.gauss(0, 1)) * 260))
+    for i in range(9000):                                            # a horda que a cena 1 atravessa
+        tras.append((r.uniform(-900, 900), 26 + 1600 * r.random() ** 1.6))
+    for xx, d in tras:
+        if livre(xx, d) and longe_da_camera(xx, d, 14):
+            itens.append((xx, d, r.uniform(-0.8, 0.8), 'parado', r.random() < 0.05, None))
+    # 3) os que levam pedras (do pé do muro para longe) e os que andam, só perto das câmeras (de longe ninguém veria)
+    movem = []
+    for i in range(1400):
+        xx, d = r.uniform(-1000, 1000), r.uniform(8, 120)
+        if not (livre(xx, d) and _perto(polar(xx, d)[0], pontos_perto) and longe_da_camera(xx, d, 10)):
             continue
+        a = xx / RAIO
+        fora, lado = V((math.sin(a), -math.cos(a))), V((math.cos(a), math.sin(a)))
+        if r.random() < 0.55:
+            modo, dirv, vel = 'carrega', (fora + lado * r.uniform(-0.35, 0.35)).normalized(), 0.085
+        else:
+            modo, dirv, vel = 'anda', (lado * r.choice((-1, 1)) + fora * r.uniform(-0.4, 0.4)).normalized(), 0.11
+        p0 = V(polar(xx, d)[0])
+        movem.append((xx, d, modo, dirv, vel, p0, p0 + dirv * vel * ANDA_QUADROS))
+    # quem anda não atravessa ninguém: tira os parados do caminho e os que andam passam longe das câmeras
+    movem = [m for m in movem if all(_seg_dist(V((c.x, c.y)), m[5], m[6]) > 9 for c in cams)]
+    grade = {}
+    for m in movem:
+        for t in range(0, 11):
+            q = m[5].lerp(m[6], t / 10)
+            grade.setdefault((int(q.x // 10), int(q.y // 10)), []).append(m)
+    filtrado = []
+    for it in itens:
+        if it[3] == 'cava':
+            filtrado.append(it)
+            continue
+        q = V(polar(it[0], it[1])[0])
+        perto_de = grade.get((int(q.x // 10), int(q.y // 10)), [])
+        if all(_seg_dist(q, m[5], m[6]) > 3.2 for m in perto_de):
+            filtrado.append(it)
+    itens = filtrado
+    for xx, d, modo, dirv, vel, p0, p1 in movem:
+        itens.append((xx, d, 0.0, modo, False, (dirv, vel)))
+    for xx, d, giro, modo, gig, anda in itens:
         e = bpy.data.objects.new('mumia', None)
-        e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], r.random() < 0.05)
-        (px, py), ang = polar(x, d)
-        e.location = (px, py, altura(px, py) - 0.3)
-        e.rotation_euler.z = math.pi + ang + r.uniform(-0.6, 0.6)
+        (px, py), ang = polar(xx, d)
+        col, perto = molde((px, py), modo, gig)
+        e.instance_type, e.instance_collection = 'COLLECTION', col
+        conta['completos' if perto else 'simples'] += 1
         s = r.uniform(0.95, 1.06) * ALTURA_COMUM
         e.scale = (s, s, s)
-        alvo.objects.link(e)
-    for i in range(9000):                                           # a horda que a cena 1 atravessa: densa do muro até longe
-        x = r.uniform(-900, 900)
-        d = 26 + 1600 * r.random() ** 1.6
-        if not livre(x, d) or any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 16 for c in cams):
-            continue
-        e = bpy.data.objects.new('mumia', None)
-        e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], r.random() < 0.04)
-        (px, py), ang = polar(x, d)
-        e.location = (px, py, altura(px, py) - 0.3)
-        e.rotation_euler.z = math.pi + ang + r.uniform(-0.5, 0.5)
-        s = r.uniform(0.95, 1.06) * ALTURA_COMUM
-        e.scale = (s, s, s)
+        if anda:
+            dirv, vel = anda
+            e.rotation_euler.z = math.atan2(dirv.x, -dirv.y)
+            for f in range(-10, ANDA_QUADROS + 11, 20):
+                q = V((px, py)) + dirv * vel * f
+                e.location = (q.x, q.y, altura(q.x, q.y) - 0.3)
+                e.keyframe_insert('location', frame=f)
+            for fc in _fcurvas(e):
+                for k in fc.keyframe_points:
+                    k.interpolation = 'LINEAR'
+            conta['carregam' if modo == 'carrega' else 'andam'] += 1
+        else:
+            e.location = (px, py, altura(px, py) - 0.3)
+            e.rotation_euler.z = math.pi + ang + giro                # de frente para o muro
+            if modo == 'cava':
+                conta['fila'] += 1
         alvo.objects.link(e)
     e = bpy.data.objects.new('gigante_inicio', None)                # o zumbi gigante do começo da cena 1 (completo)
     e.instance_type, e.instance_collection = 'COLLECTION', gigantes[1]
@@ -719,7 +906,7 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
     e.rotation_euler.z = math.pi - 0.25
     e.scale = (ALTURA_COMUM,) * 3
     alvo.objects.link(e)
-    print('bonecos completos', conta[0], 'simples', conta[1], flush=True)
+    print('multidão', conta, flush=True)
     return alvo
 
 
@@ -998,10 +1185,14 @@ def monta():
     tons = [(0.31, 0.26, 0.18), (0.27, 0.24, 0.19), (0.32, 0.25, 0.16), (0.29, 0.245, 0.18)]
     pasta = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'rostos-s16')
     os.makedirs(pasta, exist_ok=True)
-    moldes = [molde_completo(k, it, pasta) for k, it in enumerate(ELENCO)]
-    gigantes = [molde_completo(k + 3, it, pasta) for k, it in enumerate(GIGANTES)]
-    simples = [molde_simples(k, c) for k, c in enumerate(SIMPLES)]
-    simples_g = [molde_simples(k, c, True, bate=(k == 0)) for k, c in enumerate(SIMPLES_G)]
+    moldes = {'cava': [molde_completo(k, it, pasta, 'cava') for k, it in enumerate(ELENCO)],
+              'parado': [molde_completo(k, it, pasta, 'parado') for k, it in enumerate(ELENCO)],
+              'anda': [molde_completo(k, it, pasta, 'anda') for k, it in enumerate(ELENCO) if k in (0, 3, 4)],
+              'carrega': [molde_completo(k, it, pasta, 'carrega') for k, it in enumerate(ELENCO) if k in (1, 2, 5)]}
+    gigantes = [molde_completo(k + 3, it, pasta, 'parado') for k, it in enumerate(GIGANTES)]
+    simples = {'cava': [molde_simples(k, c) for k, c in enumerate(SIMPLES)],
+               'parado': [molde_simples(k + 10, c, bate=False) for k, c in enumerate(SIMPLES)]}
+    simples_g = [molde_simples(k, c, True, bate=False) for k, c in enumerate(SIMPLES_G)]
     multidao(r, moldes, gigantes, simples=simples, simples_g=simples_g)
     if os.environ.get('S16_KROMO'):
         kromo_infiltrado(pasta)
