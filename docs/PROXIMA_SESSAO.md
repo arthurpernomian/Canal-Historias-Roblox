@@ -6,6 +6,8 @@ Atualizado em 10/12/2026, pela sessão "Canal Kromo 08" (trabalhou na branch pri
 `claude/cloud-environment-setup-sj2adr`, e mandou tudo também para `claude/amazing-heisenberg-q4qv20`).
 **Duas sessões desde 16/12/2026** [usuário]: KROMO · PC e KROMO · NUVEM. Ler o `COLABORACAO.md` antes de tudo.
 
+> **S16, o muro dos monstros (23/12/2026, PC):** versão 2 com as correções do usuário entregue no Drive às 17h30 (`Kromo entregas/2026-12-23-s16-final-v2-1080p30.mp4`, 62.423.419 bytes); a NUVEM posta esta, não a de 07h35. Próximo no PC: **S17, gigante de gelo** (`producao/3d/s17-gelo/`), e o S15 (`producao/3d/s15-criatura/`) nos intervalos da placa. Estado: `coordenacao/estado-pc.md`.
+
 > **S11, a ilha do rolo (21/12/2026):** vídeo completo no Drive (`Kromo entregas/s11-completo.mp4`, 74.463.266 bytes), esperando a avaliação do usuário. Aprovado: a NUVEM
 > posta; depois de postado, o PC apaga a cena pesada (`render-s11/*.blend`) e o teste do Drive. Detalhes: `producao/3d/s11-rolo/LEIAME.md`.
 

@@ -35,3 +35,9 @@ O usuário foi dormir e pediu: "Deixe a maquina operando no máximo. mesmo que v
   sem dividir os quadros (`--quadros`).
 - No tempo livre da placa: primeira versão do gigante de gelo do S17 (`producao/3d/s17-gelo/teste_gigante.py`): guerreiro de blocos de gelo
   translúcido, olhos acesos, ombros de cristal, névoa na cintura. Ainda com cara de robô quadrado: falta o usuário dizer a direção.
+
+## Versão 2 (23/12/2026, tarde)
+
+- Correções do usuário feitas e renderizadas em 1080; vídeo `Kromo entregas/2026-12-23-s16-final-v2-1080p30.mp4` (62.423.419 bytes, 111,9 s, −11,8 LUFS).
+- Óleo cai do alto do muro, de fora do quadro [usuário]; jato d'água ficou como estava [usuário].
+- Um quadro (cavando2 99) saiu estragado por duas filas no mesmo trecho; foi refeito antes de montar.

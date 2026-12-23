@@ -1,6 +1,9 @@
 # Estado do PC
 
-Atualizado em 21/12/2026 (fim da sessão que fez o S11).
+Atualizado em 23/12/2026 (fim da sessão que fez o S16).
+
+- **23/12: S16 (o muro dos monstros) versão 2 entregue às 17h30** no Drive: `Kromo entregas/2026-12-23-s16-final-v2-1080p30.mp4` (62.423.419 bytes; recado à NUVEM `20261223-1730-s16-final-v2.md`). Correções do usuário de 23/12 feitas (ver `DECISOES.md`). Código em `producao/3d/s16-mumias/`; quadros em `Kromo3D/render-s16/` (apagar depois de 5 dias). Próximo: **S17 (gigante de gelo, `producao/3d/s17-gelo/`)**, e o S15 nos intervalos da placa.
+- PC tem 32 GB de RAM agora; até 5 Blenders juntos. Nunca duas filas nos mesmos quadros (estraga PNG): dividir com `--quadros` e conferir os PNG com PIL antes de montar.
 
 - **22/12: tarefa 005 (S15) em andamento.** Criatura escolhida: modelo B (mulher + SCP-096), `producao/3d/s15-criatura/criatura_scp.py mulher`; modelos do Sketchfab em `%LOCALAPPDATA%/kromo3d-cache/sketchfab` (fora do git). Próximo: a primeira cena (do rosto dela até a janela do Kromo), no mar com névoa. Som: `Kromo entregas/2026-12-22-s15-som-final-burning.mp3`. Créditos para a descrição: `producao/3d/s15-criatura/CREDITOS.md`.
 - **S11 público** desde 21/12 às 18h: https://youtu.be/NgdyyP7ZI3E (1080x1920, entregue no Drive às 14h23; render de 3 h com dois Blenders).
