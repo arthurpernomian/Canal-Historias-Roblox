@@ -1,6 +1,8 @@
 # Estado do PC
 
-Atualizado em 23/12/2026 (fim da sessão que fez o S16).
+Atualizado em 23/12/2026, 18h (sessão nova, depois do S16).
+
+- **23/12, 18h: S17 (o rei de gelo) começou.** O PC fez a história, a voz (Kile v4, 703 créditos, 78,9 s) e o plano de 29 planos (`roteiros/s17-artefato-de-gelo/`). Gigante de gelo versão 2 (`producao/3d/s17-gelo/gigante_gelo.py`) e a ruína mandados ao usuário para aprovar. Placa: a cena 1 do S15 em 1080 (`Kromo3D/render-s15/final-c1`). Atenção: o Blender grava caminho relativo na raiz do C: (`C:\render-s17`); usar sempre caminho absoluto.
 
 - **23/12: S16 (o muro dos monstros) versão 2 entregue às 17h30** no Drive: `Kromo entregas/2026-12-23-s16-final-v2-1080p30.mp4` (62.423.419 bytes; recado à NUVEM `20261223-1730-s16-final-v2.md`). Correções do usuário de 23/12 feitas (ver `DECISOES.md`). Código em `producao/3d/s16-mumias/`; quadros em `Kromo3D/render-s16/` (apagar depois de 5 dias). Próximo: **S17 (gigante de gelo, `producao/3d/s17-gelo/`)**, e o S15 nos intervalos da placa.
 - PC tem 32 GB de RAM agora; até 5 Blenders juntos. Nunca duas filas nos mesmos quadros (estraga PNG): dividir com `--quadros` e conferir os PNG com PIL antes de montar.

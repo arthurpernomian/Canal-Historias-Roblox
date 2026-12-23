@@ -24,20 +24,20 @@ def mat_espirito(nome='gelo_espirito'):
             nt.nodes.remove(n)
     saida = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     vidro = nt.nodes.new('ShaderNodeBsdfPrincipled')
-    vidro.inputs['Base Color'].default_value = (0.45, 0.8, 1.0, 1)
-    vidro.inputs['Transmission Weight'].default_value = 0.9
-    vidro.inputs['Roughness'].default_value = 0.15
+    vidro.inputs['Base Color'].default_value = (0.25, 0.6, 1.0, 1)
+    vidro.inputs['Transmission Weight'].default_value = 1.0
+    vidro.inputs['Roughness'].default_value = 0.06
     vidro.inputs['IOR'].default_value = 1.2
     luz = nt.nodes.new('ShaderNodeEmission')
-    luz.inputs['Color'].default_value = (0.35, 0.75, 1.0, 1)
+    luz.inputs['Color'].default_value = (0.25, 0.7, 1.0, 1)
     fr = nt.nodes.new('ShaderNodeLayerWeight')
-    fr.inputs['Blend'].default_value = 0.35
+    fr.inputs['Blend'].default_value = 0.2
     tc, vor = nt.nodes.new('ShaderNodeTexCoord'), nt.nodes.new('ShaderNodeTexVoronoi')
     vor.inputs['Scale'].default_value = 0.6
     nt.links.new(tc.outputs['Object'], vor.inputs['Vector'])
     veio = nt.nodes.new('ShaderNodeMapRange')
     veio.inputs['From Min'].default_value, veio.inputs['From Max'].default_value = 0.0, 0.08
-    veio.inputs['To Min'].default_value, veio.inputs['To Max'].default_value = 0.8, 0.0
+    veio.inputs['To Min'].default_value, veio.inputs['To Max'].default_value = 1.2, 0.0
     nt.links.new(vor.outputs['Distance'], veio.inputs['Value'])
     soma = nt.nodes.new('ShaderNodeMath')
     soma.operation = 'ADD'
@@ -46,7 +46,7 @@ def mat_espirito(nome='gelo_espirito'):
     forca = nt.nodes.new('ShaderNodeMath')
     forca.operation = 'MULTIPLY'
     nt.links.new(soma.outputs[0], forca.inputs[0])
-    forca.inputs[1].default_value = 3.0
+    forca.inputs[1].default_value = 5.0
     nt.links.new(forca.outputs[0], luz.inputs['Strength'])
     add = nt.nodes.new('ShaderNodeAddShader')
     nt.links.new(vidro.outputs[0], add.inputs[0])
@@ -55,13 +55,25 @@ def mat_espirito(nome='gelo_espirito'):
     return m
 
 
-def _bloco(bm, centro, tam, giro=(0, 0, 0)):
+def _bloco(bm, centro, tam, giro=(0, 0, 0), afina=1.0, afina_y=None):
+    """Bloco com o alto `afina` vezes mais estreito que a base (em x; em y usa `afina_y`, ou o mesmo): dá a silhueta de armadura."""
     from mathutils import Euler
     r = bmesh.ops.create_cube(bm, size=1.0)
     rot = Euler(giro).to_matrix()
+    ay = afina if afina_y is None else afina_y
     for v in r['verts']:
-        v.co = rot @ V((v.co.x * tam[0], v.co.y * tam[1], v.co.z * tam[2])) + V(centro)
+        kx, ky = (afina, ay) if v.co.z > 0 else (1.0, 1.0)
+        v.co = rot @ V((v.co.x * tam[0] * kx, v.co.y * tam[1] * ky, v.co.z * tam[2])) + V(centro)
     return r['verts']
+
+
+def _cacho(bm, r, base, direcao, n, comp, raio, abre=0.5):
+    """Um cacho de cristais pontudos saindo do mesmo ponto, abertos em leque."""
+    d = V(direcao).normalized()
+    for _ in range(n):
+        dd = (d + V((r.uniform(-abre, abre), r.uniform(-abre, abre), r.uniform(-abre, abre)))).normalized()
+        k = r.uniform(0.55, 1.0)
+        _espinho(bm, V(base) + V((r.uniform(-raio, raio), r.uniform(-raio, raio), 0)), dd, comp * k, raio * 0.55 * k, 6)
 
 
 def _espinho(bm, base, direcao, comp, raio, lados=5):
@@ -76,39 +88,55 @@ def _espinho(bm, base, direcao, comp, raio, lados=5):
 
 
 def gigante(cena, centro, altura=46.0, semente=17):
-    """Monta o gigante em volta de `centro` (os pés do homem rico). Devolve o objeto (uma malha só, com chanfro)."""
+    """Monta o gigante em volta de `centro` (os pés do homem rico). Devolve o objeto (uma malha só, com chanfro).
+    Versão 2 (23/12/2026): silhueta de guerreiro, peito em V com placas de armadura, cristais em cacho nos ombros, costas e antebraços,
+    elmo comprido com queixo, fenda dos olhos e coroa de chifres puxados para trás."""
     r = random.Random(semente)
     h = altura
     bm = bmesh.new()
     c = V(centro)
-    # tronco largo e cintura que some na névoa
-    _bloco(bm, c + V((0, 2, h * 0.30)), (h * 0.42, h * 0.22, h * 0.34))
-    _bloco(bm, c + V((0, 2, h * 0.08)), (h * 0.30, h * 0.18, h * 0.16))
-    for s in (-1, 1):                                                   # o peitoral em placas
-        _bloco(bm, c + V((s * h * 0.10, -h * 0.085, h * 0.36)), (h * 0.17, h * 0.05, h * 0.14), (0.1, 0, s * 0.08))
-    for k in range(4):                                                  # a barriga em gomos
-        _bloco(bm, c + V((0, -h * 0.07, h * (0.22 - k * 0.045))), (h * 0.2 - k * h * 0.012, h * 0.04, h * 0.035))
-    # ombreiras com cristais pontudos
+    # tronco em V: largo nos ombros, fino na cintura, que some na névoa
+    _bloco(bm, c + V((0, 2, h * 0.31)), (h * 0.30, h * 0.20, h * 0.30), afina=1.55, afina_y=1.15)
+    _bloco(bm, c + V((0, 2, h * 0.10)), (h * 0.24, h * 0.17, h * 0.14), afina=1.25)
+    # peitoral em duas placas inclinadas, e as costelas da armadura em camadas
     for s in (-1, 1):
-        _bloco(bm, c + V((s * h * 0.30, 2, h * 0.47)), (h * 0.2, h * 0.22, h * 0.1), (0, s * 0.25, 0))
-        for k in range(5):
-            _espinho(bm, c + V((s * (h * 0.24 + k * h * 0.025), 2 + r.uniform(-h * 0.06, h * 0.06), h * 0.51)),
-                     (s * r.uniform(0.3, 0.9), r.uniform(-0.3, 0.3), 1), h * r.uniform(0.08, 0.16), h * 0.025)
-        # braço grosso dobrado para a frente, mão de garra aberta
-        _bloco(bm, c + V((s * h * 0.36, 2, h * 0.30)), (h * 0.13, h * 0.13, h * 0.26), (0.15, s * 0.12, 0))
-        _bloco(bm, c + V((s * h * 0.38, -h * 0.12, h * 0.16)), (h * 0.12, h * 0.26, h * 0.11), (0.25, 0, 0))
-        mao = c + V((s * h * 0.38, -h * 0.28, h * 0.17))
-        _bloco(bm, mao, (h * 0.14, h * 0.08, h * 0.10))
-        for k in range(4):
-            _espinho(bm, mao + V((s * (k - 1.5) * h * 0.03, -h * 0.03, h * 0.04)), (0, -1, 0.4), h * 0.08, h * 0.018, 4)
-    # pescoço, elmo e coroa de chifres de gelo
-    _bloco(bm, c + V((0, 2, h * 0.48)), (h * 0.34, h * 0.2, h * 0.07))             # o alto do peito, que liga os ombros
-    _bloco(bm, c + V((0, 2, h * 0.53)), (h * 0.16, h * 0.15, h * 0.12))            # o pescoço encostado na cabeça (antes ela flutuava)
-    _bloco(bm, c + V((0, 1, h * 0.66)), (h * 0.2, h * 0.2, h * 0.17))
-    _bloco(bm, c + V((0, -h * 0.095, h * 0.62)), (h * 0.17, h * 0.03, h * 0.06))         # a viseira
+        _bloco(bm, c + V((s * h * 0.11, -h * 0.09, h * 0.39)), (h * 0.20, h * 0.05, h * 0.13), (0.18, s * 0.10, s * 0.06), afina=0.85)
+        for k in range(3):
+            _bloco(bm, c + V((s * h * (0.15 - k * 0.012), -h * (0.075 - k * 0.004), h * (0.29 - k * 0.055))),
+                   (h * (0.12 - k * 0.01), h * 0.035, h * 0.035), (0.05, 0, s * (0.35 + k * 0.05)))
+    _bloco(bm, c + V((0, -h * 0.095, h * 0.255)), (h * 0.07, h * 0.03, h * 0.19), afina=0.6)              # a quilha no meio do peito
+    # cinto de placas
+    _bloco(bm, c + V((0, -h * 0.02, h * 0.155)), (h * 0.30, h * 0.20, h * 0.04))
+    # ombros: ombreira em 3 lâminas sobrepostas e um cacho de cristais
+    for s in (-1, 1):
+        for k in range(3):
+            _bloco(bm, c + V((s * h * (0.33 + k * 0.03), 2, h * (0.50 - k * 0.045))), (h * (0.22 - k * 0.02), h * (0.24 - k * 0.02), h * 0.05),
+                   (0, s * (0.35 + k * 0.12), 0))
+        _cacho(bm, r, c + V((s * h * 0.36, 2 + h * 0.03, h * 0.52)), (s * 0.5, 0.25, 1), 6, h * 0.16, h * 0.035, 0.45)
+        # braço: o de cima desce do ombro, o antebraço vem para a frente; protetor de antebraço com cristais
+        _bloco(bm, c + V((s * h * 0.42, 2, h * 0.33)), (h * 0.12, h * 0.12, h * 0.22), (0.15, s * 0.15, 0), afina=0.85)
+        _bloco(bm, c + V((s * h * 0.45, -h * 0.10, h * 0.20)), (h * 0.13, h * 0.26, h * 0.12), (0.30, 0, s * -0.06), afina=1.15)
+        _cacho(bm, r, c + V((s * h * 0.50, -h * 0.08, h * 0.25)), (s * 1, 0.6, 0.6), 4, h * 0.09, h * 0.02, 0.3)
+        mao = c + V((s * h * 0.45, -h * 0.27, h * 0.21))
+        _bloco(bm, mao, (h * 0.15, h * 0.10, h * 0.12), (0.2, 0, 0))
+        for k in range(4):                                                   # as garras, curvas para baixo
+            _espinho(bm, mao + V((s * (k - 1.5) * h * 0.034, -h * 0.045, -h * 0.01)), (0, -1, -0.55), h * 0.09, h * 0.018, 5)
+    # costas: uma crista de cristais grandes atrás dos ombros (a silhueta de longe)
     for k in range(7):
-        a = math.pi * (0.15 + 0.7 * k / 6)
-        _espinho(bm, c + V((math.cos(a) * h * 0.09, 1 + math.sin(a) * h * 0.02, h * 0.74)), (math.cos(a) * 0.7, 0.2, 1), h * (0.10 + 0.08 * math.sin(a)), h * 0.02)
+        a = math.pi * (0.1 + 0.8 * k / 6)
+        _espinho(bm, c + V((math.cos(a) * h * 0.28, 2 + h * 0.14, h * 0.42 + math.sin(a) * h * 0.06)),
+                 (math.cos(a) * 0.7, 0.55, 1), h * (0.18 + 0.10 * math.sin(a)), h * 0.035, 6)
+    # pescoço, elmo comprido com queixo, viseira com a fenda dos olhos, coroa de chifres puxados para trás
+    _bloco(bm, c + V((0, 2, h * 0.535)), (h * 0.13, h * 0.13, h * 0.08))
+    _bloco(bm, c + V((0, 1, h * 0.645)), (h * 0.21, h * 0.21, h * 0.17), afina=0.88)
+    _bloco(bm, c + V((0, -h * 0.03, h * 0.565)), (h * 0.12, h * 0.12, h * 0.06), (0.25, 0, 0), afina=1.3)        # o queixo
+    for s in (-1, 1):
+        _bloco(bm, c + V((s * h * 0.05, -h * 0.098, h * 0.655)), (h * 0.075, h * 0.03, h * 0.035), (0, 0, s * -0.18))  # a viseira em asa
+    for k in range(7):
+        a = math.pi * (0.12 + 0.76 * k / 6)
+        alto = math.sin(a)
+        _espinho(bm, c + V((math.cos(a) * h * 0.10, 1 + h * 0.02, h * 0.725)), (math.cos(a) * 0.6, 0.65, 1),
+                 h * (0.12 + 0.17 * alto * alto), h * 0.028, 6)
     me = bpy.data.meshes.new('gigante_gelo')
     bm.to_mesh(me)
     bm.free()
@@ -116,12 +144,12 @@ def gigante(cena, centro, altura=46.0, semente=17):
     o = bpy.data.objects.new('gigante_gelo', me)
     cena.collection.objects.link(o)
     bv = o.modifiers.new('chanfro', 'BEVEL')
-    bv.width, bv.segments = h * 0.008, 2
+    bv.width, bv.segments = h * 0.006, 1        # chanfro de um corte: faceta de cristal
     # os olhos acesos
     for s in (-1, 1):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=h * 0.018, location=c + V((s * h * 0.05, -h * 0.112, h * 0.635)))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=h * 0.018, location=c + V((s * h * 0.048, -h * 0.112, h * 0.637)))
         olho = bpy.context.object
-        olho.scale = (1.6, 0.6, 0.7)
+        olho.scale = (1.9, 0.5, 0.45)
         m = bpy.data.materials.new('olho_gelo')
         m.use_nodes = True
         b = m.node_tree.nodes['Principled BSDF']
@@ -138,9 +166,9 @@ def gigante(cena, centro, altura=46.0, semente=17):
     nt.nodes.remove(nt.nodes['Principled BSDF'])
     vol = nt.nodes.new('ShaderNodeVolumePrincipled')
     vol.inputs['Color'].default_value = (0.7, 0.9, 1.0, 1)
-    vol.inputs['Density'].default_value = 0.06
+    vol.inputs['Density'].default_value = 0.012
     vol.inputs['Emission Color'].default_value = (0.3, 0.7, 1.0, 1)
-    vol.inputs['Emission Strength'].default_value = 0.15
+    vol.inputs['Emission Strength'].default_value = 0.08
     nt.links.new(vol.outputs[0], nt.nodes['Material Output'].inputs['Volume'])
     nv.data.materials.append(mv)
     l = bpy.data.lights.new('luz_gigante', 'POINT')                    # o gigante ilumina a sala de azul

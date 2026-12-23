@@ -30,15 +30,15 @@ def monta():
     chao = bpy.context.object
     m = bpy.data.materials.new('chao')
     m.use_nodes = True
-    m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.35, 0.36, 0.4, 1)
+    m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.12, 0.13, 0.16, 1)
     chao.data.materials.append(m)
     GG.gigante(cena, (0, 0, 0))
     w = bpy.data.worlds.new('ceu')
     cena.world = w
     w.use_nodes = True
-    w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.25, 0.32, 0.42, 1)
+    w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.04, 0.06, 0.10, 1)
     sol = bpy.data.objects.new('sol', bpy.data.lights.new('sol', 'SUN'))
-    sol.data.energy = 2.5
+    sol.data.energy = 0.6
     sol.rotation_euler = (math.radians(50), 0, math.radians(30))
     cena.collection.objects.link(sol)
     cena.render.engine = 'CYCLES'
