@@ -38,31 +38,46 @@ def _poe(K, nome, pos, giro, esc=E):
 
 
 def mat_piso():
-    """Piso de arenito polido em lajotas grandes, com reflexo leve."""
-    m = bpy.data.materials.new('piso_salao')
-    m.use_nodes = True
-    nt = m.node_tree
-    b = nt.nodes['Principled BSDF']
+    """Piso de lajotas grandes de arenito com textura de pedra de verdade (Poly Haven), juntas escuras e um brilho de polido
+    [usuário, 22/12/2026: "coloque uma textura no suporte da joia e no chão"]."""
+    m, nt, b, cor = MU.textura('piso_salao', 'rock_wall_08', 0.022, (1.9, 1.45, 1.0))
     br = MU._no(nt, 'ShaderNodeTexBrick')
-    br.inputs['Scale'].default_value = 0.05
-    br.inputs['Mortar Size'].default_value = 0.015
-    br.inputs['Color1'].default_value = (0.62, 0.45, 0.28, 1)
-    br.inputs['Color2'].default_value = (0.52, 0.36, 0.22, 1)
-    br.inputs['Mortar'].default_value = (0.18, 0.12, 0.08, 1)
+    br.inputs['Scale'].default_value = 0.035
+    br.inputs['Mortar Size'].default_value = 0.01
+    br.inputs['Color1'].default_value = (1.0, 1.0, 1.0, 1)
+    br.inputs['Color2'].default_value = (0.8, 0.74, 0.68, 1)
+    br.inputs['Mortar'].default_value = (0.12, 0.09, 0.07, 1)
     br.inputs['Brick Width'].default_value = 1.0
     br.inputs['Row Height'].default_value = 1.0
     tc = MU._no(nt, 'ShaderNodeTexCoord')
     nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
-    nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = 0.22
+    mx = MU._no(nt, 'ShaderNodeMix', data_type='RGBA', blend_type='MULTIPLY')
+    mx.inputs['Factor'].default_value = 1.0
+    nt.links.new(cor, mx.inputs[6])
+    nt.links.new(br.outputs['Color'], mx.inputs[7])
+    nt.links.new(mx.outputs[2], b.inputs['Base Color'])
+    for l in list(b.inputs['Roughness'].links):
+        nt.links.remove(l)
+    b.inputs['Roughness'].default_value = 0.28
+    return m
+
+
+def mat_ouro_lavrado():
+    """Ouro velho lavrado do pedestal: metal com a textura de pedra no relevo e na rugosidade (marcas, gastos, sujeira nas frestas)."""
+    m, nt, b, cor = MU.textura('ouro_pedestal', 'rock_wall_08', 0.35, (1.0, 0.72, 0.28))
+    b.inputs['Metallic'].default_value = 1.0
+    for l in list(b.inputs['Base Color'].links):                        # a cor fica ouro; a pedra só dá relevo e gasto
+        nt.links.remove(l)
+    b.inputs['Base Color'].default_value = (0.95, 0.66, 0.24, 1)
+    nm = next(n for n in nt.nodes if n.type == 'NORMAL_MAP')
+    nm.inputs['Strength'].default_value = 1.6
     return m
 
 
 def joia(cena):
     """A joia: pedra lapidada verde-água que brilha, num pedestal de ouro em degraus, com uma luz própria."""
     import bmesh
-    ouro = MU.mat_cor('ouro_pedestal', (0.75, 0.52, 0.16), 0.25)
-    ouro.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1.0
+    ouro = mat_ouro_lavrado()
     degraus = ((3.2, 0.6), (2.5, 0.6), (1.6, 3.2), (2.1, 0.5))           # na altura do peito de uma pessoa
     for k, (r_, h) in enumerate(degraus):
         z = sum(hh for _, hh in degraus[:k])
