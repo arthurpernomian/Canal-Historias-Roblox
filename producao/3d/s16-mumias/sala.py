@@ -170,6 +170,34 @@ VISTAS = {
 }
 
 
+# planos do S16 com câmera andando (roteiros/s16-muro-dos-monstros/planos.md): (env, [(quadro, posição, mira, lente), ...])
+PLANOS = {
+    'corredor': ('S16_KROMO', [(1, (-27, -32, 7), (-20.5, -15, 6.5), 30), (81, (-24, -29, 7.2), (-18, -10, 6.5), 32)]),          # P20
+    'sala': ('S16_KROMO', [(1, (0, -60, 22), (0, 40, 14), 22), (112, (2, -8, 11), (0, 30, 7), 26)]),                             # P21
+    'conversa1': ('S16_KROMO', [(1, (-25, -24, 7.5), (0, 24, 6), 28), (108, (-23.5, -22, 7.5), (0, 24, 6), 30)]),              # P22a
+    'conversa2': ('', [(1, (-1.5, 13, 7.4), (-5, 26, 7.2), 45), (143, (-2.5, 14, 7.4), (-5, 26, 7.2), 48)]),                   # P22b
+    'conversa3': ('', [(1, (3.5, 11, 7.2), (6, 24, 6.9), 45), (79, (2.8, 12, 7.2), (6, 24, 6.9), 48)]),                        # P22c
+    'conversa4': ('', [(1, (-9, 11, 7), (-2, 28, 6.5), 32), (112, (-7, 15, 7), (-1, 29, 6.5), 36)]),                           # P22d
+    'entende': ('S16_KROMO', [(1, (-18.8, -9.2, 7.3), (-20.5, -15, 7.2), 45), (137, (-19.2, -10.2, 7.3), (-20.5, -15, 7.2), 50)]),  # P23a
+    'roubo': ('S16_ROUBO', [(1, (6, 14, 6.5), (-1, 26, 5.5), 30), (110, (4, 16.5, 6.2), (-1, 26, 5.8), 34)]),                  # P26
+}
+
+
+def camera_andando(cena, chaves):
+    c = bpy.data.cameras.new('cam_plano')
+    o = bpy.data.objects.new('cam_plano', c)
+    cena.collection.objects.link(o)
+    for f, pos, mira, lente in chaves:
+        o.location = pos
+        o.rotation_euler = (V(mira) - V(pos)).to_track_quat('-Z', 'Y').to_euler()
+        c.lens = lente
+        o.keyframe_insert('location', frame=f)
+        o.keyframe_insert('rotation_euler', frame=f)
+        c.keyframe_insert('lens', frame=f)
+    cena.camera = o
+    cena.frame_start, cena.frame_end = 1, chaves[-1][0]
+
+
 def monta():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
@@ -181,6 +209,11 @@ def monta():
     os.makedirs(pasta, exist_ok=True)
     import gente16 as G16
     if not os.environ.get('S16_ROUBO'):                               # no roubo, a sala está vazia
+        if os.environ.get('S16_JOIA_FORTE'):                          # o rico usando a joia: ela brilha mais
+            jm = bpy.data.materials['joia'].node_tree.nodes['Principled BSDF']
+            for f, v in ((1, 0.55), (40, 2.5), (112, 3.0)):
+                jm.inputs['Emission Strength'].default_value = v
+                jm.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
         _boneco('rico', G16.rico, 'velho', 'castanho', pasta, JOIA + V((-5, -4, 0)), -0.9)
         _boneco('conselheiro', G16.conselheiro, 'neutro', 'castanho', pasta, JOIA + V((6, -6, 0)), 0.8)
     if os.environ.get('S16_ROUBO'):                                   # o Kromo pega a joia [história: "O kromo vai roubar a reliquia"]
@@ -197,7 +230,7 @@ def monta():
         joia_o.matrix_parent_inverse = om.matrix_world.inverted()
         bpy.data.objects['luz_joia'].location = joia_o.matrix_world.translation + V((0, -3, 2))
     elif os.environ.get('S16_KROMO'):
-        _boneco('kromo', lambda n: G16.B.kromo(nome=n), 'psiu', 'azul', pasta, V((-20.5, -15, 0)), math.pi - 0.35)   # colado na quina do pilar, espiando a joia
+        _boneco('kromo', lambda n: G16.B.kromo(nome=n), os.environ.get('S16_KROMO_CARA', 'psiu'), 'azul', pasta, V((-20.5, -15, 0)), math.pi - 0.35)   # colado na quina do pilar, espiando a joia
     w = bpy.data.worlds.new('noite_dentro')
     cena.world = w
     w.use_nodes = True
@@ -220,8 +253,37 @@ if __name__ == '__main__':
     ap.add_argument('--res', default='540x960')
     ap.add_argument('--amostras', type=int, default=24)
     ap.add_argument('--vistas', default=','.join(VISTAS))
+    ap.add_argument('--plano', default='', help='plano com câmera andando: ' + ', '.join(PLANOS))
+    ap.add_argument('--quadros', default='')
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
+    if a.plano:
+        env = PLANOS[a.plano][0]
+        if env:
+            os.environ[env] = '1'
+        if a.plano == 'entende':
+            os.environ['S16_KROMO_CARA'] = 'choque'
+        if a.plano == 'conversa4':
+            os.environ['S16_JOIA_FORTE'] = '1'
     cena = monta()
+    if a.plano:
+        camera_andando(cena, PLANOS[a.plano][1])
+        cena.render.resolution_x, cena.render.resolution_y = map(int, a.res.split('x'))
+        cena.cycles.samples = a.amostras
+        os.makedirs(a.saida, exist_ok=True)
+        if '-' in a.quadros:
+            i, j = map(int, a.quadros.split('-'))
+            lista = range(i, j + 1)
+        else:
+            lista = [int(x) for x in a.quadros.split(',')] if a.quadros else range(1, cena.frame_end + 1)
+        for f in lista:
+            arq = os.path.join(a.saida, f'q{f:04d}.png')
+            if os.path.exists(arq):
+                continue
+            cena.frame_set(f)
+            cena.render.filepath = arq
+            bpy.ops.render.render(write_still=True)
+            print('OK', f, flush=True)
+        sys.exit(0)
     cena.render.resolution_x, cena.render.resolution_y = map(int, a.res.split('x'))
     cena.cycles.samples = a.amostras
     os.makedirs(a.saida, exist_ok=True)
