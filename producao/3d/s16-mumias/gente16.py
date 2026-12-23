@@ -161,7 +161,7 @@ def zumbi(nome, roupa='#5b6b7a', calca='#3a3f48', pele='#7f9a7a', semente=4, por
 def gigante(nome, base='mumia', semente=9, ferramenta='mao', pega=16):
     """Gigante do meio da horda [usuário, 22/12/2026: "é só fazer o boneco maior e um pouco mais forte, com uma ferramenta maior nas costas
     ou sendo segurada na mão"]: o mesmo boneco com ombros e braços mais grossos, 1,35 vez mais alto (2,30 m contra 1,70 m), e uma
-    picareta enorme na mão ou uma marreta nas costas."""
+    picareta enorme na mão ou uma marreta nas costas. Altura: 4 m (mudou em 22/12/2026; antes 2,30 m)."""
     if base == 'mumia':
         tons = TONS[semente % 3]
         J = mumia(nome, tons, semente, (1, 1, 1), picareta_=False)
@@ -181,7 +181,7 @@ def gigante(nome, base='mumia', semente=9, ferramenta='mao', pega=16):
         prende(cabo, J['tronco'])
         cab = caixa(nome + '_marreta', (1.2, 0.9, 0.9), b + V((1.55, 0.75, 4.55)), fer, (0, math.radians(50), 0), chanfro=0.08)
         prende(cab, J['tronco'])
-    return G.escala(J, 1.42, 1.36, 1.35)
+    return G.escala(J, 2.45, 2.4, 2.35)                               # 4 m contra 1,70 m dos comuns [usuário, 22/12/2026: "faça os nossos bonecos gigantes com 4 metros"]
 
 
 def radio(J, lado='e'):

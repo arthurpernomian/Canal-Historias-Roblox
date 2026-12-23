@@ -18,7 +18,7 @@ from mathutils import Vector as V
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 PH = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'polyhaven')
-ALTURA, METADE, ESPESSURA = 650.0, 5000.0, 80.0          # o muro: uns 180 m; o alto nunca entra no quadro da cena 1 [usuário: "não quero que mostre a cidade e nem o topo do muro"]
+ALTURA, METADE, ESPESSURA = 330.0, 5000.0, 80.0          # o muro: uns 92 m; o alto aparece na cena 1 [usuário: "eu quero que a camera mostre que o muro tem um final"], a cidade não (fica abaixo do alto)
 PEDRAS_X = 2400.0                                         # pedras de verdade de -2400 a 2400 (ao longo do muro); fora disso, só o anel
 RAIO = 2600.0                                             # o muro é um círculo em volta da cidade [usuário, 22/12/2026: "eu quero que o muro tenha formado circualar"]
 CENTRO = V((0.0, -ESPESSURA / 2 + RAIO))                  # a face de fora passa por (0, FACE_Y): perto da câmera nada muda
@@ -280,12 +280,71 @@ def muro(mp, r):
     tw, th = tam('kit_Tower_Medium')
     for x in (-1180, -720, -300, 300, 720, 1180):                    # torres saindo da parede (nenhuma no meio, onde eles cavam)
         TORRES.append(x)
-        for andar in range(3):
+        for andar in range(2):                                       # duas torres empilhadas passam um pouco do alto do muro
             poe('kit_Tower_Medium', x, andar * th * 0.98, tw * 0.5 - fundo('kit_Tower_Medium'))
+        poe('kit_Tower_Medium.001', x, 2 * th * 0.98 - 4, tw * 0.5 - fundo('kit_Tower_Medium'), 1.25)   # a cúpula em cima
         for sx in (-1, 1):
             poe('kit_Pillar_Bulb', x + sx * (tw * 0.75 + 30), 0, 10 - fundo('kit_Pillar_Bulb'))
     poe('kit_Entrance_Frame', 760, 0, -fundo('kit_Entrance_Frame') * 0.5, 1.0)                          # um portão grande (fechado por trás pelo anel)
     print('pecas do kit', len(col.objects), flush=True)
+    brecha([o for o in col.objects] + [bpy.data.objects['muro']], r)
+
+
+BRECHA_X = -520.0                                           # a fenda por onde o Kromo entra [história do S16: "uma pequena brecha que nenhum monstro passaria"]
+
+
+def brecha(alvos, r):
+    """Fenda estreita e torta atravessando o muro: um cortador em zigue-zague (Boolean) nas peças daquele trecho e no anel; lá dentro, a luz
+    quente da cidade. Larga só para um boneco de lado (uns 4 studs), alta uns 30."""
+    import bmesh
+    (px, py), a = polar(BRECHA_X, 0)
+    bm = bmesh.new()
+    pts = []
+    for i in range(9):                                              # o contorno: borda esquerda subindo, borda direita descendo
+        z = i * 4.0
+        pts.append((-2.0 - r.uniform(0, 1.6) + 0.8 * math.sin(i * 1.3), z))
+    for i in reversed(range(9)):
+        z = i * 4.0
+        pts.append((2.0 + r.uniform(0, 1.6) + 0.8 * math.sin(i * 1.3 + 1), z))
+    pts[8] = (0.0, 34.0)
+    frente = [bm.verts.new((x, -60, z - 1)) for x, z in pts]
+    tras = [bm.verts.new((x, 260, z - 1)) for x, z in pts]
+    bm.faces.new(frente)
+    bm.faces.new(list(reversed(tras)))
+    n = len(pts)
+    for i in range(n):
+        bm.faces.new((frente[i], frente[(i + 1) % n], tras[(i + 1) % n], tras[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new('cortador_brecha')
+    bm.to_mesh(me)
+    bm.free()
+    cort = bpy.data.objects.new('cortador_brecha', me)
+    bpy.context.scene.collection.objects.link(cort)
+    cort.location = (px, py, 0)
+    cort.rotation_euler.z = a
+    cort.hide_render = True
+    cort.display_type = 'WIRE'
+    bpy.context.view_layer.update()
+    c = V((px, py))
+    for o in alvos:
+        if (V(o.matrix_world.translation.xy) - c).length < 160 or o.name == 'muro':
+            if o.data.users > 1:
+                o.data = o.data.copy()                               # só esta peça leva o corte
+            m = o.modifiers.new('brecha', 'BOOLEAN')
+            m.operation, m.object, m.solver = 'DIFFERENCE', cort, 'EXACT'
+            print('corte na peca', o.name, flush=True)
+    for d_, en in ((-25, 900), (-80, 1500), (-150, 3000)):           # luz quente dentro da fenda, mais forte no fundo (a cidade)
+        l = bpy.data.lights.new('luz_brecha', 'POINT')
+        l.energy, l.color, l.shadow_soft_size = en, (1.0, 0.72, 0.42), 1.5
+        lo = bpy.data.objects.new('luz_brecha', l)
+        (bx, by), _ = polar(BRECHA_X, d_)
+        lo.location = (bx, by, 12)
+        bpy.context.scene.collection.objects.link(lo)
+    (bx, by), _ = polar(BRECHA_X, -64)                               # o fundo da fenda: o claro da cidade do outro lado
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(bx, by, 16), rotation=(math.pi / 2, 0, a))
+    fim = bpy.context.object
+    fim.scale = (14, 40, 1)
+    fim.data.materials.append(mat_cor('claro_cidade', (1.0, 0.78, 0.5), 1.0, emite=4.0))
 
 
 def buracos(r, pedra):
@@ -571,9 +630,8 @@ def molde_simples(k, cores, gigante=False, bate=True):
     if gigante:
         for o in col.objects:
             if o.parent is None:
-                o.scale = (1.42, 1.36, 1.35)
-                o.location = V(o.location) * 1.0
-        om.location = V((-1.5 * 1.42, 0, 3.9 * 1.35))
+                o.scale = (2.45, 2.4, 2.35)
+        om.location = V((-1.5 * 2.45, 0, 3.9 * 2.35))
     bpy.context.view_layer.layer_collection.children[col.name].exclude = True
     return col
 
@@ -597,6 +655,8 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
         p = polar(x, d)[0]
         if os.environ.get('S16_KROMO') and (V(p) - V(KROMO_POS)).length < 13:
             return False
+        if abs(x - BRECHA_X) < 30 and d < 140 or (V(p) - V(VISTAS['8-brecha'][0][:2])).length < 18:
+            return False                                            # o caminho até a brecha fica livre
         return not any(abs(x - tx) < 70 and d < 60 for tx in TORRES)
 
     def escolhe(p, gig):
@@ -821,6 +881,8 @@ VISTAS = {
     '5-anel': ((-1400, -2600, 1900), (0, 2300, 0), 24),
     '6-kromo': ((-189, -114, 8.0), (-200, -96, 7.0), 30),
     '7-kromo-longe': ((-178, -140, 12), (-200, -96, 8), 26),
+    '8-brecha': ((-505, -150, 9), (-520, -40, 14), 28),
+    '9-brecha-perto': ((-512, -60, 8), (-517, -5, 12), 30),
 }
 
 
@@ -924,8 +986,26 @@ if __name__ == '__main__':
     ap.add_argument('--vistas', default=','.join(VISTAS))
     ap.add_argument('--cena1', action='store_true', help='renderiza a cena 1 em quadros q0001.png...')
     ap.add_argument('--quadros', default='', help='lista (1,60,120) ou faixa (1-90)')
+    ap.add_argument('--salva', default='', help='guarda a cena montada neste .blend e sai (os testes abrem pronta, sem remontar)')
+    ap.add_argument('--abre', default='', help='abre a cena já montada deste .blend em vez de montar')
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
-    cena = monta()
+    if a.abre:
+        bpy.ops.wm.open_mainfile(filepath=a.abre)                   # a cena pronta: segundos em vez de minutos de processador
+        cena = bpy.context.scene
+        pref = bpy.context.preferences.addons['cycles'].preferences
+        pref.compute_device_type = 'OPTIX'
+        pref.get_devices()
+        for d in pref.devices:
+            d.use = d.type == 'OPTIX'
+    else:
+        cena = monta()
+    if a.salva:
+        if os.environ.get('S16_KROMO') is None:
+            pass
+        bpy.ops.file.pack_all()
+        bpy.ops.wm.save_as_mainfile(filepath=a.salva, compress=False)
+        print('CENA SALVA', a.salva, flush=True)
+        sys.exit(0)
     cena.render.resolution_x, cena.render.resolution_y = map(int, a.res.split('x'))
     cena.cycles.samples = a.amostras
     os.makedirs(a.saida, exist_ok=True)
