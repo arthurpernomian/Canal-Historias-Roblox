@@ -669,7 +669,42 @@ def espasmos(arm, de, ate, qps=30, semente=7):
                 k.handle_left_type = k.handle_right_type = 'AUTO_CLAMPED'
 
 
+def criar_longe():
+    """A criatura de longe [usuário, 22/12/2026: "Quando ela estiver de longe, substitua por um modelo bem ruim que só lembre a sombra dela"]:
+    o mesmo corpo com 15% das faces, um material cinza fosco só, e o cabelo em 14 mechas grossas (sem os 9 mil fios, sem dentes nem olheiras)."""
+    raiz, arm, corpo = _corpo()
+    cinza = _mat('criatura_longe', (0.30, 0.31, 0.32), 0.9)
+    bpy.context.view_layer.update()
+    vs, fs = _malha_avaliada(corpo)
+    pts = _pontos_do_osso(corpo, vs, {'head_065', 'Face.Jaw_066'}, 0.6)
+    c = sum((vs[i] for i in pts), Vector()) / len(pts)
+    raio = sorted((vs[i] - c).length for i in pts)[int(len(pts) * 0.8)]
+    negro = _mat('cabelo_longe', (0.012, 0.012, 0.014), 0.6)
+    pe = min(v.z for v in vs)
+    comprimento = (c.z - pe) * 0.5
+    for i in range(16):                                                 # mechas grossas caindo reto em volta da cabeça
+        a = 2 * math.pi * i / 16
+        if abs(math.sin(a) + 1) < 0.35:                                  # deixa o rosto (lado -y) de fora
+            continue
+        base = c + Vector((math.cos(a) * raio * 0.85, math.sin(a) * raio * 0.85, raio * 0.6))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=raio * 0.42, depth=comprimento, location=base - Vector((0, 0, comprimento / 2)))
+        o = bpy.context.object
+        o.scale = (1.0, 0.55, 1.0)
+        o.rotation_euler.z = a
+        o.data.materials.append(negro)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=raio * 1.05, location=c + Vector((0, raio * 0.1, raio * 0.15)))
+    bpy.context.object.data.materials.append(negro)                     # a calota do cabelo
+    for o in corpo:                                                     # só depois de medir a cabeça: a malha fica leve
+        d = o.modifiers.new('leve', 'DECIMATE')
+        d.ratio = 0.15
+        o.data.materials.clear()
+        o.data.materials.append(cinza)
+    return raiz, vs
+
+
 def criar(qual='scp'):
+    if qual == 'longe':
+        return criar_longe()
     raiz, arm, corpo = _corpo()
     vs, fs = _malha_avaliada(corpo)
     bvh = BVHTree.FromPolygons(vs, fs)
