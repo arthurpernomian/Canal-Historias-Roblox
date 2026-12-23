@@ -340,11 +340,11 @@ def brecha(alvos, r):
         (bx, by), _ = polar(BRECHA_X, d_)
         lo.location = (bx, by, 12)
         bpy.context.scene.collection.objects.link(lo)
-    (bx, by), _ = polar(BRECHA_X, -64)                               # o fundo da fenda: o claro da cidade do outro lado
+    (bx, by), _ = polar(BRECHA_X, -52)                               # o fundo da fenda: o claro da cidade do outro lado
     bpy.ops.mesh.primitive_plane_add(size=1, location=(bx, by, 16), rotation=(math.pi / 2, 0, a))
     fim = bpy.context.object
     fim.scale = (8, 26, 1)
-    fim.data.materials.append(mat_cor('claro_cidade', (1.0, 0.78, 0.5), 1.0, emite=4.0))
+    fim.data.materials.append(mat_cor('claro_cidade', (1.0, 0.78, 0.5), 1.0, emite=12.0))
 
 
 def buracos(r, pedra):
@@ -897,12 +897,20 @@ GIGANTE_INICIO = (-47, -699)                               # o zumbi gigante do 
 GIGANTE_PERTO = (14, FACE_Y - 46)                          # um gigante bem no fim do caminho da câmera
 
 
-def camera_cena1(cena):
+# plano do Kromo infiltrado [história do S16: "eu sou infiltrado nos monstros e fico vigiando eles o dia todo [...] aviso todo mundo de lá
+# por um rádio"]: a câmera chega devagar nele, no meio dos monstros que cavam (4 s)
+CENA_KROMO = [(1, (-176, -146, 10), (-200, -96, 7.5), 28),
+              (120, (-189, -116, 7.6), (-200, -96, 7.0), 32)]
+CENAS = {'cena1': None, 'kromo': CENA_KROMO}
+
+
+def camera_cena1(cena, chaves=None):
+    chaves = chaves or CENA1
     c = bpy.data.cameras.new('cam_cena1')
     c.clip_end = 40000
     o = bpy.data.objects.new('cam_cena1', c)
     cena.collection.objects.link(o)
-    for f, pos, mira, lente in CENA1:
+    for f, pos, mira, lente in chaves:
         pos = (pos[0], pos[1], pos[2] + altura(pos[0], pos[1]))             # a altura é medida a partir da areia (as dunas não engolem a câmera)
         mira = (mira[0], mira[1], mira[2] + altura(mira[0], mira[1]))
         o.location = pos
@@ -912,7 +920,7 @@ def camera_cena1(cena):
         o.keyframe_insert('rotation_euler', frame=f)
         c.keyframe_insert('lens', frame=f)
     cena.camera = o
-    cena.frame_start, cena.frame_end = 1, CENA1[-1][0]
+    cena.frame_start, cena.frame_end = 1, chaves[-1][0]
     return o
 
 
@@ -985,6 +993,7 @@ if __name__ == '__main__':
     ap.add_argument('--quadro', type=int, default=20)
     ap.add_argument('--vistas', default=','.join(VISTAS))
     ap.add_argument('--cena1', action='store_true', help='renderiza a cena 1 em quadros q0001.png...')
+    ap.add_argument('--cena', default='', help='outro plano com câmera andando: ' + ', '.join(CENAS))
     ap.add_argument('--quadros', default='', help='lista (1,60,120) ou faixa (1-90)')
     ap.add_argument('--salva', default='', help='guarda a cena montada neste .blend e sai (os testes abrem pronta, sem remontar)')
     ap.add_argument('--abre', default='', help='abre a cena já montada deste .blend em vez de montar')
@@ -1009,13 +1018,15 @@ if __name__ == '__main__':
     cena.render.resolution_x, cena.render.resolution_y = map(int, a.res.split('x'))
     cena.cycles.samples = a.amostras
     os.makedirs(a.saida, exist_ok=True)
-    if a.cena1:
-        camera_cena1(cena)
+    if a.cena1 or a.cena:
+        chaves = CENAS.get(a.cena) if a.cena else None
+        camera_cena1(cena, chaves)
+        fim_ = (chaves or CENA1)[-1][0]
         if '-' in a.quadros:
             i, j = map(int, a.quadros.split('-'))
             lista = range(i, j + 1)
         else:
-            lista = [int(x) for x in a.quadros.split(',')] if a.quadros else range(1, CENA1[-1][0] + 1)
+            lista = [int(x) for x in a.quadros.split(',')] if a.quadros else range(1, fim_ + 1)
         for f in lista:
             arq = os.path.join(a.saida, f'q{f:04d}.png')
             if os.path.exists(arq):
