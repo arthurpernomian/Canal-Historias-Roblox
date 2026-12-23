@@ -2,6 +2,10 @@
 
 Um pedaço da base do muro (kit), a areia e o céu, sem a multidão (render leve): só os bonecos completos do plano, posados e animados aqui.
 Planos:
+  escadas  (P06, 111 q): escadas no muro, o óleo escorre e eles escorregam
+  tunel    (P07, 87 q): o zumbi sai do buraco e a água joga ele para cima
+  torre    (P08, 108 q): a torre de múmias tomba
+  livro    (P10, 157 q): o livro-manual na areia
   gigante  (P11, 88 q): a múmia gigante vista de baixo, a câmera chegando nos olhos
   joelho   (P12, 58 q): o Kromo sentado na areia, curativo no joelho, monstros cavando atrás
   olha     (P13, 113 q): o zumbi gigante se curva para o Kromo, olha... e volta a cavar
@@ -43,7 +47,7 @@ def _rosto(J, nome, cara, olhos):
 def _poe(J, pos, giro, esc=1.0):
     J['raiz'].location = (*pos, MU.altura(*pos))
     J['raiz'].rotation_euler.z = giro
-    J['raiz'].scale = (MU.ALTURA_COMUM * esc,) * 3
+    J['raiz'].scale = tuple(v * MU.ALTURA_COMUM * esc for v in J['raiz'].scale)   # mantém o tamanho próprio (gigante = 4 m)
 
 
 def _chave(o, prop, quadros_valores, indice=None):
@@ -101,27 +105,27 @@ def plano_joelho(cena):
     J = _kromo((0, -78), 0.35, 'choro')
     for l in ('d', 'e'):                                                # sentado: pernas para a frente
         J['quadril_' + l].rotation_euler.x = math.radians(-85)
-    J['raiz'].location.z -= 1.9 * MU.ALTURA_COMUM
+    J['raiz'].location.z -= 1.45 * MU.ALTURA_COMUM
     import gente16 as G16
     G16.caixa('curativo', (0.55, 0.06, 0.4), J['raiz'].matrix_world.translation + V((0.5, -1.6, 1.0)), G16.mat('curativo', '#e9c9a0', 0.8), chanfro=0.03)
     for k, (t, x) in enumerate((('m1', -10), ('z1', 8), ('m3', 16))):
         _monstro(t, f'fundo{k}', (x, -58), math.pi + 0.1, fase=k * 11)
-    return [(1, (10, -104, 5.5), (0, -78, 2.4), 40), (58, (8, -100, 5), (0, -78, 2.6), 44)]
+    return [(1, (4, -90, 3.2), (0, -78, 2.6), 40), (58, (3.5, -88, 3.0), (0, -78, 2.6), 45)]
 
 
 def plano_olha(cena):
-    _kromo((0, -78), math.pi - 0.3, 'uau')
+    _kromo((0, -78), math.pi - 1.1, 'uau')
     G = _monstro('gz', 'gzolha', (6, -64), math.pi + 0.5, cara='cansado', olhos='castanho', cava=False)
     tr, cab = G['tronco'], G['pescoco']
     _chave(tr, 'rotation_euler', [(1, 0.0), (30, math.radians(32)), (70, math.radians(32)), (100, 0.0)], 0)   # se curva, olha, volta
     _chave(cab, 'rotation_euler', [(1, 0.0), (30, math.radians(20)), (70, math.radians(20)), (100, 0.0)], 0)
     _chave(G['raiz'], 'rotation_euler', [(1, math.pi + 0.5), (30, math.pi - 0.35), (75, math.pi - 0.35), (105, math.pi + 0.5)], 2)
-    return [(1, (-10, -96, 3), (3, -70, 10), 26), (113, (-12, -92, 3.5), (3, -70, 11), 28)]
+    return [(1, (-16, -100, 4), (3, -70, 12), 26), (113, (-18, -97, 4.5), (3, -70, 13), 26)]
 
 
 def plano_rostos(cena):
     for k, (t, x, cara) in enumerate((('m1', -6, 'cansado'), ('z2', 0, 'zumbi'), ('m2', 6, 'cansado'))):
-        _monstro(t, f'rosto{k}', (x, -70 - k), math.pi - 0.15 + k * 0.15, cara=cara, cava=False)
+        _monstro(t, f'rosto{k}', (x, -70 - k), -0.15 + k * 0.15, cara=cara, cava=False)
     z = 6.4
     return [(1, (-6.5, -79, z), (-6, -70, z - 0.3), 55), (75, (-5, -79, z), (-5, -70, z - 0.3), 55),
             (85, (0.5, -80, z), (0, -71, z - 0.3), 55), (150, (1.5, -80, z), (1, -71, z - 0.3), 55),
@@ -129,18 +133,18 @@ def plano_rostos(cena):
 
 
 def plano_para(cena):
-    J = _monstro('m1', 'mpara', (0, -62), math.pi + 0.2, cara='cansado', cava=False)
+    J = _monstro('m1', 'mpara', (0, -62), 0.9, cara='cansado', cava=False)
     om = J['ombro_d']
     _chave(om, 'rotation_euler', [(1, math.radians(-175)), (10, math.radians(-60)), (20, math.radians(-175)), (30, math.radians(-60)),
                                   (55, math.radians(-10)), (74, math.radians(-8))], 0)     # duas batidas fracas, depois o braço cai
     _chave(J['pescoco'], 'rotation_euler', [(40, 0.0), (60, math.radians(18))], 0)          # a cabeça abaixa
     for k, (t, x) in enumerate((('z1', -9), ('m3', 9))):
         _monstro(t, f'pfundo{k}', (x, -56), math.pi, fase=k * 13)
-    return [(1, (4, -84, 6), (0, -62, 6.5), 36), (74, (3, -80, 6.2), (0, -62, 6.3), 40)]
+    return [(1, (6, -78, 6.5), (0, -62, 6.0), 34), (74, (5, -76, 6.2), (0, -62, 5.8), 38)]
 
 
 def plano_senta(cena):
-    J = _monstro('z1', 'zsenta', (0, -64), math.pi + 0.3, cara='cansado', olhos='castanho', cava=False)
+    J = _monstro('z1', 'zsenta', (0, -64), 0.8, cara='cansado', olhos='castanho', cava=False)
     for l in ('d', 'e'):
         _chave(J['quadril_' + l], 'rotation_euler', [(10, 0.0), (40, math.radians(-85))], 0)
     z0 = J['raiz'].location.z
@@ -148,7 +152,133 @@ def plano_senta(cena):
     _chave(J['ombro_d'], 'rotation_euler', [(10, math.radians(-60)), (40, math.radians(-5))], 0)
     for k, (t, x) in enumerate((('m1', -9), ('m2', 9))):
         _monstro(t, f'sfundo{k}', (x, -56), math.pi, fase=k * 17)
-    return [(1, (6, -86, 5), (0, -64, 4), 34), (92, (5, -82, 4.5), (0, -64, 3.5), 38)]
+    return [(1, (6, -80, 5.5), (0, -64, 4.5), 34), (92, (5, -78, 4.5), (0, -64, 3.2), 38)]
+
+
+def _escada(nome, base, altura_, giro):
+    """Escada de madeira encostada no muro (dois trilhos e degraus)."""
+    mad = MU.mat_cor('madeira_escada', (0.30, 0.15, 0.06), 0.75)
+    pecas = []
+    for sx in (-1, 1):
+        pecas.append(MU.caixa(nome + '_trilho', (0.35, 0.35, altura_), V(base) + V((sx * 1.2, 0, altura_ / 2)), mad))
+    for k in range(int(altura_ / 1.4)):
+        pecas.append(MU.caixa(nome + '_degrau', (2.4, 0.28, 0.28), V(base) + V((0, 0, 0.8 + k * 1.4)), mad))
+    raiz = bpy.data.objects.new(nome, None)
+    bpy.context.scene.collection.objects.link(raiz)
+    raiz.location = base
+    bpy.context.view_layer.update()                                      # sem isto a escada ia para o dobro da distância
+    for o in pecas:
+        o.parent = raiz
+        o.matrix_parent_inverse = raiz.matrix_world.inverted()
+    raiz.rotation_euler = (math.radians(-14), 0, giro)                 # encostada: o topo vai para o muro
+    return raiz
+
+
+def plano_escadas(cena):
+    """P06: múmias subindo escadas no muro; o óleo de cozinha escorre lá de cima e elas escorregam."""
+    import gente16 as G16
+    escorrega = []
+    for k, x in enumerate((-7, 4)):
+        _escada(f'escada{k}', (x, -50, MU.altura(x, -50)), 30, 0)
+        for j, z in enumerate((5, 13, 21)):
+            J = _monstro(('m1', 'z1', 'm3')[(k + j) % 3], f'sobe{k}{j}', (x, -51.5 + z * 0.24), math.pi, cava=False)
+            J['raiz'].location.z += z
+            for l, s_ in (('d', -1), ('e', 1)):
+                J['ombro_' + l].rotation_euler.x = math.radians(-160 + 20 * s_)
+            escorrega.append(J)
+    mo = bpy.data.materials.new('oleo')                                  # óleo de cozinha: amarelo translúcido e brilhante
+    mo.use_nodes = True
+    bo = mo.node_tree.nodes['Principled BSDF']
+    bo.inputs['Base Color'].default_value = (0.95, 0.62, 0.08, 1)
+    bo.inputs['Transmission Weight'].default_value = 0.7
+    bo.inputs['Roughness'].default_value = 0.02
+    bo.inputs['Coat Weight'].default_value = 1.0
+    oleo = MU.caixa('oleo', (16, 0.5, 1), V((-1.5, -46.6, 46)), mo)
+    for k in range(9):                                                   # pingos escorrendo na frente
+        g = MU.caixa(f'pingo{k}', (0.8, 0.6, 3.0), V((-9 + k * 1.9, -47.0, 44)), mo)
+        _chave(g, 'location', [(40, V((-9 + k * 1.9, -47.0, 47))), (80 + k % 3 * 5, V((-9 + k * 1.9, -47.0, 2 + (k % 4))))])
+    _chave(oleo, 'scale', [(40, (1, 1, 0.01)), (80, (1, 1, 46))])
+    _chave(oleo, 'location', [(40, (-1.5, -46.6, 46)), (80, (-1.5, -46.6, 23))])
+    for J in escorrega:                                                 # escorregam e caem sentados
+        r0 = J['raiz']
+        z0 = r0.location.z
+        _chave(r0, 'location', [(70, r0.location.copy()), (95, r0.location + V((0, -3, -(z0 - MU.altura(r0.location.x, r0.location.y)))))])
+        _chave(r0, 'rotation_euler', [(70, (0, 0, math.pi)), (95, (math.radians(-60), 0, math.pi))])
+    return [(1, (0, -95, 8), (-1, -50, 22), 26), (111, (0, -90, 6), (-1, -50, 16), 26)]
+
+
+def plano_tunel(cena):
+    """P07: um zumbi sai de um buraco na areia; a água jorra e joga ele para cima."""
+    import gente16 as G16
+    z = MU.altura(0, -66)
+    G16.forma('buraco', 'cilindro', V((0, -66, z + 0.02)), G16.mat('buraco_escuro', '#120c08', 1.0), vertices=24, radius=2.2, depth=0.08)
+    J = _monstro('z1', 'ztunel', (0, -66), math.pi * 0.95, cara='uau', olhos='castanho', cava=False)
+    r0 = J['raiz']
+    _chave(r0, 'location', [(1, V((0, -66, z - 6))), (25, V((0, -66, z - 2.5))), (45, V((0, -66, z - 2.5))), (60, V((0, -66, z + 14))), (87, V((2, -70, z + 22)))])
+    _chave(r0, 'rotation_euler', [(45, (0, 0, math.pi * 0.95)), (87, (math.radians(70), 0.4, math.pi * 0.95))])
+    ma = bpy.data.materials.new('agua_jato')                              # água: azul-clara translúcida com espuma branca
+    ma.use_nodes = True
+    ba = ma.node_tree.nodes['Principled BSDF']
+    ba.inputs['Base Color'].default_value = (0.55, 0.8, 1.0, 1)
+    ba.inputs['Transmission Weight'].default_value = 0.85
+    ba.inputs['Roughness'].default_value = 0.05
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=1.9, depth=1, location=(0, -66, z))
+    agua = bpy.context.object
+    agua.data.materials.append(ma)
+    d = agua.modifiers.new('ondas', 'DISPLACE')
+    tx = bpy.data.textures.new('ondas_agua', 'CLOUDS')
+    tx.noise_scale = 0.6
+    d.texture, d.strength = tx, 0.6
+    bpy.ops.object.shade_smooth()
+    espuma = MU.mat_cor('espuma', (0.92, 0.96, 1.0), 0.6)
+    r = random.Random(7)
+    for k in range(14):                                                  # espuma e gotas no topo do jato
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r.uniform(0.5, 1.2), location=(0, -66, z))
+        g = bpy.context.object
+        g.data.materials.append(espuma if k % 2 else ma)
+        alvo = V((r.uniform(-4, 4), -66 + r.uniform(-4, 4), z + r.uniform(18, 30)))
+        _chave(g, 'location', [(45, V((0, -66, z - 1))), (60, alvo - V((0, 0, 6))), (87, alvo)])
+    _chave(agua, 'scale', [(45, (1, 1, 0.01)), (60, (1, 1, 26)), (87, (1.15, 1.15, 40))])
+    _chave(agua, 'location', [(45, V((0, -66, z))), (60, V((0, -66, z + 13))), (87, V((0, -66, z + 20)))])
+    return [(1, (6, -92, 5), (0, -66, 3), 30), (87, (5, -96, 8), (0, -66, 14), 26)]
+
+
+def plano_torre(cena):
+    """P08: cinco múmias empilhadas no muro; a torre balança e tomba (o empurrãozinho)."""
+    base = bpy.data.objects.new('torre', None)
+    cena.collection.objects.link(base)
+    z0 = MU.altura(0, -48)
+    base.location = (0, -48, z0)
+    for k in range(5):
+        J = _monstro(('m1', 'm2', 'm3', 'm1', 'm2')[k], f'torre{k}', (0, -48), math.pi + (k % 2) * 0.2, cava=False)
+        J['raiz'].location.z = z0 + k * 5.6 * MU.ALTURA_COMUM
+        for l in ('d', 'e'):
+            J['ombro_' + l].rotation_euler.x = math.radians(-170)
+        bpy.context.view_layer.update()
+        J['raiz'].parent = base
+        J['raiz'].matrix_parent_inverse = base.matrix_world.inverted()
+    _chave(base, 'rotation_euler', [(1, (0, 0, 0)), (30, (0, math.radians(3), 0)), (45, (0, math.radians(-5), 0)), (60, (0, math.radians(8), 0)),
+                                    (108, (0, math.radians(88), 0))])
+    return [(1, (10, -84, 9), (0, -48, 18), 30), (108, (12, -86, 7), (6, -48, 9), 28)]
+
+
+def plano_livro(cena):
+    """P10: o livro-manual velho aberto na areia; a câmera chega nele. Sem letra: só um desenho de monstro na página."""
+    import gente16 as G16
+    z = MU.altura(0, -80)
+    couro, papel = G16.mat('couro', '#5a3018', 0.7), G16.mat('papel_velho', '#d9c49a', 0.9)
+    for sx in (-1, 1):
+        capa = G16.caixa(f'capa{sx}', (2.2, 3.0, 0.12), V((sx * 1.12, -80, z + 0.15)), couro, (0, sx * math.radians(-6), 0), chanfro=0.04)
+        folhas = G16.caixa(f'folhas{sx}', (2.05, 2.85, 0.18), V((sx * 1.08, -80, z + 0.3)), papel, (0, sx * math.radians(-6), 0), chanfro=0.03)
+    tinta = G16.mat('tinta_desenho', '#2a1a10', 0.8)
+    pg = V((1.05, -80, z + 0.42))                                       # o desenho: um bonequinho de monstro de braços para a frente
+    for tam, d in (((0.5, 0.5, 0.02), (0, 0.55, 0)), ((0.6, 0.8, 0.02), (0, -0.1, 0)), ((0.6, 0.18, 0.02), (0.45, 0.15, 0)), ((0.18, 0.6, 0.02), (-0.12, -0.8, 0)),
+                   ((0.18, 0.6, 0.02), (0.15, -0.8, 0))):
+        G16.caixa('desenho', tam, pg + V(d), tinta, chanfro=0.0)
+    G16.forma('gota', 'esfera', pg + V((-0.55, 0.5, 0)), G16.mat('gota', '#8a1a1a', 0.5), esc=(1, 1.4, 0.2), radius=0.13)
+    for k, (t, x) in enumerate((('m1', -12), ('z1', 10))):
+        _monstro(t, f'lfundo{k}', (x, -56), math.pi, fase=k * 9)
+    return [(1, (0.6, -88, 4.5), (0.4, -80, 0.5), 32), (157, (0.8, -83.5, 3.2), (0.6, -80, 0.4), 40)]
 
 
 def plano_gigante(cena):
@@ -156,13 +286,13 @@ def plano_gigante(cena):
     G = _monstro('gm', 'gmolhos', (0, -66), math.pi, cara='mumia_olhar', olhos='amarelo', cava=False) if False else None
     J = G16.gigante('gmolhos', 'mumia', 9, 'mao', pega=16)
     _rosto(J, 'gmolhos', 'mumia_olhar', 'amarelo')
-    _poe(J, (0, -66), math.pi + 0.15)
+    _poe(J, (0, -66), 0.15)
     for k, (t, x) in enumerate((('z1', -10), ('m3', 10))):
         _monstro(t, f'gfundo{k}', (x, -56), math.pi, fase=k * 9)
     return [(1, (2, -92, 2), (0, -66, 14), 26), (88, (1, -84, 3), (0, -66, 15.5), 34)]   # de baixo, chegando nos olhos
 
 
-PLANOS = {'gigante': plano_gigante, 'joelho': plano_joelho, 'olha': plano_olha, 'rostos': plano_rostos, 'para': plano_para, 'senta': plano_senta}
+PLANOS = {'escadas': plano_escadas, 'tunel': plano_tunel, 'torre': plano_torre, 'livro': plano_livro, 'gigante': plano_gigante, 'joelho': plano_joelho, 'olha': plano_olha, 'rostos': plano_rostos, 'para': plano_para, 'senta': plano_senta}
 
 
 def monta(plano):

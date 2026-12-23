@@ -826,6 +826,25 @@ def cidade(r):
 
 # ---------------------------------------------------------------- luz e câmera
 
+def noite(cena):
+    """A mesma cena de noite (P25): céu azul-escuro, a lua no lugar do sol, a poeira quase sumida; o brilho da cidade na fenda fica forte."""
+    bg = cena.world.node_tree.nodes['Background']
+    bg.inputs['Strength'].default_value = 0.12
+    for n in cena.world.node_tree.nodes:
+        if n.type == 'MIX':
+            n.inputs[7].default_value = (0.35, 0.5, 1.0, 1)
+    sol = bpy.data.objects['sol']
+    sol.data.energy, sol.data.color = 0.9, (0.6, 0.72, 1.0)
+    sol.rotation_euler = (math.radians(35), 0, math.radians(30))
+    if 'poeira' in bpy.data.materials:
+        for n in bpy.data.materials['poeira'].node_tree.nodes:
+            if n.type == 'PRINCIPLED_VOLUME':
+                n.inputs['Density'].default_value = 0.00002
+    for o in bpy.data.objects:
+        if o.name.startswith('luz_brecha'):
+            o.data.energy *= 2.5
+
+
 def ceu(cena):
     w = bpy.data.worlds.new('ceu16')
     cena.world = w
@@ -910,7 +929,8 @@ CENAS = {'cena1': None, 'kromo': CENA_KROMO,
          'gigante': [(1, (14, -138, 6), (14, -86, 16), 30), (88, (14, -118, 8), (14, -86, 18), 40)],                   # P11
          'fracos': [(1, (60, -420, 30), (0, -40, 30), 24), (73, (40, -400, 26), (0, -40, 30), 24)],                    # P15
          'fenda': [(1, (-505, -150, 9), (-520, -30, 12), 28), (162, (-514, -62, 7), (-517, -5, 9), 32)],               # P19
-         'muro': [(1, (-300, -900, 60), (0, -40, 160), 22), (114, (-260, -860, 70), (0, -40, 170), 22)]}               # P24
+         'muro': [(1, (-300, -900, 60), (0, -40, 160), 22), (114, (-260, -860, 70), (0, -40, 170), 22)],               # P24
+         'noite': [(1, (-511, -62, 6), (-517, -8, 6), 34), (61, (-514, -40, 5.5), (-517, -6, 5.5), 38)]}               # P25 (S16_NOITE + S16_KROMO)
 
 
 def camera_cena1(cena, chaves=None):
@@ -951,6 +971,13 @@ def kromo_infiltrado(pasta):
     for n in J['cabeca'].data.materials[0].node_tree.nodes:
         if n.type == 'TEX_IMAGE':
             n.image.source = 'FILE'
+    if os.environ.get('S16_NOITE'):                                  # de noite, o Kromo está entrando de lado na fenda
+        (px, py), a = polar(BRECHA_X, 1.2)
+        J['raiz'].location = (px, py, altura(px, py))
+        J['raiz'].scale = (ALTURA_COMUM,) * 3
+        J['raiz'].rotation_euler.z = a + math.pi / 2 + 0.2
+        G16.B  # noqa
+        return J
     J['raiz'].location = (*KROMO_POS, altura(*KROMO_POS))
     J['raiz'].scale = (ALTURA_COMUM,) * 3
     J['raiz'].rotation_euler.z = 0.15                                # de três quartos para a câmera: rosto e rádio à mostra
@@ -979,6 +1006,8 @@ def monta():
     if os.environ.get('S16_KROMO'):
         kromo_infiltrado(pasta)
     ceu(cena)
+    if os.environ.get('S16_NOITE'):
+        noite(cena)
     cena.render.engine = 'CYCLES'
     cena.cycles.device = 'GPU'
     cena.cycles.use_denoising = True
