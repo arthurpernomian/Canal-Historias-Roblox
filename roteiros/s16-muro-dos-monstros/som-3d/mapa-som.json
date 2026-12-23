@@ -1,0 +1,29 @@
+{
+ "sobre": "S16, o muro dos monstros (23/12/2026, PC) [usuário: \"Gere o aúdio também\"]. Padrão B do 3D (17/12/2026): Numbers cantada no fundo; Warm Nights (creepy) da sala da joia até a revelação.",
+ "voz": "../narracao/narracao.mp3",
+ "palavras": "../narracao/palavras.json",
+ "cache": "../../../producao/som-cache",
+ "musica_db": -9,
+ "duck_db": 10,
+ "efeitos_db": -7,
+ "lufs_final": -11,
+ "cauda_s": 1.5,
+ "musicas": {
+  "numbers": {"arquivo": "../../../producao/som-cache/musica/loops/numbers-gancho-loop.wav", "credito": "TEMPOREX - Numbers (a parte que o Ryex usa, cantada); música com dono, fora do git"},
+  "warm": {"arquivo": "../../../producao/som-cache/musica/loops/warm_nights-loop.wav", "credito": "warm nights (loop do Drive); música com dono, fora do git"}
+ },
+ "efeitos": {
+  "grave": {"id": 2297, "titulo": "Bass rumble hum", "ate_s": 3.0},
+  "vento": {"id": 1172, "titulo": "Windy sea loop", "ate_s": 4.0}
+ },
+ "trilha": [
+  {"musica": "numbers", "de": 0, "ate": 248, "de_lado": "inicio", "ate_lado": "inicio", "pos_s": 0, "entra_s": 0.05, "sai_s": 0.6},
+  {"musica": "warm", "de": 248, "ate": 354, "de_lado": "inicio", "ate_lado": "inicio", "pos_s": 0, "entra_s": 0.4, "sai_s": 0.6},
+  {"musica": "numbers", "de": 354, "ate": 366, "de_lado": "inicio", "ate_lado": "fim", "pos_s": 0, "entra_s": 0.3, "sai_s": 1.2}
+ ],
+ "eventos": [
+  {"efeito": "grave", "palavra": 213, "lado": "inicio", "desloc_s": 0, "db": -4},
+  {"efeito": "vento", "palavra": 226, "lado": "inicio", "desloc_s": 0, "db": -8},
+  {"efeito": "grave", "palavra": 340, "lado": "inicio", "desloc_s": 0, "db": -4}
+ ]
+}
