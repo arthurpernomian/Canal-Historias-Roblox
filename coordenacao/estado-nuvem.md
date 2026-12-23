@@ -4,6 +4,8 @@ Atualizado em 21/12/2026, 14h UTC (KROMO · NUVEM, sessão nova).
 
 - **21/12, 14h UTC:** conferido o Drive (`Kromo entregas`): a versão 1080p do S11 **ainda não chegou** (só o `s11-completo.mp4` de 720x1280 e as prévias). Regras de voz e da Numbers (18/12) passadas para o `CLAUDE.md`; recados antigos movidos para `lidas/`.
 
+- **S18, "A corda mais longe"** (vai primeiro) [usuário, 23/12]: roteiro e som **aprovados** ("Pode seguir"), som final no Drive; tarefa 006 com o PC.
+- **S16 no ar** (público desde 23/12 18h): https://youtu.be/MfabU4pFUmc (falta o autor do kit Desert Fortress na descrição).
 - **S15, "A criatura que canta"** (o monstro gigante, vai primeiro) [usuário, 22/12]: roteiro e voz prontos; tarefa 005 para o PC (criatura sozinha primeiro, para aprovar). Som pronto (fundo **Burning Memory** [usuário], no Drive; a da Molina não vale); falta o PC fazer o vídeo. S12 (cidade no céu, roteiro e voz bruta), S13 (muro da dança) e S14 (linha do roubo) guardados em `ideias/banco-de-ideias.md`.
 - **S11 no ar** desde 21/12 18h no Kromoverso: https://youtu.be/NgdyyP7ZI3E (público às 18h10). Recado ao PC liberando a limpeza dos `s11-*` do Drive e da cena.
 - **KuBo:** "Exército das IAs" saiu em 17/12 22h24 (https://youtu.be/VYP38l98-G0). Nunca postar versão compactada (18/12).

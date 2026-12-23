@@ -1,0 +1,177 @@
+{
+ "sobre": "S18, fundo Burning Memory (23/12/2026, NUVEM) [minha escolha, como no S15; o usuário pode trocar]. Cama alta do Kromo Lore.",
+ "voz": "../narracao/narracao.mp3",
+ "palavras": "../narracao/palavras.json",
+ "cache": "../../../producao/som-cache",
+ "musica_db": 2,
+ "duck_db": 4,
+ "efeitos_db": -6,
+ "lufs_final": -11,
+ "cauda_s": 1.0,
+ "musicas": {
+  "burning": {
+   "arquivo": "../../../producao/som-cache/musica/caretaker_burning-loop.wav",
+   "credito": "The Caretaker - It's just a burning memory (loop do Drive); música com dono, fora do git"
+  }
+ },
+ "efeitos": {
+  "vento": {
+   "id": 1172,
+   "titulo": "Windy sea loop",
+   "ate_s": 8.0
+  },
+  "porta": {
+   "id": 194,
+   "titulo": "Slamming a door",
+   "ate_s": 1.0
+  },
+  "corda": {
+   "id": 3077,
+   "titulo": "Ship hull creak",
+   "ate_s": 3.0
+  },
+  "passos": {
+   "id": 1236,
+   "titulo": "Man running in the forest",
+   "ate_s": 4.0
+  },
+  "grave": {
+   "id": 2297,
+   "titulo": "Bass rumble hum",
+   "ate_s": 4.0
+  },
+  "puxao": {
+   "id": 1490,
+   "titulo": "Fast whoosh transition",
+   "ate_s": 0.6
+  },
+  "moinho": {
+   "id": 3077,
+   "titulo": "Ship hull creak",
+   "ate_s": 4.0
+  },
+  "correria": {
+   "id": 1236,
+   "titulo": "Man running in the forest",
+   "ate_s": 6.0
+  },
+  "tesoura": {
+   "id": 2998,
+   "titulo": "Pen marker line",
+   "ate_s": 0.6
+  }
+ },
+ "trilha": [
+  {
+   "musica": "burning",
+   "de": 0,
+   "ate": 443,
+   "de_lado": "inicio",
+   "ate_lado": "fim",
+   "pos_s": 0,
+   "entra_s": 0.05,
+   "sai_s": 1.0,
+   "db": -3.5
+  }
+ ],
+ "eventos": [
+  {
+   "efeito": "vento",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "porta",
+   "palavra": 13,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "corda",
+   "palavra": 36,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "passos",
+   "palavra": 252,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "grave",
+   "palavra": 289,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -3
+  },
+  {
+   "efeito": "puxao",
+   "palavra": 348,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "puxao",
+   "palavra": 350,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "puxao",
+   "palavra": 351,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "moinho",
+   "palavra": 365,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "correria",
+   "palavra": 381,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "porta",
+   "palavra": 394,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "porta",
+   "palavra": 397,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "porta",
+   "palavra": 399,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 2
+  },
+  {
+   "efeito": "tesoura",
+   "palavra": 441,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  }
+ ]
+}
