@@ -214,6 +214,7 @@ def mat_pedra():
     return m
 
 
+TORRES = []
 KIT_X = 1300.0                                              # o kit só onde a câmera da cena 1 enxerga (ela vê uns ±600)
 
 
@@ -225,7 +226,7 @@ def muro(mp, r):
     import bmesh
     bm = bmesh.new()
     n = 512
-    ro, ri = RAIO - 2, RAIO - ESPESSURA
+    ro, ri = RAIO - 70, RAIO - ESPESSURA - 70                             # o anel liso fica atrás das peças do kit (elas saem até 58 studs)
     vs = []
     for i in range(n):
         a = 2 * math.pi * i / n
@@ -253,6 +254,9 @@ def muro(mp, r):
         vs_ = [v.co for v in K[nome].vertices]
         return (max(v.x for v in vs_) - min(v.x for v in vs_)) * E, (max(v.z for v in vs_) - min(v.z for v in vs_)) * E
 
+    def fundo(nome):
+        return -min(v.co.y for v in K[nome].vertices) * E                  # quanto a peça sai para a frente
+
     def poe(nome, x, z, dfora=0.0, esc=1.0, gira=0.0):
         (px, py), a = polar(x, dfora)
         o = bpy.data.objects.new('kit', K[nome])
@@ -268,18 +272,19 @@ def muro(mp, r):
         w, h = tam(nomes[0])
         x = -KIT_X - r.uniform(0, w)
         while x < KIT_X:
-            poe(r.choice(nomes), x + w / 2, z, r.uniform(-2, 0))
-            x += w * 0.995
+            nm = r.choice(nomes)
+            poe(nm, x + w / 2, z, r.uniform(-2, 0) - fundo(nm))             # a frente da peça fica na face do muro, sem engolir os monstros
+            x += w * 0.97                                               # um pouco sobrepostas: sem fresta escura na curva
         z += h * 0.985
         k += 1
     tw, th = tam('kit_Tower_Medium')
-    for i, x in enumerate(range(int(-KIT_X), int(KIT_X), 460)):          # torres saindo da parede: relevo e sombra comprida
-        x += r.uniform(-40, 40)
+    for x in (-1180, -720, -300, 300, 720, 1180):                    # torres saindo da parede (nenhuma no meio, onde eles cavam)
+        TORRES.append(x)
         for andar in range(3):
-            poe('kit_Tower_Medium', x, andar * th * 0.98, tw * 0.25)
+            poe('kit_Tower_Medium', x, andar * th * 0.98, tw * 0.5 - fundo('kit_Tower_Medium'))
         for sx in (-1, 1):
-            poe('kit_Pillar_Bulb', x + sx * (tw * 0.75 + 30), 0, 10)
-    poe('kit_Entrance_Frame', 760, 0, 0, 1.0)                          # um portão grande (fechado por trás pelo anel)
+            poe('kit_Pillar_Bulb', x + sx * (tw * 0.75 + 30), 0, 10 - fundo('kit_Pillar_Bulb'))
+    poe('kit_Entrance_Frame', 760, 0, -fundo('kit_Entrance_Frame') * 0.5, 1.0)                          # um portão grande (fechado por trás pelo anel)
     print('pecas do kit', len(col.objects), flush=True)
 
 
@@ -588,6 +593,9 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
         [V(a).lerp(V(b), t / 8) for (_, a, _, _), (_, b, _, _) in zip(CENA1[3:], CENA1[4:]) for t in range(9)]
     conta = [0, 0]
 
+    def livre(x, d):
+        return not any(abs(x - tx) < 70 and d < 60 for tx in TORRES)
+
     def escolhe(p, gig):
         k = r.randrange(len(moldes)) if not gig else r.randrange(len(gigantes))
         if simples is None or _perto(p, pontos_perto):
@@ -598,7 +606,7 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
     for i in range(n):
         x = r.uniform(-1800, 1800) if r.random() < 0.85 else r.uniform(-4000, 4000)
         d = 28 + abs(r.gauss(0, 1)) * 180 if r.random() < 0.8 else r.uniform(60, 1600)
-        if any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 14 for c in cams):
+        if not livre(x, d) or any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 14 for c in cams):
             continue                                              # nenhuma múmia em cima da câmera
         e = bpy.data.objects.new('mumia', None)
         gig = r.random() < 0.05                                   # uns gigantes espalhados no meio da horda
@@ -613,7 +621,7 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
     for i in range(7000):                                           # a mancha da horda à esquerda da vista de cima [usuário: "uma concentração
         x = r.gauss(-650, 230)                                      # maior da horda no pedaço esquerdo [...] para dar um impacto visual maior"]
         d = 26 + abs(r.gauss(0, 1)) * 260
-        if any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 14 for c in cams):
+        if not livre(x, d) or any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 14 for c in cams):
             continue
         e = bpy.data.objects.new('mumia', None)
         e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], r.random() < 0.05)
@@ -626,7 +634,7 @@ def multidao(r, moldes, gigantes, n=9000, simples=None, simples_g=None):
     for i in range(9000):                                           # a horda que a cena 1 atravessa: densa do muro até longe
         x = r.uniform(-900, 900)
         d = 26 + 1600 * r.random() ** 1.6
-        if any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 16 for c in cams):
+        if not livre(x, d) or any((V((*polar(x, d)[0], 0)) - V((c.x, c.y, 0))).length < 16 for c in cams):
             continue
         e = bpy.data.objects.new('mumia', None)
         e.instance_type, e.instance_collection = 'COLLECTION', escolhe(polar(x, d)[0], r.random() < 0.04)
@@ -813,7 +821,7 @@ VISTAS = {
 
 # cena 1 [usuário, 22/12/2026]: "mostrar a horda [...] com a camera de longe, ai a camera vai chegando perto indo em direcao ao muro.
 # Coloque umas [...] fortes no meio também [...] e depois vai aproximando para elas cavando a parede."  (quadro, posição, mira, lente)
-CENA1 = [(1, (-58, -716, 2.5), (-14, -620, 1), 22),           # [usuário: "ela começa a sair de baixo. do lado de um zumbi gigante. ai ela sobe um pouco,
+CENA1 = [(1, (-58, -716, 2.5), (-24, -620, -4), 22),           # [usuário: "ela começa a sair de baixo. do lado de um zumbi gigante. ai ela sobe um pouco,
          (45, (-58, -706, 40), (-10, -300, 40), 22),          #  vai mostra a horda, o muro e depois ela já desse indo nos zumbis e mumias cavando a parede"]
          (95, (-40, -560, 150), (0, -40, 105), 24),
          (150, (-26, -220, 32), (10, FACE_Y - 20, 25), 26),
@@ -828,6 +836,8 @@ def camera_cena1(cena):
     o = bpy.data.objects.new('cam_cena1', c)
     cena.collection.objects.link(o)
     for f, pos, mira, lente in CENA1:
+        pos = (pos[0], pos[1], pos[2] + altura(pos[0], pos[1]))             # a altura é medida a partir da areia (as dunas não engolem a câmera)
+        mira = (mira[0], mira[1], mira[2] + altura(mira[0], mira[1]))
         o.location = pos
         o.rotation_euler = (V(mira) - V(pos)).to_track_quat('-Z', 'Y').to_euler()
         c.lens = lente
