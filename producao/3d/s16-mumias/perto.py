@@ -353,8 +353,8 @@ def jato_oleo(nome, x, f0, f1, topo=60.0):
     bpy.ops.object.shade_smooth()
     o.data.materials.append(mat_oleo())
     o.location.z = topo
-    _chave(o, 'scale', [(f0, (1, 1, 0.001)), (f0 + 10, (1, 1, topo - 20)), (f1, (1, 1, topo - 20)), (f1 + 8, (0.3, 0.3, topo - 20))])
-    _chave(o, 'location', [(f1, V((px, py, topo))), (f1 + 8, V((px, py, topo - 30)))])
+    _chave(o, 'scale', [(f0, (1, 1, 0.001)), (f0 + 12, (1, 1, topo)), (f1, (1, 1, topo)), (f1 + 10, (0.3, 0.3, topo))])
+    _chave(o, 'location', [(f1, V((px, py, topo))), (f1 + 10, V((px, py, topo - 60)))])        # o fim do jato cai e some embaixo
     return o
 
 
@@ -370,9 +370,9 @@ def plano_escadas(cena):
             for l, s_ in (('d', -1), ('e', 1)):
                 J['ombro_' + l].rotation_euler.x = math.radians(-160 + 20 * s_)
             escorrega.append(J)
-    oleo_na_parede(-11, 9, 46, 40, 80)
-    for k, x in enumerate((-8.5, -2.0, 5.0)):                            # os jatos de óleo caindo lá de cima
-        jato_oleo(f'jato{k}', x, 34 + k * 4, 66 + k * 5)
+    oleo_na_parede(-11, 9, 150, 30, 80)                                  # a película começa bem acima do quadro: vem do alto do muro
+    for k, x in enumerate((-8.5, -2.0, 5.0)):                            # os jatos de óleo caindo do alto do muro [usuário, 23/12/2026: "jogue de um
+        jato_oleo(f'jato{k}', x, 30 + k * 4, 66 + k * 5, 170.0)            # lugar que não de para ver na camera e pareca estar sendo jogado de cima"]
     for J in escorrega:                                                 # escorregam e caem sentados
         r0 = J['raiz']
         z0 = r0.location.z
