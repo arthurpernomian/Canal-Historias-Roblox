@@ -111,7 +111,7 @@ def joia(cena):
     l = bpy.data.lights.new('luz_joia', 'POINT')
     l.energy, l.color, l.shadow_soft_size = 2500, (0.3, 1.0, 0.8), 1.0
     lo = bpy.data.objects.new('luz_joia', l)
-    lo.location = o.location
+    lo.location = o.location + V((0, -3.0, 3.0))                      # fora da pedra: ela brilha sem estourar de branco
     cena.collection.objects.link(lo)
     return o
 
@@ -165,6 +165,8 @@ VISTAS = {
     '2-joia': ((5, 18, 7), (0, 30, 5.5), 35),
     '3-conversa': ((-10, 8, 7), (1, 25, 6), 28),
     '4-kromo': ((-13, -36, 8), (-21, -14, 6.5), 32),
+    '5-roubo': ((6, 14, 6.5), (-1, 26, 5.5), 30),
+    '6-roubo-longe': ((10, 0, 9), (-1, 26, 5), 26),
 }
 
 
@@ -178,9 +180,23 @@ def monta():
     pasta = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'rostos-s16')
     os.makedirs(pasta, exist_ok=True)
     import gente16 as G16
-    _boneco('rico', G16.rico, 'velho', 'castanho', pasta, JOIA + V((-5, -4, 0)), -0.9)
-    _boneco('conselheiro', G16.conselheiro, 'neutro', 'castanho', pasta, JOIA + V((6, -6, 0)), 0.8)
-    if os.environ.get('S16_KROMO'):
+    if not os.environ.get('S16_ROUBO'):                               # no roubo, a sala está vazia
+        _boneco('rico', G16.rico, 'velho', 'castanho', pasta, JOIA + V((-5, -4, 0)), -0.9)
+        _boneco('conselheiro', G16.conselheiro, 'neutro', 'castanho', pasta, JOIA + V((6, -6, 0)), 0.8)
+    if os.environ.get('S16_ROUBO'):                                   # o Kromo pega a joia [história: "O kromo vai roubar a reliquia"]
+        J = _boneco('kromo', lambda n: G16.B.kromo(nome=n), 'travesso', 'azul', pasta, JOIA + V((-1.5, -5.5, 0)), 0.62)   # de frente para a câmera
+        om = J['ombro_e']
+        om.rotation_euler.x = math.radians(-168)                       # a joia levantada acima da cabeça
+        bpy.context.view_layer.update()
+        mao = om.matrix_world @ V((0, 0, -2.0))
+        joia_o = bpy.data.objects['joia']
+        joia_o.animation_data_clear()
+        joia_o.location = mao + V((0, 0, -0.35))                    # presa na mão (a base dela entra um pouco no punho)
+        joia_o.scale = (0.42, 0.42, 0.42)
+        joia_o.parent = om
+        joia_o.matrix_parent_inverse = om.matrix_world.inverted()
+        bpy.data.objects['luz_joia'].location = joia_o.matrix_world.translation + V((0, -3, 2))
+    elif os.environ.get('S16_KROMO'):
         _boneco('kromo', lambda n: G16.B.kromo(nome=n), 'psiu', 'azul', pasta, V((-20.5, -15, 0)), math.pi - 0.35)   # colado na quina do pilar, espiando a joia
     w = bpy.data.worlds.new('noite_dentro')
     cena.world = w
