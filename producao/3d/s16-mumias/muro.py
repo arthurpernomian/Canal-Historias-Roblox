@@ -301,12 +301,12 @@ def brecha(alvos, r):
     bm = bmesh.new()
     pts = []
     for i in range(9):                                              # o contorno: borda esquerda subindo, borda direita descendo
-        z = i * 4.0
-        pts.append((-2.0 - r.uniform(0, 1.6) + 0.8 * math.sin(i * 1.3), z))
+        z = i * 2.8                                                  # menor [usuário, 22/12/2026: "tem que ser menor a fenda"]: uns 2,5 de largura e 22 de altura
+        pts.append((-1.1 - r.uniform(0, 0.5) + 0.4 * math.sin(i * 1.3), z))
     for i in reversed(range(9)):
-        z = i * 4.0
-        pts.append((2.0 + r.uniform(0, 1.6) + 0.8 * math.sin(i * 1.3 + 1), z))
-    pts[8] = (0.0, 34.0)
+        z = i * 2.8
+        pts.append((1.1 + r.uniform(0, 0.5) + 0.4 * math.sin(i * 1.3 + 1), z))
+    pts[8] = (0.0, 23.0)
     frente = [bm.verts.new((x, -60, z - 1)) for x, z in pts]
     tras = [bm.verts.new((x, 260, z - 1)) for x, z in pts]
     bm.faces.new(frente)
@@ -343,7 +343,7 @@ def brecha(alvos, r):
     (bx, by), _ = polar(BRECHA_X, -64)                               # o fundo da fenda: o claro da cidade do outro lado
     bpy.ops.mesh.primitive_plane_add(size=1, location=(bx, by, 16), rotation=(math.pi / 2, 0, a))
     fim = bpy.context.object
-    fim.scale = (14, 40, 1)
+    fim.scale = (8, 26, 1)
     fim.data.materials.append(mat_cor('claro_cidade', (1.0, 0.78, 0.5), 1.0, emite=4.0))
 
 
@@ -882,7 +882,7 @@ VISTAS = {
     '6-kromo': ((-189, -114, 8.0), (-200, -96, 7.0), 30),
     '7-kromo-longe': ((-178, -140, 12), (-200, -96, 8), 26),
     '8-brecha': ((-505, -150, 9), (-520, -40, 14), 28),
-    '9-brecha-perto': ((-512, -60, 8), (-517, -5, 12), 30),
+    '9-brecha-perto': ((-513, -50, 7), (-517, -5, 9), 32),
 }
 
 
