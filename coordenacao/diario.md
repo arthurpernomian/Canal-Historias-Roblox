@@ -30,3 +30,4 @@
 - 21/12/2026 NUVEM: S11 segue esperando o 1080p do PC (não chegou); regras de 18/12 no CLAUDE.md.
 - 21/12/2026 NUVEM: S11 (1080p) agendado para 18h: https://youtu.be/NgdyyP7ZI3E
 - 21/12/2026 18h10 NUVEM: S11 público; PC liberado para apagar os s11-* e a cena.
+- 23/12/2026 NUVEM: S16 agendado para 18h: https://youtu.be/MfabU4pFUmc
