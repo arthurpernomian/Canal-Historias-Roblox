@@ -22,6 +22,7 @@ rv.POSES.update({
 
 rv.POSES.update({
     'mumia_olhar': rv._p(cima=52, baixo=44, iris=74, pup=0.22, dy=10, s_dentro=150, s_fora=70, s_curva=10, s_esp=38, bw=70, btopo=20, bbase=-24, bred=0.5, dentes=0, olheira=1),
+    'velho': rv._p(cima=34, baixo=40, iris=48, dy=10, s_dentro=96, s_fora=120, s_curva=10, s_esp=44, bw=90, btopo=-6, bbase=14, bred=0.5, olheira=1, ruga=1),
     'zumbi': rv._p(cima=78, baixo=66, larg=118, iris=20, pup=0.95, cima_e=-14, s_dentro=60, s_fora=150, s_curva=8, s_esp=40, bw=150, btopo=26, bbase=96, bred=0.45, dentes=1, cerra=0.8, olheira=1, ruga=0.4)})   # zumbi: dentes cerrados à mostra, careta (nunca a boca vermelha em V)
 rv.R.CORES.update({'vermelho': ((236, 28, 18, 255), (120, 0, 0, 255), (255, 150, 120, 255)),     # múmias: olhos vermelhos ou amarelos [usuário, 22/12/2026]
                    'amarelo': ((255, 206, 20, 255), (160, 96, 0, 255), (255, 244, 150, 255))})
@@ -202,9 +203,75 @@ def radio(J, lado='e'):
     return J
 
 
+def _barba(J, cor='prata'):
+    """Barba branca comprida, até o meio do peito (o homem de 500 anos)."""
+    import elenco
+    h = elenco.E.Malha(77, 0.15, 0.55)
+    r = h.r
+    for i in range(15):
+        u = i / 14 - 0.5
+        x0 = u * 0.7
+        comp = 1.25 - abs(u) * 0.9 + r.uniform(-0.08, 0.08)
+        h.tufo([(x0, -0.60, -0.22), (x0 * 1.05, -0.70, -0.45), (x0 * 0.8, -0.74, -0.45 - comp * 0.6), (x0 * 0.45 + r.uniform(-0.03, 0.03), -0.72, -0.45 - comp)],
+               0.11, 2, 0.03, ponta=1.8, inicio=0.3, raiz=0.7, centro=(0, 0, -0.1))
+    elenco._fecha(J, h, cor, '_barba')
+
+
+def _bordado(im, d, W, H):
+    """Barra dourada e uma faixa no meio do manto."""
+    d.rectangle((W * 0.42, 0, W * 0.58, H), fill='#e2b23a')
+    for y in (0.08, 0.92):
+        d.rectangle((0, H * (y - 0.03), W, H * (y + 0.03)), fill='#e2b23a')
+
+
+def rico(nome, manto='#8e1e2a', pele='#e0b08a'):
+    """O homem mais rico da cidade, que vive 500 anos por causa da joia [história do S16]: careca com os lados grisalhos, bigodão e barba
+    branca comprida, manto vermelho com bordado dourado, coroa e anéis. Rosto bem velho (olheira e rugas)."""
+    F = 0.32
+    f = B.face
+    J = B.corpo(nome, (0, 0, 0), f(2, 2, [(1, manto)], F, 0, 3, _bordado), f(2, 2, [(1, manto)], F), f(1, 2, [(1, manto)], F), f(2, 1, [(1, manto)], F),
+                B._membro([(0.85, manto), (1, pele)], manto, pele, F), B._membro([(1, manto)], manto, '#5a3a1a', F), pele, F, 'castanho')
+    import elenco
+    elenco.calvo_com_bigode(J, 'prata')
+    _barba(J, 'prata')
+    L.peca(J, 'capa', (2.3, 0.18, 3.3), (0, 0.6, 2.45), '#5e1018', redondo=0.06)            # a capa caindo nas costas
+    L.peca(J, 'gola', (2.35, 1.3, 0.35), (0, 0, 3.95), '#e2b23a', redondo=0.12)
+    bpy.context.view_layer.update()
+    c = J['cabeca'].matrix_world.translation
+    ouro = mat('ouro_coroa', '#f0c040', 0.25, metal=1.0)
+    aro = forma(nome + '_coroa', 'cilindro', c + V((0, 0, 0.62)), ouro, vertices=24, radius=0.56, depth=0.28)
+    prende(aro, J['cabeca'])
+    for k in range(6):                                                  # as pontas da coroa, com uma pedra em cada
+        a_ = 2 * math.pi * k / 6
+        ponta = forma(nome + '_ponta', 'cone', c + V((math.cos(a_) * 0.5, math.sin(a_) * 0.5, 0.88)), ouro, vertices=4, radius1=0.12, radius2=0.0, depth=0.32)
+        prende(ponta, J['cabeca'])
+        pedra = forma(nome + '_pedra', 'esfera', c + V((math.cos(a_) * 0.57, math.sin(a_) * 0.57, 0.62)), mat('rubi', '#d81030', 0.1), radius=0.06, segments=10, ring_count=6)
+        prende(pedra, J['cabeca'])
+    b = J['raiz'].matrix_world.translation
+    for l, s_ in (('d', -1), ('e', 1)):                                 # anéis de ouro nas mãos
+        anel = forma(nome + '_anel', 'anel', b + V((s_ * 1.52, 0, 2.25)), ouro, major_radius=0.52, minor_radius=0.05, major_segments=20, minor_segments=6)
+        prende(anel, J['ombro_' + l])
+    return J
+
+
+def conselheiro(nome):
+    """Quem conversa com o rico na sala (o Kromo escuta escondido): túnica azul-escura com faixa dourada, turbante branco."""
+    F, tun, pele = 0.32, '#23305a', '#c98a5a'
+    f = B.face
+    J = B.corpo(nome, (0, 0, 0), f(2, 2, [(1, tun)], F, 0, 4, _bordado), f(2, 2, [(1, tun)], F), f(1, 2, [(1, tun)], F), f(2, 1, [(1, tun)], F),
+                B._membro([(0.85, tun), (1, pele)], tun, pele, F), B._membro([(0.9, tun), (1, '#3c2414')], tun, '#3c2414', F), pele, F, 'castanho')
+    bpy.context.view_layer.update()
+    c = J['cabeca'].matrix_world.translation
+    for k, (z, rr) in enumerate(((0.45, 0.66), (0.62, 0.6), (0.78, 0.48))):
+        o = forma(nome + f'_turbante{k}', 'anel', c + V((0, 0, z)), mat('turbante', '#f1ebdd', 0.9), major_radius=rr - 0.12, minor_radius=0.15, major_segments=24, minor_segments=8)
+        prende(o, J['cabeca'])
+    return J
+
+
 M.MODELO.update({'mumia1': ('vermelho', ('classico', 'classica')), 'mumia2': ('amarelo', ('classico', 'classica')), 'mumia3': ('vermelho', ('classico', 'classica')),
                  'zumbi1': ('castanho', ('classico', 'classica')), 'zumbi2': ('castanho', ('classico', 'classica')),
-                 'gigante_m': ('amarelo', ('classico', 'classica')), 'gigante_z': ('castanho', ('classico', 'classica'))})
+                 'gigante_m': ('amarelo', ('classico', 'classica')), 'gigante_z': ('castanho', ('classico', 'classica')),
+                 'rico': ('castanho', ('classico', 'classica')), 'conselheiro': ('castanho', ('classico', 'classica'))})
 Lg.QUEM.update({
     'mumia1': lambda nome: mumia(nome, TONS[0], 1),
     'mumia2': lambda nome: mumia(nome, TONS[1], 2, (1.1, 1.05, 1.12)),
@@ -212,4 +279,5 @@ Lg.QUEM.update({
     'zumbi1': lambda nome: zumbi(nome, '#5b6b7a', '#3a3f48', '#7f9a7a', 4),
     'zumbi2': lambda nome: zumbi(nome, '#7a6a52', '#2f3a4a', '#8aa088', 5, (1.05, 1.0, 1.03)),
     'gigante_m': lambda nome: gigante(nome, 'mumia', 9, 'mao'),
-    'gigante_z': lambda nome: gigante(nome, 'zumbi', 6, 'costas')})
+    'gigante_z': lambda nome: gigante(nome, 'zumbi', 6, 'costas'),
+    'rico': rico, 'conselheiro': conselheiro})

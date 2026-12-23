@@ -7,7 +7,7 @@ import gente16 as G16  # noqa: E402
 import motor as M  # noqa: E402
 from motor import ator, caixa, luz, mat, plano  # noqa: E402
 
-CASOS = [('mumia1', 'mumia_olhar', 0.0), ('mumia2', 'mumia_olhar', 0.5), ('zumbi1', 'zumbi', 0.0), ('zumbi2', 'zumbi', -0.5), ('gigante_m', 'mumia_olhar', 0.3), ('gigante_z', 'zumbi', 2.6)]
+CASOS = [('rico', 'velho', 0.0), ('rico', 'velho', 0.7), ('conselheiro', 'neutro', 0.0), ('conselheiro', 'neutro', -0.6)]
 
 
 def estudio(cena):

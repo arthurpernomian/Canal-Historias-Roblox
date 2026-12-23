@@ -1,0 +1,202 @@
+"""S16: a sala da joia, dentro da cidade [história do S16: "Os monstros não queriam os humanos, queriam a joia que os humanos roubaram
+deles [...] os humanos usam ela para aumentar suas próprias vidas. o homem mais rico da cidade vivia por 500 anos."].
+
+Salão de arenito feito com as peças do kit "Desert Fortress" (o mesmo do muro), piso polido, pilares, a joia brilhando num pedestal de
+ouro no meio, o homem rico e o conselheiro conversando, e o Kromo escondido atrás de um pilar (S16_KROMO=1).
+
+Prova: blender -b --python sala.py -- SAIDA [--res 540x960] [--amostras 24] [--vistas 1-sala,2-joia,3-conversa]
+"""
+import argparse
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Vector as V
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+import muro as MU  # noqa: E402
+
+E = 3.0                                                     # o kit aqui em tamanho de gente (1 m = 3,6 studs; um pouco menor)
+LARG, FUNDO, ALT = 120.0, 140.0, 60.0                        # o salão, em studs
+JOIA = V((0, 30, 0))
+
+
+def _kit():
+    arq = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 's16', 'kit_deserto.blend')
+    with bpy.data.libraries.load(arq) as (de, para):
+        para.meshes = [m for m in de.meshes if m.startswith('kit_')]
+    return {m.name: m for m in para.meshes}
+
+
+def _poe(K, nome, pos, giro, esc=E):
+    o = bpy.data.objects.new(nome, K[nome])
+    o.location, o.rotation_euler.z, o.scale = pos, giro, (esc,) * 3
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def mat_piso():
+    """Piso de arenito polido em lajotas grandes, com reflexo leve."""
+    m = bpy.data.materials.new('piso_salao')
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    br = MU._no(nt, 'ShaderNodeTexBrick')
+    br.inputs['Scale'].default_value = 0.05
+    br.inputs['Mortar Size'].default_value = 0.015
+    br.inputs['Color1'].default_value = (0.62, 0.45, 0.28, 1)
+    br.inputs['Color2'].default_value = (0.52, 0.36, 0.22, 1)
+    br.inputs['Mortar'].default_value = (0.18, 0.12, 0.08, 1)
+    br.inputs['Brick Width'].default_value = 1.0
+    br.inputs['Row Height'].default_value = 1.0
+    tc = MU._no(nt, 'ShaderNodeTexCoord')
+    nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
+    nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.22
+    return m
+
+
+def joia(cena):
+    """A joia: pedra lapidada verde-água que brilha, num pedestal de ouro em degraus, com uma luz própria."""
+    import bmesh
+    ouro = MU.mat_cor('ouro_pedestal', (0.75, 0.52, 0.16), 0.25)
+    ouro.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1.0
+    degraus = ((3.2, 0.6), (2.5, 0.6), (1.6, 3.2), (2.1, 0.5))           # na altura do peito de uma pessoa
+    for k, (r_, h) in enumerate(degraus):
+        z = sum(hh for _, hh in degraus[:k])
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=r_, depth=h, location=JOIA + V((0, 0, z + h / 2)))
+        bpy.context.object.data.materials.append(ouro)
+    topo = sum(hh for _, hh in degraus)
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+    for v in bm.verts:
+        v.co.z *= 1.6
+    me = bpy.data.meshes.new('joia')
+    bm.to_mesh(me)
+    bm.free()
+    m = bpy.data.materials.new('joia')
+    m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.05, 0.75, 0.55, 1)
+    b.inputs['Transmission Weight'].default_value = 0.6
+    b.inputs['Roughness'].default_value = 0.05
+    b.inputs['Emission Color'].default_value = (0.2, 1.0, 0.8, 1)
+    b.inputs['Emission Strength'].default_value = 0.55
+    me.materials.append(m)
+    o = bpy.data.objects.new('joia', me)
+    o.location = JOIA + V((0, 0, topo + 1.3))
+    o.scale = (0.8, 0.8, 0.8)
+    cena.collection.objects.link(o)
+    o.rotation_euler.z = 0.0
+    o.keyframe_insert('rotation_euler', index=2, frame=1)
+    o.rotation_euler.z = math.radians(180)
+    o.keyframe_insert('rotation_euler', index=2, frame=300)            # gira devagar
+    l = bpy.data.lights.new('luz_joia', 'POINT')
+    l.energy, l.color, l.shadow_soft_size = 2500, (0.3, 1.0, 0.8), 1.0
+    lo = bpy.data.objects.new('luz_joia', l)
+    lo.location = o.location
+    cena.collection.objects.link(lo)
+    return o
+
+
+def salao(K):
+    MU.caixa('piso', (LARG, FUNDO, 1), (0, 20, -0.5), mat_piso())
+    teto = MU.caixa('teto', (LARG, FUNDO, 2), (0, 20, ALT + 1), MU.mat_cor('teto', (0.30, 0.20, 0.12), 0.8))
+    teto.visible_camera = True
+    w = 15.4 * E                                                       # paredes de blocos do kit, em fileiras
+    for lado, (x0, y0, giro, comp) in {'fundo': (0, 20 + FUNDO / 2, math.pi, LARG), 'esq': (-LARG / 2, 20, -math.pi / 2, FUNDO),
+                                       'dir': (LARG / 2, 20, math.pi / 2, FUNDO)}.items():
+        n = int(comp / w) + 2
+        for i in range(n):
+            t = -comp / 2 + (i + 0.5) * comp / n
+            for z in range(0, int(ALT), int(8.0 * E)):
+                d = V((math.cos(giro), math.sin(giro), 0))
+                pos = V((x0, y0, z)) + d * t
+                _poe(K, 'kit_WallBlock', pos, giro + math.pi)
+    for sx in (-1, 1):                                                 # pilares em duas filas, para o Kromo se esconder
+        for y in (-25, 5, 35, 65):
+            _poe(K, 'kit_Wall_Tall.001', (sx * 32, y, 0), 0, E * 1.25)
+    _poe(K, 'kit_Entrance_Frame', (0, 20 + FUNDO / 2 - 4, 0), math.pi, E * 0.9)   # o arco do fundo, atrás da joia
+    for sx in (-1, 1):                                                 # tochas de luz quente
+        for y in (-25, 35):
+            l = bpy.data.lights.new('tocha', 'POINT')
+            l.energy, l.color, l.shadow_soft_size = 14000, (1.0, 0.62, 0.3), 3.0
+            o = bpy.data.objects.new('tocha', l)
+            o.location = (sx * 26, y, 22)
+            bpy.context.scene.collection.objects.link(o)
+
+
+def _boneco(nome, faz, cara, olhos, pasta, pos, giro):
+    import gente16 as G16
+    rv = G16.rv
+    J = faz(nome)
+    rv.modelo('classico', 'classica')
+    rv.R.cor_dos_olhos(olhos)
+    arq = os.path.join(pasta, f'{nome}_0001.png')
+    rv.desenhar(rv.POSES[cara], 0).resize((640, 640)).save(arq)
+    rv.aplicar(J, pasta, nome, 1)
+    for n in J['cabeca'].data.materials[0].node_tree.nodes:
+        if n.type == 'TEX_IMAGE':
+            n.image.source = 'FILE'
+    J['raiz'].location, J['raiz'].rotation_euler.z = pos, giro
+    J['raiz'].scale = (MU.ALTURA_COMUM,) * 3
+    return J
+
+
+VISTAS = {
+    '1-sala': ((0, -60, 22), (0, 40, 14), 22),
+    '2-joia': ((5, 18, 7), (0, 30, 5.5), 35),
+    '3-conversa': ((-10, 8, 7), (1, 25, 6), 28),
+    '4-kromo': ((-13, -36, 8), (-21, -14, 6.5), 32),
+}
+
+
+def monta():
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    cena = bpy.context.scene
+    K = _kit()
+    salao(K)
+    joia(cena)
+    pasta = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 'rostos-s16')
+    os.makedirs(pasta, exist_ok=True)
+    import gente16 as G16
+    _boneco('rico', G16.rico, 'velho', 'castanho', pasta, JOIA + V((-5, -4, 0)), -0.9)
+    _boneco('conselheiro', G16.conselheiro, 'neutro', 'castanho', pasta, JOIA + V((6, -6, 0)), 0.8)
+    if os.environ.get('S16_KROMO'):
+        _boneco('kromo', lambda n: G16.B.kromo(nome=n), 'psiu', 'azul', pasta, V((-20.5, -15, 0)), math.pi - 0.35)   # colado na quina do pilar, espiando a joia
+    w = bpy.data.worlds.new('noite_dentro')
+    cena.world = w
+    w.use_nodes = True
+    w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.09, 0.07, 0.05, 1)
+    cena.render.engine = 'CYCLES'
+    cena.cycles.device = 'GPU'
+    cena.cycles.use_denoising = True
+    cena.view_settings.view_transform, cena.view_settings.look = 'AgX', 'AgX - Punchy'
+    pref = bpy.context.preferences.addons['cycles'].preferences
+    pref.compute_device_type = 'OPTIX'
+    pref.get_devices()
+    for d in pref.devices:
+        d.use = d.type == 'OPTIX'
+    return cena
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('saida')
+    ap.add_argument('--res', default='540x960')
+    ap.add_argument('--amostras', type=int, default=24)
+    ap.add_argument('--vistas', default=','.join(VISTAS))
+    a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
+    cena = monta()
+    cena.render.resolution_x, cena.render.resolution_y = map(int, a.res.split('x'))
+    cena.cycles.samples = a.amostras
+    os.makedirs(a.saida, exist_ok=True)
+    cena.frame_set(1)
+    for nome in a.vistas.split(','):
+        MU.camera(cena, *VISTAS[nome])
+        cena.render.filepath = os.path.join(a.saida, nome + '.png')
+        bpy.ops.render.render(write_still=True)
+        print('FOTO', nome, flush=True)
