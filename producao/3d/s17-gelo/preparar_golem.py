@@ -2,13 +2,17 @@
 veja se tem modelos prontos"; escolheu o 2 da folha]: "Icy Snow Golem with Frozen Spikes" (Pigcraft, Sketchfab, CC BY; crédito na descrição).
 Junta as peças, deixa a malha mais leve (1 milhão -> ~250 mil faces), põe a base em z = 0, o meio em x = y = 0, a frente para -y, e salva em
 kromo3d-cache/s17/golem.blend (o gigante_gelo.golem() usa esse arquivo).
-Uso: blender -b --python preparar_golem.py"""
+Uso: blender -b --python preparar_golem.py -- 6   (ou 2)"""
 import os
 import bpy
 from mathutils import Matrix, Vector as V
 
 C = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache')
-UID = 'dbd70da3d151415cbf5d16b428569336'
+import sys
+# o 2 da folha (primeira escolha) e o 6 ("mude para o gelem 6" [usuário, 23/12/2026]): "Massive Deformed Snow Ice Golem With Long Arms" (Pigcraft, CC BY)
+MODELOS = {'2': 'dbd70da3d151415cbf5d16b428569336', '6': '07430945a2fa4933a2362ea19ab64c7d'}
+QUAL = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '6'
+UID = MODELOS[QUAL]
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
 bpy.ops.import_scene.gltf(filepath=os.path.join(C, 'sketchfab', UID, 'scene.gltf'))
