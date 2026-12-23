@@ -1,10 +1,10 @@
 {
- "sobre": "S16, o muro dos monstros (23/12/2026, PC). Fundo: o instrumental da 7 Weeks & 3 Days (versão C, aprovada em 17/12) do começo ao fim [usuário: \"Eu quero com o instrumental da música 7 weeks e 3 days\"]. Padrão B do 3D.",
+ "sobre": "S16, o muro dos monstros (23/12/2026, PC). Fundo: o instrumental da 7 Weeks & 3 Days (versão C, aprovada em 17/12) do começo ao fim [usuário: \"Eu quero com o instrumental da música 7 weeks e 3 days\"]. Padrão B do 3D. Música mais alta e entrando no ponto bom do loop desde o primeiro quadro [usuário, 23/12/2026: \"A música precisa ser mais alta e já estar no primeiro momento [...] tem que começar no inicio do looping melhor\"]: pos_s 4,45 (regra de 17/12).",
  "voz": "../narracao/narracao.mp3",
  "palavras": "../narracao/palavras.json",
  "cache": "../../../producao/som-cache",
- "musica_db": -9,
- "duck_db": 10,
+ "musica_db": -3,
+ "duck_db": 7,
  "efeitos_db": -7,
  "lufs_final": -11,
  "cauda_s": 1.5,
@@ -33,8 +33,8 @@
    "ate": 366,
    "de_lado": "inicio",
    "ate_lado": "fim",
-   "pos_s": 0,
-   "entra_s": 0.05,
+   "pos_s": 4.45,
+   "entra_s": 0.0,
    "sai_s": 1.5
   }
  ],
