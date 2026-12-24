@@ -1,5 +1,5 @@
 {
- "sobre": "S20, fundo Numbers SÓ INSTRUMENTAL (24/12/2026, NUVEM) [usuário: \"SEMPRE que usar a música numbers é só o instrumental. regra!!!!!\"]. Padrão B (voz bem acima), porque o vídeo tem muito diálogo.",
+ "sobre": "S20, fundo Numbers SÓ INSTRUMENTAL (24/12/2026, NUVEM) [usuário: \"SEMPRE que usar a música numbers é só o instrumental. regra!!!!!\"]. Padrão B (voz bem acima), porque o vídeo tem muito diálogo. 24/12: Numbers 8% mais alta [usuário: \"S20 mantem o numbers, mas 8% mais alto\"] = +0,67 dB.",
  "voz": "../narracao/narracao.mp3",
  "palavras": "../narracao/palavras.json",
  "cache": "../../../producao/som-cache",
@@ -56,7 +56,7 @@
    "pos_s": 0,
    "entra_s": 0.05,
    "sai_s": 1.0,
-   "db": 0
+   "db": 0.67
   }
  ],
  "eventos": [
