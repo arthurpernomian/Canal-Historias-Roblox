@@ -118,5 +118,5 @@ Frases curtas. Pausas longas só onde está **[pausa]**.
 ## O som
 
 - Voz: "Kile - Jovem Roblox" (`YazSAF6k0vEUami9OEMw`), `eleven_v4`, sem Voice Changer e sem acelerar (regra de 18/12).
-- Música: padrão do 3D (`cerebro/musicas-3d.md`): Numbers cantada no fundo; na sala da joia e na revelação, Warm Nights (creepy) [minha escolha].
+- Música: padrão do 3D (`cerebro/musicas-3d.md`): Numbers no fundo (sempre só o instrumental, regra do usuário de 24/12); na sala da joia e na revelação, Warm Nights (creepy) [minha escolha].
 - Mixagem: `ferramentas/mixar_som.py`, padrão B (música −9, duck 10, efeitos −7, −11 LUFS).

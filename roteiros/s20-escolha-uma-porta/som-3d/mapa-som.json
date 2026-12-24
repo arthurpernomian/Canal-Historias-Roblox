@@ -1,5 +1,5 @@
 {
- "sobre": "S20, fundo Numbers cantada (24/12/2026, NUVEM) [regra do usuário de 18/12: a Numbers na versão cantada]. Padrão B (voz bem acima), porque o vídeo tem muito diálogo.",
+ "sobre": "S20, fundo Numbers SÓ INSTRUMENTAL (24/12/2026, NUVEM) [usuário: \"SEMPRE que usar a música numbers é só o instrumental. regra!!!!!\"]. Padrão B (voz bem acima), porque o vídeo tem muito diálogo.",
  "voz": "../narracao/narracao.mp3",
  "palavras": "../narracao/palavras.json",
  "cache": "../../../producao/som-cache",
@@ -10,8 +10,8 @@
  "cauda_s": 1.0,
  "musicas": {
   "numbers": {
-   "arquivo": "../../../producao/som-cache/musica/numbers-cantada.wav",
-   "credito": "TEMPOREX - Numbers (versão cantada, Drive Músicas); música com dono, fora do git"
+   "arquivo": "../../../producao/som-cache/musica/numbers-gancho-loop.wav",
+   "credito": "TEMPOREX - Numbers, só o instrumental (o loop da parte que o Ryex usa, Drive Músicas/Loops); música com dono, fora do git"
   }
  },
  "efeitos": {

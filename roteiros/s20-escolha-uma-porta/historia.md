@@ -124,7 +124,7 @@ um apito e a do Teteu se abre com brilho de sol. O gigante dos 3 primeiros segun
 
 ## O som
 
-- Fundo: a **Numbers na versão cantada** [usuário, 18/12: o fundo padrão sem o instrumental], ou outro que o usuário escolher.
+- Fundo: a **Numbers, só o instrumental** (`numbers-gancho-loop.wav`) [usuário, regra de 24/12: "SEMPRE que usar a música numbers é só o instrumental"], ou outro que o usuário escolher.
 - Efeitos: o tique do relógio, o sinal da escola, o apito do navio, portas abrindo e batendo, o "splash", o telefone.
 
 ## O que o PC precisa fazer (3D)
