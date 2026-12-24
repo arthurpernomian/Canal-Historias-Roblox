@@ -4,7 +4,7 @@ Atualizado em 21/12/2026, 14h UTC (KROMO · NUVEM, sessão nova).
 
 - **21/12, 14h UTC:** conferido o Drive (`Kromo entregas`): a versão 1080p do S11 **ainda não chegou** (só o `s11-completo.mp4` de 720x1280 e as prévias). Regras de voz e da Numbers (18/12) passadas para o `CLAUDE.md`; recados antigos movidos para `lidas/`.
 
-- **S19, "Quem leva a gente toda noite"** (reviravolta) [usuário, 24/12]: roteiro, voz e som prontos, esperando o usuário ouvir. Ainda sem tarefa para o PC.
+- **S19, "Quem leva a gente toda noite"** (reviravolta) [usuário, 24/12]: **aprovado** ("Gostei muito"), com a primeira cena do usuário (meio rosto de criança estranha no fundo); som final no Drive; tarefa 007 com o PC.
 - **S18, "A corda mais longe"** (vai primeiro) [usuário, 23/12]: roteiro e som **aprovados** ("Pode seguir"), som final no Drive; tarefa 006 com o PC.
 - **S16 no ar** (público desde 23/12 18h): https://youtu.be/MfabU4pFUmc (falta o autor do kit Desert Fortress na descrição).
 - **S15, "A criatura que canta"** (o monstro gigante, vai primeiro) [usuário, 22/12]: roteiro e voz prontos; tarefa 005 para o PC (criatura sozinha primeiro, para aprovar). Som pronto (fundo **Burning Memory** [usuário], no Drive; a da Molina não vale); falta o PC fazer o vídeo. S12 (cidade no céu, roteiro e voz bruta), S13 (muro da dança) e S14 (linha do roubo) guardados em `ideias/banco-de-ideias.md`.
