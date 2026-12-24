@@ -6,3 +6,5 @@
 - Baixado e não usado (ainda): "SCP-096" por Mm123, CC BY-SA 4.0: https://sketchfab.com/3d-models/scp-096-7074212c3ba54d0d959c48c55b8fefce
 - "Old Rowboat" por TooManyDemons (https://sketchfab.com/toomanydemons), CC Attribution: https://sketchfab.com/3d-models/old-rowboat-9922d5678af84adeb1c9b479856446ca (o barco do avô)
 - Poly Haven (CC0, sem crédito obrigatório): móveis GothicBed_01, ClassicNightstand_01, Rockingchair_01, WoodenTable_01, Shelf_01, Lantern_01, jug_01, ceramic_vase_01, decorative_book_set_01, hanging_picture_frame_01, wooden_crate_01, wicker_basket_02; texturas old_wood_floor, wood_plank_wall, rough_pine_door, wood_shutter, plastered_wall_04, weathered_planks, wood_table_worn, fabric_pattern_07, poly_wool_herringbone, knitted_fleece
+- "Persian Rug" por Nicholas Record (https://sketchfab.com/nrecord), CC Attribution: https://sketchfab.com/3d-models/persian-rug-fe13eecfc9b8405dab1fe76c5dd28a4c (os tapetes do quarto e da sala)
+- Poly Haven (CC0): Sofa_01, ArmChair_01, GothicCabinet_01, calathea_orbifolia_01, fancy_picture_frame_01, brass_candleholders

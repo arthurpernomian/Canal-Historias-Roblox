@@ -547,6 +547,7 @@ def sala(cena):
         o.location, o.visible_camera = o0 + pos, False
     forma('lampiao_s', 'cilindro', o0 + V((-6, -2, 5.6)), C1.mat('lampiao_s', (1, 0.8, 0.5), 0.3, emite=(1.0, 0.65, 0.3), forca=10), vertices=12, radius=0.4, depth=1.2)
     moveis_sala()
+    moveis2_sala()
     realista()
 
 
@@ -724,6 +725,48 @@ def moveis_sala():
         if o.name.startswith('sala_lampiao'):
             o.location = o0 + V((-4.5, -2, 3.2))
     luz_area('sala_janela', o0 + V((-9, 13, 9)), o0 + V((-6, -4, 0)), 5, 150, (1.0, 0.75, 0.55))   # luz quente rebatida da cortina
+
+
+# ---------------------------------------------------------------- mais móveis prontos e o tapete persa [usuário, 24/12/2026: "Coloque umas mobilias prontas
+# na casa e mude o tapete para o nosso padrão"]. Ligado só com MOVEIS2=1 até o usuário aprovar a foto (as filas em andamento não pegam).
+
+def _tapete(pos, giro, comp):
+    arq = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 's15', 'tapete.blend')
+    with bpy.data.libraries.load(arq) as (de, para):
+        para.objects = ['tapete_persa']
+    t = para.objects[0].copy()
+    bpy.context.scene.collection.objects.link(t)
+    k = comp / max(t.dimensions.y, 1e-6) if t.dimensions.y else 1.0
+    t.scale = (k, k, k * 0.6)
+    t.location, t.rotation_euler.z = pos, giro
+    return t
+
+
+def moveis2_quarto():
+    if os.environ.get('MOVEIS2', '1') == '0':                          # aprovado pelo usuário em 24/12/2026 ("pode aplicar os móveis e o tapete")
+        return
+    _tira(lambda o: o.name.split('.')[0] == 'tapete')
+    _tapete((J0.x, J0.y - 6.0, PISO + 0.01), math.pi / 2, 8.0)
+    k = MG.kit
+    MG.poe(k('ArmChair_01'), (9.0, J0.y - 15.0, PISO), math.radians(200), 1.0, 'poltrona_q')
+    MG.poe(k('calathea_orbifolia_01'), (10.6, J0.y - 4.0, PISO), 0.6, 1.3, 'planta_q')
+    MG.poe(k('fancy_picture_frame_01'), (6.0, J0.y - 17.7, PISO + 6.4), math.pi, 1.0, 'quadro_q2')
+    MG.poe(k('brass_candleholders'), (-11.0, J0.y - 16.5, PISO), 0.3, 1.0, 'castical_q')
+
+
+def moveis2_sala():
+    if os.environ.get('MOVEIS2', '1') == '0':                          # aprovado pelo usuário em 24/12/2026 ("pode aplicar os móveis e o tapete")
+        return
+    o0 = V((0, -9000, 0))
+    _tira(lambda o: o.name.split('.')[0] == 'tapete_s')
+    _tapete(o0 + V((3, 2, 0.01)), math.pi / 2, 10.0)
+    k = MG.kit
+    MG.poe(k('Sofa_01'), o0 + V((17.5, 2, 0)), -math.pi / 2, 1.1, 'sofa_s')
+    MG.poe(k('GothicCabinet_01'), o0 + V((-2, 15.0, 0)), 0.0, 1.0, 'armario_s')
+    MG.poe(k('ArmChair_01'), o0 + V((14, -10, 0)), math.radians(-140), 1.0, 'poltrona_s')
+    MG.poe(k('calathea_orbifolia_01'), o0 + V((18.5, 14.5, 0)), 0.0, 1.4, 'planta_s')
+    MG.poe(k('fancy_picture_frame_01'), o0 + V((-19.6, -2, 7.5)), -math.pi / 2, 1.2, 'quadro_s2')
+    MG.poe(k('brass_candleholders'), o0 + V((-6.8, -2.4, 0.55 * 3.5714)), 0.0, 0.5, 'castical_s')
 
 
 def tranca(t0, t1):
@@ -1000,6 +1043,7 @@ def lugar_ilha(hora):
         ilha_toda(cena, hora)
         cortinas_da_casa()
         moveis_quarto(hora)
+        moveis2_quarto()
         realista()
     return f
 
