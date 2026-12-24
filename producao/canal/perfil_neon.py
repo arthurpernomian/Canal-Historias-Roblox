@@ -14,6 +14,11 @@ VARIANTES = [  # nome, cara, gestos, câmera, mira, lente, fundo
     ('n5-grade', 'orgulho', dict(ombro_d=0.2, ombro_e=0.2, abre_d=0.1, abre_e=0.1, vira=0.35, tomba=0.06), (2.2, -6.8, 4.9), (0, 0, 4.55), 58, 'grade'),
     ('n6-aureola', 'uau', dict(ombro_d=0.1, ombro_e=0.1, abre_d=0.2, abre_e=0.2, tomba=0.05), (0, -6.6, 4.75), (0, 0, 4.65), 60, 'aureola'),
 ]
+# a série escura sem auréola [usuário, 24/12/2026: "eu quero essa sem a aureola" e "faca essa com as outras 5 expressões"]: o mesmo enquadramento da n6
+_POSE6 = dict(ombro_d=0.1, ombro_e=0.1, abre_d=0.2, abre_e=0.2, tomba=0.05)
+SERIE2 = [(f'e{i + 1}-{c}', c, _POSE6, (0, -6.6, 4.75), (0, 0, 4.65), 60, 'escuro') for i, c in enumerate(('uau', 'orgulho', 'riso', 'travesso', 'empolgado', 'choque'))]
+if os.environ.get('SERIE') == '2' or '--serie2' in sys.argv:
+    VARIANTES = SERIE2
 NEON, NEON2 = (150, 255, 60), (60, 255, 140)
 
 if '--compor' in sys.argv:
@@ -89,6 +94,9 @@ if '--compor' in sys.argv:
                 d.line((0, hz, S, hz), fill=255, width=w)
             f = aplica(f, luz_neon(S, grade))
             f = brilho(f, S * 0.5, S * 0.62, S * 0.3, NEON, 120)
+        elif fundo == 'escuro':                                         # o fundo da auréola, sem o anel
+            f = Image.new('RGB', (S, S), (3, 10, 5))
+            f = brilho(f, S * 0.5, S * 0.33, S * 0.33, (90, 200, 40), 200)
         else:  # auréola
             f = Image.new('RGB', (S, S), (3, 10, 5))
             f = brilho(f, S * 0.5, S * 0.33, S * 0.33, (90, 200, 40), 200)
