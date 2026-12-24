@@ -15,6 +15,7 @@
 1. **Bonecos novos primeiro, para o usuário aprovar:** o Léo (espertinho, boné para trás), o Teteu (comilão, camiseta listrada), a Inspetora (alta, de coque e óculos, pescoço que estica) e o peixão de blocos.
 2. **Cenários:** a sala das 3 portas com o relógio no teto (um círculo que esvazia, sem números), o salão infinito de portas coloridas com a porta de três fechaduras, o corredor da escola e o convés do cruzeiro com o mar.
 3. **O telefone:** cortes rápidos entre o Kromo e o amigo.
+4. **A terceira porta do salão** [usuário]: um monstro **de costas** num quarto escuro. A porta abre, **só a cabeça vira 180 graus, rápido**, e encara o Kromo. **O corpo fica parado.** O Kromo bate a porta. Cai na fala "A terceira… eu fechei bem rápido" (`palavras.json`).
 
 **Pronto quando:** o vídeo em 1080x1920 está em `Kromo entregas` e a NUVEM foi avisada com nome, tamanho e sha256.
 

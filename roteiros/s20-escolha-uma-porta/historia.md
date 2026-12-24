@@ -39,6 +39,7 @@ junta os perigos e o gancho).
   fundo do mar mora um **peixão** do tamanho do navio. No fim, o capitão amarra o Teteu na vara de pesca: o Teteu é a **isca**.
 - **A sala das portas do Kromo:** um salão infinito de portas coloridas, e cada porta dá num lugar diferente (neve, deserto, uma piscina de bolinhas, um
   quarto escuro que ele fecha na hora). A **saída é uma porta grande de três fechaduras**, uma para cada um. Uma hora de relógio no teto.
+- **A porta que o Kromo fecha rápido** [usuário, 24/12/2026: "Quando a gente for montar na cena que o kromo abrir a terceira porta que é a que ele fecha rápido, coloque um monstro de costa que vira a cabeça rápidamente 180 graus, sem mexer o corpo"]: atrás da terceira porta, num quarto escuro, um **monstro de costas**, parado. Quando a porta abre, **só a cabeça gira 180 graus, rápido**, e ele encara o Kromo. **O corpo não mexe.** O Kromo bate a porta na hora, na fala "A terceira… eu fechei bem rápido".
 
 ## O resgate (a ideia preservada, com os nossos perigos)
 
