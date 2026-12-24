@@ -1,6 +1,6 @@
 # Short S19 (Kromo Lore, reviravolta): "QUEM LEVA A GENTE TODA NOITE"
 
-Situação em 24/12/2026: **roteiro escrito** pela NUVEM, com a voz. Kromo Lore, com os bonecos de blocos aprovados em 16/12.
+Situação em 24/12/2026: **roteiro, voz e som aprovados** [usuário: "Gostei muito"]; tarefa 007 para o PC. Kromo Lore, com os bonecos de blocos aprovados em 16/12.
 Tudo o que não é do usuário é [minha escolha].
 
 ## O pedido do usuário (24/12/2026, palavras dele)
@@ -126,11 +126,23 @@ Pausas longas só onde está **[pausa]**.
 > "Filho, dorme logo. Amanhã cedo chega o seu cachorro." **[pausa]**
 > Cachorro?
 
-## A primeira cena [minha escolha]
+## A primeira cena (pedido do usuário, 24/12/2026)
 
-Um plano só, de 0 a 8 s:
-1. **0–2 s:** a mão gigante entra pela janela de uma casa da cidade, na noite azul, e tira alguém da cama. Só a mão, enorme.
-2. **2–8 s:** a câmera recua pela rua vazia. O chão treme, e uma sombra gigante passa por cima das casas. Nunca aparece o quarto nem o rosto do gigante.
+"quando formos fazer, a primeira cena é a cidade, no fundo metade do rosto de uma criança com uma cara no aspecto vale da estranheza e com espamos e
+tique. sua cara tem que gerar estranheza e ele tem que estar feliz/empolgado. Depois a camera vai se movimentar e ir para o kromo" [usuário].
+
+Em um plano só, de 0 a 8 s:
+1. **0–3 s:** a cidade de blocos, de dia, vista de frente. Atrás dela, ocupando o fundo, **metade do rosto de uma criança gigante** espiando por cima
+   das casas. É um boneco de blocos no estilo do canal, com **cara de vale da estranheza**: olho arregalado sem piscar, sorriso empolgado grande demais e
+   **espasmos e tiques** (a cabeça dá trancos curtos, o olho treme, a boca repuxa). Ele está **feliz e empolgado**, e é isso que dá aflição.
+2. **3–8 s:** a câmera desce e anda pela rua até o Kromo, que olha para a câmera. O rosto continua lá no fundo, desfocado.
+
+Depois da primeira cena, o rosto inteiro só volta na descoberta. Nas outras cenas aparecem só a sombra, a mão e o chão tremendo.
+Na descoberta, o menino é o mesmo rosto, agora calmo, dormindo. O "boa noite, Kromo" sai com um tique leve: a estranheza fica.
+
+**O exemplo do Custki** ("NÃO OLHE PARA TRÁS 😭", Drive `Referências`, estudado em 24/12/2026): a vila tem uma regra (não olhar para trás) e gente que vira
+estátua. O homem de chapéu que ajuda todo mundo é, no fim, o monstro (o sorriso aparece no último plano). Daqui saem só o jeito de fazer: a virada no
+último quarto, as pistas antes e o último plano no rosto do culpado. Nada da história, dos personagens nem da arte.
 
 ## O som
 
