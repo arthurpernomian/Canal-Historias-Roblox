@@ -636,7 +636,8 @@ def monta():
     MG.cycles(cena, 32)
     cena.render.use_motion_blur = False
     ceu(cena)
-    nevoa(cena)
+    if not os.environ.get("S15_SEM_NEVOA"):
+        nevoa(cena)
     global JANELA
     JANELA = V((0, 400, ILHA.chao(0, 400) + 5.2))
     MG.oceano(cena, 600, z=0.0)
