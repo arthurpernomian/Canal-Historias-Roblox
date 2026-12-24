@@ -1,7 +1,20 @@
 # Estado da NUVEM
 
-Atualizado em 21/12/2026, 14h UTC (KROMO · NUVEM, sessão nova).
+Atualizado em 24/12/2026, 20h (KROMO · NUVEM, fim da sessão; a próxima continua daqui).
 
+- **S15 agendado** 24/12 20h no Kromoverso: https://youtu.be/20_SMLdGzFY. Falta: conferir se ficou público e avisar o PC (limpeza, sem apagar o vídeo final).
+- **S16:** falta pôr na descrição o autor do kit Desert Fortress (Nicolai Kilstrup, CC BY 4.0; links em `coordenacao/mensagens/para-nuvem/lidas/20261223-1900-s16-autor-do-kit.md`). O `postar_youtube.py` não edita descrição: usar a API (videos.update) ou pedir ao usuário no Studio.
+- **Fila do PC** [usuário: "S18 primeiro"]: S18 (tarefa 006) → S20 (008) → S19 (007); depois o S17 (roteiro e voz feitos pelo PC). Som final no Drive (`Kromo entregas`):
+  - S18: `2026-12-23-s18-som-final-burning.mp3`;
+  - S20: `2026-12-24-s20-som-final-numbers-vozes.mp3` (Léo grave, Teteu fino);
+  - S19: `2026-12-24-s19-som-final-molina-B.mp3` (a Molina normal, desde o loop).
+- **Guardados:** S12 (cidade no céu: roteiro e voz bruta), S13 (muro da dança) e S14 (linha do roubo), em `ideias/banco-de-ideias.md`.
+- **Regras novas desta sessão** (no `CLAUDE.md`): nunca apagar o vídeo pronto; a Numbers é sempre só o instrumental.
+- **Lição:** o "looping" da Molina que o usuário quer cai por volta de 102 s da música instrumental; mandar opções para ele ouvir em vez de confiar só na medida.
+- **Lição:** o S15 era para 19h e saiu às 20h, porque esperei o aceite no chat da NUVEM depois de o PC já trazer a ordem do usuário ("Era para você ter postado!!!").
+- **Ferramentas:** `ferramentas/pausas_elevenlabs.py` (pausas e tempos a partir do alinhamento da ElevenLabs). Numa máquina nova, para mixar: `pip install pyloudnorm` e baixar as músicas do Drive (`Músicas` e `Músicas/Loops`) para `producao/som-cache/musica/`. A Molina instrumental sai com o Demucs (`pip install --index-url https://download.pytorch.org/whl/cpu torch torchaudio` e `pip install demucs`).
+
+## Antes (histórico)
 - **21/12, 14h UTC:** conferido o Drive (`Kromo entregas`): a versão 1080p do S11 **ainda não chegou** (só o `s11-completo.mp4` de 720x1280 e as prévias). Regras de voz e da Numbers (18/12) passadas para o `CLAUDE.md`; recados antigos movidos para `lidas/`.
 
 - **Ordem do PC** [usuário, 24/12: "S18 primeiro"]: S18 → S20 → S19, depois S15 e S17.
