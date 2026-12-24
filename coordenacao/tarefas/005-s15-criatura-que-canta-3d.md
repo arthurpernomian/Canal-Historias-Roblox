@@ -21,3 +21,4 @@ O Short do monstro gigante vai na frente dos outros [usuário: "Eu quero criar u
 ## Entrega
 
 - 22/12: criatura em boneco de blocos (`producao/3d/s15-criatura/criatura.py`), fotos enviadas ao usuário para aprovar o rosto. A primeira tentativa (olhos 3D saltados) foi recusada; o realismo vale só para cenários [usuário].
+- 24/12, 18h15: **entregue.** `Kromo entregas/2026-12-24-s15-final-1080p30.mp4`, 41.802.546 bytes, sha256 `6f3605632578ab4d59478afd446304ccac50e8af0152dec767247f0478ce425c` (132,9 s, 1080x1920, 30 qps). Créditos para a descrição: `producao/3d/s15-criatura/CREDITOS.md`.

@@ -1,7 +1,8 @@
 # Estado do PC
 
-Atualizado em 23/12/2026, 18h (sessão nova, depois do S16).
+Atualizado em 24/12/2026, 18h15.
 
+- **24/12, 18h15: S15 entregue.** Drive `Kromo entregas/2026-12-24-s15-final-1080p30.mp4` (id `1ryTwMRrgHqlleQvXR5gQCugG55v3pIRW`, 41.802.546 bytes, sha256 `6f3605632578ab4d59478afd446304ccac50e8af0152dec767247f0478ce425c`; 1080x1920, 30 qps, 132,9 s, −11,3 LUFS, som Burning Memory). Cópia do PC apagada. Lembranças do P25 (82–90 s) montadas com quadros do P13, P10a e P12, um pouco desbotadas. Recado `para-nuvem/20261224-1815-s15-final.md`.
 - **24/12, 9h: S15 (a criatura que canta) em render completo** [usuário: "vamos fazer o video do monstro que se aproxima toda dia da ilha"; "faça a versão completa já. use 2 blenders"]. 38 planos em `roteiros/s15-a-criatura-que-canta/planos.md`, código em `producao/3d/s15-criatura/historia15.py` (motor dos bonecos + ilha da cena 1), névoa pintada (`nevoa_pintada.py`, 8,5 s por quadro contra 41 s da de volume) e texturas reais do Poly Haven na casa [usuário: "deixe o chão, portas, janelas... mais realista"]. Filas em `Kromo3D/render-s15/fila.sh` (a: dia, mar, aurora; b: noite, sala), quadros em `render-s15/q/` (a cena 1 já copiada). O S17 espera; o S18 também.
 - **23/12, 18h: S17 (o rei de gelo) começou.** O PC fez a história, a voz (Kile v4, 703 créditos, 78,9 s) e o plano de 29 planos (`roteiros/s17-artefato-de-gelo/`). Gigante de gelo versão 2 (`producao/3d/s17-gelo/gigante_gelo.py`) e a ruína mandados ao usuário para aprovar. Placa: a cena 1 do S15 em 1080 (`Kromo3D/render-s15/final-c1`). Atenção: o Blender grava caminho relativo na raiz do C: (`C:\render-s17`); usar sempre caminho absoluto.
 
