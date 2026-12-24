@@ -1,0 +1,176 @@
+{
+ "sobre": "S20, fundo Numbers cantada (24/12/2026, NUVEM) [regra do usuário de 18/12: a Numbers na versão cantada]. Padrão B (voz bem acima), porque o vídeo tem muito diálogo.",
+ "voz": "../narracao/narracao.mp3",
+ "palavras": "../narracao/palavras.json",
+ "cache": "../../../producao/som-cache",
+ "musica_db": -9,
+ "duck_db": 10,
+ "efeitos_db": -7,
+ "lufs_final": -11,
+ "cauda_s": 1.0,
+ "musicas": {
+  "numbers": {
+   "arquivo": "../../../producao/som-cache/musica/numbers-cantada.wav",
+   "credito": "TEMPOREX - Numbers (versão cantada, Drive Músicas); música com dono, fora do git"
+  }
+ },
+ "efeitos": {
+  "tique": {
+   "id": 1059,
+   "titulo": "Tick tock clock close up",
+   "ate_s": 4.0
+  },
+  "apito": {
+   "id": 1202,
+   "titulo": "Motorboat on the sea",
+   "ate_s": 2.0
+  },
+  "porta": {
+   "id": 194,
+   "titulo": "Slamming a door",
+   "ate_s": 1.0
+  },
+  "telefone": {
+   "id": 1073,
+   "titulo": "Shop scanner beeps",
+   "ate_s": 0.8
+  },
+  "sinal": {
+   "id": 580,
+   "titulo": "School calling bell",
+   "ate_s": 2.5
+  },
+  "splash": {
+   "id": 3075,
+   "titulo": "Jump in water",
+   "ate_s": 1.5
+  }
+ },
+ "trilha": [
+  {
+   "musica": "numbers",
+   "de": 0,
+   "ate": 468,
+   "de_lado": "inicio",
+   "ate_lado": "fim",
+   "pos_s": 0,
+   "entra_s": 0.05,
+   "sai_s": 1.0,
+   "db": 0
+  }
+ ],
+ "eventos": [
+  {
+   "efeito": "tique",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "apito",
+   "palavra": 32,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "porta",
+   "palavra": 64,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "porta",
+   "palavra": 115,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "porta",
+   "palavra": 120,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "porta",
+   "palavra": 128,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "telefone",
+   "palavra": 132,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "telefone",
+   "palavra": 178,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "sinal",
+   "palavra": 250,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "sinal",
+   "palavra": 278,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "porta",
+   "palavra": 306,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "apito",
+   "palavra": 330,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "porta",
+   "palavra": 335,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "splash",
+   "palavra": 421,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "porta",
+   "palavra": 429,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "apito",
+   "palavra": 458,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  }
+ ]
+}

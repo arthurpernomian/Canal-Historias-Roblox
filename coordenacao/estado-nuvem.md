@@ -4,6 +4,7 @@ Atualizado em 21/12/2026, 14h UTC (KROMO · NUVEM, sessão nova).
 
 - **21/12, 14h UTC:** conferido o Drive (`Kromo entregas`): a versão 1080p do S11 **ainda não chegou** (só o `s11-completo.mp4` de 720x1280 e as prévias). Regras de voz e da Numbers (18/12) passadas para o `CLAUDE.md`; recados antigos movidos para `lidas/`.
 
+- **S20, "Escolha uma porta"** (vai antes do S18 e do S19) [usuário, 24/12]: roteiro, voz e som prontos, esperando o usuário ouvir.
 - **S19, "Quem leva a gente toda noite"** (reviravolta) [usuário, 24/12]: **aprovado** ("Gostei muito"), com a primeira cena do usuário (meio rosto de criança estranha no fundo); som final no Drive; tarefa 007 com o PC.
 - **S18, "A corda mais longe"** (vai primeiro) [usuário, 23/12]: roteiro e som **aprovados** ("Pode seguir"), som final no Drive; tarefa 006 com o PC.
 - **S16 no ar** (público desde 23/12 18h): https://youtu.be/MfabU4pFUmc (falta o autor do kit Desert Fortress na descrição).
