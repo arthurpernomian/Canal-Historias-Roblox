@@ -1747,3 +1747,5 @@ mude de sessão".
 - **24/12/2026 — Ordem: S18 primeiro** [usuário: "S18 primeiro", depois de perguntar "Qual o s18 e o s20 mesmo?"]. Fila do PC: S18 (tarefa 006) → S20 (008) → S19 (007); depois o S15 e o S17.
 - **24/12/2026 — S15 agendado para 20h** [usuário: "Era para você ter postado!!! Posta hj as 20"]: https://youtu.be/20_SMLdGzFY. O pedido era para 19h; eu esperei o aceite no chat da NUVEM e o horário passou.
 - **24/12/2026 — S16: autor do kit Desert Fortress** (pelo PC): Nicolai Kilstrup, CC BY 4.0. Falta pôr na descrição do S16 no YouTube.
+
+- **24/12/2026, S15 bloqueado no mundo todo** pela reivindicação da "It's just a burning memory" (The Caretaker) [observado no Studio, print do usuário]. [usuário: "Vamos ter que trocar a música"] e depois: "Coloque a música seven weeks instrumental loop. Coloque a música da criatura mais alta e num ponto que ela a voz dela está fazendo alguma melodia". A Burning Memory sai dos vídeos (S15 e S18).

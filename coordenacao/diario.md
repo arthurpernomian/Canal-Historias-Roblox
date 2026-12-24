@@ -34,3 +34,4 @@
 - 23/12/2026 18h05 NUVEM: S16 público.
 - 24/12/2026 20h NUVEM: S15 agendado para 20h (https://youtu.be/20_SMLdGzFY).
 - 24/12/2026 20h05 (NUVEM): S15 público às 20h01; recado ao PC liberando a limpeza, vídeo final fica.
+- 24/12/2026 20h20 (NUVEM): S15 bloqueado pela Burning Memory; som refeito (7 Weeks, canção mais alta) e reenviado para 25/12 12h (uya2ZDBxsLs). Burning Memory proibida.

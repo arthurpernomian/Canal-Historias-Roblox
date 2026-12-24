@@ -1,0 +1,298 @@
+{
+ "sobre": "S15, fundo shame (24/12/2026, NUVEM): troca da Burning Memory, que deu reivindicação e bloqueou o vídeo no mundo todo [usuário: \"Vamos ter que trocar a música\"]. Resto igual ao mapa-som-burning.json.",
+ "voz": "../narracao/narracao.mp3",
+ "palavras": "../narracao/palavras.json",
+ "cache": "../../../producao/som-cache",
+ "musica_db": -1.4,
+ "duck_db": 4,
+ "efeitos_db": -6,
+ "lufs_final": -11,
+ "cauda_s": 1.0,
+ "musicas": {
+  "burning": {
+   "arquivo": "../../../producao/som-cache/musica/livre-Shame-slowed-loop.wav",
+   "credito": "Mixkit \"Shame\", slowed + reverb feito por nós (livre)"
+  },
+  "cancao": {
+   "arquivo": "../../../producao/som-cache/musica/isabella-A.wav",
+   "credito": "Isabella's Lullaby, versão A mais assustadora (ver LEIAME.md); música com dono, fora do git"
+  }
+ },
+ "efeitos": {
+  "ondas": {
+   "id": 1206,
+   "titulo": "Sea waves loop",
+   "ate_s": 10.0
+  },
+  "tranca": {
+   "id": 2853,
+   "titulo": "Shut and lock",
+   "ate_s": 1.5
+  },
+  "grave": {
+   "id": 2297,
+   "titulo": "Bass rumble hum",
+   "ate_s": 3.0
+  },
+  "vento": {
+   "id": 1172,
+   "titulo": "Windy sea loop",
+   "ate_s": 4.0
+  },
+  "pulo": {
+   "id": 3075,
+   "titulo": "Jump in water",
+   "ate_s": 1.5
+  },
+  "nado": {
+   "id": 1183,
+   "titulo": "Sea swimming loop",
+   "ate_s": 4.0
+  },
+  "barco": {
+   "id": 1200,
+   "titulo": "Wooden ship on the sea",
+   "ate_s": 12.0
+  },
+  "manha": {
+   "id": 1208,
+   "titulo": "Sea waves with birds loop",
+   "ate_s": 5.0
+  },
+  "mar_calmo": {
+   "id": 1195,
+   "titulo": "Small waves harbor rocks",
+   "ate_s": 5.0
+  },
+  "grilo": {
+   "id": 1788,
+   "titulo": "Summer crickets loop",
+   "ate_s": 8.0
+  }
+ },
+ "trilha": [
+  {
+   "musica": "burning",
+   "de": 0,
+   "ate": 64,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 0.0,
+   "entra_s": 0.05,
+   "sai_s": 0.3,
+   "db": -2
+  },
+  {
+   "musica": "burning",
+   "de": 64,
+   "ate": 72,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 19.44,
+   "entra_s": 0.3,
+   "sai_s": 0.3,
+   "db": -12
+  },
+  {
+   "musica": "burning",
+   "de": 72,
+   "ate": 268,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 21.92,
+   "entra_s": 0.3,
+   "sai_s": 0.3,
+   "db": -2
+  },
+  {
+   "musica": "burning",
+   "de": 268,
+   "ate": 334,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 75.29,
+   "entra_s": 0.3,
+   "sai_s": 0.3,
+   "db": -12
+  },
+  {
+   "musica": "burning",
+   "de": 334,
+   "ate": 370,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 92.95,
+   "entra_s": 0.3,
+   "sai_s": 0.3,
+   "db": -2
+  },
+  {
+   "musica": "burning",
+   "de": 370,
+   "ate": 388,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 103.86,
+   "entra_s": 0.3,
+   "sai_s": 0.3,
+   "db": -12
+  },
+  {
+   "musica": "burning",
+   "de": 388,
+   "ate": 461,
+   "de_lado": "inicio",
+   "ate_lado": "fim",
+   "pos_s": 109.77,
+   "entra_s": 0.3,
+   "sai_s": 1.0,
+   "db": -2
+  },
+  {
+   "musica": "cancao",
+   "de": 64,
+   "ate": 72,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 28,
+   "entra_s": 0.05,
+   "sai_s": 1.2,
+   "db": 0,
+   "corte_seco": false
+  },
+  {
+   "musica": "cancao",
+   "de": 268,
+   "ate": 287,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 28,
+   "entra_s": 0.05,
+   "sai_s": 0.0,
+   "db": 3,
+   "corte_seco": false
+  },
+  {
+   "musica": "cancao",
+   "de": 287,
+   "ate": 334,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 33.23,
+   "entra_s": 0.0,
+   "sai_s": 0.15,
+   "db": -5,
+   "corte_seco": true
+  },
+  {
+   "musica": "cancao",
+   "de": 370,
+   "ate": 376,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 28,
+   "entra_s": 0.05,
+   "sai_s": 0.0,
+   "db": 0,
+   "corte_seco": false
+  },
+  {
+   "musica": "cancao",
+   "de": 376,
+   "ate": 388,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 29.67,
+   "entra_s": 0.0,
+   "sai_s": 2.0,
+   "db": -9,
+   "corte_seco": false
+  }
+ ],
+ "eventos": [
+  {
+   "efeito": "ondas",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "tranca",
+   "palavra": 75,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "grave",
+   "palavra": 186,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -10
+  },
+  {
+   "efeito": "grave",
+   "palavra": 195,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -7
+  },
+  {
+   "efeito": "grave",
+   "palavra": 203,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -3
+  },
+  {
+   "efeito": "vento",
+   "palavra": 223,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "pulo",
+   "palavra": 248,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -5
+  },
+  {
+   "efeito": "nado",
+   "palavra": 252,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "barco",
+   "palavra": 259,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -7
+  },
+  {
+   "efeito": "manha",
+   "palavra": 361,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "mar_calmo",
+   "palavra": 413,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "grilo",
+   "palavra": 433,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -10
+  }
+ ]
+}

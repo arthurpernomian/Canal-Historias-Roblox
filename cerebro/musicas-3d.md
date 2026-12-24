@@ -8,7 +8,7 @@ branco, warm nights também para coisas creepy" [usuário].
 |---|---|
 | **`numbers-gancho-loop.wav`** (Numbers, TEMPOREX: a parte que o Ryex usa) | **fundo padrão** dos vídeos. **REGRA: a Numbers é sempre só o instrumental**, nunca a versão cantada [usuário, 24/12/2026: "SEMPRE que usar a música numbers é só o instrumental. regra!!!!!"] |
 | **`seven_weeks-acelerada-C-loop.wav`** ("7 weeks & 3 days", 25% mais rápida e mais aguda, escolha do usuário) | **fundo padrão** dos vídeos (a outra opção, para variar) |
-| `caretaker_burning-loop.wav` (The Caretaker, It's just a burning memory) | quando o personagem vê um **monstro horripilante** ou algo do **vale da estranheza** |
+| ~~`caretaker_burning-loop.wav`~~ (The Caretaker, It's just a burning memory) | **PROIBIDA desde 24/12/2026**: bloqueou o S15 no mundo todo (reivindicação "Melodia ou letra", bloqueio global). Não usar mais |
 | `caretaker_libet-loop.wav` (The Caretaker, Libet's Delay) | **cenários antigos, preto e branco** |
 | `warm_nights-loop.wav` (warm nights) | coisas **creepy** (estranhas, de arrepiar) |
 
