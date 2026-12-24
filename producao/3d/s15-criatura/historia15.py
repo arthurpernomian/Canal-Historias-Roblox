@@ -372,6 +372,7 @@ def ilha_toda(cena, hora):
     pier()
     barcos_do_porto()
     caixa('caixote_praia', (2.6, 2.6, 1.6), (0, 500, 0.8), C1.madeira('caixote', (0.36, 0.24, 0.13), 4))
+    assoalho('viz_chao', VIZ.x - 9.8, VIZ.x + 9.8, VIZ.y - 9.3, VIZ.y + 0.3, VIZ.z + 0.45, semente=7)   # o piso de tábuas também no quartinho da vizinha
     if hora == 'noite':
         janelas_em_contagem()
 
