@@ -10,7 +10,7 @@
 O usuário aprovou ("Gostei muito"). A ordem entre o S18 e o S19 fica com o usuário.
 - História, reviravolta, ficha e pistas: `roteiros/s19-quem-leva-a-gente/historia.md`.
 - Voz: `narracao/narracao.mp3` e `palavras.json` (102,7 s).
-- **Som final:** Drive `Kromo entregas/2026-12-24-s19-som-final-warm.mp3` (id `1Cv9XzN-_SIXKbzOE5mmDPQnkD0LRTL9g`, 3.313.197 bytes, sha256 `13d2050b482f5182d358b6ce7254893ed6d041c59f95e0a9fd9dfafbcf9e3363`; 103,5 s, −11,6 LUFS). A voz começa no 0.
+- **Som final** (trocado em 24/12 [usuário: "No s19 quero no começo a música molina. eu preciso que bem na reviravolta caia o looping dessa música"]): Drive `Kromo entregas/2026-12-24-s19-som-final-molina.mp3` (id `1XpmUW0rNKoLTwJEc6E3zAdFjRunF_JXP`, 3.313.197 bytes, sha256 `56670020255311db723971510bbc9b84eba658d291b07e00777bcf7c750d2bd3`; 103,5 s). **Não use** o `...-som-final-warm.mp3`. A Molina vai até 33,4 s, a Warm Nights segue no suspense, há silêncio em "A mão abriu" (65,4 s), e **a batida da Molina cai em 66,7 s, em "Não tinha montanha"**: é aí que a câmera revela o quarto. O corte seco fica no último "Cachorro?".
 
 1. **Primeiro, o menino gigante sozinho**, fotografado, para o usuário aprovar o rosto. É de blocos, no estilo do canal, com cara de vale da estranheza, feliz e empolgado, com **espasmos e tiques** (trancos curtos da cabeça, olho tremendo, boca repuxando) [usuário].
 2. **Primeira cena** [usuário]: a cidade, com **metade do rosto dele no fundo**; depois a câmera vai até o Kromo. Ver "A primeira cena" na história.
