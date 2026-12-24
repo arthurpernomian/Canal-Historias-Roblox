@@ -99,7 +99,7 @@ M.rv.POSES.update({
     'encanto': M.rv._p(cima=60, baixo=-30, iris=60, dy=-20, s_dentro=150, s_fora=150, s_curva=30, bw=60, btopo=-10, bbase=40, bred=0.6, rubor=0.7, dentes=0),
     'cantar_a': M.rv._p(cima=90, baixo=-50, s_dentro=130, s_fora=110, s_curva=24, bw=120, btopo=40, bbase=170, bred=0.45, lingua=0.6, rubor=0.4),
     'cantar_b': M.rv._p(cima=80, baixo=-44, s_dentro=124, s_fora=112, s_curva=24, bw=70, btopo=20, bbase=70, bred=0.5, lingua=0.3, rubor=0.4)})
-for n in ('davi', 'davi_h', 'mae', 'vo', 'vizinha', 'pescador', 'kid1', 'kid2', 'kid3', 'kid4', 'gente1', 'gente2', 'gente3', 'gente4', 'gente5'):
+for n in ('davi', 'davi2', 'davi_h', 'mae', 'vo', 'vizinha', 'pescador', 'kid1', 'kid2', 'kid3', 'kid4', 'gente1', 'gente2', 'gente3', 'gente4', 'gente5'):
     M.MODELO.setdefault(n, ('castanho', ('classico', 'classica')))
 M.MODELO['davi_h'] = ('branco', ('classico', 'classica'))
 for n in ('mae', 'vo', 'vizinha', 'kid2', 'kid4', 'gente2', 'gente4'):
@@ -109,10 +109,19 @@ for n in ('mae', 'vo', 'vizinha', 'kid2', 'kid4', 'gente2', 'gente4'):
 def _oculos(J, cor='#2b2b30'):
     m = mat('aro_' + cor, cor, 0.3)
 
+    vidro = mat('lente_oculos', '#cfe6ff', 0.05)
+    bv = next((n for n in vidro.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None) if vidro.use_nodes else None
+    if bv:
+        bv.inputs['Alpha'].default_value = 0.12                        # vidro quase invisível: só o brilho
+
     def poe(c):
+        """Óculos redondos de armação grossa, à frente do rosto (os aros finos de antes cortavam os olhos como cílios, 24/12/2026)."""
         for s in (-1, 1):
-            forma(J['nome'] + '_lente', 'anel', c + V((s * 0.20, -0.53, 0.05)), m, giro=(math.pi / 2, 0, 0), major_radius=0.17, minor_radius=0.025, major_segments=32, minor_segments=8)
-        forma(J['nome'] + '_ponte', 'cilindro', c + V((0, -0.56, 0.07)), m, giro=(0, math.pi / 2, 0), vertices=10, radius=0.02, depth=0.08)
+            forma(J['nome'] + '_lente', 'anel', c + V((s * 0.26, -0.66, 0.06)), m, giro=(math.pi / 2, 0, 0), major_radius=0.25, minor_radius=0.045, major_segments=40, minor_segments=10)
+            v = forma(J['nome'] + '_vidro', 'cilindro', c + V((s * 0.26, -0.655, 0.06)), vidro, giro=(math.pi / 2, 0, 0), vertices=32, radius=0.24, depth=0.01)
+            v.visible_shadow = False
+            forma(J['nome'] + '_haste', 'cilindro', c + V((s * 0.52, -0.30, 0.10)), m, giro=(math.pi / 2, 0, 0), vertices=8, radius=0.03, depth=0.72)
+        forma(J['nome'] + '_ponte', 'cilindro', c + V((0, -0.68, 0.10)), m, giro=(0, math.pi / 2, 0), vertices=10, radius=0.035, depth=0.12)
     G.na_cabeca(J, poe)
     return J
 
@@ -135,6 +144,7 @@ def pijama(nome, c1, c2, cabelo, cor_cab, pele, menina_=False, oculos=False):
 QUEM = dict(G.Lg.QUEM)
 QUEM.update({
     'davi': lambda nome: pijama(nome, '#3f78c8', '#d8e4f4', G.de_lado, 'castanho', '#e8b48c', oculos=True),
+    'davi2': lambda nome: pijama(nome, '#3f78c8', '#d8e4f4', G.de_lado, 'castanho', '#e8b48c', oculos=True),
     'davi_h': lambda nome: pijama(nome, '#3f78c8', '#d8e4f4', G.de_lado, 'castanho', '#e8b48c', oculos=True),
     'mae': lambda nome: G.Lg.QUEM['mae_kromo'](nome=nome),
     'vo': lambda nome: G.cida(nome),
@@ -603,8 +613,36 @@ def luz_area(nome, pos, alvo, tam, energia, cor):
     return o
 
 
+def assoalho(nome_velho, x0, x1, y0, y1, z, semente=3):
+    """Piso de tábuas de verdade [usuário, 24/12/2026: "o chão está parecendo um tampo plano [...] deixe o chão com algum modelo de piso"]: cada tábua é
+    uma peça com a borda arredondada, juntas escuras entre elas, emendas desencontradas e um desnível de poucos milímetros. Textura old_wood_floor."""
+    r = random.Random(semente)
+    _tira(lambda o: o.name.split('.')[0] == nome_velho)
+    caixa(nome_velho + '_base', (x1 - x0, y1 - y0, 0.3), ((x0 + x1) / 2, (y0 + y1) / 2, z - 0.2), C1.mat('junta_piso', (0.02, 0.015, 0.01), 0.9))
+    larg, alt = 0.62, 0.16
+    mad = tex_real('tabua_piso', 'old_wood_floor', 0.16)
+    n = 0
+    x = x0
+    while x < x1 - 0.05:
+        y = y0 - r.uniform(0, 4.0)
+        while y < y1:
+            comp = r.uniform(4.5, 8.0)
+            ya, yb = max(y, y0), min(y + comp, y1)
+            if yb - ya > 0.4:
+                t = caixa('tabua', (larg - 0.035, yb - ya - 0.035, alt), (x + larg / 2, (ya + yb) / 2, z - alt / 2 + r.uniform(-0.012, 0.012)), mad, chanfro=0.03)
+                t.rotation_euler = (r.uniform(-0.004, 0.004), r.uniform(-0.004, 0.004), 0)
+                n += 1
+            y += comp
+        x += larg
+    print('tábuas do piso:', n, flush=True)
+
+
 def moveis_quarto(hora):
     velhos = ('cama', 'colchao', 'coberta', 'travesseiro', 'pe_cama', 'mesinha', 'prateleira', 'livro')
+    assoalho('chao_quarto', J0.x - 11.9, J0.x + 11.9, J0.y - 17.9, J0.y - 0.3, PISO)
+    for o in bpy.data.objects:                                         # a base de pedra da casa passava 8 cm acima do chão do quarto (era a "tampa" cinza)
+        if o.name.split('.')[0] == 'k_base':
+            o.location.z -= 1.5
     _tira(lambda o: o.name.split('.')[0] in velhos or 'abajur' in _mats(o))
     k = MG.kit
     MG.poe(k('GothicBed_01'), (CAMA[0], CAMA[1], PISO), 0.0, CAMA_ESC, 'cama_real')
@@ -629,6 +667,7 @@ def moveis_quarto(hora):
 def moveis_sala():
     o0 = V((0, -9000, 0))
     _tira(lambda o: o.name.split('.')[0] in ('mesa', 'mesa_pe', 'bule', 'estante', 'pote', 'cad_assento', 'cad_encosto', 'cad_balanco', 'lampiao_s'))
+    assoalho('sala_chao', o0.x - 19.7, o0.x + 19.7, o0.y - 15.7, o0.y + 15.7, 0.0, semente=5)
     k = MG.kit
     MG.poe(k('Rockingchair_01'), o0 + V((-10, 6, 0)), math.pi, 1.0, 'cadeira_vo')
     MG.poe(k('WoodenTable_01'), o0 + V((-6, -2, 0)), 0.0, 1.0, 'mesa_real')
@@ -734,10 +773,10 @@ H = [
                     gente3=ator(trilha=anda(-22, 506, -8, 507, 15.5, 18.6), cara=[(0, 'calma')]))),
     plano(18.52, 21.88, 'noite', [(0, 1500, 10), (0, 1580, 14)], [(0, 4300, 720), (0, 4300, 700)], (30, 34), (0, 0), 0, 1, nome='P06 de noite ela anda', curva='suave',
           acao=ela_em(4600, anda=220, olhos_de=lambda t: min(1.0, max(0.0, (t - 18.6) / 0.8)) * 40)),
-    plano(23.62, 25.48, 'noite', [(CAMA[0] + 11.0, CAMA[1] - 1.2, PISO + 2.8), (CAMA[0] + 10.0, CAMA[1] - 0.8, PISO + 2.6)], [(CAMA[0] + 4.2, CAMA[1], PISO + 1.2), (CAMA[0] + 4.2, CAMA[1], PISO + 1.2)], (22, 24), (0, 0), 120, 1,
+    plano(23.62, 25.48, 'noite', [(CAMA[0] + 11.0, CAMA[1] - 2.0, PISO + 4.6), (CAMA[0] + 10.0, CAMA[1] - 1.5, PISO + 4.2)], [(CAMA[0] + 4.2, CAMA[1], PISO + 1.2), (CAMA[0] + 4.2, CAMA[1], PISO + 1.2)], (22, 24), (0, 0), 120, 1,
           nome='P07b debaixo da cama', clima='noite', acao=ela_em(LONGE),
           quem=dict(kromo=ator((CAMA[0] - 1.0, CAMA[1], FX), cara=[(0, 'psiu')], gestos=[g(-1, ombro_d=2.5, ombro_e=2.5, abre_d=0.25, abre_e=0.25, cab=-1.3)],
-                               deita=FX, z=PISO + 0.55, treme=0.02))),   # de bruços debaixo da cama, a cabeça para fora, olhando a câmera [usuário: "ele está deitado errado"]
+                               deita=FX, z=PISO + 0.75, treme=0.02))),   # de bruços debaixo da cama, a cabeça para fora, olhando a câmera [usuário: "ele está deitado errado"]
     plano(25.56, 29.23, 'noite', [(6, 470, 16), (4, 466, 18)], [(0, 520, 2), (0, 540, 2)], (28, 32), (1, -1), 140, 1, nome='P08 uma crianca sai', soco=[(28.4, 0.08)],
           acao=ela_em(LONGE, olhos=30), quem=dict(kid1=ator(trilha=anda(-2, 488, 0, 511, 25.4, 29.4), cara=[(0, 'hipno')]))),
     # 3. a família e a pista ----------------------------------------------------------
@@ -797,12 +836,12 @@ H = [
                                pulos=[(92.2, 0.3, 0.4)], z=-0.4))),
     plano(95.31, 99.11, 'mar', [(2.5, BARCO_Y + 9, 1.8), (2.0, BARCO_Y + 10.5, 1.7)], [(0, BARCO_Y + 16, 1.0), (0, BARCO_Y + 16, 1.0)], (34, 40), (0, 0), 200, 1, nome='P27 o Davi piscou',
           soco=[(97.16, 0.06)], acao=ela_em(ELA_MAR, olhos=0),
-          quem=dict(davi=ator((0, BARCO_Y + 16, 0.0), cara=[(0, 'tonto'), (96.2, 'choque2'), (97.16, 'vergonha')], gestos=[g(-1, ombro_d=1.6, ombro_e=1.6, abre_d=0.4, abre_e=0.4)], z=-3.0,
+          quem=dict(davi2=ator((0, BARCO_Y + 16, 0.0), cara=[(0, 'tonto'), (96.2, 'choque2'), (97.16, 'vergonha')], gestos=[g(-1, ombro_d=1.6, ombro_e=1.6, abre_d=0.4, abre_e=0.4)], z=-3.0,
                                 fala=(97.16, 99.11)))),
     plano(99.15, 101.10, 'mar', [(5, 12, 6), (4, 10, 5.5)], [(0, -20, 3), (0, -22, 3)], (26, 24), (0, 0), 200, -1, nome='P28 voltamos', segue='kromo',
           acao=junto(ela_em(ELA_MAR, olhos=0), barco_segue(anda(0, BARCO_Y - 20, 0, BARCO_Y - 60, 99.0, 101.3, giro=0.0))),
           quem=dict(kromo=ator(trilha=anda(0, BARCO_Y - 17.5, 0, BARCO_Y - 57.5, 99.0, 101.3, giro=0.0), cara=alterna(99.15, 101.1, 'cantar_a', 'riso'), gestos=remada(99.0, 101.3), z=-1.0),
-                    davi=ator(trilha=anda(0, BARCO_Y - 23.5, 0, BARCO_Y - 63.5, 99.0, 101.3, giro=0.0), cara=alterna(99.15, 101.1, 'cantar_b', 'riso', 0.4), gestos=[g(-1, **SENTA)], z=-1.0))),
+                    davi2=ator(trilha=anda(0, BARCO_Y - 23.5, 0, BARCO_Y - 63.5, 99.0, 101.3, giro=0.0), cara=alterna(99.15, 101.1, 'cantar_b', 'riso', 0.4), gestos=[g(-1, **SENTA)], z=-1.0))),
     # 7. a revelação em contagem -----------------------------------------------------
     plano(101.14, 103.02, 'dia', [(4, 477, 14), (2, 475, 15)], [(0, 500, 5.5), (0, 500, 6)], (24, 26), (2, -2), 240, 1, nome='P29 contei', acao=ela_em(1450),
           quem=dict(kromo=ator((0, 500, 0.0), cara=[(0, 'orgulho'), (102.2, 'empolgado')], gestos=[g(-1, ombro_d=2.4, abre_d=0.3), g(102.1, ombro_d=2.6, ombro_e=2.0, abre_e=0.4)], z=PRAIA + 1.6),
@@ -834,7 +873,7 @@ H = [
     plano(128.38, 132.60, 'dia', [(J0.x - 4, J0.y - 13, PISO + 5.0), (J0.x - 3, J0.y - 11, PISO + 4.8)], [(J0.x - 0.5, J0.y - 5, PISO + 4.2), (J0.x - 0.5, J0.y - 5, PISO + 4.2)], (26, 30), (2, -2), 200, 1,
           nome='P38 mas o Davi manda', soco=[(131.01, 0.08)], acao=ela_em(0, some=True),
           quem=dict(kromo=ator((J0.x - 1.6, J0.y - 5, 0.4), cara=alterna(128.38, 131.0, 'cantar_a', 'berro', 0.3) + [(131.1, 'vergonha')], gestos=[g(-1, ombro_d=2.4, abre_d=0.3), g(131.0, ombro_d=0.2)], z=PISO),
-                    davi=ator((J0.x + 1.8, J0.y - 5, -0.5), cara=[(0, 'desconfiado'), (130.95, 'bravo')], gestos=[g(-1), g(131.0, ombro_e=1.9, abre_e=-0.5, tronco=0.1)], z=PISO))),
+                    davi2=ator((J0.x + 1.8, J0.y - 5, -0.5), cara=[(0, 'desconfiado'), (130.95, 'bravo')], gestos=[g(-1), g(131.0, ombro_e=1.9, abre_e=-0.5, tronco=0.1)], z=PISO))),
 ]
 
 # P07a: a mãe passa a tranca (sala, de noite); fica no lugar da sala
