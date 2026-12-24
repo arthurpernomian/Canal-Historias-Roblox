@@ -1,5 +1,5 @@
 {
- "sobre": "S19 (24/12/2026) [usuário: \"No s19 quero no começo a música molina. eu preciso que bem na reviravolta caia o looping dessa música\"]: Molina (instrumental) no começo até ~34 s, antes da batida; Warm Nights no suspense; silêncio em 'A mão abriu'; a batida da Molina (35,55 s da música) cai em 'Não tinha montanha' (66,6 s do vídeo); corte seco no último 'Cachorro?'.",
+ "sobre": "S19 (24/12/2026) [usuário: \"No s19 quero no começo a música molina. eu preciso que bem na reviravolta caia o looping dessa música\"]: Molina (instrumental) no começo já no loop, sem a introdução [usuário: \"quero que a música já inicie no looping. sem essa mini intodução\"], até ~33 s; Warm Nights no suspense; silêncio em 'A mão abriu'; a batida da Molina (35,55 s da música) cai em 'Não tinha montanha' (66,6 s do vídeo); corte seco no último 'Cachorro?'.",
  "voz": "../narracao/narracao.mp3",
  "palavras": "../narracao/palavras.json",
  "cache": "../../../producao/som-cache",
@@ -52,10 +52,10 @@
    "ate": 122,
    "de_lado": "inicio",
    "ate_lado": "inicio",
-   "pos_s": 0,
+   "pos_s": 35.5,
    "entra_s": 0.05,
    "sai_s": 1.2,
-   "db": -4
+   "db": -6
   },
   {
    "musica": "warm",
