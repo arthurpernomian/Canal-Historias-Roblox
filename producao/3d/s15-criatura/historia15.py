@@ -734,9 +734,10 @@ H = [
                     gente3=ator(trilha=anda(-22, 506, -8, 507, 15.5, 18.6), cara=[(0, 'calma')]))),
     plano(18.52, 21.88, 'noite', [(0, 1500, 10), (0, 1580, 14)], [(0, 4300, 720), (0, 4300, 700)], (30, 34), (0, 0), 0, 1, nome='P06 de noite ela anda', curva='suave',
           acao=ela_em(4600, anda=220, olhos_de=lambda t: min(1.0, max(0.0, (t - 18.6) / 0.8)) * 40)),
-    plano(23.62, 25.48, 'noite', [(CAMA[0] + 8.8, CAMA[1] - 1.0, PISO + 5.0), (CAMA[0] + 8.0, CAMA[1] - 0.6, PISO + 4.4)], [(CAMA[0] + 3.6, CAMA[1], PISO + 0.6), (CAMA[0] + 3.6, CAMA[1], PISO + 0.6)], (22, 24), (0, 0), 120, 1,
+    plano(23.62, 25.48, 'noite', [(CAMA[0] + 11.0, CAMA[1] - 1.2, PISO + 2.8), (CAMA[0] + 10.0, CAMA[1] - 0.8, PISO + 2.6)], [(CAMA[0] + 4.2, CAMA[1], PISO + 1.2), (CAMA[0] + 4.2, CAMA[1], PISO + 1.2)], (22, 24), (0, 0), 120, 1,
           nome='P07b debaixo da cama', clima='noite', acao=ela_em(LONGE),
-          quem=dict(kromo=ator((CAMA[0] - 1.3, CAMA[1], W), cara=[(0, 'panico')], gestos=[g(-1, ombro_d=2.6, ombro_e=2.6, abre_d=0.3, abre_e=0.3)], deita=-FX, z=PISO + 0.55, treme=0.02))),
+          quem=dict(kromo=ator((CAMA[0] - 1.0, CAMA[1], FX), cara=[(0, 'psiu')], gestos=[g(-1, ombro_d=2.5, ombro_e=2.5, abre_d=0.25, abre_e=0.25, cab=-1.3)],
+                               deita=FX, z=PISO + 0.55, treme=0.02))),   # de bruços debaixo da cama, a cabeça para fora, olhando a câmera [usuário: "ele está deitado errado"]
     plano(25.56, 29.23, 'noite', [(6, 470, 16), (4, 466, 18)], [(0, 520, 2), (0, 540, 2)], (28, 32), (1, -1), 140, 1, nome='P08 uma crianca sai', soco=[(28.4, 0.08)],
           acao=ela_em(LONGE, olhos=30), quem=dict(kid1=ator(trilha=anda(-2, 488, 0, 511, 25.4, 29.4), cara=[(0, 'hipno')]))),
     # 3. a família e a pista ----------------------------------------------------------
