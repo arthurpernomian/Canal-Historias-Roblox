@@ -1,8 +1,8 @@
 # Estado da NUVEM
 
-Atualizado em 24/12/2026, 20h (KROMO · NUVEM, fim da sessão; a próxima continua daqui).
+Atualizado em 24/12/2026, 20h05 (KROMO · NUVEM, sessão nova).
 
-- **S15 agendado** 24/12 20h no Kromoverso: https://youtu.be/20_SMLdGzFY. Falta: conferir se ficou público e avisar o PC (limpeza, sem apagar o vídeo final).
+- **S15 público** desde 24/12 às 20h01 no Kromoverso [medido]: https://youtu.be/20_SMLdGzFY. Recado ao PC liberando a limpeza (sem apagar o vídeo final): `para-pc/20261224-2002-s15-publico.md`.
 - **S16:** falta pôr na descrição o autor do kit Desert Fortress (Nicolai Kilstrup, CC BY 4.0; links em `coordenacao/mensagens/para-nuvem/lidas/20261223-1900-s16-autor-do-kit.md`). O `postar_youtube.py` não edita descrição: usar a API (videos.update) ou pedir ao usuário no Studio.
 - **Fila do PC** [usuário: "S18 primeiro"]: S18 (tarefa 006) → S20 (008) → S19 (007); depois o S17 (roteiro e voz feitos pelo PC). Som final no Drive (`Kromo entregas`):
   - S18: `2026-12-23-s18-som-final-burning.mp3`;
