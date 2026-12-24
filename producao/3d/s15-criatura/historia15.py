@@ -352,7 +352,10 @@ def barcos_do_porto():
 def ilha_toda(cena, hora):
     MG.oceano(cena, 600, z=0.0)
     ela()
-    ILHA.monta((0, 430), LIVRES)
+    if not os.environ.get('SO_CASA'):                                  # SO_CASA=1: prova rápida da casa, sem a ilha
+        ILHA.monta((0, 430), LIVRES)
+    else:
+        ILHA.terreno()
     quarto_e_casa(cena)
     janela_vizinha()
     escola()
@@ -492,6 +495,7 @@ def sala(cena):
         bpy.context.scene.collection.objects.link(o)
         o.location, o.visible_camera = o0 + pos, False
     forma('lampiao_s', 'cilindro', o0 + V((-6, -2, 5.6)), C1.mat('lampiao_s', (1, 0.8, 0.5), 0.3, emite=(1.0, 0.65, 0.3), forca=10), vertices=12, radius=0.4, depth=1.2)
+    moveis_sala()
     realista()
 
 
@@ -572,6 +576,75 @@ def realista():
     print('texturas reais em', len(novos), 'materiais', flush=True)
 
 
+# ---------------------------------------------------------------- móveis de verdade [usuário, 24/12/2026: "A cama também, objetos. tente aproximar do
+# realismo com textura, luz sombra profundidade e modelos gratuitos, mas sem usar elementos muito pesados"]. Poly Haven (CC0), texturas 1k, malhas leves.
+
+CAMA_ESC = 1.15
+
+
+def _tira(pred):
+    for o in list(bpy.data.objects):
+        if pred(o):
+            bpy.data.objects.remove(o)
+
+
+def _mats(o):
+    return {sl.material.name.split('.')[0] for sl in o.material_slots if sl.material} if o.type == 'MESH' else set()
+
+
+def luz_area(nome, pos, alvo, tam, energia, cor):
+    l = bpy.data.lights.new(nome, 'AREA')
+    l.size, l.energy, l.color = tam, energia, cor
+    o = bpy.data.objects.new(nome, l)
+    bpy.context.scene.collection.objects.link(o)
+    o.location = pos
+    o.rotation_euler = (V(alvo) - V(pos)).to_track_quat('-Z', 'Y').to_euler()
+    o.visible_camera = False
+    return o
+
+
+def moveis_quarto(hora):
+    velhos = ('cama', 'colchao', 'coberta', 'travesseiro', 'pe_cama', 'mesinha', 'prateleira', 'livro')
+    _tira(lambda o: o.name.split('.')[0] in velhos or 'abajur' in _mats(o))
+    k = MG.kit
+    MG.poe(k('GothicBed_01'), (CAMA[0], CAMA[1], PISO), 0.0, CAMA_ESC, 'cama_real')
+    MG.poe(k('ClassicNightstand_01'), (CAMA[0], J0.y - 3.4, PISO), 0.0, 1.0, 'criado')
+    MG.poe(k('Lantern_01'), (CAMA[0] - 0.4, J0.y - 3.4, PISO + 0.70 * 3.5714), 0.4, 1.4, 'lampiao_mesa')
+    MG.poe(k('jug_01'), (CAMA[0] + 0.6, J0.y - 3.3, PISO + 0.70 * 3.5714), 1.2, 1.0, 'jarra')
+    MG.poe(k('Shelf_01'), (8.6, J0.y - 0.35, PISO), 0.0, 1.0, 'estante_q')
+    MG.poe(k('ceramic_vase_01'), (8.0, J0.y - 1.1, PISO + 2.08 * 3.5714), 0.0, 1.0, 'vaso')
+    MG.poe(k('decorative_book_set_01'), (9.6, J0.y - 1.0, PISO + 2.08 * 3.5714), math.pi / 2, 1.0, 'livros')
+    MG.poe(k('hanging_picture_frame_01'), (-2.0, J0.y - 17.7, PISO + 6.2), math.pi, 1.0, 'quadro')
+    for o in bpy.data.objects:                                         # a luz do abajur vai para o lampião do criado-mudo
+        if o.name.startswith('luz_abajur'):
+            o.location = (CAMA[0] - 0.4, J0.y - 3.4, PISO + 3.3)
+            o.data.energy = 120 if hora == 'noite' else 40
+    # luz que entra pela janela: de dia, branca e fria; de noite, azul e fraca (sombra macia no chão e na cama)
+    if hora == 'noite':
+        luz_area('janela_luz', (J0.x, J0.y + 6, J0.z + 3), (J0.x - 2, J0.y - 10, PISO), 6, 120, (0.55, 0.65, 1.0))
+    else:
+        luz_area('janela_luz', (J0.x, J0.y + 6, J0.z + 4), (J0.x - 2, J0.y - 10, PISO), 6, 1600, (0.85, 0.95, 1.0))
+
+
+def moveis_sala():
+    o0 = V((0, -9000, 0))
+    _tira(lambda o: o.name.split('.')[0] in ('mesa', 'mesa_pe', 'bule', 'estante', 'pote', 'cad_assento', 'cad_encosto', 'cad_balanco', 'lampiao_s'))
+    k = MG.kit
+    MG.poe(k('Rockingchair_01'), o0 + V((-10, 6, 0)), math.pi, 1.0, 'cadeira_vo')
+    MG.poe(k('WoodenTable_01'), o0 + V((-6, -2, 0)), 0.0, 1.0, 'mesa_real')
+    MG.poe(k('jug_01'), o0 + V((-7, -2, 0.55 * 3.5714)), 0.5, 1.2, 'jarra_s')
+    MG.poe(k('Lantern_01'), o0 + V((-4.5, -2, 0.55 * 3.5714)), 0.0, 1.6, 'lampiao_s2')
+    MG.poe(k('Shelf_01'), o0 + V((-15, -15.4, 0)), math.pi, 1.0, 'estante_s')
+    MG.poe(k('ceramic_vase_01'), o0 + V((-14, -14.8, 2.08 * 3.5714)), 0.0, 1.2, 'vaso_s')
+    MG.poe(k('ClassicNightstand_01'), o0 + V((-15.5, 6, 0)), math.pi / 2, 1.2, 'comoda_s')
+    for x in (-2, 8):
+        MG.poe(k('hanging_picture_frame_01'), o0 + V((x, -15.6, 7.5)), 0.0, 1.1, 'quadro_s')
+    for o in bpy.data.objects:
+        if o.name.startswith('sala_lampiao'):
+            o.location = o0 + V((-4.5, -2, 3.2))
+    luz_area('sala_janela', o0 + V((-9, 13, 9)), o0 + V((-6, -4, 0)), 5, 150, (1.0, 0.75, 0.55))   # luz quente rebatida da cortina
+
+
 def tranca(t0, t1):
     """A tranca desce nos suportes da porta (P07a)."""
     def acao(ctx, f, t):
@@ -638,6 +711,7 @@ K_JAN = (J0.x - 1.2, J0.y - 2.0, FR)                                   # o Kromo
 CAM_OMBRO = [(J0.x + 1.6, J0.y - 9.0, J0.z - 0.2), (J0.x + 1.2, J0.y - 7.0, J0.z - 0.3)]   # por cima do ombro, de dentro do quarto
 MIRA_MAR = [(J0.x - 2, J0.y + 400, J0.z + 30), (J0.x - 2, J0.y + 400, J0.z + 34)]
 CAMA = (-7.8, J0.y - 9.6)
+CAMA_TOPO = PISO + 0.52 * 3.5714 * 1.15                             # o colchão da cama nova (GothicBed_01)
 ANDA = 1.3                                                             # passo de quem anda devagar (unidades por segundo ~ 5)
 
 
@@ -660,9 +734,9 @@ H = [
                     gente3=ator(trilha=anda(-22, 506, -8, 507, 15.5, 18.6), cara=[(0, 'calma')]))),
     plano(18.52, 21.88, 'noite', [(0, 1500, 10), (0, 1580, 14)], [(0, 4300, 720), (0, 4300, 700)], (30, 34), (0, 0), 0, 1, nome='P06 de noite ela anda', curva='suave',
           acao=ela_em(4600, anda=220, olhos_de=lambda t: min(1.0, max(0.0, (t - 18.6) / 0.8)) * 40)),
-    plano(23.62, 25.48, 'noite', [(CAMA[0] + 1.6, CAMA[1] + 5.2, PISO + 1.3), (CAMA[0] + 1.2, CAMA[1] + 4.6, PISO + 1.2)], [(CAMA[0], CAMA[1] + 1.4, PISO + 0.9), (CAMA[0], CAMA[1] + 1.4, PISO + 0.9)], (22, 24), (0, 0), 120, 1,
+    plano(23.62, 25.48, 'noite', [(CAMA[0] + 8.8, CAMA[1] - 1.0, PISO + 5.0), (CAMA[0] + 8.0, CAMA[1] - 0.6, PISO + 4.4)], [(CAMA[0] + 3.6, CAMA[1], PISO + 0.6), (CAMA[0] + 3.6, CAMA[1], PISO + 0.6)], (22, 24), (0, 0), 120, 1,
           nome='P07b debaixo da cama', clima='noite', acao=ela_em(LONGE),
-          quem=dict(kromo=ator((CAMA[0], CAMA[1] - 3.0, 0), cara=[(0, 'panico')], gestos=[g(-1, ombro_d=2.6, ombro_e=2.6, abre_d=0.3, abre_e=0.3)], deita=-FX, z=PISO + 0.55, treme=0.02))),
+          quem=dict(kromo=ator((CAMA[0] - 1.3, CAMA[1], W), cara=[(0, 'panico')], gestos=[g(-1, ombro_d=2.6, ombro_e=2.6, abre_d=0.3, abre_e=0.3)], deita=-FX, z=PISO + 0.55, treme=0.02))),
     plano(25.56, 29.23, 'noite', [(6, 470, 16), (4, 466, 18)], [(0, 520, 2), (0, 540, 2)], (28, 32), (1, -1), 140, 1, nome='P08 uma crianca sai', soco=[(28.4, 0.08)],
           acao=ela_em(LONGE, olhos=30), quem=dict(kid1=ator(trilha=anda(-2, 488, 0, 511, 25.4, 29.4), cara=[(0, 'hipno')]))),
     # 3. a família e a pista ----------------------------------------------------------
@@ -672,13 +746,13 @@ H = [
           nome='P10a eu canto', acao=ela_em(LONGE),
           quem=dict(kromo=ator((J0.x, J0.y - 5, 0.3), cara=alterna(32.35, 34.42, 'cantar_a', 'riso'), gestos=[g(-1, ombro_d=2.4, abre_d=0.3), g(33.2, ombro_d=2.4, ombro_e=1.6, abre_d=0.5, abre_e=0.6, vira=0.3),
                                                                                                          g(33.9, ombro_d=2.5, ombro_e=0.4, vira=-0.3)], z=PISO, pulos=[(33.25, 0.35, 0.6)]))),
-    plano(34.46, 35.22, 'noite', [(CAMA[0] + 2.5, CAMA[1] - 1.5, PISO + 9.5), (CAMA[0] + 2.2, CAMA[1] - 1.0, PISO + 9.2)], [(CAMA[0], CAMA[1] + 1.6, PISO + 4.8), (CAMA[0], CAMA[1] + 1.6, PISO + 4.8)], (26, 30), (0, 0), 100, 1,
+    plano(34.46, 35.22, 'noite', [(CAMA[0] + 2.5, CAMA[1] - 1.5, CAMA_TOPO + 5.0), (CAMA[0] + 2.2, CAMA[1] - 1.0, CAMA_TOPO + 4.7)], [(CAMA[0], CAMA[1] + 1.6, CAMA_TOPO + 0.6), (CAMA[0], CAMA[1] + 1.6, CAMA_TOPO + 0.6)], (26, 30), (0, 0), 100, 1,
           nome='P10b ate dormindo', acao=ela_em(LONGE),
-          quem=dict(kromo=ator((CAMA[0], CAMA[1] - 3.0, 0), cara=alterna(34.46, 35.22, 'dorme', 'cantarola', 0.25), deita=-FX, z=PISO + 4.75))),
+          quem=dict(kromo=ator((CAMA[0], CAMA[1] - 3.0, 0), cara=alterna(34.46, 35.22, 'dorme', 'cantarola', 0.25), deita=-FX, z=CAMA_TOPO + 0.5))),
     plano(35.30, 36.90, 'sala', [(4, -9012, 5.6), (3.5, -9010.5, 5.4)], [(2, -9003, 5.6), (2, -9003, 5.6)], (28, 32), (-2, 2), 220, 1, nome='P11 a mae', soco=[(35.9, 0.07)],
           quem=dict(mae=ator((2, -9003, 0.0), cara=[(0, 'bravo')], gestos=[g(-1, ombro_d=0.15, ombro_e=0.15, abre_d=0.38, abre_e=0.38, tronco=-0.1)], fala=(35.3, 36.9)))),
     plano(36.93, 40.98, 'sala', [(-3.5, -8998.6, 5.4), (-4.6, -8997.8, 5.1)], [(-10, -8994, 5.0), (-10, -8994, 4.8)], (30, 34), (2, -1), 220, -1, nome='P12 a vo',
-          quem=dict(vo=ator((-10, -8994, 0.0), cara=[(0, 'simpatico'), (38.7, 'calma')], gestos=[g(-1, **SENTA, ombro_d=0.8, ombro_e=0.8)], z=0.95, fala=(37.4, 40.98)))),
+          quem=dict(vo=ator((-10, -8994, 0.0), cara=[(0, 'simpatico'), (38.7, 'calma')], gestos=[g(-1, **SENTA, ombro_d=0.8, ombro_e=0.8)], z=0.25, fala=(37.4, 40.98)))),
     plano(41.02, 46.72, 'noite', [(VIZ.x + 1.5, VIZ.y + 15, VIZ.z + 6), (VIZ.x + 0.8, VIZ.y + 9.5, VIZ.z + 5.8)], [(VIZ.x, VIZ.y - 4, VIZ.z + 5.2), (VIZ.x, VIZ.y - 4, VIZ.z + 5.2)], (30, 34), (0, 0), 120, 1,
           nome='P13 o bebe da vizinha', acao=ela_em(LONGE),
           quem=dict(vizinha=ator(trilha=[(40, VIZ.x - 1, VIZ.y - 4, FR + 0.25), (42.5, VIZ.x + 1, VIZ.y - 4, FR - 0.25), (45, VIZ.x - 1, VIZ.y - 4, FR + 0.25), (48, VIZ.x + 1, VIZ.y - 4, FR - 0.25)],
@@ -692,12 +766,12 @@ H = [
     plano(54.90, 57.02, 'dia', CAM_OMBRO, [(J0.x - 2, 3400, 760), (J0.x - 2, 3400, 780)], (38, 50), (0, 0), 180, 1, nome='P16 segundo dia', acao=ela_em(3400),
           quem=dict(kromo=ator(K_JAN, cara=[(0, 'choque2')], z=PISO, treme=0.01))),
     plano(57.06, 60.14, 'dia', [(4, 492, 4), (2, 484, 6)], [(0, 900, 300), (0, 900, 420)], (22, 20), (0, 0), 0, 1, nome='P17 terceiro dia', soco=[(58.8, 0.08)], acao=ela_em(1450)),
-    plano(60.18, 62.70, 'dia', [(CAMA[0] + 5, CAMA[1] - 7, PISO + 7), (CAMA[0] + 4, CAMA[1] - 5.5, PISO + 6.6)], [(CAMA[0], CAMA[1], PISO + 4.2), (CAMA[0] - 0.5, CAMA[1] + 2, PISO + 4.6)], (26, 30), (2, 0), 160, 1,
+    plano(60.18, 62.70, 'dia', [(CAMA[0] + 5, CAMA[1] - 7, CAMA_TOPO + 3.5), (CAMA[0] + 4, CAMA[1] - 5.5, CAMA_TOPO + 3.0)], [(CAMA[0], CAMA[1], CAMA_TOPO), (CAMA[0] - 0.5, CAMA[1] + 2, CAMA_TOPO + 0.4)], (26, 30), (2, 0), 160, 1,
           nome='P18 cama vazia', acao=ela_em(1450)),
     # 5. a crise ---------------------------------------------------------------------
-    plano(62.74, 65.26, 'noite', [(CAMA[0] + 4, CAMA[1] - 4, PISO + 7.5), (CAMA[0] + 3.2, CAMA[1] - 3, PISO + 7.4)], [(CAMA[0], CAMA[1] + 2, PISO + 7.2), (CAMA[0], CAMA[1] + 2, PISO + 7.4)], (26, 30), (0, 0), 90, 1,
+    plano(62.74, 65.26, 'noite', [(CAMA[0] + 4, CAMA[1] - 4, CAMA_TOPO + 3.6), (CAMA[0] + 3.2, CAMA[1] - 3, CAMA_TOPO + 3.5)], [(CAMA[0], CAMA[1] + 2, CAMA_TOPO + 3.0), (CAMA[0], CAMA[1] + 2, CAMA_TOPO + 3.2)], (26, 30), (0, 0), 90, 1,
           nome='P19 acordei', acao=ela_em(1450, olhos=40),
-          quem=dict(kromo=ator((CAMA[0], CAMA[1] + 2, 0), cara=[(0, 'dorme'), (63.4, 'tonto'), (64.6, 'neutro')], gestos=[g(-1, **SENTA), g(63.3, **SENTA, tronco=-0.1)], z=PISO + 2.7))),
+          quem=dict(kromo=ator((CAMA[0], CAMA[1] + 2, 0), cara=[(0, 'dorme'), (63.4, 'tonto'), (64.6, 'neutro')], gestos=[g(-1, **SENTA), g(63.3, **SENTA, tronco=-0.1)], z=CAMA_TOPO - 1.5))),
     plano(65.34, 67.18, 'noite', [(1.6 - 0, J0.y - 9.0 - 500, J0.z - 0.2), (1.2, J0.y - 7.0 - 500, J0.z - 0.3)], [(0, 0, 3.5), (0, 0, 3.5)], (55, 80), (0, 0), 100, 1, nome='P20 vi o Davi', acao=ela_em(1450, olhos=40), segue='davi_h',
           quem=dict(kromo=ator(K_JAN, cara=[(0, 'neutro'), (66.4, 'choque')], z=PISO), davi_h=ator(trilha=anda(-6, 492, 0, 508, 64.5, 68.0)))),
     plano(67.26, 70.14, 'noite', [(1.5, 6.5, 4.6), (1.2, 6.0, 4.5)], [(0, 0, 4.4), (0, 0, 4.4)], (32, 36), (0, 0), 160, 1, nome='P21 olhos brancos', segue='davi_h', acao=ela_em(1450, olhos=40),
@@ -825,6 +899,7 @@ def lugar_ilha(hora):
     def f(cena):
         ilha_toda(cena, hora)
         cortinas_da_casa()
+        moveis_quarto(hora)
         realista()
     return f
 
