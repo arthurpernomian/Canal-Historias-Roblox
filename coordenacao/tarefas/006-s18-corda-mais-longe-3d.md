@@ -7,6 +7,8 @@
 
 ## Pedido
 
+**Ordem (24/12/2026):** é o **primeiro** da fila [usuário: "S18 primeiro"], antes do S20 e do S19.
+
 Vai antes do S15 e do S17 [usuário: "Antes desses outros eu quero recriar a história do my heel wouldn't lift"].
 - História, ficha e primeira cena: `roteiros/s18-a-corda-mais-longe/historia.md`.
 - Voz: `narracao/narracao.mp3` e `palavras.json` (134,7 s).

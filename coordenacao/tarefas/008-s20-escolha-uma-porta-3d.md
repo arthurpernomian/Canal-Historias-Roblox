@@ -7,6 +7,8 @@
 
 ## Pedido
 
+**Ordem (24/12/2026):** vem **depois do S18** [usuário: "S18 primeiro"] e antes do S19.
+
 **Vai antes do S18 e do S19** [usuário: "Antes desses eu quero fazer um outro antes"]. O som foi aprovado com a Numbers só instrumental e 8% mais alta [usuário: "S20 mantem o numbers, mas 8% mais alto"].
 - História, personagens, desafios e resgate: `roteiros/s20-escolha-uma-porta/historia.md`. A ideia vem da referência "Pick A Door With Them!" (Drive). Os desafios, os personagens e as falas são nossos: **nada do palhaço, da festa, da pizza ou do monstro de quatro patas**.
 - Voz: `narracao/narracao.mp3` e `palavras.json` (130,2 s).
