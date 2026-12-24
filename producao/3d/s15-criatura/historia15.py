@@ -52,6 +52,7 @@ VIZ = V((31, 405, TERRACO))                                         # a fachada 
 ESCOLA = V((-86, 492, 0))                                           # a escola, de costas para o mar
 PIER_X = 24.0                                                       # o píer do pescador
 LIVRES = [(-38, 38, 380, 1200), (-27, 27, 352, 412), (20, 45, 380, 428), (-125, -48, 455, 540), (14, 36, 480, 700)]
+BARCO_COMP, BARCO_CALADO = 13.0, 0.9                               # o barco: comprimento (com os remos abertos) e quanto afunda
 BARCO_Y = 1250.0                                                    # no mar, onde o Kromo alcança o Davi
 ELA_MAR = 3000.0                                                    # no mar, onde ela está
 
@@ -131,6 +132,13 @@ def pijama(nome, c1, c2, cabelo, cor_cab, pele, menina_=False, oculos=False):
     F = 0.32
     J = G._tronco(nome, G.listras((c1, c2), 6), F, pele, M.B._membro([(1, c1)], c1, pele, F), M.B._membro([(0.9, c1), (1, '#f2f2f2')], c1, '#e8e8e8', F))
     cabelo(J, cor_cab)
+    if cabelo is G.de_lado:                                            # uma touca da cor do cabelo por baixo: fecha os vãos entre as mechas e a cabeça [usuário, 24/12/2026]
+        tom = {'castanho': '#3a2516', 'negro': '#120d0a'}.get(cor_cab, '#3a2516')
+
+        def touca(c):
+            o = forma(J['nome'] + '_touca', 'esfera', c + V((0, 0.10, 0.22)), mat('touca_' + tom, tom, 0.6), segments=32, ring_count=16, radius=1.0)
+            o.scale = (0.64, 0.62, 0.52)
+        G.na_cabeca(J, touca)
     G.L.peca(J, 'gola_pij', (2.08, 1.10, 0.18), (0, 0, 3.92), c2, redondo=0.06)
     for z in (3.5, 3.0, 2.5):
         G.L.botao(J, (0, -0.56, z), 0.05, '#f7f5f3')
@@ -371,7 +379,7 @@ def ilha_toda(cena, hora):
     escola()
     pier()
     barcos_do_porto()
-    caixa('caixote_praia', (2.6, 2.6, 1.6), (0, 500, 0.8), C1.madeira('caixote', (0.36, 0.24, 0.13), 4))
+    MG.poe(MG.kit('wooden_crate_01'), (0, 500, 0.0), 0.15, 1.3, 'caixote_praia')     # caixote de verdade (Poly Haven), não um bloco liso
     assoalho('viz_chao', VIZ.x - 9.8, VIZ.x + 9.8, VIZ.y - 9.3, VIZ.y + 0.3, VIZ.z + 0.45, semente=7)   # o piso de tábuas também no quartinho da vizinha
     if hora == 'noite':
         janelas_em_contagem()
@@ -417,41 +425,28 @@ def limiar(pontos):
 
 
 def barco_do_avo():
-    """Barquinho de madeira a remo: casco de tábuas, dois bancos e os remos. Frente para +y."""
-    tab = C1.madeira('barco15', (0.30, 0.18, 0.10), 7)
-    pin = C1.mat('barco_pintura', (0.10, 0.28, 0.38), 0.6)
+    """O barco do avô: "Old Rowboat", de TooManyDemons (Sketchfab, CC BY), preparado por preparar_barco.py. Frente para +y; remos do próprio modelo."""
+    arq = os.path.join(os.environ['LOCALAPPDATA'], 'kromo3d-cache', 's15', 'barco.blend')
+    with bpy.data.libraries.load(arq) as (de, para):
+        para.objects = ['barco_remo']
+    b = para.objects[0]
+    bpy.context.scene.collection.objects.link(b)
     raiz = bpy.data.objects.new('barco', None)
     bpy.context.scene.collection.objects.link(raiz)
-    pecas = [caixa('casco_fundo', (5.2, 12, 0.5), (0, 0, -0.6), tab),
-             caixa('casco_e', (0.5, 12, 2.2), (-2.8, 0, 0.3), pin), caixa('casco_d', (0.5, 12, 2.2), (2.8, 0, 0.3), pin),
-             caixa('casco_tras', (6, 0.5, 2.2), (0, -6.1, 0.3), pin), caixa('banco1', (5.4, 1.4, 0.4), (0, -2.5, 0.5), tab),
-             caixa('banco2', (5.4, 1.4, 0.4), (0, 3.0, 0.5), tab), caixa('borda_e', (0.7, 12.2, 0.3), (-2.8, 0, 1.45), tab),
-             caixa('borda_d', (0.7, 12.2, 0.3), (2.8, 0, 1.45), tab)]
-    pr = forma('casco_proa', 'cone', (0, 7.2, 0.3), pin, vertices=4, radius1=3.95, radius2=0.2, depth=2.6, giro=(-math.pi / 2, 0, math.pi / 4))
-    pr.scale = (1, 0.6, 1)
-    pecas.append(pr)
-    for o in pecas:
-        o.parent = raiz
-    remos = []
-    for s in (-1, 1):
-        r = bpy.data.objects.new('remo_pivo', None)
-        bpy.context.scene.collection.objects.link(r)
-        r.location, r.parent = (s * 2.9, -1.0, 1.5), raiz
-        cabo = forma('remo_cabo', 'cilindro', (s * 2.9 + s * 3.0, -1.0, 0.3), tab, giro=(0, s * math.radians(70), 0), vertices=8, radius=0.13, depth=8)
-        pa = caixa('remo_pa', (1.2, 0.2, 2.4), (s * 2.9 + s * 6.2, -1.0, -1.0), tab)
-        for o in (cabo, pa):
-            o.parent = r
-            o.location -= V((s * 2.9, -1.0, 1.5))
-        remos.append(r)
-    PROPS['barco'], PROPS['remos'] = raiz, remos
+    k = BARCO_COMP / max(b.dimensions.y, 1e-6)
+    b.scale = (k, k, k)
+    b.rotation_euler.z = math.pi                                        # a proa do modelo aponta para -y
+    b.location = (0, 0, -BARCO_CALADO)
+    b.parent = raiz
+    PROPS['barco'], PROPS['remos'] = raiz, []
     raiz.location = (0, -5000, -60)                                    # fora de vista até o plano dele
     return raiz
-
 
 def mar_noite(cena):
     MG.oceano(cena, 600, z=0.0)
     ela()
-    ILHA.monta((0, 430), LIVRES)
+    if not os.environ.get('SO_CASA'):
+        ILHA.monta((0, 430), LIVRES)
     C1.JANELA = J0
     barco_do_avo()
     realista()
@@ -646,7 +641,8 @@ def moveis_quarto(hora):
             o.location.z -= 1.5
     _tira(lambda o: o.name.split('.')[0] in velhos or 'abajur' in _mats(o))
     k = MG.kit
-    MG.poe(k('GothicBed_01'), (CAMA[0], CAMA[1], PISO), 0.0, CAMA_ESC, 'cama_real')
+    cm = MG.poe(k('GothicBed_01'), (CAMA[0], CAMA[1], PISO), 0.0, CAMA_ESC, 'cama_real')
+    cm.scale.z *= CAMA_ALTA
     MG.poe(k('ClassicNightstand_01'), (CAMA[0], J0.y - 3.4, PISO), 0.0, 1.0, 'criado')
     MG.poe(k('Lantern_01'), (CAMA[0] - 0.4, J0.y - 3.4, PISO + 0.70 * 3.5714), 0.4, 1.4, 'lampiao_mesa')
     MG.poe(k('jug_01'), (CAMA[0] + 0.6, J0.y - 3.3, PISO + 0.70 * 3.5714), 1.2, 1.0, 'jarra')
@@ -723,19 +719,36 @@ def props(J, meus):
     C1._contorno_so_na_camera()
     if 'vizinha' in J:                                                  # o bebê enrolado na manta, no colo
         b = M.r6.vazio('bebe', (0, 0, 0))
-        forma('bebe_manta', 'esfera', (0, 0, 0), C1.mat('manta', (0.78, 0.86, 0.95), 0.95), segments=20, ring_count=12, radius=0.9).parent = b
+        forma('bebe_manta', 'esfera', (0, 0, 0), tex_real('manta', 'knitted_fleece', 0.9, (0.85, 0.95, 1.15)), segments=20, ring_count=12, radius=0.9).parent = b
         bpy.data.objects['bebe_manta'].scale = (1.0, 0.8, 1.35)
         forma('bebe_cabeca', 'esfera', (0, -0.2, 1.05), C1.mat('bebe_pele', (0.95, 0.72, 0.58), 0.6), segments=16, ring_count=10, radius=0.48).parent = b
         Ob.poe_em(b, J['vizinha'], 'tronco', (0.35, -0.95, 3.2), (0, math.radians(-30), 0))
     if 'pescador' in J:                                                 # a vara por cima do ombro, apontando para trás (para o mar)
         v = forma('vara', 'cilindro', (0, 0, 0), C1.mat('vara', (0.25, 0.16, 0.08), 0.5), vertices=8, radius=0.07, depth=12, giro=(math.radians(-55), 0, 0))
         Ob.poe_em(v, J['pescador'], 'ombro_d', (-1.5, 3.5, 6.0))
-    if 'davi' in J:                                                     # o livro (P09)
-        lv = caixa('livro_davi', (1.4, 0.25, 1.8), (0, 0, 0), C1.mat('capa', (0.6, 0.15, 0.12), 0.6), chanfro=0.04)
-        Ob.poe_em(lv, J['davi'], 'tronco', (0, -1.3, 2.9), (math.radians(-60), 0, 0))
-    if 'vo' in J:                                                       # as agulhas e o tricô no colo
-        t = caixa('trico', (1.6, 0.3, 1.0), (0, 0, 0), C1.mat('trico', (0.75, 0.25, 0.45), 0.95), chanfro=0.12)
-        Ob.poe_em(t, J['vo'], 'tronco', (0, -1.2, 2.5), (math.radians(-40), 0, 0))
+    if 'davi' in J:                                                     # o livro (P09): um livro de verdade do Poly Haven, não um bloco
+        lv = MG.poe(MG.kit('decorative_book_set_01', 'book_softcover_01_cover88'), (0, 0, 0), 0.0, 1.7, 'livro_davi')
+        Ob.poe_em(lv, J['davi'], 'tronco', (0, -1.25, 2.75), (math.radians(-60), 0, math.pi / 2))
+    if 'vo' in J:                                                       # o tricô no colo: pano de tricô de verdade (malha caída), agulhas e o novelo
+        la = tex_real('trico_la', 'knitted_fleece', 0.9, (1.1, 0.45, 0.7))
+        bpy.ops.mesh.primitive_grid_add(x_subdivisions=16, y_subdivisions=12, size=1, location=(0, 0, 0))
+        pano = bpy.context.object
+        pano.name, pano.scale = 'trico', (1.7, 1.2, 1)
+        for v in pano.data.vertices:                                    # cai pelos lados do colo, com ondas
+            v.co.z = -0.55 * (abs(v.co.x) * 2) ** 2 + 0.04 * math.sin(v.co.y * 19) + 0.03 * math.sin(v.co.x * 23)
+        pano.modifiers.new('grossura', 'SOLIDIFY').thickness = 0.06
+        pano.modifiers.new('liso', 'SUBSURF').levels = 1
+        bpy.ops.object.shade_smooth()
+        pano.data.materials.append(la)
+        Ob.poe_em(pano, J['vo'], 'tronco', (0, -1.2, 2.15), (math.radians(-15), 0, 0))
+        metal = C1.mat('agulha', (0.75, 0.72, 0.68), 0.25, 1.0)
+        for sx in (-1, 1):
+            ag = forma('agulha', 'cilindro', (0, 0, 0), metal, giro=(0, math.radians(90 + sx * 25), 0), vertices=8, radius=0.04, depth=1.8)
+            Ob.poe_em(ag, J['vo'], 'tronco', (sx * 0.25, -1.45, 2.55))
+        nov = forma('novelo_vo', 'esfera', (0, 0, 0), la, segments=24, ring_count=16, radius=0.45)
+        nov.modifiers.new('fios', 'DISPLACE').texture = bpy.data.textures.new('fios_novelo', 'WOOD')
+        nov.modifiers['fios'].strength = 0.05
+        MG.poe(MG.kit('wicker_basket_02'), (J['vo']['raiz'].location.x + 2.6, J['vo']['raiz'].location.y - 1.0, 0), 0.4, 2.2, 'cesto_la')
     if 'kromo' in J and any(p['nome'] in ('P29 contei', ) for p in meus):
         pass
 
@@ -751,7 +764,8 @@ K_JAN = (J0.x - 1.2, J0.y - 2.0, FR)                                   # o Kromo
 CAM_OMBRO = [(J0.x + 1.6, J0.y - 9.0, J0.z - 0.2), (J0.x + 1.2, J0.y - 7.0, J0.z - 0.3)]   # por cima do ombro, de dentro do quarto
 MIRA_MAR = [(J0.x - 2, J0.y + 400, J0.z + 30), (J0.x - 2, J0.y + 400, J0.z + 34)]
 CAMA = (-7.8, J0.y - 9.6)
-CAMA_TOPO = PISO + 0.52 * 3.5714 * 1.15                             # o colchão da cama nova (GothicBed_01)
+CAMA_ALTA = 1.5                                                     # a cama é antiga e alta: o Kromo cabe embaixo sem atravessar o cobertor [usuário, 24/12/2026]
+CAMA_TOPO = PISO + 0.52 * 3.5714 * 1.15 * CAMA_ALTA                 # o colchão da cama nova (GothicBed_01)
 ANDA = 1.3                                                             # passo de quem anda devagar (unidades por segundo ~ 5)
 
 
@@ -837,14 +851,14 @@ H = [
                                pulos=[(92.2, 0.3, 0.4)], z=-0.4))),
     plano(95.31, 99.11, 'mar', [(2.5, BARCO_Y + 9, 1.8), (2.0, BARCO_Y + 10.5, 1.7)], [(0, BARCO_Y + 16, 1.0), (0, BARCO_Y + 16, 1.0)], (34, 40), (0, 0), 200, 1, nome='P27 o Davi piscou',
           soco=[(97.16, 0.06)], acao=ela_em(ELA_MAR, olhos=0),
-          quem=dict(davi2=ator((0, BARCO_Y + 16, 0.0), cara=[(0, 'tonto'), (96.2, 'choque2'), (97.16, 'vergonha')], gestos=[g(-1, ombro_d=1.6, ombro_e=1.6, abre_d=0.4, abre_e=0.4)], z=-3.0,
+          quem=dict(davi2=ator((0, BARCO_Y + 16, 0.0), cara=[(0, 'tonto'), (96.2, 'choque2'), (97.16, 'vergonha')], gestos=[g(-1, ombro_d=0.3, ombro_e=0.3, abre_d=0.7, abre_e=0.7)], z=-3.0,
                                 fala=(97.16, 99.11)))),
     plano(99.15, 101.10, 'mar', [(5, 12, 6), (4, 10, 5.5)], [(0, -20, 3), (0, -22, 3)], (26, 24), (0, 0), 200, -1, nome='P28 voltamos', segue='kromo',
           acao=junto(ela_em(ELA_MAR, olhos=0), barco_segue(anda(0, BARCO_Y - 20, 0, BARCO_Y - 60, 99.0, 101.3, giro=0.0))),
           quem=dict(kromo=ator(trilha=anda(0, BARCO_Y - 17.5, 0, BARCO_Y - 57.5, 99.0, 101.3, giro=0.0), cara=alterna(99.15, 101.1, 'cantar_a', 'riso'), gestos=remada(99.0, 101.3), z=-1.0),
                     davi2=ator(trilha=anda(0, BARCO_Y - 23.5, 0, BARCO_Y - 63.5, 99.0, 101.3, giro=0.0), cara=alterna(99.15, 101.1, 'cantar_b', 'riso', 0.4), gestos=[g(-1, **SENTA)], z=-1.0))),
     # 7. a revelação em contagem -----------------------------------------------------
-    plano(101.14, 103.02, 'dia', [(4, 477, 14), (2, 475, 15)], [(0, 500, 5.5), (0, 500, 6)], (24, 26), (2, -2), 240, 1, nome='P29 contei', acao=ela_em(1450),
+    plano(101.14, 103.02, 'dia', [(4, 487, 8.5), (2.5, 486, 9.0)], [(0, 500, 5.6), (0, 500, 5.9)], (24, 26), (2, -2), 240, 1, nome='P29 contei', acao=ela_em(1450),
           quem=dict(kromo=ator((0, 500, 0.0), cara=[(0, 'orgulho'), (102.2, 'empolgado')], gestos=[g(-1, ombro_d=2.4, abre_d=0.3), g(102.1, ombro_d=2.6, ombro_e=2.0, abre_e=0.4)], z=PRAIA + 1.6),
                     gente1=ator((-6, 490, FX + 0.4), cara=[(0, 'choque2')]), gente2=ator((6, 491, W - 0.4), cara=[(0, 'desconfiado')]),
                     gente3=ator((-9, 484, FX + 0.6), cara=[(0, 'uau')]), gente5=ator((8, 485, W - 0.6), cara=[(0, 'calma')]))),
