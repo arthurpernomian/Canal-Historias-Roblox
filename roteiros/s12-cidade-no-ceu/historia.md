@@ -167,7 +167,7 @@ A música começa no 1º segundo (regra do Kromo Lore).
 
 ## O som
 
-Fundo padrão do canal no 3D (`cerebro/musicas-3d.md`): a **Numbers, na versão cantada** [usuário, 18/12], ou outra que o usuário escolher. O mapa vai
+Fundo padrão do canal no 3D (`cerebro/musicas-3d.md`): a **Numbers, só o instrumental** [usuário, regra de 24/12], ou outra que o usuário escolher. O mapa vai
 para `som-3d/` quando a voz estiver pronta.
 
 | Trecho | Camadas da música | Efeitos presos à palavra |

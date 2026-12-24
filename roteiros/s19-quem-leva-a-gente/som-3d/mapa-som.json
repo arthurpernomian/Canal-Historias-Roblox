@@ -1,5 +1,5 @@
 {
- "sobre": "S19, fundo Warm Nights (24/12/2026, NUVEM) [minha escolha]: música até 'a mão abriu', silêncio na descoberta, volta baixa em 'era um brinquedo' e corta seco no último 'Cachorro?'.",
+ "sobre": "S19 (24/12/2026) [usuário: \"No S19 o começo do vídeo tem que ser o looping. esse pedaço que você colocou no começo tem que vir antes da reviravolta e quando a reviravolta aparecer, o looping volta junto\"]: só a Molina (instrumental). Começa no loop (35,5 s da música). Em \"Naquela noite, eu não dormi\" (50,5 s do vídeo) entra o trecho de 74,57 s da música, até a reviravolta. Em \"Não tinha montanha\" (66,6 s) o loop volta do começo (35,5 s). Corte seco no último \"Cachorro?\".",
  "voz": "../narracao/narracao.mp3",
  "palavras": "../narracao/palavras.json",
  "cache": "../../../producao/som-cache",
@@ -9,9 +9,9 @@
  "lufs_final": -11,
  "cauda_s": 0.8,
  "musicas": {
-  "warm": {
-   "arquivo": "../../../producao/som-cache/musica/warm_nights-loop.wav",
-   "credito": "warm nights (loop do Drive, Músicas/Loops); música com dono, fora do git"
+  "molina": {
+   "arquivo": "../../../producao/som-cache/musica/molina-instrumental.wav",
+   "credito": "molina - hey kids (slowed), só o instrumental (Demucs); música com dono, fora do git"
   }
  },
  "efeitos": {
@@ -43,26 +43,38 @@
  },
  "trilha": [
   {
-   "musica": "warm",
+   "musica": "molina",
    "de": 0,
-   "ate": 227,
+   "ate": 180,
    "de_lado": "inicio",
    "ate_lado": "inicio",
-   "pos_s": 0,
-   "entra_s": 0.05,
-   "sai_s": 0.3,
-   "db": -5
+   "pos_s": 35.5,
+   "entra_s": 0.02,
+   "sai_s": 0.4,
+   "db": -6
   },
   {
-   "musica": "warm",
-   "de": 276,
+   "musica": "molina",
+   "de": 180,
+   "ate": 233,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 74.57,
+   "entra_s": 0.4,
+   "sai_s": 0.05,
+   "db": -5,
+   "corte_seco": true
+  },
+  {
+   "musica": "molina",
+   "de": 233,
    "ate": 358,
    "de_lado": "inicio",
    "ate_lado": "inicio",
-   "pos_s": 0,
-   "entra_s": 1.5,
+   "pos_s": 35.47,
+   "entra_s": 0.02,
    "sai_s": 0.05,
-   "db": -10,
+   "db": -5,
    "corte_seco": true
   }
  ],
