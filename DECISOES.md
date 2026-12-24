@@ -1749,3 +1749,4 @@ mude de sessão".
 - **24/12/2026 — S16: autor do kit Desert Fortress** (pelo PC): Nicolai Kilstrup, CC BY 4.0. Falta pôr na descrição do S16 no YouTube.
 
 - **24/12/2026, S15 bloqueado no mundo todo** pela reivindicação da "It's just a burning memory" (The Caretaker) [observado no Studio, print do usuário]. [usuário: "Vamos ter que trocar a música"] e depois: "Coloque a música seven weeks instrumental loop. Coloque a música da criatura mais alta e num ponto que ela a voz dela está fazendo alguma melodia". A Burning Memory sai dos vídeos (S15 e S18).
+- 24/12/2026: o usuário apagou o S15 bloqueado (20_SMLdGzFY) [usuário: "Não, já apaguei. Falou que a música não pode"].
