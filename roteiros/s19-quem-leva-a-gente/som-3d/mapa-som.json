@@ -1,5 +1,5 @@
 {
- "sobre": "S19 (24/12/2026) [usuário: \"No s19 quero no começo a música molina. eu preciso que bem na reviravolta caia o looping dessa música\"]: Molina (instrumental) no começo já no loop, sem a introdução [usuário: \"quero que a música já inicie no looping. sem essa mini intodução\"], até ~33 s; Warm Nights no suspense; silêncio em 'A mão abriu'; a batida da Molina (35,55 s da música) cai em 'Não tinha montanha' (66,6 s do vídeo); corte seco no último 'Cachorro?'.",
+ "sobre": "S19 (24/12/2026) [usuário: \"Eu não quero que você coloque essa outra música no meio. deixe só uma música e faça a adequação necessária para acertar o looping no momento de reviravolta\"]: só a Molina (instrumental), do começo ao fim, sem corte. Começa já no loop (74,57 s da música). A pausa natural da música (130 a 141 s) cai no suspense da crise, e a batida que volta depois dela (141,15 s da música) cai em \"Não tinha montanha\" (66,6 s do vídeo). Corte seco no último \"Cachorro?\".",
  "voz": "../narracao/narracao.mp3",
  "palavras": "../narracao/palavras.json",
  "cache": "../../../producao/som-cache",
@@ -9,10 +9,6 @@
  "lufs_final": -11,
  "cauda_s": 0.8,
  "musicas": {
-  "warm": {
-   "arquivo": "../../../producao/som-cache/musica/warm_nights-loop.wav",
-   "credito": "warm nights (loop do Drive, Músicas/Loops); música com dono, fora do git"
-  },
   "molina": {
    "arquivo": "../../../producao/som-cache/musica/molina-instrumental.wav",
    "credito": "molina - hey kids (slowed), só o instrumental (Demucs); música com dono, fora do git"
@@ -49,35 +45,13 @@
   {
    "musica": "molina",
    "de": 0,
-   "ate": 122,
-   "de_lado": "inicio",
-   "ate_lado": "inicio",
-   "pos_s": 35.5,
-   "entra_s": 0.05,
-   "sai_s": 1.2,
-   "db": -6
-  },
-  {
-   "musica": "warm",
-   "de": 122,
-   "ate": 227,
-   "de_lado": "inicio",
-   "ate_lado": "inicio",
-   "pos_s": 0,
-   "entra_s": 1.0,
-   "sai_s": 0.3,
-   "db": -5
-  },
-  {
-   "musica": "molina",
-   "de": 233,
    "ate": 358,
    "de_lado": "inicio",
    "ate_lado": "inicio",
-   "pos_s": 35.45,
+   "pos_s": 74.57,
    "entra_s": 0.05,
    "sai_s": 0.05,
-   "db": -4,
+   "db": -5,
    "corte_seco": true
   }
  ],
