@@ -19,7 +19,13 @@ def criar(qual='s18'):
     raiz, arm, corpo = C._corpo()
     for nome in ('L.Arm_U_018', 'R.Arm_U_040', 'L.Arm_L_019', 'R.Arm_L_041'):      # braços compridos demais, as mãos chegam perto do chão
         if nome in arm.pose.bones:
-            arm.pose.bones[nome].scale = (1.0, 1.2, 1.0)
+            arm.pose.bones[nome].scale = (1.0, 1.1, 1.0)
+    from mathutils import Vector
+    # nosso, não o SCP: boca fechada (o queixo sobe) e a cabeça menos tombada, empurrada para a frente
+    jaw = float(os.environ.get('S18_JAW', '-28'))
+    C._gira_osso(arm, 'Face.Jaw_066', (arm.matrix_world.to_3x3() @ arm.pose.bones['Face.Jaw_066'].x_axis).normalized(), jaw)
+    C._gira_osso(arm, 'head_065', Vector((0, 1, 0)), -22)
+    C._gira_osso(arm, 'Neck02_064', Vector((1, 0, 0)), 10)
     for o in corpo:                                                                  # pele mais branca e fria
         for m in o.data.materials:
             for n in m.node_tree.nodes:

@@ -3,3 +3,8 @@
 - "Realistic creepy skinny monster" por DiploDog (https://sketchfab.com/filt7013), CC BY 4.0:
   https://sketchfab.com/3d-models/realistic-creepy-skinny-monster-6e9d592c005c444f84f43ec10497aed2
   (o monstro; sem o vermelho da textura, braços baixados e esticados em `monstro_sf.py`)
+
+**Escolhido pelo usuário (24/12/2026, 18h34: "Gostei desse"):** o corpo de `monstro_scp.py` (boca aberta, cabeça menos tombada, braços até o chão).
+O modelo do DiploDog fica guardado como reserva.
+- "SCP:Secret Laboratory - SCP-096 Remodeled" por Sealife Fan 3 (Sketchfab), CC BY 4.0.
+- SCP-096, do SCP Wiki (https://scp-wiki.wikidot.com/scp-096), CC BY-SA 3.0: o crédito vai na descrição do vídeo.
