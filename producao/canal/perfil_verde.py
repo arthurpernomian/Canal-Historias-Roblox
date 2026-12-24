@@ -7,7 +7,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-PARADAS = [(0.0, (196, 232, 160)), (0.35, (150, 214, 110)), (0.62, (72, 160, 72)), (0.82, (22, 96, 56)), (1.0, (14, 78, 50))]   # medidas na imagem do usuário
+PARADAS = [(0.0, (88, 170, 80)), (0.45, (40, 124, 62)), (0.8, (18, 88, 52)), (1.0, (12, 68, 44))]   # a metade escura do degradê da imagem do usuário [usuário: "a parte mais escura do degrade"]
 
 
 def cor(t):
