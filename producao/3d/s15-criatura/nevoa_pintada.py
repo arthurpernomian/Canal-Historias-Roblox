@@ -52,10 +52,17 @@ def compositor(cena, cor=COR, k_alto=K_ALTO, k_baixo=K_BAIXO, h_baixo=H_BAIXO):
     vl.use_pass_z = True
     vl.use_pass_position = True
     cena.render.use_compositing = True
-    g = bpy.data.node_groups.new('nevoa_pintada', 'CompositorNodeTree')
-    g.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+    g = cena.compositing_node_group
+    if g is None:                                       # sem acabamento: um grupo só com a névoa
+        g = bpy.data.node_groups.new('nevoa_pintada', 'CompositorNodeTree')
+        g.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+        g.nodes.new('CompositorNodeRLayers')
+        saida = g.nodes.new('NodeGroupOutput')
+        g.links.new(g.nodes[0].outputs['Image'], saida.inputs[0])
+        cena.compositing_node_group = g
     n, ln = g.nodes, g.links
-    rl = n.new('CompositorNodeRLayers')
+    rl = next(x for x in n if x.bl_idname == 'CompositorNodeRLayers')
+    usam = [l.to_socket for l in rl.outputs['Image'].links]   # a névoa entra antes do acabamento (brilho, vinheta, cor)
 
     def mat(op, a, b=None, c=None):
         m = n.new('ShaderNodeMath')
@@ -87,9 +94,8 @@ def compositor(cena, cor=COR, k_alto=K_ALTO, k_baixo=K_BAIXO, h_baixo=H_BAIXO):
     ln.new(fator, _entrada(mx, 'Factor', 'VALUE'))
     ln.new(rl.outputs['Image'], _entrada(mx, 'A', 'RGBA'))
     _entrada(mx, 'B', 'RGBA').default_value = (*cor, 1)
-    saida = n.new('NodeGroupOutput')
-    ln.new(mx.outputs[2], saida.inputs[0])
-    cena.compositing_node_group = g
+    for s_ in usam:
+        ln.new(mx.outputs[2], s_)
 
 
 def aplica(cena, cor=COR, faixa=CEU, **kw):

@@ -503,7 +503,7 @@ def casa_kromo_fora(y, piso, L, Hj, jz):
     caixa('k_chamine_topo', (13, 13, 3), (W / 2 - 22, meio - 10, topo + sub + 21), pedra)
 
 
-def quarto():
+def quarto(com_kromo=True):
     """Parede de tábuas com a janela (moldura, vidro e cortinas), cama, prateleira, luminária; o Kromo de costas, olhando o mar."""
     antes = set(bpy.data.objects)
     j = V((0, 0, 0))
@@ -569,10 +569,11 @@ def quarto():
     caixa_q.scale = (0.3, 0.3, 0.3)                                   # o quarto na escala do Kromo (janela na altura dos olhos)
     caixa_q.location = JANELA
     # o Kromo, de costas, olhando pela janela
-    import blocos as B
-    J = B.kromo(base=(JANELA.x - 1.2, JANELA.y - 2.0, JANELA.z - 4.5), nome='kromo')   # um pouco de lado: a câmera passa por cima do ombro
-    J['raiz'].rotation_euler.z = math.pi                               # de frente para +y (o mar)
-    _contorno_so_na_camera()
+    if com_kromo:                                                      # nos outros planos (historia15.py) o Kromo vem do motor
+        import blocos as B
+        J = B.kromo(base=(JANELA.x - 1.2, JANELA.y - 2.0, JANELA.z - 4.5), nome='kromo')   # um pouco de lado: a câmera passa por cima do ombro
+        J['raiz'].rotation_euler.z = math.pi                               # de frente para +y (o mar)
+        _contorno_so_na_camera()
     return JANELA.z - 4.5
 
 
