@@ -1,5 +1,5 @@
 {
- "sobre": "S19 (24/12/2026) [usuário: \"Eu não quero que você coloque essa outra música no meio. deixe só uma música e faça a adequação necessária para acertar o looping no momento de reviravolta\"]: só a Molina (instrumental), do começo ao fim, sem corte. Começa já no loop (74,57 s da música). A pausa natural da música (130 a 141 s) cai no suspense da crise, e a batida que volta depois dela (141,15 s da música) cai em \"Não tinha montanha\" (66,6 s do vídeo). Corte seco no último \"Cachorro?\".",
+ "sobre": "S19 (24/12/2026) [usuário: \"No S19 o começo do vídeo tem que ser o looping. esse pedaço que você colocou no começo tem que vir antes da reviravolta e quando a reviravolta aparecer, o looping volta junto\"]: só a Molina (instrumental). Começa no loop (35,5 s da música). Em \"Naquela noite, eu não dormi\" (50,5 s do vídeo) entra o trecho de 74,57 s da música, até a reviravolta. Em \"Não tinha montanha\" (66,6 s) o loop volta do começo (35,5 s). Corte seco no último \"Cachorro?\".",
  "voz": "../narracao/narracao.mp3",
  "palavras": "../narracao/palavras.json",
  "cache": "../../../producao/som-cache",
@@ -45,11 +45,34 @@
   {
    "musica": "molina",
    "de": 0,
-   "ate": 358,
+   "ate": 180,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 35.5,
+   "entra_s": 0.02,
+   "sai_s": 0.4,
+   "db": -6
+  },
+  {
+   "musica": "molina",
+   "de": 180,
+   "ate": 233,
    "de_lado": "inicio",
    "ate_lado": "inicio",
    "pos_s": 74.57,
-   "entra_s": 0.05,
+   "entra_s": 0.4,
+   "sai_s": 0.05,
+   "db": -5,
+   "corte_seco": true
+  },
+  {
+   "musica": "molina",
+   "de": 233,
+   "ate": 358,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 35.47,
+   "entra_s": 0.02,
    "sai_s": 0.05,
    "db": -5,
    "corte_seco": true

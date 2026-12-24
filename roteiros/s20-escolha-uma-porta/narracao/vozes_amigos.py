@@ -1,5 +1,5 @@
 """S20: muda de leve a voz dos amigos do Kromo, sem mudar os tempos (24/12/2026).
-Léo: +2 semitons (mais fino e esperto). Teteu: -2 semitons (mais redondo). Uso: python3 -I vozes_amigos.py (dentro de narracao/)."""
+Léo: -2 semitons (mais grave). Teteu: +2 semitons (mais fino). Invertido a pedido do usuário em 24/12. Uso: python3 -I vozes_amigos.py (dentro de narracao/)."""
 import json, subprocess, numpy as np, soundfile as sf
 SR = 44100
 P = json.load(open('palavras.json'))['palavras']
@@ -16,7 +16,7 @@ def tom(seg, st):
     o = np.pad(o, (0, max(0, len(seg) - len(o))))[:len(seg)]
     return o
 y = ler('narracao.mp3'); fd = int(0.012 * SR)
-for spans, st in ((LEO, 2.0), (TETEU, -2.0)):
+for spans, st in ((LEO, -2.0), (TETEU, 2.0)):
     for a, b in spans:
         i0, i1 = int((P[a][0] - 0.03) * SR), int((P[b][1] + 0.06) * SR)
         novo = tom(y[i0:i1], st); w = np.ones(len(novo)); w[:fd] = np.linspace(0, 1, fd); w[-fd:] = np.linspace(1, 0, fd)
