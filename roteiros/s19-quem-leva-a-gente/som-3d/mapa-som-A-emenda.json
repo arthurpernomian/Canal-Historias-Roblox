@@ -1,0 +1,130 @@
+{
+ "sobre": "S19 versão A, emenda natural (24/12/2026) [usuário: \"A transição do s19 ficou muito brusca. Tem que parecer natural e que é a própria música. Faça duas versões\"]: só a Molina, começando no loop (35,85 s). Uma única emenda em 50,2 s, no tempo da batida (os dois trechos estão 38,72 s distantes na música, medido), com 1 s de mistura. Depois a música segue sozinha, e a pausa dela termina com a batida voltando em 66,6 s (\"Não tinha montanha\"). Corte seco no último \"Cachorro?\". Música preparada em producao/som-cache/musica/molina-s19-emenda.wav.",
+ "voz": "../narracao/narracao.mp3",
+ "palavras": "../narracao/palavras.json",
+ "cache": "../../../producao/som-cache",
+ "musica_db": 2,
+ "duck_db": 4,
+ "efeitos_db": -9,
+ "lufs_final": -11,
+ "cauda_s": 0.8,
+ "musicas": {
+  "molina": {
+   "arquivo": "../../../producao/som-cache/musica/molina-s19-emenda.wav",
+   "credito": "molina - hey kids (slowed), instrumental, com uma emenda no tempo da batida; música com dono, fora do git"
+  }
+ },
+ "efeitos": {
+  "passo": {
+   "id": 2782,
+   "titulo": "Epic impact afar explosion",
+   "ate_s": 1.5
+  },
+  "grave": {
+   "id": 2297,
+   "titulo": "Bass rumble hum",
+   "ate_s": 3.0
+  },
+  "clique": {
+   "id": 2585,
+   "titulo": "On or off light switch tap",
+   "ate_s": 0.5
+  },
+  "boing": {
+   "id": 2359,
+   "titulo": "Silly pop cluster",
+   "ate_s": 0.8
+  },
+  "janela": {
+   "id": 1163,
+   "titulo": "Door creak opened by the wind",
+   "ate_s": 2.0
+  }
+ },
+ "trilha": [
+  {
+   "musica": "molina",
+   "de": 0,
+   "ate": 358,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 0,
+   "entra_s": 0.02,
+   "sai_s": 0.05,
+   "db": -5,
+   "corte_seco": true
+  }
+ ],
+ "eventos": [
+  {
+   "efeito": "passo",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "grave",
+   "palavra": 1,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -6
+  },
+  {
+   "efeito": "clique",
+   "palavra": 42,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "clique",
+   "palavra": 192,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "boing",
+   "palavra": 84,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "passo",
+   "palavra": 196,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "passo",
+   "palavra": 198,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 2
+  },
+  {
+   "efeito": "grave",
+   "palavra": 200,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "janela",
+   "palavra": 211,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "passo",
+   "palavra": 217,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 3
+  }
+ ]
+}
