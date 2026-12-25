@@ -1754,3 +1754,4 @@ mude de sessão".
 - 24/12/2026 (25/12 UTC): o S15 refeito está com retenção perto de 50% [usuário: "Mas a retenção está muito baixa. Perto de 50%. Acho que o monstro é muito feio e está assustando"]. "Faça de novo o som do S18"; "Vamos trocar o monstro e repostar o S15"; "Deixe ele privado". O S15 (uya2ZDBxsLs) ficou privado às 21h15; o S18 ganhou som novo com a 7 Weeks C [minha escolha, como no S15].
 - 24/12/2026: a criatura nova do S15 é a **gigante do mar** [usuário: "Gigante do mar"]: mulher enorme de blocos saindo da água, cabelo longo azul-escuro, pele azul-clara, olhos ciano brilhando, sorriso calmo de boca fechada. Tarefa 009 para o PC.
 - 24/12/2026: a gigante do mar do S15 é **ciclope**, um olho só [usuário: "Coloque um ciclope"].
+- 24/12/2026: a narração do S15 fica como está [usuário: "Pode manter assim"]; a gigante do mar tem **3 olhos**, não é mais ciclope [usuário: "Na verdade quero um gigante com 3 olhos"].
