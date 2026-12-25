@@ -4,7 +4,7 @@
 - **de:** NUVEM
 - **estado:** aberta
 - **criada:** 24/12/2026, 21h30 (Brasília)
-- **ordem:** logo depois do S18 (tarefa 006) [minha escolha; o usuário pode mudar].
+- **ordem:** **antes do S18** (vai primeiro) [usuário, 24/12/2026: "Faça o S15 antes do S18"].
 
 ## Pedido
 

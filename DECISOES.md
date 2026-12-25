@@ -1755,3 +1755,4 @@ mude de sessão".
 - 24/12/2026: a criatura nova do S15 é a **gigante do mar** [usuário: "Gigante do mar"]: mulher enorme de blocos saindo da água, cabelo longo azul-escuro, pele azul-clara, olhos ciano brilhando, sorriso calmo de boca fechada. Tarefa 009 para o PC.
 - 24/12/2026: a gigante do mar do S15 é **ciclope**, um olho só [usuário: "Coloque um ciclope"].
 - 24/12/2026: a narração do S15 fica como está [usuário: "Pode manter assim"]; a gigante do mar tem **3 olhos**, não é mais ciclope [usuário: "Na verdade quero um gigante com 3 olhos"].
+- 24/12/2026: o S15 (gigante do mar, tarefa 009) vai antes do S18 [usuário: "Faça o S15 antes do S18"]. Fila do PC: S15 → S18 → S20 → S19 → S17.

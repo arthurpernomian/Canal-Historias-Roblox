@@ -2,10 +2,10 @@
 
 Atualizado em 24/12/2026, 20h05 (KROMO · NUVEM, sessão nova).
 
-- **S15:** 1º envio bloqueado pela Burning Memory (apagado pelo usuário); 2º envio com a 7 Weeks (uya2ZDBxsLs) público às 20h09 e **privado às 21h15** [usuário: retenção perto de 50%, "Acho que o monstro é muito feio e está assustando"; "Vamos trocar o monstro e repostar o S15"]. Monstro novo: a **gigante do mar** [usuário], tarefa 009 para o PC (depois do S18). Falta: repostar com o som `mapa-som-seven.json`.
+- **S15:** 1º envio bloqueado pela Burning Memory (apagado pelo usuário); 2º envio com a 7 Weeks (uya2ZDBxsLs) público às 20h09 e **privado às 21h15** [usuário: retenção perto de 50%, "Acho que o monstro é muito feio e está assustando"; "Vamos trocar o monstro e repostar o S15"]. Monstro novo: a **gigante do mar** [usuário], tarefa 009 para o PC (vai antes do S18). Falta: repostar com o som `mapa-som-seven.json`.
 - **S18:** som novo com a 7 Weeks no Drive (`2026-12-24-s18-som-final-7weeks.mp3`); a Burning Memory está proibida.
 - **S16:** falta pôr na descrição o autor do kit Desert Fortress (Nicolai Kilstrup, CC BY 4.0; links em `coordenacao/mensagens/para-nuvem/lidas/20261223-1900-s16-autor-do-kit.md`). O `postar_youtube.py` não edita descrição: usar a API (videos.update) ou pedir ao usuário no Studio.
-- **Fila do PC** [usuário: "S18 primeiro"]: S18 (tarefa 006) → S20 (008) → S19 (007); depois o S17 (roteiro e voz feitos pelo PC). Som final no Drive (`Kromo entregas`):
+- **Fila do PC** [usuário, 24/12: "Faça o S15 antes do S18"]: S15 com a gigante do mar (tarefa 009) → S18 (tarefa 006) → S20 (008) → S19 (007); depois o S17 (roteiro e voz feitos pelo PC). Som final no Drive (`Kromo entregas`):
   - S18: `2026-12-24-s18-som-final-7weeks.mp3` (a de 23/12 com a Burning não vale);
   - S20: `2026-12-24-s20-som-final-numbers-vozes.mp3` (Léo grave, Teteu fino);
   - S19: `2026-12-24-s19-som-final-molina-B.mp3` (a Molina normal, desde o loop).
