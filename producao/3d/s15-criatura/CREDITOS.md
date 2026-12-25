@@ -8,3 +8,7 @@
 - Poly Haven (CC0, sem crédito obrigatório): móveis GothicBed_01, ClassicNightstand_01, Rockingchair_01, WoodenTable_01, Shelf_01, Lantern_01, jug_01, ceramic_vase_01, decorative_book_set_01, hanging_picture_frame_01, wooden_crate_01, wicker_basket_02; texturas old_wood_floor, wood_plank_wall, rough_pine_door, wood_shutter, plastered_wall_04, weathered_planks, wood_table_worn, fabric_pattern_07, poly_wool_herringbone, knitted_fleece
 - "Persian Rug" por Nicholas Record (https://sketchfab.com/nrecord), CC Attribution: https://sketchfab.com/3d-models/persian-rug-fe13eecfc9b8405dab1fe76c5dd28a4c (os tapetes do quarto e da sala)
 - Poly Haven (CC0): Sofa_01, ArmChair_01, GothicCabinet_01, calathea_orbifolia_01, fancy_picture_frame_01, brass_candleholders
+
+## S15 v2 (24/12/2026): o gigante novo
+- "John McStrong" por Jungle Jim (https://sketchfab.com/jungle_jim), CC Attribution: https://sketchfab.com/3d-models/john-mcstrong-03274bbaf8f1463bad686b95dd487e29 (usado no estilo vale da estranheza, com camisa lisa).
+- Reserva testada, não usada: "Lesser Cyclops Variant Rig" por DM-913 (https://sketchfab.com/SuperKapoo913), CC Attribution: https://sketchfab.com/3d-models/lesser-cyclops-variant-rig-40d31731af1b46b59addd81ed5750db0

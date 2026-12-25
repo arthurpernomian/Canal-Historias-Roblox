@@ -250,6 +250,12 @@ def nevoa_no_rosto(centro, raio):
 # ---------------------------------------------------------------- ela, gigante no mar
 
 def gigante():
+    qual = os.environ.get('S15_CRIATURA', 'vale')                      # S15 v2: o gigante no vale da estranheza [usuário, 24/12/2026]
+    if qual in ('vale', 'ciclope'):
+        import importlib
+        md = importlib.import_module(qual)
+        CR.espasmos, CR.olhar_para = md.espasmos, md.olhar_para
+        return md.gigante(ALTURA, LONGE)
     antes = set(bpy.data.objects)
     CR.criar('mulher')
     novos = [o for o in bpy.data.objects if o not in antes]
