@@ -241,6 +241,7 @@ def ela():
     ELA['olhos'] = olhos
     brilho = _emite('olho_brilho', (0.75, 0.92, 1.0), 0.0)
     ELA['brilho'] = brilho.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+    ELA['k_olho'] = float(os.environ.get('S15_OLHO_K', '0.8' if os.environ.get('S15_CRIATURA', 'vale') == 'vale' else '1.0'))   # olhos do gigante novo: menos claridade [usuário, 25/12/2026]
     bpy.context.view_layer.update()
     for o in olhos:
         r = o.get('raio', 0.05)
@@ -250,6 +251,8 @@ def ela():
         b.scale = (r * s * 1.08,) * 3
         b.data.materials.append(brilho)
         b.visible_shadow = False
+        if ELA.get('k_olho', 1.0) != 1.0 or os.environ.get('S15_CRIATURA', 'vale') == 'vale':   # o brilho não clareia a pele em volta [usuário, 25/12/2026]
+            b.visible_diffuse = b.visible_glossy = b.visible_transmission = False
         b.parent = o
         b.matrix_parent_inverse = o.matrix_world.inverted()
     return raiz
@@ -266,7 +269,7 @@ def ela_em(dist, anda=0.0, olhos=0.0, some=False, olhos_de=None):
         r.location.z = ELA.get('z0', r.location.z) + (anda and 6 * math.sin(u * math.pi * 3) or 0)
         ELA.setdefault('z0', r.location.z)
         chave(r, 'location', f)
-        e = olhos if olhos_de is None else olhos_de(t)
+        e = (olhos if olhos_de is None else olhos_de(t)) * ELA.get('k_olho', 1.0)
         ELA['brilho'].default_value = e
         ELA['brilho'].keyframe_insert('default_value', frame=f)
     return acao
@@ -1094,6 +1097,37 @@ def _trat_s15(cena):
 
 
 M.acabamento.tratamento = _trat_s15
+
+
+def _ve_gigante(cena, meus, J, qps, arq):
+    """--tela ARQ com S15_VE=1: em que planos o gigante entra no quadro (sem contar o que tapa a vista). Para refazer só esses planos."""
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    raiz = ELA['raiz']
+    filhos = [o for o in raiz.children_recursive if o.type == 'MESH']
+    out = {}
+    for p in meus:
+        visto = 0
+        for f in range(p['f'][0], p['f'][1] + 1, 4):
+            cena.frame_set(f)
+            if raiz.location.y > 100000:
+                continue
+            for o in filhos:
+                for c in o.bound_box:
+                    v = world_to_camera_view(cena, cena.camera, o.matrix_world @ V(c))
+                    if v.z > 0 and -0.05 < v.x < 1.05 and -0.05 < v.y < 1.05:
+                        visto += 1
+                        break
+                else:
+                    continue
+                break
+        out[p['nome']] = [p['f'][0], p['f'][1], visto]
+    json.dump(out, open(arq, 'w'), ensure_ascii=False, indent=0)
+    print('VE', out, flush=True)
+
+
+if os.environ.get('S15_VE'):
+    M.tela = _ve_gigante
 
 # a ação de cada plano recebe também a lista dos planos deste Blender (ela_em precisa saber onde começa o plano)
 _roda = M.roda

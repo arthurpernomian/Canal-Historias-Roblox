@@ -14,6 +14,9 @@ import sys
 import bpy
 from mathutils import Matrix, Vector as V
 
+import criatura_scp as _CR
+_ESPASMOS_ORIGINAL = _CR.espasmos                                    # guardado antes de cena1 trocar CR.espasmos por este módulo
+
 UID = '03274bbaf8f1463bad686b95dd487e29'
 ARQ = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'kromo3d-cache', 'sketchfab', UID, 'scene.gltf')
 ALTURA_HUMANA = 1.7
@@ -115,7 +118,9 @@ def _ossos(arm):
 
 
 def _fcs(act):
-    return act.layers[0].strips[0].channelbags[0].fcurves if hasattr(act, 'layers') and act.layers else act.fcurves
+    if hasattr(act, 'layers'):
+        return act.layers[0].strips[0].channelbags[0].fcurves if act.layers else []
+    return act.fcurves
 
 
 def _gira_na_animacao(act, osso, eixo, graus):
@@ -215,7 +220,7 @@ def gigante(altura, longe):
         v.parent, v.parent_type, v.parent_bone = arm, 'BONE', osso
         bpy.context.view_layer.update()
         v.matrix_world = Matrix.Translation(arm.matrix_world @ pb[osso].head)
-        v['raio'] = 0.0125 * h * s / (altura / ALTURA_HUMANA)
+        v['raio'] = 0.0085 * h * s / (altura / ALTURA_HUMANA)
     om = raiz.matrix_world @ olhos
     k = altura / ALTURA_HUMANA
     return raiz, om + V((0, 0.12 * k, 0.02 * k)), k
@@ -245,8 +250,8 @@ def espasmos(arm, de, ate, qps=30, semente=7):
     falso.animation_data = _F()
     falso.animation_data.action = act0
     try:
-        CR.espasmos(falso, de, ate, qps, semente)
-    except Exception:
+        _ESPASMOS_ORIGINAL(falso, de, ate, qps, semente)
+    except AttributeError:
         pass                                                           # a parte final (curvas) é feita aqui embaixo
     act = bpy.data.actions.new('espasmos_vale')
     ad = arm.animation_data or arm.animation_data_create()

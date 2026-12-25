@@ -666,6 +666,9 @@ if __name__ == '__main__':
     pasta = os.path.abspath(a[0])
     os.makedirs(pasta, exist_ok=True)
     cena = monta()
+    if os.environ.get('S15_SEM_NEVOA'):                                # S15 v2: névoa pintada no lugar da de volume [usuário, 25/12/2026: "Névoa pintada"]
+        import nevoa_pintada as NP
+        NP.aplica(cena)
     r = a[a.index('--res') + 1].split('x') if '--res' in a else ('720', '1280')
     cena.render.resolution_x, cena.render.resolution_y = int(r[0]), int(r[1])
     cena.cycles.samples = int(a[a.index('--amostras') + 1]) if '--amostras' in a else 32
