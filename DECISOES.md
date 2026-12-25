@@ -1756,3 +1756,5 @@ mude de sessão".
 - 24/12/2026: a gigante do mar do S15 é **ciclope**, um olho só [usuário: "Coloque um ciclope"].
 - 24/12/2026: a narração do S15 fica como está [usuário: "Pode manter assim"]; a gigante do mar tem **3 olhos**, não é mais ciclope [usuário: "Na verdade quero um gigante com 3 olhos"].
 - 24/12/2026: o S15 (gigante do mar, tarefa 009) vai antes do S18 [usuário: "Faça o S15 antes do S18"]. Fila do PC: S15 → S18 → S20 → S19 → S17.
+- 24/12/2026: o gigante do S15 v2 é o "John McStrong" (Jungle Jim, CC BY) no estilo vale da estranheza: sorriso esticado com dentes, olhos arregalados, cabeça de lado, pele de cera, camisa cinza lisa, tiques e espasmos [usuário: "Use esse outro modelo aqui. Deixe ele no estilo Vale da estranhezas", "Quero uma camisa neutra", "Tem que ser um sorriso e olhar estranhos", "Sim está bom assim"]. Código: producao/3d/s15-criatura/vale.py.
+- 24/12/2026: o S15 v2 vai ao ar às **7h30 de 25/12/2026** [usuário: "Eu quero que você poste 7:30 da manhã. Está entendo. Da última vez você não seguiu minha ordem"].
