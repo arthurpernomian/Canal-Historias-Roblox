@@ -23,6 +23,10 @@ Pedido [usuário, 25/12/2026]: testar uma identidade nova, "dar mais foco nas hi
 - **Para o Kromo:** dá para juntar as duas coisas (cenário pequeno e fechado + texturas, luz e sombra de qualidade no Blender), mas isso é uma escolha
   nossa, não o que o Baseplate faz.
 
+## Vídeos no Drive (25/12/2026)
+- O usuário já tinha os vídeos no Drive, pasta de referências (id `1bkBhU2lMPJQwIOcbz3LDUVN1JT_KCq8u`). Do Baseplate são 5: Stone Maker, The Diver, Last Stop, Shawarma Shop e One Sentence. Os outros, uns 20, são de canais parecidos (KirbyFloats, SensBlox, OrangeBlox, Zennik, ItsGuestCap, Loremaxing etc.).
+- [usuário: "analise 5 vídeos frame a frame. Os outros quadro a quadro"]; depois: "antes de fazer isso pare que eu tenho algumas instruções". **Parado esperando as instruções.** Medido antes de parar: Stone Maker tem 132 cortes em 159,6 s (48 por minuto, 1,24 s por plano).
+
 ## Falta
 - A análise quadro a quadro: o YouTube barrou o download pelo robô ("confirme que não é um robô"). Pela regra de 17/12, o usuário baixa 2 ou 3 vídeos
   (sugestão: "Stone Maker", "The Diver", "Last Stop") e põe no Drive.
