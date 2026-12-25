@@ -23,3 +23,6 @@ Vai antes do S15 e do S17 [usuário: "Antes desses outros eu quero recriar a his
 ## Entrega
 
 (o PC preenche)
+
+
+**Som trocado (24/12/2026, NUVEM)** [usuário: "Faça de novo o som do S18"]: a Burning Memory está proibida (bloqueou o S15). Som final novo: Drive `Kromo entregas/2026-12-24-s18-som-final-7weeks.mp3` (id `15DrcDFeDWwu9HUx6Fzj7LU3a8VBLPoHh`, 4.344.621 bytes, sha256 `a0b2ed4bb9632d57084476626136621f3fa7f4ba5e823592de4b22ba27a8864c`; 135,7 s, −11,4 LUFS; fundo 7 Weeks C desde o `pos_s` 4,45). **Use este**; o `...-s18-som-final-burning.mp3` não vale mais. Os tempos da voz são os mesmos.

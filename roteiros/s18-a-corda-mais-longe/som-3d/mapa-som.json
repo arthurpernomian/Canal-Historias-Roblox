@@ -1,17 +1,17 @@
 {
- "sobre": "S18, fundo Burning Memory (23/12/2026, NUVEM) [minha escolha, como no S15; o usuário pode trocar]. Cama alta do Kromo Lore.",
+ "sobre": "S18, fundo 7 Weeks C (24/12/2026, NUVEM): troca da Burning Memory, proibida depois de bloquear o S15 [usuário: \"Faça de novo o som do S18\"]. Mesma escolha da troca no S15 [minha escolha]. Antes: fundo Burning Memory (23/12).",
  "voz": "../narracao/narracao.mp3",
  "palavras": "../narracao/palavras.json",
  "cache": "../../../producao/som-cache",
- "musica_db": 2,
+ "musica_db": 3,
  "duck_db": 4,
  "efeitos_db": -6,
  "lufs_final": -11,
  "cauda_s": 1.0,
  "musicas": {
-  "burning": {
-   "arquivo": "../../../producao/som-cache/musica/caretaker_burning-loop.wav",
-   "credito": "The Caretaker - It's just a burning memory (loop do Drive); música com dono, fora do git"
+  "seven": {
+   "arquivo": "../../../producao/som-cache/musica/seven_weeks-acelerada-C-loop.wav",
+   "credito": "7 weeks & 3 days, versão C (Drive Músicas/Loops); música com dono, fora do git"
   }
  },
  "efeitos": {
@@ -63,12 +63,12 @@
  },
  "trilha": [
   {
-   "musica": "burning",
+   "musica": "seven",
    "de": 0,
    "ate": 443,
    "de_lado": "inicio",
    "ate_lado": "fim",
-   "pos_s": 0,
+   "pos_s": 4.45,
    "entra_s": 0.05,
    "sai_s": 1.0,
    "db": -3.5
