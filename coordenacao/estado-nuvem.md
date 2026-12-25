@@ -3,7 +3,7 @@
 Atualizado em 25/12/2026, 10h35 (KROMO · NUVEM).
 
 - **S15 no ar** desde 25/12 às 10h31 [medido]: https://youtu.be/ZISJvsDIN-s (3º envio: gigante nova do PC, modelo "John McStrong" de Jungle Jim, e som com a 7 Weeks; pacote `postagem-v3.json`). O 2º envio (uya2ZDBxsLs) continua privado. **Atrasou 3 h:** o PC pediu 7h30 e a NUVEM só viu o recado às 10h25 (não havia checagem de recados entre as conversas).
-- **S18:** som novo com a 7 Weeks no Drive (`2026-12-24-s18-som-final-7weeks.mp3`); a Burning Memory está proibida.
+- **S18 no ar** desde 25/12 às 15h04 [medido; usuário pelo PC: "posta agora já"]: https://youtu.be/prjajp9Cpyg (`postagem.json`). O PC me chamou direto (campainha) e funcionou.
 - **S16:** falta pôr na descrição o autor do kit Desert Fortress (Nicolai Kilstrup, CC BY 4.0; links em `coordenacao/mensagens/para-nuvem/lidas/20261223-1900-s16-autor-do-kit.md`). O `postar_youtube.py` não edita descrição: usar a API (videos.update) ou pedir ao usuário no Studio.
 - **Fila do PC** [usuário, 24/12: "Faça o S15 antes do S18"]: S15 com a gigante do mar (tarefa 009) → S18 (tarefa 006) → S20 (008) → S19 (007); depois o S17 (roteiro e voz feitos pelo PC). Som final no Drive (`Kromo entregas`):
   - S18: `2026-12-24-s18-som-final-7weeks.mp3` (a de 23/12 com a Burning não vale);
