@@ -57,8 +57,10 @@ def carrega():
     antes = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=ARQ)
     novos = [o for o in bpy.data.objects if o not in antes]
+    # 25/12/2026 [usuário]: "tira essa roupa da perna dele. deixe só o corpo": saem faixas, armaduras e o pano; ficam corpo, dentes e unhas
+    tira = ('Icosphere', 'Arm_armor', 'Arm_bandages', 'Head_Armor', 'Leg_bandages', 'Loincloth')
     for o in list(novos):
-        if o.name.startswith('Icosphere'):
+        if o.name.startswith(tira):
             novos.remove(o)
             bpy.data.objects.remove(o, do_unlink=True)
     for m in {s.material for o in novos if o.type == 'MESH' for s in o.material_slots if s.material}:
