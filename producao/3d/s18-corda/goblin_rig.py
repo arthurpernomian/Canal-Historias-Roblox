@@ -79,6 +79,14 @@ def monta():
         bm = bmesh.new(); bm.from_mesh(o.data)
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0015)
         bm.to_mesh(o.data); bm.free()
+    corpo = next(o for o in malhas if o.name.startswith('Body'))
+    bm = bmesh.new(); bm.from_mesh(corpo.data)
+    # as marcas na lateral da cintura, onde ficava o pano: alisa só ali, aos poucos
+    cint = [v for v in bm.verts if 1.06 < v.co.z < 1.32 and 0.08 < abs(v.co.x) < 0.32]
+    for _ in range(12):
+        bmesh.ops.smooth_vert(bm, verts=cint, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.to_mesh(corpo.data); bm.free()
+    corpo.data.update()
     dentes = [o for o in malhas if o.name.startswith('Teeth')]
     resto = [o for o in malhas if o not in dentes]
     bpy.ops.object.select_all(action='DESELECT')
@@ -87,16 +95,54 @@ def monta():
     arm.select_set(True)
     bpy.context.view_layer.objects.active = arm
     bpy.ops.object.parent_set(type='ARMATURE_AUTO')
-    for o in dentes:   # dentes de cima na cabeça (o queixo leva os de baixo, separados depois se precisar)
-        mw0 = o.matrix_world.copy()
+    # dentes: cada dente inteiro num osso; os de cima (meio acima de z 1,85) na cabeça, os de baixo no queixo, para a boca abrir
+    for o in dentes:
+        bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table()
+        cima, baixo, vis = [], [], set()
+        for v in bm.verts:
+            if v.index in vis:
+                continue
+            pilha, grupo = [v], []
+            vis.add(v.index)
+            while pilha:
+                a = pilha.pop(); grupo.append(a.index)
+                for e in a.link_edges:
+                    b2 = e.other_vert(a)
+                    if b2.index not in vis:
+                        vis.add(b2.index); pilha.append(b2)
+            zc = sum(bm.verts[i].co.z for i in grupo) / len(grupo)
+            (cima if zc > 1.85 else baixo).extend(grupo)
+        bm.free()
+        o.vertex_groups.new(name='cabeca').add(cima, 1.0, 'REPLACE')
+        o.vertex_groups.new(name='queixo').add(baixo, 1.0, 'REPLACE')
         o.parent = arm
-        o.parent_type = 'BONE'
-        o.parent_bone = 'cabeca'
-        bpy.context.view_layer.update()
-        o.matrix_world = mw0   # guarda a posição: o Blender acerta o inverso sozinho
+        md = o.modifiers.new('esqueleto', 'ARMATURE')
+        md.object = arm
     vazios = [o.name for o in resto if not o.vertex_groups]
     print('RIG ok; sem pesos:', vazios, flush=True)
     return [arm] + malhas, arm
+
+
+def _gira_braco(arm, s, graus):
+    from mathutils import Quaternion as Q
+    pb = arm.pose.bones[f'braco.{s}']
+    pb.rotation_mode = 'QUATERNION'
+    b = arm.data.bones[f'braco.{s}']
+    eixo = (b.matrix_local.inverted().to_3x3() @ V((0, 1, 0))).normalized()
+    pb.rotation_quaternion = Q(eixo, math.radians(graus * (1 if s == 'L' else -1)))
+
+
+def pose_parado(arm):
+    """Os monstros parados no campo: braços caídos e compridos, cabeça um pouco de lado, boca entreaberta no sorriso de dentes."""
+    pb = arm.pose.bones
+    for o in pb:
+        o.rotation_mode = 'XYZ'
+    for s in ('L', 'R'):
+        _gira_braco(arm, s, 55)
+        pb[f'antebraco.{s}'].rotation_euler.x = math.radians(10)
+    pb['peito'].rotation_euler.x = math.radians(8)
+    pb['cabeca'].rotation_euler.y = math.radians(12)
+    pb['queixo'].rotation_euler.x = math.radians(8)
 
 
 def pose_teste(arm):
@@ -113,7 +159,7 @@ def pose_teste(arm):
         pb[f'braco.{s}'].rotation_quaternion = Q(eixo, math.radians(50 * sx))
         pb[f'antebraco.{s}'].rotation_euler.x = math.radians(25)
     pb['cabeca'].rotation_euler.y = math.radians(22)
-    pb['queixo'].rotation_euler.x = math.radians(18)
+    pb['queixo'].rotation_euler.x = math.radians(float(os.environ.get('GOB_QUEIXO', '22')))
     pb['coxa.L'].rotation_euler.x = math.radians(-25)
     pb['canela.L'].rotation_euler.x = math.radians(40)
 
@@ -152,7 +198,7 @@ def _foto(saida, rx, pose):
     cd.lens = 50
     cab = V((0, -0.15, 1.88))
     vistas = ((centro + V((0.15, -1, 0.05)) * h * 1.9, centro), (centro + V((-0.8, -0.8, 0.1)) * h * 1.6, centro),
-              (cab + V((0.15, -1, 0.0)) * h * 0.42, cab))
+              (cab + V((0.15, -1, 0.0)) * h * 0.42, cab), (V((0.9, -0.6, 1.2)), V((0, 0, 1.15))))
     for i, (loc, mira) in enumerate(vistas):
         cam.location = loc
         cam.rotation_euler = (mira - loc).to_track_quat('-Z', 'Y').to_euler()

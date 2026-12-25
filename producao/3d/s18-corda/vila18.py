@@ -6,7 +6,7 @@ cordas grossas de cânhamo em postes entre as portas, uma corda que sai da vila 
 - Moinho: "Medieval mill" de eexaw (Sketchfab, CC BY).
 - Grama: textura do Poly Haven no chão e tufos "grass_medium" do Poly Haven perto da câmera.
 - Cordas: três fios torcidos (curvas com espessura), cor de cânhamo; postes de madeira com textura.
-- Monstro: o escolhido pelo usuário (`monstro_scp.py`), congelado numa malha só e copiado (cópias leves, a malha é a mesma).
+- Monstro: o goblin preto (`goblin.py`, `goblin_rig.py`), escolhido em 24/12/2026 no lugar do careca branco; posado, congelado numa malha só e copiado.
 - Névoa: a pintada do S15 (`nevoa_pintada.py`).
 
 Uso: blender -b --python vila18.py -- SAIDA [--res 1080x1920] [--amostras 32] [--fotos 1,2,3,4,5]
@@ -248,10 +248,12 @@ def linha_de_corda(a, b, passo=11.0, nome='corda'):
     corda(pts, nome=nome)
 
 
-def monstro_base():
-    import monstro_scp as MS
+def monstro_base(pose=None):
+    """O goblin todo preto e só com o corpo (25/12/2026 [usuário]), posado pelo esqueleto e congelado numa malha só (cópias leves)."""
+    import goblin_rig as GR
     antes = set(bpy.data.objects)
-    MS.criar()
+    _, arm = GR.monta()
+    (pose or GR.pose_parado)(arm)
     novos = [o for o in bpy.data.objects if o not in antes]
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
