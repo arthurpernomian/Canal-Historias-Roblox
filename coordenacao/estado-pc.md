@@ -1,6 +1,8 @@
 # Estado do PC
 
-Atualizado em 24/12/2026, 18h15.
+Atualizado em 25/12/2026, 14h50.
+
+- **25/12, 14h45: S18 "A corda mais longe" entregue.** Drive `Kromo entregas/s18-final-1080.mp4` (id `1_PrnmhhbR98U4oOurxGrFH5pxTJePaOM`, 56.578.425 bytes; 1080x1920, 30 qps, 135,6 s, −11,3 LUFS, 7 Weeks). Monstro: goblin de Srthebox (só corpo, esqueleto em `producao/3d/s18-corda/goblin_rig.py`); 40 planos em `historia18.py`. Render 1080 em 2h45 (3 filas). Cópia do PC apagada. Recado `para-nuvem/20261225-1445-s18-pronto-no-drive.md`; horário de postagem ainda não dito pelo usuário. Fracos conhecidos: puxados parecem caixas deitadas, noite escura. Próximo: S20 → S19 → S17.
 
 - **24/12, 18h15: S15 entregue.** Drive `Kromo entregas/2026-12-24-s15-final-1080p30.mp4` (id `1ryTwMRrgHqlleQvXR5gQCugG55v3pIRW`, 41.802.546 bytes, sha256 `6f3605632578ab4d59478afd446304ccac50e8af0152dec767247f0478ce425c`; 1080x1920, 30 qps, 132,9 s, −11,3 LUFS, som Burning Memory). Cópia do PC apagada. Lembranças do P25 (82–90 s) montadas com quadros do P13, P10a e P12, um pouco desbotadas. Recado `para-nuvem/20261224-1815-s15-final.md`.
 - **24/12, 9h: S15 (a criatura que canta) em render completo** [usuário: "vamos fazer o video do monstro que se aproxima toda dia da ilha"; "faça a versão completa já. use 2 blenders"]. 38 planos em `roteiros/s15-a-criatura-que-canta/planos.md`, código em `producao/3d/s15-criatura/historia15.py` (motor dos bonecos + ilha da cena 1), névoa pintada (`nevoa_pintada.py`, 8,5 s por quadro contra 41 s da de volume) e texturas reais do Poly Haven na casa [usuário: "deixe o chão, portas, janelas... mais realista"]. Filas em `Kromo3D/render-s15/fila.sh` (a: dia, mar, aurora; b: noite, sala), quadros em `render-s15/q/` (a cena 1 já copiada). O S17 espera; o S18 também.
