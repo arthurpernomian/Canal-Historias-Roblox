@@ -73,8 +73,7 @@ def test_resumir_uma_pasta_do_repositorio_nao_deixa_o_quadros_csv(tmp_path):
 # Calibração: um vídeo com câmera de tamanho conhecido, codificado como o montar_teste.py.
 # A deriva lenta (0,6% de zoom e 1% de pan por segundo) anda menos de 1 pixel por quadro na
 # medição; a ferramenta precisa achar o valor certo, senão a receita sai errada.
-CENARIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cerebro', 'assets',
-                       'cenarios', 'rua-segunda.jpg')
+CENARIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dados-teste', 'rua-segunda.jpg')  # imagem com textura, guardada só para o teste (o 2D saiu em 25/12/2026)
 
 
 def video_de_calibracao(caminho, segmentos, w=960, h=540, qps=30):

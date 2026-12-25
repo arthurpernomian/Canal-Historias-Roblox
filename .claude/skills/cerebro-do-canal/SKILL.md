@@ -5,6 +5,8 @@ description: Use when chega uma ideia nova de vídeo para o canal, de qualquer t
 
 # O cérebro do canal
 
+> **25/12/2026:** a identidade 2D foi apagada (`cerebro/prompt.md`, `cerebro/chatgpt/` e as imagens não existem mais). Os passos de prompt de imagem abaixo ficam só como histórico; todo vídeo novo é 3D.
+
 ## Princípio
 
 O tema muda a luz, as cores, os cenários, os personagens, a música e os

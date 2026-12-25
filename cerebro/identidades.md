@@ -10,8 +10,7 @@ Há 3 tipos:
 - **Visual:** como as imagens são (estilo, cores, personagens).
 - **Thumbnail:** como a capa do vídeo é pensada.
 
-Um vídeo combina uma de cada. Por exemplo: um longo de hoje é **Kromo Conta**,
-com o visual **Blocos Vivos** e a capa **Choque do Kromo**.
+Um vídeo combina uma de cada. Por exemplo: os Shorts 3D de 18 a 24/12 são **Kromo Lore**, com o visual **Mundo Grande**.
 
 ## Conteúdo
 
@@ -20,33 +19,20 @@ com o visual **Blocos Vivos** e a capa **Choque do Kromo**.
 | **Kromo Conta** | padrão dos longos | O Kromo narra em 1ª pessoa uma história inventada de uns 25 min. Estrutura e ritmo medidos no Custki (só números e jeitos de fazer, nada copiado): gancho forte, piadas a cada poucos segundos, reviravoltas, mistério resolvido no fim. Voz 3 com o tratamento E. | `cerebro/regras.md`, `cerebro/retencao.md`, `docs/manual-de-producao.md`, `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md` |
 | **Kromo Curto** | padrão dos Shorts (aprovado em 05/12/2026) | A mesma voz e o mesmo Kromo, mas pensado como Short: 2 a 3 min, em pé, com contador e tempos próprios da história. | `cerebro/shorts/identidade.md` (parte de conteúdo) |
 | **Kromo Ligeiro** (nome [minha escolha], 15/12/2026) | **em teste** desde 15/12/2026; não substitui o Kromo Conta nem o Kromo Curto | Nasceu da análise quadro a quadro do Ryex e do Custki com a Bíblia de produção. Narração rápida (alvo de 250 a 280 palavras por minuto; Ryex 271 a 295), música alta o tempo todo que **para** no impacto, efeito a cada ação, volume final −11 a −12 LUFS, curva em degraus até um impacto e gancho no fim. | `cerebro/biblia/kromo-3d.md` (parte 4), `analises/07-quadro-a-quadro/` |
-| **Kromo Lore** (nome [minha escolha], 18/12/2026) | **em teste** desde 18/12/2026; não substitui nenhuma | Nasceu do lore maxing e do its guest, com a Bíblia de produção preenchida [usuário]. Fábula de mundo estranho: a 1ª frase é a regra do mundo, 4 a 6 costumes em piadas de uma linha, uma regra escondida plantada 3 vezes (um avô dá a pista), escalada em três degraus, o Kromo junta as pistas e escolhe ir contra todos, revelação em contagem que cresce, e a última frase retoma o começo com piada e emoção. Final sempre fechado. Som: cama de música contínua, em camadas, com o fundo a 4 a 7 dB da voz (só no teste; o padrão B continua). | `cerebro/biblia/kromo-lore.md`, `analises/08-loremaxing-itsguest/` |
+| **Kromo Lore — fábula de mundo estranho (3D)** (nome [minha escolha], 18/12/2026) | **guardada** desde 25/12/2026 [usuário: "Não mexa nessa identidade visual e de conteudo que criamos, porque podemos usar no futuro e deixe ela salva com nomes que sejam faceis de entender"]. É a dos Shorts S09 a S20 | Nasceu do lore maxing e do its guest, com a Bíblia de produção preenchida [usuário]. Fábula de mundo estranho: a 1ª frase é a regra do mundo, 4 a 6 costumes em piadas de uma linha, uma regra escondida plantada 3 vezes (um avô dá a pista), escalada em três degraus, o Kromo junta as pistas e escolhe ir contra todos, revelação em contagem que cresce, e a última frase retoma o começo com piada e emoção. Final sempre fechado. Som: cama de música contínua, em camadas, com o fundo a 4 a 7 dB da voz (só no teste; o padrão B continua). | `cerebro/biblia/kromo-lore.md`, `analises/08-loremaxing-itsguest/` |
 
 ## Visual
 
 | Nome | Status | Resumo | Onde está tudo |
 |---|---|---|---|
-| **Blocos Vivos** | padrão | Render 3D de jogo de blocos, no visual do Roblox: plástico liso com facetas low-poly, cores vivas e saturadas, luz suave. Pele de gente de verdade (verde só nos zumbis). Nenhum texto na imagem. Cenário vazio com o personagem recortado por cima. | `cerebro/prompt.md`, `cerebro/biblioteca/`, `producao/avatar/oficial/` |
-| **Blocos Vivos em pé** | padrão dos Shorts | O Blocos Vivos em 9:16 (1080 x 1920), com o mapa da tela do Short e imagens próprias de cada Short. | `cerebro/shorts/identidade.md` (parte visual) |
 | **Blocos em Cena** (nome [minha escolha], 10/12/2026) | **parada** desde 10/12/2026 ("deixe o 3D parado por enquanto"); não substitui a Blocos Vivos | Modelos 3D de verdade, animados (o Kromo e os cenários como objetos 3D, a câmera andando dentro da cena), no estilo do Custki e do Ryex. O 1º teste (10 s, Blender por código) foi feito; se voltar, vai pelo **Roblox Studio**, no computador do usuário [usuário]. | `producao/testes/2026-12-10-identidade-3d/`, `docs/integracoes-3d.md`, `docs/computador-para-3d.md` |
 | **R6 de Cinema** (nome [minha escolha], 15/12/2026) | **em teste** desde 15/12/2026; não substitui a Blocos Vivos nem a Blocos em Cena | O Kromo e os personagens em **R6 de medida exata** (blocos retos, roupa pintada, rosto em decalque, acessórios) num mundo em escala Roblox, com câmera sempre em movimento e de mão, luz dura e noites escuras, cor saturada, fundo desfocado, 30 a 40 cortes por minuto e legenda maiúscula com a palavra-chave colorida pelo sentido. Tudo medido no Ryex, quadro a quadro. Feita no Blender por código, no PC do usuário (RTX 5060 Ti). | `cerebro/biblia/kromo-3d.md` (parte 3), `producao/testes/2026-12-15-kromo-r6/`, `analises/07-quadro-a-quadro/` |
-| **Mundo Grande** (nome [minha escolha], 18/12/2026) | **em teste** desde 18/12/2026; par do Kromo Lore; não substitui nenhuma | Os bonecos de blocos aprovados em 16/12 num mundo realista e enorme (mar, céu e materiais de foto, multidão, gigantes ao lado de gente pequena). Câmera calma (pan de 8 a 15% da tela por segundo, metade dos planos abrindo), 15 a 25 cortes por minuto, imagem nítida, céu que muda com a emoção (dia, crise e pôr do sol), nada de grafismo por cima, legenda pequena. | `cerebro/biblia/kromo-lore.md` (parte 4), `analises/08-loremaxing-itsguest/` |
+| **Mundo Grande — 3D de cenas grandes e pesadas** (nome [minha escolha], 18/12/2026) | **guardada** desde 25/12/2026 [usuário], sem mudanças; par do Kromo Lore. É o visual dos Shorts S09 a S20 | Os bonecos de blocos aprovados em 16/12 num mundo realista e enorme (mar, céu e materiais de foto, multidão, gigantes ao lado de gente pequena). Câmera calma (pan de 8 a 15% da tela por segundo, metade dos planos abrindo), 15 a 25 cortes por minuto, imagem nítida, céu que muda com a emoção (dia, crise e pôr do sol), nada de grafismo por cima, legenda pequena. | `cerebro/biblia/kromo-lore.md` (parte 4), `analises/08-loremaxing-itsguest/` |
+| **Cenas Leves — 3D com foco na história** (nome [minha escolha], 25/12/2026) | **em proposta** desde 25/12/2026 [usuário: "Eu quero testar uma nova identidade visual. Não é muito diferente do que a que estamos usando. O ponto principal é dar mais foco nas histórias do que em cenas pesadas de renderizar. Um canal que eu gosto bastante é o itsbaseplate. Ainda quero imagens com muita qualidade, textura profundidade, luz, sombra e detalhes"] | Os mesmos bonecos de blocos aprovados, em cenários pequenos e fechados (quarto, corredor, sala), câmera perto dos personagens, fundo escuro ou desfocado, poucos objetos muito bem feitos; o detalhe vai para os rostos e o monstro. Referência de jeito: Baseplate (@itsbaseplate). Falta a análise quadro a quadro (o YouTube barrou o download; o usuário põe 2 ou 3 vídeos no Drive) | `analises/08-baseplate/LEIAME.md` |
 
-### Cada ponto, em qual identidade visual (10/12/2026)
+### As identidades 2D foram apagadas (25/12/2026)
 
-Pedido do usuário: "crie identidades visuais separadas. A identidade dos primeiros shorts
-do vídeo do Kromo é um. Essa do modelo 3D é outra. Analise cada ponto e separe de acordo
-com cada identidade visual."
-
-| Ponto | Blocos Vivos / Blocos Vivos em pé (imagens do ChatGPT) | Blocos em Cena (3D) |
-|---|---|---|
-| Câmera de lado (pan) | Andando sobre uma imagem parada. Alvo **1 a 8%** da largura por s (`alvos-short.json`); receita `deriva_pan` 0,0055 (`montagem-short.json`). Medido no S01 e no S04: 3 a 7%, aprovado ("está boa") | A câmera anda dentro da cena 3D, como no Custki: alvo **1 a 2,5%** por s (Custki 1,6%). Fica para a receita própria do 3D, quando voltar |
-| Velocidade da voz (`ppm` 180, `fator_maximo` 1,4) | Vale (é da voz, não da imagem; está na receita dos Shorts) | Vale igual: a voz é a mesma (conteúdo Kromo Curto) |
-| No máximo 2 desenhos por folha; ampliar com `ampliar.py` | Vale (só nos Shorts) | Não se aplica: não há folhas nem imagens para ampliar |
-| Título dos Shorts (teste das 2 regras) | Vale | Vale (é da postagem, não do visual) |
-| Soco de 2,5% em todo corte, cortes por minuto, cor e volume | Valem os alvos de hoje | Valem os mesmos números, medidos no Custki, que já é 3D |
-| Onde é feito | Imagens no ChatGPT do usuário; montagem pelos scripts | Roblox Studio no computador do usuário (o Blender ficou só no teste) |
-| Personagens se mexendo | Meta de 30% (recortes que balançam) | Animação de verdade (o Custki: uns 50%) |
+[usuário, 25/12/2026: "a identidade visual 2D do kromo pode apagar claude, porque agora so vamos fazer videos 3D"]. Saíram do repositório a **Blocos Vivos** e a **Blocos Vivos em pé** (imagens do ChatGPT): as imagens dos roteiros 01 e S01 a S08, o avatar 2D (`producao/avatar/`), os pedidos ao ChatGPT (`cerebro/chatgpt/`), o bloco de estilo (`cerebro/prompt.md`), a biblioteca de peças (`cerebro/assets/`), a biblioteca fixa dos Shorts e as montagens 2D (`producao/shorts/`, `producao/video-01/`). Os vídeos prontos continuam no YouTube e no Drive. Se um dia precisar, tudo está no histórico do git (antes do commit de 25/12/2026 "Apaga a identidade 2D").
 
 
 ## Thumbnail
