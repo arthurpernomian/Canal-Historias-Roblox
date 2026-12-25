@@ -39,18 +39,18 @@ def _preto(m):
     el[0].color = (PRETO * 0.5, PRETO * 0.5, PRETO * 0.55, 1)
     el[1].position, el[1].color = DENTE, (PRETO * 2.2, PRETO * 2.0, PRETO * 2.0, 1)
     e3 = el.new(DENTE + 0.06)
-    e3.color = (0.62, 0.56, 0.44, 1)
+    e3.color = (PRETO * 2.6, PRETO * 2.4, PRETO * 2.4, 1)   # dentes e unhas têm material próprio (gob_marfim)
     if tex:
         nt.links.new(tex.outputs['Color'], rampa.inputs['Fac'])   # cor vira claro e escuro sozinha
     else:
         rampa.inputs['Fac'].default_value = 0.5
     nt.links.new(rampa.outputs['Color'], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = 0.38
+    b.inputs['Roughness'].default_value = 0.55
     for k in ('Metallic', 'Subsurface Weight', 'Emission Strength'):
         if k in b.inputs and not b.inputs[k].links:
             b.inputs[k].default_value = 0.0
     if 'Specular IOR Level' in b.inputs:
-        b.inputs['Specular IOR Level'].default_value = 0.6
+        b.inputs['Specular IOR Level'].default_value = float(os.environ.get('GOB_BRILHO', '0.25'))
 
 
 def carrega():
@@ -63,6 +63,18 @@ def carrega():
             bpy.data.objects.remove(o, do_unlink=True)
     for m in {s.material for o in novos if o.type == 'MESH' for s in o.material_slots if s.material}:
         _preto(m)
+    # dentes e unhas são peças separadas: marfim sujo, para o sorriso aparecer no corpo todo preto
+    marfim = None
+    for o in novos:
+        if o.type == 'MESH' and o.name.split('_')[0] in ('Teeth', 'Nails'):
+            if not marfim:
+                marfim = bpy.data.materials.new('gob_marfim')
+                marfim.use_nodes = True
+                b = next(n for n in marfim.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+                b.inputs['Base Color'].default_value = (0.55, 0.49, 0.38, 1)
+                b.inputs['Roughness'].default_value = 0.3
+            o.data.materials.clear()
+            o.data.materials.append(marfim)
     arm = next((o for o in novos if o.type == 'ARMATURE'), None)
     return novos, arm
 
@@ -95,7 +107,7 @@ def _estudio(saida, rx):
     w = bpy.data.worlds.new('w')
     sc.world = w
     w.use_nodes = True
-    w.node_tree.nodes['Background'].inputs[0].default_value = (0.16, 0.18, 0.21, 1)
+    w.node_tree.nodes['Background'].inputs[0].default_value = (0.03, 0.035, 0.045, 1)
     novos, arm = carrega()
     sc.frame_set(1)
     pts = _pontos(novos)
@@ -111,7 +123,7 @@ def _estudio(saida, rx):
     cab = V((centro.x, centro.y, mn.z + h * 0.88))
     for nm, d, en in (('k', V((-0.7, -1, 0.6)), 900), ('r', V((0.8, 0.6, 0.7)), 700), ('f', V((0.4, -1, -0.1)), 250)):
         l = bpy.data.lights.new(nm, 'AREA')
-        l.energy, l.size = en * h * h / 9, h
+        l.energy, l.size = en * h * h / 30, h * 0.6
         o = bpy.data.objects.new(nm, l)
         sc.collection.objects.link(o)
         o.location = centro + d * h * 1.3
