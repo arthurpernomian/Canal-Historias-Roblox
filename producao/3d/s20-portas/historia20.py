@@ -663,23 +663,29 @@ H = [
     # a abertura como a do Jake's World: a reação primeiro, depois o relógio [usuário, 26/12/2026: "O começo tem que ser a reação do Kromo e dos
     # amigos e depois ir para o relógio. Faça igual a introdução do vídeo referência do Jake's world"]: close na cara do Kromo acordando no chão, o
     # olho arregala, a câmera recua e mostra o Léo e o Teteu acordando do lado; depois, de trás deles, as três portas; depois o relógio (P02).
-    plano(0.0, 1.50, 'sala3', [(0.0, -3.0, CHAO_CARA + 0.6), (0.0, -9.2, 3.2)], [(0.0, -1.2, CHAO_CARA + 0.5), (0.0, -0.6, 2.4)], (34, 16), (0, 0), 220, 1, clima='sala', nome='P01 acordei', soco=[(0.15, 0.1)], entra=False,
-          quem=dict(kromo=ator(em((0, -1.2), 0), z=CHAO, cara=[(0, 'tonto'), (0.15, 'choque2'), (0.75, 'berro')],
-                               gestos=[g(-1, **SENTA, cab=-0.3, tomba=0.3, ombro_d=0.2, ombro_e=0.2), g(0.15, **SENTA, tronco=-0.45, ombro_d=0.9, ombro_e=0.9, abre_d=1.5, abre_e=1.5, cab=0.25),     # no close, os braços abrem para os lados e não tapam a cara
-                                       *agita(0.75, 1.5, SENTA, vira=0.55, alto=1.9, semente=1)], treme=0.04),
-                    leo=ator(em((-3.4, -0.4), 0.3), z=CHAO, cara=[(0, 'tonto'), (0.76, 'choque2'), (1.05, 'berro')],
-                             gestos=[g(-1, **SENTA, cab=-0.45, tomba=-0.35), *susto(0.76, SENTA), *agita(1.0, 1.5, SENTA, semente=2)], treme=0.03),
-                    teteu=ator(em((3.4, -0.4), -0.3), z=CHAO, cara=[(0, 'tonto'), (1.12, 'choque2'), (1.35, 'berro')],
-                               gestos=[g(-1, **SENTA, cab=-0.5, tomba=0.4), *susto(1.12, SENTA), *agita(1.32, 1.5, SENTA, semente=3)], treme=0.04))),
-    plano(1.52, 2.98, 'sala3', [(0.8, -9.3, 4.4), (0.5, -8.6, 4.6)], [(0, 4.0, 4.6), (0, 4.0, 5.0)], (16, 18), (0, 0), 220, 1, clima='sala', nome='P01b tres portas', soco=[(1.55, 0.07), (2.1, 0.05)], entra=False,
-          quem=dict(kromo=ator(em((0, -1.2), 0), z=CHAO, cara=[(0, 'berro'), (2.1, 'panico'), (2.6, 'berro')], gestos=agita(1.4, 3.0, SENTA, vira=0.6, alto=1.9, semente=4), treme=0.04),
-                    leo=ator(em((-3.4, -0.4), 0.3), z=CHAO, cara=[(0, 'panico'), (1.9, 'berro'), (2.5, 'choque2')], gestos=agita(1.4, 3.0, SENTA, passo=0.24, semente=5), treme=0.03),
-                    teteu=ator(em((3.4, -0.4), -0.3), z=CHAO, cara=[(0, 'berro'), (2.2, 'panico')], gestos=agita(1.4, 3.0, SENTA, passo=0.18, semente=6), treme=0.05))),
+    # 26/12/2026, refeito [usuário: "O começo tá muito falso a movimentação deles. Deixe a movimentação dos personagens normal, mas coloque
+    # expressões de dúvida neles. Como se tivessem tentando entender o que está acontecendo. Olhando uns para os outros"; "Eu quero que o
+    # espectador fique intrigado querendo entender o q está acontecendo"]: acordam, olham em volta e se olham, com cara de "hã?".
+    plano(0.0, 1.50, 'sala3', [(0.0, -3.0, CHAO_CARA + 0.6), (0.0, -9.2, 3.2)], [(0.0, -1.2, CHAO_CARA + 0.5), (0.0, -0.6, 2.4)], (34, 16), (0, 0), 220, 1, clima='sala', nome='P01 acordei', entra=False,
+          quem=dict(kromo=ator(em((0, -1.2), 0), z=CHAO, cara=[(0, 'acordando'), (0.4, 'duvida'), (1.0, 'duvida_d')], olha=[(0, 0, 10), (0.4, -30, 0), (1.0, 30, 0)],
+                               gestos=[g(-1, **SENTA, cab=-0.25, ombro_d=0.2, ombro_e=0.2), g(0.35, **SENTA, cab=0, tomba=0.12, ombro_d=0.3, ombro_e=0.3),
+                                       g(0.75, **SENTA, vira=0.45, tomba=0.25), g(1.15, **SENTA, vira=-0.45, tomba=-0.22)]),
+                    leo=ator(em((-3.4, -0.4), 0.3), z=CHAO, cara=[(0, 'acordando'), (0.8, 'duvida_d')], olha=[(0.8, 30, 0)],
+                             gestos=[g(-1, **SENTA, cab=-0.3, tomba=-0.15), g(0.7, **SENTA, cab=0, vira=-0.5, tomba=-0.25)]),
+                    teteu=ator(em((3.4, -0.4), -0.3), z=CHAO, cara=[(0, 'acordando'), (1.1, 'duvida')], olha=[(1.1, -30, 0)],
+                               gestos=[g(-1, **SENTA, cab=-0.35, tomba=0.2), g(1.0, **SENTA, cab=0, vira=0.5, tomba=0.25)]))),
+    plano(1.52, 2.98, 'sala3', [(0.8, -9.3, 4.4), (0.5, -8.6, 4.6)], [(0, 4.0, 4.6), (0, 4.0, 5.0)], (16, 18), (0, 0), 220, 1, clima='sala', nome='P01b tres portas', entra=False,
+          quem=dict(kromo=ator(em((0, -1.2), 0), z=CHAO, cara=[(0, 'duvida'), (2.2, 'desconfiado')], olha=[(1.5, 0, 20), (2.3, 0, 30)],
+                               gestos=[g(-1, **SENTA, vira=-0.3, tomba=-0.1), g(1.8, **SENTA, vira=0.1, cab=-0.15), g(2.4, **SENTA, vira=0, cab=-0.3, tomba=0.12)]),
+                    leo=ator(em((-3.4, -0.4), 0.3), z=CHAO, cara=[(0, 'duvida_d'), (2.0, 'desconfiado')], olha=[(1.5, 30, 0), (2.1, 0, 20)],
+                             gestos=[g(-1, **SENTA, vira=-0.5, tomba=-0.12), g(2.0, **SENTA, vira=0.2, cab=-0.2)]),
+                    teteu=ator(em((3.4, -0.4), -0.3), z=CHAO, cara=[(0, 'duvida'), (2.3, 'duvida_d')], olha=[(1.5, -30, 0), (2.3, 30, 10)],
+                               gestos=[g(-1, **SENTA, vira=0.5, tomba=0.15), g(1.9, **SENTA, vira=0.1, ombro_d=1.5, abre_d=0.3, cab=-0.1), g(2.6, **SENTA, vira=-0.3, ombro_d=0.3)]))),
     plano(3.0, 4.66, 'sala3', [(1.6, 1.0, 8.0), (0.8, 2.4, 8.5)], [(0, 7.5, 9.1), (0, 7.5, 9.1)], (26, 30), (-4, 4), 120, 0, clima='sala', nome='P02 o cronometro correndo', soco=[(3.5, 0.06)]),     # sem chicote: o giro passava pelo teto branco [usuário, 26/12]
     plano(4.69, 7.94, 'sala3', [(8.0, -7.5, 4.6), (7.0, -6.0, 4.8)], [(-6.0, 0.5, 4.2), (-6.0, -0.5, 4.6)], (18, 20), (0, 0), 220, 1, clima='sala', nome='P03 a voz', soco=[(6.61, 0.05)], entra=False,
-          quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'uau'), (6.6, 'berro'), (7.4, 'panico')], gestos=[g(-1, cab=-0.4, ombro_d=0.5, ombro_e=0.5), g(5.6, cab=-0.3, vira=0.3, ombro_d=0.9, ombro_e=0.4), *susto(6.6), *agita(6.9, 7.95, vira=0.5, semente=7)], olha=[(4.7, 0, 40), (6.6, 0, 0)], treme=0.03),
-                    leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'desconfiado'), (6.8, 'esperto')], gestos=[g(-1, cab=-0.4), g(5.2, cab=-0.3, vira=-0.35, tomba=0.15), g(6.8, cab=0, vira=0.4, ombro_d=0.8, abre_d=0.5), g(7.4, cab=0.05, vira=0.1, tomba=-0.15)], treme=0.01),
-                    teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'uau'), (6.7, 'choque2'), (7.2, 'berro')], gestos=[g(-1, cab=-0.45, ombro_d=0.6, ombro_e=0.6), *susto(6.7), *agita(7.0, 7.95, passo=0.17, semente=8)], pulos=[(6.75, 0.35, 0.6)], treme=0.04))),
+          quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'uau'), (6.6, 'choque')], gestos=[g(-1, cab=-0.35), g(6.6, cab=0, ombro_d=0.6, ombro_e=0.6)], olha=[(4.7, 0, 40), (6.6, 0, 0)]),
+                    leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'desconfiado'), (6.8, 'esperto')], gestos=[g(-1, cab=-0.35), g(6.8, cab=0)]),
+                    teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'uau'), (6.7, 'choque')], gestos=[g(-1, cab=-0.4), g(6.7, cab=0)], treme=0.01))),
     plano(7.95, 12.08, 'sala3', [(-5.5, -9.0, 4.6), (-4.0, -7.0, 4.4)], [(3.5, 6.0, 3.6), (5.2, 7.5, 3.6)], (22, 24), (0, 0), 220, 1, clima='sala', nome='P04 cruzeiro', soco=[(10.4, 0.06)],
           acao=uma_vez(lambda ctx: C.abre(C.OBJ['sala_portas'][2], [(8.4, 0.0), (8.9, 0.95)], -1)),
           quem=dict(teteu=ator(trilha=anda((3.4, -0.4), (5.2, 9.6), 10.6, 12.0), cara=[(0, 'uau'), (9.3, 'empolgado'), (10.4, 'guloso')], fala=(10.4, 12.07),

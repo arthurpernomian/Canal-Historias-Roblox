@@ -21,7 +21,12 @@ rv.POSES.update({
     'cansado': rv._p(cima=30, baixo=46, iris=58, dy=18, s_dentro=170, s_fora=80, s_curva=10, s_esp=34, bw=70, btopo=20, bbase=-24, bred=0.5, dentes=0, olheira=1),   # o mesmo do S16
     'esperto': rv._p(cima=40, baixo=44, cima_e=70, iris=50, dx=-24, s_dentro=150, s_fora=96, s_sobe_e=40, s_curva=12, bw=96, btopo=-20, bbase=40, bred=0.55, dentes=0.5),
     'guloso': rv._p(cima=-36, baixo=-44, larg=118, s_dentro=140, s_fora=124, s_curva=24, bw=150, btopo=-36, bbase=110, lingua=1, rubor=0.8),
-    'rigida': rv._p(cima=30, baixo=30, larg=98, cai=-26, iris=36, s_dentro=10, s_fora=140, s_curva=2, s_esp=56, bw=96, btopo=30, bbase=-36, ruga=1)})
+    'rigida': rv._p(cima=30, baixo=30, larg=98, cai=-26, iris=36, s_dentro=10, s_fora=140, s_curva=2, s_esp=56, bw=96, btopo=30, bbase=-36, ruga=1),
+    # dúvida, "hã?": uma sobrancelha lá em cima e a outra franzida, um olho mais fechado, boquinha torta e fechada [usuário, 26/12/2026: "coloque
+    # expressões de dúvida neles. Como se tivessem tentando entender o que está acontecendo"]
+    'duvida': rv._p(cima=34, baixo=30, cima_e=96, baixo_e=40, iris=46, dx=-30, dy=-6, s_dentro=40, s_fora=110, s_sobe_e=200, s_curva=24, bw=40, btopo=16, bbase=0, btorta=70, bx=-16, dentes=0),
+    'duvida_d': rv._p(cima=34, baixo=30, cima_e=96, baixo_e=40, iris=46, dx=30, dy=-6, s_dentro=40, s_fora=110, s_sobe_e=200, s_curva=24, bw=40, btopo=16, bbase=0, btorta=-70, bx=16, dentes=0),
+    'acordando': rv._p(cima=22, baixo=40, iris=56, dy=12, s_dentro=120, s_fora=104, s_curva=10, bw=56, btopo=10, bbase=-10, dentes=0)})
 M.MODELO['inspetora'] = ('castanho', ('suave', 'suave'))
 
 
