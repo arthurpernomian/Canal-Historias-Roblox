@@ -292,6 +292,26 @@ def leva(nome, pts):
     return acao
 
 
+def capitao_em(pos, giro, t0, t1, balanca=0.04):
+    """O capitão (modelo parado) fica em pos olhando giro durante o plano, balançando de leve, como quem respira pesado."""
+    def acao(ctx, f, t):
+        cp = C.OBJ.get('capitao')
+        if not cp:
+            return
+        if '_base' not in cp:
+            cp['_base'] = list(cp.location)
+        b = V(cp['_base'])
+        cp.location = (b.x - 5.0 + pos[0], b.y - 14.0 + pos[1], b.z)
+        cp.rotation_euler = (balanca * math.sin(t * 1.7), 0, giro + 0.05 * math.sin(t * 0.9))
+        cp.keyframe_insert('location', frame=f)
+        cp.keyframe_insert('rotation_euler', frame=f)
+        if f == C.f_de(t1):                                     # depois do plano ele volta para o canto do convés
+            cp.location, cp.rotation_euler = b, (0, 0, -0.5)
+            cp.keyframe_insert('location', frame=f + 1)
+            cp.keyframe_insert('rotation_euler', frame=f + 1)
+    return acao
+
+
 def sombra(t0, t1, a0, a1):
     def acao(ctx, f, t):
         s = C.OBJ.get('sombra')
@@ -365,11 +385,12 @@ RAIL = V((13.0, 0, 0))
 
 H = [
     # 1. a sala das três portas --------------------------------------------------------
-    plano(0.0, 2.98, 'sala3', [(1.5, -2.5, 9.0), (2.5, -10.5, 4.6)], [(0, 0, 10.8), (0, -1.0, 2.8)], (18, 22), (0, 0), 220, 1, clima='sala', nome='P01 acordam', soco=[(2.48, 0.05)],
-          quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'dorme'), (1.3, 'tonto'), (2.4, 'uau')], gestos=[g(-1, cab=0.35), g(1.4, cab=0.0)]),
-                    leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'dorme'), (1.0, 'tonto')], gestos=[g(-1, cab=0.4), g(1.1, cab=0)]),
-                    teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'dorme'), (1.6, 'uau')], gestos=[g(-1, cab=0.5), g(1.7, cab=0)]))),
-    plano(3.0, 4.66, 'sala3', [(2.5, -4.0, 2.6), (1.5, -3.0, 3.2)], [(0, 0, 11.0), (0, 0, 11.0)], (20, 24), (-4, 4), 0, 1, clima='sala', nome='P02 o relogio', soco=[(3.5, 0.06)]),
+    plano(0.0, 1.25, 'sala3', [(0.6, 2.6, 9.2), (0.4, 3.6, 9.5)], [(0, 7.5, 9.75), (0, 7.5, 9.75)], (30, 34), (0, 0), 120, 1, clima='sala', nome='P01 o cronometro', soco=[(1.0, 0.09)], entra=False),
+    plano(1.27, 2.98, 'sala3', [(0.4, -9.5, 4.6), (0.2, -8.2, 4.5)], [(0, -0.8, 3.9), (0, -0.8, 3.9)], (22, 24), (0, 0), 220, 1, clima='sala', nome='P01b se olham', soco=[(1.3, 0.06)],
+          quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'choque2'), (2.1, 'panico')], gestos=[g(-1, vira=0.55), g(1.9, vira=-0.55)], treme=0.02),
+                    leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'choque'), (2.0, 'panico')], gestos=[g(-1, vira=-0.6)], treme=0.015),
+                    teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'choque2'), (1.8, 'panico')], gestos=[g(-1, vira=0.6, ombro_d=0.6, ombro_e=0.6)], treme=0.03))),
+    plano(3.0, 4.66, 'sala3', [(1.6, 1.0, 8.4), (0.8, 2.4, 9.0)], [(0, 7.5, 9.75), (0, 7.5, 9.75)], (26, 30), (-4, 4), 120, 1, clima='sala', nome='P02 o cronometro correndo', soco=[(3.5, 0.06)]),
     plano(4.69, 7.94, 'sala3', [(0.5, -11.5, 4.2), (0.2, -9.0, 4.0)], [(0, -1, 3.4), (0, -1, 3.6)], (22, 26), (0, 0), 220, 1, clima='sala', nome='P03 a voz', soco=[(6.61, 0.05)],
           quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'uau'), (6.6, 'choque')], gestos=[g(-1, cab=-0.35), g(6.6, cab=0, ombro_d=0.6, ombro_e=0.6)], olha=[(4.7, 0, 40), (6.6, 0, 0)]),
                     leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'desconfiado'), (6.8, 'esperto')], gestos=[g(-1, cab=-0.35), g(6.8, cab=0)]),
@@ -400,7 +421,7 @@ H = [
     plano(23.63, 27.37, 'salao', [(0.0, 18, 5.0), (0.0, 96, 5.5)], [(0, SY, 6), (0, SY, 6)], (20, 26), (0, 0), 0, 1, clima='salao', nome='P11 a saida', soco=[(26.67, 0.08)]),
     plano(27.39, 28.89, 'salao', [(-1.5, SY - 7, 5.6), (-0.8, SY - 5, 5.7)], [(0, SY - 0.6, 5.7), (0, SY - 0.6, 5.7)], (26, 30), (0, 0), 300, 1, clima='salao', nome='P12 tres fechaduras',
           acao=brilha_fechadura([27.6, 27.9, 28.2])),
-    plano(28.91, 30.33, 'salao', [(3.5, 27.0, 2.0), (3.0, 27.5, 2.4)], [(0, 34, 12.3), (0, 34, 12.3)], (20, 22), (0, 0), 200, 1, clima='salao', nome='P13 uma hora',
+    plano(28.91, 30.33, 'salao', [(3.0, 26.0, 4.5), (2.4, 27.0, 5.0)], [(0, 34, 8.6), (0, 34, 8.6)], (22, 26), (0, 0), 200, 1, clima='salao', nome='P13 uma hora',
           quem=dict(kromo=ator(em((1.2, 31.0), FRENTE), cara=[(0, 'desconfiado')], gestos=[g(-1, cab=-0.4)]))),
     plano(30.39, 31.70, 'salao', [(-4.0, PN.y - 8, 4.5), (-6.0, PN.y - 5.5, 4.4)], [(PN.x - 1, PN.y, 3.0), (PN.x - 2, PN.y, 3.0)], (22, 24), (0, 0), 220, 1, clima='salao', nome='P14 abrir porta',
           quem=dict(kromo=ator(trilha=anda((1.0, PN.y - 5), PN, 30.4, 31.5), cara=[(0, 'desconfiado'), (31.3, 'psiu')], gestos=[g(-1), g(31.4, ombro_e=1.4)]))),
@@ -436,18 +457,18 @@ H = [
           quem=dict(kromo_tel=ator(em(KP, -0.3), cara=[(0, 'cansado'), (49.15, 'neutro')], fala=(49.15, 50.15), gestos=[g(-1, ombro_d=1.2), g(48.5, **TEL)]))),
     plano(50.23, 51.45, 'navio', [(-760, 180, 40), (-740, 190, 36)], [(-900, 400, 8), (-900, 400, 8)], (30, 34), (0, 0), 0, 1, clima='mar', nome='P26 o cruzeiro'),
     plano(51.47, 55.21, 'navio', [(9.0, -9.0, 4.6), (9.5, -7.8, 4.5)], [(12.0, -3.0, 4.2), (12.0, -3.0, 4.2)], (28, 32), (0, 0), 220, 1, clima='mar', nome='P27 concurso de pesca', soco=[(54.2, 0.05)],
-          quem=dict(teteu_tel=ator(em((12.0, -3.0), -0.6), cara=[(0, 'riso'), (53.5, 'guloso')], fala=(50.23, 55.19), gestos=[g(-1, **TEL)]),
-                    capitao=ator(em((13.0, 6.0), CAI + PI), cara=[(0, 'simpatico')], gestos=[g(-1, ombro_d=1.0, ombro_e=1.0)]))),
+          quem=dict(teteu_tel=ator(em((12.0, -3.0), -0.6), cara=[(0, 'riso'), (53.5, 'guloso')], fala=(50.23, 55.19), gestos=[g(-1, **TEL)])),
+          acao=capitao_em((10.5, 6.0), -0.7, 51.47, 55.21)),
     plano(55.23, 56.17, 'salao', [(KP.x + 2.0, KP.y - 4.0, 4.4), (KP.x + 1.8, KP.y - 3.6, 4.4)], [(KP.x, KP.y, 4.4), (KP.x, KP.y, 4.4)], (32, 34), (0, 0), 220, 1, clima='salao', nome='P28 qual o perigo',
           quem=dict(kromo_tel=ator(em(KP, -0.3), cara=[(0, 'desconfiado')], fala=(55.23, 56.15), gestos=[g(-1, **TEL)]))),
-    plano(56.19, 59.05, 'navio', [(8.0, -7.0, 4.4), (8.6, -6.0, 4.4)], [(12.0, -1.5, 4.0), (12.0, -1.5, 4.0)], (24, 28), (0, 0), 220, 1, clima='mar', nome='P29 o capitao e um amor',
-          quem=dict(teteu_tel_colete=ator(em((12.0, -3.0), -0.6), cara=[(0, 'riso'), (57.8, 'orgulho')], fala=(56.19, 59.03), gestos=[g(-1, **TEL)]),
-                    capitao=ator(em((13.0, 1.5), CAI + PI), cara=[(0, 'simpatico'), (57.0, 'riso')], gestos=[g(-1), g(56.7, ombro_e=2.6, abre_e=0.4), g(57.6, ombro_e=1.0)]))),
+    plano(56.19, 59.05, 'navio', [(4.0, -9.0, 5.0), (4.6, -8.0, 5.0)], [(11.0, 0.5, 7.0), (11.0, 0.5, 7.5)], (22, 24), (0, 0), 220, 1, clima='mar', nome='P29 o capitao e um amor',
+          quem=dict(teteu_tel_colete=ator(em((12.0, -3.0), -0.6), cara=[(0, 'riso'), (57.8, 'orgulho')], fala=(56.19, 59.03), gestos=[g(-1, **TEL)])),
+          acao=capitao_em((10.0, 3.5), -0.6, 56.19, 59.05)),
     plano(59.07, 60.57, 'salao', [(KP.x - 2.0, KP.y - 3.6, 4.4), (KP.x - 1.6, KP.y - 3.0, 4.4)], [(KP.x, KP.y, 4.5), (KP.x, KP.y, 4.5)], (34, 38), (0, 0), 220, 1, clima='salao', nome='P30 colete pra que',
           quem=dict(kromo_tel=ator(em(KP, -0.3), cara=[(0, 'desconfiado'), (59.7, 'choque')], fala=(59.07, 60.55), gestos=[g(-1, **TEL)]))),
-    plano(60.58, 62.81, 'navio', [(7.0, -6.5, 4.2), (7.8, -5.5, 4.2)], [(12.0, -2.0, 3.8), (12.0, -2.0, 3.8)], (24, 26), (0, 0), 220, 1, clima='mar', nome='P31 amarrando a corda',
-          quem=dict(teteu_tel_colete=ator(em((12.0, -3.0), -0.6), cara=[(0, 'neutro'), (61.1, 'riso')], fala=(60.58, 62.79), gestos=[g(-1, **TEL)]),
-                    capitao=ator(em((12.5, -1.2), PI + 0.5), cara=[(0, 'maldoso')], gestos=[g(-1, ombro_d=1.3, ombro_e=1.3, abre_d=0.1, abre_e=0.1, tronco=0.35)]))),
+    plano(60.58, 62.81, 'navio', [(5.0, -8.0, 4.6), (5.6, -7.2, 4.6)], [(11.5, -1.0, 6.0), (11.5, -1.0, 6.2)], (22, 24), (0, 0), 220, 1, clima='mar', nome='P31 amarrando a corda',
+          quem=dict(teteu_tel_colete=ator(em((12.0, -3.0), -0.6), cara=[(0, 'neutro'), (61.1, 'riso')], fala=(60.58, 62.79), gestos=[g(-1, **TEL)])),
+          acao=capitao_em((10.5, 0.5), -1.2, 60.58, 62.81)),
     # 4. a busca ------------------------------------------------------------------------------
     plano(62.83, 65.92, 'salao', [(-5.0, 36, 3.6), (-5.0, 66, 3.6)], [(0, 46, 3.0), (0, 76, 3.0)], (20, 20), (0, 0), 220, 1, clima='salao', nome='P32 cem portas',
           acao=portas([((s, i), [(62.9 + 0.35 * j, 0.0), (63.1 + 0.35 * j, 0.9), (63.5 + 0.35 * j, 0.0)], -1) for j, (s, i) in enumerate(((1, 7), (-1, 8), (1, 9), (-1, 10), (1, 11), (-1, 11), (1, 10)))]),
