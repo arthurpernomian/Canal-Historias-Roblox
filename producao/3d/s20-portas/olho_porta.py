@@ -496,6 +496,7 @@ def velho(uid, cabeca, alt_rosto=5.6):
             d += V((0, -0.03, 0.07)) * (h / 3.85) * wb
         sk.data[i].co = inv @ (p + d) if d.length > 1e-6 else v.co
     sk.value = 1.0
+    boca_objs = _boca_aberta(rosto, gira, ez, bz, h, 1.0)                 # medida aqui, antes de escalar e mover (presa à cabeça, vai junto)
     # pele de cera: menos saturada e um pouco mais clara
     for m in rosto.data.materials:
         nt = m.node_tree
@@ -527,7 +528,121 @@ def velho(uid, cabeca, alt_rosto=5.6):
         g, ob = _globo(f'velho_olho{k}', c + V((0, r_olho * 0.55, 0)), r_olho, gira)
         globos[k] = g
         objs += ob
+    objs += boca_objs
     return dict(raiz=raiz, gira=gira, globos=globos, tudo=[rosto] + objs)
+
+
+def _boca_aberta(rosto, gira, ez, bz, h, s):
+    """O sorriso bem aberto [usuário, 26/12/2026: "Quero um sorriso bem aberto"]: os lábios se afastam (forma na malha) e por dentro entra uma boca
+    escura com gengiva e duas fileiras de dentes de velho (amarelados, alguns faltando), presa à cabeça. Medido na cabeça já no lugar."""
+    from mathutils.bvhtree import BVHTree
+    k = h / 3.85
+    W = 0.47 * k                                                             # meia largura da boca aberta (passa um pouco dos cantos do sorriso)
+
+    def linha(u):                                                           # u de -1 a 1: o centro do sorriso e a meia abertura
+        zc = bz + (0.03 + 0.17 * u * u + (0.025 * u if u > 0 else 0.0)) * k
+        a = 0.15 * k * max(0.0, 1 - u * u) ** 0.6
+        return zc + a * 0.30, zc - a * 0.70                                   # lábio de cima, lábio de baixo (o queixo desce mais)
+    # 1) os lábios se afastam: os pontos perto da linha da boca vão para cima (acima dela) ou para baixo, com queda suave
+    inv = rosto.matrix_world.inverted()
+    sk = rosto.shape_key_add(name='boca_aberta', from_mix=True)
+    mw = rosto.matrix_world
+    for i, kb in enumerate(sk.data):
+        p = mw @ kb.co
+        u = p.x / W
+        if abs(u) > 1.25 or p.y > (min(v.co.y for v in rosto.data.vertices[:1]) if False else 1e9):
+            continue
+        uu = max(-1.0, min(1.0, u))
+        zs, zi = linha(uu)
+        zc = (zs + zi) / 2
+        dz = p.z - zc
+        larg = 0.16 * k
+        w = math.exp(-(dz / larg) ** 2) * max(0.0, 1 - max(0.0, abs(u) - 1.0) / 0.25)
+        meio = (zs - zi) / 2
+        mov = (meio * 1.15) * (1 if dz >= 0 else -1) * w
+        kb.co = inv @ (p + V((0, 0.02 * k * w, mov)))
+    sk.value = 1.0
+    rosto.data.shape_keys.key_blocks['sorriso_vale'].value = 0.0          # esta forma já leva o sorriso dentro (from_mix)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = rosto.evaluated_get(dg)
+    me = ev.to_mesh()
+    bvh = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(pl.vertices) for pl in me.polygons])
+    ev.to_mesh_clear()
+
+    def na_pele(x, z, atras=0.0):
+        hit = bvh.ray_cast(V((x, -1e4, z)), V((0, 1, 0)))
+        y = hit[0].y if hit[0] is not None else (mw.translation.y)
+        return V((x, y + atras, z))
+    # 2) a boca por dentro: uma faixa escura entre os lábios, um pouco atrás da pele
+    n = 40
+    vs, fs = [], []
+    for j in range(n + 1):
+        u = -1 + 2 * j / n
+        zs, zi = linha(u)
+        x = u * W
+        vs += [na_pele(x, zs, -0.004 * k), na_pele(x, zi, -0.004 * k)]          # por cima da pele esticada entre os lábios
+    for j in range(n):
+        fs.append((2 * j, 2 * j + 2, 2 * j + 3, 2 * j + 1))
+    m_boca = bpy.data.meshes.new('velho_boca')
+    m_boca.from_pydata(vs, [], fs)
+    boca = bpy.data.objects.new('velho_boca', m_boca)
+    bpy.context.scene.collection.objects.link(boca)
+    mb, nb = _mat('velho_boca_dentro')
+    bb = nb.nodes['Principled BSDF']
+    bb.inputs['Base Color'].default_value, bb.inputs['Roughness'].default_value = _rgb('#1c0507'), 0.4
+    m_boca.materials.append(mb)
+    objs = [boca]
+    # 3) gengiva e dentes: fileira de cima colada no lábio de cima, de baixo no de baixo; amarelados, de tamanhos diferentes, alguns faltando
+    mg, ng = _mat('velho_gengiva')
+    ng.nodes['Principled BSDF'].inputs['Base Color'].default_value = _rgb('#9a3a40')
+    ng.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.25
+    md, nd = _mat('velho_dente')
+    bd = nd.nodes['Principled BSDF']
+    bd.inputs['Base Color'].default_value, bd.inputs['Roughness'].default_value = _rgb('#e2d3ae'), 0.22
+    bd.inputs['Coat Weight'].default_value = 0.6
+    r = random.Random(13)
+    for cima, qtd, alt in ((True, 14, 0.085), (False, 12, 0.065)):
+        for j in range(qtd):
+            u = -0.88 + 1.76 * (j + 0.5) / qtd
+            if r.random() < 0.12:
+                continue                                                      # um dente faltando
+            zs, zi = linha(u)
+            x = u * W
+            larg = 1.76 * W / qtd * r.uniform(0.78, 0.92)
+            a = alt * k * (1 - 0.35 * abs(u)) * r.uniform(0.85, 1.1)
+            zb = zs if cima else zi
+            zm = zb - a / 2 if cima else zb + a / 2
+            c = na_pele(x, zm, -0.006 * k)
+            bpy.ops.mesh.primitive_cube_add(size=1, location=c)
+            d = bpy.context.object
+            d.name = 'velho_dente'
+            d.scale = (larg, 0.03 * k, a)
+            d.rotation_euler = (0, -math.atan(0.34 * k * 2 * u / W * (W / 1.0) / 1.0 * 0.0 + 0.34 * 2 * u * k / W) + r.uniform(-0.08, 0.08), 0)
+            bv = d.modifiers.new('r', 'BEVEL')
+            bv.width, bv.segments = min(larg, a) * 0.35, 3
+            d.data.materials.append(md)
+            bpy.ops.object.shade_smooth()
+            objs.append(d)
+        gz = [linha(-0.9 + 1.8 * j / 20) for j in range(21)]
+        for j in range(20):
+            u0, u1 = -0.9 + 1.8 * j / 20, -0.9 + 1.8 * (j + 1) / 20
+            zb0 = gz[j][0] if cima else gz[j][1]
+            zb1 = gz[j + 1][0] if cima else gz[j + 1][1]
+            c = na_pele((u0 + u1) / 2 * W, (zb0 + zb1) / 2 - (0.008 if cima else -0.008) * k, -0.005 * k)
+            bpy.ops.mesh.primitive_cube_add(size=1, location=c)
+            g_ = bpy.context.object
+            g_.name = 'velho_gengiva'
+            g_.scale = ((u1 - u0) * W * 1.08, 0.03 * k, 0.03 * k)
+            g_.rotation_euler = (0, -math.atan(0.34 * (u0 + u1) * k / W), 0)
+            g_.data.materials.append(mg)
+            objs.append(g_)
+    bpy.context.view_layer.update()
+    for o in objs:
+        mwo = o.matrix_world.copy()
+        o.parent = gira
+        o.matrix_world = mwo
+    return objs
 
 
 def velho_anima(V_, f0, f1, qps, semente=8):
