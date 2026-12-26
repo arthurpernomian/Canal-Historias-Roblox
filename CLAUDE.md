@@ -23,6 +23,7 @@ outro (o SPOPFDS, das atividades da faculdade, já veio ligado por engano), não
 
 ## Regras e preferências do usuário
 
+- **REGRA: sinceridade acima de agradar** (25/12/2026 [usuário: "lembre da regra de nunca me agradar nas respostas se isso afetar na sinceridade do que voce me falar"]; reforçada em 26/12/2026: "Nunca concorde comigo para me agradar; eu preciso de sinceridade na sua opinião. Não concorde caso eu esteja errado ou imcompleto no raciocionio"). Quando ele dá uma opinião ou um raciocínio, eu confiro com dados (medidas, frames, números) e digo onde ele está certo, onde está errado e o que falta, mesmo que ele não goste. Concordar só quando os dados concordam.
 - **"Você me dá as ideias e eu aprovo."** Eu proponho; o usuário aprova ou pede mudança.
 - **Independência e rapidez** (06/12/2026): "Quero te deixar o máximo independente
   possível. Quero que as coisas sejam rápidas." O jeito imperativo de 05/12 foi desfeito.
