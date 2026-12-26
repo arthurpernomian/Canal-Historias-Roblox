@@ -10,13 +10,14 @@ Criada em 26/12/2026; antes se chamava `cerebro/perfis-de-historia.md`.
 - "Deixe a identidade do kromo lore separada."
 - "por enquanto vamos começar fazendo no estilo terror com virada. Não exclua os outros tipos de história."
 
-O que é estética (cor, luz, sombra, como os personagens e o rosto são desenhados) está em `cerebro/identidade-visual.md`.
+O que é estética (cor, luz, sombra, como os personagens e o rosto são desenhados) está em `cerebro/identidade-visual.md`. O que se ouve está em `cerebro/identidade-sonora.md`.
 
 ## Como fica
 
 | Camada | Muda? | Onde |
 |---|---|---|
 | **Identidade visual** | quase nunca | `cerebro/identidade-visual.md` |
+| **Identidade sonora** | pouco | `cerebro/identidade-sonora.md` |
 | **Regras gerais de conteúdo** | valem para todo perfil | parte 1, abaixo |
 | **Perfil de conteúdo** | muda com o tipo de história; cada roteiro usa **um** | parte 2, abaixo |
 | **Kromo Lore** | separada, sem mudança | `cerebro/biblia/kromo-lore.md` |
@@ -40,10 +41,6 @@ O que é estética (cor, luz, sombra, como os personagens e o rosto são desenha
   - nada atravessa nada;
   - quantidade dita é quantidade mostrada.
   - Ficha de planos: `cerebro/3d/ficha-de-planos.md`; conferência antes de postar: `ferramentas/conferir_acoes.py`.
-- **A narração quase sem buracos:**
-  - nas referências, a voz ocupa uns 85% do vídeo; no S18, uns 75%;
-  - encurtar as pausas, sem acelerar a voz (regra de 18/12).
-  - A velocidade, contada em sílabas, já está certa (parte 3).
 - **Os cortes:** o perfil diz quantos.
   - Nas referências, há dois jeitos que viralizam: corte rápido (20 a 45 por minuto, plano de 1 a 2 s) e câmera contínua (5 a 15 por minuto).
   - O S18 teve 17,7 por minuto.
@@ -90,7 +87,7 @@ Os quatro tipos saíram das 43 referências de Roblox (`analises/09-referencias-
 - de começo, a brecha da regra, com o Kromo vencendo por esperteza;
 - o final escuro, em que o herói perde ou é culpado, fica como teste depois.
 
-**A música:** o fundo padrão (Numbers só o instrumental, ou 7 Weeks). A Burning Memory está proibida.
+**O som deste perfil:** em `cerebro/identidade-sonora.md` (a música de fundo padrão; a Burning Memory está proibida).
 
 ### B, C e D (guardados) [proposta, a detalhar quando forem testados]
 - **B. Desigualdade com herói exceção** (Ryex, Loremaxing, OrangeBlox, RoStoriez):
@@ -107,23 +104,5 @@ Os quatro tipos saíram das 43 referências de Roblox (`analises/09-referencias-
   - um bordão repetido 3 vezes;
   - final de piada que vira o bordão.
 
-## 3. A velocidade da fala, conferida em sílabas (correção de 26/12/2026)
-
-[usuário: "A parte da quantidade de palavras por minuto, confira se está certo, porque ele fala em ingles e o kromo é em portugues"]
-
-**O usuário tinha razão.** Comparar palavras por minuto entre inglês e português não vale, porque as palavras em português são mais longas.
-Contando sílabas (aproximação feita pelas vogais) [medido]:
-
-| | Sílabas por segundo, no vídeo inteiro | Sílabas por segundo, só enquanto fala |
-|---|---|---|
-| Referências em inglês (38) | 5,4 | 6,5 |
-| Referências em português (5: Custki, Dusk, Leifrango, 2 TikToks) | 6,4 | 7,5 |
-| Baseplate | 5,5 | — |
-| **Kromo, S18** | **5,7** | **7,5** |
-| **Kromo, S15** | **5,9** | **7,9** |
-
-**O que isso quer dizer:**
-- **Enquanto fala, o Kromo já está na velocidade das referências em português** (7,5 a 7,9 sílabas por segundo, contra 7,5). A fala não é
-  lenta, e o "falar mais rápido" sai das propostas.
-- A diferença pequena está nas **pausas**: no S18 a voz ocupa uns 75% do vídeo, contra uns 85% nas referências.
-- Se for mexer em algo, é encurtar as pausas, não acelerar a voz. A voz também não pode ser acelerada, pela regra de 18/12.
+## 3. O som
+O som é a 3ª identidade desde 26/12/2026 [usuário: "Terceira identidade"]: voz, velocidade da fala, pausas, música, efeitos e mixagem estão em `cerebro/identidade-sonora.md`.

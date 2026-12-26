@@ -1,0 +1,274 @@
+{
+ "terror-com-virada": {
+  "videos": 16,
+  "duracao_s": [
+   159.05,
+   89.8,
+   169.6
+  ],
+  "cortes_por_min": [
+   31.4,
+   3.1,
+   71.1
+  ],
+  "plano_mediano_s": [
+   1.46,
+   0.71,
+   13.67
+  ],
+  "silabas_por_s_falando": [
+   6.591,
+   6.164,
+   7.044
+  ],
+  "fala_ocupa_pct": [
+   83.5,
+   72.0,
+   93.0
+  ],
+  "saturacao": [
+   0.485,
+   0.264,
+   0.706
+  ],
+  "brilho": [
+   0.369,
+   0.153,
+   0.565
+  ],
+  "movimento_mediano": [
+   0.049,
+   0.0,
+   0.343
+  ],
+  "movimento_3s_vs_resto": [
+   1.96,
+   0.194,
+   1135.0
+  ],
+  "cortes_nos_3s": [
+   1.5,
+   0,
+   6
+  ],
+  "zoom_por_s_mediano": [
+   13.365,
+   7.925,
+   32.88
+  ],
+  "pan_por_s_mediano": [
+   9.628,
+   4.338,
+   43.03
+  ],
+  "legenda": [
+   0.006,
+   0.0,
+   0.009
+  ]
+ },
+ "desigualdade-heroi-excecao": {
+  "videos": 10,
+  "duracao_s": [
+   158.65,
+   147.5,
+   179.2
+  ],
+  "cortes_por_min": [
+   34.0,
+   20.3,
+   58.0
+  ],
+  "plano_mediano_s": [
+   1.435,
+   0.85,
+   2.27
+  ],
+  "silabas_por_s_falando": [
+   7.114,
+   5.021,
+   7.583
+  ],
+  "fala_ocupa_pct": [
+   82.0,
+   48.0,
+   86.0
+  ],
+  "saturacao": [
+   0.514,
+   0.275,
+   0.842
+  ],
+  "brilho": [
+   0.342,
+   0.259,
+   0.464
+  ],
+  "movimento_mediano": [
+   0.101,
+   0.02,
+   0.19
+  ],
+  "movimento_3s_vs_resto": [
+   1.306,
+   0.194,
+   8.265
+  ],
+  "cortes_nos_3s": [
+   3.0,
+   0,
+   5
+  ],
+  "zoom_por_s_mediano": [
+   20.308,
+   11.19,
+   26.63
+  ],
+  "pan_por_s_mediano": [
+   8.739,
+   2.903,
+   30.875
+  ],
+  "legenda": [
+   0.012,
+   0.007,
+   0.016
+  ]
+ },
+ "aventura-sobrevivencia": {
+  "videos": 9,
+  "duracao_s": [
+   141.0,
+   120.2,
+   175.4
+  ],
+  "cortes_por_min": [
+   20.5,
+   10.7,
+   43.1
+  ],
+  "plano_mediano_s": [
+   2.07,
+   1.05,
+   4.88
+  ],
+  "silabas_por_s_falando": [
+   6.363,
+   5.555,
+   7.482
+  ],
+  "fala_ocupa_pct": [
+   84.0,
+   73.0,
+   89.0
+  ],
+  "saturacao": [
+   0.555,
+   0.268,
+   0.674
+  ],
+  "brilho": [
+   0.38,
+   0.328,
+   0.544
+  ],
+  "movimento_mediano": [
+   0.103,
+   0.0,
+   0.363
+  ],
+  "movimento_3s_vs_resto": [
+   2.707,
+   0.019,
+   300.0
+  ],
+  "cortes_nos_3s": [
+   0,
+   0,
+   1
+  ],
+  "zoom_por_s_mediano": [
+   18.645,
+   4.165,
+   56.6
+  ],
+  "pan_por_s_mediano": [
+   15.718,
+   4.767,
+   36.776
+  ],
+  "legenda": [
+   0.006,
+   0.0,
+   0.016
+  ]
+ },
+ "comedia-meme": {
+  "videos": 6,
+  "duracao_s": [
+   83.35,
+   66.5,
+   169.8
+  ],
+  "cortes_por_min": [
+   30.0,
+   20.8,
+   35.9
+  ],
+  "plano_mediano_s": [
+   1.465,
+   1.27,
+   2.2
+  ],
+  "silabas_por_s_falando": [
+   6.733,
+   4.353,
+   7.787
+  ],
+  "fala_ocupa_pct": [
+   81.0,
+   51.0,
+   88.0
+  ],
+  "saturacao": [
+   0.482,
+   0.324,
+   0.637
+  ],
+  "brilho": [
+   0.527,
+   0.394,
+   0.766
+  ],
+  "movimento_mediano": [
+   0.075,
+   0.011,
+   0.126
+  ],
+  "movimento_3s_vs_resto": [
+   1.343,
+   0.359,
+   5.406
+  ],
+  "cortes_nos_3s": [
+   0.5,
+   0,
+   1
+  ],
+  "zoom_por_s_mediano": [
+   6.975,
+   2.73,
+   15.47
+  ],
+  "pan_por_s_mediano": [
+   2.622,
+   1.087,
+   6.713
+  ],
+  "legenda": [
+   0.008,
+   0.0,
+   0.499
+  ]
+ }
+}

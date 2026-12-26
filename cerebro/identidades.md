@@ -14,7 +14,7 @@ Um vídeo combina uma de cada. Por exemplo: os Shorts 3D de 18 a 24/12 são **Kr
 
 ## Conteúdo
 
-> **26/12/2026:** a separação ficou em dois arquivos [usuário]. A **identidade visual** (estética: cor, luz, sombra, como os personagens e o rosto são feitos) quase não muda: `cerebro/identidade-visual.md`. A **identidade de conteúdo** (história, câmera, cortes, ritmo, movimento e atuação) tem regras gerais e um perfil por tipo de história: `cerebro/identidade-de-conteudo.md` (terror com virada em uso; desigualdade, aventura e comédia guardados). A Kromo Lore fica separada.
+> **26/12/2026:** a separação ficou em dois arquivos [usuário]. A **identidade visual** (estética: cor, luz, sombra, como os personagens e o rosto são feitos) quase não muda: `cerebro/identidade-visual.md`. A **identidade de conteúdo** (história, câmera, cortes, ritmo, movimento e atuação) tem regras gerais e um perfil por tipo de história: `cerebro/identidade-de-conteudo.md` (terror com virada em uso; desigualdade, aventura e comédia guardados). A **identidade sonora** (voz, música, efeitos, mixagem) é a 3ª, desde 26/12/2026: `cerebro/identidade-sonora.md`. A Kromo Lore fica separada.
 
 | Nome | Status | Resumo | Onde está tudo |
 |---|---|---|---|
