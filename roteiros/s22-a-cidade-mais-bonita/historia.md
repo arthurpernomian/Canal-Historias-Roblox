@@ -1,5 +1,7 @@
-# Short S22 (desigualdade com herói exceção): "A CIDADE MAIS BONITA DO MUNDO"
+# Short S22: "A CIDADE MAIS BONITA DO MUNDO" (GUARDADO para depois)
 
+
+**26/12/2026: fica para depois** [usuário: "deixe esse s22 para depois. ta meio estranho ainda. depois eu vou lapidar melhor"]. O texto abaixo é rascunho.
 Situação em 26/12/2026: **texto da narração escrito** pela NUVEM (`narracao/texto.txt`, uns 500 palavras, uns 145 s). Voz e planos ainda não.
 Formato: **desigualdade com herói exceção** (skill `.claude/skills/desigualdade-heroi-excecao/`, guardada; usada porque a ideia do usuário é desse
 formato: a riqueza de cima vem de quem está embaixo, e alguém de baixo é a exceção que subiu).
