@@ -11,3 +11,6 @@ v4 recebida (sha256 09226d74…03db confere). Conferência das ações (27 momen
   pudim saindo do bolso (123–124 s). Conferir no vídeo e corrigir se faltar.
 
 Não postei. Entregar como v5 (não apagar as outras). Crédito do "John McStrong" (Jungle Jim, CC BY) anotado para a descrição.
+
+**Atualização: a v5 também não tem a escola inteira** (sha256 58142028…0ef9 confere; 77–82 s com os mesmos 2 a 3 alunos). A abertura nova (cara
+de dúvida, movimento normal) está ok. O pedido do usuário continua de pé: "pede pro PC corrigir a escola antes". Não postei.
