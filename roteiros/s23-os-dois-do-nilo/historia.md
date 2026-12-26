@@ -1,4 +1,4 @@
-# Short S23 (terror com virada): "OS DOIS DO TICO"
+# Short S23 (terror com virada): "OS DOIS DO NILO"
 
 Situação em 26/12/2026: **texto da narração escrito** pela NUVEM (`narracao/texto.txt`, 570 palavras, uns 160 s). Voz e planos ainda não.
 Formato: **terror com virada** (skill `.claude/skills/terror-com-virada/`). Fica no lugar do S22, que foi guardado.
@@ -26,13 +26,13 @@ exceção pedida por ele. Para não virar cópia:
 
 ## Personagens
 
-- **Kromo** (narra). **Tico**, o irmão de 6 anos (dois iguais; o falso tem o olhar um pouco parado). **A mãe**. **Dona Rosa** e **o Juca**
+- **Kromo** (narra). **Nilo**, o irmão de 6 anos (dois iguais; o falso tem o olhar um pouco parado). **A mãe**. **Dona Rosa** e **o Juca**
   (o caso anterior). **O Minerador**: duas vezes a altura de um adulto, macacão rasgado, capacete com lanterna forte no lugar do rosto.
 - **A cidade inteira** na boca da mina com lanternas: **25 a 30 pessoas** ou mais (regra das ações reais).
 
 ## Ações que têm de ser reais
 
-- "puxando dois Jucas pela mão" e "Na mão esquerda, o Tico. Na mão direita, o Tico": as mãos do Minerador segurando as duas mãos.
+- "puxando dois Jucas pela mão" e "Na mão esquerda, o Nilo. Na mão direita, o Nilo": as mãos do Minerador segurando as duas mãos.
 - "entrou no túnel até a cintura no escuro / a dona Rosa puxou ele de volta": a mão dela no braço dele, o corpo dele voltando.
 - "as lanternas da cidade foram apagando, uma por uma": as lanternas na tela apagando em sequência.
 - "caiu de joelho", "me abraçou", "entrou no túnel de mão dada", "duas mãozinhas me empurraram": contato e força visíveis.
