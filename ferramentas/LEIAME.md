@@ -654,3 +654,5 @@ folha de 4 vistas do Kromo com o número do pedido no nome. Pula os cenários da
 `python3 -I ferramentas/checar_palavras.py producao/shorts/<nome>/short.json`: antes de montar, confere se
 cada palavra de ação, troca, texto ou camada está no corte certo da linha (com "divide"). Sem saída = certo.
 O `montar_teste.py` para no meio quando isso falha; rodar antes economiza uma montagem.
+
+- `conferir_acoes.py VIDEO PALAVRAS.json PASTA` (25/12/2026): um quadro em cada palavra de ação ou quantidade da narração, em folhas, para conferir se a imagem faz o que a voz diz. Obrigatório antes de postar vídeo 3D.

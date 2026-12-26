@@ -15,8 +15,8 @@ import pandas as pd
 def um_video(base):
     q = pd.read_csv(base + '-quadros.csv' if os.path.exists(base + '-quadros.csv') else base + '-quadros.csv.gz')
     p = pd.read_csv(base + '-planos.csv')
-    dur = float(q.t.iloc[-1])
-    qps = (len(q) - 1) / dur
+    qps = (len(q) - 1) / float(q.t.iloc[-1])
+    dur = float(q.t.iloc[-1]) + 1 / qps   # duração inteira: o último quadro também dura 1/qps (correção A04, 26/12/2026)
     # câmera: só quadros dentro do plano, com rastreio confiável (pontos >= 40 e sem corte)
     ok = q[(q.corte == 0) & (q.pontos >= 40)]
     pl = p[p.dur >= 0.5]
@@ -24,7 +24,7 @@ def um_video(base):
     pan_s = np.hypot(ok.dx, ok.dy) * qps * 100            # % da largura por segundo
     r = {
         'duracao_s': round(dur, 1), 'qps': round(qps, 2), 'quadros': len(q),
-        'planos': len(p), 'cortes_por_min': round(len(p) / dur * 60, 1),
+        'planos': len(p), 'cortes': len(p) - 1, 'cortes_por_min': round((len(p) - 1) / dur * 60, 1),  # cortes = planos - 1 (A04)
         'plano_mediano_s': round(float(p.dur.median()), 2),
         'plano_p10_p90_s': [round(float(p.dur.quantile(.1)), 2), round(float(p.dur.quantile(.9)), 2)],
         'planos_com_soco_pct': round(float((p.soco_ini.abs().between(1, 15)).mean() * 100), 1),
@@ -66,11 +66,15 @@ def main(pasta):
         if not os.path.exists(base + '-planos.csv'):
             continue
         tudo[os.path.relpath(base, pasta).replace('\\', '/')] = um_video(base)
+    if not tudo:
+        raise SystemExit(f'nenhuma medição completa (quadros + planos) em {pasta}: nada resumido')
     json.dump(tudo, open(os.path.join(pasta, 'resumo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    chaves = list(next(iter(tudo.values())).keys())
+    chaves = []  # a união das medidas de todos os vídeos, para nenhuma linha sumir (correção A02, 26/12/2026)
+    for v in tudo.values():
+        chaves += [k for k in v if k not in chaves]
     linhas = ['| medida | ' + ' | '.join(tudo) + ' |', '|---|' + '---|' * len(tudo)]
     for k in chaves:
-        linhas.append(f'| {k} | ' + ' | '.join(str(v.get(k, '')) for v in tudo.values()) + ' |')
+        linhas.append(f'| {k} | ' + ' | '.join(str(v.get(k, 'ausente')) for v in tudo.values()) + ' |')
     open(os.path.join(pasta, 'RESUMO.md'), 'w', encoding='utf-8').write(
         '# Resumo das medições quadro a quadro [medido]\n\nGerado por `ferramentas/resumo_referencias.py`.\n\n'
         + '\n'.join(linhas) + '\n')

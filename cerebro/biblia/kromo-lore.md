@@ -249,7 +249,7 @@ A parte 4 tinha só números de montagem (cortes, pan, nitidez). Faltava a cenog
 
 | Controle | Valor |
 |---|---|
-| V-01 Ritmo de montagem | Médio: 15 a 25 cortes por minuto, um plano por frase (hoje: 41 a 52) |
+| V-01 Ritmo de montagem | **Corrigido em 26/12/2026** (revisão A11 [usuário: "Pode fazer as 3 correções"]): começar com 15 a 25 cortes secos por minuto. O plano fica enquanto a imagem ainda informa; corta quando muda o foco da atenção, quando uma ação precisa de outro ângulo ou numa revelação. **Um plano pode ter várias frases.** As ações e quantidades ditas aparecem de verdade (`cerebro/3d/ficha-de-planos.md`). *Antes (18/12, guardado para voltar): "Médio: 15 a 25 cortes por minuto, um plano por frase (hoje: 41 a 52)". As duas partes não cabiam juntas: com um plano por frase, o Leviathan daria 28 cortes por minuto e o Whirlpool 35.* |
 | V-02 Densidade | Uma ideia por frase, com repetição em três |
 | V-03 Intensidade | Média: uma crise de verdade, sem terror |
 | V-04 Clareza | Tudo resolvido no fim |

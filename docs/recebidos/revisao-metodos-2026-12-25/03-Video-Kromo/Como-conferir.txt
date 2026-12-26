@@ -1,0 +1,36 @@
+KROMO  /  Conferência do vídeo do canal
+
+1. Abra Dez-mudancas.csv para comparar as marcações. Os números dos quadros correspondem às fotos das páginas 2 a 4 de 01-Resultado-dos-cortes.pdf. Cada instante aparece uma vez. O 05 e o 10 receberam a mesma sequência completa.
+
+2. Para inspecionar qualquer outro trecho, abra Todos-os-745-quadros.csv. Nas duas tabelas de comparação, o separador é o ponto e vírgula e a casa decimal é indicada por vírgula. Nas colunas de detecção, 1 indica uma marcação e 0 indica que o programa não marcou. As subpastas preservam o formato de cada programa, com vírgula entre campos e ponto decimal nos CSVs originais. O resumo do 05 foi exportado da função um_video.
+
+3. Nos arquivos original-quadros.csv e quadros.csv, some a coluna corte. O módulo 05 soma 7 e o 10 soma 10. O primeiro quadro abre um plano e tem corte igual a 0. A quantidade de linhas de dados nos arquivos de planos é 8 e 11. É esse total de planos que os resumos usam na conta publicada em cortes por minuto.
+
+4. O campo de diferença do 05 vem diretamente de dif_hist. O 10 guarda o resultado binário no CSV, sem armazenar a diferença e o limite. Recalculei esses dois valores com a operação usada pelo programa. A decisão coincidiu nos 745 quadros. A comparação ocorre antes do arredondamento. No primeiro quadro não há par anterior nem decisão de corte. O valor de diferença inicial é zero por convenção.
+
+5. No quadro 176, por exemplo, compare o último quadro do refeitório com a primeira imagem do pátio. A distribuição de cores mudou 0,4299 na escala do 05, abaixo do limite de 0,45. A diferença de brilho foi 49,688 na escala do 10, acima do limite de 22. O 10 separou os planos e o 05 os juntou.
+
+Origem e tempo
+
+O vídeo analisado foi primeiro-minuto.mp4, encontrado separadamente na Biblioteca. A origem do código foi metodos-de-analise.zip. Para evitar duplicar o vídeo do projeto e o código, este pacote contém os recortes visuais, as medições e os vídeos sintéticos de controle. A imagem do vídeo do canal mede 910 × 512 pixels, com 745 quadros a 30 por segundo e duração de 24,8333 s. Conferi os tempos de apresentação com FFprobe. O quadro 1 começa em 0 s e o 745 em 24,8 s. Para encontrar qualquer instante, subtraia 1 do número do quadro e divida por 30. O último quadro ocupa mais 1/30 s.
+
+SHA-256 de primeiro-minuto.mp4
+da1aa8de5c19534dce8c3e5289a084452bee4f163d21e61173d1d486591d2bfa
+
+SHA-256 de metodos-de-analise.zip
+245e2685d152145e372ea484af6d47a312ab18cec3b630dd790f3cbc2333a8b2
+
+Como repetir a execução com os originais
+
+Em uma pasta de trabalho nova, use cópias de primeiro-minuto.mp4, quadro_a_quadro.py e resumo_referencias.py do módulo 05, além de medir_movimento.py e movimento.py do módulo 10. Os nomes dos quatro programas foram mantidos. O vídeo é horizontal. O teste usa os parâmetros padrão, sem recorte de tempo ou opção vertical. As versões usadas foram Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, OpenCV 5.1.0 e FFmpeg/FFprobe 7.1.6.
+
+python quadro_a_quadro.py primeiro-minuto.mp4 original-quadros.csv
+python quadro_a_quadro.py --planos original-quadros.csv original-planos.csv
+python -c "import resumo_referencias as r; print(r.um_video('original')['cortes_por_min'])"
+python medir_movimento.py primeiro-minuto.mp4 m10
+
+A terceira linha imprime a taxa de 19,4 do módulo 05. A última grava na pasta m10 o resumo do módulo 10 com 26,6. Esses valores reproduzem o cálculo dos autores. Para recalcular a taxa das marcações, use 60 vezes a soma de corte dividida pela duração integral.
+
+Como interpretar os casos em aberto
+
+A leitura visual separou os cortes claros dos reenquadramentos com desfoque. Os quadros 291 e 464 precisam da linha do tempo de edição da mesma versão para confirmar se o plano mudou ou se o efeito foi aplicado à composição existente. Nenhum dos dois é tratado como erro confirmado. As classificações manuais aparecem em Critério visual. As colunas seguintes registram as decisões dos programas de forma independente.

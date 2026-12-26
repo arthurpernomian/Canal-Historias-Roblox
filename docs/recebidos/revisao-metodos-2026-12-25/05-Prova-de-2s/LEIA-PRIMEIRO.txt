@@ -1,0 +1,34 @@
+CONFERÊNCIA DOS CORTES • MÓDULO 05
+
+Os dois vídeos foram criados para testar os programas do pacote metodos-de-analise.zip. Cada um dura 2 segundos e contém 60 quadros a 30 quadros por segundo, com resolução de 270 × 152 pixels e codificação sem perdas FFV1 no formato MKV.
+
+1. Sem corte
+A textura colorida é uma única imagem repetida 60 vezes. Embora pareça ruído, ela fica imóvel. Depois de decodificar, comparei todos os pixels de cada quadro com a imagem de origem e com o quadro anterior. Nenhum pixel mudou nas 59 comparações. O detector registrou zero cortes e o agrupador gerou um plano. O resumo informou 30,5 cortes por minuto.
+
+2. Um corte
+A imagem é vermelha nos quadros 1 a 30 e verde nos quadros 31 a 60. Há uma única mudança de plano, no início do quadro 31. O detector marcou um corte e o agrupador gerou dois planos. O valor correto é 1 × 60 ÷ 2 = 30 cortes por minuto. O resumo informou 61,0.
+
+Como conferir
+
+Abra o arquivo de cada caso terminado em -conferencia.csv. A segunda coluna mostra quantos pixels mudaram em relação ao quadro anterior. A terceira mostra o que o detector registrou. A última permite verificar a identidade dos quadros pelo hash dos pixels BGR24.
+
+Os arquivos terminados em -quadros.csv e -planos.csv são as saídas de quadro_a_quadro.py. Conferi que os quatro CSVs desta repetição são idênticos, byte por byte, aos do ensaio anterior. Os arquivos -resumo.json contêm os resultados da função um_video de resumo_referencias.py. Valores NaN foram representados por null para manter o JSON válido.
+
+Origem da diferença
+
+No módulo 05, a linha 18 de resumo_referencias.py toma o instante inicial do último quadro (1,9667 s) como duração. A linha 27 usa a quantidade de planos no numerador. No vídeo sem corte, o programa calcula 1 × 60 ÷ 1,9667 = 30,5 após arredondamento. O resultado correto é 0 × 60 ÷ 2 = 0.
+
+Em um vídeo contínuo com apenas cortes secos, o número de cortes internos é o número de planos menos um. Para medir a taxa, use os cortes internos confirmados e a duração completa, incluindo o último quadro. O erro por minuto se destaca neste exemplo de apenas 2 s. O tamanho do erro em um episódio real depende da duração e das transições.
+
+Como repetir
+
+Para gerar a textura, usei numpy.random.default_rng(42).integers(0, 256, (152, 270, 3), dtype=numpy.uint8). Para a contraprova, usei 30 quadros vermelhos seguidos de 30 verdes. Os vídeos anexos já estão prontos para rodar o teste.
+
+Em uma pasta de trabalho separada, com os dois programas originais do módulo 05, o vídeo e as dependências instaladas, execute os comandos abaixo para o primeiro caso. Para o outro, troque sem-corte por um-corte e escolha um nome novo de saída.
+
+python quadro_a_quadro.py sem-corte.mkv teste-quadros.csv
+python quadro_a_quadro.py --planos teste-quadros.csv teste-planos.csv
+python -c "import resumo_referencias as r; print(r.um_video('teste')['cortes_por_min'])"
+
+Ambiente usado na repetição
+Python 3.12, NumPy 2.3.5, pandas 2.2.3, OpenCV 5.1.0 e FFmpeg/FFprobe 7.1.6.

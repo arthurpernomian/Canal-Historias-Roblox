@@ -1,0 +1,40 @@
+{
+  "duracao_s": 24.8,
+  "qps": 30.0,
+  "quadros": 745,
+  "planos": 8,
+  "cortes_por_min": 19.4,
+  "plano_mediano_s": 2.02,
+  "plano_p10_p90_s": [
+    1.46,
+    6.17
+  ],
+  "planos_com_soco_pct": 87.5,
+  "soco_mediano_pct": 3.02,
+  "zoom_liquido_mediano_pct_s": 3.79,
+  "planos_aproximando_pct": 100.0,
+  "planos_afastando_pct": 0.0,
+  "pan_liquido_mediano_pct_s": 0.92,
+  "planos_parados_pct": 0.0,
+  "tremor_residuo_mediano": 0.052,
+  "movimento_em_cena_mediano": 0.0,
+  "luma_mediana": 0.486,
+  "luma_cima_meio_baixo": [
+    0.542,
+    0.454,
+    0.468
+  ],
+  "saturacao_mediana": 0.431,
+  "matiz_mediana_graus": 130.0,
+  "rgb_medio": [
+    0.51,
+    0.48,
+    0.464
+  ],
+  "pct_quadros_escuros": 0.0,
+  "pixels_escuros_mediano": 0.006,
+  "pixels_estourados_mediano": 0.0055,
+  "vinheta_mediana": 1.219,
+  "nitidez_mediana": 2904.0,
+  "legenda_mediana": 0.008
+}

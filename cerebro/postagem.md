@@ -1,3 +1,5 @@
+> **Antes de postar vídeo 3D (regra de 25/12/2026 [usuário]):** rodar `python3 -I ferramentas/conferir_acoes.py VIDEO.mp4 roteiros/<pasta>/narracao/palavras.json PASTA` e olhar **todas** as folhas. Cada ação da narração (segurar, puxar, correr, pular...) tem que aparecer de verdade, com contato, no mesmo momento; cada quantidade ("vila", "todo mundo") com o número certo (vila = 20 a 30 pessoas ou mais). Achou erro: **não posta**, manda a lista com os tempos para o PC e avisa o usuário. Mesmo se o pedido for "posta agora", a conferência leva uns 2 minutos e vem antes.
+
 # Como postar (vale para todo vídeo e todo Short do canal)
 
 O usuário pediu em 05/12/2026: "Estude também SEO e técnicas para ajudar no

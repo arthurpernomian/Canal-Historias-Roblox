@@ -1,0 +1,24 @@
+{
+  "caso": "03-movimento",
+  "largura": 270,
+  "altura": 480,
+  "fps": 60,
+  "duracao_s": 10,
+  "quadros": 600,
+  "cortes_s": [
+    0.5,
+    2.25,
+    4.5,
+    6.5,
+    9.25
+  ],
+  "primeiros_quadros_apos_os_cortes": [
+    31,
+    136,
+    271,
+    391,
+    556
+  ],
+  "planos": 6,
+  "cortes_por_minuto": 30.0
+}

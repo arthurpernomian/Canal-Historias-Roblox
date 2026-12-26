@@ -1,0 +1,27 @@
+﻿KROMO   /   Teste de 50 cortes nos módulos 05 e 10
+
+Para conferir diretamente, abra Resultados.csv e Cortes-por-instante.csv. Os arquivos usam separador de ponto e vírgula e vírgula decimal. Cada pasta inclui o MP4 analisado, a montagem prevista, os resultados dos dois módulos e a conferência quadro a quadro. Nessa conferência, 1 indica uma marcação de corte e 0 indica ausência de marcação. O primeiro quadro tem número 1 e tempo zero.
+
+O que o teste mostrou
+
+Nos três primeiros vídeos, ambos os detectores localizaram todos os 40 cortes, sem erros de um quadro. No primeiro vídeo, de 60 s, foram 30 cortes e 31 planos. O resumo de cada módulo informou 31 cortes/min. Nos dois vídeos curtos com 5 cortes e 6 planos, o módulo 05 informou 36,1 e o 10 informou 36,0 cortes/min.
+
+No teste 04, a cena muda de lado sem grande alteração da distribuição das cores. O módulo 05 perdeu os cinco cortes. No teste 05, o fundo troca de vermelho para verde com nível de cinza quase constante. O módulo 10 perdeu os cinco. Nenhum dos detectores registrou falsos positivos nestes cinco controles. Cada módulo localizou 45 dos 50 cortes. Os 90% são o resultado deste conjunto artificial. Não há uma estimativa de acerto para os vídeos reais do canal.
+
+Por que isso acontece
+
+No módulo 05, quadro_a_quadro.py compara histogramas de matiz e saturação. Essa medição pode ignorar a posição de cada cor. Em resumo_referencias.py, as linhas 18 e 27 usam o início do último quadro como duração e o número de planos como quantidade de cortes. No vídeo de 10 s a 30 quadros/s, a conta fica em 6 × 60 ÷ 9,9667 = 36,1, arredondada para uma casa decimal.
+
+No módulo 10, medir_movimento.py compara quadros reduzidos em tons de cinza, linhas 149 a 160. A linha 330 toma o número de planos como o de cortes. Para 6 planos em 10 s, isso dá 6 × 60 ÷ 10 = 36.
+
+O cálculo correto nesses vídeos é 60 × cortes secos reais ÷ duração completa em segundos. No vídeo de um minuto, 30 × 60 ÷ 60 = 30. Nos demais, 5 × 60 ÷ 10 = 30. A última coluna de Resultados.csv corrige só o cálculo, com os cortes que cada programa conseguiu encontrar. Quando o detector perde todos os cortes, corrigir a fórmula produz 0 e a taxa real permanece em 30.
+
+Como o teste foi feito
+
+Gerei cinco vídeos verticais sintéticos de 270 × 480 pixels em H.264, sem áudio. Os tempos de troca foram definidos antes de executar os programas. O primeiro contém cortes nos segundos ímpares de 1 a 59. Os casos 02, 04 e 05 têm cortes em 1, 3, 5, 7 e 9 s. O caso 03 inclui movimento e cortes em 0,50, 2,25, 4,50, 6,50 e 9,25 s.
+
+Conferi com FFprobe as durações, a taxa e os tempos de apresentação de todos os 3.300 quadros. Com FFmpeg, decodifiquei os MP4 e comparei os quadros com a geração original e com seus vizinhos. Em cada vídeo, os maiores saltos médios de cor entre quadros coincidiram com todos os cortes pré-marcados. As diferenças RGB médias nas fronteiras excederam 121, na escala de 0 a 255, e ficaram abaixo de 0,15 nas demais comparações. Essa separação vale para os controles construídos aqui. A marcação independente veio da montagem. Cada acerto exige o primeiro quadro exato do novo plano.
+
+Usei os programas do arquivo metodos-de-analise.zip sem alterar o código. No 05 executei medir, planos e um_video. O resumo foi exportado em JSON, com null no lugar de valores não finitos. No 10 usei a configuração vertical do original e as funções medir, resumir_planos e escrever. Os CSVs de cada módulo mantêm os cabeçalhos originais. O ambiente usou Python 3.12, NumPy 2.3.5, pandas 2.2.3, OpenCV 5.1.0 e FFmpeg 7.1.6.
+
+Os arquivos são testes de cortes secos. Eles não avaliam a qualidade artística do canal, transições graduais ou cenas reais de produção.

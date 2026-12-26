@@ -1,5 +1,6 @@
 #!/bin/bash
 # Mede de novo o Whirlpool (its guest), agora o arquivo inteiro e com som (chegou ao Drive em 18/12/2026, 15h35).
+# 26/12/2026: o medir.sh corrigido já mede o Whirlpool inteiro e com som; este arquivo fica só como histórico.
 export PYTHONIOENCODING=utf-8
 py="$LOCALAPPDATA/kromo3d-venv/Scripts/python.exe"
 REF="/g/Meu Drive/Canais/Histórias Roblox/Referências"
