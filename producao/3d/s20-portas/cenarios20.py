@@ -31,10 +31,70 @@ texturas.REGRAS = (('portac_', texturas._metal_pintado), ('parede20', texturas._
                    *texturas.REGRAS)
 M.CEUS.update({
     'sala': ((0.85, 0.80, 0.95), (0.70, 0.66, 0.90), 0.45, 0.0),
-    'salao': ((0.93, 0.88, 1.0), (0.80, 0.78, 1.0), 0.55, 0.010),         # a névoa clara faz o salão sumir ao longe
+    'salao': ((0.93, 0.88, 1.0), (0.80, 0.78, 1.0), 0.9, 0.0035),         # a névoa clara faz o salão sumir ao longe
     'mar': ((0.70, 0.88, 1.0), (0.18, 0.48, 1.0), 1.5, 0.0),
 })
 CORES = ['#e8413c', '#f39a1e', '#f6cf2a', '#3cb4e6', '#2a62c8', '#8a4fd8', '#ef6fae', '#2ec4a6', '#ffffff', '#c25a2a']
+
+
+SF = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'kromo3d-cache', 'sketchfab')
+MODELOS = {'navio': 'bb782326932e4c179e34f3d6c8e36b86', 'vara': '86c77e3d23d341cd90245c21402f68b9', 'sinal': '3057e6d0e14d47308c5681da0cf233b8',
+           'privada': '132a8ee2af3a40d39d270fbed3d3666c', 'celular': '4ff99cf17b164e7b9790638c5d2ef4ce'}       # créditos em CREDITOS.md (CC BY)
+
+
+def modelo(chave, alt, pos, giro=(0, 0, 0), eixo='z', nome=None):
+    """Modelo pronto do Sketchfab [usuário, 25/12/2026: "os outros dessa lista o modelo pronto"]: base no chão em pos, escalado para a altura
+    (ou comprimento, eixo='x') pedida. Devolve o vazio que segura tudo."""
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(SF, MODELOS[chave], 'scene.gltf'))
+    novos = [o for o in bpy.data.objects if o not in antes]
+    raiz = bpy.data.objects.new(nome or 'm_' + chave, None)
+    bpy.context.scene.collection.objects.link(raiz)
+    for o in novos:
+        o['vestido'] = True
+        for sl in getattr(o, 'material_slots', []):
+            if sl.material:
+                sl.material['vestido'] = True
+        if not o.parent:
+            o.parent = raiz
+    raiz.rotation_euler = giro
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ V(c) for o in novos if o.type == 'MESH' for c in o.bound_box]
+    mn = V([min(p[i] for p in pts) for i in range(3)])
+    mx = V([max(p[i] for p in pts) for i in range(3)])
+    tam = mx - mn
+    k = alt / (max(tam.x, tam.y) if eixo == 'x' else tam.z)
+    raiz.scale = (k, k, k)
+    raiz.location = V(pos) - V(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, mn.z)) * k
+    raiz['malhas'] = [o.name for o in novos if o.type == 'MESH']
+    return raiz
+
+
+def pinta(raiz, nome_mat, cor, metal=0.5, rug=0.3):
+    """Troca a cor de um material do modelo (tira a textura de cor)."""
+    for n in raiz['malhas']:
+        for sl in bpy.data.objects[n].material_slots:
+            m = sl.material
+            if m and m.name.startswith(nome_mat):
+                b = next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED')
+                for l in list(b.inputs['Base Color'].links):
+                    m.node_tree.links.remove(l)
+                h = cor.lstrip('#')
+                b.inputs['Base Color'].default_value = (*[(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)], 1)
+                b.inputs['Metallic'].default_value, b.inputs['Roughness'].default_value = metal, rug
+
+
+def ponta_de(raiz):
+    """O ponto mais alto do modelo (a ponta da vara)."""
+    bpy.context.view_layer.update()
+    best = None
+    for n in raiz['malhas']:
+        o = bpy.data.objects[n]
+        for v in o.data.vertices:
+            p = o.matrix_world @ v.co
+            if best is None or p.z > best.z:
+                best = p
+    return best
 
 
 def f_de(t):
@@ -158,6 +218,18 @@ def relogio(nome, centro, raio, pontos, n=60):
     return fat
 
 
+def parede_com_vaos(nome, eixo, fixo, de, ate, vaos, alt, m, esp=0.4, larg=3.4, alt_vao=6.6):
+    """Parede de `de` a `ate` (ao longo de x se eixo='x', senão y), na posição `fixo` do outro eixo, com vãos de porta centrados em `vaos`."""
+    cortes = [de] + [c for v in sorted(vaos) for c in (v - larg / 2, v + larg / 2)] + [ate]
+    for a, b in zip(cortes[0::2], cortes[1::2]):
+        if b - a > 0.01:
+            c, t = (a + b) / 2, b - a
+            caixa(nome, (t, esp, alt) if eixo == 'x' else (esp, t, alt), (c, fixo, alt / 2) if eixo == 'x' else (fixo, c, alt / 2), m, chanfro=0)
+    for v in vaos:
+        caixa(nome + '_verga', (larg, esp, alt - alt_vao) if eixo == 'x' else (esp, larg, alt - alt_vao),
+              (v, fixo, (alt + alt_vao) / 2) if eixo == 'x' else (fixo, v, (alt + alt_vao) / 2), m, chanfro=0)
+
+
 # ---------------------------------------------------------------- 1. a sala das três portas
 
 SALA3 = dict(portas=[(-5.2, '#f6cf2a'), (0.0, '#8a4fd8'), (5.2, '#2a62c8')])       # escola, a do Kromo, o cruzeiro
@@ -167,7 +239,7 @@ def sala3(cena):
     pw = mat('parede20_sala', '#d9d2e8', 0.85)
     chao_plano('chao', (22, 22), (0, 0, 0), _xadrez('xadrez_sala', '#efe9f6', '#3a3346', 2.2))
     caixa('teto', (22, 22, 0.3), (0, 0, 11.2), mat('parede20_teto', '#c8c0da', 0.9), chanfro=0)
-    caixa('par_f', (22, 0.4, 11.4), (0, 8.2, 5.6), pw, chanfro=0)
+    parede_com_vaos('par_f', 'x', 8.2, -11, 11, [x for x, _ in SALA3['portas']], 11.4, pw)
     caixa('par_t', (22, 0.4, 11.4), (0, -11, 5.6), pw, chanfro=0)
     for s in (-1, 1):
         caixa('par_l', (0.4, 22, 11.4), (s * 10, 0, 5.6), pw, chanfro=0)
@@ -191,7 +263,7 @@ def sala3(cena):
 # ---------------------------------------------------------------- 2. o salão das portas
 
 LARG, COMP, PASSO = 13.0, 150.0, 5.6       # meia largura, comprimento, distância entre portas
-NEVE, BOLAS, MONSTRO, VERMELHA, AZUL, AZUL_FIM = (-1, 3), (-1, 4), (1, 4), (1, 12), (-1, 13), (-1, 24)     # (lado, índice) das portas que importam
+NEVE, BOLAS, MONSTRO, VERMELHA, AZUL, AZUL_FIM = (-1, 3), (-1, 4), (1, 4), (1, 12), (-1, 13), (-1, 21)     # (lado, índice) das portas que importam
 SAIDA_Y = 142.0
 
 
@@ -219,13 +291,21 @@ def salao(cena, monstro=True):
     pw = mat('parede20_salao', '#f3e9ff', 0.85)
     chao_plano('chao', (2 * LARG + 2, COMP + 30), (0, COMP / 2, 0), _xadrez('xadrez_salao', '#f7f3ea', '#2b2734', 2.6))
     caixa('teto', (2 * LARG + 2, COMP + 30, 0.3), (0, COMP / 2, 12.5), mat('parede20_teto2', '#efe4fb', 0.9), chanfro=0)
-    for s in (-1, 1):
-        caixa('par_l', (0.4, COMP + 30, 12.6), (s * (LARG + 0.2), COMP / 2, 6.3), pw, chanfro=0)
+    n_portas = int((SAIDA_Y - 12) / PASSO)
+    fundo_escuro = mat('parede20_armario', '#1c1726', 0.9)
+    salas = {NEVE, BOLAS, MONSTRO, AZUL_FIM}
+    for s in (-1, 1):                                                        # as paredes com o vão de cada porta, e um fundo escuro atrás das portas comuns
+        parede_com_vaos('par_l', 'y', s * (LARG + 0.2), -2, COMP + 15, [y_porta(i) for i in range(n_portas)], 12.6, pw)
+        for i in range(n_portas):
+            if (s, i) in salas:
+                continue
+            fm = mat('vao_sol_azul', '#cfeaff', 0.5, emissao=4.0) if (s, i) == AZUL else fundo_escuro
+            caixa('vao_fundo', (0.3, 3.8, 7.0), (s * (LARG + 1.4), y_porta(i), 3.5), fm, chanfro=0)
         caixa('rodape', (0.15, COMP + 30, 0.5), (s * (LARG - 0.02), COMP / 2, 0.25), mat('portac_rodape2', '#6b5a8a', 0.5), chanfro=0.02)
     caixa('par_atras', (2 * LARG + 2, 0.4, 12.6), (0, -2, 6.3), pw, chanfro=0)
     OBJ['portas'] = {}
     k = 0
-    for i in range(int((SAIDA_Y - 12) / PASSO)):
+    for i in range(n_portas):
         for s in (-1, 1):
             cor = CORES[(k * 3 + i) % len(CORES)]
             if (s, i) in (VERMELHA,):
@@ -267,10 +347,9 @@ def salao(cena, monstro=True):
     relogio('relS', (0, 34, 12.3), 4.0, [(0.0, 1.0), (20.0, 1.0), (62.8, 0.55), (116.0, 0.05), (120.6, 0.0)])
     for k, y in enumerate(range(4, int(COMP), 12)):
         caixa(f'lustre{k}', (4.0, 1.4, 0.15), (0, y, 12.3), mat('painel_salao', '#fff8ea', 0.5, emissao=5.0), chanfro=0.03)
-        if k < 7:
-            luz(f'lustre_l{k}', 'AREA', (0, y, 12.0), (0, y, 0), 4.0, {'salao': (900, (1.0, 0.94, 0.86))})
-    luz('rebate_salao', 'AREA', (0, 30, 0.3), (0, 30, 9), 24.0, {'salao': (900, (1.0, 0.94, 1.0))}, sombra=False, nevoa=0.0)
-    luz('saida_l', 'AREA', (0, SAIDA_Y - 1.0, 6), (0, SAIDA_Y - 10, 3), 8.0, {'salao': (1200, (1.0, 0.93, 0.75))})
+        luz(f'lustre_l{k}', 'AREA', (0, y, 12.0), (0, y, 0), 6.0, {'salao': (2200, (1.0, 0.94, 0.86))})
+    luz('rebate_salao', 'AREA', (0, 30, 0.3), (0, 30, 9), 24.0, {'salao': (2000, (1.0, 0.94, 1.0))}, sombra=False, nevoa=0.0)
+    luz('saida_l', 'AREA', (0, SAIDA_Y - 14.0, 10), (0, SAIDA_Y, 5), 10.0, {'salao': (5000, (1.0, 0.93, 0.80))})
     # atrás das portas: a neve, a piscina de bolinhas e o quarto escuro
     xs = -(LARG + 6.5)
     y = y_porta(NEVE[1])
@@ -302,33 +381,45 @@ def salao(cena, monstro=True):
             o['vestido'] = True
         MP.cabeca_vira(arm, 0, 1)
     luz('escuro_l', 'SPOT', (LARG + 0.5, y, 7.5), (xm + 2.5, y, 3), 40, {'salao': (900, (1.0, 0.80, 0.6))})
+    # atrás da última porta azul: o mar de dia e o olho do peixão espiando (o gancho)
+    y = y_porta(AZUL_FIM[1])
+    for yy in (y - 2.8, y + 2.8):
+        caixa('mar_par', (12.6, 0.3, 12.6), (xs, yy, 6.3), pw, chanfro=0)
+    chao_plano('mar_porta', (40, 30), (xs - 12, y, -1.0), MG.mat_mar())
+    caixa('mar_ceu', (0.2, 30, 30), (xs - 30, y, 10), mat('vao_mar2', '#bfe6ff', 0.5, emissao=2.5), chanfro=0)
+    luz('mar_porta_l', 'AREA', (xs - 2, y, 10), (xs - 8, y, 0), 8.0, {'salao': (2400, (1.0, 0.95, 0.85))})
+    OBJ['peixe_fim'] = PX.peixao('peixe_fim', (xs - 5.5, y, -1.6), esc=1.0, giro=0.0)
 
 
 # ---------------------------------------------------------------- 3. a escola
 
 def sinal(nome, pos, giro=0.0):
-    """O sinal da escola: campainha redonda vermelha com cúpula de metal e o martelinho."""
-    c = V(pos)
-    caixa(nome + '_base', (0.9, 0.25, 0.9), c, mat('portac_sinal_base', '#2b2b30', 0.5), giro=(0, 0, giro), chanfro=0.06)
-    cup = forma(nome + '_cupula', 'esfera', c + V((0, -0.35, 0)), mat('metal_sinal', '#d8202c', 0.25, metal=0.6), (1, 0.5, 1), giro=(0, 0, giro), radius=0.55, segments=32, ring_count=16)
-    mart = forma(nome + '_martelo', 'esfera', c + V((0, -0.62, -0.62)), mat('metal_martelo', '#c9ced6', 0.2, metal=1.0), radius=0.12, segments=12, ring_count=6)
-    OBJ[nome] = (cup, mart)
-    return cup, mart
+    """O sinal da escola: o modelo pronto (School Electric Bell), com o gongo pintado de vermelho [usuário: "modelo pronto é melhor, mas queria vermelho"].
+    Preso na parede: giro = para onde a frente olha."""
+    r = modelo('sinal', 1.3, (0, 0, 0), (math.pi / 2, 0, giro), nome=nome)
+    pinta(r, 'Gong', '#d8202c', 0.6, 0.25)
+    bpy.context.view_layer.update()
+    r.location += V(pos) - r.location + V((0, 0, -0.65))
+    OBJ[nome] = r
+    return r
 
 
 def toca(nome, t0, t1):
-    """O martelinho bate rápido na cúpula entre t0 e t1 (tremidinha de 15 Hz)."""
-    cup, mart = OBJ[nome]
-    z0 = mart.location.z
+    """O sinal tremendo enquanto toca (15 Hz)."""
+    r = OBJ[nome]
+    r0 = r.rotation_euler.copy()
     for f in range(f_de(t0), f_de(t1) + 1):
-        mart.location.z = z0 + (0.10 if f % 2 else 0.0)
-        mart.keyframe_insert('location', index=2, frame=f)
-    mart.location.z = z0
-    mart.keyframe_insert('location', index=2, frame=f_de(t1) + 1)
+        r.rotation_euler = (r0.x, r0.y + (0.06 if f % 2 else -0.06), r0.z)
+        r.keyframe_insert('rotation_euler', frame=f)
+    r.rotation_euler = r0
+    r.keyframe_insert('rotation_euler', frame=f_de(t0) - 1)
+    r.keyframe_insert('rotation_euler', frame=f_de(t1) + 1)
 
 
 def escola(cena):
     Lg.corredor(cena)
+    for o in [Lg.OBJ['dobradica']] + list(Lg.OBJ['dobradica'].children_recursive):     # a porta aberta do armário do S04 sai
+        o.hide_render = True
     sinal('sinal', (7.85, -6.0, 8.2), giro=math.pi / 2)
     for k, y in enumerate((-22, -12, 2, 14)):                                 # os bancos onde todo mundo senta quando o sinal toca
         caixa(f'banco_{k}', (1.4, 6.0, 0.3), (-6.4, y, 1.6), mat('banco_madeira', '#b07a46', 0.6), chanfro=0.06)
@@ -356,13 +447,12 @@ def banheiro(o):
         caixa(f'ban_divisa{k}', (0.15, 4.4, 6.0), (ox + x - 1.8, oy + 3.6, 3.6), mat('portac_cabine', '#5fa8d8', 0.4), chanfro=0.03)
     caixa('ban_divisa2', (0.15, 4.4, 6.0), (ox + 3.0, oy + 3.6, 3.6), mat('portac_cabine', '#5fa8d8', 0.4), chanfro=0.03)
     porc = mat('plast_porcelana', '#f6f6f2', 0.12)
-    caixa('privada_base', (1.2, 1.6, 1.4), (ox + 1.0, oy + 4.6, 0.7), porc, chanfro=0.25)
-    caixa('privada_tampa', (1.5, 1.9, 0.18), (ox + 1.0, oy + 4.5, 1.5), porc, chanfro=0.08)
-    caixa('privada_caixa', (2.0, 0.8, 2.0), (ox + 1.0, oy + 5.6, 2.4), porc, chanfro=0.15)
+    modelo('privada', 3.0, (ox + 1.0, oy + 4.4, 0), (0, 0, math.pi), nome='privada')
     caixa('ban_pia', (2.4, 1.4, 0.5), (ox - 5.1, oy - 3.0, 3.2), porc, chanfro=0.15)
     caixa('ban_espelho', (0.1, 2.6, 2.2), (ox - 5.8, oy - 3.0, 5.6), mat('metal_espelho', '#d8e4ea', 0.05, metal=1.0), chanfro=0.02)
     caixa('ban_lumi', (3, 1, 0.1), (ox, oy, 10.9), mat('painel_ban', '#f4fbff', 0.5, emissao=6.0), chanfro=0.02)
-    luz('ban_l', 'AREA', (ox, oy, 10.6), (ox, oy, 0), 4.0, {'dentro': (900, (0.92, 0.97, 1.0))})
+    luz('ban_l', 'AREA', (ox, oy, 10.6), (ox, oy, 0), 8.0, {'dentro': (2600, (0.92, 0.97, 1.0))})
+    luz('ban_r', 'AREA', (ox, oy - 4, 0.3), (ox, oy - 4, 9), 10.0, {'dentro': (900, (0.95, 0.97, 1.0))}, sombra=False, nevoa=0.0)
 
 
 BANHEIRO = V((60, 0, 0))
@@ -401,21 +491,11 @@ def navio(cena):
     mar.data.materials.append(MG.mat_mar())
     sol = luz('sol_mar', 'SUN', (40, -60, 60), (0, 0, 0), 0.03, {'mar': (4.5, (1.0, 0.95, 0.85))})
     sol.rotation_euler = V((-0.4, 0.6, -0.7)).to_track_quat('-Z', 'Y').to_euler()
-    # a vara de pesca grande presa na amurada, a ponta lá fora em cima do mar
-    pts = [V((13.2, 0, 1.0)), V((14.6, 0, 3.2)), V((18.0, 0, 6.8)), V((22.5, 0, 9.0)), V((26.0, 0, 9.4))]
-    cu = bpy.data.curves.new('vara', 'CURVE')
-    cu.dimensions, cu.bevel_depth, cu.bevel_resolution = '3D', 0.12, 3
-    sp = cu.splines.new('NURBS')
-    sp.points.add(len(pts) - 1)
-    for p, q in zip(sp.points, pts):
-        p.co = (*q, 1)
-    sp.use_endpoint_u, sp.order_u = True, 3
-    vara = bpy.data.objects.new('vara', cu)
-    vara.data.materials.append(mat('metal_vara', '#2a2a30', 0.3, metal=0.6))
-    bpy.context.scene.collection.objects.link(vara)
-    forma('carretilha', 'cilindro', (14.0, 0, 2.2), mat('metal_carretilha', '#c9ced6', 0.2, metal=1.0), giro=(math.pi / 2, 0, 0), radius=0.55, depth=0.5, vertices=24)
-    OBJ['ponta'] = V((26.0, 0, 9.4))
-    linha = forma('linha', 'cilindro', (26.0, 0, 7.0), mat('lona_linha', '#f2f2f2', 0.5), radius=0.03, depth=1.0, vertices=6)
+    # a vara de pesca (modelo pronto) presa na amurada, a ponta lá fora em cima do mar
+    vara = modelo('vara', 16.0, (19.0, 0, 0.6), (0, 0, math.pi / 2), nome='vara')
+    OBJ['ponta'] = ponta_de(vara)
+    modelo('navio', 260.0, (-900, 400, -12), (0, 0, 0.5), 'x', nome='navio_longe')       # o cruzeiro inteiro, para o plano de longe
+    linha = forma('linha', 'cilindro', tuple(OBJ['ponta']), mat('lona_linha', '#f2f2f2', 0.5), radius=0.03, depth=1.0, vertices=6)
     for v in linha.data.vertices:                                          # origem no alto: escalar em z desce a linha
         v.co.z -= 0.5
     linha.location = OBJ['ponta']

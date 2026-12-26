@@ -18,6 +18,7 @@ V, L, E, menina, Lg = Vector, G.L, G.E, G.menina, G.Lg
 FX = math.pi / 2
 E.CORES.update({'grafite': ('#0c0c10', '#26252c', '#5d5a66')})
 rv.POSES.update({
+    'cansado': rv._p(cima=30, baixo=46, iris=58, dy=18, s_dentro=170, s_fora=80, s_curva=10, s_esp=34, bw=70, btopo=20, bbase=-24, bred=0.5, dentes=0, olheira=1),   # o mesmo do S16
     'esperto': rv._p(cima=40, baixo=44, cima_e=70, iris=50, dx=-24, s_dentro=150, s_fora=96, s_sobe_e=40, s_curva=12, bw=96, btopo=-20, bbase=40, bred=0.55, dentes=0.5),
     'guloso': rv._p(cima=-36, baixo=-44, larg=118, s_dentro=140, s_fora=124, s_curva=24, bw=150, btopo=-36, bbase=110, lingua=1, rubor=0.8),
     'rigida': rv._p(cima=30, baixo=30, larg=98, cai=-26, iris=36, s_dentro=10, s_fora=140, s_curva=2, s_esp=56, bw=96, btopo=30, bbase=-36, ruga=1)})
