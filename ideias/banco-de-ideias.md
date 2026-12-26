@@ -353,3 +353,4 @@ gigante primeiro" [usuário]. As três ficam guardadas na ordem em que ele mando
   A primeira cena é a cena do kromo com a linha na cabeça e um zoom out mostrando milhares de linhas até o ceu de todos os moradores da cidade. O Rafa é um
   menino da minha escola e o único que tem a linha colorida. Depois a gente vai descobrir que ele precisou roubar um remédio pro cachorrinho dele porque
   ele mora sem os pais. agora, mais ninguém olha para a cor da sua linha e não julga o próximo sem conhecer a sua história" [usuário].
+- **Guardado para outra história (26/12/2026):** o **milharal** e o **espantalho** [usuário: "vamos trocar o espantalho e eu quero que seja uma floresta porque eu queria guardar o milharal para outra história"]. Saíram do S21, que foi para a floresta.
