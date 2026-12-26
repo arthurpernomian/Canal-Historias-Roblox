@@ -423,7 +423,7 @@ def bone_solto():
     raiz = bpy.data.objects.new('bone_solto', None)
     bpy.context.scene.collection.objects.link(raiz)
     m, m2 = mat('lona_bone#f2c02a', '#f2c02a', 0.75), mat('lona_bone#c8901a', '#c8901a', 0.75)
-    e = 0.56
+    e = 0.42
     o = forma('bone_s', 'esfera', (0, 0, 0), m, (1 * e, 1 * e, 0.74 * e), radius=0.755, segments=48, ring_count=24)
     for v in o.data.vertices:
         v.co.z = max(v.co.z, 0.0)
@@ -510,10 +510,10 @@ KP1 = V((5.5, B0 + 7.0))
 
 H = [
     # 1. a regra -------------------------------------------------------------------------------
-    plano(0.00, 2.43, 'mina', [(12.5, B0 + 3.0, 4.2), (11.5, B0 + 3.4, 4.0)], [(2.6, B0 + 4.0, 3.4), (2.0, B0 + 3.6, 3.2)], (22, 26), (0, -2), 200, 1, clima='noite', nome='P01 a crianca some',
+    plano(0.00, 2.43, 'mina', [(11.0, B0 + 3.2, 4.2), (10.2, B0 + 3.6, 4.0)], [(4.0, B0 + 4.6, 3.6), (3.6, B0 + 4.2, 3.4)], (20, 22), (0, -2), 200, 1, clima='noite', nome='P01 a crianca some',
           acao=junto(lampada(sempre(0.0)), casas_acendem()),
           quem=dict(kromo=ator(em(KP1, para(KP1, (0.5, B0 - 1))), cara=[(0, 'choque2')], gestos=[g(-1, ombro_d=0.5, ombro_e=0.5, abre_d=0.3, abre_e=0.3)], treme=0.02),
-                    cr=ator(trilha=anda((2.2, B0 + 5.0), (0.6, B0 - 14.0), 0.05, 2.4, TMINA), cara=[(0, 'uau')], passo=0.9))),
+                    cr=ator(trilha=anda((3.0, B0 + 4.0), (0.6, B0 - 14.0), 0.05, 2.4, TMINA), cara=[(0, 'uau')], passo=0.9))),
     plano(2.43, 3.99, 'mina', [(0.0, B0 + 18.0, 2.0), (0.0, B0 + 16.5, 2.2)], [(0.0, B0, 7.0), (0.0, B0 + 1.0, 8.0)], (20, 22), (0, 0), 220, 1, clima='noite', nome='P02 devolve duas', soco=[(3.47, 0.06)],
           acao=junto(lampada(sempre(1.0)), casas_acendem(), pegas('cr', 'cr2', TCAM)),
           quem=dict(minerador=gigante((0, B0 - 5.0), TCAM, 2.2, 4.1, (0, B0 + 1.5)), **levadas('cr', 'cr2', TCAM, (0, B0 - 5.0), ('panico', 'parado')))),
@@ -543,7 +543,7 @@ H = [
     plano(14.47, 16.13, 'mina', [(0.0, B0 + 14.0, 9.6), (0.0, B0 + 12.0, 10.0)], [(0.0, B0 + 3.0, 10.4), (0.0, B0 + 3.0, 10.6)], (28, 32), (0, 0), 160, 1, clima='noite', nome='P09 ninguem viu o rosto',
           acao=lampada(sempre(1.0)),
           quem=dict(minerador=gigante((0, B0 + 3.0), TCAM, gest=[g(-1, tomba=0.12)]))),
-    plano(16.13, 17.83, 'mina', [(-4.2, B0 + 4.6, 12.4), (-4.0, B0 + 5.0, 12.0)], [(0.6, B0 + 15.5, 5.0), (0.7, B0 + 16.5, 4.8)], (24, 26), (0, -3), 220, 1, clima='noite', nome='P10 cega quem olha',
+    plano(16.13, 17.83, 'mina', [(-3.0, B0 + 6.5, 11.0), (-2.8, B0 + 7.0, 10.6)], [(0.6, B0 + 15.5, 5.0), (0.7, B0 + 16.5, 4.8)], (30, 32), (0, -3), 220, 1, clima='noite', nome='P10 cega quem olha',
           acao=junto(lampada(sempre(1.0)), casas_acendem()),
           quem=dict(minerador=gigante((0, B0 + 8.0), TCAM, gest=[g(-1, cab=0.25)]),
                     mineiro=ator(trilha=[(0, 0.6, B0 + 15.0, TMINA), (16.4, 0.6, B0 + 15.0, TMINA), (17.4, 0.9, B0 + 17.6, TMINA), (18.4, 0.9, B0 + 17.6, TMINA)],
@@ -555,7 +555,7 @@ H = [
     plano(20.62, 24.22, 'neve', [(0.0, B0 + 24.0, 2.4), (0.0, B0 + 22.0, 2.6)], [(0.0, B0 + 4.0, 6.0), (0.0, B0 + 7.0, 6.5)], (20, 22), (0, 0), 200, 1, clima='noite_n', nome='P12 puxando dois jucas', curva='bate',
           acao=junto(neve_cai, lampada(sempre(1.0)), casas_acendem(), pegas('juca', 'juca2', TCAM)),
           quem=dict(minerador=gigante((0, B0 - 6.0), TCAM, 20.6, 24.3, (0, B0 + 7.0)), **levadas('juca', 'juca2', TCAM, (0, B0 - 6.0), ('choro', 'choro'), extra=dict(tronco=0.3, quadril_d=-0.3, quadril_e=-0.3)))),
-    plano(24.22, 25.98, 'neve', [(0.0, B0 + 15.5, 3.2), (0.6, B0 + 14.5, 3.2)], [(0.0, B0 + 7.3, 2.8), (0.4, B0 + 7.6, 2.9)], (24, 26), (0, 0), 200, 1, clima='noite_n', nome='P13 os dois gritaram',
+    plano(24.22, 25.98, 'neve', [(1.6, B0 + 13.5, 3.0), (2.2, B0 + 12.8, 3.0)], [(4.8, B0 + 7.2, 2.9), (4.8, B0 + 7.2, 2.9)], (26, 28), (0, 0), 200, 1, clima='noite_n', nome='P13 os dois gritaram',
           acao=junto(neve_cai, lampada(sempre(1.0)), casas_acendem(), pegas('juca', 'juca2', TCAM)),
           quem=dict(minerador=gigante((0, B0 + 7.0), TCAM), **levadas('juca', 'juca2', TCAM, (0, B0 + 7.0), ('berro', 'berro')),
                     rosa=ator(trilha=anda((5.5, B0 + 15.0), (3.0, B0 + 11.5), 24.2, 25.3), cara=[(0, 'choque2')], gestos=[g(-1), g(24.9, ombro_d=2.4, ombro_e=2.4, abre_d=0.0, abre_e=0.0)]))),
@@ -573,7 +573,7 @@ H = [
           acao=junto(neve_cai, lampada(sempre(1.0)), segura('juca2', 'e', 'minerador', 'd')),
           quem=dict(minerador=gigante((0, B0 + 5.0), TMINA, 32.0, 35.0, (0, B0 - 6.0), gest=[g(-1, ombro_d=0.12, abre_d=0.14)]),
                     juca2=ator(em((-3.6, B0 + 5.0), TMINA), cara=[(0, 'triste')], gestos=[g(-1, **PEGA_E)]))),
-    plano(34.84, 37.44, 'neve', [(-2.0, B0 + 6.0, 3.2), (-2.0, B0 + 3.0, 3.2)], [(-3.4, B0 - 10.0, 2.6), (-3.4, B0 - 15.0, 2.6)], (28, 30), (0, 0), 160, 1, clima='noite_n', nome='P17 a escuridao engoliu',
+    plano(34.84, 37.44, 'neve', [(-2.0, B0 + 10.0, 3.4), (-2.0, B0 + 7.0, 3.4)], [(-4.6, B0 - 10.0, 2.6), (-4.6, B0 - 15.0, 2.6)], (28, 30), (0, 0), 160, 1, clima='noite_n', nome='P17 a escuridao engoliu',
           acao=junto(lampada(sempre(1.0)), segura('juca2', 'e', 'minerador', 'd')),
           quem=dict(minerador=gigante((0, B0 - 6.0), TMINA, 34.8, 37.5, (0, B0 - 15.0), gest=[g(-1, ombro_d=0.12, abre_d=0.14)]),
                     juca2=ator(em((-3.6, B0 - 6.0), TMINA + 0.9), cara=[(0, 'chama')], gestos=[g(-1, **PEGA_E)]))),
@@ -651,7 +651,7 @@ H = [
           quem=dict(mae_bone=ator(em(MAE_S, 1.0), z=z_senta('mae'), cara=[(0, 'triste')], fala=(81.90, 85.98), gestos=[g(-1, **SENTA, ombro_d=1.2), g(82.3, **SENTA, ombro_d=1.2, ombro_e=1.9, abre_e=0.0)]),
                     kromo=ator(em(K_S, -1.0), z=z_senta('kromo'), cara=[(0, 'medo_c'), (84.4, 'psiu')], gestos=[g(-1, **SENTA), g(84.4, **SENTA, cab=0.2, vira=0.6)]))),
     # 7. o Juca falso e a dona Rosa -------------------------------------------------------------
-    plano(86.00, 88.50, 'mina', [(11.5, B0 + 9.5, 3.0), (10.8, B0 + 9.4, 3.4)], [(7.0, B0 + 8.6, 2.6), (7.0, B0 + 8.6, 3.2)], (24, 28), (0, 0), 220, 1, clima='noite', nome='P36 o juca falso levantou',
+    plano(86.00, 88.50, 'mina', [(6.0, B0 + 4.0, 2.8), (6.2, B0 + 4.4, 3.2)], [(7.0, B0 + 8.6, 2.6), (7.0, B0 + 8.6, 3.4)], (24, 28), (0, 0), 220, 1, clima='noite', nome='P36 o juca falso levantou',
           acao=junto(lampioes(), lampada(sempre(0.0)), desce('juca', 87.6, -z_senta('juca'), 0.4)),
           quem=dict(**{k: v for k, v in cidade(('medo_c', 'medo_c2')).items()}, rosa=ator(em(ROSA_S, TMINA), z=z_senta('rosa'), cara=[(0, 'triste')], gestos=[g(-1, **SENTA)]),
                     juca=ator(em(JUCA_S, TMINA), z=z_senta('juca'), cara=[(0, 'parado')], gestos=[g(-1, **SENTA), g(87.6)]))),
@@ -664,7 +664,7 @@ H = [
           quem=dict(rosa=ator(trilha=[(0, 2.6, B0 + 1.4, para((2.6, B0 + 1.4), (1.0, B0 - 2.2))), (92.4, 2.6, B0 + 1.4, para((2.6, B0 + 1.4), (1.0, B0 - 2.2))),
                                        (93.4, 3.4, B0 + 4.0, para((2.6, B0 + 1.4), (1.0, B0 - 2.2)))], cara=[(0, 'bravo')], gestos=[g(-1, ombro_e=0.9, abre_e=0.0, tronco=-0.25)], passo=0.5),
                     juca=ator(em((1.0, B0 - 2.2), TMINA), cara=[(0, 'parado'), (92.6, 'bravo')], gestos=[g(-1, ombro_d=1.9, tronco=-0.3, quadril_d=-0.2, quadril_e=0.2)], passo=0.3))),
-    plano(93.70, 97.59, 'mina', [(6.5, B0 + 1.5, 3.8), (6.0, B0 + 2.0, 3.6)], [(2.0, B0 + 4.4, 3.4), (1.0, B0 + 5.0, 3.4)], (26, 28), (0, 0), 220, 1, clima='noite', nome='P39 quer voltar pra casa dele',
+    plano(93.70, 97.59, 'mina', [(0.5, B0 + 0.2, 3.6), (0.8, B0 + 0.6, 3.6)], [(2.6, B0 + 4.0, 3.6), (1.6, B0 + 4.6, 3.6)], (26, 28), (0, 0), 220, 1, clima='noite', nome='P39 quer voltar pra casa dele',
           acao=junto(lampioes(), lampada(sempre(0.0)), segue_mao('bone', 'mae_bone', 'd', (0.6, -0.25, 0.4), (1.3, 0, 0))),
           quem=dict(rosa=ator(em((3.4, B0 + 4.0), para((3.4, B0 + 4.0), (2.0, B0 + 2.6))), cara=[(0, 'cansado')], fala=(93.72, 96.28),
                                gestos=[g(-1, ombro_e=1.2, abre_e=0.0), g(96.3, ombro_e=1.2, vira=-1.0)]),
@@ -758,7 +758,7 @@ H = [
           acao=junto(casas_acendem(), lampada(sempre(0.0))),
           quem=dict(nilo2=ator(em((0.0, B0 + 1.6), TCAM), cara=[(0, 'parado_sorri')], gestos=[g(-1), g(147.6, ombro_d=2.4, abre_d=0.3), g(148.0, ombro_d=1.6, abre_d=0.3), g(148.4, ombro_d=2.4, abre_d=0.3)]),
                     kromo=ator(trilha=anda((-4.0, B0 + 12.0), (-0.6, B0 + 4.0), 148.2, 150.0), cara=[(0, 'culpa')]))),
-    plano(150.06, 153.31, 'mina', [(4.5, B0 + 3.0, 3.2), (4.0, B0 + 3.2, 3.2)], [(-0.3, B0 + 2.8, 2.6), (-0.3, B0 + 2.8, 2.8)], (30, 28), (0, 0), 200, 1, clima='noite', nome='P62 onde eu tropecei',
+    plano(150.06, 153.31, 'mina', [(5.5, B0 + 2.4, 3.0), (5.0, B0 + 2.6, 3.0)], [(-0.2, B0 + 2.6, 2.4), (-0.2, B0 + 2.6, 2.8)], (24, 24), (0, 0), 200, 1, clima='noite', nome='P62 onde eu tropecei',
           acao=lampada(sempre(0.0)),
           quem=dict(nilo2=ator(em((0.0, B0 + 1.6), TCAM), cara=[(0, 'parado')], fala=(150.08, 152.13)),
                     kromo=ator(em((-0.6, B0 + 4.0), TMINA), cara=[(0, 'culpa'), (152.25, 'medo_c')], gestos=[g(-1), g(152.3, ombro_d=0.9, abre_d=0.0)]))),
