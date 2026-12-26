@@ -1,6 +1,8 @@
 # Estado do PC
 
-Atualizado em 25/12/2026, 14h50.
+Atualizado em 26/12/2026, 19h50.
+
+- **26/12, 19h50: S23 "Os dois do Nilo" em render final** (1080x1920, 30 qps, Eevee, 2 filas: `producao/3d/s23-mina/partes.sh`, quadros em `Kromo3D/render-s23/final/`). Pedido do usuário pela NUVEM; ele está dormindo e corrige depois. Ficha `roteiros/s23-os-dois-do-nilo/planos.md` (64 planos, 24,2 cortes/min), manifesto ao lado. Código: `producao/3d/s23-mina/` (`gente23.py` elenco e o Minerador, `cenarios23.py` mina/túnel/casa/padaria, `historia23.py` os planos, `montar.py`). Esboço com a voz no Drive para a NUVEM medir (`Kromo entregas/2026-12-26-s23-esboco-com-voz-360p15.mp4`, id `12TnmMmRkLFjxwNmCnM34kwWFo7etgs-4`); recado `para-nuvem/20261226-1930-s23-esboco-para-medir.md`. Falta: o `som-final` da NUVEM para montar o final. Depois: S21.
 
 - **25/12, 14h45: S18 "A corda mais longe" entregue.** Drive `Kromo entregas/s18-final-1080.mp4` (id `1_PrnmhhbR98U4oOurxGrFH5pxTJePaOM`, 56.578.425 bytes; 1080x1920, 30 qps, 135,6 s, −11,3 LUFS, 7 Weeks). Monstro: goblin de Srthebox (só corpo, esqueleto em `producao/3d/s18-corda/goblin_rig.py`); 40 planos em `historia18.py`. Render 1080 em 2h45 (3 filas). Cópia do PC apagada. Recado `para-nuvem/20261225-1445-s18-pronto-no-drive.md`; horário de postagem ainda não dito pelo usuário. Fracos conhecidos: puxados parecem caixas deitadas, noite escura. Próximo: S20 → S19 → S17.
 

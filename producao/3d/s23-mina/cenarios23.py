@@ -28,7 +28,7 @@ V, PI = Vector, math.pi
 OBJ = {}
 MINA_Y = -112.0                        # a boca do túnel
 PRACA = V((0, -94, 0))                 # o meio da praça onde a cidade senta
-TUNEL_W, TUNEL_H, TUNEL_FIM = 12.0, 15.0, -200.0
+TUNEL_W, TUNEL_H, TUNEL_FIM = 17.0, 15.0, -200.0
 BITOLA = 3.0                           # entre os trilhos
 GIRO_VILA = 1.5 * PI - VS.A_VAO
 SEM = set(os.environ.get('S23_SEM', '').split(','))         # para medir o custo: pinheiros, penhascos, pedras, casas        # gira a vila para o vão entre as casas 7 e 8 ficar de frente para a mina
@@ -120,8 +120,8 @@ def _tunel(neve):
     for k in range(5):
         caixa('tabua_boca', (TUNEL_W + 3.5, 0.3, 0.7), (0, MINA_Y + 1.25, TUNEL_H + 1.9 + 0.72 * k), mad, chanfro=0.05)
     for s in (-1, 1):
-        MG.poe(MG.kit('Lantern_01'), (s * 6.2, MINA_Y + 1.4, 7.0), 0.3 * s, 2.0, 'lampiao_boca')
-        luz(f'lampiao_boca{s}', 'POINT', (s * 6.2, MINA_Y + 2.0, 7.8), (0, 0, 0), 0.4,
+        MG.poe(MG.kit('Lantern_01'), (s * 9.4, MINA_Y + 1.4, 7.0), 0.3 * s, 2.0, 'lampiao_boca')
+        luz(f'lampiao_boca{s}', 'POINT', (s * 9.4, MINA_Y + 2.0, 7.8), (0, 0, 0), 0.4,
             {'noite': (260, (1.0, 0.62, 0.30)), 'noite_n': (260, (1.0, 0.62, 0.30)), 'manha': (60, (1.0, 0.62, 0.30)), 'tarde': (0, (1, 1, 1))}, nevoa=0.0)
 
 
