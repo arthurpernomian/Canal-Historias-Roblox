@@ -112,25 +112,32 @@ def _pied(im, d, W, H):
 
 
 def inspetora(nome, estica=0.0):
-    """Altíssima e magra: tailleur cinza-grafite de tweed com gola branca, saia longa, broche, apito no cordão, coque preto e óculos de gatinho.
-    O pescoço é uma peça própria que estica (estica(J, metros))."""
-    F, gr, gr2, br, P = 0.32, '#3b3942', '#2a2830', '#f6f3ee', '#e3b494'
+    """Altíssima e magra, no estilo "dark academia / gótico" dos avatares do Roblox [regra do usuário, 25/12/2026]: casaco longo preto de lã até a
+    canela, transpassado, com forro e punhos vermelhos, cinto de fivela prateada, camisa branca de gola alta com laço preto, botas de cano alto, coque,
+    óculos de gatinho e apito no cordão. O pescoço é uma peça própria que estica (estica_pescoco)."""
+    F, pr, pr2, ve, br, P = 0.32, '#1e1c23', '#141218', '#8a1c2a', '#f6f3ee', '#e3b494'
     f = B.face
-    J = B.corpo(nome, (0, 0, 0), f(2, 2, [(1, gr)], F, 0, 1, _pied), f(2, 2, [(1, gr)], F, 0, 1, _pied), f(1, 2, [(1, gr)], F), f(2, 1, [(1, gr)], F),
-                B._membro([(0.88, gr), (1, P)], gr, P, F), B._membro([(0.92, gr2), (1, '#141218')], gr2, '#141218', F), P, F)
+    J = B.corpo(nome, (0, 0, 0), f(2, 2, [(1, pr)], F, 0, 1, _pied), f(2, 2, [(1, pr)], F, 0, 1, _pied), f(1, 2, [(1, pr)], F), f(2, 1, [(1, pr)], F),
+                B._membro([(0.88, pr), (1, P)], pr, P, F), B._membro([(0.55, pr2), (1, '#0c0b0e')], pr2, '#0c0b0e', F), P, F)
     G.coque_fofo(J, 'grafite')
     for l, s in (('d', -1), ('e', 1)):
-        L.peca(J, 'manga_' + l, (1.05, 1.08, 1.70), (s * 1.516, 0, 3.10), gr, 'ombro_' + l, _pied, 0.07)
-        L.peca(J, 'punho_' + l, (1.10, 1.13, 0.16), (s * 1.516, 0, 2.30), br, 'ombro_' + l, redondo=0.05)
-        for k in range(4):                                              # a saia de pregas até abaixo do joelho: cada prega abre para baixo
-            x = s * (0.13 + 0.25 * k)
-            menina._afunila(L.peca(J, f'prega{k}_{l}', (0.28, 1.18 + 0.06 * (k % 2), 1.45), (x, 0, 1.35), gr2, 'quadril_' + l, redondo=0.03), (0, 0, 0, 0), (0.03, 0.03, 0.16, 0.16))
-        L.peca(J, f'lapela{s}', (0.40, 0.10, 1.00), (s * 0.40, -0.55, 3.45), gr2, redondo=0.04, giro=(0, s * 0.35, 0))
-        L.peca(J, f'gola{s}', (0.50, 0.13, 0.30), (s * 0.30, -0.54, 3.93), br, redondo=0.08, giro=(0, s * 0.30, 0))
-    L.peca(J, 'blusa', (0.50, 0.06, 0.90), (0, -0.525, 3.40), br, redondo=0.03)
-    for z in (3.10, 2.70, 2.30):
-        L.botao(J, (0, -0.60, z), 0.05, '#c9ced6')
-    L.calcado(J, '#141218', '#050507', 0.30)
+        L.peca(J, 'manga_' + l, (1.05, 1.08, 1.70), (s * 1.516, 0, 3.10), pr, 'ombro_' + l, _pied, 0.07)
+        L.peca(J, 'punho_' + l, (1.10, 1.13, 0.24), (s * 1.516, 0, 2.32), ve, 'ombro_' + l, redondo=0.05)          # o punho virado mostra o forro
+        aba = L.peca(J, 'aba_' + l, (1.06, 1.20, 1.55), (s * 0.53, 0, 1.30), pr, 'quadril_' + l, _pied, 0.05)       # a saia do casaco, abrindo para baixo
+        menina._afunila(aba, (0, 0, 0, 0), (0.06, 0.06, 0.10, 0.14))
+        L.peca(J, 'forro_' + l, (0.06, 0.08, 1.50), (s * 0.06, -0.66, 1.30), ve, 'quadril_' + l, redondo=0.02)       # a abertura da frente mostra o forro vermelho
+        L.peca(J, f'lapela{s}', (0.46, 0.10, 1.05), (s * 0.42, -0.56, 3.42), pr2, redondo=0.04, giro=(0, s * 0.35, 0))
+        L.peca(J, f'debrum{s}', (0.05, 0.11, 1.05), (s * 0.62, -0.565, 3.42), ve, redondo=0.02, giro=(0, s * 0.35, 0))
+        L.peca(J, f'gola{s}', (0.42, 0.13, 0.36), (s * 0.24, -0.50, 4.00), br, redondo=0.08, giro=(0, s * 0.18, 0))   # gola alta em pé
+        for z in (3.15, 2.75, 2.35):                                                                                     # transpassado: duas fileiras de botões
+            L.botao(J, (s * 0.32, -0.60, z), 0.05, '#c9ced6')
+    L.peca(J, 'camisa', (0.44, 0.06, 0.90), (0, -0.525, 3.45), br, redondo=0.03)
+    for s in (-1, 1):                                                                                                   # o laço preto na gola
+        L.peca(J, f'laco{s}', (0.20, 0.08, 0.14), (s * 0.11, -0.59, 3.82), '#0c0b0e', redondo=0.05, giro=(0, s * 0.3, 0))
+    L.peca(J, 'no', (0.08, 0.09, 0.10), (0, -0.60, 3.82), '#0c0b0e', redondo=0.03)
+    L.peca(J, 'cinto', (2.06, 1.16, 0.16), (0, 0, 2.18), '#0c0b0e', redondo=0.03)
+    L.peca(J, 'fivela', (0.26, 0.06, 0.20), (0, -0.60, 2.18), '#c9ced6', redondo=0.03)
+    L.calcado(J, '#0c0b0e', '#050507', 0.85)                                                                            # bota de cano alto
     J = menina.afina(J)
     b = J['raiz'].matrix_world.translation
     metal = mat('metal_apito', '#c9ced6', 0.2, metal=1.0)
@@ -156,7 +163,7 @@ def inspetora(nome, estica=0.0):
     pesc.scale = (1, 1, 0.12)
     prende(pesc, J['tronco'])
     J['pesc_m'], J['pesc_z0'] = pesc, pe.location.z
-    G.escala(J, 1.24)
+    G.escala(J, 1.12, 1.12, 1.24)      # alta e fina; a cabeça estica só uns 10%
     estica_pescoco(J, estica)
     return J
 
