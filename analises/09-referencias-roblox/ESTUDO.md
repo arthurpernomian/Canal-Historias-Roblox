@@ -37,8 +37,12 @@
 | Tempo com fala | 84% | 82% | 82% | — |
 | Primeira palavra | 0,0 s (**43 de 43**) | 0,0 s | 0,0 s | 0,0 s |
 
-- **Ritmo de fala:** a narração começa no primeiro frame em todos e ocupa 84% do vídeo. Os mais lentos falam 186 a 205 palavras por minuto
-  (Loremaxing, SensBlox, os TikToks em português); o nosso S18, com 197, está nesse grupo mais lento.
+- **Ritmo de fala:** a narração começa no primeiro frame em todos e ocupa 84% do vídeo.
+  - **Corrigido em 26/12/2026** [usuário: "confira se está certo, porque ele fala em ingles e o kromo é em portugues"]: palavras por minuto não
+    servem para comparar inglês com português.
+  - Em sílabas por segundo, enquanto fala, o Kromo (7,5 a 7,9) já está igual às referências em português (7,5).
+  - A diferença é só a pausa: a voz ocupa uns 75% do S18, contra uns 85% nelas.
+  - Detalhes em `cerebro/perfis-de-historia.md`, parte 3.
 - **Cortes:** há dois jeitos de montar.
   - **Corte rápido:** a maioria, com 20 a 45 cortes por minuto (Baseplate, Ryex, Jake's World, RoStoriez, Custki).
   - **Câmera contínua:** quase sem corte, com 5 a 15 por minuto (KirbyFloats, Volze, ItsGuest, OddlyBlox).
@@ -141,8 +145,8 @@ Dentro desse molde há quatro tipos de história:
 | Passo 2: os costumes em piadas, de 5 a 28% do vídeo | 4 a 6 piadas sobre como é viver ali | O Baseplate pula as piadas. No lugar, põe a **vez do herói** e o **caso anterior com nome**: o perigo pessoal chega antes de 10 s. | **Alto**: é o trecho onde a pessoa pode deslizar |
 | Tom | Humor alto, sem terror | A maioria é terror leve ou drama (tipos A e B); comédia é minoria (tipo D) | Médio: o S11, com humor, viralizou |
 | Cortes (V-01) | 15 a 25 por minuto | Mediana de 27,8. Baseplate e Ryex, de 32 a 36. Os de câmera contínua, de 5 a 15. | Médio: os dois jeitos viralizam |
-| Velocidade da fala | O S18 teve 197 palavras por minuto | Mediana de 255; Baseplate 265, Ryex 285 | Médio: mudar isso mexe na voz |
-| Cor | O S18 teve saturação de 0,29 | Baseplate 0,50; mediana dos 43, uns 0,5 | Baixo de mudar e fácil de testar |
+| Velocidade da fala | **Corrigido em 26/12:** em sílabas, o Kromo já fala como as referências em português | O que muda é a pausa: 75% de fala no S18 contra uns 85% | Baixo: encurtar as pausas |
+| Cor | **Corrigido em 26/12:** só o S18 ficou apagado (0,30), por causa da névoa; o S11 tem 0,48 e o S15, 0,63 | Baseplate de 0,44 a 0,50 | Baixo: menos névoa cinza na cena |
 
 ### 6.3 O que eu acrescentaria, poucas coisas [proposta]
 Só o que aparece em muitos canais entra como regra. O resto vira opção para testar uma de cada vez.
@@ -156,10 +160,12 @@ Só o que aparece em muitos canais entra como regra. O resto vira opção para t
 **Opções para testar uma de cada vez** (não entram no padrão):
 - final triste ou escuro;
 - pedido de inscrição dentro da história;
-- fala mais rápida (de 230 a 260 palavras por minuto);
+- ~~fala mais rápida~~ (saiu em 26/12: em sílabas, a fala do Kromo já está certa);
 - 30 cortes por minuto;
 - câmera contínua no lugar de cortes;
-- cor mais viva.
+- cor mais viva: só evitar cenas inteiras em névoa cinza (ver `cerebro/perfis-de-historia.md`).
+
+**26/12/2026:** os perfis por tipo de história e a identidade visual fixa ficaram em `cerebro/perfis-de-historia.md`. O primeiro perfil em uso é o terror com virada [usuário]. A Kromo Lore fica separada.
 
 ---
 

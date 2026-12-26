@@ -26,7 +26,7 @@ Pedido [usuário, 26/12/2026]: "agora analise os vídeos do Baseplate [...] Gere
 | Cortes por minuto | **31,7** (27,8–44,6) | 17,7 |
 | Duração do plano (mediana) | **1,4 s** (1,2–1,5) | 3,1 s |
 | Plano mais longo | 8,4 s (4,2–15,9) | — |
-| Palavras por minuto | **265** (261–273) | 197 |
+| Palavras por minuto | **265** (261–273) | 197 (em português; em sílabas o ritmo é parecido, ver nota) |
 | Tempo com fala | **82%** do vídeo (79–86%) | — |
 | Pausas maiores que 1 s | **0** em 6 dos 7 vídeos | — |
 | Primeira palavra | **0,0 s** nos 7 | 0,0 s |
@@ -104,8 +104,11 @@ personagens (amigo, mãe, irmão) mudam de vídeo para vídeo.
   - monstro caprichado;
   - cor mais viva.
 - **Não está em imitar o Roblox Studio.**
-- **Cuidado:** os nossos números (17,7 cortes por minuto e 197 palavras por minuto no S18) estão bem abaixo dos dele (31,7 e 265). Mudar
-  isso mexe na voz (velocidade) e na montagem, e precisa de teste.
+- **Cuidado com os cortes:** os nossos 17,7 cortes por minuto no S18 estão bem abaixo dos 31,7 dele. Mudar isso mexe na montagem e precisa
+  de teste.
+- **Nota (26/12/2026):** palavras por minuto não servem para comparar inglês com português. Em sílabas por segundo, o Baseplate faz 5,5 e o
+  S18 faz 5,7, praticamente igual (`cerebro/perfis-de-historia.md`, parte 3).
+- **Cor:** a do S18 veio da névoa, não do canal (S11: 0,48).
 
 ---
 

@@ -14,6 +14,8 @@ Um vídeo combina uma de cada. Por exemplo: os Shorts 3D de 18 a 24/12 são **Kr
 
 ## Conteúdo
 
+> **26/12/2026:** a identidade visual quase não muda, e o conteúdo muda por tipo de história: os perfis (terror com virada em uso; desigualdade, aventura e comédia guardados) estão em `cerebro/perfis-de-historia.md`. A Kromo Lore fica separada [usuário].
+
 | Nome | Status | Resumo | Onde está tudo |
 |---|---|---|---|
 | **Kromo Conta** | padrão dos longos | O Kromo narra em 1ª pessoa uma história inventada de uns 25 min. Estrutura e ritmo medidos no Custki (só números e jeitos de fazer, nada copiado): gancho forte, piadas a cada poucos segundos, reviravoltas, mistério resolvido no fim. Voz 3 com o tratamento E. | `cerebro/regras.md`, `cerebro/retencao.md`, `docs/manual-de-producao.md`, `analises/01-custki-cidade-proibido-cobrir-o-rosto/C.md` |
