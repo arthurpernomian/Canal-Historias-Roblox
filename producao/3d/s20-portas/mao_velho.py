@@ -15,7 +15,7 @@ HINGE = V((-1.7, 8.05, 0.0))                        # a dobradiça da porta B (c
 KNOB0 = V((1.292, 8.29, 3.10))                      # a maçaneta de dentro com a porta fechada
 COMP = float(os.environ.get('S20_MAO', '2.4'))      # o comprimento da mão (gigante, mas cabendo no vão)
 T_SAI, T_PEGA, T_FECHA = 1.04, 1.18, 1.28          # sai do escuro, chega na borda da porta, os dedos fecham
-PELE = (0.80, 0.62, 0.58, 1.0)                      # o tom de cera do rosto (linear)
+PELE = (0.86, 0.74, 0.72, 1.0)                      # o tom de cera do gigante do S15 (linear)
 BORDA0 = V((1.7, 8.05, 3.3))                        # o meio da borda solta da porta B, fechada
 
 
