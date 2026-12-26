@@ -36,7 +36,7 @@ S = `identidade-sonora.md`) e só escreve o que é deste formato.
 
 | Controle | Escolha neste formato | Cena de referência | Sinal de excesso |
 |---|---|---|---|
-| Bíblia C4 V-01 · Ritmo de montagem | médio: 17 a 26 cortes por minuto **[proposta]** | a escada: um degrau por plano | plano com menos de 1 s fora da sequência do monstro |
+| Bíblia C4 V-01 · Ritmo de montagem | médio: 17 a 26 cortes por minuto [usuário, 26/12/2026]; corte no fim da frase por padrão | a escada: um degrau por plano | plano com menos de 1 s fora da sequência do monstro |
 | Bíblia C4 V-02 · Densidade de informação | baixa: uma regra, um castigo, uma pista | o caso anterior mostra o castigo uma vez, claro | duas regras ou duas pistas novas na mesma frase |
 | Bíblia C4 V-03 · Intensidade emocional | média | o ponto mais baixo: Kromo sozinho, todos contra | choro sem alívio por mais de 15 s |
 | Bíblia C4 V-04 · Clareza x ambiguidade | claro no fim; o mistério fica no meio | a virada explica a pista em 1 frase | virada que precisa de 2 frases para entender |

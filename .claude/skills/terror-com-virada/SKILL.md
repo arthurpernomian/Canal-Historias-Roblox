@@ -65,8 +65,10 @@ que o formato pede.
 - **Multidão de verdade** quando a fala diz "a cidade toda": 20 a 30 bonecos ou mais [usuário, 25/12].
 - **Câmera sempre se mexendo:** no máximo 25% de planos parados; aproximação lenta na maioria (zoom de 8 a 15% por segundo) [medido nos 16];
   o começo com mais movimento que o resto (11 de 16) [medido]. Transição: corte seco; fusão lenta e tela preta quase não aparecem.
-- **Cortes:** [proposta, falta o ok do usuário] o grupo médio do formato, **17 a 26 por minuto**, plano de ~2,1 a 2,5 s, com rajada curta
-  de detalhe só no monstro. Os números do formato dependem de quem entra: 29,6 por minuto no terror central com o Baseplate, **17,0 sem
+- **Cortes: 17 a 26 por minuto** [usuário, 26/12/2026: "use os 17 a 26"], o grupo médio do formato, plano de ~2,1 a 2,5 s, com rajada
+  curta de detalhe só no monstro. Como chegar nele (`analises/10-formatos/ritmo-da-montagem.md`): o corte cai no fim da frase por padrão
+  (56% nas referências, contra 31% ao acaso); dentro da frase só nas rajadas (detalhes do monstro, reações); a duração dos planos varia
+  (rajadas curtas e respiros longos), sem acelerar de propósito no fim. Medir o esboço com a voz antes do render e o vídeo pronto depois. Os números do formato dependem de quem entra: 29,6 por minuto no terror central com o Baseplate, **17,0 sem
   ele** [medido, revisão R29]. O S18 teve 17,7.
 
 **Visual** (variações permitidas dentro de `identidade-visual.md`; o resto não muda)
@@ -108,7 +110,6 @@ PAGSUBLOXX.
 
 ## 7. Pendências do usuário (não decidir sozinho)
 
-- Os cortes do formato: 17 a 26 por minuto (proposta) ou outro número.
 - **Conflitos da revisão (R09):** "o rosto reage em todo plano" (regra geral 3) contra os planos de detalhe só de pés ou mãos do monstro; até
   decidir, o plano de detalhe sem rosto fica permitido **só** na sequência do monstro e vai escrito na ficha como exceção.
 - Quando testar o final escuro.
