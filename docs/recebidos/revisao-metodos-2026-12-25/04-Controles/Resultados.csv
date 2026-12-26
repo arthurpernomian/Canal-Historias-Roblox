@@ -1,0 +1,11 @@
+﻿Teste;Segundos;FPS;Quadros;Cortes reais;Taxa real (cortes/min);Módulo;Cortes certos no quadro exato;Cortes perdidos;Falsos positivos;Planos no resumo;Taxa informada (cortes/min);Taxa recalculada com os cortes encontrados (cortes/min)
+01-minuto;60;30;1800;30;30,0;5;30;0;0;31;31,0;30,0
+01-minuto;60;30;1800;30;30,0;10;30;0;0;31;31,0;30,0
+02-curto;10;30;300;5;30,0;5;5;0;0;6;36,1;30,0
+02-curto;10;30;300;5;30,0;10;5;0;0;6;36,0;30,0
+03-movimento;10;60;600;5;30,0;5;5;0;0;6;36,1;30,0
+03-movimento;10;60;600;5;30,0;10;5;0;0;6;36,0;30,0
+04-espelho;10;30;300;5;30,0;5;0;5;0;1;6,0;0,0
+04-espelho;10;30;300;5;30,0;10;5;0;0;6;36,0;30,0
+05-cor;10;30;300;5;30,0;5;5;0;0;6;36,1;30,0
+05-cor;10;30;300;5;30,0;10;0;5;0;1;6,0;0,0

@@ -1,0 +1,11 @@
+﻿Quadro;Tempo (s);Critério visual;Descrição;Módulo 05 marcou;Módulo 10 marcou;05 diferença de histograma;05 limiar;10 diferença média em cinza;10 limiar efetivo
+51;1,6667;Corte claro;Da prova em sala ao corredor;1;1;0,6678;0,4500;51,044;22,000
+83;2,7333;Corte claro;Do corredor ao refeitório;1;1;0,5099;0,4500;39,571;22,000
+176;5,8333;Corte claro;Do refeitório ao pátio com a multidão;0;1;0,4299;0,4500;49,688;22,000
+291;9,6667;Reenquadramento em análise;O pátio muda de escala e fica desfocado antes de Kromo entrar;0;1;0,2120;0,4500;30,955;22,000
+324;10,7667;Corte claro;De Kromo em primeiro plano à diretora com megafone;1;1;0,6247;0,4500;51,762;22,000
+373;12,4000;Corte claro;Da diretora em close ao plano aberto com o gabarito;1;1;0,5249;0,4500;62,121;22,000
+464;15,4333;Reenquadramento em análise;O telão fica vazio e o palco muda de escala e foco;1;1;0,4622;0,4500;43,763;22,000
+535;17,8000;Corte claro;De Kromo ao aviso da festa na quadra;1;1;0,5776;0,4500;42,240;22,000
+585;19,4667;Corte claro;Do aviso da festa aos alunos no pátio;1;1;0,5242;0,4500;39,173;22,000
+691;23,0000;Corte claro;Da multidão com o palco ao ângulo voltado para o relógio;0;1;0,3178;0,4500;48,299;22,000
