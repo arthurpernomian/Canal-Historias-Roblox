@@ -14,25 +14,25 @@
   "portas",
   "escolha uma porta"
  ],
- "sobre": "Pacote do Short S20 em 3D (26/12/2026). Vídeo do Drive Kromo entregas/2026-12-26-s20-final-v6-1080p30.mp4 (id 1oFd5YHWFSIVNpUUwwOhhQSg-6n4h-COF, 94.723.488 bytes, sha256 64a6da21…8d7c). Não usar v1 a v5.",
- "video": "/tmp/claude-0/s/264118947239/scratchpad/s20v6/s20-v6.mp4",
+ "sobre": "Pacote do Short S20 v11 (26/12/2026): Kromo entregas/2026-12-26-s20-final-v11-1080p30.mp4. Substitui a v6 (w322csptEMY), que fica privada.",
+ "video": "/tmp/claude-0/s/264118947239/scratchpad/s20v11/s20-v11.mp4",
  "titulo": "ESCOLHA UMA PORTA 😱",
  "titulos_teste": [
   "ESCOLHA UMA PORTA 😱",
   "NÃO ABRA A TERCEIRA PORTA 😱",
   "SÓ ABRE COM OS TRÊS JUNTOS 😱"
  ],
- "descricao": "Eu acordei com o Léo e o Teteu numa sala com três portas. Uma pessoa por porta. Dez segundos 😱\nUm caiu numa escola, o outro num cruzeiro... e eu numa sala cheia de portas. A saída só abre com os três juntos.\n\nMúsica: \"Numbers\" (instrumental)\nEfeitos sonoros: Mixkit\nModelos 3D (Sketchfab, licença CC BY 4.0, creativecommons.org/licenses/by/4.0/, adaptados): \"Cruise Ship\", farhad.Guli; \"Fishing Rod\", emelyarules; \"School Electric Bell\", Carniceer; \"Toilet\", HippoStance; \"Low Poly Mobile Phone\", kimmy.k; \"Goblin - Free Download\", Srthebox; \"John McStrong\", Jungle Jim; \"Padlock & Key\" (Sketchfab)\nOutros modelos e texturas: Poly Haven (CC0)\n\nHistórias animadas inventadas, no estilo Roblox, narradas pelo Kromo. Toda semana tem história nova.\n\n#shorts #historia #kromoverso",
+ "descricao": "Eu acordei com o Léo e o Teteu numa sala com três portas. Uma pessoa por porta. Dez segundos 😱\nUm caiu numa escola, o outro num cruzeiro... e eu numa sala cheia de portas. A saída só abre com os três juntos.\n\nMúsica: \"Numbers\" (instrumental)\nEfeitos sonoros: Mixkit\nModelos 3D (Sketchfab, licença CC BY 4.0, creativecommons.org/licenses/by/4.0/, adaptados): \"Cruise Ship\", farhad.Guli; \"Fishing Rod\", emelyarules; \"School Electric Bell\", Carniceer; \"Toilet\", HippoStance; \"Low Poly Mobile Phone\", kimmy.k; \"Goblin - Free Download\", Srthebox; \"John McStrong\", Jungle Jim; \"Padlock & Key\" (Sketchfab)\nModelo 3D (Sketchfab, licença CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0/, adaptado): \"Rigged hand\", Elena FF\nOutros modelos e texturas: Poly Haven (CC0)\n\nHistórias animadas inventadas, no estilo Roblox, narradas pelo Kromo. Toda semana tem história nova.\n\n#shorts #historia #kromoverso",
  "musicas": [
   "Numbers (instrumental)"
  ],
  "comentario_fixar": "Qual porta você escolheria: A, B ou C? 👀",
  "aprovado": true,
- "pedido": "[usuário, 26/12/2026] \"Poste o vídeo das três portas A, B e C. Já autorizei na local\"; pelo PC: \"Pode postar 10:50. Arrume a escola e poste. Vou autorizar na nuvem\"; na NUVEM: \"posta agora\".",
- "aviso": "A música tem dono: pode vir reivindicação de direitos autorais. O autor do \"Padlock & Key\" falta na descrição (pedido ao PC).",
- "publicar_em": "2026-12-26 11:44",
- "folga_min": 2,
- "resultado": {
+ "pedido": "[usuário, 26/12/2026] \"O S20 vai mudar. Depois que o pc fizer a mudança, autorizo postar 15:05\"; pelo PC: \"Depois poste as 15:05\".",
+ "aviso": "A música tem dono. \"Rigged hand\" é CC BY-SA (avisado ao usuário). Falta o autor do \"Padlock & Key\".",
+ "publicar_em": "2026-12-26 15:05",
+ "folga_min": 1,
+ "resultado_v6": {
   "video_id": "w322csptEMY",
   "publicado_na_hora": "2026-12-26 11:40 (Brasília), a pedido do usuário (\"posta agora\")"
  }
