@@ -269,8 +269,10 @@ def bomba(nome, pos, giro=0.0, esc=1.0, pendurada=None):
     return segs
 
 
-def conta(segs, pontos, f_fim=3940):
-    """O cronômetro mostra MM:SS do valor (em segundos) que cai pelos pontos [(t, valor)], arredondado para cima. Grava só as trocas."""
+def conta(segs, pontos, f_fim=3940, centesimos_ate=None):
+    """O cronômetro mostra MM:SS do valor (em segundos) que cai pelos pontos [(t, valor)], arredondado para cima. Grava só as trocas.
+    centesimos_ate = t: até ali mostra SS:cc (segundos e centésimos correndo) [usuário, 26/12/2026: "eu quero o cronômetro mais rápido com aquela
+    parte dos centésimos"]; depois volta a MM:SS (o fim do vídeo, já aprovado, fica igual)."""
     def valor(t):
         if t <= pontos[0][0]:
             return pontos[0][1]
@@ -280,9 +282,15 @@ def conta(segs, pontos, f_fim=3940):
         return pontos[-1][1]
     ant = {}
     for f in range(1, f_fim + 1):
-        v = max(0, math.ceil(valor((f - 1) / QPS) - 1e-6))
-        m, s = divmod(int(v), 60)
-        ds = (m // 10 % 10, m % 10, s // 10, s % 10)
+        t = (f - 1) / QPS
+        if centesimos_ate is not None and t < centesimos_ate:
+            c = max(0, math.ceil(valor(t) * 100 - 1e-6))
+            s, cc = divmod(int(c), 100)
+            ds = (s // 10 % 10, s % 10, cc // 10, cc % 10)
+        else:
+            v = max(0, math.ceil(valor(t) - 1e-6))
+            m, s = divmod(int(v), 60)
+            ds = (m // 10 % 10, m % 10, s // 10, s % 10)
         for (d, sg), o in segs.items():
             ligado = sg in DIGITOS[ds[d]]
             if ant.get((d, sg)) != ligado:
@@ -612,7 +620,7 @@ def sala3(cena):
         o.data.materials.append(_tinta('tinta_letra', '#fdf8ef'))
         prende(o, e)
     OBJ['bomba_sala'] = bomba('bomba_sala', (0, 7.55, 9.1), 0.0, 0.62)
-    conta(OBJ['bomba_sala'], [(0.0, 10), (1.0, 9), (19.9, 0), (119.95, 0), (119.96, 1)])
+    conta(OBJ['bomba_sala'], [(0.0, 10), (3.0, 10), (19.9, 0), (119.95, 0), (119.96, 1)], centesimos_ate=60.0)   # 10:00 parado até aparecer (P02), depois corre com centésimos até 00:00 quando o Kromo cai
     caixa('vao_escola', (4.0, 0.2, 7.0), (-5.2, 9.6, 3.5), mat('vao_escola', '#9fb6d8', 0.6, emissao=1.2), chanfro=0)
     caixa('vao_kromo', (4.0, 0.2, 7.0), (0.0, 9.6, 3.5), mat('vao_kromo', '#fbe9ff', 0.6, emissao=2.4), chanfro=0)
     # atrás da porta C (o cruzeiro): o mar aberto e, no fim, o olho do peixão
