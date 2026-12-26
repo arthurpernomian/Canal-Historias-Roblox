@@ -36,6 +36,7 @@ Rode sempre com `python3 -I`. Antes de medir numa máquina nova: `python3 -I fer
 | # | Programa | Para que serve | Achados | Estado |
 |---|---|---|---|---|
 | — | `manifesto.py` (novo) | Grava e confere as versões das 3 identidades, da Bíblia do formato e dos ativos; acha o arquivo que mudou entre sessões | R45, R05, R06, R28 | ajustado |
+| — | `medir_ritmo.py` (novo) | O ritmo da montagem na ficha, no esboço ou no vídeo pronto: cortes por minuto contra a regra do formato, cortes no fim de frase contra o acaso, variação, planos curtos e longos, cortes no meio da frase fora de rajada (coluna Função) | decisão do usuário de 26/12 (17 a 26) | novo |
 | — | `linha_do_tempo.py` (novo) | Uma linha do tempo única com cortes, palavras, planos e eventos de som | 2ª mudança da revisão, R19 | ajustado |
 | F10 | `conferir_acoes.py` | Conferência das ações: 6 frames por momento, lê os dois formatos de fala | R03 | ajustado (versão 2) |
 | — | `mixar_som.py` | Mixagem por mapa; mede o pico verdadeiro no arquivo final; mostra a configuração e para se faltar campo | R04, R24 | ajustado |

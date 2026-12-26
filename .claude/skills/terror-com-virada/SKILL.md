@@ -88,19 +88,23 @@ que o formato pede.
 
 1. **Ficha de planos** (`roteiros/<pasta>/planos.md`) com ação, contato, contagem e câmera em cada plano; o formato e o mecanismo escritos
    no topo; manifesto em `roteiros/<pasta>/manifesto.md` (modelo em `cerebro/formatos/LEIAME.md`).
-2. **Roteiro contra o molde:** cada passo da tabela 3 tem um plano; a pista está antes de 50%; a última frase retoma o começo.
-3. **Abertura, conferida frame a frame de 0 a 2 s** (não pela média): a voz começa no frame 1; **a regra aparece na imagem**; **o Kromo
+2. **Ritmo antes do render:** a ficha com a coluna Função preenchida e
+   `python3 -I ferramentas/medir_ritmo.py --fala roteiros/<pasta>/narracao/palavras.json --ficha roteiros/<pasta>/planos.md --formato terror-com-virada`.
+   Fora de 17 a 26 cortes por minuto = refazer a ficha; os avisos (planos iguais demais, longos demais, corte no meio da frase fora de
+   rajada) se resolvem ou se explicam na ficha. Depois do render, medir de novo com `--eventos` do vídeo pronto.
+3. **Roteiro contra o molde:** cada passo da tabela 3 tem um plano; a pista está antes de 50%; a última frase retoma o começo.
+4. **Abertura, conferida frame a frame de 0 a 2 s** (não pela média): a voz começa no frame 1; **a regra aparece na imagem**; **o Kromo
    reage no mesmo frame** antes de 2,000 s (um caso que só mostra os dois a 2,0 s **falha**, revisão R08).
-4. **Ações:** `python3 -I ferramentas/conferir_acoes.py VIDEO.mp4 FALA.json PASTA` e olhar **todas** as folhas; cada momento tem 6 frames.
+5. **Ações:** `python3 -I ferramentas/conferir_acoes.py VIDEO.mp4 FALA.json PASTA` e olhar **todas** as folhas; cada momento tem 6 frames.
    Ação falsa, contagem errada ou algo atravessando = **não posta**.
-5. **Som:** `python3 -I ferramentas/mixar_som.py MAPA.json SAIDA.mp3`. A saída tem de dizer pico ≤ −1 dBTP medido no arquivo final; a
+6. **Som:** `python3 -I ferramentas/mixar_som.py MAPA.json SAIDA.mp3`. A saída tem de dizer pico ≤ −1 dBTP medido no arquivo final; a
    configuração impressa tem de ser a da receita (padrão B, ou a exceção escrita no mapa e no manifesto).
-6. **Direitos (R05):** a música e cada efeito com origem e permissão no manifesto. Depois de enviar como privado, conferir no YouTube Studio a
+7. **Direitos (R05):** a música e cada efeito com origem e permissão no manifesto. Depois de enviar como privado, conferir no YouTube Studio a
    verificação de direitos; **reivindicação ativa num Short de mais de 1 min = não publica**.
-7. **Padrão do canal:** `python3 -I ferramentas/conferir_padrao.py VIDEO.mp4`.
-8. **Teste do gênero** (Bíblia, parte 3): sem o susto final, a cena anterior já causa desconforto? E: uma pessoa de fora entende a regra e o
+8. **Padrão do canal:** `python3 -I ferramentas/conferir_padrao.py VIDEO.mp4`.
+9. **Teste do gênero** (Bíblia, parte 3): sem o susto final, a cena anterior já causa desconforto? E: uma pessoa de fora entende a regra e o
    perigo **sem a legenda**? [proposta da revisão]
-9. Postagem pelo `cerebro/postagem.md`.
+10. Postagem pelo `cerebro/postagem.md`.
 
 ## 6. O que não copiar
 
