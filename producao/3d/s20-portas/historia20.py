@@ -385,13 +385,13 @@ RAIL = V((13.0, 0, 0))
 
 H = [
     # 1. a sala das três portas --------------------------------------------------------
-    plano(0.0, 1.25, 'sala3', [(0.6, 2.6, 9.2), (0.4, 3.6, 9.5)], [(0, 7.5, 9.75), (0, 7.5, 9.75)], (30, 34), (0, 0), 120, 1, clima='sala', nome='P01 o cronometro', soco=[(1.0, 0.09)], entra=False),
+    plano(0.0, 1.25, 'sala3', [(0.5, -0.5, 9.0), (0.3, 0.8, 9.3)], [(0, 7.5, 9.6), (0, 7.5, 9.6)], (28, 32), (0, 0), 120, 1, clima='sala', nome='P01 o cronometro', soco=[(1.0, 0.09)], entra=False),
     plano(1.27, 2.98, 'sala3', [(0.4, -9.5, 4.6), (0.2, -8.2, 4.5)], [(0, -0.8, 3.9), (0, -0.8, 3.9)], (22, 24), (0, 0), 220, 1, clima='sala', nome='P01b se olham', soco=[(1.3, 0.06)],
           quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'choque2'), (2.1, 'panico')], gestos=[g(-1, vira=0.55), g(1.9, vira=-0.55)], treme=0.02),
                     leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'choque'), (2.0, 'panico')], gestos=[g(-1, vira=-0.6)], treme=0.015),
                     teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'choque2'), (1.8, 'panico')], gestos=[g(-1, vira=0.6, ombro_d=0.6, ombro_e=0.6)], treme=0.03))),
     plano(3.0, 4.66, 'sala3', [(1.6, 1.0, 8.4), (0.8, 2.4, 9.0)], [(0, 7.5, 9.75), (0, 7.5, 9.75)], (26, 30), (-4, 4), 120, 1, clima='sala', nome='P02 o cronometro correndo', soco=[(3.5, 0.06)]),
-    plano(4.69, 7.94, 'sala3', [(0.5, -11.5, 4.2), (0.2, -9.0, 4.0)], [(0, -1, 3.4), (0, -1, 3.6)], (22, 26), (0, 0), 220, 1, clima='sala', nome='P03 a voz', soco=[(6.61, 0.05)],
+    plano(4.69, 7.94, 'sala3', [(8.0, -7.5, 4.6), (7.0, -6.0, 4.8)], [(-6.0, 0.5, 4.2), (-6.0, -0.5, 4.6)], (18, 20), (0, 0), 220, 1, clima='sala', nome='P03 a voz', soco=[(6.61, 0.05)],
           quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'uau'), (6.6, 'choque')], gestos=[g(-1, cab=-0.35), g(6.6, cab=0, ombro_d=0.6, ombro_e=0.6)], olha=[(4.7, 0, 40), (6.6, 0, 0)]),
                     leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'desconfiado'), (6.8, 'esperto')], gestos=[g(-1, cab=-0.35), g(6.8, cab=0)]),
                     teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'uau'), (6.7, 'choque')], gestos=[g(-1, cab=-0.4), g(6.7, cab=0)], treme=0.01))),

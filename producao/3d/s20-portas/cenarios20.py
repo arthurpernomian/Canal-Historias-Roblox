@@ -357,23 +357,16 @@ def sala3(cena):
     caixa('par_e_verga', (0.4, 22, 1.6), (-10, 0, 10.6), rosa, chanfro=0)
     caixa('rodape_f', (22, 0.15, 0.5), (0, 7.98, 0.25), rosa2, chanfro=0.02)
     caixa('rodape_d', (0.15, 22, 0.5), (9.78, 0, 0.25), rosa2, chanfro=0.02)
-    grama = V18._mat_tex('grama_sonho', 'aerial_grass_rock', 0.08, (0.55, 0.95, 0.35))
+    grama = V18._mat_tex('grama_sonho', 'aerial_grass_rock', 0.08, (1.0, 1.6, 0.55))
     chao_plano('grama_fora', (140, 160), (-80, 0, -0.02), grama)
     bpy.ops.mesh.primitive_plane_add(size=1, location=(-6.5, -1.0, 0.012))      # a grama entra na sala em língua torta
     o = bpy.context.object
     o.name, o.scale = 'grama_dentro', (7, 13, 1)
     o.data.materials.append(grama)
-    ks = [MG.kit('grass_medium_01'), MG.kit('grass_medium_02')]
-    r = random.Random(3)
-    for i in range(160):
-        x, y = r.uniform(-30, -4.5), r.uniform(-9, 7)
-        if x > -10 and r.random() < 0.4:
-            continue
-        MG.poe(r.choice(ks), (x, y, 0), r.uniform(0, 6.3), r.uniform(0.6, 1.0))
     morro = mat('grama_morro', '#d8c43a', 0.9)
     for k, (x, y, rx, rz) in enumerate(((-45, 10, 24, 14), (-60, -14, 30, 20), (-38, -30, 18, 9))):
         forma('morro', 'esfera', (x, y, -2), morro, (rx, rx * 0.9, rz), radius=1.0, segments=48, ring_count=24)
-    _ceu('ceu_sonho', (-95, 0, 25), (0.5, 200, 60), '#f7c7d6', '#5d8fd6')
+    _ceu('ceu_sonho', (-95, 0, 25), (0.5, 200, 60), '#ffd2df', '#6ea2ec')
     for k, (x, y, z, e) in enumerate(((-30, 4, 16, 1.4), (-48, -12, 22, 2.0), (-24, -8, 12, 0.9), (-55, 18, 26, 2.2))):
         _nuvem('nuvem', (x, y, z), e, k)
     forma('lua_sonho', 'esfera', (-80, -20, 38), mat('lua_menta', '#bfe8d8', 0.6, emissao=1.2), radius=4.0, segments=32, ring_count=16)
