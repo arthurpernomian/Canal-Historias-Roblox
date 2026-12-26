@@ -301,7 +301,7 @@ def capitao_em(pos, giro, t0, t1, balanca=0.04):
         if '_base' not in cp:
             cp['_base'] = list(cp.location)
         b = V(cp['_base'])
-        cp.location = (b.x - 5.0 + pos[0], b.y - 14.0 + pos[1], b.z)
+        cp.location = (b.x + 3.0 + pos[0], b.y - 16.0 + pos[1], b.z)
         cp.rotation_euler = (balanca * math.sin(t * 1.7), 0, giro + 0.05 * math.sin(t * 0.9))
         cp.keyframe_insert('location', frame=f)
         cp.keyframe_insert('rotation_euler', frame=f)
@@ -323,6 +323,60 @@ def cai(nome, t0, t1, ang=-1.45, levanta=None):
             u *= 1 - min(1.0, (t - levanta[0]) / (levanta[1] - levanta[0]))
         J['raiz'].rotation_euler.x = ang * u
         J['raiz'].keyframe_insert('rotation_euler', index=0, frame=f)
+    return acao
+
+
+def _boca_rot(rot_y):
+    """O deslocamento da boca girado junto com o peixão (ele inclina o focinho)."""
+    c, sn = math.cos(rot_y), math.sin(rot_y)
+    return V((BOCA.x * c + BOCA.z * sn, 0, -BOCA.x * sn + BOCA.z * c))
+
+
+def peixe_vem(nome, t0, t1):
+    """O peixão sobe do mar num arco e chega com a boca aberta na cabeça da Inspetora no fim do plano."""
+    def acao(ctx, f, t):
+        P = C.OBJ.get('peixe')
+        if not P or nome not in ctx['J']:
+            return
+        h, _ = _cabeca(ctx, nome, f)
+        u = min(1.0, max(0.0, (t - t0) / (t1 - t0)))
+        e = 1 - (1 - u) ** 2
+        rot = -0.7 * (1 - e)
+        alvo = h + _boca_rot(rot)
+        P['raiz'].location = alvo + V((6.0, 0, -26.0)) * (1 - e) + V((0, 0, 5.0 * math.sin(math.pi * u) * (1 - u)))
+        P['raiz'].rotation_euler.y = rot
+        P['boca'].rotation_euler.y = math.radians(42)
+        P['rabo'].rotation_euler.z = 0.5 * math.sin(t * 12)
+        for o, c in ((P['raiz'], 'location'), (P['raiz'], 'rotation_euler'), (P['boca'], 'rotation_euler'), (P['rabo'], 'rotation_euler')):
+            o.keyframe_insert(c, frame=f)
+    return acao
+
+
+def arrasta(nome, t0):
+    """O peixão mergulha com a cabeça dela na boca: primeiro o pescoço de borracha estica e verga para o mar, depois o corpo é puxado por cima
+    da amurada, tombando, e os dois somem na água. O peixão segue a cabeça dela o tempo todo (sem teleporte, sem corpo duro)."""
+    def acao(ctx, f, t):
+        P, J = C.OBJ.get('peixe'), ctx['J'].get(nome)
+        if not P or not J:
+            return
+        u1 = min(1.0, max(0.0, (t - t0) / 0.9))                    # o pescoço estica e verga
+        u2 = min(1.0, max(0.0, (t - t0 - 0.9) / 1.2))              # o corpo vai junto
+        G20.estica_pescoco(J, 10.5 + 6.0 * u1 - 3.0 * u2, f)
+        J['tronco'].rotation_euler.x = 1.45 + 0.35 * u1
+        J['tronco'].keyframe_insert('rotation_euler', index=0, frame=f)
+        e2 = u2 * u2
+        J['raiz'].location = (12.6 + 11.0 * e2, 0.0, -18.0 * e2 * e2 + 1.5 * math.sin(math.pi * u2))
+        J['raiz'].rotation_euler = (1.3 * u2, 0, CAI)
+        J['raiz'].keyframe_insert('location', frame=f)
+        J['raiz'].keyframe_insert('rotation_euler', frame=f)
+        h, _ = _cabeca(ctx, nome, f)
+        rot = 0.9 * max(u1 * 0.6, u2)
+        P['raiz'].location = h + _boca_rot(rot)
+        P['raiz'].rotation_euler.y = rot
+        P['boca'].rotation_euler.y = math.radians(4)
+        P['rabo'].rotation_euler.z = 0.6 * math.sin(t * 14)
+        for o, c in ((P['raiz'], 'location'), (P['raiz'], 'rotation_euler'), (P['boca'], 'rotation_euler'), (P['rabo'], 'rotation_euler')):
+            o.keyframe_insert(c, frame=f)
     return acao
 
 
@@ -348,13 +402,24 @@ def segue_peixe(nome, desde, dz=-3.0):
     return acao
 
 
-def brilha_fechadura(tempos):
+def abre_cadeados(tempos):
+    """Três chaves, três cadeados (modelo pronto): a chave aparece enfiada, e o cadeado aberto cai da porta, girando."""
+    feito = {}
+
     def acao(ctx, f, t):
-        for k, tk in enumerate(tempos):
-            m = C.OBJ['fechaduras'][k].data.materials[0]
-            b = m.node_tree.nodes['Principled BSDF']
-            b.inputs['Emission Strength'].default_value = 6.0 if t >= tk else 0.6
-            b.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
+        if feito:
+            return
+        feito[1] = True
+        for (r, alca, chave_), tk in zip(C.OBJ['cadeados'], tempos):
+            z0, g0 = r.location.z, r.rotation_euler.copy()
+            r.keyframe_insert('location', frame=C.f_de(tk + 0.2))
+            r.keyframe_insert('rotation_euler', frame=C.f_de(tk + 0.2))
+            for k in range(1, 8):
+                u = k / 7
+                r.location.z = z0 - (z0 - 0.4) * u * u
+                r.rotation_euler = (g0.x + 1.2 * u, g0.y + 0.8 * u, g0.z)
+                r.keyframe_insert('location', frame=C.f_de(tk + 0.2 + 0.35 * u))
+                r.keyframe_insert('rotation_euler', frame=C.f_de(tk + 0.2 + 0.35 * u))
     return acao
 
 
@@ -435,23 +500,24 @@ H = [
           quem=dict(kromo=ator(em((0, 7.5), FRENTE), cara=[(0, 'tonto'), (21.3, 'uau')], gestos=[g(-1, ombro_d=2.6, ombro_e=2.6), g(21.0)]))),
     plano(22.59, 23.61, 'salao', [(5.5, 12, 3.2), (5.5, 22, 3.6)], [(-13, 16, 3.4), (-13, 26, 3.4)], (22, 22), (0, 0), 0, 1, clima='salao', nome='P10 todas as cores'),
     plano(23.63, 27.37, 'salao', [(0.0, 18, 5.0), (0.0, 96, 5.5)], [(0, SY, 6), (0, SY, 6)], (20, 26), (0, 0), 0, 1, clima='salao', nome='P11 a saida', soco=[(26.67, 0.08)]),
-    plano(27.39, 28.89, 'salao', [(-1.5, SY - 7, 5.6), (-0.8, SY - 5, 5.7)], [(0, SY - 0.6, 5.7), (0, SY - 0.6, 5.7)], (26, 30), (0, 0), 300, 1, clima='salao', nome='P12 tres fechaduras',
-          acao=brilha_fechadura([27.6, 27.9, 28.2])),
+    plano(27.39, 28.89, 'salao', [(-1.5, SY - 7.5, 6.3), (-0.8, SY - 6.0, 6.3)], [(0, SY - 0.6, 6.3), (0, SY - 0.6, 6.3)], (24, 28), (0, 0), 300, 1, clima='salao', nome='P12 tres fechaduras',
+          ),
     plano(28.91, 30.33, 'salao', [(1.5, SY - 10.0, 6.0), (1.0, SY - 8.5, 6.6)], [(0, SY - 1.0, 10.2), (0, SY - 1.0, 10.4)], (24, 28), (0, 0), 200, 1, clima='salao', nome='P13 uma hora',
           quem=dict(kromo=ator(em((1.6, SY - 5.0), FRENTE), cara=[(0, 'desconfiado')], gestos=[g(-1, cab=-0.3)]))),
     plano(30.39, 31.70, 'salao', [(-4.0, PN.y - 8, 4.5), (-6.0, PN.y - 5.5, 4.4)], [(PN.x - 1, PN.y, 3.0), (PN.x - 2, PN.y, 3.0)], (22, 24), (0, 0), 220, 1, clima='salao', nome='P14 abrir porta',
           quem=dict(kromo=ator(trilha=anda((1.0, PN.y - 5), PN, 30.4, 31.5), cara=[(0, 'desconfiado'), (31.3, 'psiu')], gestos=[g(-1), g(31.4, ombro_e=1.4)]))),
-    plano(31.70, 32.89, 'salao', [(PN.x - 9.5, PN.y + 1.2, 3.2), (PN.x - 8.5, PN.y + 1.0, 3.4)], [(PN.x, PN.y, 4.4), (PN.x, PN.y, 4.4)], (24, 26), (0, 0), 220, 1, clima='salao', nome='P15 neve',
-          acao=portas([(C.NEVE, [(31.75, 0.0), (32.05, 0.9)], -1)]),
-          quem=dict(kromo=ator(em(PN, -CAI), cara=[(0, 'uau'), (32.2, 'choque')], gestos=[g(-1, ombro_e=1.3), g(32.1, ombro_d=0.8, ombro_e=0.8)], treme=0.02))),
-    plano(32.91, 34.73, 'salao', [(PB.x - 9.0, PB.y - 1.0, 4.4), (PB.x - 8.0, PB.y - 0.8, 4.4)], [(PB.x, PB.y, 4.4), (PB.x, PB.y, 4.4)], (24, 26), (0, 0), 220, 1, clima='salao', nome='P16 bolinhas',
-          acao=portas([(C.NEVE, [(32.91, 0.0)], -1), (C.BOLAS, [(32.95, 0.0), (33.25, 0.9)], -1)]),
-          quem=dict(kromo=ator(em(PB, -CAI), cara=[(0, 'uau'), (33.4, 'empolgado')], gestos=[g(-1, ombro_e=1.3), g(33.4, **GRITA)]))),
+    plano(31.70, 32.89, 'salao', [(PN.x + 5.0, PN.y - 2.4, 4.8), (PN.x + 4.2, PN.y - 2.0, 4.6)], [(PN.x - 14, PN.y + 0.3, 2.8), (PN.x - 14, PN.y + 0.3, 2.8)], (20, 22), (0, 0), 220, 1, clima='salao', nome='P15 neve',
+          acao=portas([(C.NEVE, [(31.75, 0.0), (32.10, 0.95)], 1)]),
+          quem=dict(kromo=ator(em(PN + V((0.2, 2.0, 0)), -CAI + 0.5), cara=[(0, 'uau'), (32.2, 'choque')], gestos=[g(-1, ombro_e=1.3), g(32.1, ombro_d=0.8, ombro_e=0.8)], treme=0.02))),
+    plano(32.91, 34.73, 'salao', [(PB.x + 5.0, PB.y - 2.4, 4.6), (PB.x + 4.4, PB.y - 2.1, 4.4)], [(PB.x - 14, PB.y + 0.3, 2.2), (PB.x - 14, PB.y + 0.3, 2.2)], (20, 22), (0, 0), 220, 1, clima='salao', nome='P16 a privada no campo',
+          acao=portas([(C.BOLAS, [(32.95, 0.0), (33.30, 0.95)], 1)]),
+          quem=dict(kromo=ator(em(PB + V((0.2, 2.0, 0)), -CAI + 0.5), cara=[(0, 'uau'), (33.2, 'desconfiado'), (34.0, 'tonto')], fala=(32.89, 34.73),
+                               gestos=[g(-1, ombro_e=1.3), g(33.4, tomba=0.35, ombro_d=1.9, abre_d=0.3)]))),
     plano(34.75, 35.45, 'salao', [(7.0, PM.y - 1.4, 6.2), (7.4, PM.y - 1.2, 6.1)], [(21.0, PM.y, 4.6), (21.0, PM.y, 4.6)], (26, 30), (0, 0), 120, 1, clima='salao', nome='P17 a terceira',
-          acao=junto(portas([(C.BOLAS, [(34.75, 0.0)], -1), (C.MONSTRO, [(34.78, 0.0), (34.98, 0.9)], -1)]), cabeca_monstro(35.05, 35.32)),
+          acao=junto(portas([(C.MONSTRO, [(34.78, 0.0), (34.98, 0.9)], 1)]), cabeca_monstro(35.05, 35.32)),
           quem=dict(kromo=ator(em(PM + V((0.6, 1.5, 0)), CAI + 0.5), cara=[(0, 'desconfiado'), (35.3, 'choque2')], gestos=[g(-1, ombro_d=1.3)]))),
     plano(35.47, 36.57, 'salao', [(PM.x - 6.0, PM.y - 2.0, 3.8), (PM.x - 5.0, PM.y - 1.6, 3.8)], [(PM.x, PM.y, 3.8), (PM.x, PM.y, 3.8)], (26, 30), (0, 0), 220, 1, clima='salao', nome='P18 fechei', soco=[(35.6, 0.08)],
-          acao=junto(portas([(C.MONSTRO, [(35.47, 0.9), (35.60, 0.0)], -1)]), cabeca_monstro(35.05, 35.32)),
+          acao=junto(portas([(C.MONSTRO, [(35.47, 0.9), (35.60, 0.0)], 1)]), cabeca_monstro(35.05, 35.32)),
           quem=dict(kromo=ator(em(PM + V((-0.6, 0, 0)), -CAI), cara=[(0, 'choque2'), (36.0, 'grito2')], gestos=[g(-1, ombro_d=0.5, ombro_e=0.5), g(35.6, ombro_d=0.9, ombro_e=0.9, abre_d=0.7, abre_e=0.7)], treme=0.035))),
     # 3. as ligações ----------------------------------------------------------------------
     plano(36.59, 38.48, 'salao', [(KP.x + 2.5, KP.y - 5.5, 4.4), (KP.x + 2.2, KP.y - 4.5, 4.4)], [(KP.x, KP.y, 4.4), (KP.x, KP.y, 4.4)], (28, 32), (0, 0), 220, 1, clima='salao', nome='P19 liguei leo',
@@ -487,7 +553,7 @@ H = [
           acao=capitao_em((10.5, 0.5), -1.2, 60.58, 62.81)),
     # 4. a busca ------------------------------------------------------------------------------
     plano(62.83, 65.92, 'salao', [(-5.0, 36, 3.6), (-5.0, 66, 3.6)], [(0, 46, 3.0), (0, 76, 3.0)], (20, 20), (0, 0), 220, 1, clima='salao', nome='P32 cem portas',
-          acao=portas([((s, i), [(62.9 + 0.35 * j, 0.0), (63.1 + 0.35 * j, 0.9), (63.5 + 0.35 * j, 0.0)], -1) for j, (s, i) in enumerate(((1, 7), (-1, 8), (1, 9), (-1, 10), (1, 11), (-1, 11), (1, 10)))]),
+          acao=portas([((s, i), [(62.9 + 0.35 * j, 0.0), (63.1 + 0.35 * j, 0.9)], 1) for j, (s, i) in enumerate(((1, 7), (-1, 8), (1, 9), (-1, 10), (1, 11), (-1, 11), (1, 10)))]),
           quem=dict(kromo=ator(trilha=anda((0, 38), (0, 72), 62.83, 65.9), cara=[(0, 'cansado')], gestos=[g(-1, **CORRE)]))),
     plano(66.02, 69.28, 'salao', [(PV.x - 0.6, PV.y + 7.0, 4.6), (PV.x - 0.4, PV.y + 6.0, 4.6)], [(PV.x + 1.3, PV.y, 4.4), (PV.x + 1.3, PV.y, 4.4)], (26, 30), (0, 0), 220, 1, clima='salao', nome='P33 porta vermelha', soco=[(68.5, 0.06)],
           quem=dict(kromo=ator(trilha=anda((PV.x - 3, PV.y - 8), PV + V((1.5, 0, 0)), 66.0, 66.9, FRENTE), cara=[(0, 'cansado'), (67.4, 'psiu'), (68.6, 'uau')], gestos=[g(-1), g(67.0, tomba=0.45, ombro_e=1.3)]))),
@@ -524,7 +590,7 @@ H = [
     plano(88.70, 90.40, 'salao', [(PA.x + 0.6, PA.y + 7.0, 4.6), (PA.x + 0.4, PA.y + 6.0, 4.6)], [(PA.x - 1.3, PA.y, 4.4), (PA.x - 1.3, PA.y, 4.4)], (26, 30), (0, 0), 220, 1, clima='salao', nome='P43 apito de navio',
           quem=dict(kromo=ator(trilha=anda((PA.x + 4, PA.y - 6), PA - V((1.5, 0, 0)), 88.7, 89.5, FRENTE), cara=[(0, 'psiu'), (89.6, 'uau')], gestos=[g(-1), g(89.6, tomba=-0.45, ombro_d=1.3)]))),
     plano(90.46, 91.44, 'salao', [(PA.x + 3.0, PA.y + 4.5, 5.0), (PA.x + 2.6, PA.y + 4.0, 5.0)], [(PA.x - 6, PA.y - 1.0, 3.0), (PA.x - 6, PA.y - 1.0, 3.0)], (22, 24), (0, 0), 220, 1, clima='salao', nome='P44 porta azul',
-          acao=portas([(C.AZUL, [(90.5, 0.0), (90.8, 0.9)], -1)]),
+          acao=portas([(C.AZUL, [(90.5, 0.0), (90.8, 0.9)], 1)]),
           quem=dict(kromo=ator(em(PA + V((1.0, -1.8, 0)), -CAI - 0.4), cara=[(0, 'uau')], gestos=[g(-1, ombro_e=1.3)]))),
     plano(91.46, 95.60, 'navio', [(-1.0, -22.0, 6.0), (2.0, -18.0, 7.0)], [(TETEU_AR.x, 0, TETEU_AR.z + 2), (TETEU_AR.x, 0, TETEU_AR.z + 3)], (20, 22), (0, 0), 220, 1, clima='mar', nome='P45 pendurado',
           acao=junto(uma_vez(lambda ctx: C.abre(C.OBJ['azul_navio'], [(91.46, 0.95)], 1)), pendurado('teteu_sand', 6.0)),
@@ -546,28 +612,29 @@ H = [
     plano(104.64, 105.27, 'navio', [(10.0, -6.5, 4.8), (10.2, -6.0, 4.8)], [(12.5, -3.0, 4.6), (12.5, -3.0, 4.6)], (34, 36), (0, 0), 220, 1, clima='mar', nome='P51 confia', soco=[(104.7, 0.07)],
           quem=dict(kromo=ator(em((12.5, -3.0), gf((-2.4, -3.2))), cara=[(0, 'esperto')], fala=(104.64, 105.25), gestos=[g(-1, ombro_d=2.0, abre_d=0.2)]))),
     plano(105.29, 108.54, 'navio', [(-11.0, -9.0, 5.5), (-11.0, -7.0, 6.5)], [(0, 0, 3.0), (0, 0, 3.5)], (20, 22), (0, 0), 220, 1, clima='mar', nome='P52 passou correndo', segue='leo',
-          acao=junto(pendurado('teteu_sand', 6.0), pescoco('inspetora2', [(105.3, 3.0), (108.4, 8.0)])),
-          quem=dict(leo=ator(trilha=anda((11.5, -18), (11.5, 18), 105.3, 107.6), cara=[(0, 'panico')], gestos=[g(-1, **CORRE)]),
-                    inspetora2=ator(trilha=anda((11.0, -26), (11.0, 2), 105.6, 108.5), cara=[(0, 'maldoso')], gestos=[g(-1, tronco=0.6)]),
+          acao=junto(pendurado('teteu_sand', 6.0), pescoco('inspetora2', [(105.3, 2.0), (107.9, 3.0), (108.54, 6.5)])),
+          quem=dict(leo=ator(trilha=anda((11.0, -18), (11.0, 18), 105.3, 107.6), cara=[(0, 'panico')], gestos=[g(-1, **CORRE)]),
+                    inspetora2=ator(trilha=[(104.6, 11.0, -26, FRENTE), (105.6, 11.0, -26, FRENTE), (107.6, 11.2, -2.0, FRENTE), (108.2, 12.6, 0.0, CAI), (109, 12.6, 0.0, CAI)],
+                                    cara=[(0, 'maldoso')], gestos=[g(-1, tronco=0.6), g(107.9, tronco=1.45)]),
                     teteu_sand=ator(em((TETEU_AR.x, 0), CAI + PI), cara=[(0, 'guloso')], gestos=[g(-1, ombro_d=2.3)]))),
-    plano(108.56, 110.46, 'navio', [(9.0, -8.0, 3.6), (8.0, -9.0, 3.4)], [(14.0, 0.0, 6.0), (16.0, 0.0, 9.0)], (20, 22), (0, 0), 220, 1, clima='mar', nome='P53 puxei a linha',
-          acao=pendurado('teteu_sand', 6.0, sobe=(108.8, 110.0, 4.5)),
-          quem=dict(kromo=ator(em((13.0, -1.8), CAI + PI + 0.3), cara=[(0, 'bravo')], gestos=[g(-1, **PUXA), g(109.2, ombro_d=0.6, ombro_e=0.6, tronco=-0.3)]),
+    plano(108.56, 110.46, 'navio', [(8.0, -9.0, 4.5), (8.5, -8.5, 5.0)], [(17.0, 1.0, 5.0), (17.0, 1.0, 5.5)], (20, 22), (0, 0), 220, 1, clima='mar', nome='P53 o pescoco por baixo do teteu',
+          acao=junto(pendurado('teteu_sand', 6.0, sobe=(108.8, 110.0, 4.5)), pescoco('inspetora2', [(108.56, 6.5), (110.4, 10.5)])),
+          quem=dict(kromo=ator(em((5.0, -12.0), CAI + PI + 0.3), cara=[(0, 'bravo')], gestos=[g(-1, **PUXA), g(109.2, ombro_d=0.6, ombro_e=0.6, tronco=-0.3)]),
+                    inspetora2=ator(em((12.6, 0.0), CAI), cara=[(0, 'maldoso')], gestos=[g(-1, tronco=1.45)]),
                     teteu_sand=ator(em((TETEU_AR.x, 0), CAI + PI), cara=[(0, 'choque')], gestos=[g(-1, ombro_d=2.3)]))),
-    plano(110.47, 111.90, 'navio', [(-2.0, -24.0, 4.0), (-1.0, -23.0, 4.0)], [(20, 0, 6), (21, 0, 8)], (18, 18), (0, 0), 220, 1, clima='mar', nome='P54 o peixao pulou', soco=[(110.9, 0.08)],
-          acao=junto(pendurado('teteu_sand', 1.5), pescoco('inspetora2', [(110.4, 8.0), (111.9, 9.0)]), splash(110.5),
-                     peixe([(110.47, (35, 0, -30), -0.9), (111.0, (34, 0, -6), -0.6), (111.9, (33, 0, 10), -0.1)], [(110.47, 20), (111.9, 40)])),
-          quem=dict(inspetora2=ator(em((13.0, 1.0), CAI), cara=[(0, 'choque2')], gestos=[g(-1, tronco=0.9)]),
+    plano(110.47, 111.90, 'navio', [(2.0, -20.0, 4.0), (3.0, -19.0, 4.0)], [(22, 0, 4), (22, 0, 5)], (18, 18), (0, 0), 220, 1, clima='mar', nome='P54 o peixao pulou', soco=[(110.9, 0.08)],
+          acao=junto(pendurado('teteu_sand', 1.5), pescoco('inspetora2', [(110.4, 10.5), (111.9, 10.5)]), splash(110.5), peixe_vem('inspetora2', 110.47, 111.9)),
+          quem=dict(inspetora2=ator(em((12.6, 0.0), CAI), cara=[(0, 'maldoso'), (111.2, 'choque2')], gestos=[g(-1, tronco=1.45)]),
                     teteu_sand=ator(em((TETEU_AR.x, 0), CAI + PI), cara=[(0, 'panico')], gestos=[g(-1, ombro_d=2.6, ombro_e=2.6)]))),
-    plano(111.91, 113.82, 'navio', [(1.0, -15.0, 6.0), (1.5, -14.0, 6.5)], [(16, 0, 7), (16, 0, 7.5)], (22, 24), (0, 0), 220, 1, clima='mar', nome='P55 abocanhou', soco=[(112.4, 0.09)],
-          acao=junto(pescoco('inspetora2', [(111.9, 9.0), (113.8, 9.0)]),
+    plano(111.91, 113.82, 'navio', [(7.0, -9.0, 5.0), (7.5, -8.5, 5.5)], [(17, 0, 5), (17, 0, 5.5)], (20, 22), (0, 0), 220, 1, clima='mar', nome='P55 abocanhou', soco=[(112.4, 0.09)],
+          acao=junto(pescoco('inspetora2', [(111.9, 10.5), (113.8, 10.5)]),
                      morde('inspetora2', 111.91, 113.82, [(111.91, 40), (112.35, 40), (112.45, 4), (113.82, 4)])),
-          quem=dict(inspetora2=ator(em((13.0, 1.0), CAI), cara=[(0, 'grito2')], gestos=[g(-1, tronco=0.9, ombro_d=2.0, ombro_e=2.0)]),
-                    kromo=ator(em((10.0, -6.0), CAI + PI + 0.5), cara=[(0, 'choque2')]))),
-    plano(113.88, 116.06, 'navio', [(-2.0, -22.0, 8.0), (-2.0, -24.0, 9.0)], [(28, 0, 2), (32, 0, -6)], (20, 20), (0, 0), 220, 1, clima='mar', nome='P56 splash', soco=[(115.32, 0.09)],
-          acao=junto(pescoco('inspetora2', [(113.88, 9.0), (116.0, 9.0)]), leva('inspetora2', [(113.88, (0, 0, 0)), (114.4, (3, 0, 2)), (115.2, (8, 0, -22)), (116.06, (10, 0, -50))]),
-                     splash(115.1), sombra(115.2, 116.0, 0.7, 0.0)),
-          quem=dict(inspetora2=ator(em((13.0, 1.0), CAI), cara=[(0, 'grito2')], gestos=[g(-1, tronco=0.9, ombro_d=2.4, ombro_e=2.4)]),
+          quem=dict(inspetora2=ator(em((12.6, 0.0), CAI), cara=[(0, 'grito2')], gestos=[g(-1, tronco=1.45, ombro_d=2.0, ombro_e=2.0)], treme=0.03),
+                    kromo=ator(em((5.0, -12.0), CAI + PI + 0.5), cara=[(0, 'choque2')]))),
+    plano(113.88, 116.06, 'navio', [(0.0, -20.0, 9.0), (0.0, -22.0, 10.0)], [(20, 0, 2), (24, 0, -7)], (20, 20), (0, 0), 220, 1, clima='mar', nome='P56 splash', soco=[(115.32, 0.09)],
+          acao=junto(arrasta('inspetora2', 113.88), splash(115.25), sombra(115.2, 116.0, 0.7, 0.0)),
+          quem=dict(inspetora2=ator(em((12.6, 0.0), CAI), cara=[(0, 'grito2')],
+                                    gestos=[g(-1, tronco=1.45, ombro_d=2.6, ombro_e=1.0)] + [g(113.9 + 0.18 * k, ombro_d=(2.6 if k % 2 else 1.0), ombro_e=(1.0 if k % 2 else 2.6), quadril_d=(0.6 if k % 2 else -0.3), quadril_e=(-0.3 if k % 2 else 0.6)) for k in range(12)]),
                     kromo=ator(em((10.0, -6.0), CAI + PI + 0.5), cara=[(0, 'choque2'), (115.4, 'riso')]),
                     leo=ator(em((10.5, 10.0), CAI + PI - 0.5), cara=[(0, 'choque2'), (115.5, 'uau')]))),
     # 7. a saída ----------------------------------------------------------------------------------
@@ -575,31 +642,31 @@ H = [
           quem=dict(kromo=ator(trilha=anda((0, SY - 32), (0, SY - 11), 116.08, 117.7), cara=[(0, 'empolgado')], gestos=[g(-1, **CORRE)]),
                     leo=ator(trilha=anda((-2.6, SY - 34), (-2.4, SY - 12), 116.08, 117.7), cara=[(0, 'panico')], gestos=[g(-1, **CORRE)]),
                     teteu_colete=ator(trilha=anda((2.6, SY - 36), (2.4, SY - 13), 116.08, 117.7), cara=[(0, 'cansado')], gestos=[g(-1, **CORRE)]))),
-    plano(117.72, 118.70, 'salao', [(-1.0, SY - 6.5, 6.4), (-0.6, SY - 5.5, 6.2)], [(0, SY - 0.6, 5.7), (0, SY - 0.6, 5.7)], (26, 30), (0, 0), 300, 1, clima='salao', nome='P58 tres chaves',
-          acao=brilha_fechadura([117.8, 118.1, 118.4]),
+    plano(117.72, 118.70, 'salao', [(-1.0, SY - 7.0, 6.8), (-0.6, SY - 6.0, 6.7)], [(0, SY - 0.6, 6.3), (0, SY - 0.6, 6.3)], (26, 30), (0, 0), 300, 1, clima='salao', nome='P58 tres chaves',
+          acao=abre_cadeados([117.8, 118.1, 118.4]),
           quem=dict(kromo=ator(em((-1.6, SY - 2.0), FRENTE), gestos=[g(-1, ombro_d=1.6)]), leo=ator(em((0.0, SY - 2.2), FRENTE), gestos=[g(-1, ombro_d=1.6)]),
                     teteu_colete=ator(em((1.8, SY - 2.0), FRENTE), gestos=[g(-1, ombro_d=1.6)]))),
     plano(118.71, 120.77, 'salao', [(0, SY - 16, 3.4), (0, SY - 12, 3.6)], [(0, SY, 5.0), (0, SY + 4, 5.0)], (20, 22), (0, 0), 300, 1, clima='salao', nome='P59 a porta abriu', soco=[(119.0, 0.06)],
-          acao=junto(brilha_fechadura([117.8, 118.1, 118.4]), saida_abre(118.9, 119.9)),
-          quem=dict(kromo=ator(trilha=anda((-1.6, SY - 3.0), (-1.6, SY + 2.0), 119.6, 120.7, FRENTE), cara=[(0, 'riso')], pulos=[(119.2, 0.4, 0.8)]),
-                    leo=ator(trilha=anda((0.0, SY - 3.2), (0.0, SY + 2.0), 119.6, 120.7, FRENTE), cara=[(0, 'riso')], pulos=[(119.3, 0.4, 0.8)]),
-                    teteu_colete=ator(trilha=anda((1.8, SY - 3.0), (1.8, SY + 2.0), 119.6, 120.7, FRENTE), cara=[(0, 'riso')], pulos=[(119.4, 0.4, 0.6)]))),
-    plano(120.79, 122.29, 'salao', [(0.2, SY - 11.0, 4.6), (0.2, SY - 10.0, 4.6)], [(0, SY - 3.0, 4.2), (0, SY - 3.0, 4.2)], (26, 28), (0, 0), 260, 1, clima='salao', nome='P60 largou o pudim',
-          acao=saida_abre(118.9, 119.9),
-          quem=dict(kromo=ator(em((-1.6, SY - 3.0), 0.8), cara=[(0, 'desconfiado')], fala=(120.79, 122.27)),
-                    teteu_pudim=ator(em((1.6, SY - 3.4), -0.8), cara=[(0, 'travesso')]))),
-    plano(122.35, 124.21, 'salao', [(2.5, SY - 8.0, 4.2), (2.2, SY - 7.0, 4.2)], [(1.6, SY - 3.4, 3.4), (1.6, SY - 3.4, 3.6)], (26, 30), (0, 0), 260, 1, clima='salao', nome='P61 o pudim', soco=[(123.0, 0.07)],
-          acao=junto(saida_abre(118.9, 119.9), pudim_aparece(122.9)),
-          quem=dict(teteu_pudim=ator(em((1.6, SY - 3.4), 0.6), cara=[(0, 'travesso'), (123.0, 'guloso')], gestos=[g(-1), g(122.8, ombro_d=1.9, abre_d=0.2)]),
-                    kromo=ator(em((-1.4, SY - 3.0), -0.9), cara=[(0, 'desconfiado'), (123.2, 'riso')]))),
-    plano(124.23, 127.09, 'salao', [(4.0, PF.y + 10, 4.4), (2.0, PF.y + 7, 4.2)], [(-13, PF.y, 3.4), (-13, PF.y, 3.4)], (22, 26), (0, 0), 220, 1, clima='salao', nome='P62 porta azul sozinha', soco=[(124.6, 0.06)],
-          acao=portas([(C.AZUL_FIM, [(124.3, 0.0), (124.9, 0.95)], -1)])),
-    plano(127.11, 128.21, 'salao', [(-6.0, PF.y + 1.2, 4.0), (-8.0, PF.y + 0.8, 3.8)], [(-24, PF.y - 0.4, 2.0), (-24, PF.y - 0.4, 2.0)], (22, 26), (0, 0), 160, 1, clima='salao', nome='P63 o navio apitou', soco=[(127.2, 0.08)],
-          acao=portas([(C.AZUL_FIM, [(127.1, 0.95)], -1)])),
-    plano(128.23, 131.2, 'salao', [(3.0, PF.y + 10.0, 4.8), (2.6, PF.y + 9.0, 4.7)], [(-1.2, PF.y + 3.3, 4.2), (-1.2, PF.y + 3.3, 4.2)], (24, 28), (0, 0), 240, 1, clima='salao', nome='P64 quer a isca de volta',
-          acao=portas([(C.AZUL_FIM, [(128.2, 0.95)], -1)]),
-          quem=dict(kromo=ator(em((-2.4, PF.y + 3.0), -CAI - 0.6), cara=[(0, 'desconfiado'), (129.0, 'psiu')], fala=(128.23, 130.27)),
-                    teteu_pudim=ator(em((-0.2, PF.y + 3.6), -CAI - 0.4), cara=[(0, 'choque2')], treme=0.03))),
+          acao=junto(abre_cadeados([117.8, 118.1, 118.4]), saida_abre(118.9, 119.9)),
+          quem=dict(kromo=ator(trilha=anda((-1.6, SY - 3.0), (-1.6, SY + 7.0), 119.6, 120.7, FRENTE), cara=[(0, 'riso')], pulos=[(119.2, 0.4, 0.8)]),
+                    leo=ator(trilha=anda((0.0, SY - 3.2), (0.0, SY + 6.5), 119.6, 120.7, FRENTE), cara=[(0, 'riso')], pulos=[(119.3, 0.4, 0.8)]),
+                    teteu_colete=ator(trilha=anda((1.8, SY - 3.0), (1.8, SY + 6.0), 119.6, 120.7, FRENTE), cara=[(0, 'riso')], pulos=[(119.4, 0.4, 0.6)]))),
+    plano(120.79, 122.29, 'sala3', [(0.4, -9.0, 4.6), (0.4, -8.0, 4.6)], [(0, -1.5, 4.2), (0, -1.5, 4.2)], (24, 26), (0, 0), 240, 1, clima='sala', nome='P60 de volta na sala, o pudim',
+          quem=dict(kromo=ator(em((-1.8, -1.6), 0.8), cara=[(0, 'desconfiado')], fala=(120.79, 122.27)),
+                    teteu_pudim=ator(em((1.6, -1.8), -0.8), cara=[(0, 'travesso')]),
+                    leo=ator(em((-4.2, -0.6), 0.4), cara=[(0, 'cansado')]))),
+    plano(122.35, 124.21, 'sala3', [(2.6, -6.5, 4.2), (2.3, -5.6, 4.2)], [(1.6, -1.8, 3.4), (1.6, -1.8, 3.6)], (26, 30), (0, 0), 260, 1, clima='sala', nome='P61 o pudim', soco=[(123.0, 0.07)],
+          acao=pudim_aparece(122.9),
+          quem=dict(teteu_pudim=ator(em((1.6, -1.8), 0.6), cara=[(0, 'travesso'), (123.0, 'guloso')], gestos=[g(-1), g(122.8, ombro_d=1.9, abre_d=0.2)]),
+                    kromo=ator(em((-1.8, -1.6), -0.9), cara=[(0, 'desconfiado'), (123.2, 'riso')]))),
+    plano(124.23, 127.09, 'sala3', [(1.0, -4.0, 4.6), (2.6, -1.0, 4.4)], [(5.2, 8.0, 3.6), (5.2, 8.0, 3.6)], (22, 26), (0, 0), 220, 1, clima='sala', nome='P62 a porta C abre sozinha', soco=[(124.6, 0.06)],
+          acao=uma_vez(lambda ctx: C.abre(C.OBJ['sala_portas'][2], [(124.3, 0.0), (124.9, 0.95)], -1))),
+    plano(127.11, 128.21, 'sala3', [(5.2, 2.0, 4.0), (5.2, 4.5, 3.6)], [(5.2, 18.0, 1.0), (5.2, 18.0, 1.0)], (22, 26), (0, 0), 160, 1, clima='sala', nome='P63 o navio apitou', soco=[(127.2, 0.08)],
+          acao=uma_vez(lambda ctx: C.abre(C.OBJ['sala_portas'][2], [(127.1, 0.95)], -1))),
+    plano(128.23, 131.2, 'sala3', [(-1.0, -8.5, 4.8), (-0.8, -7.5, 4.7)], [(1.0, -1.0, 4.2), (1.0, -1.0, 4.2)], (24, 28), (0, 0), 240, 1, clima='sala', nome='P64 quer a isca de volta',
+          acao=uma_vez(lambda ctx: C.abre(C.OBJ['sala_portas'][2], [(128.2, 0.95)], -1)),
+          quem=dict(kromo=ator(em((-0.6, -1.4), gf((5.8, 9.4)) - 0.3), cara=[(0, 'desconfiado'), (129.0, 'psiu')], fala=(128.23, 130.27)),
+                    teteu_pudim=ator(em((1.8, -1.8), gf((3.4, 9.8)) - 0.2), cara=[(0, 'choque2')], treme=0.03))),
 ]
 
 

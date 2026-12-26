@@ -156,7 +156,7 @@ def inspetora(nome, estica=0.0):
         forma(nome + '_ponte', 'cilindro', c + V((0, -0.56, 0.07)), m, giro=(0, FX, 0), vertices=10, radius=0.016, depth=0.08)
     G.na_cabeca(J, oculos)
     pe = J['pescoco']
-    pele = mat('pele_pescoco_' + nome, P, 0.55)
+    pele = _borracha('borracha_pescoco', P)                              # o pescoço parece borracha [usuário, 26/12/2026]
     z0 = pe.matrix_world.translation.z - b.z
     pesc = forma(nome + '_pescoco_m', 'cilindro', b + V((0, 0, z0 - 0.05)), pele, vertices=24, radius=0.22, depth=1.0)
     for v in pesc.data.vertices:                                         # a origem embaixo: escalar em z estica para cima
@@ -169,14 +169,41 @@ def inspetora(nome, estica=0.0):
     return J
 
 
+def _borracha(nome, cor):
+    """Pele de borracha: brilhosa, um pouco translúcida, com anéis finos como uma mangueira de borracha."""
+    m = bpy.data.materials.get(nome)
+    if m:
+        return m
+    m = bpy.data.materials.new(nome)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    h = cor.lstrip('#')
+    b.inputs['Base Color'].default_value = (*[(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)], 1)
+    b.inputs['Roughness'].default_value = 0.22
+    b.inputs['Coat Weight'].default_value = 0.6
+    b.inputs['Subsurface Weight'].default_value = 0.35
+    b.inputs['Subsurface Radius'].default_value = (0.6, 0.25, 0.15)
+    tc, wv, bp = (nt.nodes.new(t) for t in ('ShaderNodeTexCoord', 'ShaderNodeTexWave', 'ShaderNodeBump'))
+    wv.wave_type, wv.bands_direction = 'BANDS', 'Z'
+    wv.inputs['Scale'].default_value, wv.inputs['Distortion'].default_value = 6.0, 1.5
+    nt.links.new(tc.outputs['Generated'], wv.inputs['Vector'])
+    bp.inputs['Strength'].default_value = 0.25
+    nt.links.new(wv.outputs['Fac'], bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    m['vestido'] = True
+    return m
+
+
 def estica_pescoco(J, d, f=None):
     """Estica o pescoço d unidades (0 = normal). Com f, grava a chave no quadro f."""
     pe, pm = J['pescoco'], J['pesc_m']
     pe.location.z = J['pesc_z0'] + d
-    pm.scale.z = 0.12 + d
+    fino = 1.0 / math.sqrt(1.0 + 0.22 * max(0.0, d))                    # borracha: quanto mais estica, mais fino
+    pm.scale = (fino, fino, 0.12 + d)
     if f is not None:
         pe.keyframe_insert('location', index=2, frame=f)
-        pm.keyframe_insert('scale', index=2, frame=f)
+        pm.keyframe_insert('scale', frame=f)
 
 
 QUEM = dict(Lg.QUEM)
