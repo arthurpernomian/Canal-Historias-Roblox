@@ -28,6 +28,8 @@ imagens, juntar com `juntar.py` e republicar na mesma página.
 - **Cabelo fluido:** mechas vizinhas no mesmo rumo, mudando aos poucos. Nada de sorteio mecha a mecha, volume demais, buraco no alto ou contorno quadrado.
 - **Todo personagem é bonito e bem vestido** ("quero sempre personagens bonitos e com roupas bonitas", 17/12/2026): nada de camiseta lisa com calça. Meninas: uniforme de
   `s10-labirinto/gente10.py` (`aluna`: manga fofa, colete de losangos, laço, saia de pregas, meia-calça) ou algo do mesmo nível; meninos: `jaqueta` de time. Barriga e pernas cobertas.
+- **Roupa no estilo de avatar real do Roblox** (25/12/2026: "use modelos e estilos de bonecos que as pessoas estão usando ou jogam no roblox da vida real. use isso como regra"): streetwear largo, camadas, moletom
+  oversized, cargo ou jeans largo, tênis grosso, corrente, fone no pescoço, jersey, e-boy/grunge, soft boy. Nunca camiseta e calça genéricas. Dizer o estilo escolhido na foto de aprovação.
 - **Cabelo natural em todos, não só no Kromo** ("Todas as mudanças que usamos para deixar o cabelo do kromo natural use nos outros bonecos"): camadas de mechas largas, 2 ou 3 lascas em cada `tufo`,
   vizinhas no mesmo rumo, franja própria e nuca em camadas (`estilos._costas`). Prontos: `curto` (menino) e `liso_franja` (menina). Mecha solta sem lascas fica estranha.
 - **Sequestradores do Labirinto: estilo máfia** (terno risca de giz, gravata, sobretudo, luvas, chapéu por cima do capuz cinza, óculos de lentes vermelhas). Manto rasgado foi recusado: "está parecendo ceifadores". Mão é o bloco normal, sem dedos.
