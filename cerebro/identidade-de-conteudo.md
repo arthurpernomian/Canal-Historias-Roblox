@@ -1,47 +1,57 @@
-# Identidade visual fixa e perfis de conteúdo por tipo de história (26/12/2026)
+# Identidade de conteúdo do Kromo: regras gerais e perfis por tipo de história
 
-## O pedido
+Criada em 26/12/2026; antes se chamava `cerebro/perfis-de-historia.md`.
+
 [usuário, 26/12/2026]:
-- "Não vamos juntar tudo em uma identidade, isso vai deixar confuso. Vamos separar da seguinte forma. A identidade visual quase não muda. Já a
-  identidade de conteudo muda bastante de um para o outro. Vamos separar de um jeito que a gente use o melhor tipo de perfil e estilo para cada
-  tipo de história."
+- "Identidade de conteudo é tudo aquilo que está relacionado com a história e como elas aparecem para o espectador. Movimento de camera,
+  cortes, dinamismo, transicão, ritmo, movimento de personagens e outras coisas que eu não vou saber citar agora."
+- "A identidade de conteudo muda bastante de um para o outro. Vamos separar de um jeito que a gente use o melhor tipo de perfil e estilo para
+  cada tipo de história."
 - "Deixe a identidade do kromo lore separada."
-- "As histórias vamos ir testando juntos, mas por enquanto vamos começar fazendo no estilo terror com virada. Não exclua os outros tipos de
-  história."
+- "por enquanto vamos começar fazendo no estilo terror com virada. Não exclua os outros tipos de história."
+
+O que é estética (cor, luz, sombra, como os personagens e o rosto são desenhados) está em `cerebro/identidade-visual.md`.
 
 ## Como fica
 
-| Camada | Muda? | O que é |
+| Camada | Muda? | Onde |
 |---|---|---|
-| **Identidade visual** | quase nunca | Os bonecos de blocos aprovados em 16/12/2026 (`kromo-blocos-3d`) e as 4 regras visuais da parte 1. |
-| **Perfil de conteúdo** | muda com a história | Um perfil para cada tipo de história (parte 2). Cada roteiro escolhe **um** perfil e segue só ele. |
-| **Kromo Lore** | separada | A identidade de 18/12/2026 continua inteira em `cerebro/biblia/kromo-lore.md`. Não é um perfil daqui e não se mistura com eles. |
+| **Identidade visual** | quase nunca | `cerebro/identidade-visual.md` |
+| **Regras gerais de conteúdo** | valem para todo perfil | parte 1, abaixo |
+| **Perfil de conteúdo** | muda com o tipo de história; cada roteiro usa **um** | parte 2, abaixo |
+| **Kromo Lore** | separada, sem mudança | `cerebro/biblia/kromo-lore.md` |
 
-## 1. A identidade visual (vale para todo vídeo)
+## 1. As regras gerais de conteúdo (todo vídeo, todo perfil)
 
-**Base:** os bonecos de blocos aprovados (16/12/2026), com o Kromo, a Ana, o contorno, a textura e os rostos expressivos.
-
-**As 4 regras visuais** [usuário, 26/12/2026; os trechos que ele escolheu do estudo]:
-1. **"O dinamismo vem de coisas se mexendo."** O começo é vivo pelo movimento dentro da imagem, não por cortar mais. Medido: em 29 de 43
-   referências há mais movimento nos 3 primeiros segundos; mais cortes, só em 13.
-2. **A regra ou a bizarrice aparece na imagem, e a narração começa no primeiro frame** (43 de 43).
-3. **Expressões exageradas, feitas pelo formato dos elementos do rosto:**
-   - a boca vira um "O" preto, um arco para baixo ou uma onda;
-   - as lágrimas são faixas azuis;
-   - as sobrancelhas ficam bem inclinadas.
-
-   A gama de expressões está pedida ao PC para a biblioteca (recado de 26/12).
+**As 4 que o usuário escolheu do estudo** (26/12/2026):
+1. **"O dinamismo vem de coisas se mexendo."**
+   - O começo é vivo pelo movimento dentro da imagem (personagens, monstro, objetos), não por cortar mais.
+   - Medido: mais movimento nos 3 primeiros segundos em 29 de 43 referências; mais cortes, só em 13.
+2. **A regra ou a bizarrice aparece na imagem, e a narração começa no primeiro frame** (43 de 43 referências).
+3. **As expressões exageradas na atuação:**
+   - o personagem reage com o rosto em todo plano, e a expressão muda quando a emoção muda;
+   - nas cenas leves, o rosto pode fazer o trabalho da animação, com o corpo quase parado;
+   - o desenho de cada expressão (a boca em "O", as lágrimas, as sobrancelhas) fica na identidade visual, parte 2.
 4. **A regra acontecendo e o Kromo reagindo, no mesmo frame, antes de 2 segundos.**
 
-**O tamanho do cenário escolhe a história, não a identidade:**
-- **"Mundo Grande":** cenas grandes, com mar, multidão e gigante.
-- **"Cenas Leves":** um ou dois lugares pequenos, com a câmera perto.
-
-As duas ficam no catálogo, `cerebro/identidades.md`. [proposta: falta o ok do usuário]
-
-**Cor:** evitar cena inteira em névoa cinza. A cor apagada do S18 (saturação 0,30) veio da névoa, não do canal: o S11 tem 0,48, o S15 0,63 e
-o Baseplate 0,44 a 0,50 [medido em 26/12]. Aumentar a cor no filtro quase não muda a névoa (folha `Comparacao de cor.jpg`, mandada ao
-usuário). O jeito é luz colorida e menos névoa na própria cena.
+**As que já valiam:**
+- **As ações dos personagens são reais** (regra de 25/12/2026):
+  - a mão encosta no que segura;
+  - nada atravessa nada;
+  - quantidade dita é quantidade mostrada.
+  - Ficha de planos: `cerebro/3d/ficha-de-planos.md`; conferência antes de postar: `ferramentas/conferir_acoes.py`.
+- **A narração quase sem buracos:**
+  - nas referências, a voz ocupa uns 85% do vídeo; no S18, uns 75%;
+  - encurtar as pausas, sem acelerar a voz (regra de 18/12).
+  - A velocidade, contada em sílabas, já está certa (parte 3).
+- **Os cortes:** o perfil diz quantos.
+  - Nas referências, há dois jeitos que viralizam: corte rápido (20 a 45 por minuto, plano de 1 a 2 s) e câmera contínua (5 a 15 por minuto).
+  - O S18 teve 17,7 por minuto.
+- **A câmera:** fica perto de quem age e mostra a ação e o contato (a mão na corda, o pé no chão).
+- **Os detalhes do monstro:** é apresentado numa sequência de 4 a 6 planos curtos (pés, mãos, rosto, corpo inteiro), um a cada palavra da
+  descrição.
+- **A legenda:** entra palavra por palavra, junto com a fala. A aparência dela é visual.
+- **A duração:** de 2 min 20 s a 2 min 50 s, a faixa das referências (mediana de 155 s).
 
 ## 2. Os perfis de conteúdo
 
@@ -62,7 +72,7 @@ Os quatro tipos saíram das 43 referências de Roblox (`analises/09-referencias-
 
 | # | Momento | Onde cai num vídeo de ~150 s | Como fazer |
 |---|---|---|---|
-| 1 | A regra com castigo | 0–5 s | 1ª frase: "Nesta cidade, se [coisa normal], [castigo]". **Na imagem: a regra acontecendo e o Kromo reagindo** (regra visual 4). |
+| 1 | A regra com castigo | 0–5 s | 1ª frase: "Nesta cidade, se [coisa normal], [castigo]". **Na imagem: a regra acontecendo e o Kromo reagindo** (regra geral 4). |
 | 2 | "Ninguém nunca..." | 3–8 s | Uma frase que fecha as saídas. |
 | 3 | A vez do herói | 5–10 s | "E hoje é a minha vez." |
 | 4 | O monstro descrito | 10–30 s | Tamanho comparado com coisa conhecida e um detalhe estranho. O monstro é o capricho do vídeo, em 4 a 6 planos de detalhe. |

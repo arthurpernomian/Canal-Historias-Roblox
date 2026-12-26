@@ -42,7 +42,7 @@
     servem para comparar inglês com português.
   - Em sílabas por segundo, enquanto fala, o Kromo (7,5 a 7,9) já está igual às referências em português (7,5).
   - A diferença é só a pausa: a voz ocupa uns 75% do S18, contra uns 85% nelas.
-  - Detalhes em `cerebro/perfis-de-historia.md`, parte 3.
+  - Detalhes em `cerebro/identidade-de-conteudo.md`, parte 3.
 - **Cortes:** há dois jeitos de montar.
   - **Corte rápido:** a maioria, com 20 a 45 cortes por minuto (Baseplate, Ryex, Jake's World, RoStoriez, Custki).
   - **Câmera contínua:** quase sem corte, com 5 a 15 por minuto (KirbyFloats, Volze, ItsGuest, OddlyBlox).
@@ -163,9 +163,9 @@ Só o que aparece em muitos canais entra como regra. O resto vira opção para t
 - ~~fala mais rápida~~ (saiu em 26/12: em sílabas, a fala do Kromo já está certa);
 - 30 cortes por minuto;
 - câmera contínua no lugar de cortes;
-- cor mais viva: só evitar cenas inteiras em névoa cinza (ver `cerebro/perfis-de-historia.md`).
+- cor mais viva: só evitar cenas inteiras em névoa cinza (ver `cerebro/identidade-de-conteudo.md`).
 
-**26/12/2026:** os perfis por tipo de história e a identidade visual fixa ficaram em `cerebro/perfis-de-historia.md`. O primeiro perfil em uso é o terror com virada [usuário]. A Kromo Lore fica separada.
+**26/12/2026:** os perfis por tipo de história ficaram em `cerebro/identidade-de-conteudo.md`, e a identidade visual em `cerebro/identidade-visual.md`. O primeiro perfil em uso é o terror com virada [usuário]. A Kromo Lore fica separada.
 
 ---
 

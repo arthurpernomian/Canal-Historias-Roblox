@@ -69,45 +69,56 @@ personagens (amigo, mãe, irmão) mudam de vídeo para vídeo.
 
 ---
 
-## 3. Identidade visual: "Cenas Leves" (3D com foco na história)
+## 3. O que é visual e o que é conteúdo no Baseplate
 
-### 3.1 O que se vê nos frames [observado]
+Separação de 26/12/2026 [usuário: "Identidade visual é somente aquilo que mexe na estética, cor, luz, sombra, detalhes dos personagens, como
+eles são feitos, estilo [...] Identidade de conteudo é tudo aquilo que está relacionado com a história e como elas aparecem para o espectador.
+Movimento de camera, cortes, dinamismo, transicão, ritmo, movimento de personagens"].
+
+### 3.1 Visual: a estética [observado]
 - **Roblox de verdade:** corpo R6 clássico, roupa pintada, rosto em decalque 2D. Feito com cara de Roblox Studio (imagem de jogo, em tempo
   real), não de render de cinema.
-- **O rosto carrega a cena.** As expressões são exageradas, feitas pelo formato dos elementos:
+- **O desenho das expressões:** o formato de cada elemento faz a expressão:
   - boca: um "O" preto enorme no grito; um arco para baixo no choro; um sorriso largo; uma onda no medo;
   - lágrimas: duas faixas azuis escorrendo;
   - sobrancelhas: inclinadas;
-  - olhos: pontos ou grandes com brilho.
-- **Os corpos quase não se mexem.** Ficam de pé, de braços abertos, e o que muda de plano para plano é a cara e o enquadramento.
-- **A câmera fica perto:** um personagem no centro, de corpo inteiro ou da cintura para cima, de frente ou levemente de baixo. O fundo fica
-  atrás e um pouco desfocado.
-- **Poucos cenários por vídeo, repetidos o tempo todo.** Por exemplo, a janela da lanchonete ocupa quase todo o Shawarma Shop, e a praça
-  com a torre do relógio se repete.
-- **O capricho vai para o monstro.** Ele é um modelo detalhado, apresentado numa sequência de 4 a 6 planos de detalhe (pés, mãos, rosto,
-  corpo inteiro), um a cada palavra da descrição.
-- **Objetos em close** contam a regra sem texto por cima: o recibo com a marca de erro, as estátuas, a placa.
-- **Cor viva e luz clara**, com céu de pôr do sol ou noite azul; sombras suaves.
-- **Legenda:** uma palavra por vez, branca com contorno preto, no meio da tela.
+  - olhos: pontos, ou grandes com brilho.
+- **Monstro:** é o modelo mais detalhado do vídeo.
+- **Cenários:** casas e ruas de jogo, simples, low-poly.
+- **Cor viva e luz clara,** com céu de pôr do sol ou noite azul; sombras suaves. Saturação de 0,44 a 0,50.
+- **Aparência da legenda:** branca, com contorno preto.
 
-### 3.2 Por que é leve de fazer [inferido]
-- **Bonecos quase parados:** o trabalho de animação vai para o rosto, uma troca de imagem e não um movimento.
-- **Cenário pequeno, um ou dois por vídeo**, aproveitado em dezenas de planos.
-- **Imagem de jogo:** sai na hora, sem render pesado.
+### 3.2 Conteúdo: como a história aparece [observado + medido]
+- **Atuação:** o rosto carrega a cena e a expressão muda a cada emoção. **O corpo quase não se mexe:** fica de pé, de braços abertos.
+- **Câmera:**
+  - perto, com um personagem no centro, de corpo inteiro ou da cintura para cima, de frente ou levemente de baixo;
+  - o fundo fica atrás e um pouco desfocado.
+- **Poucos lugares por vídeo,** repetidos o tempo todo; por exemplo, a janela da lanchonete ocupa quase todo o Shawarma Shop.
+- **A apresentação do monstro:** 4 a 6 planos de detalhe seguidos (pés, mãos, rosto, corpo inteiro), um a cada palavra da descrição.
+- **Objetos em close** contam a regra sem texto por cima: o recibo com a marca de erro, as estátuas.
+- **Ritmo:**
+  - 31,7 cortes por minuto, plano de 1,4 s;
+  - a legenda entra uma palavra por vez, junto com a fala;
+  - a narração começa no frame 1 e ocupa 82% do vídeo.
+
+### 3.3 Por que é leve de fazer [inferido]
+- **Corpo quase parado (conteúdo):** o trabalho vai para o rosto, que é uma troca de imagem e não um movimento.
+- **Um ou dois lugares por vídeo (conteúdo),** aproveitados em dezenas de planos.
+- **Imagem de jogo (visual),** que sai na hora, sem render pesado.
 - O resultado são **3 vídeos por dia** [medido pela API do YouTube].
 
-### 3.3 O que isso quer dizer para o Kromo [proposta]
-- **A nossa imagem é melhor:** os bonecos de blocos aprovados, com textura, contorno e luz de verdade. A do Baseplate é mais simples.
-- **O ganho está em quatro escolhas:**
-  - menos cenário, e mais perto;
-  - rosto expressivo em todo plano;
-  - monstro caprichado;
-  - cor mais viva.
-- **Não está em imitar o Roblox Studio.**
-- **Cuidado com os cortes:** os nossos 17,7 cortes por minuto no S18 estão bem abaixo dos 31,7 dele. Mudar isso mexe na montagem e precisa
-  de teste.
+### 3.4 O que isso quer dizer para o Kromo [proposta]
+- **No visual, a nossa imagem é melhor:** os bonecos de blocos aprovados, com textura, contorno e luz de verdade. O que vale pegar é o
+  desenho exagerado das expressões, o monstro caprichado e a cor viva.
+  - Está em `cerebro/identidade-visual.md`.
+- **No conteúdo, o ganho é:**
+  - menos lugares e câmera mais perto;
+  - rosto reagindo em todo plano;
+  - a apresentação do monstro em planos de detalhe.
+  - Está em `cerebro/identidade-de-conteudo.md`.
+- **Cuidado com os cortes:** os nossos 17,7 cortes por minuto no S18 estão bem abaixo dos 31,7 dele. Mudar isso precisa de teste.
 - **Nota (26/12/2026):** palavras por minuto não servem para comparar inglês com português. Em sílabas por segundo, o Baseplate faz 5,5 e o
-  S18 faz 5,7, praticamente igual (`cerebro/perfis-de-historia.md`, parte 3).
+  S18 faz 5,7, praticamente igual (`cerebro/identidade-de-conteudo.md`, parte 3).
 - **Cor:** a do S18 veio da névoa, não do canal (S11: 0,48).
 
 ---
