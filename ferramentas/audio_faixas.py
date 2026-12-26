@@ -6,8 +6,15 @@
 4. Estima o andamento (BPM) e a grade de batidas da música, em quadros.
 5. Transcreve a voz com o tempo de cada palavra (faster-whisper large-v3-turbo).
 
-Uso:  python audio_faixas.py VIDEO.mp4 PASTA_SAIDA [--idioma en] [--sem-voz]
-Saída na pasta: faixas/*.wav (fora do git), volume_por_quadro.csv, eventos.csv, batidas.csv, palavras.csv, resumo.txt
+Uso:  python audio_faixas.py VIDEO.mp4 PASTA_SAIDA [--idioma en] [--sem-voz] [--manter-wav] [--dispositivo cuda|cpu]
+Saída na pasta: volume_por_quadro.csv, eventos.csv, batidas.csv, palavras.csv, resumo.json (e faixas-wav/ com --manter-wav)
+
+Correção de 26/12/2026 (revisão dos métodos, achado A01; versão anterior em docs/metodo-anterior-2026-12-26/):
+- a mixagem e as faixas são feitas numa pasta temporária SÓ desta execução: nunca reaproveita mix.wav ou faixas de outra
+  execução e nunca apaga arquivo que não criou;
+- vídeo sem áudio: grava resumo.json com "audio": "sem faixa na origem" e sai com código 2 (não inventa medida);
+- confere se as 4 faixas existem e se a duração delas bate com a mixagem (até 0,1 s); senão, para com erro;
+- o resumo.json é o último arquivo escrito: se ele não existe ou é velho, a medição não terminou.
 """
 import argparse
 import csv
@@ -27,15 +34,26 @@ def qps_do_video(video):
     return float(n) / float(d)
 
 
-def separar(video, pasta):
-    wav = os.path.join(pasta, 'mix.wav')
-    if not os.path.exists(wav):
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-vn', '-ac', '2', '-ar', '44100', wav], check=True)
-    faixas = os.path.join(pasta, 'faixas')
+def tem_audio(video):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'json',
+                          video], capture_output=True, text=True, encoding='utf-8')
+    if out.returncode != 0:
+        raise SystemExit(f'ffprobe não conseguiu ler {video}: {out.stderr.strip()}')
+    return bool(json.loads(out.stdout or '{}').get('streams'))
+
+
+def separar(video, tmp, dispositivo):
+    """Tudo dentro de tmp, que é exclusivo desta execução (nada é reaproveitado de fora)."""
+    wav = os.path.join(tmp, 'mix.wav')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-vn', '-ac', '2', '-ar', '44100', wav], check=True)
+    faixas = os.path.join(tmp, 'faixas')
+    subprocess.run([sys.executable, '-m', 'demucs', '-n', 'htdemucs', '-d', dispositivo, '-o', faixas, wav], check=True)
     alvo = os.path.join(faixas, 'htdemucs', 'mix')
-    if not os.path.exists(os.path.join(alvo, 'vocals.wav')):
-        subprocess.run([sys.executable, '-m', 'demucs', '-n', 'htdemucs', '-d', 'cuda', '-o', faixas, wav], check=True)
-    return wav, {k: os.path.join(alvo, f'{k}.wav') for k in ('vocals', 'drums', 'bass', 'other')}
+    caminhos = {k: os.path.join(alvo, f'{k}.wav') for k in ('vocals', 'drums', 'bass', 'other')}
+    faltam = [k for k, c in caminhos.items() if not os.path.exists(c)]
+    if faltam:
+        raise SystemExit(f'o Demucs não gerou as faixas {faltam}: a medição foi interrompida')
+    return wav, caminhos
 
 
 def mono(arq):
@@ -59,15 +77,33 @@ def main():
     p.add_argument('pasta')
     p.add_argument('--idioma', default=None)
     p.add_argument('--sem-voz', action='store_true', help='pula a transcrição')
-    p.add_argument('--manter-wav', action='store_true', help='não apaga as faixas separadas no fim')
+    p.add_argument('--manter-wav', action='store_true', help='guarda uma cópia das faixas em PASTA/faixas-wav')
+    p.add_argument('--dispositivo', default='cuda', help='cuda (placa de vídeo) ou cpu')
     a = p.parse_args()
+    if not os.path.exists(a.video):
+        raise SystemExit(f'vídeo não encontrado: {a.video}')
     os.makedirs(a.pasta, exist_ok=True)
+    if not tem_audio(a.video):
+        with open(os.path.join(a.pasta, 'resumo.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'audio': 'sem faixa na origem', 'video': os.path.basename(a.video)}, fh, ensure_ascii=False, indent=1)
+        print('sem faixa de áudio na origem: nada medido', file=sys.stderr)
+        sys.exit(2)
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='audio_faixas_') as tmp:
+        medir(a, tmp)
+
+
+def medir(a, tmp):
     qps = qps_do_video(a.video)
-    wav, faixas = separar(a.video, a.pasta)
+    wav, faixas = separar(a.video, tmp, a.dispositivo)
     sinais = {'mix': mono(wav)}
     for k, arq in faixas.items():
         sinais[k] = mono(arq)
     sr = sinais['mix'][1]
+    dur_mix = len(sinais['mix'][0]) / sr
+    for k in faixas:
+        if sinais[k][1] != sr or abs(len(sinais[k][0]) / sinais[k][1] - dur_mix) > 0.1:
+            raise SystemExit(f'a faixa {k} não bate com a mixagem (taxa ou duração diferente): medição interrompida')
     musica = sinais['drums'][0] + sinais['bass'][0] + sinais['other'][0]
     sinais['sem_voz'] = (musica, sr)
     dbs = {k: db_por_quadro(x, sr, qps) for k, (x, sr) in sinais.items()}
@@ -133,10 +169,14 @@ def main():
     with open(os.path.join(a.pasta, 'resumo.json'), 'w', encoding='utf-8') as fh:
         json.dump(resumo, fh, ensure_ascii=False, indent=1)
     print(json.dumps(resumo, ensure_ascii=False))
-    if not a.manter_wav:  # o usuário não quer encher o disco: ficam só as tabelas (15/12/2026)
+    if a.manter_wav:  # por padrão ficam só as tabelas (o usuário não quer encher o disco, 15/12/2026)
         import shutil
-        shutil.rmtree(os.path.join(a.pasta, 'faixas'), ignore_errors=True)
-        os.remove(wav)
+        destino = os.path.join(a.pasta, 'faixas-wav')
+        os.makedirs(destino, exist_ok=True)
+        for k, arq in faixas.items():
+            shutil.copy2(arq, os.path.join(destino, f'{k}.wav'))
+        shutil.copy2(wav, os.path.join(destino, 'mix.wav'))
+    # a pasta temporária (mixagem e faixas desta execução) some sozinha ao sair do "with"
 
 
 if __name__ == '__main__':

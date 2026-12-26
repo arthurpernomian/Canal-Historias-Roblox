@@ -327,7 +327,7 @@ def escrever(pasta, fps, linhas, planos, com_quadros=True):
     tempo_anda = sum(p['duracao'] for p in anda)
     resumo = [
         f'Duração medida: {dur:.1f} s ({len(linhas)} quadros a {fps:g} por segundo)',
-        f'Planos: {len(planos)} ({len(planos) / dur * 60:.1f} cortes por minuto)',
+        f'Planos: {len(planos)}; cortes: {len(planos) - 1} ({(len(planos) - 1) / dur * 60:.1f} cortes por minuto; conta corrigida em 26/12/2026: cortes = planos - 1)',
         f'Planos com a câmera andando: {len(anda)} de {len(planos)} ({100 * len(anda) / len(planos):.0f}%), '
         f'{100 * tempo_anda / dur:.0f}% do tempo',
         '  por tipo: ' + ', '.join(f'{t}: {sum(1 for p in anda if p["camera"] == t)}'

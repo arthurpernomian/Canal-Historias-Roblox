@@ -42,3 +42,4 @@
 - 25/12/2026 15h05 (NUVEM): S18 no ar (prjajp9Cpyg), pedido do PC pela campainha direta.
 - 25/12/2026 15h30 (NUVEM): identidade 2D apagada; 3D guardada com nomes claros; Cenas Leves em proposta (análise do Baseplate).
 - 25/12/2026 16h (NUVEM): regra das ações reais (S18 errado); conferir_acoes.py criado; recado ao PC.
+- 26/12/2026 (NUVEM): 3 correções dos métodos feitas, com volta de emergência.
