@@ -5,7 +5,7 @@ import os
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(AQUI, '..', 's10-labirinto'), os.path.join(AQUI, '..', 's09-ilha'), os.path.join(AQUI, '..', 's04-armario')]
@@ -156,27 +156,85 @@ def inspetora(nome, estica=0.0):
         forma(nome + '_ponte', 'cilindro', c + V((0, -0.56, 0.07)), m, giro=(0, FX, 0), vertices=10, radius=0.016, depth=0.08)
     G.na_cabeca(J, oculos)
     pe = J['pescoco']
-    pele = mat('pele_pescoco_' + nome, P, 0.55)
+    pele = _borracha('borracha_pescoco', P)                              # o pescoço parece borracha [usuário, 26/12/2026]
     z0 = pe.matrix_world.translation.z - b.z
-    pesc = forma(nome + '_pescoco_m', 'cilindro', b + V((0, 0, z0 - 0.05)), pele, vertices=24, radius=0.22, depth=1.0)
-    for v in pesc.data.vertices:                                         # a origem embaixo: escalar em z estica para cima
-        v.co.z += 0.5
-    pesc.scale = (1, 1, 0.12)
-    prende(pesc, J['tronco'])
-    J['pesc_m'], J['pesc_z0'] = pesc, pe.location.z
+    # o pescoço de borracha "igual o braço do Luffy" [usuário, 26/12/2026]: uma corrente de gomos que segue uma curva da base até a cabeça;
+    # o corpo fica parado e só a cabeça vai longe (curva_pescoco)
+    base = bpy.data.objects.new(nome + '_pesc_base', None)
+    bpy.context.scene.collection.objects.link(base)
+    base.location = b + V((0, 0, z0 - 0.15))
+    prende(base, J['tronco'])
+    segs = []
+    for i in range(N_GOMOS):
+        o = forma(nome + f'_gomo{i}', 'cilindro', base.location, pele, vertices=20, radius=0.21, depth=1.0)
+        o.modifiers.clear()
+        segs.append(prende(o, J['tronco']))
+    J['pesc_base'], J['gomos'], J['pesc_z0'] = base, segs, pe.location.z
     G.escala(J, 1.12, 1.12, 1.24)      # alta e fina; a cabeça estica só uns 10%
     estica_pescoco(J, estica)
     return J
 
 
-def estica_pescoco(J, d, f=None):
-    """Estica o pescoço d unidades (0 = normal). Com f, grava a chave no quadro f."""
-    pe, pm = J['pescoco'], J['pesc_m']
-    pe.location.z = J['pesc_z0'] + d
-    pm.scale.z = 0.12 + d
+def _borracha(nome, cor):
+    """Pele de borracha: brilhosa, um pouco translúcida, com anéis finos como uma mangueira de borracha."""
+    m = bpy.data.materials.get(nome)
+    if m:
+        return m
+    m = bpy.data.materials.new(nome)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    h = cor.lstrip('#')
+    b.inputs['Base Color'].default_value = (*[(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)], 1)
+    b.inputs['Roughness'].default_value = 0.22
+    b.inputs['Coat Weight'].default_value = 0.6
+    b.inputs['Subsurface Weight'].default_value = 0.35
+    b.inputs['Subsurface Radius'].default_value = (0.6, 0.25, 0.15)
+    tc, wv, bp = (nt.nodes.new(t) for t in ('ShaderNodeTexCoord', 'ShaderNodeTexWave', 'ShaderNodeBump'))
+    wv.wave_type, wv.bands_direction = 'BANDS', 'Z'
+    wv.inputs['Scale'].default_value, wv.inputs['Distortion'].default_value = 6.0, 1.5
+    nt.links.new(tc.outputs['Generated'], wv.inputs['Vector'])
+    bp.inputs['Strength'].default_value = 0.25
+    nt.links.new(wv.outputs['Fac'], bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    m['vestido'] = True
+    return m
+
+
+N_GOMOS = 22
+
+
+def curva_pescoco(J, alvo, f=None, sag=0.0, onda=0.0, t=0.0):
+    """Leva a cabeça até o ponto `alvo` (mundo) e dobra o pescoço de borracha numa curva da base até ela (sag = quanto a borracha cai no meio,
+    onda = tremidinha). O corpo não se mexe. Precisa da cena já no quadro certo (frame_set) antes de chamar."""
+    bpy.context.view_layer.update()
+    pe, tr = J['pescoco'], J['tronco']
+    p0 = J['pesc_base'].matrix_world.translation.copy()
+    p2 = V(alvo)
+    pe.location = (tr.matrix_world @ pe.matrix_parent_inverse).inverted() @ p2
+    comp = (p2 - p0).length
+    meio = (p0 + p2) / 2 + V((0, 0, -sag)) + V((math.sin(t * 7.0), math.cos(t * 5.0), 0)) * onda
+    pts = [(1 - u) ** 2 * p0 + 2 * (1 - u) * u * meio + u * u * p2 for u in (k / N_GOMOS for k in range(N_GOMOS + 1))]
+    fino = max(0.5, 1.0 / math.sqrt(1.0 + 0.06 * max(0.0, comp - 1.0)))
+    for i, o in enumerate(J['gomos']):
+        a, b_ = pts[i], pts[i + 1]
+        d = b_ - a
+        rot = d.to_track_quat('Z', 'Y').to_matrix().to_4x4() if d.length > 1e-5 else Matrix.Identity(4)
+        o.matrix_world = Matrix.Translation((a + b_) / 2) @ rot @ Matrix.Diagonal((fino, fino, max(0.02, d.length * 1.25), 1.0))
+        if f is not None:
+            for c in ('location', 'rotation_euler', 'scale'):
+                o.keyframe_insert(c, frame=f)
     if f is not None:
-        pe.keyframe_insert('location', index=2, frame=f)
-        pm.keyframe_insert('scale', index=2, frame=f)
+        pe.keyframe_insert('location', frame=f)
+
+
+def estica_pescoco(J, d, f=None):
+    """Estica o pescoço d unidades para cima (0 = normal), pela mesma curva de borracha."""
+    bpy.context.view_layer.update()
+    tr = J['tronco']
+    cima = (tr.matrix_world.to_3x3() @ V((0, 0, 1))).normalized()
+    p0 = J['pesc_base'].matrix_world.translation
+    curva_pescoco(J, p0 + cima * (0.35 + d * 1.24), f)
 
 
 QUEM = dict(Lg.QUEM)

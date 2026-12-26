@@ -39,7 +39,9 @@ CORES = ['#e8413c', '#f39a1e', '#f6cf2a', '#3cb4e6', '#2a62c8', '#8a4fd8', '#ef6
 
 SF = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'kromo3d-cache', 'sketchfab')
 MODELOS = {'navio': 'bb782326932e4c179e34f3d6c8e36b86', 'vara': '86c77e3d23d341cd90245c21402f68b9', 'sinal': '3057e6d0e14d47308c5681da0cf233b8',
-           'privada': '132a8ee2af3a40d39d270fbed3d3666c', 'celular': '4ff99cf17b164e7b9790638c5d2ef4ce'}       # créditos em CREDITOS.md (CC BY)
+           'privada': '132a8ee2af3a40d39d270fbed3d3666c', 'celular': '4ff99cf17b164e7b9790638c5d2ef4ce',
+           'capitao': '5e53229f144c4768ab453dc61cc16543', 'cadeado': '745c1c723d26498e9681cc0d7d065b3c', 'pinheiros': '6c588ea426904f0b91a9f1f3081014bf',
+           'pinheiro': '363fe3444a5c42dbac9c8fe62a682002'}       # créditos em CREDITOS.md (CC BY)
 
 
 def modelo(chave, alt, pos, giro=(0, 0, 0), eixo='z', nome=None):
@@ -230,34 +232,226 @@ def parede_com_vaos(nome, eixo, fixo, de, ate, vaos, alt, m, esp=0.4, larg=3.4, 
               (v, fixo, (alt + alt_vao) / 2) if eixo == 'x' else (fixo, v, (alt + alt_vao) / 2), m, chanfro=0)
 
 
+# ---------------------------------------------------------------- o relógio de bomba (cronômetro digital) [usuário, 26/12/2026]
+
+SEGS = {'a': (0, 2, 1), 'b': (0.5, 1.5, 0), 'c': (0.5, 0.5, 0), 'd': (0, 0, 1), 'e': (-0.5, 0.5, 0), 'f': (-0.5, 1.5, 0), 'g': (0, 1, 1)}   # (x, z, deitado)
+DIGITOS = {0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg'}
+
+
+def bomba(nome, pos, giro=0.0, esc=1.0, pendurada=None):
+    """Cronômetro digital no estilo de bomba, mas SEM a bomba [usuário, 26/12/2026: "Não é para por a bomba. é so o relogio"]: caixa de metal com
+    parafusos e o visor preto com 4 dígitos vermelhos de 7 segmentos e os dois pontos. Olha para -Y (gire com giro). pendurada = altura do teto: correntes até lá. Devolve os segmentos {(dígito, seg): obj}."""
+    raiz = bpy.data.objects.new(nome, None)
+    bpy.context.scene.collection.objects.link(raiz)
+    caixa_m, preto = mat('metal_bomba', '#3a3d44', 0.35, metal=0.7), mat('plast_visor', '#060607', 0.15)
+    pecas = [caixa(nome + '_caixa', (7.4, 1.4, 3.4), (0, 0.2, 0), caixa_m, chanfro=0.18), caixa(nome + '_visor', (6.4, 0.2, 2.5), (0, -0.55, 0.05), preto, chanfro=0.06)]
+    for x in (-3.4, 3.4):
+        for z in (-1.4, 1.4):
+            pecas.append(forma(nome + '_parafuso', 'cilindro', (x, -0.52, z), mat('metal_parafuso', '#c9ced6', 0.25, metal=1.0), giro=(math.pi / 2, 0, 0), radius=0.14, depth=0.1, vertices=12))
+    aceso, apagado = mat('luz_bomba', '#ff1a12', 0.3, emissao=9.0), mat('plast_seg_off', '#2a0605', 0.4)
+    segs = {}
+    for d, x0 in enumerate((-2.25, -0.85, 0.85, 2.25)):
+        for s, (x, z, deit) in SEGS.items():
+            tam = (0.78, 0.08, 0.16) if deit else (0.16, 0.08, 0.78)
+            p = (x0 + x * 0.95, -0.68, -0.95 + z * 0.95)
+            pecas.append(caixa(nome + '_off', tam, (p[0], p[1] + 0.02, p[2]), apagado, chanfro=0.03))
+            segs[(d, s)] = caixa(nome + f'_seg{d}{s}', tam, p, aceso, chanfro=0.03)
+            pecas.append(segs[(d, s)])
+    for z in (-0.35, 0.45):                                                  # os dois pontos
+        pecas.append(caixa(nome + '_pontos', (0.18, 0.08, 0.18), (0, -0.68, z), aceso, chanfro=0.03))
+    if pendurada is not None:
+        for x in (-2.8, 2.8):
+            pecas.append(forma(nome + '_corrente', 'cilindro', (x, 0.2, (pendurada - pos[2]) / esc / 2 + 0.85), mat('metal_corrente2', '#9aa0aa', 0.3, metal=1.0),
+                               radius=0.06, depth=(pendurada - pos[2]) / esc - 1.7, vertices=8))
+    for p in pecas:
+        p.parent = raiz
+    raiz.location, raiz.rotation_euler, raiz.scale = pos, (0, 0, giro), (esc, esc, esc)
+    return segs
+
+
+def conta(segs, pontos, f_fim=3940):
+    """O cronômetro mostra MM:SS do valor (em segundos) que cai pelos pontos [(t, valor)], arredondado para cima. Grava só as trocas."""
+    def valor(t):
+        if t <= pontos[0][0]:
+            return pontos[0][1]
+        for (t0, a), (t1, b) in zip(pontos, pontos[1:]):
+            if t0 <= t <= t1:
+                return a + (b - a) * (t - t0) / (t1 - t0)
+        return pontos[-1][1]
+    ant = {}
+    for f in range(1, f_fim + 1):
+        v = max(0, math.ceil(valor((f - 1) / QPS) - 1e-6))
+        m, s = divmod(int(v), 60)
+        ds = (m // 10 % 10, m % 10, s // 10, s % 10)
+        for (d, sg), o in segs.items():
+            ligado = sg in DIGITOS[ds[d]]
+            if ant.get((d, sg)) != ligado:
+                o.hide_render = not ligado
+                o.keyframe_insert('hide_render', frame=f)
+                ant[(d, sg)] = ligado
+
+
 # ---------------------------------------------------------------- 1. a sala das três portas
 
 SALA3 = dict(portas=[(-5.2, '#f6cf2a'), (0.0, '#8a4fd8'), (5.2, '#2a62c8')])       # escola, a do Kromo, o cruzeiro
 
 
+def _nuvem(nome, c, esc=1.0, semente=1):
+    r = random.Random(semente)
+    m = mat('nuvem_sonho', '#ffffff', 0.9)
+    for k in range(9):
+        forma(nome, 'esfera', (c[0] + r.uniform(-3, 3) * esc, c[1] + r.uniform(-1.5, 1.5) * esc, c[2] + r.uniform(-0.6, 1.4) * esc), m,
+              (1.0, 1.0, 0.8), radius=r.uniform(1.6, 2.6) * esc, segments=24, ring_count=12)
+
+
+def _ceu(nome, pos, tam, de, ate):
+    """Painel de céu em degradê (de embaixo para cima), que brilha sozinho."""
+    m = bpy.data.materials.new(nome)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    tc, sp, cr = nt.nodes.new('ShaderNodeTexCoord'), nt.nodes.new('ShaderNodeSeparateXYZ'), nt.nodes.new('ShaderNodeValToRGB')
+    nt.links.new(tc.outputs['Generated'], sp.inputs[0])
+    nt.links.new(sp.outputs['Z'], cr.inputs['Fac'])
+    for el, h in zip(cr.color_ramp.elements, (de, ate)):
+        h = h.lstrip('#')
+        el.color = (*[(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)], 1)
+    nt.links.new(cr.outputs['Color'], b.inputs['Emission Color'])
+    nt.links.new(cr.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Emission Strength'].default_value = 1.6
+    m['vestido'] = True
+    caixa(nome, tam, pos, m, chanfro=0)
+
+
+def _gramado(nome, cor):
+    """Gramado curto e uniforme: verde com fiapos finos (ruído bem miúdo) e relevo baixo; nada de tufos soltos."""
+    m = bpy.data.materials.get(nome)
+    if m:
+        return m
+    m = bpy.data.materials.new(nome)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    tc, ns, cr, bp = (nt.nodes.new(t) for t in ('ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB', 'ShaderNodeBump'))
+    nt.links.new(tc.outputs['Object'], ns.inputs['Vector'])
+    ns.inputs['Scale'].default_value, ns.inputs['Detail'].default_value = 60.0, 4.0
+    nt.links.new(ns.outputs['Fac'], cr.inputs['Fac'])
+    h = cor.lstrip('#')
+    base = [(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)]
+    cr.color_ramp.elements[0].color = (*[v * 0.7 for v in base], 1)
+    cr.color_ramp.elements[1].color = (*[min(1.0, v * 1.15) for v in base], 1)
+    nt.links.new(cr.outputs['Color'], b.inputs['Base Color'])
+    bp.inputs['Strength'].default_value = 0.35
+    nt.links.new(ns.outputs['Fac'], bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = 0.85
+    b.inputs['Sheen Weight'].default_value = 0.4
+    m['vestido'] = True
+    return m
+
+
+def _tinta(nome, cor):
+    """Tinta passada a pincel: fosca, com falhas e marcas de pincel (a cor da porta aparece um pouco nas falhas)."""
+    m = bpy.data.materials.get(nome)
+    if m:
+        return m
+    m = bpy.data.materials.new(nome)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    h = cor.lstrip('#')
+    b.inputs['Base Color'].default_value = (*[(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)], 1)
+    b.inputs['Roughness'].default_value = 0.92
+    tc, mp, ns, cr = (nt.nodes.new(t) for t in ('ShaderNodeTexCoord', 'ShaderNodeMapping', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB'))
+    mp.inputs['Scale'].default_value = (2.0, 9.0, 2.0)                    # riscos compridos, como pinceladas
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    nt.links.new(mp.outputs['Vector'], ns.inputs['Vector'])
+    ns.inputs['Scale'].default_value, ns.inputs['Detail'].default_value = 3.0, 6.0
+    nt.links.new(ns.outputs['Fac'], cr.inputs['Fac'])
+    cr.color_ramp.elements[0].position, cr.color_ramp.elements[1].position = 0.30, 0.42
+    nt.links.new(cr.outputs['Color'], b.inputs['Alpha'])
+    bp = nt.nodes.new('ShaderNodeBump')
+    bp.inputs['Strength'].default_value = 0.25
+    nt.links.new(ns.outputs['Fac'], bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    if hasattr(m, 'surface_render_method'):
+        m.surface_render_method = 'DITHERED'
+    m['vestido'] = True
+    return m
+
+
 def sala3(cena):
-    pw = mat('parede20_sala', '#d9d2e8', 0.85)
-    chao_plano('chao', (22, 22), (0, 0, 0), _xadrez('xadrez_sala', '#efe9f6', '#3a3346', 2.2))
-    caixa('teto', (22, 22, 0.3), (0, 0, 11.2), mat('parede20_teto', '#c8c0da', 0.9), chanfro=0)
-    parede_com_vaos('par_f', 'x', 8.2, -11, 11, [x for x, _ in SALA3['portas']], 11.4, pw)
-    caixa('par_t', (22, 0.4, 11.4), (0, -11, 5.6), pw, chanfro=0)
-    for s in (-1, 1):
-        caixa('par_l', (0.4, 22, 11.4), (s * 10, 0, 5.6), pw, chanfro=0)
-        caixa('rodape', (0.15, 22, 0.5), (s * 9.78, 0, 0.25), mat('portac_rodape', '#5a4f6e', 0.5), chanfro=0.02)
-    caixa('rodape_f', (22, 0.15, 0.5), (0, 7.98, 0.25), mat('portac_rodape', '#5a4f6e', 0.5), chanfro=0.02)
+    """A sala das três portas no estilo "sonho estranho" das referências do usuário (26/12/2026, `referencias/sala-sonho-*.jpg`): parede rosa,
+    a parede da esquerda que vira céu com nuvens e morros, grama entrando no chão, escada rosa que não leva a nada, batente solto com pôr do sol,
+    luminária de globo; o cronômetro de bomba em cima das portas; A, B e C nas portas."""
+    rosa, rosa2 = mat('parede20_rosa', '#f2b6c4', 0.85), mat('parede20_rosa2', '#e79aae', 0.85)
+    chao_plano('chao', (22, 22), (0, 0, 0), _xadrez('xadrez_sala', '#fbe3ea', '#e7a6b8', 2.2))
+    caixa('teto', (22, 22, 0.3), (0, 0, 11.2), mat('parede20_teto', '#b9b3cf', 0.9), chanfro=0)
+    parede_com_vaos('par_f', 'x', 8.2, -11, 11, [x for x, _ in SALA3['portas']], 11.4, rosa)
+    caixa('par_t', (22, 0.4, 11.4), (0, -11, 5.6), rosa, chanfro=0)
+    caixa('par_d', (0.4, 22, 11.4), (10, 0, 5.6), rosa, chanfro=0)
+    for y, t in ((6.9, 2.6), (-9.9, 2.4)):                                   # a esquerda: só as quinas e a verga; o resto vira paisagem
+        caixa('par_e', (0.4, t, 11.4), (-10, y, 5.6), rosa, chanfro=0)
+    caixa('par_e_verga', (0.4, 22, 1.6), (-10, 0, 10.6), rosa, chanfro=0)
+    caixa('rodape_f', (22, 0.15, 0.5), (0, 7.98, 0.25), rosa2, chanfro=0.02)
+    caixa('rodape_d', (0.15, 22, 0.5), (9.78, 0, 0.25), rosa2, chanfro=0.02)
+    grama = _gramado('grama_sonho', '#6fcf4a')                              # grama rasteira e aparada [usuário, 26/12/2026: "uma graminha rasteira e organizada"]
+    chao_plano('grama_fora', (140, 160), (-80, 0, -0.02), grama)
+    chao_plano('grama_dentro', (4.0, 16.6), (-8.0, -1.4, 0.012), grama)        # uma faixa reta junto da parede aberta
+    caixa('grama_borda', (0.12, 16.6, 0.06), (-6.0, -1.4, 0.03), mat('portac_borda', '#f6f0e6', 0.6), chanfro=0.02)
+    morro = mat('grama_morro', '#d8c43a', 0.9)
+    for k, (x, y, rx, rz) in enumerate(((-45, 10, 24, 14), (-60, -14, 30, 20), (-38, -30, 18, 9))):
+        forma('morro', 'esfera', (x, y, -2), morro, (rx, rx * 0.9, rz), radius=1.0, segments=48, ring_count=24)
+    _ceu('ceu_sonho', (-95, 0, 25), (0.5, 200, 60), '#ffd2df', '#6ea2ec')
+    for k, (x, y, z, e) in enumerate(((-30, 4, 16, 1.4), (-48, -12, 22, 2.0), (-24, -8, 12, 0.9), (-55, 18, 26, 2.2))):
+        _nuvem('nuvem', (x, y, z), e, k)
+    forma('lua_sonho', 'esfera', (-80, -20, 38), mat('lua_menta', '#bfe8d8', 0.6, emissao=1.2), radius=4.0, segments=32, ring_count=16)
+    sol = luz('sol_sonho', 'SUN', (-40, -40, 40), (0, 0, 0), 0.05, {'sala': (3.0, (1.0, 0.92, 0.85))})
+    sol.rotation_euler = V((0.8, 0.3, -0.7)).to_track_quat('-Z', 'Y').to_euler()
+    # a parede da direita: escada rosa que sobe e acaba na parede; o batente solto com o pôr do sol
+    for k in range(6):
+        caixa('degrau', (1.6, 2.4, 0.7), (9.0, -6.5 + 1.0 * k, 0.35 + 0.7 * k), mat('portac_degrau', '#f29bb5', 0.6), chanfro=0.05)
+    caixa('vao_sonho', (0.2, 3.2, 6.4), (9.85, 2.4, 3.2), mat('vao_por_do_sol', '#ff9a5a', 0.5, emissao=3.0), chanfro=0)
+    for dy, tz, z in ((-1.8, 6.8, 3.4), (1.8, 6.8, 3.4)):
+        caixa('batente_solto', (0.6, 0.35, tz), (9.6, 2.4 + dy, z), mat('portac_batente_s', '#f6f0e6', 0.5), chanfro=0.05)
+    caixa('batente_solto', (0.6, 3.95, 0.35), (9.6, 2.4, 6.85), mat('portac_batente_s', '#f6f0e6', 0.5), chanfro=0.05)
+    # a luminária de globo, o espelho que flutua e o vaso
+    forma('globo', 'esfera', (2.0, -3.0, 8.9), mat('luz_globo', '#fff6ea', 0.3, emissao=4.0), radius=0.9, segments=32, ring_count=16)
+    forma('fio_globo', 'cilindro', (2.0, -3.0, 10.1), mat('plast_fio_g', '#202020', 0.5), radius=0.03, depth=2.2, vertices=6)
+    luz('globo_l', 'POINT', (2.0, -3.0, 8.6), (0, 0, 0), 0.5, {'sala': (900, (1.0, 0.92, 0.82))})
+    forma('espelho_aro', 'anel', (6.0, 4.0, 6.6), mat('metal_dourado', '#c9a04a', 0.25, metal=1.0), (0.8, 1.0, 1.2), giro=(math.pi / 2, 0, 0.5), major_radius=0.6, minor_radius=0.08)
+    forma('espelho', 'cilindro', (6.0, 4.0, 6.6), mat('metal_espelho2', '#dfe8ee', 0.05, metal=1.0), (0.8, 1.0, 1.2), giro=(math.pi / 2, 0, 0.5), radius=0.55, depth=0.04, vertices=32)
+    # as portas com A, B e C nelas, e o cronômetro em cima
     OBJ['sala_portas'] = []
-    for k, (x, cor) in enumerate(SALA3['portas']):
-        OBJ['sala_portas'].append(porta(f'p3_{k}', (x, 8.0, 0), math.pi, cor, lado=-1))
-    # atrás da porta da escola: um pedaço do corredor (armários); atrás da do cruzeiro: o sol e o céu
+    fonte = os.path.join(M.RAIZ, 'ferramentas', 'fontes', 'Montserrat-Black.ttf')
+    for k, ((x, cor), letra) in enumerate(zip(SALA3['portas'], 'ABC')):     # [usuário, 26/12/2026: "coloca A, B e C"]
+        e = porta(f'p3_{k}', (x, 8.0, 0), math.pi, cor, lado=-1)
+        OBJ['sala_portas'].append(e)
+        cu = bpy.data.curves.new(f'letra_{letra}', 'FONT')
+        cu.body, cu.align_x, cu.size, cu.extrude, cu.bevel_depth = letra, 'CENTER', 4.76, 0.0, 0.0     # 2,8 x 1,7 [usuário, 26/12/2026: "Faça as letras 70% maiores"]; pintada
+        if os.path.exists(fonte):
+            cu.font = bpy.data.fonts.load(fonte, check_existing=True)
+        o = bpy.data.objects.new(f'letra_{letra}', cu)
+        bpy.context.scene.collection.objects.link(o)
+        o.location, o.rotation_euler = (x, 7.83, 1.9), (math.pi / 2, 0, 0)
+        o.data.materials.append(_tinta('tinta_letra', '#fdf8ef'))
+        prende(o, e)
+    OBJ['bomba_sala'] = bomba('bomba_sala', (0, 7.55, 9.1), 0.0, 0.62)
+    conta(OBJ['bomba_sala'], [(0.0, 10), (1.0, 9), (19.9, 0), (119.95, 0), (119.96, 1)])
     caixa('vao_escola', (4.0, 0.2, 7.0), (-5.2, 9.6, 3.5), mat('vao_escola', '#9fb6d8', 0.6, emissao=1.2), chanfro=0)
     caixa('vao_kromo', (4.0, 0.2, 7.0), (0.0, 9.6, 3.5), mat('vao_kromo', '#fbe9ff', 0.6, emissao=2.4), chanfro=0)
-    caixa('vao_mar', (4.0, 0.2, 7.0), (5.2, 9.6, 3.5), mat('vao_mar', '#ffe9a8', 0.6, emissao=4.0), chanfro=0)
+    # atrás da porta C (o cruzeiro): o mar aberto e, no fim, o olho do peixão
+    # mar aberto de verdade atrás da parede das portas (sem corredor): o mar até o horizonte e o céu inteiro
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 160, -1.4))
+    mo = bpy.context.object
+    mo.name, mo.scale = 'mar_sala', (600, 300, 1)
+    mo.data.materials.append(MG.mat_mar())
+    _ceu('ceu_mar_sala', (0, 305, 40), (700, 1.0, 120), '#ffe6c8', '#5f9ae6')
+    luz('sol_mar_sala', 'AREA', (5.2, 30, 30), (5.2, 12, 0), 30.0, {'sala': (9000, (1.0, 0.94, 0.85))})
+    OBJ['peixe_sala'] = PX.peixao('peixe_sala', (5.2, 17.0, -2.2), esc=1.3, giro=-math.pi / 2)
     luz('sol_porta3', 'AREA', (5.2, 9.2, 3.5), (5.2, 0, 1), 3.5, {'sala': (900, (1.0, 0.86, 0.55))})
-    relogio('rel3', (0, 0, 11.0), 3.0, [(0.0, 1.0), (6.6, 1.0), (17.6, 0.0)])
-    for k, x in enumerate((-6, 0, 6)):
-        caixa(f'lumi{k}', (3.4, 1.2, 0.12), (x, -5.5, 11.0), mat('painel_sala', '#fff4e0', 0.5, emissao=5.0), chanfro=0.02)
-        luz(f'lumi_l{k}', 'AREA', (x, -5.5, 10.8), (x, -5.5, 0), 3.0, {'sala': (700, (1.0, 0.92, 0.82))})
-    luz('rebate_sala', 'AREA', (0, 0, 0.3), (0, 0, 9), 12.0, {'sala': (500, (0.95, 0.90, 1.0))}, sombra=False, nevoa=0.0)
+    luz('bomba_l', 'AREA', (0, 3.5, 9.5), (0, 7.5, 9.5), 3.0, {'sala': (300, (1.0, 0.5, 0.45))}, sombra=False)
+    luz('rebate_sala', 'AREA', (0, 0, 0.3), (0, 0, 9), 12.0, {'sala': (500, (1.0, 0.90, 0.95))}, sombra=False, nevoa=0.0)
 
 
 # ---------------------------------------------------------------- 2. o salão das portas
@@ -315,7 +509,7 @@ def salao(cena, monstro=True):
             OBJ['portas'][(s, i)] = porta(f'ps_{s}_{i}', (s * LARG, y_porta(i), 0), -s * math.pi / 2, cor, lado=1)
             k += 1
     # a saída: porta gigante dupla com as três fechaduras
-    caixa('par_fundo', (2 * LARG + 2, 0.6, 12.6), (0, SAIDA_Y + 1.0, 6.3), pw, chanfro=0)
+    parede_com_vaos('par_fundo', 'x', SAIDA_Y + 1.0, -(LARG + 1), LARG + 1, [0.0], 12.6, pw, esp=0.6, larg=10.8, alt_vao=11.0)
     madeira = V18._mat_tex('saida_madeira', 'rough_pine_door', 0.3, (0.55, 0.36, 0.22))
     ferro = mat('metal_ferro', '#2c2c33', 0.35, metal=1.0)
     OBJ['saida'] = []
@@ -335,16 +529,51 @@ def salao(cena, monstro=True):
     caixa('saida_arco', (12.2, 0.9, 0.9), (0, SAIDA_Y, 11.4), ferro, chanfro=0.1)
     for s in (-1, 1):
         caixa('saida_pilar', (0.9, 0.9, 11.8), (s * 5.85, SAIDA_Y, 5.9), ferro, chanfro=0.1)
-    OBJ['fechaduras'] = []
-    for k, (x, cor) in enumerate(((-1.6, '#2ec44a'), (0.0, '#f07a22'), (1.6, '#e8a93a'))):      # Kromo, Léo, Teteu
-        pl = caixa(f'fech_placa{k}', (1.1, 0.25, 1.6), (x, SAIDA_Y - 0.45, 5.6), mat('metal_latao', '#c9a04a', 0.25, metal=1.0), chanfro=0.08)
-        an = forma(f'fech_anel{k}', 'anel', (x, SAIDA_Y - 0.62, 5.8), mat(f'luz_fech{k}', cor, 0.3, emissao=0.6), giro=(math.pi / 2, 0, 0), major_radius=0.32, minor_radius=0.07, major_segments=24, minor_segments=8)
-        caixa(f'fech_furo{k}', (0.14, 0.1, 0.5), (x, SAIDA_Y - 0.62, 5.6), mat('plast_furo', '#050505', 0.6), chanfro=0.02)
-        prende(pl, OBJ['saida'][0 if x < 0.1 else 1])
-        prende(an, OBJ['saida'][0 if x < 0.1 else 1])
-        OBJ['fechaduras'].append(an)
-    caixa('saida_luz', (10.6, 0.2, 10.8), (0, SAIDA_Y + 0.8, 5.4), mat('vao_saida', '#fff6d8', 0.5, emissao=8.0), chanfro=0)
-    relogio('relS', (0, 34, 12.3), 4.0, [(0.0, 1.0), (20.0, 1.0), (62.8, 0.55), (116.0, 0.05), (120.6, 0.0)])
+    # a tranca: barra de ferro atravessando as duas folhas, com três argolas; os cadeados ficam pendurados nelas [usuário, 26/12/2026]
+    ferro2 = V18._mat_tex('ferro_tranca', 'rough_pine_door', 0.6, (0.16, 0.16, 0.18))
+    OBJ['tranca'] = tr = caixa('tranca_barra', (8.6, 0.35, 0.55), (0, SAIDA_Y - 0.55, 6.6), ferro2, chanfro=0.08)
+    pecas_tr = []
+    for x in (-4.5, 4.5):                                                   # os suportes presos nas folhas
+        pecas_tr.append(caixa('tranca_suporte', (0.6, 0.45, 1.1), (x, SAIDA_Y - 0.48, 6.6), ferro, chanfro=0.06))
+    for x in (-3.4, -1.2, 1.2, 3.4):
+        pecas_tr.append(forma('tranca_rebite', 'esfera', (x, SAIDA_Y - 0.74, 6.6), ferro, radius=0.1, segments=12, ring_count=6))
+    for k, x in enumerate((-2.0, 0.0, 2.0)):                                # as argolas onde passa a alça do cadeado
+        pecas_tr.append(forma(f'tranca_argola{k}', 'anel', (x, SAIDA_Y - 0.78, 6.35), ferro, giro=(0, math.pi / 2, 0), major_radius=0.32, minor_radius=0.07, major_segments=24, minor_segments=8))
+    for p in pecas_tr:
+        prende(p, tr)
+    OBJ['cadeados'] = []                                                    # cadeados prontos [usuário, 26/12/2026: "Eu já falei para pegar modelo pronto"]
+    for k, x in enumerate((-2.0, 0.0, 2.0)):
+        r = modelo('cadeado', 1.5, (x, SAIDA_Y - 0.8, 5.05), (0, 0, 0), nome=f'cadeado{k}')
+        for n in r['malhas']:                                               # latão liso: tira a textura (tinha uma marca escrita) e o relevo dela
+            for sl in bpy.data.objects[n].material_slots:
+                m = sl.material
+                if m and not m.get('sem_marca'):
+                    b = next(x_ for x_ in m.node_tree.nodes if x_.type == 'BSDF_PRINCIPLED')
+                    for k_ in ('Base Color', 'Normal', 'Roughness', 'Metallic'):
+                        for l_ in list(b.inputs[k_].links):
+                            m.node_tree.links.remove(l_)
+                    b.inputs['Base Color'].default_value = (0.62, 0.42, 0.12, 1)
+                    b.inputs['Metallic'].default_value, b.inputs['Roughness'].default_value = 1.0, 0.28
+                    m['sem_marca'] = True
+        prende(r, tr)
+        alca = next((bpy.data.objects[n] for n in r['malhas'] if n.startswith('Shakle')), None)
+        chave_ = next((bpy.data.objects[n] for n in r['malhas'] if n.startswith('Key')), None)
+        if chave_:
+            chave_.hide_render = True
+            chave_.keyframe_insert('hide_render', frame=1)
+        OBJ['cadeados'].append((r, alca, chave_))
+    # atrás da saída: a sala rosa do começo [usuário, 26/12/2026: "Atrás da porta final que passam os três, eles tem que voltar para a sala pequena do começo"]
+    rosa = mat('parede20_rosa', '#f2b6c4', 0.85)
+    chao_plano('rosa_chao', (16, 16), (0, SAIDA_Y + 9.0, 0.01), _xadrez('xadrez_sala', '#fbe3ea', '#e7a6b8', 2.2))
+    for x in (-8, 8):
+        caixa('rosa_par', (0.4, 16, 11.4), (x, SAIDA_Y + 9.0, 5.7), rosa, chanfro=0)
+    caixa('rosa_teto', (16, 16, 0.3), (0, SAIDA_Y + 9.0, 11.4), mat('parede20_teto', '#b9b3cf', 0.9), chanfro=0)
+    caixa('rosa_fundo', (16, 0.4, 11.4), (0, SAIDA_Y + 17.0, 5.7), rosa, chanfro=0)
+    for x, cor in SALA3['portas']:
+        porta(f'rosa_p{x}', (x, SAIDA_Y + 16.8, 0), math.pi, cor, lado=-1)
+    luz('rosa_l', 'AREA', (0, SAIDA_Y + 9.0, 11.0), (0, SAIDA_Y + 9.0, 0), 8.0, {'salao': (2400, (1.0, 0.92, 0.95))})
+    OBJ['bomba_salao'] = bomba('bomba_salao', (0, SAIDA_Y - 1.0, 11.35), 0.0, 0.5)      # na porta de saída [usuário, 26/12/2026]; de 60:00 até sobrar 1 segundo
+    conta(OBJ['bomba_salao'], [(0.0, 3600), (28.9, 3600), (118.9, 1), (131.5, 1)])
     for k, y in enumerate(range(4, int(COMP), 12)):
         caixa(f'lustre{k}', (4.0, 1.4, 0.15), (0, y, 12.3), mat('painel_salao', '#fff8ea', 0.5, emissao=5.0), chanfro=0.03)
         luz(f'lustre_l{k}', 'AREA', (0, y, 12.0), (0, y, 0), 6.0, {'salao': (2200, (1.0, 0.94, 0.86))})
@@ -352,18 +581,43 @@ def salao(cena, monstro=True):
     luz('saida_l', 'AREA', (0, SAIDA_Y - 14.0, 10), (0, SAIDA_Y, 5), 10.0, {'salao': (5000, (1.0, 0.93, 0.80))})
     # atrás das portas: a neve, a piscina de bolinhas e o quarto escuro
     xs = -(LARG + 6.5)
+    for i0, (de, ate) in ((NEVE[1], ('#eef6ff', '#8fb6e6')), (BOLAS[1], ('#ffe7c8', '#7fb3ee'))):    # as paredes de lado pintadas de céu: parece aberto
+        y = y_porta(i0)
+        for s in (-1, 1):
+            _ceu(f'ceu_lado{i0}{s}', (-(LARG + 27.5), y + s * 2.8, 12), (55, 0.3, 26), de, ate)
+        _ceu(f'ceu_fundo{i0}', (-(LARG + 55), y, 12), (0.3, 5.9, 26), de, ate)
+        caixa(f'teto_fora{i0}', (55, 5.9, 0.3), (-(LARG + 27.5), y, 25), mat('vao_ceu_alto', ate, 0.5, emissao=1.5), chanfro=0)
+    # a neve: chão branco com montes, pinheiros nevados (modelo pronto) e flocos caindo
     y = y_porta(NEVE[1])
-    chao_plano('neve_chao', (12, 5.2), (xs, y, 0.02), mat('neve_m', '#f4f8ff', 0.6))
-    for i in range(14):
-        forma('neve_monte', 'esfera', (xs + random.Random(i).uniform(-5, 5), y + random.Random(i + 9).uniform(-2.2, 2.2), 0), mat('neve_m', '#f4f8ff', 0.6), (2.0, 1.4, 0.6), radius=1.0, segments=24, ring_count=12)
-    caixa('neve_ceu', (0.2, 5.4, 12), (xs - 6, y, 6), mat('vao_neve', '#dfeeff', 0.5, emissao=2.5), chanfro=0)
-    luz('neve_l', 'AREA', (xs - 3, y, 10), (xs + 6, y, 0), 6.0, {'salao': (1600, (0.80, 0.90, 1.0))})
+    neve = mat('neve_m', '#f4f8ff', 0.6)
+    chao_plano('neve_chao', (54, 5.6), (-(LARG + 27.5), y, 0.02), neve)
+    r = random.Random(5)
+    for i in range(26):
+        forma('neve_monte', 'esfera', (-(LARG + 2.0 + 52 * i / 26), y + r.uniform(-2.2, 2.2), 0), neve, (r.uniform(1.5, 3.0), r.uniform(1.0, 1.6), r.uniform(0.4, 0.9)),
+              radius=1.0, segments=24, ring_count=12)
+    for i, dx in enumerate((9, 15, 22, 30, 38, 47)):
+        modelo('pinheiro', r.uniform(6, 10), (-(LARG + dx), y + (1.6 if i % 2 else -1.6), 0), (0, 0, r.uniform(0, 6.3)), nome=f'pinheiro{i}')
+    OBJ['flocos'] = []
+    for i in range(70):
+        o = forma('floco', 'esfera', (-(LARG + r.uniform(1, 30)), y + r.uniform(-2.6, 2.6), r.uniform(0, 12)), mat('neve_floco', '#ffffff', 0.4, emissao=0.6), radius=r.uniform(0.05, 0.11), segments=8, ring_count=4)
+        z0, v = o.location.z, r.uniform(1.0, 2.0)
+        for t in (30.0, 33.0):
+            o.location.z = (z0 - v * (t - 30.0)) % 12
+            o.keyframe_insert('location', index=2, frame=f_de(t))
+    luz('neve_l', 'SUN', (0, 0, 0), (0, 0, 0), 0.1, {'salao': (0.0, (1, 1, 1))})
+    luz('neve_l2', 'AREA', (-(LARG + 14), y, 18), (-(LARG + 14), y, 0), 20.0, {'salao': (6000, (0.85, 0.92, 1.0))})
+    # o campo da privada [usuário, 26/12/2026]: grama verde baixinha, morrinho de terra e a privada em cima; campo aberto e calmo
     y = y_porta(BOLAS[1])
-    _bolas((xs, y), (11, 4.6))
-    caixa('bolas_par', (0.2, 5.4, 12), (xs - 6, y, 6), mat('parede20_bolas', '#ffd6ec', 0.8), chanfro=0)
-    luz('bolas_l', 'AREA', (xs, y, 10), (xs, y, 0), 5.0, {'salao': (1300, (1.0, 0.92, 0.88))})
+    chao_plano('campo_chao', (54, 5.6), (-(LARG + 27.5), y, 0.02), _gramado('grama_campo', '#78d24e'))
+    terra = V18._mat_tex('terra_morro', 'dirt_aerial_03', 0.5, (0.85, 0.7, 0.55))
+    forma('morrinho', 'esfera', (-(LARG + 11.0), y, -0.6), terra, (3.2, 2.2, 1.6), radius=1.0, segments=48, ring_count=24)
+    forma('morrinho_grama', 'esfera', (-(LARG + 11.0), y, -0.62), _gramado('grama_campo', '#78d24e'), (3.6, 2.5, 1.1), radius=1.0, segments=48, ring_count=24)
+    modelo('privada', 2.6, (-(LARG + 11.0), y, 0.95), (0, 0, math.pi / 2), nome='privada_campo')
+    for i, dx in enumerate((24, 33, 45)):
+        forma('morro_longe', 'esfera', (-(LARG + dx), y + (1.5 if i % 2 else -1.5), -1.5), _gramado('grama_longe', '#64be44'), (6, 2.4, 3.0), radius=1.0, segments=32, ring_count=16)
+    luz('campo_l', 'AREA', (-(LARG + 12), y, 18), (-(LARG + 12), y, 0), 20.0, {'salao': (5000, (1.0, 0.95, 0.85))})
     for yy in (y_porta(NEVE[1]) + 2.8, y_porta(BOLAS[1]) + 2.8, y_porta(NEVE[1]) - 2.8):
-        caixa('divisa', (12.6, 0.3, 12.6), (xs, yy, 6.3), pw, chanfro=0)
+        caixa('divisa', (0.6, 0.3, 12.6), (-(LARG + 0.7), yy, 6.3), pw, chanfro=0)
     xm = LARG + 6.5
     y = y_porta(MONSTRO[1])
     chao_plano('escuro_chao', (12, 5.2), (xm, y, 0.02), V18._mat_tex('escuro_tabua', 'old_wood_floor', 0.4, (0.25, 0.22, 0.2)))
@@ -427,6 +681,8 @@ def escola(cena):
             caixa(f'banco_pe{k}', (1.2, 0.3, 1.5), (-6.4, y + dy, 0.75), mat('metal_pe_banco', '#3b3f4a', 0.4, metal=0.8), chanfro=0.03)
     # a porta vermelha no fim do corredor, que dá no salão (cor de cada lado igual à do salão)
     OBJ['vermelha_escola'] = porta('pv', (0, -30.0, 0), 0.0, '#d8202c', lado=1)
+    # a porta fica numa parede de verdade no fim do corredor; só o vão dá no salão [usuário, 26/12/2026]
+    parede_com_vaos('pv_parede', 'x', -30.35, -8.2, 8.2, [0.0], 13.2, mat('parede20_escola', '#e9b94a', 0.8), esp=0.5)
     caixa('pv_salao', (5.0, 0.3, 8.0), (0, -33.5, 4.0), _xadrez('xadrez_salao', '#f7f3ea', '#2b2734', 2.6), chanfro=0)
     chao_plano('pv_chao', (6, 5), (0, -32.5, 0.01), _xadrez('xadrez_salao', '#f7f3ea', '#2b2734', 2.6))
     for k, (x, cor) in enumerate(((-2.2, '#f6cf2a'), (2.2, '#3cb4e6'))):
@@ -516,6 +772,8 @@ def navio(cena):
     OBJ['sombra'] = b.inputs['Alpha']
     P = PX.peixao('peixao', (30, 0, -60), esc=2.2, giro=math.pi)
     OBJ['peixe'] = P
+    # o capitão: pirata zumbi de 3 m (modelo pronto) [usuário, 26/12/2026: "O capitão do barco tem que ser assustador. pelo menos uns 3 metros"; "pode ser esse pirata"]
+    OBJ['capitao'] = modelo('capitao', 12.0, (-3.0, 16.0, 0), (0, 0, -0.5), nome='capitao')
     # a porta azul em pé no convés (dá no salão)
     OBJ['azul_navio'] = porta('pa', (-2.0, -26.0, 0), 0.0, '#2a62c8', lado=1)
     caixa('pa_salao', (4.0, 0.3, 7.0), (-2.0, -26.9, 3.5), _xadrez('xadrez_salao', '#f7f3ea', '#2b2734', 2.6), chanfro=0)
