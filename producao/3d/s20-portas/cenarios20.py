@@ -634,8 +634,8 @@ def sala3(cena):
     if os.environ.get('S20_PORTA_B', 'velho') == 'velho':
         # o gigante velho [usuário, 26/12/2026: "Free old man head"; "Principalmente o olho dele vidrado e mexendo. Não rápido. Só um espasmos e
         # movimento leves"]
-        OP.paredes('olho_parede', 8.25, 40.0, 3.5, 6.7, tudo, mat('olho_breu', '#07060a', 0.8))
-        tudo.append(caixa('olho_breu_fundo', (6.0, 0.3, 8.0), (0.0, 40.0, 3.5), mat('olho_breu', '#07060a', 0.8), chanfro=0))
+        OP.paredes('olho_parede', 8.45, 40.0, 10.0, 10.0, tudo, mat('olho_breu', '#07060a', 0.8))     # largo e alto: o rosto não atravessa nada
+        tudo.append(caixa('olho_breu_fundo', (10.0, 0.3, 10.0), (0.0, 40.0, 5.0), mat('olho_breu', '#07060a', 0.8), chanfro=0))
         vh = OP.velho('d56a7cdda5e9452b847a8139d939b4d3', (0.0, 12.0, 3.5), 6.7)     # um pouco maior [usuário, 26/12/2026: "Um pouco maior o rosto dele"]
         OP.velho_anima(vh, 1, F_OLHO, QPS)
         tudo += vh['tudo']
@@ -681,6 +681,8 @@ def sala3(cena):
     OBJ['peixe_sala'] = ps = PX.peixao('peixe_sala', (5.2, 19.0, PEIXE_SALA_Z), esc=1.3, giro=-math.pi / 2)
     ps['raiz'].rotation_euler.y = -PEIXE_SALA_EMPINA                        # o focinho (+X do peixão) para cima
     ps['boca'].rotation_euler.y = math.radians(38)
+    import olho_porta as OP2                                                # na abertura o quarto escuro do velho é largo: o peixão some nesses quadros
+    OP2.so_entre([o for o in ps['raiz'].children_recursive if o.type == 'MESH'], F_OLHO + 1, 99999)
     luz('sol_porta3', 'AREA', (5.2, 9.2, 3.5), (5.2, 0, 1), 3.5, {'sala': (900, (1.0, 0.86, 0.55))})
     luz('bomba_l', 'AREA', (0, 3.5, 9.5), (0, 7.5, 9.5), 3.0, {'sala': (300, (1.0, 0.5, 0.45))}, sombra=False)
     luz('rebate_sala', 'AREA', (0, 0, 0.3), (0, 0, 9), 12.0, {'sala': (500, (1.0, 0.90, 0.95))}, sombra=False, nevoa=0.0)

@@ -488,9 +488,12 @@ def velho(uid, cabeca, alt_rosto=5.6):
         d = V()
         for s, c in zip((-1, 1), cantos):
             w = math.exp(-((p - c).length / sg) ** 2)
-            d += V((s * 0.06, 0.04, 0.11)) * (h / 3.85) * w
+            sobe = 0.19 if s > 0 else 0.15                                     # macabro [usuário: "com sorriso mais macabro"]: alto, largo e torto
+            d += V((s * 0.10, 0.05, sobe)) * (h / 3.85) * w
+            w2 = math.exp(-((p - (c + V((-s * 0.12, -0.02, -0.01)) * (h / 3.85))).length / sg) ** 2)   # o lábio esticado até perto do meio
+            d += V((s * 0.03, 0.01, sobe * 0.45)) * (h / 3.85) * w2
             wb = math.exp(-((p - (c + V((s * 0.05, 0.02, 0.22)) * (h / 3.85))).length / (sg * 1.6)) ** 2)   # a bochecha
-            d += V((0, -0.01, 0.04)) * (h / 3.85) * wb
+            d += V((0, -0.03, 0.07)) * (h / 3.85) * wb
         sk.data[i].co = inv @ (p + d) if d.length > 1e-6 else v.co
     sk.value = 1.0
     # pele de cera: menos saturada e um pouco mais clara
