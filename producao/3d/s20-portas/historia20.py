@@ -312,6 +312,20 @@ def capitao_em(pos, giro, t0, t1, balanca=0.04):
     return acao
 
 
+def cai(nome, t0, t1, ang=-1.45, levanta=None):
+    """O boneco cai de cara (gira o corpo inteiro para a frente, em volta dos pés) entre t0 e t1; levanta = (t2, t3) para ficar de pé de novo."""
+    def acao(ctx, f, t):
+        J = ctx['J'].get(nome)
+        if not J:
+            return
+        u = min(1.0, max(0.0, (t - t0) / (t1 - t0))) ** 2
+        if levanta and t > levanta[0]:
+            u *= 1 - min(1.0, (t - levanta[0]) / (levanta[1] - levanta[0]))
+        J['raiz'].rotation_euler.x = ang * u
+        J['raiz'].keyframe_insert('rotation_euler', index=0, frame=f)
+    return acao
+
+
 def sombra(t0, t1, a0, a1):
     def acao(ctx, f, t):
         s = C.OBJ.get('sombra')
@@ -385,13 +399,13 @@ RAIL = V((13.0, 0, 0))
 
 H = [
     # 1. a sala das três portas --------------------------------------------------------
-    plano(0.0, 1.25, 'sala3', [(0.5, -0.5, 9.0), (0.3, 0.8, 9.3)], [(0, 7.5, 9.6), (0, 7.5, 9.6)], (28, 32), (0, 0), 120, 1, clima='sala', nome='P01 o cronometro', soco=[(1.0, 0.09)], entra=False),
-    plano(1.27, 2.98, 'sala3', [(0.4, -9.5, 4.6), (0.2, -8.2, 4.5)], [(0, -0.8, 3.9), (0, -0.8, 3.9)], (22, 24), (0, 0), 220, 1, clima='sala', nome='P01b se olham', soco=[(1.3, 0.06)],
+    plano(0.0, 1.25, 'sala3', [(0.5, -0.5, 8.6), (0.3, 0.8, 8.8)], [(0, 7.5, 9.1), (0, 7.5, 9.1)], (28, 32), (0, 0), 120, 0, clima='sala', nome='P01 o cronometro', soco=[(1.0, 0.09)], entra=False),
+    plano(1.27, 2.98, 'sala3', [(0.4, -9.5, 4.6), (0.2, -8.2, 4.5)], [(0, -0.8, 3.9), (0, -0.8, 3.9)], (22, 24), (0, 0), 220, 1, clima='sala', nome='P01b se olham', soco=[(1.3, 0.06)], entra=False,
           quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'choque2'), (2.1, 'panico')], gestos=[g(-1, vira=0.55), g(1.9, vira=-0.55)], treme=0.02),
                     leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'choque'), (2.0, 'panico')], gestos=[g(-1, vira=-0.6)], treme=0.015),
                     teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'choque2'), (1.8, 'panico')], gestos=[g(-1, vira=0.6, ombro_d=0.6, ombro_e=0.6)], treme=0.03))),
-    plano(3.0, 4.66, 'sala3', [(1.6, 1.0, 8.4), (0.8, 2.4, 9.0)], [(0, 7.5, 9.75), (0, 7.5, 9.75)], (26, 30), (-4, 4), 120, 1, clima='sala', nome='P02 o cronometro correndo', soco=[(3.5, 0.06)]),
-    plano(4.69, 7.94, 'sala3', [(8.0, -7.5, 4.6), (7.0, -6.0, 4.8)], [(-6.0, 0.5, 4.2), (-6.0, -0.5, 4.6)], (18, 20), (0, 0), 220, 1, clima='sala', nome='P03 a voz', soco=[(6.61, 0.05)],
+    plano(3.0, 4.66, 'sala3', [(1.6, 1.0, 8.0), (0.8, 2.4, 8.5)], [(0, 7.5, 9.1), (0, 7.5, 9.1)], (26, 30), (-4, 4), 120, 0, clima='sala', nome='P02 o cronometro correndo', soco=[(3.5, 0.06)]),     # sem chicote: o giro passava pelo teto branco [usuário, 26/12]
+    plano(4.69, 7.94, 'sala3', [(8.0, -7.5, 4.6), (7.0, -6.0, 4.8)], [(-6.0, 0.5, 4.2), (-6.0, -0.5, 4.6)], (18, 20), (0, 0), 220, 1, clima='sala', nome='P03 a voz', soco=[(6.61, 0.05)], entra=False,
           quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'uau'), (6.6, 'choque')], gestos=[g(-1, cab=-0.35), g(6.6, cab=0, ombro_d=0.6, ombro_e=0.6)], olha=[(4.7, 0, 40), (6.6, 0, 0)]),
                     leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'desconfiado'), (6.8, 'esperto')], gestos=[g(-1, cab=-0.35), g(6.8, cab=0)]),
                     teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'uau'), (6.7, 'choque')], gestos=[g(-1, cab=-0.4), g(6.7, cab=0)], treme=0.01))),
@@ -409,20 +423,22 @@ H = [
     plano(16.59, 17.45, 'sala3', [(-1.0, -4.5, 4.4), (-1.0, -4.0, 4.4)], [(-1.5, 4.0, 4.6), (-1.5, 4.0, 4.6)], (30, 34), (0, 0), 220, 1, clima='sala', nome='P07 espera',
           quem=dict(kromo=ator(em((-1.5, 4.2), 0.3), cara=[(0, 'choque')], fala=(16.59, 17.43), gestos=[g(-1, ombro_d=1.6, abre_d=0.2)]))),
     plano(17.51, 20.03, 'sala3', [(5.5, -6.0, 5.0), (4.5, -5.0, 5.0)], [(-1.5, 6.0, 3.2), (-2.0, 7.0, 3.2)], (22, 24), (0, 0), 220, 1, clima='sala', nome='P08 empurrou', soco=[(18.2, 0.07)],
-          acao=uma_vez(lambda ctx: (C.abre(C.OBJ['sala_portas'][1], [(17.6, 0.0), (18.0, 0.95), (19.4, 0.95), (19.6, 0.0)], -1),
-                                    C.abre(C.OBJ['sala_portas'][0], [(19.0, 0.0), (19.3, 0.95), (19.9, 0.95)], -1))),
+          acao=junto(uma_vez(lambda ctx: (C.abre(C.OBJ['sala_portas'][1], [(17.6, 0.0), (18.0, 0.95), (19.4, 0.95), (19.6, 0.0)], -1),
+                                          C.abre(C.OBJ['sala_portas'][0], [(19.0, 0.0), (19.3, 0.95), (19.9, 0.95)], -1))),
+                     cai('kromo', 18.25, 18.7)),
           quem=dict(kromo=ator(trilha=[(0, -1.5, 4.2, 0.3), (18.15, -1.5, 4.2, 0.3), (18.9, 0.0, 9.8, 0.3)], cara=[(0, 'choque'), (18.2, 'choque2')], gestos=[g(-1), g(18.2, **GRITA)]),
                     leo=ator(trilha=[(0, -3.2, 3.6, FRENTE - 0.9), (18.1, -2.0, 4.0, FRENTE - 0.9), (18.6, -2.4, 4.2, FRENTE + 0.6), (19.1, -4.0, 6.5, FRENTE), (19.8, -5.2, 9.8, FRENTE)],
                              cara=[(0, 'esperto'), (18.3, 'travesso')], gestos=[g(-1), g(18.0, ombro_d=1.7, ombro_e=1.7), g(18.5, **CORRE)]))),
     # 2. o salão -------------------------------------------------------------------------
     plano(20.07, 22.49, 'salao', [(0.5, 1.0, 9.5), (0.3, 3.0, 6.0)], [(0, 14, 1.5), (0, 40, 3.0)], (20, 22), (0, 0), 220, 1, clima='salao', nome='P09 salao sem fim', soco=[(20.3, 0.07)],
-          quem=dict(kromo=ator(em((0, 7.5), FRENTE), cara=[(0, 'tonto'), (21.0, 'uau')], pulos=[(20.07, 0.3, 0.6)], gestos=[g(-1, ombro_d=1.0, ombro_e=1.0), g(20.6)]))),
+          acao=cai('kromo', 20.0, 20.07, -1.45, levanta=(20.9, 21.6)),
+          quem=dict(kromo=ator(em((0, 7.5), FRENTE), cara=[(0, 'tonto'), (21.3, 'uau')], gestos=[g(-1, ombro_d=2.6, ombro_e=2.6), g(21.0)]))),
     plano(22.59, 23.61, 'salao', [(5.5, 12, 3.2), (5.5, 22, 3.6)], [(-13, 16, 3.4), (-13, 26, 3.4)], (22, 22), (0, 0), 0, 1, clima='salao', nome='P10 todas as cores'),
     plano(23.63, 27.37, 'salao', [(0.0, 18, 5.0), (0.0, 96, 5.5)], [(0, SY, 6), (0, SY, 6)], (20, 26), (0, 0), 0, 1, clima='salao', nome='P11 a saida', soco=[(26.67, 0.08)]),
     plano(27.39, 28.89, 'salao', [(-1.5, SY - 7, 5.6), (-0.8, SY - 5, 5.7)], [(0, SY - 0.6, 5.7), (0, SY - 0.6, 5.7)], (26, 30), (0, 0), 300, 1, clima='salao', nome='P12 tres fechaduras',
           acao=brilha_fechadura([27.6, 27.9, 28.2])),
-    plano(28.91, 30.33, 'salao', [(3.0, 26.0, 4.5), (2.4, 27.0, 5.0)], [(0, 34, 8.6), (0, 34, 8.6)], (22, 26), (0, 0), 200, 1, clima='salao', nome='P13 uma hora',
-          quem=dict(kromo=ator(em((1.2, 31.0), FRENTE), cara=[(0, 'desconfiado')], gestos=[g(-1, cab=-0.4)]))),
+    plano(28.91, 30.33, 'salao', [(1.5, SY - 10.0, 6.0), (1.0, SY - 8.5, 6.6)], [(0, SY - 1.0, 10.2), (0, SY - 1.0, 10.4)], (24, 28), (0, 0), 200, 1, clima='salao', nome='P13 uma hora',
+          quem=dict(kromo=ator(em((1.6, SY - 5.0), FRENTE), cara=[(0, 'desconfiado')], gestos=[g(-1, cab=-0.3)]))),
     plano(30.39, 31.70, 'salao', [(-4.0, PN.y - 8, 4.5), (-6.0, PN.y - 5.5, 4.4)], [(PN.x - 1, PN.y, 3.0), (PN.x - 2, PN.y, 3.0)], (22, 24), (0, 0), 220, 1, clima='salao', nome='P14 abrir porta',
           quem=dict(kromo=ator(trilha=anda((1.0, PN.y - 5), PN, 30.4, 31.5), cara=[(0, 'desconfiado'), (31.3, 'psiu')], gestos=[g(-1), g(31.4, ombro_e=1.4)]))),
     plano(31.70, 32.89, 'salao', [(PN.x - 9.5, PN.y + 1.2, 3.2), (PN.x - 8.5, PN.y + 1.0, 3.4)], [(PN.x, PN.y, 4.4), (PN.x, PN.y, 4.4)], (24, 26), (0, 0), 220, 1, clima='salao', nome='P15 neve',

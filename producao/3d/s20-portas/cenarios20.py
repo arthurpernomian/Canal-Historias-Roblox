@@ -238,35 +238,15 @@ DIGITOS = {0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 
 
 
 def bomba(nome, pos, giro=0.0, esc=1.0, pendurada=None):
-    """Cronômetro de bomba: caixa de metal com parafusos, visor preto com 4 dígitos vermelhos de 7 segmentos e os dois pontos, bananas de dinamite
-    presas com fita e fios coloridos. Olha para -Y (gire com giro). pendurada = altura do teto: correntes até lá. Devolve os segmentos {(dígito, seg): obj}."""
+    """Cronômetro digital no estilo de bomba, mas SEM a bomba [usuário, 26/12/2026: "Não é para por a bomba. é so o relogio"]: caixa de metal com
+    parafusos e o visor preto com 4 dígitos vermelhos de 7 segmentos e os dois pontos. Olha para -Y (gire com giro). pendurada = altura do teto: correntes até lá. Devolve os segmentos {(dígito, seg): obj}."""
     raiz = bpy.data.objects.new(nome, None)
     bpy.context.scene.collection.objects.link(raiz)
-    caixa_m, preto, fita = mat('metal_bomba', '#3a3d44', 0.35, metal=0.7), mat('plast_visor', '#060607', 0.15), mat('lona_fita', '#121214', 0.8)
+    caixa_m, preto = mat('metal_bomba', '#3a3d44', 0.35, metal=0.7), mat('plast_visor', '#060607', 0.15)
     pecas = [caixa(nome + '_caixa', (7.4, 1.4, 3.4), (0, 0.2, 0), caixa_m, chanfro=0.18), caixa(nome + '_visor', (6.4, 0.2, 2.5), (0, -0.55, 0.05), preto, chanfro=0.06)]
     for x in (-3.4, 3.4):
         for z in (-1.4, 1.4):
             pecas.append(forma(nome + '_parafuso', 'cilindro', (x, -0.52, z), mat('metal_parafuso', '#c9ced6', 0.25, metal=1.0), giro=(math.pi / 2, 0, 0), radius=0.14, depth=0.1, vertices=12))
-    din = mat('papel_dinamite', '#c8241e', 0.6)
-    for k in range(5):                                                       # as bananas de dinamite atrás e embaixo
-        pecas.append(forma(nome + '_dinamite', 'cilindro', (-3.0 + 1.5 * k, 0.9, -1.9), din, giro=(0, math.pi / 2 * 0, 0), radius=0.62, depth=5.6, vertices=24))
-        pecas[-1].rotation_euler = (0, 0, 0)
-        pecas[-1].location.z, pecas[-1].scale = -2.6, (1, 1, 1)
-    for z in (-1.0, -3.8):
-        pecas.append(caixa(nome + '_fita', (8.2, 1.7, 0.5), (0, 0.9, z), fita, chanfro=0.1))
-    for k, (cor, x) in enumerate((('#e8302a', -2.4), ('#2a62e0', -0.8), ('#f6cf2a', 0.8), ('#2ec44a', 2.4))):    # os fios
-        pts = [V((x, -0.1, -1.6)), V((x * 1.1, -1.4, -2.4)), V((x * 0.9, -0.6, -3.6)), V((x * 0.8, 0.3, -2.9))]
-        cu = bpy.data.curves.new(nome + f'_fio{k}', 'CURVE')
-        cu.dimensions, cu.bevel_depth, cu.bevel_resolution = '3D', 0.09, 3
-        sp = cu.splines.new('NURBS')
-        sp.points.add(len(pts) - 1)
-        for p_, q in zip(sp.points, pts):
-            p_.co = (*q, 1)
-        sp.use_endpoint_u, sp.order_u = True, 3
-        o = bpy.data.objects.new(nome + f'_fio{k}', cu)
-        o.data.materials.append(mat('plast_fio' + cor, cor, 0.35))
-        bpy.context.scene.collection.objects.link(o)
-        pecas.append(o)
     aceso, apagado = mat('luz_bomba', '#ff1a12', 0.3, emissao=9.0), mat('plast_seg_off', '#2a0605', 0.4)
     segs = {}
     for d, x0 in enumerate((-2.25, -0.85, 0.85, 2.25)):
@@ -342,6 +322,63 @@ def _ceu(nome, pos, tam, de, ate):
     caixa(nome, tam, pos, m, chanfro=0)
 
 
+def _gramado(nome, cor):
+    """Gramado curto e uniforme: verde com fiapos finos (ruído bem miúdo) e relevo baixo; nada de tufos soltos."""
+    m = bpy.data.materials.get(nome)
+    if m:
+        return m
+    m = bpy.data.materials.new(nome)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    tc, ns, cr, bp = (nt.nodes.new(t) for t in ('ShaderNodeTexCoord', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB', 'ShaderNodeBump'))
+    nt.links.new(tc.outputs['Object'], ns.inputs['Vector'])
+    ns.inputs['Scale'].default_value, ns.inputs['Detail'].default_value = 60.0, 4.0
+    nt.links.new(ns.outputs['Fac'], cr.inputs['Fac'])
+    h = cor.lstrip('#')
+    base = [(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)]
+    cr.color_ramp.elements[0].color = (*[v * 0.7 for v in base], 1)
+    cr.color_ramp.elements[1].color = (*[min(1.0, v * 1.15) for v in base], 1)
+    nt.links.new(cr.outputs['Color'], b.inputs['Base Color'])
+    bp.inputs['Strength'].default_value = 0.35
+    nt.links.new(ns.outputs['Fac'], bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = 0.85
+    b.inputs['Sheen Weight'].default_value = 0.4
+    m['vestido'] = True
+    return m
+
+
+def _tinta(nome, cor):
+    """Tinta passada a pincel: fosca, com falhas e marcas de pincel (a cor da porta aparece um pouco nas falhas)."""
+    m = bpy.data.materials.get(nome)
+    if m:
+        return m
+    m = bpy.data.materials.new(nome)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    h = cor.lstrip('#')
+    b.inputs['Base Color'].default_value = (*[(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)], 1)
+    b.inputs['Roughness'].default_value = 0.92
+    tc, mp, ns, cr = (nt.nodes.new(t) for t in ('ShaderNodeTexCoord', 'ShaderNodeMapping', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB'))
+    mp.inputs['Scale'].default_value = (2.0, 9.0, 2.0)                    # riscos compridos, como pinceladas
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    nt.links.new(mp.outputs['Vector'], ns.inputs['Vector'])
+    ns.inputs['Scale'].default_value, ns.inputs['Detail'].default_value = 3.0, 6.0
+    nt.links.new(ns.outputs['Fac'], cr.inputs['Fac'])
+    cr.color_ramp.elements[0].position, cr.color_ramp.elements[1].position = 0.30, 0.42
+    nt.links.new(cr.outputs['Color'], b.inputs['Alpha'])
+    bp = nt.nodes.new('ShaderNodeBump')
+    bp.inputs['Strength'].default_value = 0.25
+    nt.links.new(ns.outputs['Fac'], bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    if hasattr(m, 'surface_render_method'):
+        m.surface_render_method = 'DITHERED'
+    m['vestido'] = True
+    return m
+
+
 def sala3(cena):
     """A sala das três portas no estilo "sonho estranho" das referências do usuário (26/12/2026, `referencias/sala-sonho-*.jpg`): parede rosa,
     a parede da esquerda que vira céu com nuvens e morros, grama entrando no chão, escada rosa que não leva a nada, batente solto com pôr do sol,
@@ -357,12 +394,10 @@ def sala3(cena):
     caixa('par_e_verga', (0.4, 22, 1.6), (-10, 0, 10.6), rosa, chanfro=0)
     caixa('rodape_f', (22, 0.15, 0.5), (0, 7.98, 0.25), rosa2, chanfro=0.02)
     caixa('rodape_d', (0.15, 22, 0.5), (9.78, 0, 0.25), rosa2, chanfro=0.02)
-    grama = V18._mat_tex('grama_sonho', 'aerial_grass_rock', 0.08, (1.0, 1.6, 0.55))
+    grama = _gramado('grama_sonho', '#6fcf4a')                              # grama rasteira e aparada [usuário, 26/12/2026: "uma graminha rasteira e organizada"]
     chao_plano('grama_fora', (140, 160), (-80, 0, -0.02), grama)
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(-6.5, -1.0, 0.012))      # a grama entra na sala em língua torta
-    o = bpy.context.object
-    o.name, o.scale = 'grama_dentro', (7, 13, 1)
-    o.data.materials.append(grama)
+    chao_plano('grama_dentro', (4.0, 16.6), (-8.0, -1.4, 0.012), grama)        # uma faixa reta junto da parede aberta
+    caixa('grama_borda', (0.12, 16.6, 0.06), (-6.0, -1.4, 0.03), mat('portac_borda', '#f6f0e6', 0.6), chanfro=0.02)
     morro = mat('grama_morro', '#d8c43a', 0.9)
     for k, (x, y, rx, rz) in enumerate(((-45, 10, 24, 14), (-60, -14, 30, 20), (-38, -30, 18, 9))):
         forma('morro', 'esfera', (x, y, -2), morro, (rx, rx * 0.9, rz), radius=1.0, segments=48, ring_count=24)
@@ -385,7 +420,6 @@ def sala3(cena):
     luz('globo_l', 'POINT', (2.0, -3.0, 8.6), (0, 0, 0), 0.5, {'sala': (900, (1.0, 0.92, 0.82))})
     forma('espelho_aro', 'anel', (6.0, 4.0, 6.6), mat('metal_dourado', '#c9a04a', 0.25, metal=1.0), (0.8, 1.0, 1.2), giro=(math.pi / 2, 0, 0.5), major_radius=0.6, minor_radius=0.08)
     forma('espelho', 'cilindro', (6.0, 4.0, 6.6), mat('metal_espelho2', '#dfe8ee', 0.05, metal=1.0), (0.8, 1.0, 1.2), giro=(math.pi / 2, 0, 0.5), radius=0.55, depth=0.04, vertices=32)
-    MG.poe(MG.kit('calathea_orbifolia_01'), (-8.0, 6.3, 0), 0.4, 1.1, nome='planta_sala')
     # as portas com A, B e C nelas, e o cronômetro em cima
     OBJ['sala_portas'] = []
     fonte = os.path.join(M.RAIZ, 'ferramentas', 'fontes', 'Montserrat-Black.ttf')
@@ -393,15 +427,15 @@ def sala3(cena):
         e = porta(f'p3_{k}', (x, 8.0, 0), math.pi, cor, lado=-1)
         OBJ['sala_portas'].append(e)
         cu = bpy.data.curves.new(f'letra_{letra}', 'FONT')
-        cu.body, cu.align_x, cu.size, cu.extrude, cu.bevel_depth = letra, 'CENTER', 2.0, 0.12, 0.04
+        cu.body, cu.align_x, cu.size, cu.extrude, cu.bevel_depth = letra, 'CENTER', 2.8, 0.0, 0.0      # 40% maior e pintada [usuário, 26/12/2026]
         if os.path.exists(fonte):
             cu.font = bpy.data.fonts.load(fonte, check_existing=True)
         o = bpy.data.objects.new(f'letra_{letra}', cu)
         bpy.context.scene.collection.objects.link(o)
-        o.location, o.rotation_euler = (x, 7.70, 4.3), (math.pi / 2, 0, 0)
-        o.data.materials.append(mat('plast_letra', '#ffffff', 0.35))
+        o.location, o.rotation_euler = (x, 7.83, 3.75), (math.pi / 2, 0, 0)
+        o.data.materials.append(_tinta('tinta_letra', '#fdf8ef'))
         prende(o, e)
-    OBJ['bomba_sala'] = bomba('bomba_sala', (0, 7.55, 9.75), 0.0, 0.5)
+    OBJ['bomba_sala'] = bomba('bomba_sala', (0, 7.55, 9.1), 0.0, 0.62)
     conta(OBJ['bomba_sala'], [(0.0, 10), (1.0, 9), (19.9, 0)])
     caixa('vao_escola', (4.0, 0.2, 7.0), (-5.2, 9.6, 3.5), mat('vao_escola', '#9fb6d8', 0.6, emissao=1.2), chanfro=0)
     caixa('vao_kromo', (4.0, 0.2, 7.0), (0.0, 9.6, 3.5), mat('vao_kromo', '#fbe9ff', 0.6, emissao=2.4), chanfro=0)
@@ -495,7 +529,7 @@ def salao(cena, monstro=True):
         prende(an, OBJ['saida'][0 if x < 0.1 else 1])
         OBJ['fechaduras'].append(an)
     caixa('saida_luz', (10.6, 0.2, 10.8), (0, SAIDA_Y + 0.8, 5.4), mat('vao_saida', '#fff6d8', 0.5, emissao=8.0), chanfro=0)
-    OBJ['bomba_salao'] = bomba('bomba_salao', (0, 34, 8.6), 0.0, 0.9, pendurada=12.5)        # a hora: de 60:00 até sobrar 1 segundo
+    OBJ['bomba_salao'] = bomba('bomba_salao', (0, SAIDA_Y - 1.0, 11.35), 0.0, 0.5)      # na porta de saída [usuário, 26/12/2026]; de 60:00 até sobrar 1 segundo
     conta(OBJ['bomba_salao'], [(0.0, 3600), (28.9, 3600), (118.9, 1), (131.5, 1)])
     for k, y in enumerate(range(4, int(COMP), 12)):
         caixa(f'lustre{k}', (4.0, 1.4, 0.15), (0, y, 12.3), mat('painel_salao', '#fff8ea', 0.5, emissao=5.0), chanfro=0.03)
