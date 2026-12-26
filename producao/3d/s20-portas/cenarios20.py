@@ -428,12 +428,12 @@ def sala3(cena):
         e = porta(f'p3_{k}', (x, 8.0, 0), math.pi, cor, lado=-1)
         OBJ['sala_portas'].append(e)
         cu = bpy.data.curves.new(f'letra_{letra}', 'FONT')
-        cu.body, cu.align_x, cu.size, cu.extrude, cu.bevel_depth = letra, 'CENTER', 2.8, 0.0, 0.0      # 40% maior e pintada [usuário, 26/12/2026]
+        cu.body, cu.align_x, cu.size, cu.extrude, cu.bevel_depth = letra, 'CENTER', 4.76, 0.0, 0.0     # 2,8 x 1,7 [usuário, 26/12/2026: "Faça as letras 70% maiores"]; pintada
         if os.path.exists(fonte):
             cu.font = bpy.data.fonts.load(fonte, check_existing=True)
         o = bpy.data.objects.new(f'letra_{letra}', cu)
         bpy.context.scene.collection.objects.link(o)
-        o.location, o.rotation_euler = (x, 7.83, 3.75), (math.pi / 2, 0, 0)
+        o.location, o.rotation_euler = (x, 7.83, 1.9), (math.pi / 2, 0, 0)
         o.data.materials.append(_tinta('tinta_letra', '#fdf8ef'))
         prende(o, e)
     OBJ['bomba_sala'] = bomba('bomba_sala', (0, 7.55, 9.1), 0.0, 0.62)
@@ -441,11 +441,14 @@ def sala3(cena):
     caixa('vao_escola', (4.0, 0.2, 7.0), (-5.2, 9.6, 3.5), mat('vao_escola', '#9fb6d8', 0.6, emissao=1.2), chanfro=0)
     caixa('vao_kromo', (4.0, 0.2, 7.0), (0.0, 9.6, 3.5), mat('vao_kromo', '#fbe9ff', 0.6, emissao=2.4), chanfro=0)
     # atrás da porta C (o cruzeiro): o mar aberto e, no fim, o olho do peixão
-    for xx in (2.9, 7.5):
-        caixa('mar_lado', (0.3, 30, 12), (xx, 23.0, 5.0), mat('vao_mar_lado', '#9ed4ff', 0.5, emissao=1.6), chanfro=0)
-    chao_plano('mar_porta3', (5.0, 30), (5.2, 23.0, -0.6), MG.mat_mar())
-    _ceu('mar_ceu3', (5.2, 38.0, 6.0), (5.0, 0.3, 14), '#ffe0b0', '#6ea6ec')
-    OBJ['peixe_sala'] = PX.peixao('peixe_sala', (5.2, 15.0, -2.6), esc=0.95, giro=-math.pi / 2)
+    # mar aberto de verdade atrás da parede das portas (sem corredor): o mar até o horizonte e o céu inteiro
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 160, -1.4))
+    mo = bpy.context.object
+    mo.name, mo.scale = 'mar_sala', (600, 300, 1)
+    mo.data.materials.append(MG.mat_mar())
+    _ceu('ceu_mar_sala', (0, 305, 40), (700, 1.0, 120), '#ffe6c8', '#5f9ae6')
+    luz('sol_mar_sala', 'AREA', (5.2, 30, 30), (5.2, 12, 0), 30.0, {'sala': (9000, (1.0, 0.94, 0.85))})
+    OBJ['peixe_sala'] = PX.peixao('peixe_sala', (5.2, 17.0, -2.2), esc=1.3, giro=-math.pi / 2)
     luz('sol_porta3', 'AREA', (5.2, 9.2, 3.5), (5.2, 0, 1), 3.5, {'sala': (900, (1.0, 0.86, 0.55))})
     luz('bomba_l', 'AREA', (0, 3.5, 9.5), (0, 7.5, 9.5), 3.0, {'sala': (300, (1.0, 0.5, 0.45))}, sombra=False)
     luz('rebate_sala', 'AREA', (0, 0, 0.3), (0, 0, 9), 12.0, {'sala': (500, (1.0, 0.90, 0.95))}, sombra=False, nevoa=0.0)
@@ -526,9 +529,21 @@ def salao(cena, monstro=True):
     caixa('saida_arco', (12.2, 0.9, 0.9), (0, SAIDA_Y, 11.4), ferro, chanfro=0.1)
     for s in (-1, 1):
         caixa('saida_pilar', (0.9, 0.9, 11.8), (s * 5.85, SAIDA_Y, 5.9), ferro, chanfro=0.1)
+    # a tranca: barra de ferro atravessando as duas folhas, com três argolas; os cadeados ficam pendurados nelas [usuário, 26/12/2026]
+    ferro2 = V18._mat_tex('ferro_tranca', 'rough_pine_door', 0.6, (0.16, 0.16, 0.18))
+    OBJ['tranca'] = tr = caixa('tranca_barra', (8.6, 0.35, 0.55), (0, SAIDA_Y - 0.55, 6.6), ferro2, chanfro=0.08)
+    pecas_tr = []
+    for x in (-4.5, 4.5):                                                   # os suportes presos nas folhas
+        pecas_tr.append(caixa('tranca_suporte', (0.6, 0.45, 1.1), (x, SAIDA_Y - 0.48, 6.6), ferro, chanfro=0.06))
+    for x in (-3.4, -1.2, 1.2, 3.4):
+        pecas_tr.append(forma('tranca_rebite', 'esfera', (x, SAIDA_Y - 0.74, 6.6), ferro, radius=0.1, segments=12, ring_count=6))
+    for k, x in enumerate((-2.0, 0.0, 2.0)):                                # as argolas onde passa a alça do cadeado
+        pecas_tr.append(forma(f'tranca_argola{k}', 'anel', (x, SAIDA_Y - 0.78, 6.35), ferro, giro=(0, math.pi / 2, 0), major_radius=0.32, minor_radius=0.07, major_segments=24, minor_segments=8))
+    for p in pecas_tr:
+        prende(p, tr)
     OBJ['cadeados'] = []                                                    # cadeados prontos [usuário, 26/12/2026: "Eu já falei para pegar modelo pronto"]
     for k, x in enumerate((-2.0, 0.0, 2.0)):
-        r = modelo('cadeado', 1.6, (x, SAIDA_Y - 0.6, 5.5), (0, 0, 0), nome=f'cadeado{k}')
+        r = modelo('cadeado', 1.5, (x, SAIDA_Y - 0.8, 5.05), (0, 0, 0), nome=f'cadeado{k}')
         for n in r['malhas']:                                               # latão liso: tira a textura (tinha uma marca escrita) e o relevo dela
             for sl in bpy.data.objects[n].material_slots:
                 m = sl.material
@@ -540,7 +555,7 @@ def salao(cena, monstro=True):
                     b.inputs['Base Color'].default_value = (0.62, 0.42, 0.12, 1)
                     b.inputs['Metallic'].default_value, b.inputs['Roughness'].default_value = 1.0, 0.28
                     m['sem_marca'] = True
-        prende(r, OBJ['saida'][0 if x < 0.1 else 1])
+        prende(r, tr)
         alca = next((bpy.data.objects[n] for n in r['malhas'] if n.startswith('Shakle')), None)
         chave_ = next((bpy.data.objects[n] for n in r['malhas'] if n.startswith('Key')), None)
         if chave_:

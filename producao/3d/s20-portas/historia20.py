@@ -420,6 +420,16 @@ def abre_cadeados(tempos):
                 r.rotation_euler = (g0.x + 1.2 * u, g0.y + 0.8 * u, g0.z)
                 r.keyframe_insert('location', frame=C.f_de(tk + 0.2 + 0.35 * u))
                 r.keyframe_insert('rotation_euler', frame=C.f_de(tk + 0.2 + 0.35 * u))
+        tr = C.OBJ.get('tranca')
+        if tr:                                                              # sem cadeados, a barra cai e a porta pode abrir
+            z0 = tr.location.z
+            tr.keyframe_insert('location', frame=C.f_de(tempos[-1] + 0.4))
+            for k in range(1, 7):
+                u = k / 6
+                tr.location.z = z0 - (z0 - 0.3) * u * u
+                tr.rotation_euler.x = 0.25 * u
+                tr.keyframe_insert('location', frame=C.f_de(tempos[-1] + 0.4 + 0.3 * u))
+                tr.keyframe_insert('rotation_euler', frame=C.f_de(tempos[-1] + 0.4 + 0.3 * u))
     return acao
 
 
@@ -661,7 +671,7 @@ H = [
                     kromo=ator(em((-1.8, -1.6), -0.9), cara=[(0, 'desconfiado'), (123.2, 'riso')]))),
     plano(124.23, 127.09, 'sala3', [(1.0, -4.0, 4.6), (2.6, -1.0, 4.4)], [(5.2, 8.0, 3.6), (5.2, 8.0, 3.6)], (22, 26), (0, 0), 220, 1, clima='sala', nome='P62 a porta C abre sozinha', soco=[(124.6, 0.06)],
           acao=uma_vez(lambda ctx: C.abre(C.OBJ['sala_portas'][2], [(124.3, 0.0), (124.9, 0.95)], -1))),
-    plano(127.11, 128.21, 'sala3', [(5.2, 2.0, 4.0), (5.2, 4.5, 3.6)], [(5.2, 18.0, 1.0), (5.2, 18.0, 1.0)], (22, 26), (0, 0), 160, 1, clima='sala', nome='P63 o navio apitou', soco=[(127.2, 0.08)],
+    plano(127.11, 128.21, 'sala3', [(4.6, 1.0, 4.2), (4.8, 3.2, 3.9)], [(5.2, 12.5, 1.6), (5.2, 12.5, 1.6)], (24, 28), (0, 0), 160, 1, clima='sala', nome='P63 o navio apitou', soco=[(127.2, 0.08)],
           acao=uma_vez(lambda ctx: C.abre(C.OBJ['sala_portas'][2], [(127.1, 0.95)], -1))),
     plano(128.23, 131.2, 'sala3', [(-1.0, -8.5, 4.8), (-0.8, -7.5, 4.7)], [(1.0, -1.0, 4.2), (1.0, -1.0, 4.2)], (24, 28), (0, 0), 240, 1, clima='sala', nome='P64 quer a isca de volta',
           acao=uma_vez(lambda ctx: C.abre(C.OBJ['sala_portas'][2], [(128.2, 0.95)], -1)),
