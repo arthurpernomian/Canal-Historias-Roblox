@@ -1,0 +1,218 @@
+{
+ "sobre": "S23 \"Os dois do Nilo\" (26/12/2026, NUVEM, no automático: \"segue no automatico e depois eu corrijo\" [usuário]). Fundo: Warm Nights (coisa creepy, cerebro/musicas-3d.md), padrão B. Efeitos presos às palavras: o Minerador, as lanternas apagando uma por uma, o capacete, a escolha, a virada e o empurrão. Corte seco da música no último \"Aqui.\"",
+ "voz": "../narracao/narracao.mp3",
+ "palavras": "../narracao/palavras.json",
+ "cache": "../../../producao/som-cache",
+ "musica_db": -9,
+ "duck_db": 10,
+ "efeitos_db": -7,
+ "lufs_final": -11,
+ "cauda_s": 0.8,
+ "musicas": {
+  "warm": {
+   "arquivo": "../../../producao/som-cache/musica/warm_nights-loop.wav",
+   "credito": "Warm Nights (Drive Músicas/Loops); música com dono, fora do git"
+  }
+ },
+ "trilha": [
+  {
+   "musica": "warm",
+   "de": 0,
+   "ate": 569,
+   "de_lado": "inicio",
+   "ate_lado": "inicio",
+   "pos_s": 0,
+   "entra_s": 0.05,
+   "sai_s": 0.02,
+   "db": 0,
+   "corte_seco": true
+  }
+ ],
+ "efeitos": {
+  "grave": {
+   "id": 2297,
+   "titulo": "Bass rumble hum",
+   "ate_s": 3.0
+  },
+  "passo_gigante": {
+   "id": 1975,
+   "titulo": "Monster footstep",
+   "ate_s": 1.5
+  },
+  "impacto_tenso": {
+   "id": 2917,
+   "titulo": "Suspence cinematic impact",
+   "ate_s": 3.0
+  },
+  "fantasma": {
+   "id": 2623,
+   "titulo": "Ghostly whoosh passing",
+   "ate_s": 1.5
+  },
+  "clique": {
+   "id": 2585,
+   "titulo": "On or off light switch tap",
+   "ate_s": 0.5
+  },
+  "riser": {
+   "id": 786,
+   "titulo": "Cinematic suspense swell",
+   "ate_s": 4.0
+  },
+  "coracao": {
+   "id": 493,
+   "titulo": "Fast Heartbeat",
+   "ate_s": 2.6
+  },
+  "glitch_tenso": {
+   "id": 679,
+   "titulo": "Glitchy cinematic suspense hit",
+   "ate_s": 2.0
+  },
+  "terror": {
+   "id": 2484,
+   "titulo": "Terror transition",
+   "ate_s": 2.5
+  },
+  "moinho": {
+   "id": 3077,
+   "titulo": "Ship hull creak",
+   "ate_s": 4.0
+  }
+ },
+ "eventos": [
+  {
+   "efeito": "grave",
+   "palavra": 0,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -3
+  },
+  {
+   "efeito": "passo_gigante",
+   "palavra": 37,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "impacto_tenso",
+   "palavra": 66,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "fantasma",
+   "palavra": 136,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "impacto_tenso",
+   "palavra": 266,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "clique",
+   "palavra": 280,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "moinho",
+   "palavra": 382,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -8
+  },
+  {
+   "efeito": "riser",
+   "palavra": 389,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "clique",
+   "palavra": 413,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "clique",
+   "palavra": 414,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "clique",
+   "palavra": 415,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "clique",
+   "palavra": 416,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "passo_gigante",
+   "palavra": 418,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": 0
+  },
+  {
+   "efeito": "impacto_tenso",
+   "palavra": 432,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "coracao",
+   "palavra": 462,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "fantasma",
+   "palavra": 492,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -4
+  },
+  {
+   "efeito": "glitch_tenso",
+   "palavra": 508,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "impacto_tenso",
+   "palavra": 523,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  },
+  {
+   "efeito": "terror",
+   "palavra": 565,
+   "lado": "inicio",
+   "desloc_s": 0,
+   "db": -2
+  }
+ ]
+}
