@@ -631,7 +631,8 @@ def sala3(cena):
     # existem nos primeiros quadros; depois a porta B volta a dar na luz rosa de sempre.
     import olho_porta as OP
     tudo = []
-    if os.environ.get('S20_PORTA_B', 'velho') == 'velho':
+    PORTA_B = os.environ.get('S20_PORTA_B', 'gigante')                       # o gigante homem do S15 [usuário, 26/12/2026: "Coloque aquele gigante do vídeo da mulher da música. O gigante homem. Mesma expressão que ele está lá e o braço fechado a porta"]
+    if PORTA_B == 'velho':
         # o gigante velho [usuário, 26/12/2026: "Free old man head"; "Principalmente o olho dele vidrado e mexendo. Não rápido. Só um espasmos e
         # movimento leves"]
         OP.paredes('olho_parede', 8.45, 40.0, 10.0, 10.0, tudo, mat('olho_breu', '#07060a', 0.8))     # largo e alto: o rosto não atravessa nada
@@ -641,14 +642,14 @@ def sala3(cena):
         vh = OP.velho('d56a7cdda5e9452b847a8139d939b4d3', (0.3, 14.0, 3.5), 7.8)   # mais para o fundo (lugar para o braço) e maior na mesma medida     # um pouco maior [usuário, 26/12/2026: "Um pouco maior o rosto dele"]
         OP.velho_anima(vh, 1, F_OLHO, QPS)
         tudo += vh['tudo']
-    elif os.environ.get('S20_PORTA_B', '').startswith('modelo:'):
+    elif PORTA_B.startswith('modelo:'):
         OP.paredes('olho_parede', 8.25, 40.0, 3.5, 6.7, tudo, mat('olho_breu', '#07060a', 0.8))
         tudo.append(caixa('olho_breu_fundo', (6.0, 0.3, 8.0), (0.0, 40.0, 3.5), mat('olho_breu', '#07060a', 0.8), chanfro=0))
         raiz, malhas = OP.gigante_modelo(os.environ['S20_PORTA_B'].split(':')[1], (0.0, 12.6, 3.6), float(os.environ.get('S20_CABECA', '4.6')),
                                          float(os.environ.get('S20_FRAC', '0.13')))
         OP.treme_tudo(raiz, 1, F_OLHO, QPS)
         tudo += malhas
-    elif os.environ.get('S20_PORTA_B') == 'gigante':      # a opção B (o gigante do S15), trocada pelo velho
+    elif PORTA_B == 'gigante':      # o gigante do S15 (vale), com a mesma expressão de lá e os espasmos
         OP.paredes('olho_parede', 8.25, 40.0, 3.5, 6.7, tudo, mat('olho_breu', '#07060a', 0.8))     # atrás dele, só escuro (nada do mar nem do peixão)
         tudo.append(caixa('olho_breu_fundo', (6.0, 0.3, 8.0), (0.0, 40.0, 3.5), mat('olho_breu', '#07060a', 0.8), chanfro=0))
         # a outra opção [usuário, 26/12/2026: "Mande um teste também de um gigante que apareça o rosto no estilo vale da estranheza. Mesma posição que a
@@ -671,7 +672,7 @@ def sala3(cena):
     OP.so_entre([luz('olho_l', 'AREA', (0.3, 7.6, 5.2), (0.0, 11.4, 3.4), 2.0, {'sala': (220, (1.0, 0.9, 0.8))}, sombra=False, nevoa=0.0),
                  luz('olho_rim', 'POINT', (-1.2, 8.6, 6.2), (0, 0, 0), 0.4, {'sala': (160, (0.75, 0.85, 1.0))}, sombra=False, nevoa=0.0)], 1, F_OLHO)
     abre(OBJ['sala_portas'][1], PORTA_B_BATE, -1)
-    if os.environ.get('S20_PORTA_B', 'velho') == 'velho':                   # a mão dele fecha a porta [usuário, 26/12/2026: "eu quero que ele feche a porta com a mão dele"]
+    if os.environ.get('S20_PORTA_B', 'gigante') in ('velho', 'gigante'):    # a mão dele fecha a porta [usuário, 26/12/2026: "eu quero que ele feche a porta com a mão dele"]
         import mao_velho as MV
         OBJ['mao_velho'] = mv = MV.criar()
         MV.anima(mv, OBJ['sala_portas'][1], 1, F_OLHO, QPS)
