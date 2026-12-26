@@ -323,6 +323,181 @@ def _ceu(nome, pos, tam, de, ate):
     caixa(nome, tam, pos, m, chanfro=0)
 
 
+def _terreno(nome, x0, x1, y0, y1, passo, altura, mat_de):
+    """Chão de verdade (malha com relevo, não bloco liso): altura(x, y) dá o z; mat_de(x, y) = índice do material da face (lista mats)."""
+    import bmesh
+    nx, ny = max(2, int(abs(x1 - x0) / passo)), max(2, int(abs(y1 - y0) / passo))
+    bm = bmesh.new()
+    vs = [[bm.verts.new((x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny, 0)) for j in range(ny + 1)] for i in range(nx + 1)]
+    for col in vs:
+        for v in col:
+            v.co.z = altura(v.co.x, v.co.y)
+    mats = []
+    for i in range(nx):
+        for j in range(ny):
+            f = bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
+            c = f.calc_center_median()
+            f.material_index = mat_de(c.x, c.y)
+            f.smooth = True
+    me = bpy.data.meshes.new(nome)
+    bm.normal_update()
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(nome, me)
+    bpy.context.scene.collection.objects.link(o)
+    o['vestido'] = True
+    return o
+
+
+_ARV = {}
+
+
+def kit_arvore(nome, variante, lod='LOD1'):
+    """Uma árvore só (variante a, b ou c) de um modelo do Poly Haven, na versão leve (LOD1: ~0,2 a 0,8 milhão de triângulos em vez de 4 a 7),
+    centrada na origem, como coleção para cópias leves."""
+    chave = (nome, variante, lod)
+    if chave in _ARV:
+        return _ARV[chave]
+    import glob
+    bl = glob.glob(os.path.join(MG.PHM, nome, '*.blend'))[0]
+    alvo = f'{nome}_{variante}_{lod}'
+    with bpy.data.libraries.load(bl, link=False) as (a, b):
+        b.objects = [n for n in a.objects if n == alvo]
+    o = b.objects[0]
+    o.location = (0, 0, 0)
+    o['vestido'] = True
+    for m in o.data.materials:
+        if m:
+            m['vestido'] = True
+    col = bpy.data.collections.new('arv_' + alvo)
+    col.objects.link(o)
+    _ARV[chave] = col
+    return col
+
+
+def _fiapos_grama():
+    """Os fiapos soltos do grass_bermuda_01 (Poly Haven, CC0): folhas médias, brotos, deitadas e secas, cada um centrado na origem."""
+    if 'fiapos' in _ARV:
+        return _ARV['fiapos']
+    import glob
+    bl = glob.glob(os.path.join(MG.PHM, 'grass_bermuda_01', '*.blend'))[0]
+    with bpy.data.libraries.load(bl, link=False) as (a, b):
+        b.objects = [n for n in a.objects if '_geometry_' in n and not n.endswith('_nodes')]
+    col = bpy.data.collections.new('fiapos_grama')
+    for o in b.objects:
+        o.location = (0, 0, 0)
+        o['vestido'] = True
+        for m in o.data.materials:
+            if m:
+                m['vestido'] = True
+        col.objects.link(o)
+        if 'medium' in o.name:                                             # as folhas médias contam mais (grama cheia, poucas secas)
+            for k in range(3):
+                c = o.copy()
+                col.objects.link(c)
+    _ARV['fiapos'] = col
+    return col
+
+
+def _grama(chao, dens, densidade, semente, esc=(0.8, 1.5)):
+    """Milhares de fiapos de grama de verdade em cima do chão (nós de geometria: espalha pontos nas faces e põe um fiapo em cada um).
+    dens(x, y) de 0 a 1 diz onde nasce (vai num atributo dos vértices)."""
+    me = chao.data
+    at = me.attributes.new('dens_grama', 'FLOAT', 'POINT')
+    mw = chao.matrix_world
+    for i, v in enumerate(me.vertices):
+        w = mw @ v.co
+        at.data[i].value = dens(w.x, w.y)
+    ng = bpy.data.node_groups.new('grama_espalha', 'GeometryNodeTree')
+    ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N = ng.nodes
+    gi, go = N.new('NodeGroupInput'), N.new('NodeGroupOutput')
+    dist = N.new('GeometryNodeDistributePointsOnFaces')
+    attr = N.new('GeometryNodeInputNamedAttribute')
+    attr.data_type = 'FLOAT'
+    attr.inputs['Name'].default_value = 'dens_grama'
+    mul = N.new('ShaderNodeMath')
+    mul.operation = 'MULTIPLY'
+    mul.inputs[1].default_value = densidade
+    ci = N.new('GeometryNodeCollectionInfo')
+    ci.inputs['Collection'].default_value = _fiapos_grama()
+    ci.inputs['Separate Children'].default_value = True
+    ci.inputs['Reset Children'].default_value = True
+    iop = N.new('GeometryNodeInstanceOnPoints')
+    iop.inputs['Pick Instance'].default_value = True
+    def aleat(tipo, a, b, k):
+        rv = N.new('FunctionNodeRandomValue')
+        rv.data_type = tipo
+        ent = lambda n: [x for x in rv.inputs if x.name == n and x.enabled][0]
+        ent('Min').default_value, ent('Max').default_value = a, b
+        ent('Seed').default_value = semente + k
+        return [x for x in rv.outputs if x.enabled][0]
+    ri = aleat('INT', 0, 99, 1)
+    rr = aleat('FLOAT_VECTOR', (-0.12, -0.12, 0.0), (0.12, 0.12, 6.283), 2)
+    rs = aleat('FLOAT', esc[0] * MG.M2U, esc[1] * MG.M2U, 3)
+    dist.inputs['Seed'].default_value = semente
+    junta = N.new('GeometryNodeJoinGeometry')
+    L = ng.links.new
+    L(gi.outputs[0], dist.inputs['Mesh'])
+    L(attr.outputs[0], mul.inputs[0])
+    L(mul.outputs[0], dist.inputs['Density'])
+    L(dist.outputs['Points'], iop.inputs['Points'])
+    L(ci.outputs[0], iop.inputs['Instance'])
+    L(ri, iop.inputs['Instance Index'])
+    L(rr, iop.inputs['Rotation'])
+    L(rs, iop.inputs['Scale'])
+    L(gi.outputs[0], junta.inputs[0])
+    L(iop.outputs[0], junta.inputs[0])
+    L(junta.outputs[0], go.inputs[0])
+    md = chao.modifiers.new('grama', 'NODES')
+    md.node_group = ng
+    return md
+
+
+def kit_pecas(nome):
+    """Cada peça (LOD0 ou sem LOD) de um modelo do Poly Haven vira uma planta/pedra separada, centrada na origem e com a base no chão
+    (no arquivo elas ficam enfileiradas longe da origem, e a cópia leve sairia deslocada)."""
+    if ('pecas', nome) in _ARV:
+        return _ARV[('pecas', nome)]
+    import glob
+    bl = glob.glob(os.path.join(MG.PHM, nome, '*.blend'))[0]
+    with bpy.data.libraries.load(bl, link=False) as (a, b):
+        b.objects = a.objects
+    cols = []
+    for o in b.objects:
+        if not o or o.type != 'MESH' or o.parent or ('_LOD' in o.name and '_LOD0' not in o.name):
+            continue
+        mw = o.matrix_world.copy()
+        cs = [mw @ V(c) for c in o.bound_box]
+        cx, cy, zmin = sum(c.x for c in cs) / 8, sum(c.y for c in cs) / 8, min(c.z for c in cs)
+        o.location = (o.location.x - cx, o.location.y - cy, o.location.z - zmin)
+        o['vestido'] = True
+        for m in o.data.materials:
+            if m:
+                m['vestido'] = True
+        col = bpy.data.collections.new('peca_' + o.name)
+        col.objects.link(o)
+        cols.append(col)
+    _ARV[('pecas', nome)] = cols
+    return cols
+
+
+def _espalha(nomes, n, area, altura, esc, semente, evita=None, nome='planta'):
+    """n cópias leves de modelos prontos do Poly Haven espalhadas na área (x0, x1, y0, y1), em cima do relevo; mais densas perto da porta."""
+    r = random.Random(semente)
+    ks = [c for k in nomes for c in kit_pecas(k)]
+    x0, x1, y0, y1 = area
+    feitos = 0
+    while feitos < n:
+        u = r.random() ** 1.6                                 # mais perto da porta (x0), onde a câmera vê de perto
+        x, y = x0 + (x1 - x0) * u, r.uniform(y0, y1)
+        if evita and evita(x, y):
+            continue
+        MG.poe(r.choice(ks), (x, y, altura(x, y) - 0.02), r.uniform(0, 6.3), r.uniform(*esc), nome=nome)
+        feitos += 1
+
+
 def _gramado(nome, cor):
     """Gramado curto e uniforme: verde com fiapos finos (ruído bem miúdo) e relevo baixo; nada de tufos soltos."""
     m = bpy.data.materials.get(nome)
@@ -448,15 +623,22 @@ def sala3(cena):
     mo.data.materials.append(MG.mat_mar())
     _ceu('ceu_mar_sala', (0, 305, 40), (700, 1.0, 120), '#ffe6c8', '#5f9ae6')
     luz('sol_mar_sala', 'AREA', (5.2, 30, 30), (5.2, 12, 0), 30.0, {'sala': (9000, (1.0, 0.94, 0.85))})
-    OBJ['peixe_sala'] = PX.peixao('peixe_sala', (5.2, 17.0, -2.2), esc=1.3, giro=-math.pi / 2)
+    # o peixão mais alto, com a cabeça e a boca aberta fora da água [usuário, 26/12/2026: "deixe o tubarão mais alto. quase não da para entender que é ele"]
+    OBJ['peixe_sala'] = ps = PX.peixao('peixe_sala', (5.2, 19.0, PEIXE_SALA_Z), esc=1.3, giro=-math.pi / 2)
+    ps['raiz'].rotation_euler.y = -PEIXE_SALA_EMPINA                        # o focinho (+X do peixão) para cima
+    ps['boca'].rotation_euler.y = math.radians(38)
     luz('sol_porta3', 'AREA', (5.2, 9.2, 3.5), (5.2, 0, 1), 3.5, {'sala': (900, (1.0, 0.86, 0.55))})
     luz('bomba_l', 'AREA', (0, 3.5, 9.5), (0, 7.5, 9.5), 3.0, {'sala': (300, (1.0, 0.5, 0.45))}, sombra=False)
     luz('rebate_sala', 'AREA', (0, 0, 0.3), (0, 0, 9), 12.0, {'sala': (500, (1.0, 0.90, 0.95))}, sombra=False, nevoa=0.0)
 
 
+PEIXE_SALA_Z, PEIXE_SALA_EMPINA = 2.6, 0.35
+
+
 # ---------------------------------------------------------------- 2. o salão das portas
 
 LARG, COMP, PASSO = 13.0, 150.0, 5.6       # meia largura, comprimento, distância entre portas
+GRAMA_DENS = 60.0                           # fiapos de grama por unidade quadrada, perto da porta
 NEVE, BOLAS, MONSTRO, VERMELHA, AZUL, AZUL_FIM = (-1, 3), (-1, 4), (1, 4), (1, 12), (-1, 13), (-1, 21)     # (lado, índice) das portas que importam
 SAIDA_Y = 142.0
 
@@ -581,42 +763,97 @@ def salao(cena, monstro=True):
     luz('saida_l', 'AREA', (0, SAIDA_Y - 14.0, 10), (0, SAIDA_Y, 5), 10.0, {'salao': (5000, (1.0, 0.93, 0.80))})
     # atrás das portas: a neve, a piscina de bolinhas e o quarto escuro
     xs = -(LARG + 6.5)
-    for i0, (de, ate) in ((NEVE[1], ('#eef6ff', '#8fb6e6')), (BOLAS[1], ('#ffe7c8', '#7fb3ee'))):    # as paredes de lado pintadas de céu: parece aberto
-        y = y_porta(i0)
-        for s in (-1, 1):
-            _ceu(f'ceu_lado{i0}{s}', (-(LARG + 27.5), y + s * 2.8, 12), (55, 0.3, 26), de, ate)
-        _ceu(f'ceu_fundo{i0}', (-(LARG + 55), y, 12), (0.3, 5.9, 26), de, ate)
-        caixa(f'teto_fora{i0}', (55, 5.9, 0.3), (-(LARG + 27.5), y, 25), mat('vao_ceu_alto', ate, 0.5, emissao=1.5), chanfro=0)
-    # a neve: chão branco com montes, pinheiros nevados (modelo pronto) e flocos caindo
-    y = y_porta(NEVE[1])
-    neve = mat('neve_m', '#f4f8ff', 0.6)
-    chao_plano('neve_chao', (54, 5.6), (-(LARG + 27.5), y, 0.02), neve)
+    # a neve e o campo da privada [usuário, 26/12/2026: "o campo que vai ficar a privada tem que ser realista. grama com detalhes parecendo o mais real
+    # possível. use modelos prontos. a neve também"]. Cada um passa da porta por um vão curto e abre para um lado (a neve para -Y, o campo para +Y),
+    # por trás das portas vizinhas (que só têm um fundo fino): parece um lugar aberto, com paredes pintadas de céu bem longe.
+    from mathutils import noise as NZ
+    X0, XV, XF, LADO = -(LARG + 0.3), -(LARG + 1.8), -(LARG + 55), 13.0
+    yn, yc = y_porta(NEVE[1]), y_porta(BOLAS[1])
+    for nome, y, s, (de, ate) in (('neve', yn, -1, ('#eef6ff', '#8fb6e6')), ('campo', yc, 1, ('#ffe7c8', '#7fb3ee'))):
+        fora, dentro = y + s * LADO, y - s * 2.8                              # a parede de fora (longe) e a de dentro (a divisa entre os dois)
+        meio, larg = (fora + dentro) / 2, abs(fora - dentro)
+        _ceu(f'ceu_dentro_{nome}', ((X0 + XF) / 2, dentro, 12), (abs(XF - X0), 0.3, 26), de, ate)
+        _ceu(f'ceu_fora_{nome}', ((XV + XF) / 2, fora, 12), (abs(XF - XV), 0.3, 26), de, ate)
+        _ceu(f'ceu_vao_{nome}', ((X0 + XV) / 2, y + s * 2.8, 12), (abs(XV - X0), 0.3, 26), de, ate)
+        _ceu(f'ceu_fundo_{nome}', (XF, meio, 12), (0.3, larg, 26), de, ate)
+        caixa(f'teto_fora_{nome}', (abs(XF - X0), larg, 0.3), ((X0 + XF) / 2, meio, 25), mat('vao_ceu_alto', ate, 0.5, emissao=1.5), chanfro=0)
+
+    def area(y, s):                                                        # retângulo (x0, x1, y0, y1) de cada lugar, já aberto
+        a, b = sorted((y - s * 2.8, y + s * LADO))
+        return X0, XF, a, b
+
+    def dentro_vao(x, yy, y):                                             # no vãozinho junto da porta, só a largura da porta
+        return x > XV and abs(yy - y) > 2.6
+
+    # a neve: chão de neve de verdade (snow_02 numa malha com montes), pinheiros prontos do Poly Haven (versão leve), pedras, flocos caindo
+    def h_neve(x, yy):
+        d = X0 - x
+        sobe = min(1.0, max(0.0, (d - 1.5) / 6.0))
+        borda = max(0.0, abs(yy - (yn - LADO / 2 + 1.4)) - 4.5) * 0.25        # a neve sobe nas bordas, como um vale
+        return sobe * (0.55 + 0.55 * NZ.noise(V((x * 0.16, yy * 0.30, 3.0))) + 0.25 * NZ.noise(V((x * 0.6, yy * 0.6, 7.0))) + borda) + max(0.0, d - 38) * 0.22
+    neve = V18._mat_tex('neve_real', 'snow_02', 0.09, (1.0, 1.0, 1.0))
+    # neve branca [usuário, 26/12/2026: "deixe a neve branca"]: a cor da textura vai quase toda para branco; o relevo (normal) continua
+    nb = neve.node_tree
+    bs = nb.nodes['Principled BSDF']
+    mx = [n for n in nb.nodes if n.bl_idname == 'ShaderNodeMix'][0]
+    mx.blend_type, mx.inputs['Factor'].default_value = 'MIX', 0.85
+    mx.inputs[7].default_value = (0.97, 0.98, 1.0, 1)
+    bs.inputs['Subsurface Weight'].default_value = 0.25
+    bs.inputs['Roughness'].default_value = 0.55
+    for l in list(nb.links):
+        if l.to_socket == bs.inputs['Roughness']:
+            nb.links.remove(l)
+    x0, x1, y0, y1 = area(yn, -1)
+    _terreno('neve_chao', x0, x1, y0, y1, 0.35, h_neve, lambda x, yy: 0).data.materials.append(neve)
     r = random.Random(5)
-    for i in range(26):
-        forma('neve_monte', 'esfera', (-(LARG + 2.0 + 52 * i / 26), y + r.uniform(-2.2, 2.2), 0), neve, (r.uniform(1.5, 3.0), r.uniform(1.0, 1.6), r.uniform(0.4, 0.9)),
-              radius=1.0, segments=24, ring_count=12)
-    for i, dx in enumerate((9, 15, 22, 30, 38, 47)):
-        modelo('pinheiro', r.uniform(6, 10), (-(LARG + dx), y + (1.6 if i % 2 else -1.6), 0), (0, 0, r.uniform(0, 6.3)), nome=f'pinheiro{i}')
+    for i in range(14):                                                    # pinheiros nevados na borda de fora e no fundo; o meio fica aberto
+        k, v = ('fir_tree_01', 'pine_tree_01')[i % 2], 'abc'[i % 3]
+        x = -(LARG + 6 + 3.4 * i + r.uniform(-1, 1))
+        yy = yn - LADO + 2.5 + r.uniform(0, 3.5) if i % 3 else yn - LADO + 6.5 + r.uniform(0, 2.0)
+        MG.poe(kit_arvore(k, v), (x, yy, h_neve(x, yy) - 0.4), r.uniform(0, 6.3), r.uniform(0.24, 0.34), nome=f'pinheiro{i}')
+    for i, dx in enumerate((5.5, 9.5, 14, 21, 26, 33)):
+        x, yy = -(LARG + dx), yn - r.uniform(0.0, 9.0)
+        MG.poe(kit_pecas('rock_09')[0], (x, yy, h_neve(x, yy) - 0.05), r.uniform(0, 6.3), r.uniform(4.0, 9.0), nome=f'pedra_neve{i}')
     OBJ['flocos'] = []
-    for i in range(70):
-        o = forma('floco', 'esfera', (-(LARG + r.uniform(1, 30)), y + r.uniform(-2.6, 2.6), r.uniform(0, 12)), mat('neve_floco', '#ffffff', 0.4, emissao=0.6), radius=r.uniform(0.05, 0.11), segments=8, ring_count=4)
+    for i in range(110):
+        o = forma('floco', 'esfera', (-(LARG + r.uniform(1, 30)), yn + r.uniform(-LADO + 0.5, 2.6), r.uniform(0, 12)), mat('neve_floco', '#ffffff', 0.4, emissao=0.6), radius=r.uniform(0.05, 0.11), segments=8, ring_count=4)
         z0, v = o.location.z, r.uniform(1.0, 2.0)
         for t in (30.0, 33.0):
             o.location.z = (z0 - v * (t - 30.0)) % 12
             o.keyframe_insert('location', index=2, frame=f_de(t))
     luz('neve_l', 'SUN', (0, 0, 0), (0, 0, 0), 0.1, {'salao': (0.0, (1, 1, 1))})
-    luz('neve_l2', 'AREA', (-(LARG + 14), y, 18), (-(LARG + 14), y, 0), 20.0, {'salao': (6000, (0.85, 0.92, 1.0))})
-    # o campo da privada [usuário, 26/12/2026]: grama verde baixinha, morrinho de terra e a privada em cima; campo aberto e calmo
-    y = y_porta(BOLAS[1])
-    chao_plano('campo_chao', (54, 5.6), (-(LARG + 27.5), y, 0.02), _gramado('grama_campo', '#78d24e'))
-    terra = V18._mat_tex('terra_morro', 'dirt_aerial_03', 0.5, (0.85, 0.7, 0.55))
-    forma('morrinho', 'esfera', (-(LARG + 11.0), y, -0.6), terra, (3.2, 2.2, 1.6), radius=1.0, segments=48, ring_count=24)
-    forma('morrinho_grama', 'esfera', (-(LARG + 11.0), y, -0.62), _gramado('grama_campo', '#78d24e'), (3.6, 2.5, 1.1), radius=1.0, segments=48, ring_count=24)
-    modelo('privada', 2.6, (-(LARG + 11.0), y, 0.95), (0, 0, math.pi / 2), nome='privada_campo')
-    for i, dx in enumerate((24, 33, 45)):
-        forma('morro_longe', 'esfera', (-(LARG + dx), y + (1.5 if i % 2 else -1.5), -1.5), _gramado('grama_longe', '#64be44'), (6, 2.4, 3.0), radius=1.0, segments=32, ring_count=16)
-    luz('campo_l', 'AREA', (-(LARG + 12), y, 18), (-(LARG + 12), y, 0), 20.0, {'salao': (5000, (1.0, 0.95, 0.85))})
-    for yy in (y_porta(NEVE[1]) + 2.8, y_porta(BOLAS[1]) + 2.8, y_porta(NEVE[1]) - 2.8):
+    luz('neve_l2', 'AREA', (-(LARG + 14), yn - 4, 18), (-(LARG + 14), yn - 4, 0), 26.0, {'salao': (8000, (0.85, 0.92, 1.0))})
+    # o campo: grama de verdade (leafy_grass) com milhares de fiapos de grama baixinha (grass_bermuda, Poly Haven), dentes-de-leão, flores, pedrinhas
+    # e o morrinho com terra em cima onde está a privada
+    MX, MY = -(LARG + 11.0), yc
+
+    def h_campo(x, yy):
+        d = X0 - x
+        sobe = min(1.0, max(0.0, (d - 1.5) / 6.0))
+        morro = 1.7 * math.exp(-((x - MX) ** 2 + (yy - MY) ** 2) / (2 * 1.9 ** 2))
+        longe = 1.2 * (1 + NZ.noise(V((x * 0.05, yy * 0.08, 5.0)))) * min(1.0, max(0.0, (d - 26) / 20))      # colinas suaves ao fundo
+        return sobe * (0.25 + 0.3 * NZ.noise(V((x * 0.10, yy * 0.18, 11.0)))) + morro + longe
+
+    def na_terra(x, yy):
+        return (x - MX) ** 2 + (yy - MY) ** 2 < 1.55 ** 2
+    grama = V18._mat_tex('campo_real', 'leafy_grass', 0.10, (0.75, 1.15, 0.55))
+    terra = V18._mat_tex('terra_morro', 'dirt_aerial_03', 0.35, (0.85, 0.7, 0.55))
+    x0, x1, y0, y1 = area(yc, 1)
+    ch = _terreno('campo_chao', x0, x1, y0, y1, 0.3, h_campo, lambda x, yy: 1 if na_terra(x, yy) else 0)
+    ch.data.materials.append(grama)
+    ch.data.materials.append(terra)
+
+    def dens(x, yy):                                                       # onde nasce grama: muita perto, menos longe; nada na terra do morrinho
+        if na_terra(x, yy) or dentro_vao(x, yy, yc):
+            return 0.0
+        return max(0.25, 1.0 - (X0 - x) / 40.0)
+    _grama(ch, dens, GRAMA_DENS, 31)
+    modelo('privada', 2.6, (MX, MY, h_campo(MX, MY) - 0.05), (0, 0, math.pi / 2), nome='privada_campo')
+    fl = (X0 - 1.5, -(LARG + 32), yc - 2.6, yc + LADO - 1.0)
+    _espalha(['dandelion_01', 'flower_ursinia'], 45, fl, h_campo, (0.9, 1.3), 22, lambda x, yy: dens(x, yy) == 0, 'flor_campo')
+    _espalha(['rock_09'], 10, fl, h_campo, (3.0, 6.0), 23, lambda x, yy: dens(x, yy) == 0, 'pedrinha')
+    luz('campo_l', 'AREA', (-(LARG + 12), yc + 4, 18), (-(LARG + 12), yc + 4, 0), 26.0, {'salao': (12000, (1.0, 0.97, 0.88))})
+    for yy in (yn + 2.8, yc + 2.8, yn - 2.8):
         caixa('divisa', (0.6, 0.3, 12.6), (-(LARG + 0.7), yy, 6.3), pw, chanfro=0)
     xm = LARG + 6.5
     y = y_porta(MONSTRO[1])
@@ -750,6 +987,8 @@ def navio(cena):
     # a vara de pesca (modelo pronto) presa na amurada, a ponta lá fora em cima do mar
     vara = modelo('vara', 16.0, (19.0, 0, 0.6), (0, 0, math.pi / 2), nome='vara')
     OBJ['ponta'] = ponta_de(vara)
+    bpy.context.view_layer.update()
+    OBJ['vara_base'] = min((bpy.data.objects[n].matrix_world @ v.co for n in vara['malhas'] for v in bpy.data.objects[n].data.vertices), key=lambda p: p.z)
     modelo('navio', 260.0, (-900, 400, -12), (0, 0, 0.5), 'x', nome='navio_longe')       # o cruzeiro inteiro, para o plano de longe
     linha = forma('linha', 'cilindro', tuple(OBJ['ponta']), mat('lona_linha', '#f2f2f2', 0.5), radius=0.03, depth=1.0, vertices=6)
     for v in linha.data.vertices:                                          # origem no alto: escalar em z desce a linha
