@@ -636,7 +636,7 @@ def sala3(cena):
         # movimento leves"]
         OP.paredes('olho_parede', 8.45, 40.0, 10.0, 10.0, tudo, mat('olho_breu', '#07060a', 0.8))     # largo e alto: o rosto não atravessa nada
         tudo.append(caixa('olho_breu_fundo', (10.0, 0.3, 10.0), (0.0, 40.0, 5.0), mat('olho_breu', '#07060a', 0.8), chanfro=0))
-        vh = OP.velho('d56a7cdda5e9452b847a8139d939b4d3', (0.0, 12.0, 3.5), 6.7)     # um pouco maior [usuário, 26/12/2026: "Um pouco maior o rosto dele"]
+        vh = OP.velho('d56a7cdda5e9452b847a8139d939b4d3', (0.3, 14.0, 3.5), 7.8)   # mais para o fundo (lugar para o braço) e maior na mesma medida     # um pouco maior [usuário, 26/12/2026: "Um pouco maior o rosto dele"]
         OP.velho_anima(vh, 1, F_OLHO, QPS)
         tudo += vh['tudo']
     elif os.environ.get('S20_PORTA_B', '').startswith('modelo:'):
@@ -669,6 +669,11 @@ def sala3(cena):
     OP.so_entre([luz('olho_l', 'AREA', (0.3, 7.6, 5.2), (0.0, 11.4, 3.4), 2.0, {'sala': (220, (1.0, 0.9, 0.8))}, sombra=False, nevoa=0.0),
                  luz('olho_rim', 'POINT', (-1.2, 8.6, 6.2), (0, 0, 0), 0.4, {'sala': (160, (0.75, 0.85, 1.0))}, sombra=False, nevoa=0.0)], 1, F_OLHO)
     abre(OBJ['sala_portas'][1], PORTA_B_BATE, -1)
+    if os.environ.get('S20_PORTA_B', 'velho') == 'velho':                   # a mão dele fecha a porta [usuário, 26/12/2026: "eu quero que ele feche a porta com a mão dele"]
+        import mao_velho as MV
+        OBJ['mao_velho'] = mv = MV.criar()
+        MV.anima(mv, OBJ['sala_portas'][1], 1, F_OLHO, QPS)
+        OP.so_entre(mv['tudo'], 1, 47)                                   # depois que a porta fecha, a mão (atrás dela) some
     # atrás da porta C (o cruzeiro): o mar aberto e, no fim, o olho do peixão
     # mar aberto de verdade atrás da parede das portas (sem corredor): o mar até o horizonte e o céu inteiro
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 160, -1.4))

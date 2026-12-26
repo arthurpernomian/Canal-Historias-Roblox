@@ -706,6 +706,9 @@ def velho_anima(V_, f0, f1, qps, semente=8, t_abre=0.75):
         esp.append((t, r.choice((-1, 1))))
         t += r.uniform(0.35, 0.8)
     g = V_['gira']
+    import os
+    if os.environ.get('S20_ABRE_BOCA', '0') != '1':                          # sem a boca aberta [usuário, 26/12/2026: "tire esse sorriso bangela"]
+        t_abre = 999.0
     fa = int(round(t_abre * qps)) + 1                                        # a boca abre em 3 quadros
     for f in range(f0, f1 + 1):
         u = min(1.0, max(0.0, (f - fa) / 3.0))
