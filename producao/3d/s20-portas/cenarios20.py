@@ -636,7 +636,7 @@ def sala3(cena):
         # movimento leves"]
         OP.paredes('olho_parede', 8.25, 40.0, 3.5, 6.7, tudo, mat('olho_breu', '#07060a', 0.8))
         tudo.append(caixa('olho_breu_fundo', (6.0, 0.3, 8.0), (0.0, 40.0, 3.5), mat('olho_breu', '#07060a', 0.8), chanfro=0))
-        vh = OP.velho('d56a7cdda5e9452b847a8139d939b4d3', (0.0, 11.6, 3.5))
+        vh = OP.velho('d56a7cdda5e9452b847a8139d939b4d3', (0.0, 12.0, 3.5), 6.7)     # um pouco maior [usuário, 26/12/2026: "Um pouco maior o rosto dele"]
         OP.velho_anima(vh, 1, F_OLHO, QPS)
         tudo += vh['tudo']
     elif os.environ.get('S20_PORTA_B', '').startswith('modelo:'):
