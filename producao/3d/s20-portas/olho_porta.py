@@ -496,7 +496,7 @@ def velho(uid, cabeca, alt_rosto=5.6):
             d += V((0, -0.03, 0.07)) * (h / 3.85) * wb
         sk.data[i].co = inv @ (p + d) if d.length > 1e-6 else v.co
     sk.value = 1.0
-    SORRISO = os.environ.get('S20_SORRISO', '0') == '1'                    # sem sorriso [usuário, 26/12/2026: "Tire o sorriso. Volte para o sem sorriso"]
+    SORRISO = os.environ.get('S20_SORRISO', '1') == '1'                    # o sorriso aberto, sem dentes [usuário, 26/12/2026: "Eu quero o sorriso, mas sem o dente"]
     sk.value = 1.0 if SORRISO else 0.0
     boca_objs = _boca_aberta(rosto, gira, ez, bz, h, 1.0) if SORRISO else []   # o sorriso aberto fica guardado (S20_SORRISO=1)
     boca_objs += _fio_gancho(rosto, gira, pts, h)
@@ -577,6 +577,7 @@ def _fio_gancho(rosto, gira, pts, h):
 def _boca_aberta(rosto, gira, ez, bz, h, s):
     """O sorriso bem aberto [usuário, 26/12/2026: "Quero um sorriso bem aberto"]: os lábios se afastam (forma na malha) e por dentro entra uma boca
     escura com gengiva e duas fileiras de dentes de velho (amarelados, alguns faltando), presa à cabeça. Medido na cabeça já no lugar."""
+    import os
     from mathutils.bvhtree import BVHTree
     k = h / 3.85
     W = 0.47 * k                                                             # meia largura da boca aberta (passa um pouco dos cantos do sorriso)
@@ -623,7 +624,7 @@ def _boca_aberta(rosto, gira, ez, bz, h, s):
         u = -1 + 2 * j / n
         zs, zi = linha(u)
         x = u * W
-        vs += [na_pele(x, zs, -0.004 * k), na_pele(x, zi, -0.004 * k)]          # por cima da pele esticada entre os lábios
+        vs += [na_pele(x, zs, -0.016 * k), na_pele(x, zi, -0.016 * k)]          # por cima da pele esticada entre os lábios
     for j in range(n):
         fs.append((2 * j, 2 * j + 2, 2 * j + 3, 2 * j + 1))
     m_boca = bpy.data.meshes.new('velho_boca')
@@ -632,7 +633,7 @@ def _boca_aberta(rosto, gira, ez, bz, h, s):
     bpy.context.scene.collection.objects.link(boca)
     mb, nb = _mat('velho_boca_dentro')
     bb = nb.nodes['Principled BSDF']
-    bb.inputs['Base Color'].default_value, bb.inputs['Roughness'].default_value = _rgb('#1c0507'), 0.4
+    bb.inputs['Base Color'].default_value, bb.inputs['Roughness'].default_value = _rgb('#0e0304'), 0.5
     m_boca.materials.append(mb)
     objs = [boca]
     # 3) gengiva e dentes: fileira de cima colada no lábio de cima, de baixo no de baixo; amarelados, de tamanhos diferentes, alguns faltando
@@ -644,7 +645,8 @@ def _boca_aberta(rosto, gira, ez, bz, h, s):
     bd.inputs['Base Color'].default_value, bd.inputs['Roughness'].default_value = _rgb('#e2d3ae'), 0.22
     bd.inputs['Coat Weight'].default_value = 0.6
     r = random.Random(13)
-    for cima, qtd, alt in ((True, 14, 0.085), (False, 12, 0.065)):
+    DENTES = os.environ.get('S20_DENTES', '0') == '1'                       # sem dentes nem gengiva: só a boca escura
+    for cima, qtd, alt in (((True, 14, 0.085), (False, 12, 0.065)) if DENTES else ()):
         for j in range(qtd):
             u = -0.88 + 1.76 * (j + 0.5) / qtd
             if r.random() < 0.12:
