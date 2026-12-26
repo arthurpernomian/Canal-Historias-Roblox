@@ -363,3 +363,46 @@ def so_entre(objs, f0, f1):
         for f, h in ((1, f0 > 1), (f0, False), (f1 + 1, True)):
             o.hide_render = h
             o.keyframe_insert('hide_render', frame=f)
+
+
+def gigante_modelo(uid, cabeca, alt_cabeca=4.6, frac_cabeca=0.13):
+    """Outro gigante na porta B, para comparar [usuário, 26/12/2026: "Mande outros modelos de gigante velho"]: importa um modelo grátis já baixado
+    (cache do Sketchfab), põe de frente para a sala e escala para a cabeça (o pedaço de cima, frac_cabeca da altura) ter alt_cabeca e ficar em cabeca."""
+    import os
+    arq = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'kromo3d-cache', 'sketchfab', uid, 'scene.gltf')
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=arq)
+    novos = [o for o in bpy.data.objects if o not in antes]
+    raiz = bpy.data.objects.new('gigante_' + uid[:6], None)
+    bpy.context.scene.collection.objects.link(raiz)
+    for o in novos:
+        if o.parent is None:
+            o.parent = raiz
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ V(c) for o in novos if o.type == 'MESH' for c in o.bound_box]
+    zmin, zmax = min(p.z for p in pts), max(p.z for p in pts)
+    cx, cy = sum(p.x for p in pts) / len(pts), sum(p.y for p in pts) / len(pts)
+    h = zmax - zmin
+    s = alt_cabeca / (frac_cabeca * h)
+    raiz.scale = (s, s, s)
+    zc = zmax - frac_cabeca * h * 0.5
+    raiz.location = V(cabeca) - V((cx * s, cy * s, zc * s))
+    bpy.context.view_layer.update()
+    return raiz, [o for o in novos if o.type == 'MESH']
+
+
+def treme_tudo(raiz, f0, f1, qps, semente=4):
+    """Espasmos no modelo inteiro (trancos curtos de lado e de inclinação), para os que não têm esqueleto do rosto."""
+    r = random.Random(semente)
+    base = raiz.rotation_euler.copy()
+    t, marcas = (f0 - 1) / qps, []
+    while t < (f1 - 1) / qps:
+        marcas.append(t)
+        t += r.uniform(0.3, 0.8)
+    for f in range(f0, f1 + 1):
+        t = (f - 1) / qps
+        k = max([m for m in marcas if m <= t] or [-9])
+        u = max(0.0, 1 - (t - k) / 0.12)
+        rr = random.Random(int(k * 1000))
+        raiz.rotation_euler = (base.x + 0.05 * u * rr.uniform(-1, 1), base.y + 0.22 + 0.12 * u * rr.choice((-1, 1)), base.z + 0.06 * u * rr.uniform(-1, 1))
+        raiz.keyframe_insert('rotation_euler', frame=f)
