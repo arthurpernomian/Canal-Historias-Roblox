@@ -83,12 +83,12 @@ CusterkMC e a letra de gibi do Dusk (lista em `analises/10-formatos/aventura-sob
 
 ## 7. O S20 ("Escolha uma porta")
 
-O esqueleto do S20 está certo. A análise propôs [proposta, nada aplicado sem o usuário]:
+**O S20 fica como está** [usuário, 26/12/2026: "Não precisa. deixa o s20 assim. vamos mudar os proximos daqui para frente"]: nada abaixo é aplicado nele, nem as falas, nem o ritmo, nem a conferência nova. Fica como lição para os próximos. A análise tinha proposto:
 1. Abrir no rosto assustado do Kromo e recuar até os três e as portas com o relógio, num plano só de 2 a 3 s.
 2. 35 a 45 cortes por minuto nas ligações e nos gritos; planos longos só no salão e na corrida final.
 3. O relógio (o círculo que esvazia) em 4 momentos e três luzes na porta de saída, uma por amigo.
 4. **Três falas quase traduzidas da referência** ("faz o maior barulho que você puder", "passa por baixo do [amigo]! Confia!", "saímos com um
-   segundo sobrando"): **pendente do usuário** reescrever e regravar.
+   segundo sobrando"): ficam no S20 [usuário]. Nos próximos, nenhuma fala com o mesmo sentido e a mesma forma de uma referência.
 5. O Teteu repete no fim uma frase dele do começo.
 6. Pausas abaixo de 0,6 s.
 
@@ -96,6 +96,5 @@ O esqueleto do S20 está certo. A análise propôs [proposta, nada aplicado sem 
 
 - Quando (e se) usar o formato além do S20.
 - Os cortes: 15 a 22 (padrão) e 35 a 45 nas trocas de diálogo.
-- As 3 falas do S20.
 - **Conflitos da revisão (R09):** a regra "o monstro em 4 a 6 planos de detalhe" não serve a uma aventura sem criatura; aqui ela vale **só**
   quando houver uma ameaça viva.
