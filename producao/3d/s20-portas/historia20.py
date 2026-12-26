@@ -80,6 +80,25 @@ def capitao(nome):
 QUEM['capitao'] = capitao
 for k in range(1, 6):
     QUEM[f'al{k}'] = QUEM[('colega1', 'colega2', 'colega3', 'colega4', 'lia')[k - 1]]
+# a escola inteira: 24 alunos (os 5 de antes + 19 novos), roupas, cabelos e peles variados [usuário, 26/12/2026: "corrige a escola junto na v6";
+# a regra das ações reais: "a escola inteira" = 20 a 30 pessoas na tela]
+_G10 = G20.G10
+_PELES = ('#f1c7a5', '#e8a878', '#c98a5a', '#a86a42', '#7a4a2c', '#f6d2b8', '#d99a6c')
+_MENINOS = [('#e2483a', '#2c3650', _G10.curto, 'castanho'), ('#3fb37a', '#3a3a44', G20.G.tigela, 'negro'), ('#f08a2a', '#34405c', _G10.curto, 'loiro'),
+            ('#7a5ad8', '#2a2a30', G20.G.tigela, 'chocolate'), ('#e9e9ee', '#1f2f6a', _G10.curto, 'negro'), ('#2ab0c8', '#4a3a2c', _G10.curto, 'chocolate'),
+            ('#d8c22a', '#2c3650', G20.G.tigela, 'castanho'), ('#c83a7a', '#34343c', _G10.curto, 'noite'), ('#5a7a2a', '#3a3d5c', G20.G.tigela, 'loiro'),
+            ('#1f4fa8', '#7a5a34', _G10.curto, 'castgris')]
+_MENINAS = [('chocolate', '#7fd0a0', '#3a9a6a', '#2c3a4a', '#ff6a6a'), ('negro', '#f6a85a', '#d0783a', '#3a2c2c', '#3a7ae8'), ('loiro', '#ff9ac0', '#e06a98', '#3a3560', '#ffd23a'),
+            ('castanho', '#8ac0f6', '#4a88d0', '#2a3050', '#ff8a3a'), ('noite', '#f6e07a', '#d0b03a', '#3a3a3a', '#d8283e'), ('chocolate', '#c0a0f0', '#8a60d0', '#2c2a4a', '#3ad8a8'),
+            ('castanho', '#f07a7a', '#c04a4a', '#30303a', '#fbf2e0'), ('loiro', '#7ae0e0', '#3aa8b0', '#2a3a48', '#ff7aa8'), ('negro', '#f0f0f0', '#9aa0b0', '#2a2a3a', '#e84a3a')]
+ALUNOS = ['al1', 'al2', 'al3', 'al4', 'al5']
+for _k, _m in enumerate(_MENINOS):
+    QUEM[f'es{_k}'] = (lambda m, pe: (lambda nome: _G10.colega(nome, m[0], m[1], m[2], m[3], pe)))(_m, _PELES[_k % len(_PELES)])
+    ALUNOS.append(f'es{_k}')
+for _k, _m in enumerate(_MENINAS):
+    QUEM[f'ea{_k}'] = (lambda m: (lambda nome: _G10.aluna(nome, _G10.liso_franja, m[0], m[1], m[2], m[3], m[4])))(_m)
+    M.MODELO[f'ea{_k}'] = ('castanho', ('suave', 'suave'))
+    ALUNOS.append(f'ea{_k}')
 for n in QUEM:
     M.MODELO.setdefault(n, ('castanho', ('classico', 'classica')))
 for n in ('inspetora', 'inspetora2', 'inspetora_estica', 'al2', 'al4', 'al5'):
@@ -658,6 +677,53 @@ def susto(t, base=None):
 CHAO = float(os.environ.get('S20_CHAO', '-1.7'))                 # sentado no chão: o corpo desce até o quadril encostar
 CHAO_CARA = 4.3 + CHAO                                          # a altura da cara sentado
 
+def _lugares_escola():
+    """Onde cada aluno senta: 3 em cada um dos 4 bancos (lado -X) e o resto no chão, encostado nos armários do outro lado."""
+    banco = [(-5.6, y + dy) for y in (-22, -12, 2, 14) for dy in (-2.0, 0.0, 2.0)]
+    chao = [(5.6, y) for y in (-25.0, -22.0, -19.0, -16.0, -13.0, -10.0, -1.0, 2.0, 5.0, 8.0, 11.0, 14.0)]
+    import random as _r
+    r = _r.Random(20)
+    nomes = list(ALUNOS)
+    r.shuffle(nomes)
+    return [(n, p, 'banco') for n, p in zip(nomes[:12], banco)] + [(n, p, 'chao') for n, p in zip(nomes[12:], chao)]
+
+
+LUGARES_ESCOLA = _lugares_escola()
+
+
+def turma(senta=None, caras=('choque',)):
+    """A escola inteira. senta = t em que todos sentam juntos (com uma diferença de até 0,15 s); None = já sentados."""
+    import random as _r
+    r = _r.Random(7)
+    out = {}
+    for k, (n, (x, y), onde) in enumerate(LUGARES_ESCOLA):
+        giro = CAI if onde == 'banco' else CAI + PI                       # de frente para o meio do corredor
+        z = 0.0 if onde == 'banco' else CHAO
+        cara = [(0, caras[k % len(caras)])]
+        if senta is None:
+            out[n] = ator(em((x, y), giro), z=z, cara=cara, gestos=[g(-1, **SENTA)])
+        else:
+            ts = senta + r.uniform(0, 0.15)
+            out[n] = ator(em((x, y), giro), z=0.0, cara=cara, gestos=[g(-1), g(ts, **SENTA)])
+            if onde == 'chao':
+                TS_CHAO[n] = (x, y, ts)
+    return out
+
+
+TS_CHAO = {}
+
+
+def desce_chao(ctx, f, t):
+    """Quem senta no chão desce o corpo junto com as pernas dobrando (o quadril encosta no chão), sem afundar antes."""
+    for n, (x, y, ts) in TS_CHAO.items():
+        J = ctx['J'].get(n)
+        if not J:
+            continue
+        u = min(1.0, max(0.0, (t - ts) / 0.3))
+        J['raiz'].location = (x, y, CHAO * (3 * u * u - 2 * u * u * u))
+        M.chave(J['raiz'], 'location', f)
+
+
 H = [
     # 1. a sala das três portas --------------------------------------------------------
     # a abertura como a do Jake's World: a reação primeiro, depois o relógio [usuário, 26/12/2026: "O começo tem que ser a reação do Kromo e dos
@@ -778,16 +844,16 @@ H = [
     plano(75.71, 77.36, 'escola', [(2.0, -0.5, 6.0), (2.3, -1.0, 6.2)], [(7.5, -6.0, 7.8), (7.5, -6.0, 7.9)], (24, 28), (0, 0), 220, 1, clima='dentro', nome='P37 tocou o sinal', soco=[(76.0, 0.07)],
           acao=toca(76.0, 77.3),
           quem=dict(leo=ator(em((5.2, -5.0), gf((1.0, -0.3))), cara=[(0, 'travesso')], gestos=[g(-1), g(75.9, ombro_d=3.1, abre_d=0.2)]))),
-    plano(77.37, 78.79, 'escola', [(-0.5, 14.0, 6.0), (0.0, 12.0, 6.5)], [(-6.0, -6.0, 2.0), (-6.0, -10.0, 2.0)], (20, 22), (0, 0), 220, 1, clima='dentro', nome='P38 todo mundo sentou',
-          acao=toca(77.37, 78.0),
-          quem={f'al{k}': ator(em((-5.6, y), CAI + PI), cara=[(0, 'choque')], gestos=[g(-1), g(77.55 + 0.08 * k, **SENTA)]) for k, y in ((1, -24.0), (2, -20.5), (3, -13.5), (4, -10.0), (5, 1.0))}),
+    plano(77.37, 78.79, 'escola', [(0.0, 16.5, 6.8), (0.0, 14.5, 7.2)], [(-0.5, -6.0, 1.6), (-0.5, -10.0, 1.6)], (17, 18), (0, 0), 220, 1, clima='dentro', nome='P38 todo mundo sentou',
+          acao=junto(toca(77.37, 78.0), desce_chao),
+          quem=turma(senta=77.55)),     # a escola inteira senta junta [usuário, 26/12/2026: "corrige a escola junto na v6"]
     plano(78.85, 80.58, 'escola', [(0.0, -16, 4.0), (0.0, -24, 3.6)], [(0, -4, 3.6), (0, -12, 3.6)], (22, 24), (0, 0), 220, 1, clima='dentro', nome='P39 so o leo de pe',
           quem=dict(leo=ator(trilha=anda((2.0, 2.0), (1.0, -16), 78.85, 80.6), cara=[(0, 'choque'), (80.0, 'panico')], gestos=[g(-1, **CORRE)]),
-                    **{f'al{k}': ator(em((-5.6, y), CAI + PI), cara=[(0, 'choque')], gestos=[g(-1, **SENTA)]) for k, y in ((3, -13.5), (4, -10.0), (5, 1.0))})),
+                    **turma())),
     plano(80.58, 83.38, 'escola', [(-3.0, -22, 1.6), (-2.0, -26, 1.8)], [(0, 0, 7.0), (0, -8, 7.0)], (18, 20), (0, 0), 180, 1, clima='dentro', nome='P40 o pescoco atras', soco=[(81.5, 0.06)],
           acao=cabeca_vai('inspetora', [(80.58, 'casa'), (81.0, 'casa'), (82.2, atras_de('leo', (-1.6, 2.6, 1.2)))]),
           quem=dict(leo=ator(trilha=anda((1.0, -10), (0.5, -27), 80.58, 83.3), cara=[(0, 'panico')], gestos=[g(-1, **CORRE)]),
-                    inspetora=ator(em((0, 12), 0), cara=[(0, 'maldoso')], gestos=[g(-1)]))),
+                    inspetora=ator(em((0, 12), 0), cara=[(0, 'maldoso')], gestos=[g(-1)]), **turma(caras=('choque', 'panico')))),
     plano(83.44, 85.21, 'escola', [(1.5, -18, 5.0), (1.0, -21, 5.0)], [(0, -31.4, 4.3), (0, -31.4, 4.3)], (26, 30), (0, 0), 220, 1, clima='dentro', nome='P41 por aqui', soco=[(84.35, 0.06)],
           acao=uma_vez(lambda ctx: C.abre(C.OBJ['vermelha_escola'], [(83.45, 0.0), (83.75, 0.95)], 1)),
           quem=dict(kromo=ator(em((0, -31.6), PI), cara=[(0, 'uau'), (84.35, 'berro')], fala=(84.35, 85.19), gestos=[g(-1), g(84.3, ombro_e=2.6, abre_e=0.5)]))),
