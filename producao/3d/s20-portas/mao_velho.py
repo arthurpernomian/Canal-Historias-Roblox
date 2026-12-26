@@ -14,7 +14,9 @@ UID = 'eae97cc2a742413cb5338ab942b12c1e'
 HINGE = V((-1.7, 8.05, 0.0))                        # a dobradiça da porta B (cenarios20.porta: pos (0, 8), giro π, lado −1)
 KNOB0 = V((1.292, 8.29, 3.10))                      # a maçaneta de dentro com a porta fechada
 COMP = float(os.environ.get('S20_MAO', '2.4'))      # o comprimento da mão (gigante, mas cabendo no vão)
-T_SAI, T_PEGA, T_FECHA = 0.80, 1.12, 1.24          # sai do escuro, chega na maçaneta, os dedos fecham
+T_SAI, T_PEGA, T_FECHA = 1.04, 1.18, 1.28          # sai do escuro, chega na borda da porta, os dedos fecham
+PELE = (0.80, 0.62, 0.58, 1.0)                      # o tom de cera do rosto (linear)
+BORDA0 = V((1.7, 8.05, 3.3))                        # o meio da borda solta da porta B, fechada
 
 
 def criar():
@@ -58,10 +60,15 @@ def criar():
             bs = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
             if bs and bs.inputs['Base Color'].links:
                 lk = bs.inputs['Base Color'].links[0]
-                hs = nt.nodes.new('ShaderNodeHueSaturation')
-                hs.inputs['Hue'].default_value, hs.inputs['Saturation'].default_value, hs.inputs['Value'].default_value = 0.5, 0.42, 2.1
+                hs = nt.nodes.new('ShaderNodeHueSaturation')              # tira a cor morena e fica só o relevo de claro e escuro
+                hs.inputs['Saturation'].default_value, hs.inputs['Value'].default_value = 0.0, 2.3
                 nt.links.new(lk.from_socket, hs.inputs['Color'])
-                nt.links.new(hs.outputs['Color'], bs.inputs['Base Color'])
+                mx = nt.nodes.new('ShaderNodeMix')                         # e pinta com o tom de cera do rosto [usuário: "ajustes na cor"]
+                mx.data_type, mx.blend_type = 'RGBA', 'MULTIPLY'
+                mx.inputs['Factor'].default_value = 1.0
+                mx.inputs[7].default_value = PELE
+                nt.links.new(hs.outputs['Color'], mx.inputs[6])
+                nt.links.new(mx.outputs[2], bs.inputs['Base Color'])
                 bs.inputs['Subsurface Weight'].default_value = 0.3
     # os dedos: a animação dela vira uma faixa NLA com o tempo controlado (0 = aberta, 20 = fechada)
     ad = arm.animation_data
@@ -71,14 +78,14 @@ def criar():
     st = tr.strips.new('abre_fecha', 0, act)
     st.use_animated_time = True
     # o antebraço: um cilindro de pele que vai do pulso até o escuro
-    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.5, depth=1.0)
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.5, radius2=0.36, depth=1.0)     # o antebraço afina até o pulso
     braco = bpy.context.object
     braco.name = 'mao_braco'
     m = bpy.data.materials.get('olho_pele_braco') or bpy.data.materials.new('olho_pele_braco')
     m.use_nodes = True
     m['vestido'] = True
     b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value, b.inputs['Roughness'].default_value = (0.62, 0.46, 0.42, 1), 0.5
+    b.inputs['Base Color'].default_value, b.inputs['Roughness'].default_value = PELE, 0.5
     b.inputs['Subsurface Weight'].default_value = 0.3
     braco.data.materials.append(m)
     bpy.ops.object.shade_smooth()
@@ -102,39 +109,38 @@ def _suave(u):
 def anima(M, eixo, f0, f1, qps):
     """Quadro a quadro: a mão vai do escuro até a maçaneta, fecha os dedos, e depois gira junto com a porta em volta da dobradiça."""
     raiz, st, braco = M['raiz'], M['strip'], M['braco']
+    ombro = V()
     # o braço desce do alto, pelo lado esquerdo do vão, na frente da testa dele: não atravessa o rosto, a parede de cima nem a porta
-    ombro = V((-0.8, 13.5, 9.5))                                           # por cima da cabeça dele, escondido pela parede acima da porta
-    # a mão na maçaneta (porta fechada): palma virada para a porta (−Y), dedos para baixo; o modelo tem os dedos em +Z e a palma em ±X
-    pal = float(os.environ.get('S20_MAO_PALMA', '1'))
-    base = Matrix(((0, -1, 0), (-1, 0, 0), (0, 0, -1))).to_4x4() @ Matrix.Rotation(0 if pal > 0 else math.pi, 4, 'Z')
-    inicio = V((-0.9, 11.0, 9.0))                                           # escondida acima do vão até descer
+    ombro = V((-1.35, 11.2, -2.2))                                          # de baixo, no escuro (sem chão perto da porta): o braço sobe pelo vão
+    # os dedos dão a volta na borda solta da porta [usuário, 26/12/2026: "Ele tem que pegar na porta [...] Ele agarra a porta e fecha"; "quando
+    # toca em objeto [...] você tem que fazer, igual o negócio da corda"]: com a porta fechada, a palma encosta na face de dentro (palma para −Y),
+    # os dedos apontam para além da borda (+X) e se fecham em volta dela; o pulso e o braço ficam do lado de dentro, atrás da porta.
+    # O modelo tem os dedos em +Z e a palma em −X.
+    base = Matrix(((0, 0, 1), (1, 0, 0), (0, 1, 0))).to_4x4() @ Matrix.Rotation(math.radians(float(os.environ.get('S20_MAO_GIRO', '0'))), 4, 'Z')
+    alvo0 = BORDA0 + V((-0.05, 0.58, 0.35))                                 # no referencial da porta fechada
+    inicio0 = BORDA0 + V((-1.6, 1.2, -0.3))                                # vindo de dentro, atrás da porta
+    ombro0 = BORDA0 + V((-2.6, 2.6, -1.2))
     for f in range(f0, f1 + 1):
         t = (f - 1) / qps
         th = _porta_angulo(eixo, f)
         Rz = Matrix.Rotation(th, 4, 'Z')
-        knob = HINGE + (Rz @ (KNOB0 - HINGE).to_4d()).to_3d()
-        alvo = knob + (Rz @ V((0.0, 0.45, 0.0)).to_4d()).to_3d()               # a palma encosta na maçaneta pelo lado de dentro
-        rot_pega = Rz @ base
-        r0 = (Matrix.Rotation(math.radians(-60), 4, 'X') @ base)               # saindo do escuro, os dedos ainda meio para a frente
-        if t < T_SAI:
-            pos, rot = inicio, r0
-        elif t < T_PEGA:
-            u = _suave((t - T_SAI) / (T_PEGA - T_SAI))
-            pos = inicio.lerp(alvo, u)
-            rot = r0.to_quaternion().slerp(rot_pega.to_quaternion(), u).to_matrix().to_4x4()
-        else:
-            pos, rot = alvo, rot_pega
+        def mundo(q):
+            return HINGE + (Rz @ (q - HINGE).to_4d()).to_3d()
+        u = _suave((t - T_SAI) / (T_PEGA - T_SAI))
+        pos = mundo(inicio0.lerp(alvo0, u))
+        rot = Rz @ base
+        ombro = mundo(ombro0)
         raiz.matrix_world = Matrix.Translation(pos) @ rot @ Matrix.Scale(M['s'], 4)
         raiz.keyframe_insert('location', frame=f)
         raiz.keyframe_insert('rotation_euler', frame=f)
         raiz.keyframe_insert('scale', frame=f)
-        st.strip_time = 15.0 * _suave((t - T_PEGA + 0.04) / (T_FECHA - T_PEGA + 0.04))
+        st.strip_time = float(os.environ.get('S20_MAO_FECHA', '19')) * _suave((t - T_PEGA + 0.04) / (T_FECHA - T_PEGA + 0.04))
         st.keyframe_insert('strip_time', frame=f)
         # o antebraço: do pulso até o ombro no escuro
         pulso = raiz.matrix_world @ M['pulso']
         d = ombro - pulso
         braco.location = (pulso + ombro) / 2
-        braco.rotation_quaternion = V((0, 0, 1)).rotation_difference(d.normalized())
-        braco.scale = (0.20 * COMP, 0.20 * COMP, d.length)
+        braco.rotation_quaternion = V((0, 0, -1)).rotation_difference(d.normalized())   # a ponta fina (topo do cone) no pulso
+        braco.scale = (0.30 * COMP, 0.30 * COMP, d.length)
         for c in ('location', 'rotation_quaternion', 'scale'):
             braco.keyframe_insert(c, frame=f)

@@ -635,6 +635,8 @@ def sala3(cena):
         # o gigante velho [usuário, 26/12/2026: "Free old man head"; "Principalmente o olho dele vidrado e mexendo. Não rápido. Só um espasmos e
         # movimento leves"]
         OP.paredes('olho_parede', 8.45, 40.0, 10.0, 10.0, tudo, mat('olho_breu', '#07060a', 0.8))     # largo e alto: o rosto não atravessa nada
+        for o in [o for o in tudo if o.name.startswith('olho_parede') and o.location.z < 0.1]:   # sem chão perto da porta: o braço sobe do escuro
+            o.scale.y, o.location.y = (40.0 - 11.5), (11.5 + 40.0) / 2
         tudo.append(caixa('olho_breu_fundo', (10.0, 0.3, 10.0), (0.0, 40.0, 5.0), mat('olho_breu', '#07060a', 0.8), chanfro=0))
         vh = OP.velho('d56a7cdda5e9452b847a8139d939b4d3', (0.3, 14.0, 3.5), 7.8)   # mais para o fundo (lugar para o braço) e maior na mesma medida     # um pouco maior [usuário, 26/12/2026: "Um pouco maior o rosto dele"]
         OP.velho_anima(vh, 1, F_OLHO, QPS)
@@ -673,7 +675,7 @@ def sala3(cena):
         import mao_velho as MV
         OBJ['mao_velho'] = mv = MV.criar()
         MV.anima(mv, OBJ['sala_portas'][1], 1, F_OLHO, QPS)
-        OP.so_entre(mv['tudo'], 1, 47)                                   # depois que a porta fecha, a mão (atrás dela) some
+        OP.so_entre(mv['tudo'], 32, 47)                                   # depois que a porta fecha, a mão (atrás dela) some
     # atrás da porta C (o cruzeiro): o mar aberto e, no fim, o olho do peixão
     # mar aberto de verdade atrás da parede das portas (sem corredor): o mar até o horizonte e o céu inteiro
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 160, -1.4))

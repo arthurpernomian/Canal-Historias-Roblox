@@ -737,9 +737,13 @@ H = [
     # porta, a porta vai fechar de repente e a câmera vai virar bruscamente para os meninos assustados. Dentro da porta eu quero um olho gigante
     # assustador se mexendo"]: P01 de dentro da porta B, de frente para o olho (cenarios20: olho_porta), recuando até a porta aparecer inteira; ela
     # bate (1,38–1,50 s) e a câmera vira num chicote para os três, sentados no chão, que levam o susto virados para a porta. Depois o cronômetro.
-    plano(0.0, 1.75, 'sala3', [(0.0, 6.6, 3.4), (0.0, 1.2, 3.7)], [(0.0, 11.4, 3.4), (0.0, 8.0, 3.5)], (30, 18), (0, 0), 220, 1, clima='sala', nome='P01 o olho na porta B',
-          entra=False, soco=[(1.50, 0.09)]),
-    plano(1.77, 2.98, 'sala3', [(1.2, 3.9, 3.1), (0.8, 3.4, 3.3)], [(0.0, -1.0, 2.2), (0.0, -1.0, 2.3)], (18, 20), (0, 0), 220, 1, clima='sala', nome='P01b o susto',
+    plano(0.0, 1.0, 'sala3', [(0.0, 6.6, 3.4), (0.0, 2.6, 3.6)], [(0.0, 11.4, 3.4), (0.0, 9.0, 3.5)], (30, 20), (0, 0), 220, 0, clima='sala', nome='P01 o olho na porta B',
+          entra=False),
+    # a mão dele agarra a borda da porta e fecha [usuário, 26/12/2026: "eu quero que ele feche a porta com a mão dele"; "Ele agarra a porta e fecha"]:
+    # close do lado da sala, na borda solta da porta aberta; os dedos gigantes dão a volta na borda, puxam e a porta bate
+    plano(1.02, 1.47, 'sala3', [(-4.7, 6.2, 3.8), (-4.4, 5.9, 3.7)], [(-2.0, 4.8, 3.4), (-1.9, 5.0, 3.4)], (30, 34), (0, 0), 220, 1, clima='sala', nome='P01c a mao fecha a porta',
+          entra=False, soco=[(1.50, 0.09)], treme=0.004),
+    plano(1.49, 2.98, 'sala3', [(1.2, 3.9, 3.1), (0.8, 3.4, 3.3)], [(0.0, -1.0, 2.2), (0.0, -1.0, 2.3)], (18, 20), (0, 0), 220, 1, clima='sala', nome='P01b o susto',
           curva='bate', treme=0.012,
           quem=dict(kromo=ator(em((0, -1.2), PI + 0.1), z=CHAO, cara=[(0, 'choque'), (2.2, 'panico')], olha=[(0, 0, 10)], treme=0.025,
                                gestos=[g(-1, **SENTA, tronco=-0.45, ombro_d=1.9, ombro_e=1.9, abre_d=0.8, abre_e=0.8, cab=0.2), g(2.1, **SENTA, tronco=-0.25, ombro_d=1.2, ombro_e=1.2, abre_d=0.5, abre_e=0.5)]),
