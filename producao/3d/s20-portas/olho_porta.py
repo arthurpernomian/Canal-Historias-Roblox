@@ -496,9 +496,9 @@ def velho(uid, cabeca, alt_rosto=5.6):
             d += V((0, -0.03, 0.07)) * (h / 3.85) * wb
         sk.data[i].co = inv @ (p + d) if d.length > 1e-6 else v.co
     sk.value = 1.0
-    SORRISO = os.environ.get('S20_SORRISO', '1') == '1'                    # o sorriso aberto, sem dentes [usuário, 26/12/2026: "Eu quero o sorriso, mas sem o dente"]
-    sk.value = 1.0 if SORRISO else 0.0
-    boca_objs = _boca_aberta(rosto, gira, ez, bz, h, 1.0) if SORRISO else []   # o sorriso aberto fica guardado (S20_SORRISO=1)
+    # o sorriso de boca fechada, o macabro [usuário, 26/12/2026: "Fecha a boca dele mano!!!!! Use o sorriso que vc tenha feito antes com a boca fechada"]
+    sk.value = 1.0
+    boca_objs = _boca_aberta(rosto, gira, ez, bz, h, 1.0) if os.environ.get('S20_BOCA_ABERTA') == '1' else []   # a boca aberta fica guardada
     boca_objs += _fio_gancho(rosto, gira, pts, h)
     # pele de cera: menos saturada e um pouco mais clara
     for m in rosto.data.materials:
