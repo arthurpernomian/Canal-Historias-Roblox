@@ -45,7 +45,7 @@ def leo(nome):
     """O descolado [usuário, 25/12/2026]: moreno, estilo jogador de futebol americano, no jeito dos avatares "drip" do Roblox. 2ª versão ("o léo tá
     estranho, refaça"): sem ombreira gigante nem fone; camisa de jogo justa no corpo, manga curta de faixas, manguito branco num braço só, munhequeira,
     corrente prateada, jeans largo e tênis de cano alto; duas riscas finas de tinta preta embaixo dos olhos."""
-    F, az, la, pele, j = 0.32, '#1f2f6a', '#f07a22', '#7a4a2c', '#4a6a9e'
+    F, az, la, pele, j = 0.32, '#1f2f6a', '#f07a22', '#b07a52', '#4a6a9e'          # moreno claro [usuário, 25/12/2026: "deixe o léo mais claro"]
     J = G._tronco(nome, az, F, pele, B._membro([(0.40, az), (1, pele)], az, pele, F), B._membro([(0.86, j), (1, '#f7f5f3')], j, '#f7f5f3', F))
     G10.curto(J, 'negro')
     L.peca(J, 'camisa_jogo', (2.10, 1.16, 2.06), (0, 0, 3.04), az, redondo=0.06)
