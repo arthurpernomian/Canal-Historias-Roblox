@@ -43,3 +43,4 @@
 - 25/12/2026 15h30 (NUVEM): identidade 2D apagada; 3D guardada com nomes claros; Cenas Leves em proposta (análise do Baseplate).
 - 25/12/2026 16h (NUVEM): regra das ações reais (S18 errado); conferir_acoes.py criado; recado ao PC.
 - 26/12/2026 (NUVEM): 3 correções dos métodos feitas, com volta de emergência.
+- 26/12/2026 (NUVEM): análise frame a frame das 43 referências; identidade do Baseplate; estudo; pedido de expressões ao PC.

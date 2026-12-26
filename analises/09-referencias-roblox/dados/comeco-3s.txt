@@ -1,0 +1,47 @@
+id canal cortes/min_3s cortes/min_resto mexe_3s mexe_resto 1a_fala_s
+XVmrVgXTqD8 Baseplate 60.0 34.6 0.067 0.003 0.0
+l3miv_zzRJ4 Baseplate 20.0 45.4 0.064 0.087 0.0
+N0mHaSxXqCI Baseplate 60.0 31.2 0.02 0.015 0.0
+q6V41yMV9tE Baseplate 40.0 29.9 0.097 0.023 0.0
+-n5OhGvm-fw Baseplate 60.0 37.8 0.297 0.013 0.0
+spTXhJktBQg SensBlox 0.0 24.6 0.403 0.091 0.0
+VrgQ8fTyldU CusterkMC 20.0 35.2 0.321 0.203 0.0
+8QsuRiybLkU PAGSUBLOXX 120.0 80.7 0.532 0.104 0.0
+incmRSiW7HY OrangeBlox 20.0 21.9 0.277 0.365 0.0
+NKMqn4BSqj4 Seven Story 20.0 25.4 0.04 0.132 0.0
+23qMYt1D9L4 KirbyFloats 0.0 11.7 0.014 0.041 0.0
+CS1nd7khqJc KirbyFloats 0.0 3.1 0.092 0.057 0.0
+YNd0x3q3CRQ Volze 0.0 12.7 0.048 0.124 0.0
+i4VaT2wH7sM Seven Story 0.0 40.1 0.304 0.144 0.0
+vRGWzsL6BPE Zennik 20.0 24.1 0.114 0.0 0.0
+rzuf98SHed4 Zennik 0.0 17.8 0.175 0.214 0.0
+fSbU3rBxLrg OddlyBlox 0.0 33.5 0.265 0.017 0.0
+V3MLrEkVg3I Jake's World 0.0 47.9 0.003 0.154 0.0
+su5eeFEZFJc Loremaxing 0.0 25.3 0.656 0.125 0.0
+sdQz3x8CKD4 RoStoriez 60.0 49.9 0.141 0.017 0.0
+5AnnvtTqMZE Grans 40.0 33.9 0.007 0.036 0.0
+sT745MzEEjQ ItsGuestCap 0.0 30.4 0.444 0.164 0.05
+bofZk0-i-EI Zuppo 20.0 25.3 0.339 0.087 0.0
+3tLFxy2HfPY OrangeBlox 20.0 20.7 0.177 0.19 0.0
+wqS5del6NU0 SensBlox 0.0 22.0 0.377 0.088 0.0
+XMGgxe8tjzs Custki 0.0 37.5 0.627 0.333 0.0
+Ilf-ug-SFX0 Dusk 0.0 26.1 0.03 0.0 0.0
+nYgD3CIy1Zw Leifrango 20.0 20.9 0.046 0.128 0.0
+cCOhE2pOf1Y Yoshi Roblox 0.0 35.9 0.16 0.097 0.0
+RvaEBKl_MKw Ryex 60.0 40.9 0.202 0.093 0.0
+AAlRg5QoZ34 Ryex 0.0 21.2 0.157 0.121 0.0
+JaN3sSWI5Dk Ryex 0.0 34.7 0.045 0.126 0.0
+vsFpMsw-gpc Ryex 100.0 27.9 0.006 0.031 0.0
+v4l5nprkFrc Ryex 80.0 35.8 0.079 0.108 0.0
+KeUM98Q_JKk Ryex 80.0 37.4 0.098 0.074 0.0
+1X4CSvZWwPU Ryex 80.0 71.4 0.185 0.061 0.0
+tt7721120574595927297 TikTok 0.0 36.6 0.094 0.114 0.0
+tt7718937431906602273 TikTok 20.0 36.6 0.02 0.01 0.0
+tt7715779678891511073 TikTok 20.0 25.8 0.041 0.04 0.0
+tt7722719720599719175 TikTok 0.0 28.2 0.26 0.048 0.0
+5MTmRxP48lc Baseplate 60.0 31.3 0.23 0.113 0.0
+ECxo4BdOyWI Baseplate 40.0 45.4 0.107 0.037 0.0
+U_IpqtNJKLU berni 0.0 18.0 0.15 0.103 0.0
+vídeos com mais cortes no começo: 13 de 43
+vídeos com mais movimento no começo: 29 de 43
+fala começa antes de 0,5 s: 43 de 43
