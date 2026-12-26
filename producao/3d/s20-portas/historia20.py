@@ -355,7 +355,7 @@ def _camera_em(ctx, f):
     return V([fcs[i].evaluate(f) for i in range(3)])
 
 
-def capitao_em(pos, giro, t0, t1, amarra=None, gesto=1.0, encara=True):
+def capitao_em(pos, giro, t0, t1, amarra=None, gesto=1.0, encara=True, teteu='teteu_tel_colete'):
     """O capitão (capitao_vale) em pos olhando giro, vivo: a animação dele, respiração, peso de uma perna para outra, os tiques e a cabeça que
     segue o Teteu [usuário, 26/12/2026: "O capitão ta muito parado. Ele tem que se mexer mais para parecer uma pessoa"].
     amarra = t de começo: ele vai para trás do Teteu e dá o nó da corda no colete dele (a corda passa pela cintura do Teteu e sobe até as mãos)."""
@@ -366,7 +366,9 @@ def capitao_em(pos, giro, t0, t1, amarra=None, gesto=1.0, encara=True):
         cap = C.OBJ.get('capitao_v')
         if not cap:
             return
-        T = _teteu(ctx)
+        T = ctx['J'].get(teteu) if amarra is not None else _teteu(ctx)   # no render inteiro há vários Teteus: o do plano vai pelo nome
+        if amarra is not None:
+            ctx['cena'].frame_set(f)                                    # as posições de agora (o Teteu do plano no lugar dele)
         olho = _camera_em(ctx, f) if encara else (T['cabeca'].matrix_world.translation if T else None)   # encara a câmera: o rosto aparece
         if amarra is None or T is None:
             CV.poe(cap, (pos[0], pos[1], 0), giro, f)
