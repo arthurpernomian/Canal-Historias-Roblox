@@ -1,5 +1,5 @@
 # Uso: python3 -I ferramentas/medir_voz.py AUDIO PALAVRAS.json [--de S] [--ate S] [--janela S]
-#                                          [--exemplos N] [--json SAIDA.json]
+#                                          [--exemplos N] [--json SAIDA.json] [--idioma pt] [--palavra I]
 #
 # Mede a expressividade de uma narração, palavra por palavra:
 # - ritmo: palavras por minuto e sílabas por segundo (sem contar as pausas);
@@ -18,10 +18,24 @@
 # - períodos: quanto as 2 primeiras palavras de cada período sobem o tom e o volume em relação
 #   ao período, o salto do tom desde o fim do período anterior, como o período termina (o tom
 #   da última palavra) e a pausa entre os períodos.
-# PALAVRAS.json é a transcrição da ElevenLabs (transcrever.py, com "words") ou o alinhamento da
-# narração gerada (with-timestamps, com "characters").
+# PALAVRAS.json: qualquer formato de fala do projeto (R19, lido pelo biblia_comum.carregar_fala):
+# narração {"palavras"}, transcrever_local {"segmentos"}, comum {"fala"}, ElevenLabs {"words"};
+# e ainda o alinhamento da narração gerada (with-timestamps, com "characters").
 # --janela 120 mede também cada trecho de 2 minutos. --exemplos N lista as N palavras mais
 # enfatizadas. Para uma voz com música por baixo, meça a voz separada pelo Demucs (vocals.wav).
+#
+# Correções da revisão de 26/12/2026 (docs/recebidos/revisao-identidades-2026-12-26/):
+# - R19: a fala entra pelo formato único (biblia_comum.carregar_fala); fala vazia é aceita (volta sem dado);
+#   --palavra I mostra a palavra I e recusa índice que não existe (antes um índice fora virava "fim + 0,3 s").
+# - R20: as curvas por janela leem o tom com a MESMA origem do sinal (antes a 2ª janela relia a 1ª:
+#   2 s a 200 Hz + 2 s a 400 Hz davam 200 e 200); janela com menos de 5 palavras volta "sem dado" (antes
+#   quatro palavras davam erro em None.items).
+# - R22: sílabas pelo biblia_comum.silabas, com o idioma registrado; a medida é APROXIMADA e só se compara
+#   português com português (outro idioma sem regra fica sem sílabas). Ficam separados: articulação
+#   (sílabas por segundo falando, sem as pausas) e sílabas sobre a duração total da janela.
+# - R23: ocupação pela união dos intervalos (nunca passa de 100%), sobreposição guardada, pausa do começo e
+#   da cauda contadas à parte; pausa IGUAL ao limite conta como pausa (>=, com folga de 1e-6 s para o
+#   arredondamento dos tempos).
 import argparse
 import json
 import os
@@ -33,15 +47,18 @@ import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+import biblia_comum  # noqa: E402
 
 SR = 16000
 PASSO = 160            # 10 ms entre um quadro e o seguinte
-PAUSA = 0.25           # a partir daqui, o silêncio entre duas palavras conta como pausa
+PAUSA = 0.25           # a partir daqui (inclusive), o silêncio entre duas palavras conta como pausa
+FOLGA = 1e-6           # R23: 1,4 − 1,0 dá 0,3999999 no computador; a folga faz a igualdade contar
 FIM_DE_FRASE = 0.2     # silêncio que separa duas frases
 ENFASE_TOM = 3.0       # semitons acima da mediana da frase
 ENFASE_VOLUME = 4.0    # dB acima da mediana da frase
 ALONGAMENTO = 1.8      # duração de cada sílaba em relação à mediana
 CURTA = 0.08           # palavras mais curtas que isso não contam como ênfase (o tom delas é incerto)
+MIN_PALAVRAS = 5       # R20: com menos que isso a janela volta sem dado
 VOGAIS = re.compile(r'[aeiouyáéíóúâêôãõàü]+', re.I)
 # palavras de ligação: artigos, preposições e conjunções (ênfase nelas costuma soar estranha)
 LIGACAO = set('a o as os um uns uma umas de da do das dos em no na nos nas e ou que pra pro pras pros '
@@ -49,18 +66,30 @@ LIGACAO = set('a o as os um uns uma umas de da do das dos em no na nos nas e ou 
 
 
 def silabas(texto):
+    """Contador ANTIGO (grupos de vogais). Fica só porque guia_narracao.py e montar_teste.py o importam e a
+    receita aprovada da voz foi calibrada com ele. As medidas deste programa usam silabas_medida (R22)."""
     return max(1, len(VOGAIS.findall(texto)))
 
 
-def ler_palavras(arq):
+def silabas_medida(texto, idioma='pt'):
+    """R22: sílabas pelo biblia_comum (hiato, algarismos por extenso). None = idioma sem regra calibrada."""
+    return biblia_comum.silabas(texto, idioma)
+
+
+def ler_palavras(arq, com_idioma=False):
+    """R19: lê qualquer formato de fala pelo biblia_comum. Devolve [{'id', 'texto', 'ini', 'fim', 'falante'}]
+    (e o idioma do arquivo, se houver, com com_idioma=True)."""
     with open(arq, encoding='utf-8') as f:
         d = json.load(f)
-    if 'words' in d:
-        return [{'texto': w['text'], 'ini': float(w['start']), 'fim': float(w['end'])}
-                for w in d['words'] if w.get('type') == 'word']
-    from montagem import palavras_do_alinhamento, sem_marcas
-    return [{'texto': p['texto'], 'ini': p['ini'], 'fim': p['fim']}
-            for p in palavras_do_alinhamento(sem_marcas(d))]
+    idioma = d.get('idioma') if isinstance(d, dict) else None
+    if isinstance(d, dict) and 'characters' in d and not any(k in d for k in ('fala', 'palavras', 'segmentos', 'words')):
+        from montagem import palavras_do_alinhamento, sem_marcas
+        d = {'fala': [{'ini': p['ini'], 'fim': p['fim'], 'palavra': p['texto']}
+                      for p in palavras_do_alinhamento(sem_marcas(d))]}
+    fala = biblia_comum.carregar_fala(d)
+    pal = [{'id': p['id'], 'texto': p['palavra'], 'ini': p['ini'], 'fim': p['fim'], 'falante': p['falante']}
+           for p in fala]
+    return (pal, idioma) if com_idioma else pal
 
 
 def marcar_falas(pal):
@@ -96,13 +125,14 @@ def quadros_de_tom_e_volume(y):
     return f0, db
 
 
-def medir_palavras(pal, f0, db, de):
-    topo = np.percentile(db, 98)
+def medir_palavras(pal, f0, db, de, idioma='pt'):
+    """Tom e volume de cada palavra. `de` é a ORIGEM do sinal (o segundo do áudio em que f0[0] está)."""
+    topo = np.percentile(db, 98) if len(db) else 0.0
     for p in pal:
         a = max(int(round((p['ini'] - de) * 100)), 0)
         b = min(int(round((p['fim'] - de) * 100)) + 1, len(db))
         p['dur'] = p['fim'] - p['ini']
-        p['sil'] = silabas(p['texto'])
+        p['sil'] = silabas_medida(p['texto'], idioma)
         if b <= a:
             p['f0'], p['db'] = np.nan, np.nan
             continue
@@ -199,11 +229,41 @@ def st(f, ref):
     return 12 * np.log2(f / ref)
 
 
-def medidas(pal, f0, db, de, ate):
-    """As medidas das palavras que começam entre de e ate (em segundos do áudio)."""
-    sel = [p for p in pal if de <= p['ini'] < ate]
-    if len(sel) < 5:
-        return None
+def ocupacao_e_pausas(sel, de, fim_janela, limiar=PAUSA):
+    """R23: ocupação da janela [de, fim_janela) pela UNIÃO dos intervalos das palavras, a sobreposição (s),
+    as pausas entre palavras (>= limiar, a igualdade conta) e as pausas do começo e da cauda, à parte."""
+    dur = fim_janela - de
+    inter = [(max(p['ini'], de), min(p['fim'], fim_janela)) for p in sel]
+    ocup, sobre = biblia_comum.ocupacao(inter, dur)
+    uni = biblia_comum.uniao_intervalos(inter)
+    lacunas = [b[0] - a[1] for a, b in zip(uni, uni[1:])]
+    return {
+        'ocupacao': ocup, 'sobreposicao_s': sobre,
+        'pausas': [g for g in lacunas if g >= limiar - FOLGA],
+        'pausa_inicio_s': (uni[0][0] - de) if uni else dur,
+        'pausa_cauda_s': (fim_janela - uni[-1][1]) if uni else dur,
+        'falando_s': sum(b - a for a, b in uni),
+    }
+
+
+def sem_dado(de, ate, sel, motivo):
+    """R20: janela curta demais volta com o motivo, em vez de None (que quebrava o main)."""
+    return {'de': round(de, 2), 'ate': round(ate, 2), 'palavras': len(sel), 'sem_dado': motivo, '_sel': sel}
+
+
+def medidas(pal, f0, db, de, ate, origem=None, idioma='pt', duracao=None):
+    """As medidas das palavras que começam em [de, ate) (em segundos do áudio).
+
+    R20 (revisão 26/12/2026): `origem` é o segundo do áudio em que f0[0] e db[0] estão (o --de do programa).
+    Antes as janelas usavam o próprio início como origem e reliam o começo do sinal. Sem origem, vale `de`.
+    `duracao`: a duração da janela para as medidas sobre o tempo total (padrão ate − de).
+    """
+    if origem is None:
+        origem = de
+    sel = [p for p in pal if biblia_comum.dentro(p['ini'], de, ate)]
+    if len(sel) < MIN_PALAVRAS:
+        return sem_dado(de, ate, sel, f'menos de {MIN_PALAVRAS} palavras na janela')
+    fim_janela = de + (duracao if duracao is not None else ate - de)
     for g in frases(sel):
         tons = [p['f0'] for p in g if not np.isnan(p['f0'])]
         vols = [p['db'] for p in g if not np.isnan(p['db'])]
@@ -215,19 +275,21 @@ def medidas(pal, f0, db, de, ate):
         tons_st = [st(t, mt) for t in tons]
         for p in g:
             p['arco_da_frase'] = (max(tons_st) - min(tons_st)) if len(tons_st) >= 3 else np.nan
-    inicio, fim = sel[0]['ini'], sel[-1]['fim']
+    inicio, fim = sel[0]['ini'], max(p['fim'] for p in sel)
     span = fim - inicio
-    lacunas = [b['ini'] - a['fim'] for a, b in zip(sel, sel[1:])]
-    pausas = [g for g in lacunas if g >= PAUSA]
+    op = ocupacao_e_pausas(sel, de, fim_janela)   # R23: pausas pela união, igualdade conta
+    pausas = op['pausas']
     falando = span - sum(pausas)
+    if falando <= 0:
+        return sem_dado(de, ate, sel, 'as palavras da janela não têm duração')
     minutos = falando / 60
-    # tom de todos os quadros com voz dentro das palavras
-    a = max(int(round((inicio - de) * 100)), 0)
+    # tom de todos os quadros com voz dentro das palavras (R20: índice pela origem do sinal, não pela janela)
     quadros = []
     for p in sel:
-        i0 = max(int(round((p['ini'] - de) * 100)), 0)
-        i1 = min(int(round((p['fim'] - de) * 100)) + 1, len(f0))
-        quadros.append(f0[i0:i1])
+        i0 = max(int(round((p['ini'] - origem) * 100)), 0)
+        i1 = min(int(round((p['fim'] - origem) * 100)) + 1, len(f0))
+        if i1 > i0:
+            quadros.append(f0[i0:i1])
     fq = np.concatenate(quadros) if quadros else np.array([])
     fq = fq[~np.isnan(fq)]
     med = float(np.median(fq)) if len(fq) else np.nan
@@ -235,16 +297,22 @@ def medidas(pal, f0, db, de, ate):
     pulos = [abs(st(b['f0'], a_['f0'])) for a_, b in zip(sel, sel[1:])
              if not np.isnan(a_['f0']) and not np.isnan(b['f0']) and b['ini'] - a_['fim'] < FIM_DE_FRASE]
     arcos = [g[0]['arco_da_frase'] for g in frases(sel) if not np.isnan(g[0].get('arco_da_frase', np.nan))]
-    por_sil = np.array([p['dur'] / p['sil'] for p in sel])
-    med_sil = float(np.median(por_sil))
-    alongadas = [p for p in sel if p['dur'] / p['sil'] >= ALONGAMENTO * med_sil and p['dur'] >= 0.25]
+    # R22: sem regra de sílabas para o idioma, as medidas de sílaba ficam vazias (não se inventa número)
+    tem_sil = all(p.get('sil') is not None for p in sel)
+    if tem_sil:
+        n_sil = sum(p['sil'] for p in sel)
+        por_sil = np.array([p['dur'] / max(p['sil'], 1) for p in sel])
+        med_sil = float(np.median(por_sil))
+        alongadas = [p for p in sel if p['dur'] / max(p['sil'], 1) >= ALONGAMENTO * med_sil and p['dur'] >= 0.25]
+    else:
+        n_sil, alongadas = None, []
     longas = [p for p in sel if p['dur'] >= CURTA]
     enf_tom = [p for p in longas if p.get('tom_na_frase', np.nan) >= ENFASE_TOM]
     enf_vol = [p for p in longas if p.get('vol_na_frase', np.nan) >= ENFASE_VOLUME]
     enfase = [p for p in longas if p in enf_tom or p in enf_vol]
     em_ligacao = [p for p in enfase if limpa(p['texto']) in LIGACAO]
     ritmos = [sum(p['sil'] for p in g) / (g[-1]['fim'] - g[0]['ini'])
-              for g in frases(sel) if len(g) >= 3 and g[-1]['fim'] > g[0]['ini']]
+              for g in frases(sel) if tem_sil and len(g) >= 3 and g[-1]['fim'] > g[0]['ini']]
     vols = np.array([p['db'] for p in sel if not np.isnan(p['db'])])
     falas = [p for p in sel if p['fala']]
     narr = [p for p in sel if not p['fala']]
@@ -277,11 +345,28 @@ def medidas(pal, f0, db, de, ate):
     def mediana(v, casas=1):
         return round(float(np.median(v)), casas) if v else np.nan
 
+    dur_janela = fim_janela - de
+    articulacao = round(n_sil / falando, 2) if tem_sil and falando > 0 else None
     return {
         'de': round(inicio, 2), 'ate': round(fim, 2), 'palavras': len(sel),
-        'palavras_por_minuto': round(len(sel) / (span / 60), 0),
-        'silabas_por_segundo': round(sum(p['sil'] for p in sel) / falando, 2),
-        'pausas_por_minuto': round(len(pausas) / (span / 60), 1),
+        'janela_de': round(de, 3), 'janela_ate': round(fim_janela, 3),
+        'idioma': idioma,
+        'silabas_aproximadas': True,   # R22: contador por regras; não comparar idiomas sem calibrar
+        'silabas_motivo': None if tem_sil else f'sem regra de sílabas calibrada para o idioma {idioma!r}',
+        'palavras_por_minuto': round(len(sel) / (span / 60), 0) if span > 0 else None,
+        # R22: articulação = sílabas por segundo FALANDO (sem as pausas >= 0,25 s); o nome antigo fica igual a ela
+        'articulacao_silabas_por_segundo': articulacao,
+        'silabas_por_segundo': articulacao,
+        # R22: sílabas sobre a duração TOTAL da janela (com pausas, começo e cauda)
+        'silabas_por_segundo_no_total': round(n_sil / dur_janela, 2) if tem_sil and dur_janela > 0 else None,
+        # R23: união dos intervalos, sobreposição e pausas de começo e cauda à parte
+        'ocupacao_pct': round(100 * op['ocupacao'], 1) if op['ocupacao'] is not None else None,
+        'sobreposicao_s': round(op['sobreposicao_s'], 3) if op['sobreposicao_s'] is not None else None,
+        'pausa_inicio_s': round(op['pausa_inicio_s'], 3),
+        'pausa_cauda_s': round(op['pausa_cauda_s'], 3),
+        'pausa_limite_s': PAUSA,
+        'pausa_limite_inclui_igual': True,
+        'pausas_por_minuto': round(len(pausas) / (span / 60), 1) if span > 0 else None,
         'pausa_mediana_s': round(float(np.median(pausas)), 2) if pausas else 0.0,
         'pausa_maior_s': round(max(pausas), 2) if pausas else 0.0,
         'tom_mediano_hz': round(med, 0),
@@ -295,8 +380,8 @@ def medidas(pal, f0, db, de, ate):
         'enfases_de_volume_por_minuto': round(len(enf_vol) / minutos, 1),
         'enfases_em_ligacao_pct': round(100 * len(em_ligacao) / len(enfase), 0) if enfase else np.nan,
         'variacao_do_ritmo_pct': round(100 * float(np.std(ritmos) / np.mean(ritmos)), 0) if len(ritmos) >= 3 else np.nan,
-        'silabas_por_palavra': round(sum(p['sil'] for p in sel) / len(sel), 2),
-        'alongamentos_por_minuto': round(len(alongadas) / minutos, 1),
+        'silabas_por_palavra': round(n_sil / len(sel), 2) if tem_sil else None,
+        'alongamentos_por_minuto': round(len(alongadas) / minutos, 1) if tem_sil else None,
         'final_da_frase_st': round(float(np.median(finais)), 1) if finais else np.nan,
         'frases_que_sobem_no_fim_pct': round(100 * np.mean(np.array(finais) >= 2), 0) if finais else np.nan,
         'falas_pct_das_palavras': round(100 * len(falas) / len(sel), 0),
@@ -321,8 +406,13 @@ def medidas(pal, f0, db, de, ate):
 
 NOMES = [
     ('palavras_por_minuto', 'palavras por minuto'),
-    ('silabas_por_segundo', 'sílabas por segundo, sem as pausas'),
-    ('pausas_por_minuto', 'pausas (0,25 s ou mais) por minuto'),
+    ('articulacao_silabas_por_segundo', 'articulação: sílabas por segundo, sem as pausas (aproximado)'),
+    ('silabas_por_segundo_no_total', 'sílabas por segundo sobre a duração total (aproximado)'),
+    ('ocupacao_pct', 'ocupação da janela pela fala, união (%)'),
+    ('sobreposicao_s', 'sobreposição entre palavras (s)'),
+    ('pausa_inicio_s', 'pausa do começo, à parte (s)'),
+    ('pausa_cauda_s', 'pausa da cauda, à parte (s)'),
+    ('pausas_por_minuto', 'pausas (0,25 s ou mais, igual conta) por minuto'),
     ('pausa_mediana_s', 'pausa mediana (s)'),
     ('pausa_maior_s', 'maior pausa (s)'),
     ('tom_mediano_hz', 'tom mediano (Hz)'),
@@ -356,7 +446,11 @@ NOMES = [
 ]
 
 
-def main():
+def limpar(m):
+    return {k: v for k, v in m.items() if k != '_sel'}
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('audio')
     ap.add_argument('palavras')
@@ -365,33 +459,57 @@ def main():
     ap.add_argument('--janela', type=float, default=None)
     ap.add_argument('--exemplos', type=int, default=0)
     ap.add_argument('--json', default=None)
-    a = ap.parse_args()
-    pal = marcar_falas(ler_palavras(a.palavras))
-    ate = a.ate if a.ate is not None else pal[-1]['fim'] + 0.5
-    pal = [p for p in pal if a.de <= p['ini'] < ate]
-    y = ler_audio(a.audio, a.de, ate)
-    f0, db = quadros_de_tom_e_volume(y)
-    medir_palavras(pal, f0, db, a.de)
-    total = medidas(pal, f0, db, a.de, ate)
-    saida = {'audio': os.path.basename(a.audio), 'total': {k: v for k, v in total.items() if k != '_sel'}}
+    ap.add_argument('--idioma', default=None,
+                    help='idioma da fala para contar sílabas (R22); padrão: o do arquivo de fala, senão pt')
+    ap.add_argument('--palavra', type=int, default=None,
+                    help='mostra a palavra de índice I (base 0); índice inexistente para com erro (R19)')
+    a = ap.parse_args(argv)
+    pal, idioma_arq = ler_palavras(a.palavras, com_idioma=True)
+    idioma = a.idioma or idioma_arq or 'pt'
+    pal = marcar_falas(pal)
+    if a.palavra is not None:
+        p = biblia_comum.palavra_por_indice(pal, a.palavra)   # R19: recusa índice fora da fala
+        print(f"palavra {a.palavra}: {p['texto']!r} de {p['ini']:.3f} a {p['fim']:.3f} s")
+    y = ler_audio(a.audio, a.de, a.ate)
+    fim_audio = a.de + len(y) / SR
+    # R19: fala vazia é aceita (sem dado); sem --ate, a janela vai até o fim do áudio ou da última palavra + 0,5 s
+    ate = a.ate if a.ate is not None else (pal[-1]['fim'] + 0.5 if pal else fim_audio)
+    pal = [p for p in pal if biblia_comum.dentro(p['ini'], a.de, ate)]
+    if len(y) > 2048:
+        f0, db = quadros_de_tom_e_volume(y)
+    else:
+        f0, db = np.array([]), np.array([])
+    medir_palavras(pal, f0, db, a.de, idioma)
+    dur_total = min(ate, fim_audio) - a.de
+    total = medidas(pal, f0, db, a.de, ate, origem=a.de, idioma=idioma, duracao=dur_total)
+    saida = {'audio': os.path.basename(a.audio), 'idioma': idioma, 'versao_comum': biblia_comum.VERSAO,
+             'total': limpar(total)}
     print(f"{os.path.basename(a.audio)}: de {total['de']} a {total['ate']} s, {total['palavras']} palavras")
-    for k, nome in NOMES:
-        print(f'  {nome:<48} {total[k]}')
+    if 'sem_dado' in total:
+        print(f"  sem dado: {total['sem_dado']}")
+    else:
+        for k, nome in NOMES:
+            print(f'  {nome:<48} {total[k]}')
     if a.janela:
         saida['janelas'] = []
         t = a.de
         while t < ate:
-            m = medidas(pal, f0, db, t, min(t + a.janela, ate))
-            if m:
-                saida['janelas'].append({k: v for k, v in m.items() if k != '_sel'})
+            fim_j = min(t + a.janela, ate)
+            # R20: a origem do sinal é sempre a.de (onde f0[0] está), qualquer que seja a janela
+            m = medidas(pal, f0, db, t, fim_j, origem=a.de, idioma=idioma,
+                        duracao=max(0.0, min(fim_j, fim_audio) - t))
+            saida['janelas'].append(limpar(m))
             t += a.janela
-        cab = ['de', 'palavras_por_minuto', 'pausas_por_minuto', 'faixa_do_tom_st', 'pulo_entre_palavras_st',
-               'arco_da_frase_st', 'faixa_de_volume_db', 'enfases_por_minuto', 'alongamentos_por_minuto',
-               'falas_tom_st']
+        cab = ['de', 'palavras_por_minuto', 'tom_mediano_hz', 'pausas_por_minuto', 'faixa_do_tom_st',
+               'pulo_entre_palavras_st', 'arco_da_frase_st', 'faixa_de_volume_db', 'enfases_por_minuto',
+               'alongamentos_por_minuto', 'falas_tom_st']
         print('  janelas: ' + ' | '.join(cab))
         for m in saida['janelas']:
-            print('   ' + ' | '.join(str(m[k]) for k in cab))
-    if a.exemplos:
+            if 'sem_dado' in m:
+                print(f"   {m['de']} | sem dado: {m['sem_dado']}")
+            else:
+                print('   ' + ' | '.join(str(m.get(k)) for k in cab))
+    if a.exemplos and 'sem_dado' not in total:
         sel = total['_sel']
         sel = [p for p in sel if p['dur'] >= CURTA]
         nota = sorted(sel, key=lambda p: -(np.nan_to_num(p.get('tom_na_frase', 0)) / ENFASE_TOM
@@ -403,6 +521,7 @@ def main():
     if a.json:
         with open(a.json, 'w', encoding='utf-8') as f:
             json.dump(saida, f, ensure_ascii=False, indent=1, default=float)
+    return saida
 
 
 if __name__ == '__main__':

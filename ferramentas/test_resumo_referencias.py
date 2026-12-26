@@ -46,3 +46,17 @@ def test_cinco_cortes_na_duracao_inteira(tmp_path):
     res = _medir(tmp_path, [(NORMAL if i % 2 == 0 else INVERTIDO, 2 if i in (0, 5) else 1.6) for i in range(6)])
     assert res['cortes'] == 5
     assert res['cortes_por_min'] == pytest.approx(5 * 60 / 10.4, abs=0.3)  # 2 + 4 x 1,6 + 2 = 10,4 s
+
+
+def test_lote_incompleto_termina_com_erro_e_nomeia_o_pendente(tmp_path):
+    # R14: três entradas esperadas, uma sem planos e uma nunca medida -> erro, com os nomes
+    canal = tmp_path / 'canal'
+    canal.mkdir()
+    _medir(canal, [(NORMAL, 1)])            # canal/v completo
+    (canal / 'w-quadros.csv').write_text((canal / 'v-quadros.csv').read_text())   # w sem planos
+    esperados = tmp_path / 'lista.txt'
+    esperados.write_text('v|c|x\nw|c|x\nz com espaço|c|x\n')
+    with pytest.raises(SystemExit) as e:
+        r.main(str(tmp_path), str(esperados))
+    assert e.value.code == 1
+    assert (tmp_path / 'resumo.json').exists()
