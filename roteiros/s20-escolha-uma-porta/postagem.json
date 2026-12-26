@@ -14,7 +14,7 @@
   "portas",
   "escolha uma porta"
  ],
- "sobre": "Pacote do Short S20 v11 (26/12/2026): Kromo entregas/2026-12-26-s20-final-v11-1080p30.mp4. Substitui a v6 (w322csptEMY), que fica privada.",
+ "sobre": "Pacote do Short S20 v11 (26/12/2026): Kromo entregas/2026-12-26-s20-final-v11-1080p30.mp4. Substitui a v6 (w322csptEMY), que fica privada. Drive id 1rEw14cVS84sSrhnd5oa4eWSmO84I3TnN.",
  "video": "/tmp/claude-0/s/264118947239/scratchpad/s20v11/s20-v11.mp4",
  "titulo": "ESCOLHA UMA PORTA 😱",
  "titulos_teste": [
@@ -35,5 +35,17 @@
  "resultado_v6": {
   "video_id": "w322csptEMY",
   "publicado_na_hora": "2026-12-26 11:40 (Brasília), a pedido do usuário (\"posta agora\")"
+ },
+ "resultado": {
+  "video_id": "k4D6n4EMhqw",
+  "enviado_em": "2026-12-26T17:59:50.743226+00:00",
+  "publicar_em": "2026-12-26T18:05:00Z",
+  "playlist": "ok",
+  "conferido": {
+   "canal": "UCsRTmqSzH1Da9dazCuLvgWg",
+   "privacidade": "private",
+   "publicar_em": "2026-12-26T18:05:00Z",
+   "titulo": "ESCOLHA UMA PORTA 😱"
+  }
  }
 }
