@@ -9,6 +9,7 @@ linha e siga.
 - **Identidade visual:** "somente aquilo que mexe na estética, cor, luz, sombra, detalhes dos personagens, como eles são feitos, estilo".
 - **Identidade de conteúdo:** "tudo aquilo que está relacionado com a história e como elas aparecem para o espectador. Movimento de câmera,
   cortes, dinamismo, transição, ritmo, movimento de personagens".
+- **Identidade sonora:** tudo o que se ouve: voz, música, efeitos, ambiente, silêncio e mixagem. É a 3ª identidade, decidida pelo dono.
 - **O plano:** cada estilo de vídeo vira uma skill de produção diferente, e cada skill tem a sua identidade de conteúdo e a sua identidade
   visual. Os 4 formatos previstos são: terror com virada, desigualdade com herói exceção, aventura e sobrevivência, comédia e meme.
 
@@ -16,7 +17,8 @@ linha e siga.
 1. `cerebro/catalogo-de-identidade.md`: **o principal.** A lista mestra, refeita depois que o dono viu a 1ª versão com só 45 itens:
    - **205 itens em níveis**: identidade → área → item → medidas;
      - 70 visuais (V-A a V-L);
-     - 119 de conteúdo (C-A a C-K), com o som como área C-I;
+     - 94 de conteúdo (C-A a C-J);
+     - 25 sonoros (S-A a S-F), que formam a 3ª identidade, decidida pelo dono;
      - 16 de produção (P);
    - para cada item: o método (ferramentas F1 a F14) e o status:
      - A, automático;
@@ -24,7 +26,7 @@ linha e siga.
      - M, manual;
      - SF, sem ferramenta;
    - onde cada item fica guardado e a referência na Bíblia.
-2. `cerebro/identidade-visual.md` e `cerebro/identidade-de-conteudo.md`: as regras gerais do canal hoje.
+2. `cerebro/identidade-visual.md`, `cerebro/identidade-de-conteudo.md` e `cerebro/identidade-sonora.md`: as regras gerais do canal nas 3 identidades.
 3. `analises/10-formatos/*.md`: as 4 análises frame a frame por formato (43 vídeos de referência), mais `metricas-por-formato.json` e
    `grupos.json` (quais vídeos em cada formato).
 4. `cerebro/biblia/Biblia_de_Producao_Audiovisual.md` (edição 2.4): a bíblia mãe, que fica intacta. `cerebro/biblia/kromo-lore.md` e
@@ -48,7 +50,6 @@ linha e siga.
   - no visual: proporção dos personagens, silhueta, design de figurino, iluminação por cena, grão, desfoque, efeitos, paleta por emoção.
 - **Algum item está na identidade errada** pelas definições acima?
   - Os itens de fronteira estão marcados com ⚑: o desenho fica no visual e o uso no conteúdo.
-  - O som foi posto dentro do conteúdo, como área C-I. Seria melhor uma terceira identidade, a sonora?
   - Essa divisão faz sentido?
 - **Um filme grande caberia nesta lista?** O que de cinema profissional ainda falta?
 - **Há itens repetidos, vagos ou impossíveis de medir?**

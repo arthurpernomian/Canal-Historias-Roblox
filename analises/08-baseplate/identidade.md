@@ -118,7 +118,7 @@ Movimento de camera, cortes, dinamismo, transicão, ritmo, movimento de personag
   - Está em `cerebro/identidade-de-conteudo.md`.
 - **Cuidado com os cortes:** os nossos 17,7 cortes por minuto no S18 estão bem abaixo dos 31,7 dele. Mudar isso precisa de teste.
 - **Nota (26/12/2026):** palavras por minuto não servem para comparar inglês com português. Em sílabas por segundo, o Baseplate faz 5,5 e o
-  S18 faz 5,7, praticamente igual (`cerebro/identidade-de-conteudo.md`, parte 3).
+  S18 faz 5,7, praticamente igual (`cerebro/identidade-sonora.md`, parte 2).
 - **Cor:** a do S18 veio da névoa, não do canal (S11: 0,48).
 
 ---

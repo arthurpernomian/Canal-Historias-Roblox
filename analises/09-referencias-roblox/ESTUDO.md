@@ -42,7 +42,7 @@
     servem para comparar inglês com português.
   - Em sílabas por segundo, enquanto fala, o Kromo (7,5 a 7,9) já está igual às referências em português (7,5).
   - A diferença é só a pausa: a voz ocupa uns 75% do S18, contra uns 85% nelas.
-  - Detalhes em `cerebro/identidade-de-conteudo.md`, parte 3.
+  - Detalhes em `cerebro/identidade-sonora.md`, parte 2.
 - **Cortes:** há dois jeitos de montar.
   - **Corte rápido:** a maioria, com 20 a 45 cortes por minuto (Baseplate, Ryex, Jake's World, RoStoriez, Custki).
   - **Câmera contínua:** quase sem corte, com 5 a 15 por minuto (KirbyFloats, Volze, ItsGuest, OddlyBlox).

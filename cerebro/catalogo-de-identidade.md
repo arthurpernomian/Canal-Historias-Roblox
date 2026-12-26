@@ -23,9 +23,8 @@ propósito.
   **Como é o mundo e quem está nele.**
 - **Identidade de conteúdo:** "tudo aquilo que está relacionado com a história e como elas aparecem para o espectador. Movimento de câmera,
   cortes, dinamismo, transição, ritmo, movimento de personagens". **O que acontece e como é mostrado.**
-- **O som** entra na identidade de conteúdo, como uma área própria (C-I) [minha escolha]. Pela definição, ele é parte de "como a história
-  aparece para o espectador", e não é estética de imagem. A Bíblia trata o som num estudo separado (Estudo B); se o usuário preferir, a área
-  C-I vira uma terceira identidade sem mudar nenhum item.
+- **Identidade sonora:** tudo o que se ouve (voz, música, efeitos, ambiente, silêncio, mixagem). É a 3ª identidade [usuário, 26/12/2026:
+  "Terceira identidade"]; na Bíblia, o Estudo B.
 - **Camada de produção (P):** não é identidade, mas protege as duas (versões, testes, direitos). Vem da Bíblia, C3.5 a C3.10.
 
 **Itens na fronteira:** são decididos assim e marcados com ⚑.
@@ -297,51 +296,77 @@ propósito.
 | C-H3 | Contadores e relógios | quando aparecem | F6 | M | skill | A 29 |
 | C-H4 | Quantidade de texto | — | F1 (área de legenda; frágil) + F6 | S | skill | C4 V-15 |
 
-## C-I. Som (dentro do conteúdo; ver a nota no topo)
+## C-I. Embalagem e entrega
 | # | Item | Medidas | Método | Status | Guardado em | Bíblia |
 |---|---|---|---|---|---|---|
-| C-I1 | Timbre e voz do narrador | qual voz; modelo | escuta | M | `producao/voz.md` | B 3 |
-| C-I2 | Interpretação vocal | emoção, ênfase, entonação | F8 + escuta | S | `producao/voz.md` | B 3 |
-| C-I3 | Velocidade da fala | **sílabas por segundo** enquanto fala | F5+F7 | A | skill | B 2 |
-| C-I4 | Ocupação da fala e pausas | % com voz; pausas maiores que 0,4 s e 1 s | F5 | A | skill | B 12 |
-| C-I5 | Diálogos e vozes de personagens | quantas vozes; como diferem | F4 + escuta | S | roteiro | B 2 |
-| C-I6 | Música: escolha | qual; com dono ou livre; regras (Numbers só instrumental) | escuta + registro | M | `cerebro/musicas-3d.md` | B 9 |
-| C-I7 | Música: onde entra e sai | — | F4 (faixa da música) | A | mapa de som | B 9, 16 |
-| C-I8 | Música: volume em relação à voz | dB | F4 | A | `producao/som.md` | B 19 |
-| C-I9 | Música: andamento e loop | BPM; ponto do loop | F4 | A | `cerebro/musicas-3d.md` | B 9 |
-| C-I10 | Tema recorrente | música ou som que volta | escuta + F4 | M | skill | B 10 |
-| C-I11 | Efeitos sonoros: quantidade | por minuto | F4 (eventos) | A | mapa de som | B 7 |
-| C-I12 | Efeitos: tipos | vocabulário de 18 (whoosh, riser, impact, drone...) | escuta | M | `producao/efeitos.json` | B §3 |
-| C-I13 | Efeitos presos à imagem | sincronia com a ação | F4 + F1 | S | mapa de som | B 1 |
-| C-I14 | Ambiente | mar, vento, cidade | escuta + F4 | M | mapa de som | B 5 |
-| C-I15 | Foley | passos, roupa, objetos | escuta | M | mapa de som | B 4 |
-| C-I16 | Silêncio | onde e quanto | F4 (volume baixo) | A | skill | B 12 |
-| C-I17 | Camadas de som | quantas ao mesmo tempo | F4 | S | mapa de som | B 8 |
-| C-I18 | Faixa dinâmica | diferença entre baixo e alto | F4 | A | `producao/som.md` | B 11; C4 V-10 |
-| C-I19 | Espaço e perspectiva sonora | estéreo, perto e longe | escuta | M | — | B 13, 14 |
-| C-I20 | Reverberação e acústica | sala, caverna, ar livre | escuta | M | — | B 15 |
-| C-I21 | Transições sonoras | como o som passa de cena | escuta + F4 | M | mapa de som | B 16 |
-| C-I22 | Equilíbrio de frequências | grave, médio, agudo | SF (espectro) | SF | — | B 17 |
-| C-I23 | Volume final | LUFS; pico | F4 | A | `producao/som.md` | B 19, 20 |
-| C-I24 | Presença da música | rara ou contínua | F4 | A | skill | C4 V-09 |
-| C-I25 | Assinatura sonora | som do canal ou do personagem | escuta | M | identidade | I-38 |
+| C-I1 | Título | palavras, maiúsculas, emoji, promessa | F11 + contagem | A | `cerebro/postagem.md` | I-39 |
+| C-I2 | Capa (thumbnail) | emoção, composição | F12 | M | `cerebro/thumbnail.md` | I-39 |
+| C-I3 | Descrição, créditos e tags | — | F11 | A | pacote `postagem.json` | I-36 |
+| C-I4 | Promessa cumprida | título e capa batem com os 1os segundos? | F12 | M | — | I-39 |
+| C-I5 | Horário e frequência | — | F11 | A | `cerebro/postagem.md` | — |
 
-## C-J. Embalagem e entrega
-| # | Item | Medidas | Método | Status | Guardado em | Bíblia |
-|---|---|---|---|---|---|---|
-| C-J1 | Título | palavras, maiúsculas, emoji, promessa | F11 + contagem | A | `cerebro/postagem.md` | I-39 |
-| C-J2 | Capa (thumbnail) | emoção, composição | F12 | M | `cerebro/thumbnail.md` | I-39 |
-| C-J3 | Descrição, créditos e tags | — | F11 | A | pacote `postagem.json` | I-36 |
-| C-J4 | Promessa cumprida | título e capa batem com os 1os segundos? | F12 | M | — | I-39 |
-| C-J5 | Horário e frequência | — | F11 | A | `cerebro/postagem.md` | — |
-
-## C-K. Resultado (valida a identidade; não é identidade)
+## C-J. Resultado (valida a identidade; não é identidade)
 | # | Item | Medidas | Método | Status | Guardado em |
 |---|---|---|---|---|---|
-| C-K1 | Visualizações e curtidas | por hora e por dia | F11 | A | `DECISOES.md`, estado |
-| C-K2 | Retenção | % médio assistido; curva | F11 (Analytics, 1 a 2 dias depois) | A | estado |
-| C-K3 | Assistido x deslizado | — | F11 (Studio) | M (só o usuário vê) | estado |
-| C-K4 | Comentários | o que dizem | F11 | S | estado |
+| C-J1 | Visualizações e curtidas | por hora e por dia | F11 | A | `DECISOES.md`, estado |
+| C-J2 | Retenção | % médio assistido; curva | F11 (Analytics, 1 a 2 dias depois) | A | estado |
+| C-J3 | Assistido x deslizado | — | F11 (Studio) | M (só o usuário vê) | estado |
+| C-J4 | Comentários | o que dizem | F11 | S | estado |
+
+---
+
+# IDENTIDADE SONORA (o som)
+
+Separada em 26/12/2026 [usuário: "Terceira identidade"]. Tudo o que se ouve: voz, música, efeitos, ambiente, silêncio e mixagem. Valores gerais do canal: `cerebro/identidade-sonora.md`. Na Bíblia, é o Estudo B (20 elementos e 18 efeitos).
+
+## S-A. Voz e narração
+| # | Item | Medidas | Método | Status | Guardado em | Bíblia |
+|---|---|---|---|---|---|---|
+| S-A1 | Timbre e voz do narrador | qual voz; modelo | escuta | M | `producao/voz.md` | B 3 |
+| S-A2 | Interpretação vocal | emoção, ênfase, entonação | F8 + escuta | S | `producao/voz.md` | B 3 |
+| S-A3 | Velocidade da fala | **sílabas por segundo** enquanto fala | F5+F7 | A | skill | B 2 |
+| S-A4 | Ocupação da fala e pausas | % com voz; pausas maiores que 0,4 s e 1 s | F5 | A | skill | B 12 |
+| S-A5 | Diálogos e vozes de personagens | quantas vozes; como diferem | F4 + escuta | S | roteiro | B 2 |
+
+## S-B. Música
+| # | Item | Medidas | Método | Status | Guardado em | Bíblia |
+|---|---|---|---|---|---|---|
+| S-B1 | Música: escolha | qual; com dono ou livre; regras (Numbers só instrumental) | escuta + registro | M | `cerebro/musicas-3d.md` | B 9 |
+| S-B2 | Música: onde entra e sai | — | F4 (faixa da música) | A | mapa de som | B 9, 16 |
+| S-B3 | Música: volume em relação à voz | dB | F4 | A | `producao/som.md` | B 19 |
+| S-B4 | Música: andamento e loop | BPM; ponto do loop | F4 | A | `cerebro/musicas-3d.md` | B 9 |
+| S-B5 | Tema recorrente | música ou som que volta | escuta + F4 | M | skill | B 10 |
+| S-B6 | Presença da música | rara ou contínua | F4 | A | skill | C4 V-09 |
+
+## S-C. Efeitos sonoros e foley
+| # | Item | Medidas | Método | Status | Guardado em | Bíblia |
+|---|---|---|---|---|---|---|
+| S-C1 | Efeitos sonoros: quantidade | por minuto | F4 (eventos) | A | mapa de som | B 7 |
+| S-C2 | Efeitos: tipos | vocabulário de 18 (whoosh, riser, impact, drone...) | escuta | M | `producao/efeitos.json` | B §3 |
+| S-C3 | Efeitos presos à imagem | sincronia com a ação | F4 + F1 | S | mapa de som | B 1 |
+| S-C4 | Foley | passos, roupa, objetos | escuta | M | mapa de som | B 4 |
+
+## S-D. Ambiente, silêncio e espaço
+| # | Item | Medidas | Método | Status | Guardado em | Bíblia |
+|---|---|---|---|---|---|---|
+| S-D1 | Ambiente | mar, vento, cidade | escuta + F4 | M | mapa de som | B 5 |
+| S-D2 | Silêncio | onde e quanto | F4 (volume baixo) | A | skill | B 12 |
+| S-D3 | Espaço e perspectiva sonora | estéreo, perto e longe | escuta | M | — | B 13, 14 |
+| S-D4 | Reverberação e acústica | sala, caverna, ar livre | escuta | M | — | B 15 |
+
+## S-E. Mixagem e técnica
+| # | Item | Medidas | Método | Status | Guardado em | Bíblia |
+|---|---|---|---|---|---|---|
+| S-E1 | Camadas de som | quantas ao mesmo tempo | F4 | S | mapa de som | B 8 |
+| S-E2 | Faixa dinâmica | diferença entre baixo e alto | F4 | A | `producao/som.md` | B 11; C4 V-10 |
+| S-E3 | Transições sonoras | como o som passa de cena | escuta + F4 | M | mapa de som | B 16 |
+| S-E4 | Equilíbrio de frequências | grave, médio, agudo | SF (espectro) | SF | — | B 17 |
+| S-E5 | Volume final | LUFS; pico | F4 | A | `producao/som.md` | B 19, 20 |
+
+## S-F. Assinatura sonora
+| # | Item | Medidas | Método | Status | Guardado em | Bíblia |
+|---|---|---|---|---|---|---|
+| S-F1 | Assinatura sonora | som do canal ou do personagem | escuta | M | identidade | I-38 |
 
 ---
 
@@ -373,7 +398,7 @@ propósito.
 |---|---|---|
 | `cerebro/biblia/Biblia_de_Producao_Audiovisual.md` (2.4) | A bíblia mãe, de onde saem os itens | Intacta: nunca se edita |
 | `cerebro/catalogo-de-identidade.md` (este) | A lista mestra de itens e métodos | Item novo entra aqui primeiro |
-| `cerebro/identidade-visual.md` e `cerebro/identidade-de-conteudo.md` | Os valores gerais do canal | Mudou? Anotar no `DECISOES.md` |
+| `cerebro/identidade-visual.md`, `cerebro/identidade-de-conteudo.md` e `cerebro/identidade-sonora.md` | Os valores gerais do canal nas 3 identidades | Mudou? Anotar no `DECISOES.md` |
 | Bíblia preenchida e skill de cada formato | Os valores de cada formato | **Ainda não criadas**: só depois da revisão do usuário [usuário, 26/12/2026] |
 | `cerebro/biblia/kromo-lore.md` e `kromo-3d.md` | Identidades antigas preenchidas | Guardadas sem mudança |
 | `cerebro/identidades.md` | Catálogo com nome e status | Entra no mesmo dia |
@@ -384,7 +409,7 @@ propósito.
 **Para preservar ao longo do tempo:**
 1. Cada número cita de onde saiu.
 2. O que o usuário aprovou só muda com pedido dele.
-3. Um teste por vez, validado pela área C-K.
+3. Um teste por vez, validado pela área C-J.
 4. Conferir antes de entregar.
 5. Toda sessão nova começa lendo este catálogo.
 
@@ -394,6 +419,6 @@ propósito.
 - calibração de lente e câmera em 3D (C-F3, C-F12);
 - mapa de profundidade (V-E6);
 - grão (V-I4);
-- espectro de frequências (C-I22);
+- espectro de frequências (S-E4);
 - escala do plano automática (C-F1);
 - medida de legenda que veja qualquer cor (V-K3).
