@@ -496,7 +496,10 @@ def velho(uid, cabeca, alt_rosto=5.6):
             d += V((0, -0.03, 0.07)) * (h / 3.85) * wb
         sk.data[i].co = inv @ (p + d) if d.length > 1e-6 else v.co
     sk.value = 1.0
-    boca_objs = _boca_aberta(rosto, gira, ez, bz, h, 1.0)                 # medida aqui, antes de escalar e mover (presa à cabeça, vai junto)
+    SORRISO = os.environ.get('S20_SORRISO', '0') == '1'                    # sem sorriso [usuário, 26/12/2026: "Tire o sorriso. Volte para o sem sorriso"]
+    sk.value = 1.0 if SORRISO else 0.0
+    boca_objs = _boca_aberta(rosto, gira, ez, bz, h, 1.0) if SORRISO else []   # o sorriso aberto fica guardado (S20_SORRISO=1)
+    boca_objs += _fio_gancho(rosto, gira, pts, h)
     # pele de cera: menos saturada e um pouco mais clara
     for m in rosto.data.materials:
         nt = m.node_tree
@@ -530,6 +533,45 @@ def velho(uid, cabeca, alt_rosto=5.6):
         objs += ob
     objs += boca_objs
     return dict(raiz=raiz, gira=gira, globos=globos, tudo=[rosto] + objs)
+
+
+def _fio_gancho(rosto, gira, pts, h):
+    """Um único fio de cabelo grosso no alto da careca, enrolado em gancho (espiral), no estilo da referência do usuário (26/12/2026: "Coloque também
+    apenas um único fio de cabelo grosso que parece um gancho. Um fio enrolado nesse estilo"). Cinza-escuro, com brilho, afinando na ponta."""
+    k = h / 3.85
+    zmax = max(p.z for p in pts)
+    alto = [p for p in pts if p.z > zmax - 0.12 * k and abs(p.x) < 0.15 * k]
+    topo = min(alto, key=lambda p: p.y)                                      # o alto da cabeça mais para a frente (de frente, nasce na careca)
+    base = V((topo.x, topo.y + 0.03 * k, topo.z - 0.03 * k))
+    cu = bpy.data.curves.new('velho_fio', 'CURVE')
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution = '3D', 0.075 * k, 8
+    cu.use_fill_caps = True
+    sp = cu.splines.new('NURBS')
+    pontos = [base, base + V((0.01, 0, 0.18)) * k, base + V((0.05, 0, 0.40)) * k]
+    R0 = 0.27 * k
+    c = base + V((-0.22, 0, 0.55)) * k                                       # o centro do caracol, um pouco para a esquerda e acima
+    a0 = math.atan2((pontos[-1] - c).z, (pontos[-1] - c).x)
+    n = 22
+    for j in range(1, n + 1):
+        u = j / n
+        a = a0 + u * 2.35 * math.pi                                            # enrola no sentido anti-horário, quase uma volta e meia
+        R = R0 * (1 - 0.68 * u)
+        pontos.append(c + V((math.cos(a) * R, -0.03 * k * u, math.sin(a) * R)))
+    sp.points.add(len(pontos) - 1)
+    for j, q in enumerate(pontos):
+        sp.points[j].co = (q.x, q.y, q.z, 1)
+        u = j / (len(pontos) - 1)
+        sp.points[j].radius = (1.25 - 0.95 * u) if u > 0.08 else 1.25          # grosso na raiz, afinando até a ponta
+    sp.use_endpoint_u, sp.order_u = True, 4
+    o = bpy.data.objects.new('velho_fio', cu)
+    bpy.context.scene.collection.objects.link(o)
+    m, nt = _mat('velho_fio_cabelo')
+    b = nt.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value, b.inputs['Roughness'].default_value = _rgb('#2b2622'), 0.32
+    b.inputs['Coat Weight'].default_value, b.inputs['Coat Roughness'].default_value = 0.5, 0.15
+    cu.materials.append(m)
+    o.parent = gira
+    return [o]
 
 
 def _boca_aberta(rosto, gira, ez, bz, h, s):
