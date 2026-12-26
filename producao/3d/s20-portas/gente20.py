@@ -215,7 +215,7 @@ def curva_pescoco(J, alvo, f=None, sag=0.0, onda=0.0, t=0.0):
     comp = (p2 - p0).length
     meio = (p0 + p2) / 2 + V((0, 0, -sag)) + V((math.sin(t * 7.0), math.cos(t * 5.0), 0)) * onda
     pts = [(1 - u) ** 2 * p0 + 2 * (1 - u) * u * meio + u * u * p2 for u in (k / N_GOMOS for k in range(N_GOMOS + 1))]
-    fino = max(0.5, 1.0 / math.sqrt(1.0 + 0.06 * max(0.0, comp - 1.0)))
+    fino = max(0.75, 1.0 / math.sqrt(1.0 + 0.03 * max(0.0, comp - 1.0)))      # esticado afina um pouco, mas continua grosso como borracha
     for i, o in enumerate(J['gomos']):
         a, b_ = pts[i], pts[i + 1]
         d = b_ - a
