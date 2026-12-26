@@ -631,14 +631,22 @@ def sala3(cena):
     # existem nos primeiros quadros; depois a porta B volta a dar na luz rosa de sempre.
     import olho_porta as OP
     tudo = []
-    if os.environ.get('S20_PORTA_B', '').startswith('modelo:'):
+    if os.environ.get('S20_PORTA_B', 'velho') == 'velho':
+        # o gigante velho [usuário, 26/12/2026: "Free old man head"; "Principalmente o olho dele vidrado e mexendo. Não rápido. Só um espasmos e
+        # movimento leves"]
+        OP.paredes('olho_parede', 8.25, 40.0, 3.5, 6.7, tudo, mat('olho_breu', '#07060a', 0.8))
+        tudo.append(caixa('olho_breu_fundo', (6.0, 0.3, 8.0), (0.0, 40.0, 3.5), mat('olho_breu', '#07060a', 0.8), chanfro=0))
+        vh = OP.velho('d56a7cdda5e9452b847a8139d939b4d3', (0.0, 11.6, 3.5))
+        OP.velho_anima(vh, 1, F_OLHO, QPS)
+        tudo += vh['tudo']
+    elif os.environ.get('S20_PORTA_B', '').startswith('modelo:'):
         OP.paredes('olho_parede', 8.25, 40.0, 3.5, 6.7, tudo, mat('olho_breu', '#07060a', 0.8))
         tudo.append(caixa('olho_breu_fundo', (6.0, 0.3, 8.0), (0.0, 40.0, 3.5), mat('olho_breu', '#07060a', 0.8), chanfro=0))
         raiz, malhas = OP.gigante_modelo(os.environ['S20_PORTA_B'].split(':')[1], (0.0, 12.6, 3.6), float(os.environ.get('S20_CABECA', '4.6')),
                                          float(os.environ.get('S20_FRAC', '0.13')))
         OP.treme_tudo(raiz, 1, F_OLHO, QPS)
         tudo += malhas
-    elif os.environ.get('S20_PORTA_B', 'gigante') == 'gigante':      # escolhida pelo usuário em 26/12/2026: "Opção B"
+    elif os.environ.get('S20_PORTA_B') == 'gigante':      # a opção B (o gigante do S15), trocada pelo velho
         OP.paredes('olho_parede', 8.25, 40.0, 3.5, 6.7, tudo, mat('olho_breu', '#07060a', 0.8))     # atrás dele, só escuro (nada do mar nem do peixão)
         tudo.append(caixa('olho_breu_fundo', (6.0, 0.3, 8.0), (0.0, 40.0, 3.5), mat('olho_breu', '#07060a', 0.8), chanfro=0))
         # a outra opção [usuário, 26/12/2026: "Mande um teste também de um gigante que apareça o rosto no estilo vale da estranheza. Mesma posição que a

@@ -93,8 +93,8 @@ def mat_esclera():
     L.new(_math(n, L, 'MULTIPLY', veia, 1.0), mx.inputs['Factor'])
     L.new(mx.outputs[2], b.inputs['Base Color'])
     b.inputs['Roughness'].default_value = 0.05
-    b.inputs['Subsurface Weight'].default_value = 0.25
-    b.inputs['Subsurface Radius'].default_value = (0.5, 0.2, 0.15)
+    b.inputs['Subsurface Weight'].default_value = 0.06
+    b.inputs['Subsurface Radius'].default_value = (0.5, 0.3, 0.25)
     return m
 
 
@@ -406,3 +406,157 @@ def treme_tudo(raiz, f0, f1, qps, semente=4):
         rr = random.Random(int(k * 1000))
         raiz.rotation_euler = (base.x + 0.05 * u * rr.uniform(-1, 1), base.y + 0.22 + 0.12 * u * rr.choice((-1, 1)), base.z + 0.06 * u * rr.uniform(-1, 1))
         raiz.keyframe_insert('rotation_euler', frame=f)
+
+
+def _globo(nome, centro, raio, pai):
+    """Um olho de verdade para pôr na órbita de um modelo: globo úmido com veias, íris verde e dourada e pupila, tudo na curva do globo."""
+    import bmesh
+    globo = bpy.data.objects.new(nome, None)
+    bpy.context.scene.collection.objects.link(globo)
+    globo.parent, globo.rotation_mode = pai, 'XYZ'
+    globo.matrix_world = __import__('mathutils').Matrix.Translation(V(centro))
+    objs = [_esfera(nome + '_esclera', raio, mat_esclera(), globo)]
+    ri = raio * 0.42
+    RI_ATUAL[0] = ri
+
+    def calota(n_, r_esf, r_borda, m):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r_esf, segments=96, ring_count=64, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
+        o = bpy.context.object
+        o.name = n_
+        bpy.ops.object.transform_apply(rotation=True)
+        lim = -math.sqrt(max(0.0, r_esf ** 2 - r_borda ** 2))
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y > lim], context='VERTS')
+        bm.to_mesh(o.data)
+        bm.free()
+        o.data.materials.append(m)
+        bpy.ops.object.shade_smooth()
+        o.parent = globo
+        return o
+    objs.append(calota(nome + '_iris', raio * 1.004, ri, mat_iris()))
+    pm, pnt = _mat('olho_pupila2')
+    pnt.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.003, 0.003, 0.003, 1)
+    objs.append(calota(nome + '_pupila', raio * 1.008, ri * 0.26, pm))
+    for o in objs:
+        for m in o.data.materials:
+            b = m.node_tree.nodes['Principled BSDF']
+            b.inputs['Coat Weight'].default_value, b.inputs['Coat Roughness'].default_value = 1.0, 0.02
+    return globo, objs
+
+
+def velho(uid, cabeca, alt_rosto=5.6):
+    """O gigante velho na porta B [usuário, 26/12/2026: "Free old man head"; "Principalmente o olho dele vidrado e mexendo. Não rápido. Só um espasmos e
+    movimento leves"]: a cabeça "Free Old Man Head" (dayinji, CC BY) no estilo vale da estranheza do S15: pele pálida de cera, sorriso fechado largo
+    demais (forma feita aqui nos cantos da boca), olhos de verdade (as órbitas do modelo vêm vazias), cabeça inclinada."""
+    import os
+    arq = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'kromo3d-cache', 'sketchfab', uid, 'scene.gltf')
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=arq)
+    novos = [o for o in bpy.data.objects if o not in antes]
+    malhas = [o for o in novos if o.type == 'MESH']
+    rosto = max(malhas, key=lambda o: len(o.data.vertices))
+    iris = [o for o in malhas if o is not rosto]
+    raiz = bpy.data.objects.new('velho_raiz', None)
+    bpy.context.scene.collection.objects.link(raiz)
+    gira = bpy.data.objects.new('velho_gira', None)                        # o pivô no pescoço: inclina e dá os trancos
+    bpy.context.scene.collection.objects.link(gira)
+    gira.parent = raiz
+    gira.rotation_mode = 'XYZ'
+    for o in novos:
+        if o.parent is None:
+            o.parent = gira
+    bpy.context.view_layer.update()
+    pts = [rosto.matrix_world @ v.co for v in rosto.data.vertices]
+    zmin, zmax = min(p.z for p in pts), max(p.z for p in pts)
+    h = zmax - zmin
+    olhos = [sum((o.matrix_world @ V(c) for c in o.bound_box), V()) / 8 for o in iris]
+    for o in iris:
+        o.hide_render = True                                              # as íris pretas do modelo saem: entram olhos de verdade (só no render: escondida na vista, a posição não atualiza)
+    # o sorriso de vale da estranheza: os cantos da boca vão para cima, para fora e para trás, e as bochechas sobem um pouco
+    ez = sum(p.z for p in olhos) / len(olhos)
+    ymin = min(p.y for p in pts)
+    bz = ez - 0.235 * h
+    cantos = [V((s * 0.37 * h / 3.85, ymin + 0.45 * h / 3.85, bz)) for s in (-1, 1)]       # os cantos da boca (medidos na foto de frente)
+    inv = rosto.matrix_world.inverted()
+    if not rosto.data.shape_keys:
+        rosto.shape_key_add(name='base')
+    sk = rosto.shape_key_add(name='sorriso_vale')
+    sg = 0.13 * h / 3.85
+    for i, v in enumerate(rosto.data.vertices):
+        p = pts[i]
+        d = V()
+        for s, c in zip((-1, 1), cantos):
+            w = math.exp(-((p - c).length / sg) ** 2)
+            d += V((s * 0.06, 0.04, 0.11)) * (h / 3.85) * w
+            wb = math.exp(-((p - (c + V((s * 0.05, 0.02, 0.22)) * (h / 3.85))).length / (sg * 1.6)) ** 2)   # a bochecha
+            d += V((0, -0.01, 0.04)) * (h / 3.85) * wb
+        sk.data[i].co = inv @ (p + d) if d.length > 1e-6 else v.co
+    sk.value = 1.0
+    # pele de cera: menos saturada e um pouco mais clara
+    for m in rosto.data.materials:
+        nt = m.node_tree
+        bs = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if bs and bs.inputs['Base Color'].links:
+            lk = bs.inputs['Base Color'].links[0]
+            hs = nt.nodes.new('ShaderNodeHueSaturation')
+            hs.inputs['Saturation'].default_value, hs.inputs['Value'].default_value = 0.55, 1.12
+            nt.links.new(lk.from_socket, hs.inputs['Color'])
+            nt.links.new(hs.outputs['Color'], bs.inputs['Base Color'])
+            bs.inputs['Subsurface Weight'].default_value = 0.3
+    # tamanho e lugar: o rosto (do queixo ao alto da cabeça, uns 72% da peça) com alt_rosto, centrado em cabeca
+    s = alt_rosto / (0.72 * h)
+    raiz.scale = (s, s, s)
+    cx, cy = sum(p.x for p in pts) / len(pts), sum(p.y for p in pts) / len(pts)
+    zc = zmax - 0.36 * h
+    gira.location = (-cx, -cy, -zc)
+    raiz.location = V(cabeca)
+    bpy.context.view_layer.update()
+    globos, objs = [], []
+    for k, c in enumerate(olhos):
+        cw = raiz.matrix_world @ (gira.matrix_local @ (V(c)))  # já em mundo? c foi medido antes de mover: refaz pela matriz
+        globos.append(None)
+    # os olhos: medidos de novo depois de escalar e mover (o centro das íris pretas, um pouco para trás)
+    bpy.context.view_layer.update()
+    for k, o in enumerate(iris):
+        c = sum((o.matrix_world @ V(cc) for cc in o.bound_box), V()) / 8
+        r_olho = 0.056 * h * s
+        g, ob = _globo(f'velho_olho{k}', c + V((0, r_olho * 0.55, 0)), r_olho, gira)
+        globos[k] = g
+        objs += ob
+    return dict(raiz=raiz, gira=gira, globos=globos, tudo=[rosto] + objs)
+
+
+def velho_anima(V_, f0, f1, qps, semente=8):
+    """Olhar vidrado que anda devagar (nada de olhadas rápidas): a cada 0,9 a 1,5 s os dois olhos deslizam juntos para outro ponto em 0,5 s; o corpo
+    respira de leve, a cabeça fica inclinada e de vez em quando dá um espasmo curto e pequeno."""
+    r = random.Random(semente)
+    marcas, t = [], (f0 - 1) / qps
+    alvo = (0.0, 0.0)
+    while t < (f1 - 1) / qps + 1:
+        marcas.append((t, alvo))
+        t += r.uniform(0.9, 1.5)
+        alvo = (r.uniform(-0.12, 0.12), r.uniform(-0.25, 0.25))
+    esp, t = [], (f0 - 1) / qps + r.uniform(0.4, 0.8)
+    while t < (f1 - 1) / qps:
+        esp.append((t, r.choice((-1, 1))))
+        t += r.uniform(0.6, 1.2)
+    g = V_['gira']
+    for f in range(f0, f1 + 1):
+        t = (f - 1) / qps
+        ant = [m for m in marcas if m[0] <= t] or marcas[:1]
+        t0, a = ant[-1]
+        prev = ant[-2][1] if len(ant) > 1 else a
+        u = min(1.0, (t - t0) / 0.5)
+        u = u * u * (3 - 2 * u)
+        x, z = prev[0] + (a[0] - prev[0]) * u, prev[1] + (a[1] - prev[1]) * u
+        for gl in V_['globos']:
+            gl.rotation_euler = (x + 0.004 * math.sin(t * 37), 0, z + 0.004 * math.sin(t * 29))
+            gl.keyframe_insert('rotation_euler', frame=f)
+        e = 0.0
+        sgn = 1
+        for te, sg in esp:
+            if 0 <= t - te < 0.14:
+                e, sgn = 1 - (t - te) / 0.14, sg
+        g.rotation_euler = (0.02 * math.sin(t * 1.7) + 0.03 * e, 0.20 + 0.05 * e * sgn, 0.015 * math.sin(t * 1.1) + 0.02 * e * sgn)
+        g.keyframe_insert('rotation_euler', frame=f)

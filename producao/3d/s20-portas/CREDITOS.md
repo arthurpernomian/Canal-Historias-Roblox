@@ -10,3 +10,4 @@ Modelos prontos escolhidos pelo usuário em 25/12/2026 ("Eu quero a porta por c�
 - "John McStrong" por Jungle Jim: https://sketchfab.com/3d-models/john-mcstrong-03274bbaf8f1463bad686b95dd487e29 (o capitão, no estilo vale da estranheza, de suéter e quepe; o mesmo homem do gigante do S15)
 - Poly Haven (CC0): texturas old_wood_floor, rough_pine_door; boias (lifebuoy) e barris (wooden_barrels_01).
 Baixados e não usados (opção B da porta): "Wooden door" por HASSAN e "Old fashioned wooden door" por Marsy.
+- "Free Old Man Head" por dayinji (https://sketchfab.com/dayinji), CC BY 4.0: https://sketchfab.com/3d-models/free-old-man-head-d56a7cdda5e9452b847a8139d939b4d3 (o gigante velho na porta B)
