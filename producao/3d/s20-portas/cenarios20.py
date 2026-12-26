@@ -1012,7 +1012,10 @@ def navio(cena):
     P = PX.peixao('peixao', (30, 0, -60), esc=2.2, giro=math.pi)
     OBJ['peixe'] = P
     # o capitão: pirata zumbi de 3 m (modelo pronto) [usuário, 26/12/2026: "O capitão do barco tem que ser assustador. pelo menos uns 3 metros"; "pode ser esse pirata"]
-    OBJ['capitao'] = modelo('capitao', 12.0, (-3.0, 16.0, 0), (0, 0, -0.5), nome='capitao')
+    # trocado em 26/12/2026 [usuário: "Deixe ele com 2,5 metros e eu quero que troque. Coloque um capitão com cara de humano mas no estilo vale da
+    # estranheza. O mesmo que fizemos com o gigante"]: o homem do gigante do S15, de suéter azul-marinho e quepe, que se mexe (capitao_vale.py)
+    import capitao_vale as CV
+    OBJ['capitao_v'] = CV.cria((-3.0, 16.0, 0), -0.5)
     # a porta azul em pé no convés (dá no salão)
     OBJ['azul_navio'] = porta('pa', (-2.0, -26.0, 0), 0.0, '#2a62c8', lado=1)
     caixa('pa_salao', (4.0, 0.3, 7.0), (-2.0, -26.9, 3.5), _xadrez('xadrez_salao', '#f7f3ea', '#2b2734', 2.6), chanfro=0)

@@ -335,24 +335,111 @@ def leva(nome, pts):
     return acao
 
 
-def capitao_em(pos, giro, t0, t1, balanca=0.04):
-    """O capitão (modelo parado) fica em pos olhando giro durante o plano, balançando de leve, como quem respira pesado."""
+def _teteu(ctx):
+    return next((J for n, J in ctx['J'].items() if n.startswith('teteu') and J['raiz'].location.x < 400), None)
+
+
+CAP_CANTO = ((-3.0, 16.0), -0.5)
+
+
+def _camera_em(ctx, f):
+    """Onde a câmera está no quadro f (lido das chaves dela, sem trocar de quadro)."""
+    cam = ctx['cena'].camera
+    ad = cam.animation_data
+    if not ad or not ad.action:
+        return cam.matrix_world.translation.copy()
+    import vale
+    fcs = {fc.array_index: fc for fc in vale._fcs(ad.action) if fc.data_path == 'location'}
+    if len(fcs) < 3:
+        return cam.matrix_world.translation.copy()
+    return V([fcs[i].evaluate(f) for i in range(3)])
+
+
+def capitao_em(pos, giro, t0, t1, amarra=None, gesto=1.0, encara=True):
+    """O capitão (capitao_vale) em pos olhando giro, vivo: a animação dele, respiração, peso de uma perna para outra, os tiques e a cabeça que
+    segue o Teteu [usuário, 26/12/2026: "O capitão ta muito parado. Ele tem que se mexer mais para parecer uma pessoa"].
+    amarra = t de começo: ele vai para trás do Teteu e dá o nó da corda no colete dele (a corda passa pela cintura do Teteu e sobe até as mãos)."""
+    import capitao_vale as CV
+    est = {}
+
     def acao(ctx, f, t):
-        cp = C.OBJ.get('capitao')
-        if not cp:
+        cap = C.OBJ.get('capitao_v')
+        if not cap:
             return
-        if '_base' not in cp:
-            cp['_base'] = list(cp.location)
-        b = V(cp['_base'])
-        cp.location = (b.x + 3.0 + pos[0], b.y - 16.0 + pos[1], b.z)
-        cp.rotation_euler = (balanca * math.sin(t * 1.7), 0, giro + 0.05 * math.sin(t * 0.9))
-        cp.keyframe_insert('location', frame=f)
-        cp.keyframe_insert('rotation_euler', frame=f)
-        if f == C.f_de(t1):                                     # depois do plano ele volta para o canto do convés
-            cp.location, cp.rotation_euler = b, (0, 0, -0.5)
-            cp.keyframe_insert('location', frame=f + 1)
-            cp.keyframe_insert('rotation_euler', frame=f + 1)
+        T = _teteu(ctx)
+        olho = _camera_em(ctx, f) if encara else (T['cabeca'].matrix_world.translation if T else None)   # encara a câmera: o rosto aparece
+        if amarra is None or T is None:
+            CV.poe(cap, (pos[0], pos[1], 0), giro, f)
+            CV.mexe(cap, f, t, olhar=olho, gesto=gesto)
+            return
+        tl = T['raiz'].matrix_world.translation
+        costas = T['raiz'].matrix_world @ V((0, 1.1, 2.9))               # atrás do colete, na cintura
+        d = (costas - tl).xy
+        d = (d / d.length) if d.length > 1e-6 else V((0, 1))
+        g_ = math.atan2(-d.x, d.y)
+        if 'off' not in est:                                         # mede onde caem as mãos dele e encosta as mãos nas costas do Teteu
+            CV.poe(cap, (costas.x + d.x * 3.0, costas.y + d.y * 3.0, 0), g_, f)
+            CV.mexe(cap, f, t, olhar=olho, amarra=1.0, curva=0.25)
+            ctx['cena'].frame_set(f)
+            arm = cap['arm']
+            m = (arm.matrix_world @ arm.pose.bones['CC_Base_R_Hand_083'].head + arm.matrix_world @ arm.pose.bones['CC_Base_L_Hand_055'].head) / 2
+            est['off'] = V((costas.x + d.x * 3.0 - m.x, costas.y + d.y * 3.0 - m.y))
+            est['mao_z'] = m.z
+        u = min(1.0, max(0.0, (t - amarra) / 0.5))
+        base = V((costas.x, costas.y)) + est['off'] + d * 0.25          # as mãos um tico atrás do colete: a corda fica entre os dois
+        CV.poe(cap, (base.x, base.y, 0), g_, f)
+        CV.mexe(cap, f, t, olhar=olho if t > amarra + 0.35 else costas, amarra=u, curva=0.25 * u)   # olha o nó e depois levanta a cara para a câmera
+        _corda_nele(ctx, T, cap, f, t, amarra)
     return acao
+
+
+LACO = (1.25, 1.1)
+
+
+def _corda_nele(ctx, T, cap, f, t, t0):
+    """A corda: um laço em volta da cintura do Teteu (no colete) e a ponta que sobe até as mãos do capitão (as duas mãos seguram)."""
+    cena = ctx['cena']
+    if 'corda_laco' not in C.OBJ:
+        m = mat('corda_sisal', '#e2c27e', 0.8)
+        cv = bpy.data.curves.new('corda_laco', 'CURVE')
+        cv.dimensions, cv.bevel_depth, cv.bevel_resolution = '3D', 0.15, 4
+        sp = cv.splines.new('POLY')
+        sp.points.add(63)
+        for i, pt in enumerate(sp.points):                           # duas voltas, uma um tico acima da outra
+            a = 4 * math.pi * i / 63
+            pt.co = (LACO[0] * math.cos(a), LACO[1] * math.sin(a), 0.3 * i / 63 + 0.04 * math.sin(3 * a), 1)
+        laco = bpy.data.objects.new('corda_laco', cv)
+        cena.collection.objects.link(laco)
+        laco.data.materials.append(m)
+        laco.parent = T['raiz']
+        laco.location = (0, 0, 2.6)                                 # em volta do colete, embaixo (aparece de frente)
+        cp = bpy.data.curves.new('corda_ponta', 'CURVE')
+        cp.dimensions, cp.bevel_depth, cp.bevel_resolution = '3D', 0.14, 4
+        sp = cp.splines.new('BEZIER')
+        sp.bezier_points.add(2)
+        ponta = bpy.data.objects.new('corda_ponta', cp)
+        cena.collection.objects.link(ponta)
+        ponta.data.materials.append(m)
+        for o in (laco, ponta):
+            o.hide_render = True
+            o.keyframe_insert('hide_render', frame=1)
+            o.hide_render = False
+            o.keyframe_insert('hide_render', frame=C.f_de(t0))
+        C.OBJ['corda_laco'], C.OBJ['corda_ponta'] = laco, ponta
+    cena.frame_set(f)
+    arm = cap['arm']
+    pb = arm.pose.bones
+    mao = (arm.matrix_world @ pb['CC_Base_R_Hand_083'].tail + arm.matrix_world @ pb['CC_Base_L_Hand_055'].tail) / 2
+    ml = T['raiz'].matrix_world.inverted() @ mao                   # o nó fica no ponto do laço mais perto das mãos dele
+    an = math.atan2(ml.y / LACO[1], ml.x / LACO[0])
+    no = T['raiz'].matrix_world @ V((LACO[0] * math.cos(an), LACO[1] * math.sin(an), 2.75 + 0.15))
+    ponta = C.OBJ['corda_ponta']
+    pts = ponta.data.splines[0].bezier_points
+    meio = (no + mao) / 2 - V((0, 0, 0.35))
+    for i, c in enumerate((no, meio, mao)):
+        pts[i].co = c
+        pts[i].handle_left_type = pts[i].handle_right_type = 'AUTO'
+        pts[i].keyframe_insert('co', frame=f)
 
 
 def cai(nome, t0, t1, ang=-1.45, levanta=None):
@@ -545,18 +632,52 @@ RAIL = V((13.0, 0, 0))
 INSP2 = (12.6, -5.0)                                            # a Inspetora na amurada, longe da vara (que fica em y = 0) [usuário, 26/12/2026]
 SOB_TETEU = lambda ctx, f: V((C.OBJ['ponta'].x - 0.4, C.OBJ['ponta'].y, 2.2))   # a cabeça passa por baixo do Teteu pendurado
 
+def agita(t0, t1, base=None, passo=0.2, alto=2.4, baixo=1.0, cab=0.12, vira=0.35, semente=0):
+    """Os braços para cima e para baixo, um de cada vez, e a cabeça que vira de um lado para o outro: o desespero vivo da abertura
+    [usuário, 26/12/2026: "as expressões deles são mais exageradas e os personagens são mais vivos e movimentam mais. Coloque so nesse começo"]."""
+    import random as _r
+    r = _r.Random(semente)
+    out, t, k = [], t0, 0
+    while t < t1:
+        a, b = (alto, baixo) if k % 2 == 0 else (baixo, alto)
+        out.append(g(t, **(base or {}), ombro_d=a + r.uniform(-0.3, 0.3), ombro_e=b + r.uniform(-0.3, 0.3), abre_d=0.7 + r.uniform(0, 0.5),
+                     abre_e=0.7 + r.uniform(0, 0.5), cab=r.uniform(-cab, cab), vira=(vira if k % 2 else -vira) + r.uniform(-0.1, 0.1),
+                     tronco=r.uniform(-0.15, 0.05)))
+        t += passo * r.uniform(0.8, 1.2)
+        k += 1
+    return out
+
+
+def susto(t, base=None):
+    """O tranco do susto: o corpo vai para trás e os braços voam para cima."""
+    return [g(t, **(base or {}), tronco=-0.45, ombro_d=2.6, ombro_e=2.6, abre_d=1.1, abre_e=1.1, cab=0.25)]
+
+
+CHAO = float(os.environ.get('S20_CHAO', '-1.7'))                 # sentado no chão: o corpo desce até o quadril encostar
+CHAO_CARA = 4.3 + CHAO                                          # a altura da cara sentado
+
 H = [
     # 1. a sala das três portas --------------------------------------------------------
-    plano(0.0, 1.25, 'sala3', [(0.5, -0.5, 8.6), (0.3, 0.8, 8.8)], [(0, 7.5, 9.1), (0, 7.5, 9.1)], (28, 32), (0, 0), 120, 0, clima='sala', nome='P01 o cronometro', soco=[(1.0, 0.09)], entra=False),
-    plano(1.27, 2.98, 'sala3', [(0.4, -9.5, 4.6), (0.2, -8.2, 4.5)], [(0, -0.8, 3.9), (0, -0.8, 3.9)], (22, 24), (0, 0), 220, 1, clima='sala', nome='P01b se olham', soco=[(1.3, 0.06)], entra=False,
-          quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'choque2'), (2.1, 'panico')], gestos=[g(-1, vira=0.55), g(1.9, vira=-0.55)], treme=0.02),
-                    leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'choque'), (2.0, 'panico')], gestos=[g(-1, vira=-0.6)], treme=0.015),
-                    teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'choque2'), (1.8, 'panico')], gestos=[g(-1, vira=0.6, ombro_d=0.6, ombro_e=0.6)], treme=0.03))),
+    # a abertura como a do Jake's World: a reação primeiro, depois o relógio [usuário, 26/12/2026: "O começo tem que ser a reação do Kromo e dos
+    # amigos e depois ir para o relógio. Faça igual a introdução do vídeo referência do Jake's world"]: close na cara do Kromo acordando no chão, o
+    # olho arregala, a câmera recua e mostra o Léo e o Teteu acordando do lado; depois, de trás deles, as três portas; depois o relógio (P02).
+    plano(0.0, 1.50, 'sala3', [(0.0, -3.0, CHAO_CARA + 0.6), (0.0, -9.2, 3.2)], [(0.0, -1.2, CHAO_CARA + 0.5), (0.0, -0.6, 2.4)], (34, 16), (0, 0), 220, 1, clima='sala', nome='P01 acordei', soco=[(0.15, 0.1)], entra=False,
+          quem=dict(kromo=ator(em((0, -1.2), 0), z=CHAO, cara=[(0, 'tonto'), (0.15, 'choque2'), (0.75, 'berro')],
+                               gestos=[g(-1, **SENTA, cab=-0.3, tomba=0.3, ombro_d=0.2, ombro_e=0.2), g(0.15, **SENTA, tronco=-0.45, ombro_d=0.9, ombro_e=0.9, abre_d=1.5, abre_e=1.5, cab=0.25),     # no close, os braços abrem para os lados e não tapam a cara
+                                       *agita(0.75, 1.5, SENTA, vira=0.55, alto=1.9, semente=1)], treme=0.04),
+                    leo=ator(em((-3.4, -0.4), 0.3), z=CHAO, cara=[(0, 'tonto'), (0.76, 'choque2'), (1.05, 'berro')],
+                             gestos=[g(-1, **SENTA, cab=-0.45, tomba=-0.35), *susto(0.76, SENTA), *agita(1.0, 1.5, SENTA, semente=2)], treme=0.03),
+                    teteu=ator(em((3.4, -0.4), -0.3), z=CHAO, cara=[(0, 'tonto'), (1.12, 'choque2'), (1.35, 'berro')],
+                               gestos=[g(-1, **SENTA, cab=-0.5, tomba=0.4), *susto(1.12, SENTA), *agita(1.32, 1.5, SENTA, semente=3)], treme=0.04))),
+    plano(1.52, 2.98, 'sala3', [(0.8, -9.3, 4.4), (0.5, -8.6, 4.6)], [(0, 4.0, 4.6), (0, 4.0, 5.0)], (16, 18), (0, 0), 220, 1, clima='sala', nome='P01b tres portas', soco=[(1.55, 0.07), (2.1, 0.05)], entra=False,
+          quem=dict(kromo=ator(em((0, -1.2), 0), z=CHAO, cara=[(0, 'berro'), (2.1, 'panico'), (2.6, 'berro')], gestos=agita(1.4, 3.0, SENTA, vira=0.6, alto=1.9, semente=4), treme=0.04),
+                    leo=ator(em((-3.4, -0.4), 0.3), z=CHAO, cara=[(0, 'panico'), (1.9, 'berro'), (2.5, 'choque2')], gestos=agita(1.4, 3.0, SENTA, passo=0.24, semente=5), treme=0.03),
+                    teteu=ator(em((3.4, -0.4), -0.3), z=CHAO, cara=[(0, 'berro'), (2.2, 'panico')], gestos=agita(1.4, 3.0, SENTA, passo=0.18, semente=6), treme=0.05))),
     plano(3.0, 4.66, 'sala3', [(1.6, 1.0, 8.0), (0.8, 2.4, 8.5)], [(0, 7.5, 9.1), (0, 7.5, 9.1)], (26, 30), (-4, 4), 120, 0, clima='sala', nome='P02 o cronometro correndo', soco=[(3.5, 0.06)]),     # sem chicote: o giro passava pelo teto branco [usuário, 26/12]
     plano(4.69, 7.94, 'sala3', [(8.0, -7.5, 4.6), (7.0, -6.0, 4.8)], [(-6.0, 0.5, 4.2), (-6.0, -0.5, 4.6)], (18, 20), (0, 0), 220, 1, clima='sala', nome='P03 a voz', soco=[(6.61, 0.05)], entra=False,
-          quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'uau'), (6.6, 'choque')], gestos=[g(-1, cab=-0.35), g(6.6, cab=0, ombro_d=0.6, ombro_e=0.6)], olha=[(4.7, 0, 40), (6.6, 0, 0)]),
-                    leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'desconfiado'), (6.8, 'esperto')], gestos=[g(-1, cab=-0.35), g(6.8, cab=0)]),
-                    teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'uau'), (6.7, 'choque')], gestos=[g(-1, cab=-0.4), g(6.7, cab=0)], treme=0.01))),
+          quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'uau'), (6.6, 'berro'), (7.4, 'panico')], gestos=[g(-1, cab=-0.4, ombro_d=0.5, ombro_e=0.5), g(5.6, cab=-0.3, vira=0.3, ombro_d=0.9, ombro_e=0.4), *susto(6.6), *agita(6.9, 7.95, vira=0.5, semente=7)], olha=[(4.7, 0, 40), (6.6, 0, 0)], treme=0.03),
+                    leo=ator(em((-3.4, -0.4), 0.3), cara=[(0, 'desconfiado'), (6.8, 'esperto')], gestos=[g(-1, cab=-0.4), g(5.2, cab=-0.3, vira=-0.35, tomba=0.15), g(6.8, cab=0, vira=0.4, ombro_d=0.8, abre_d=0.5), g(7.4, cab=0.05, vira=0.1, tomba=-0.15)], treme=0.01),
+                    teteu=ator(em((3.4, -0.4), -0.3), cara=[(0, 'uau'), (6.7, 'choque2'), (7.2, 'berro')], gestos=[g(-1, cab=-0.45, ombro_d=0.6, ombro_e=0.6), *susto(6.7), *agita(7.0, 7.95, passo=0.17, semente=8)], pulos=[(6.75, 0.35, 0.6)], treme=0.04))),
     plano(7.95, 12.08, 'sala3', [(-5.5, -9.0, 4.6), (-4.0, -7.0, 4.4)], [(3.5, 6.0, 3.6), (5.2, 7.5, 3.6)], (22, 24), (0, 0), 220, 1, clima='sala', nome='P04 cruzeiro', soco=[(10.4, 0.06)],
           acao=uma_vez(lambda ctx: C.abre(C.OBJ['sala_portas'][2], [(8.4, 0.0), (8.9, 0.95)], -1)),
           quem=dict(teteu=ator(trilha=anda((3.4, -0.4), (5.2, 9.6), 10.6, 12.0), cara=[(0, 'uau'), (9.3, 'empolgado'), (10.4, 'guloso')], fala=(10.4, 12.07),
@@ -623,7 +744,7 @@ H = [
     plano(50.23, 51.45, 'navio', [(-760, 180, 40), (-740, 190, 36)], [(-900, 400, 8), (-900, 400, 8)], (30, 34), (0, 0), 0, 1, clima='mar', nome='P26 o cruzeiro'),
     plano(51.47, 55.21, 'navio', [(9.0, -9.0, 4.6), (9.5, -7.8, 4.5)], [(12.0, -3.0, 4.2), (12.0, -3.0, 4.2)], (28, 32), (0, 0), 220, 1, clima='mar', nome='P27 concurso de pesca', soco=[(54.2, 0.05)],
           quem=dict(teteu_tel=ator(em((12.0, -3.0), -0.6), cara=[(0, 'riso'), (53.5, 'guloso')], fala=(50.23, 55.19), gestos=[g(-1, **TEL)])),
-          acao=capitao_em((10.5, 6.0), -0.7, 51.47, 55.21)),
+          acao=capitao_em((14.2, 3.2), -0.39, 51.47, 55.21)),
     plano(55.23, 56.17, 'salao', [(KP.x + 2.0, KP.y - 4.0, 4.4), (KP.x + 1.8, KP.y - 3.6, 4.4)], [(KP.x, KP.y, 4.4), (KP.x, KP.y, 4.4)], (32, 34), (0, 0), 220, 1, clima='salao', nome='P28 qual o perigo',
           quem=dict(kromo_tel=ator(em(KP, -0.3), cara=[(0, 'desconfiado')], fala=(55.23, 56.15), gestos=[g(-1, **TEL)]))),
     plano(56.19, 59.05, 'navio', [(4.0, -9.0, 5.0), (4.6, -8.0, 5.0)], [(11.0, 0.5, 7.0), (11.0, 0.5, 7.5)], (22, 24), (0, 0), 220, 1, clima='mar', nome='P29 o capitao e um amor',
@@ -631,9 +752,10 @@ H = [
           acao=capitao_em((10.0, 3.5), -0.6, 56.19, 59.05)),
     plano(59.07, 60.57, 'salao', [(KP.x - 2.0, KP.y - 3.6, 4.4), (KP.x - 1.6, KP.y - 3.0, 4.4)], [(KP.x, KP.y, 4.5), (KP.x, KP.y, 4.5)], (34, 38), (0, 0), 220, 1, clima='salao', nome='P30 colete pra que',
           quem=dict(kromo_tel=ator(em(KP, -0.3), cara=[(0, 'desconfiado'), (59.7, 'choque')], fala=(59.07, 60.55), gestos=[g(-1, **TEL)]))),
-    plano(60.58, 62.81, 'navio', [(5.0, -8.0, 4.6), (5.6, -7.2, 4.6)], [(11.5, -1.0, 6.0), (11.5, -1.0, 6.2)], (22, 24), (0, 0), 220, 1, clima='mar', nome='P31 amarrando a corda',
+    plano(60.58, 62.81, 'navio', [(4.0, -9.5, 4.0), (4.6, -8.8, 4.2)], [(11.8, -1.5, 5.8), (11.8, -1.5, 6.0)], (19, 21), (0, 0), 220, 1, clima='mar', nome='P31 amarrando a corda',
           quem=dict(teteu_tel_colete=ator(em((12.0, -3.0), -0.6), cara=[(0, 'neutro'), (61.1, 'riso')], fala=(60.58, 62.79), gestos=[g(-1, **TEL)])),
-          acao=capitao_em((10.5, 0.5), -1.2, 60.58, 62.81)),
+          acao=capitao_em((10.5, 0.5), -1.2, 60.58, 62.81, amarra=60.9)),     # "Ele tá amarrando uma corda nele agora": o nó de verdade
+
     # 4. a busca ------------------------------------------------------------------------------
     plano(62.83, 65.92, 'salao', [(-5.0, 36, 3.6), (-5.0, 66, 3.6)], [(0, 46, 3.0), (0, 76, 3.0)], (20, 20), (0, 0), 220, 1, clima='salao', nome='P32 cem portas',
           acao=portas([((s, i), [(62.9 + 0.35 * j, 0.0), (63.1 + 0.35 * j, 0.9)], 1) for j, (s, i) in enumerate(((1, 7), (-1, 8), (1, 9), (-1, 10), (1, 11), (-1, 11), (1, 10)))]),
@@ -752,6 +874,17 @@ H = [
           quem=dict(kromo=ator(em((-0.6, -1.4), gf((5.8, 9.4)) - 0.3), cara=[(0, 'desconfiado'), (129.0, 'psiu')], fala=(128.23, 130.27)),
                     teteu_pudim=ator(em((1.8, -1.8), gf((3.4, 9.8)) - 0.2), cara=[(0, 'choque2')], treme=0.03))),
 ]
+
+
+def _com_capitao(p):
+    """Nos planos do navio sem capitão marcado, ele fica no canto do convés, vivo (nunca parado)."""
+    a0, a1 = p['acao'], capitao_em(CAP_CANTO[0], CAP_CANTO[1], *p['t'])
+    p['acao'] = (lambda ctx, f, t: (a0(ctx, f, t) if a0 else None, a1(ctx, f, t)))
+
+
+for _p in H:
+    if _p['lugar'] == 'navio' and not (_p['acao'] and getattr(_p['acao'], '__qualname__', '').startswith('capitao_em')):
+        _com_capitao(_p)
 
 
 def salao_tudo(cena):

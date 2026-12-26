@@ -7,5 +7,6 @@ Modelos prontos escolhidos pelo usuário em 25/12/2026 ("Eu quero a porta por c�
 - "Toilet" por HippoStance: https://sketchfab.com/3d-models/toilet-132a8ee2af3a40d39d270fbed3d3666c
 - "Low Poly Mobile Phone" por kimmy.k: https://sketchfab.com/3d-models/low-poly-mobile-phone-4ff99cf17b164e7b9790638c5d2ef4ce
 - "Goblin - Free Download" por Srthebox: https://sketchfab.com/3d-models/fb2e26dfec664561ab8e604d1081bf1d (o monstro da terceira porta, todo preto, o mesmo do S18)
+- "John McStrong" por Jungle Jim: https://sketchfab.com/3d-models/john-mcstrong-03274bbaf8f1463bad686b95dd487e29 (o capitão, no estilo vale da estranheza, de suéter e quepe; o mesmo homem do gigante do S15)
 - Poly Haven (CC0): texturas old_wood_floor, rough_pine_door; boias (lifebuoy) e barris (wooden_barrels_01).
 Baixados e não usados (opção B da porta): "Wooden door" por HASSAN e "Old fashioned wooden door" por Marsy.
