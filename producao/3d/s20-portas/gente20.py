@@ -24,35 +24,77 @@ rv.POSES.update({
 M.MODELO['inspetora'] = ('castanho', ('suave', 'suave'))
 
 
+def _fone_e_corrente(J, nome, cor_fone, metal=True, fone=True):
+    """Os acessórios mais vistos nos avatares do Roblox: fone grande no pescoço e corrente prateada grossa."""
+    b = J['raiz'].matrix_world.translation
+    mf = mat('plast_fone_' + cor_fone, cor_fone, 0.35)
+    if fone:
+        prende(forma(nome + '_fone_arco', 'anel', b + V((0, 0.05, 4.30)), mf, (1.0, 0.85, 1.0), giro=(0.30, 0, 0), major_radius=0.62, minor_radius=0.05, major_segments=40, minor_segments=10), J['tronco'])
+    for s in ((-1, 1) if fone else ()):
+        prende(forma(nome + '_fone_concha', 'cilindro', b + V((s * 0.60, -0.34, 4.30)), mf, giro=(0.5, s * FX, 0), vertices=24, radius=0.22, depth=0.16), J['tronco'])
+        prende(forma(nome + '_fone_almo', 'cilindro', b + V((s * 0.50, -0.37, 4.32)), mat('couro_almofada', '#18181c', 0.6), giro=(0.5, s * FX, 0), vertices=24, radius=0.17, depth=0.08), J['tronco'])
+    if metal:
+        mm = mat('metal_corrente', '#d6d9e0', 0.18, metal=1.0)
+        for k in range(22):                                              # a corrente: elos de verdade, caindo em U no peito
+            u = math.pi * (0.10 + 0.80 * k / 21)
+            x, z = -0.50 * math.cos(u), 3.98 - 0.55 * math.sin(u)
+            prende(forma(nome + '_elo', 'anel', b + V((x, -0.60, z)), mm, giro=(FX * (k % 2), 0, u), major_radius=0.045, minor_radius=0.014, major_segments=12, minor_segments=6), J['tronco'])
+
+
 def leo(nome):
-    """O espertinho: boné roxo para trás com aba amarela, cabelo preto solto saindo do boné, jaqueta de time azul-marinho e laranja, jeans e tênis."""
-    F, az, la, pele, j = 0.32, '#1f2f6a', '#f07a22', '#c98a5a', '#3f5f96'
-    J = G._tronco(nome, '#f7f5f3', F, pele, B._membro([(0.82, az), (1, pele)], az, pele, F), B._membro([(0.86, j), (1, '#f2f2f2')], j, '#e8e8e8', F))
-    G.solto_do_bone(J, 'negro')
-    G.bone_tras(J, '#6a3fc8', '#f0c030', '#120d0a')
-    G10.jaqueta(J, az, la, '#f7f5f3', '#f7f5f3')
+    """O descolado [usuário, 25/12/2026]: moreno, estilo jogador de futebol americano, no jeito dos avatares "drip" do Roblox. 2ª versão ("o léo tá
+    estranho, refaça"): sem ombreira gigante nem fone; camisa de jogo justa no corpo, manga curta de faixas, manguito branco num braço só, munhequeira,
+    corrente prateada, jeans largo e tênis de cano alto; duas riscas finas de tinta preta embaixo dos olhos."""
+    F, az, la, pele, j = 0.32, '#1f2f6a', '#f07a22', '#7a4a2c', '#4a6a9e'
+    J = G._tronco(nome, az, F, pele, B._membro([(0.40, az), (1, pele)], az, pele, F), B._membro([(0.86, j), (1, '#f7f5f3')], j, '#f7f5f3', F))
+    G10.curto(J, 'negro')
+    L.peca(J, 'camisa_jogo', (2.10, 1.16, 2.06), (0, 0, 3.04), az, redondo=0.06)
+    L.peca(J, 'barra_jogo', (2.12, 1.18, 0.12), (0, 0, 2.04), la, redondo=0.04)
+    L.peca(J, 'gola_v', (0.66, 0.08, 0.14), (0, -0.585, 3.93), la, redondo=0.04)
     for l, s in (('d', -1), ('e', 1)):
-        L.peca(J, 'jeans_' + l, (1.03, 1.15, 1.62), (s * 0.516, 0, 1.36), j, 'quadril_' + l, G._jeans, 0.06)
-    L.calcado(J, '#f7f5f3', '#f07a22', 0.5, (250, 250, 250))
-    return G.escala(J, 0.95)
+        L.peca(J, 'manga_j_' + l, (1.10, 1.14, 0.95), (s * 1.516, 0, 3.52), az, 'ombro_' + l, redondo=0.06)
+        for k, z in enumerate((3.22, 3.11)):                                                           # as duas faixas da manga de time
+            L.peca(J, f'faixa{k}_' + l, (1.12, 1.16, 0.06), (s * 1.516, 0, z), (la, '#f7f5f3')[k], 'ombro_' + l, redondo=0.025)
+        L.peca(J, 'jeans_' + l, (1.10, 1.20, 1.62), (s * 0.516, 0, 1.32), j, 'quadril_' + l, G._jeans, 0.07)
+        for k, z in enumerate((0.60, 0.74)):                                                           # o jeans amontoado em cima do tênis
+            L.peca(J, f'dobra{k}_' + l, (1.15 - 0.03 * k, 1.25 - 0.03 * k, 0.12), (s * 0.516, 0, z), j, 'quadril_' + l, G._jeans, 0.05)
+    L.peca(J, 'manguito', (1.04, 1.07, 0.95), (-1.516, 0, 2.62), '#f7f5f3', 'ombro_d', redondo=0.05)          # o manguito de jogador, só num braço
+    L.peca(J, 'munheq', (1.06, 1.09, 0.22), (1.516, 0, 2.26), la, 'ombro_e', redondo=0.05)
+    L.calcado(J, '#f7f5f3', la, 0.62, (30, 30, 34))
+    _fone_e_corrente(J, nome, '#141418', fone=False)
+
+    def tinta(c):
+        m = mat('tinta_olho', '#0b0b0d', 0.9)
+        for s in (-1, 1):
+            forma(nome + '_tinta', 'esfera', c + V((s * 0.21, -0.53, -0.15)), m, (1.0, 0.12, 0.22), radius=0.09, segments=16, ring_count=8)
+    G.na_cabeca(J, tinta)
+    return J
 
 
 def teteu(nome):
-    """O comilão: redondo e feliz, camiseta listrada vermelha e creme, suspensório, bermuda cáqui, meião e tênis; cabelo castanho em tigela."""
-    F, ve, cr, pele, k = 0.32, '#d8343a', '#fff1d6', '#f0b88c', '#b99a62'
-    J = G._tronco(nome, G.listras((ve, cr), 10), F, pele, B._membro([(0.40, ve), (1, pele)], ve, pele, F), B._membro([(0.5, k), (0.70, pele), (0.92, '#f7f5f3'), (1, '#2a62c8')], k, '#2a62c8', F))
-    G.tigela(J, 'castanho')
-    L.mangas(J, ve, 3.1, cr)
+    """O comilão, loiro [usuário, 25/12/2026], no estilo "cozy" dos avatares do Roblox: moletom oversized mostarda com capuz caído, bolso canguru e
+    cordões, calça cargo marrom larga com bolsos laterais e tênis branco grosso; cabelo loiro em tigela."""
+    F, mo, mo2, pele, k = 0.32, '#e8a93a', '#c98a22', '#f0c09a', '#5a4632'
+    J = G._tronco(nome, mo, F, pele, B._membro([(0.90, mo), (1, pele)], mo, pele, F), B._membro([(0.88, k), (1, '#f7f5f3')], k, '#f7f5f3', F))
+    G.tigela(J, 'loiro')
+    L.peca(J, 'moletom', (2.12, 1.20, 2.08), (0, 0, 3.02), mo, redondo=0.12)
+    L.peca(J, 'barra_mol', (2.14, 1.22, 0.20), (0, 0, 2.00), mo2, redondo=0.07)
+    L.peca(J, 'capuz', (1.40, 0.55, 0.55), (0, 0.62, 3.98), mo, redondo=0.24)                           # o capuz caído nas costas
+    L.peca(J, 'bolso', (1.20, 0.09, 0.56), (0, -0.66, 2.48), mo2, redondo=0.06)
     for l, s in (('d', -1), ('e', 1)):
-        L.peca(J, 'berm_' + l, (1.04, 1.16, 1.06), (s * 0.516, 0, 1.50), k, 'quadril_' + l, redondo=0.06)
-        L.peca(J, 'meiao_' + l, (1.01, 1.03, 0.36), (s * 0.505, 0, 0.62), '#f7f5f3', 'quadril_' + l, redondo=0.05)
-        L.peca(J, f'susp_f{s}', (0.16, 0.06, 2.0), (s * 0.55, -0.535, 3.0), '#2a62c8', redondo=0.02)          # o suspensório, na frente e atrás
-        L.peca(J, f'susp_t{s}', (0.16, 0.06, 2.0), (s * 0.55, 0.535, 3.0), '#2a62c8', redondo=0.02)
-        L.peca(J, f'susp_o{s}', (0.16, 1.12, 0.06), (s * 0.55, 0, 4.0), '#2a62c8', redondo=0.02)
-        L.botao(J, (s * 0.55, -0.58, 2.10), 0.06, '#e8c040')
-    L.peca(J, 'cos', (2.08, 1.12, 0.22), (0, 0, 2.08), k, redondo=0.05)
-    L.calcado(J, '#2a62c8', '#f7f5f3', 0.40, (250, 250, 250))
-    J = G.escala(J, 1.30, 1.34, 0.92)
+        L.peca(J, 'manga_m_' + l, (1.12, 1.16, 1.66), (s * 1.516, 0, 3.12), mo, 'ombro_' + l, redondo=0.10)
+        L.peca(J, 'punho_m_' + l, (1.10, 1.14, 0.22), (s * 1.516, 0, 2.22), mo2, 'ombro_' + l, redondo=0.06)
+        L.peca(J, 'cargo_' + l, (1.10, 1.20, 1.62), (s * 0.516, 0, 1.32), k, 'quadril_' + l, redondo=0.08)
+        L.peca(J, 'bolso_c_' + l, (0.12, 0.56, 0.50), (s * 1.10, 0, 1.18), '#4a3a28', 'quadril_' + l, redondo=0.04)
+        L.peca(J, 'aba_c_' + l, (0.14, 0.58, 0.10), (s * 1.11, 0, 1.44), '#4a3a28', 'quadril_' + l, redondo=0.03)
+        L.peca(J, 'barra_c_' + l, (1.10, 1.20, 0.14), (s * 0.516, 0, 0.58), '#4a3a28', 'quadril_' + l, redondo=0.05)
+    b = J['raiz'].matrix_world.translation
+    cord, ponta = mat('lona_cordao_t', '#f7f5f3', 0.8), mat('metal_ponta', '#c9ced6', 0.2, metal=1.0)
+    for s in (-1, 1):
+        prende(forma(nome + '_cordao', 'cilindro', b + V((s * 0.20, -0.67, 3.62)), cord, vertices=8, radius=0.025, depth=0.55), J['tronco'])
+        prende(forma(nome + '_ponta', 'cilindro', b + V((s * 0.20, -0.67, 3.30)), ponta, vertices=8, radius=0.032, depth=0.10), J['tronco'])
+    L.calcado(J, '#f7f5f3', '#e8e2d4', 0.50, (200, 200, 205))
+    J = G.escala(J, 0.92, 0.94, 1.0)               # um pouco mais magro que o Kromo e da mesma altura [usuário, 25/12/2026]
 
     def bochechas(c):
         for s in (-1, 1):
