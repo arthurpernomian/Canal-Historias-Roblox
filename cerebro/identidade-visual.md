@@ -50,7 +50,7 @@ O formato de cada elemento do rosto faz a expressão. Ela vem do desenho, não d
   - o medo moderado agrada mais que o forte (pesquisa de 26/12).
 
 ## 4. Cor, luz e sombra
-- **Cor viva:** a saturação dos vídeos que foram bem fica entre 0,45 e 0,65 (S11 0,48; S15 0,63; Baseplate 0,44 a 0,50) [medido em 26/12].
+- **Cor viva:** a saturação dos vídeos que foram bem fica entre 0,45 e 0,65 (S11 0,48; S15 0,63) [medido em 26/12]; nos 7 vídeos do Baseplate a faixa observada é 0,44 a 0,69, com mediana 0,50 [medido; correção do achado R36 da revisão, que apontou o 0,44 a 0,50 como faixa cortada].
 - **Nada de cena inteira em névoa cinza:** a névoa deixou o S18 em 0,30, e aumentar a cor no filtro não resolve. Na névoa, usar luz colorida
   (lanterna quente, céu de pôr do sol, noite azul) para manter cor na imagem.
 - **Luz:** HDRI do Poly Haven mais a luz principal e a de preenchimento da skill `kromo-blocos-3d`; sombras suaves; rosto sempre bem

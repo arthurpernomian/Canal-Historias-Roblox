@@ -16,7 +16,7 @@
 #    "eco": [{"de": 255, "ate": 258, "atraso_s": 0.28, "repeticoes": 3, "db": -9}],
 #    "baixas": [{"de": 125, "ate": 126, "db": -6}],   (abaixa só a música em volta dessas palavras)
 #    "voz_robo": [{"de": 300, "ate": 320, "semitons": -4, "robo_hz": 55}]}   (voz "metade gente, metade robô" nesse trecho)
-# "de"/"ate" da trilha são índices de palavra (ou segundos, se vierem como texto "12.5s"); "pos_s" é de que segundo da
+# "de"/"ate" da trilha são índices de palavra (ou segundos, se vierem como texto "12.5s", ou "fim"; índice fora da fala é erro); "pos_s" é de que segundo da
 # música começar. O volume de cada música é igualado (-16 LUFS) antes do "musica_db" + "db". A música abaixa "duck_db"
 # enquanto a voz fala (sidechain) e volta nas brechas. Cada efeito é igualado pelo pico e recebe o "db".
 # O resultado sai no "lufs_final" (o Ryex fica entre -10 e -12 LUFS), com teto de -1 dBTP. A voz começa no segundo 0,
@@ -65,8 +65,11 @@ def lufs(x, medidor):
 def tempo(valor, palavras, lado='inicio'):
     if isinstance(valor, str) and valor.endswith('s'):
         return float(valor[:-1])
-    if valor >= len(palavras):
+    if valor == 'fim':   # o fim da fala (antes era qualquer índice além da lista, sem aviso)
         return palavras[-1][1] + 0.3
+    if not isinstance(valor, int) or valor < 0 or valor >= len(palavras):
+        # R19 (revisão de 26/12/2026): índice fora da fala é erro, não "fim + 0,3 s" calado
+        raise SystemExit(f'índice de palavra {valor!r} fora da fala (0 a {len(palavras) - 1}); use "fim" para o fim')
     return palavras[valor][0] if lado == 'inicio' else palavras[valor][1]
 
 

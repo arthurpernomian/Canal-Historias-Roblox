@@ -86,6 +86,6 @@ def test_comparar_por_roblox():
               {'id': 'c', 'titulo': 'Z Roblox', 'privacidade': 'private', 'visualizacoes': 0}]
     linhas = juntar(videos, {'a': {'averageViewPercentage': 40.0}})
     r = comparar_por(linhas, 'tem_roblox')
-    assert r == {'True': {'videos': 1, 'visualizacoes_media': 100.0, 'retencao_media_pct': 40.0},
-                 'False': {'videos': 1, 'visualizacoes_media': 50.0, 'retencao_media_pct': None}}
+    assert r == {'True': {'videos': 1, 'visualizacoes_media': 100.0, 'percentual_medio_visto_pct': 40.0},
+                 'False': {'videos': 1, 'visualizacoes_media': 50.0, 'percentual_medio_visto_pct': None}}
     json.dumps(r)

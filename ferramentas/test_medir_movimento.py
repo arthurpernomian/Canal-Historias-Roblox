@@ -127,3 +127,197 @@ def test_mede_a_deriva_lenta_da_camera(tmp_path):
     # e a receita acha a deriva certa (por segundo, depois dos 0,2 s do soco)
     r = receita(fps, linhas)
     assert r['deriva_zoom'] == pytest.approx(math.log(1 + 0.006 * 2) / 2, rel=0.1)
+
+
+# ---------------------------------------------------------------- revisão de 26/12/2026 (R15, R16, R37)
+# Vídeos sintéticos feitos aqui mesmo (ffmpeg lavfi ou numpy), sem baixar nada.
+
+precisa_video = pytest.mark.skipif(shutil.which('ffmpeg') is None, reason='precisa do ffmpeg')
+
+
+def _gravar(caminho, quadros, qps, w, h):
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}',
+                          '-r', str(qps), '-i', '-', '-c:v', 'libx264', '-preset', 'fast', '-crf', '16',
+                          '-pix_fmt', 'yuv420p', caminho], stdin=subprocess.PIPE)
+    for q in quadros:
+        p.stdin.write(q.tobytes())
+    p.stdin.close()
+    assert p.wait() == 0
+
+
+def _textura(w, h):
+    cv2 = pytest.importorskip('cv2')
+    img = cv2.imread(CENARIO)
+    return cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
+
+
+def _camera(grande, w, h, giro=0.0, zoom=1.0):
+    """Recorte w x h do centro da imagem grande, girada e com zoom em volta do centro."""
+    import cv2
+    H, W = grande.shape[:2]
+    M = cv2.getRotationMatrix2D((W / 2, H / 2), giro, zoom)
+    q = cv2.warpAffine(grande, M, (W, H), flags=cv2.INTER_LINEAR)
+    y0, x0 = (H - h) // 2, (W - w) // 2
+    return np.ascontiguousarray(q[y0:y0 + h, x0:x0 + w])
+
+
+import numpy as np  # noqa: E402
+
+
+@precisa_video
+def test_r15_relogio_pelo_tempo_de_apresentacao(tmp_path):
+    # R15: vídeo de taxa variável com 40 quadros (20 a cada 0,05 s, 20 a cada 0,0475 s); o último em 1,9 s
+    pytest.importorskip('cv2')
+    from medir_movimento import medir
+    video = str(tmp_path / 'vfr.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=480x270:rate=20',
+                    '-frames:v', '40', '-vf', "settb=1/1000,setpts='if(lt(N\\,20)\\,N*0.05\\,0.95+(N-19)*0.0475)/TB'",
+                    '-fps_mode', 'passthrough', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
+                    '-video_track_timescale', '1000', video], check=True)
+    info = {}
+    fps, linhas = medir(video, info=info)
+    ts = [l['t'] for l in linhas]
+    assert len(ts) == 40 and info['quadros'] == 40
+    assert ts[-1] == pytest.approx(1.9, abs=1e-3)
+    passos = np.diff(ts)
+    assert passos[:19] == pytest.approx([0.05] * 19, abs=2e-3)
+    assert float(np.mean(passos[19:])) == pytest.approx(0.0475, abs=1e-3)
+    assert all(b > a for a, b in zip(ts, ts[1:]))
+    assert linhas[0]['dq'] == pytest.approx(0.05, abs=1e-3) and linhas[-1]['dq'] > 0
+    assert not info['truncado']
+
+
+@precisa_video
+def test_r15_um_quadro_so_nao_divide_por_zero(tmp_path):
+    pytest.importorskip('cv2')
+    import medir_movimento as mm
+    video = str(tmp_path / 'um.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=480x270:rate=30',
+                    '-frames:v', '1', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', video], check=True)
+    fps, linhas = mm.medir(video)
+    assert len(linhas) == 1 and fps > 0
+    planos = mm.resumir_planos(fps, linhas)
+    assert planos[0]['camera'] == 'sem_medida' and planos[0]['duracao'] > 0
+    mm.escrever(str(tmp_path / 'saida'), fps, linhas, planos)
+    mm.receita(fps, linhas)
+    sys.argv = ['medir_movimento.py', '--resumir', str(tmp_path / 'saida')]
+    mm.main()
+
+
+@precisa_video
+def test_r15_erro_do_decodificador_e_video_truncado(tmp_path):
+    pytest.importorskip('cv2')
+    from medir_movimento import medir
+    for nome, extra in (('normal', []), ('rapido', ['-movflags', '+faststart'])):
+        inteiro = str(tmp_path / f'{nome}.mp4')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=480x270:rate=30',
+                        '-t', '3', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', *extra, inteiro], check=True)
+        dados = open(inteiro, 'rb').read()
+        cortado = str(tmp_path / f'{nome}-cortado.mp4')
+        open(cortado, 'wb').write(dados[:len(dados) // 2])
+        info = {}
+        try:
+            _, linhas = medir(cortado, info=info)
+        except SystemExit as e:
+            assert 'decodificador' in str(e) or 'nenhum quadro' in str(e)
+        else:   # leu uma parte: tem de avisar que está truncado
+            assert info['truncado'] and len(linhas) < 90
+    with pytest.raises(SystemExit):
+        medir(str(tmp_path / 'nao-existe.mp4'))
+
+
+@precisa_video
+def test_r16_tres_estados_da_camera(tmp_path):
+    # R16: câmera fixa com ator móvel, câmera girando 30° e parede lisa dão três estados distintos
+    pytest.importorskip('cv2')
+    import medir_movimento as mm
+    w, h, qps = 480, 270, 30
+    fundo = _textura(w, h)
+    ator = []
+    for i in range(60):
+        q = fundo.copy()
+        x = 60 + 5 * i
+        q[100:170, x:x + 50] = (0, 0, 220)
+        ator.append(q)
+    grande = _textura(900, 900)
+    giro = [_camera(grande, w, h, giro=30 * i / 59) for i in range(60)]
+    parede = [np.full((h, w, 3), 128, np.uint8) for _ in range(60)]
+    estados = {}
+    for nome, qs in (('ator', ator), ('giro', giro), ('parede', parede)):
+        video = str(tmp_path / f'{nome}.mp4')
+        _gravar(video, qs, qps, w, h)
+        fps, linhas = mm.medir(video)
+        planos = mm.resumir_planos(fps, linhas)
+        assert len(planos) == 1, nome
+        estados[nome] = planos[0]
+    a, g, p = estados['ator'], estados['giro'], estados['parede']
+    assert a['camera'] == 'parada' and a['resto_medio'] > 0.002 and a['cobertura_camera'] > 0.9
+    assert 'giro' in g['camera'] and g['giro_percorrido'] == pytest.approx(30, rel=0.15)
+    assert p['camera'] == 'sem_rastreio' and p['zoom_total'] == '' and p['resto_medio'] == ''
+    assert len({a['camera'], g['camera'], p['camera']}) == 3
+    # sem rastreio é faltante: a parede não entra nas classes dos personagens
+    _, lp = mm.medir(str(tmp_path / 'parede.mp4'))
+    assert all(l['camera_estado'] in ('inicio', 'sem_textura') and l['sujeito'] == '' for l in lp)
+    r = mm.receita(30, lp)
+    assert r['planos_sem_rastreio'] == 1 and sum(r['classes'].values()) == 0
+
+
+def test_r16_giro_de_30_graus_nao_e_parada():
+    linhas = [linha(0, 1)] + [dict(linha(i / 30, 1), giro=30 / 59) for i in range(1, 60)]
+    p, = resumir_planos(30, linhas)
+    assert p['camera'] == 'giro' and p['giro_total'] == pytest.approx(30, abs=0.01)
+
+
+def test_r37_ida_e_volta_registra_percurso():
+    linhas = [linha(0, 1)] + [linha(i / 30, 1, dx=0.002 if i <= 30 else -0.002) for i in range(1, 61)]
+    # 30 passos para a direita e 30 para a esquerda
+    p, = resumir_planos(30, linhas)
+    assert p['pan_liquido'] == pytest.approx(0, abs=1e-6)
+    assert p['pan_percorrido'] == pytest.approx(0.12, abs=1e-6)
+    assert p['camera'] == 'pan' and p['oscilacao_pan'] == pytest.approx(1.0)
+
+
+def _linhas_soco(qps, dur=1.0):
+    """Zoom de 6% em ease out nos primeiros 0,3 s e depois parado, amostrado a qps (as linhas do medir)."""
+    def z(t):
+        u = min(t / 0.3, 1.0)
+        return 1 + 0.06 * (1 - (1 - u) ** 3)
+    n = int(round(dur * qps))
+    out = [linha(0, 1)]
+    for i in range(1, n):
+        out.append(linha(i / qps, 1, zoom=z(i / qps) / z((i - 1) / qps)))
+    return out
+
+
+def test_r37_mesmo_impulso_em_24_30_e_60_qps_nas_contas():
+    imp, soco = {}, {}
+    for qps in (24, 30, 60):
+        linhas = _linhas_soco(qps)
+        p, = resumir_planos(qps, linhas)
+        imp[qps] = p['impulso_s']
+        soco[qps] = receita(qps, linhas)['soco']
+    assert max(imp.values()) - min(imp.values()) < 0.01
+    assert imp[60] == pytest.approx(0.161, abs=0.01)
+    assert max(soco.values()) - min(soco.values()) < 0.002
+
+
+@precisa_video
+def test_r37_mesmo_impulso_em_24_30_e_60_qps_no_video(tmp_path):
+    pytest.importorskip('cv2')
+    import medir_movimento as mm
+    w, h = 480, 270
+    grande = _textura(int(w * 1.3), int(h * 1.3))
+
+    def z(t):
+        u = min(t / 0.3, 1.0)
+        return 1 + 0.06 * (1 - (1 - u) ** 3)
+    imp = {}
+    for qps in (24, 30, 60):
+        video = str(tmp_path / f'soco{qps}.mp4')
+        _gravar(video, [_camera(grande, w, h, zoom=z(i / qps)) for i in range(qps)], qps, w, h)
+        fps, linhas = mm.medir(video)
+        p, = mm.resumir_planos(fps, linhas)
+        assert 'zoom' in p['camera']
+        imp[qps] = p['impulso_s']
+    assert max(imp.values()) - min(imp.values()) < 0.03, imp
+    assert imp[30] == pytest.approx(0.161, abs=0.03)
