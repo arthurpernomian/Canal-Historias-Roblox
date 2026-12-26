@@ -631,7 +631,7 @@ def sala3(cena):
     # existem nos primeiros quadros; depois a porta B volta a dar na luz rosa de sempre.
     import olho_porta as OP
     tudo = []
-    if os.environ.get('S20_PORTA_B', 'olho') == 'gigante':
+    if os.environ.get('S20_PORTA_B', 'gigante') == 'gigante':      # escolhida pelo usuário em 26/12/2026: "Opção B"
         OP.paredes('olho_parede', 8.25, 40.0, 3.5, 6.7, tudo, mat('olho_breu', '#07060a', 0.8))     # atrás dele, só escuro (nada do mar nem do peixão)
         tudo.append(caixa('olho_breu_fundo', (6.0, 0.3, 8.0), (0.0, 40.0, 3.5), mat('olho_breu', '#07060a', 0.8), chanfro=0))
         # a outra opção [usuário, 26/12/2026: "Mande um teste também de um gigante que apareça o rosto no estilo vale da estranheza. Mesma posição que a
