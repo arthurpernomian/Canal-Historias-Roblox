@@ -18,7 +18,9 @@ exceção pedida por ele. Para não virar cópia:
 - **mantidos, por ser o enredo pedido:** a regra das duas cópias, o caso anterior, o teste do "como se perdeu", a cidade esperando com lanternas, a
   escolha, a revelação de que o narrador empurrou o irmão e o fim em que a cópia o empurra.
 
-## Dois pontos para o usuário decidir [proposta]
+## Decidido: o Kromo é o culpado e o final é escuro [usuário, 26/12/2026: "Faça assim."]
+
+Os dois pontos abaixo foram explicados ao usuário, que manteve a versão do The Diver:
 
 1. **O culpado é o Kromo.** No The Diver o narrador é um menino qualquer; aqui é o herói fixo do canal, que empurra o irmão, entrega o irmão de
    verdade para esconder o que fez e termina empurrado no escuro. Isso muda quem o Kromo é para quem segue o canal.
