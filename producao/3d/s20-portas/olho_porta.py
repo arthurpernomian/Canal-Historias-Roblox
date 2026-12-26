@@ -498,7 +498,9 @@ def velho(uid, cabeca, alt_rosto=5.6):
     sk.value = 1.0
     # o sorriso de boca fechada, o macabro [usuário, 26/12/2026: "Fecha a boca dele mano!!!!! Use o sorriso que vc tenha feito antes com a boca fechada"]
     sk.value = 1.0
-    boca_objs = _boca_aberta(rosto, gira, ez, bz, h, 1.0) if os.environ.get('S20_BOCA_ABERTA') == '1' else []   # a boca aberta fica guardada
+    # e, de repente, ele abre a boca escura, sem dentes [usuário, 26/12/2026: "Sabe aquele sorriso sem dente. Quero que ele mude de expressão
+    # rapidamente para ela e que os espasmos dele sejam mais fortes"]: a boca aberta é feita aqui e trocada no tempo por velho_anima()
+    boca_objs = _boca_aberta(rosto, gira, ez, bz, h, 1.0)
     boca_objs += _fio_gancho(rosto, gira, pts, h)
     # pele de cera: menos saturada e um pouco mais clara
     for m in rosto.data.materials:
@@ -531,8 +533,8 @@ def velho(uid, cabeca, alt_rosto=5.6):
         g, ob = _globo(f'velho_olho{k}', c + V((0, r_olho * 0.55, 0)), r_olho, gira)
         globos[k] = g
         objs += ob
-    objs += boca_objs
-    return dict(raiz=raiz, gira=gira, globos=globos, tudo=[rosto] + objs)
+    kb = rosto.data.shape_keys.key_blocks
+    return dict(raiz=raiz, gira=gira, globos=globos, tudo=[rosto] + objs, boca=boca_objs, sk_fechado=kb['sorriso_vale'], sk_aberto=kb['boca_aberta'])
 
 
 def _fio_gancho(rosto, gira, pts, h):
@@ -689,7 +691,7 @@ def _boca_aberta(rosto, gira, ez, bz, h, s):
     return objs
 
 
-def velho_anima(V_, f0, f1, qps, semente=8):
+def velho_anima(V_, f0, f1, qps, semente=8, t_abre=0.75):
     """Olhar vidrado que anda devagar (nada de olhadas rápidas): a cada 0,9 a 1,5 s os dois olhos deslizam juntos para outro ponto em 0,5 s; o corpo
     respira de leve, a cabeça fica inclinada e de vez em quando dá um espasmo curto e pequeno."""
     r = random.Random(semente)
@@ -702,8 +704,18 @@ def velho_anima(V_, f0, f1, qps, semente=8):
     esp, t = [], (f0 - 1) / qps + r.uniform(0.4, 0.8)
     while t < (f1 - 1) / qps:
         esp.append((t, r.choice((-1, 1))))
-        t += r.uniform(0.6, 1.2)
+        t += r.uniform(0.35, 0.8)
     g = V_['gira']
+    fa = int(round(t_abre * qps)) + 1                                        # a boca abre em 3 quadros
+    for f in range(f0, f1 + 1):
+        u = min(1.0, max(0.0, (f - fa) / 3.0))
+        V_['sk_fechado'].value, V_['sk_aberto'].value = 1.0 - u, u
+        V_['sk_fechado'].keyframe_insert('value', frame=f)
+        V_['sk_aberto'].keyframe_insert('value', frame=f)
+    for o in V_['boca']:
+        for f, h_ in ((1, True), (fa + 1, False), (f1 + 1, True)):
+            o.hide_render = h_
+            o.keyframe_insert('hide_render', frame=f)
     for f in range(f0, f1 + 1):
         t = (f - 1) / qps
         ant = [m for m in marcas if m[0] <= t] or marcas[:1]
@@ -718,7 +730,7 @@ def velho_anima(V_, f0, f1, qps, semente=8):
         e = 0.0
         sgn = 1
         for te, sg in esp:
-            if 0 <= t - te < 0.14:
-                e, sgn = 1 - (t - te) / 0.14, sg
-        g.rotation_euler = (0.02 * math.sin(t * 1.7) + 0.03 * e, 0.20 + 0.05 * e * sgn, 0.015 * math.sin(t * 1.1) + 0.02 * e * sgn)
+            if 0 <= t - te < 0.12:
+                e, sgn = 1 - (t - te) / 0.12, sg
+        g.rotation_euler = (0.02 * math.sin(t * 1.7) + 0.10 * e, 0.20 + 0.20 * e * sgn, 0.015 * math.sin(t * 1.1) + 0.11 * e * sgn)     # mais fortes [usuário]
         g.keyframe_insert('rotation_euler', frame=f)
