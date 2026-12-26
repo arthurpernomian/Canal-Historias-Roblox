@@ -13,10 +13,17 @@ linha e siga.
   visual. Os 4 formatos previstos são: terror com virada, desigualdade com herói exceção, aventura e sobrevivência, comédia e meme.
 
 ## Os arquivos (estão no pacote anexado, com os mesmos caminhos)
-1. `cerebro/catalogo-de-identidade.md`: **o principal.** A lista mestra:
-   - os itens da identidade de conteúdo (C01–C30) e da visual (V01–V15);
-   - o método de extração de cada um (ferramentas F1–F13);
-   - as bíblias e arquivos onde cada item é guardado e como se preserva.
+1. `cerebro/catalogo-de-identidade.md`: **o principal.** A lista mestra, refeita depois que o dono viu a 1ª versão com só 45 itens:
+   - **205 itens em níveis**: identidade → área → item → medidas;
+     - 70 visuais (V-A a V-L);
+     - 119 de conteúdo (C-A a C-K), com o som como área C-I;
+     - 16 de produção (P);
+   - para cada item: o método (ferramentas F1 a F14) e o status:
+     - A, automático;
+     - S, a ferramenta prepara e uma pessoa conta;
+     - M, manual;
+     - SF, sem ferramenta;
+   - onde cada item fica guardado e a referência na Bíblia.
 2. `cerebro/identidade-visual.md` e `cerebro/identidade-de-conteudo.md`: as regras gerais do canal hoje.
 3. `analises/10-formatos/*.md`: as 4 análises frame a frame por formato (43 vídeos de referência), mais `metricas-por-formato.json` e
    `grupos.json` (quais vídeos em cada formato).
@@ -39,8 +46,11 @@ linha e siga.
   - no conteúdo: som, voz, atuação de voz, ponto de vista, exposição de informação, uso de texto na tela, ritmo de humor, figurantes,
     continuidade entre planos, tempo de reação;
   - no visual: proporção dos personagens, silhueta, design de figurino, iluminação por cena, grão, desfoque, efeitos, paleta por emoção.
-- **Algum item está na identidade errada** pelas definições acima? Por exemplo: o desenho das expressões está no visual e o uso delas na
-  atuação está no conteúdo. Essa divisão faz sentido?
+- **Algum item está na identidade errada** pelas definições acima?
+  - Os itens de fronteira estão marcados com ⚑: o desenho fica no visual e o uso no conteúdo.
+  - O som foi posto dentro do conteúdo, como área C-I. Seria melhor uma terceira identidade, a sonora?
+  - Essa divisão faz sentido?
+- **Um filme grande caberia nesta lista?** O que de cinema profissional ainda falta?
 - **Há itens repetidos, vagos ou impossíveis de medir?**
 
 ### 2. O método de extração de cada item funciona?
