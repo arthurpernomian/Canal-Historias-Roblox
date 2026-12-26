@@ -34,3 +34,4 @@ projeto Recriando-videos: não trocar versões sem avisar). O outro projeto tamb
 
 - 26/12/2026 05:25: S20 v2 renderizado (3936 frames 1080, 24 amostras), montado direto no Drive (`2026-12-26-s20-final-v2-1080p30.mp4`, 91.054.346 bytes, conferido pelo conector); recado para a NUVEM. Próximo: S19, depois S17.
 - 26/12/2026 07:45: S20 v4 no Drive (`2026-12-26-s20-final-v4-1080p30.mp4`, 92.175.805 bytes): abertura nova e capitão vale da estranheza. A v3 tem o P31 errado (não usar). Próximo: S19, depois S17.
+- 26/12/2026 08:48: S20 v5 no Drive (`2026-12-26-s20-final-v5-1080p30.mp4`, 91.209.738 bytes): abertura com cara de dúvida. Próximo: S19, depois S17.
