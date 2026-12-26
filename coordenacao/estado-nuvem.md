@@ -1,6 +1,8 @@
 # Estado da NUVEM
 
-Atualizado em 25/12/2026, 10h35 (KROMO · NUVEM).
+Atualizado em 26/12/2026 (KROMO · NUVEM).
+
+- **26/12, fim:** a revisão das identidades é a **bíblia padrão** [usuário] (`cerebro/biblia/BIBLIA-PADRAO.md`; inteira em `docs/recebidos/revisao-identidades-2026-12-26/`). Criadas as **4 skills por formato** (`terror-com-virada` em uso; as outras 3 guardadas), cada uma com `SKILL.md` e `biblia-do-formato.md`; comum em `cerebro/formatos/LEIAME.md`. Corrigidos os achados R03 (`conferir_acoes.py` v2), R04 e R24 (`mixar_som.py`). Pendências do usuário escritas em cada skill (cortes, placas com texto, final escuro, falas do S20, conflitos R09). 42 achados da revisão continuam em aberto.
 
 - **S15 no ar** desde 25/12 às 10h31 [medido]: https://youtu.be/ZISJvsDIN-s (3º envio: gigante nova do PC, modelo "John McStrong" de Jungle Jim, e som com a 7 Weeks; pacote `postagem-v3.json`). O 2º envio (uya2ZDBxsLs) continua privado. **Atrasou 3 h:** o PC pediu 7h30 e a NUVEM só viu o recado às 10h25 (não havia checagem de recados entre as conversas).
 - **S18 no ar** desde 25/12 às 15h04 [medido; usuário pelo PC: "posta agora já"]: https://youtu.be/prjajp9Cpyg (`postagem.json`). O PC me chamou direto (campainha) e funcionou.

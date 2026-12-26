@@ -86,10 +86,20 @@ def main():
     ap.add_argument('saida')
     ap.add_argument('--sem-efeitos', action='store_true')
     ap.add_argument('--sem-musica', action='store_true')
+    ap.add_argument('--aceitar-faltando', action='store_true',
+                    help='mixa mesmo se o mapa não disser musica_db, duck_db e efeitos_db (usa os valores antigos do código)')
     a = ap.parse_args()
     base = os.path.dirname(os.path.abspath(a.mapa))
     with open(a.mapa, encoding='utf-8') as f:
         m = json.load(f)
+    # Achado R24 (revisão de 26/12/2026): o código tinha valores próprios (duck 4, efeitos 0) diferentes do padrão B
+    # (-9, 10, -7). Agora mostra a configuração que vai usar e para se faltar um dos três no mapa.
+    faltando = [k for k in ('musica_db', 'duck_db', 'efeitos_db', 'lufs_final') if k not in m]
+    print('configuração: ' + ', '.join(f'{k} {m.get(k, d)}' for k, d in
+                                       (('musica_db', -9), ('duck_db', 4), ('efeitos_db', 0), ('lufs_final', -11))))
+    if faltando and not a.aceitar_faltando:
+        raise SystemExit(f'o mapa não diz {", ".join(faltando)}. O padrão B é musica_db -9, duck_db 10, efeitos_db -7, '
+                         f'lufs_final -11. Ponha no mapa ou rode com --aceitar-faltando.')
     def cam(p):
         return p if os.path.isabs(p) else os.path.normpath(os.path.join(base, p))
     with open(cam(m['palavras']), encoding='utf-8') as f:
@@ -205,13 +215,38 @@ def main():
     g = np.convolve(g, np.ones(jan * 2) / (jan * 2), mode='same')  # suaviza (sem estalo)
     mix = np.clip(mix * g[:, None], -teto, teto)
 
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-',
-                        '-b:a', '256k', a.saida], input=mix.astype(np.float32).tobytes(), check=True)
-    final = lufs(mix, medidor)
+    # Achado R04 (revisão de 26/12/2026): o limitador acima segura as amostras, mas depois de codificar o pico
+    # verdadeiro (entre amostras) passava do teto (+0,9 dBTP medido). Agora mede o arquivo FINAL e, se passar de
+    # -1 dBTP, abaixa o ganho e codifica de novo (até 4 vezes). O desvio do alvo de volume fica escrito na saída.
+    ganho = 1.0
+    for tentativa in range(4):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-',
+                        '-b:a', '256k', a.saida], input=(mix * ganho).astype(np.float32).tobytes(), check=True)
+        lufs_saida, pico_saida = medir_arquivo(a.saida)
+        if pico_saida <= -1.0:
+            break
+        ganho *= db(-(pico_saida + 1.0) - 0.1)
+    else:
+        raise SystemExit(f'pico verdadeiro de {pico_saida:+.1f} dBTP depois de 4 tentativas: não use este arquivo')
     rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
-    print(f'ok: {a.saida} ({len(mix) / SR:.1f} s, {final:.1f} LUFS; música {rms(musica) - rms(voz):+.1f} dB e '
-          f'efeitos {rms(efeitos) - rms(voz):+.1f} dB em relação à voz, {len(m["eventos"])} efeitos)')
+    alvo = m.get('lufs_final', -11)
+    print(f'ok: {a.saida} ({len(mix) / SR:.1f} s; arquivo final medido: {lufs_saida:.1f} LUFS, pico {pico_saida:+.1f} dBTP'
+          f'{f", {lufs_saida - alvo:+.1f} LU do alvo {alvo}" if abs(lufs_saida - alvo) >= 0.3 else ""}; '
+          f'música {rms(musica) - rms(voz):+.1f} dB e efeitos {rms(efeitos) - rms(voz):+.1f} dB em relação à voz, '
+          f'{len(m["eventos"])} efeitos)')
 
+
+def medir_arquivo(caminho):
+    """Volume integrado (LUFS) e pico verdadeiro (dBTP) do arquivo já codificado, pelo ebur128 do ffmpeg."""
+    import re
+    r = subprocess.run(['ffmpeg', '-nostats', '-i', caminho, '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    resumo = r.stderr[r.stderr.rfind('Summary:'):]
+    i = re.search(r'I:\s+(-?[\d.]+|-inf) LUFS', resumo)
+    p = re.search(r'True peak:\s+Peak:\s+(-?[\d.]+|-inf) dBFS', resumo)
+    if not i or not p:
+        raise SystemExit(f'não consegui medir {caminho} com o ebur128')
+    return float(i.group(1)), float(p.group(1))
 
 if __name__ == '__main__':
     main()

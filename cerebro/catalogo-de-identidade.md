@@ -1,5 +1,7 @@
 # Catálogo de identidade: todos os itens, como extrair e onde guardar
 
+**26/12/2026:** a revisão das identidades virou a bíblia padrão (`cerebro/biblia/BIBLIA-PADRAO.md`) e trouxe um catálogo revisado (`docs/recebidos/revisao-identidades-2026-12-26/02-Catalogo.csv`: visual 71, conteúdo 95, som 31, produção 28, publicação 4, resultados 4). As 4 skills por formato já existem (`.claude/skills/<formato>/`); onde esta tabela diz "skill do formato", é a `biblia-do-formato.md` delas. Este arquivo ainda não foi trocado pelo revisado: a troca linha a linha fica para quando o usuário pedir.
+
 Refeito em 26/12/2026. A 1ª versão, com só 45 itens, estava incompleta [usuário: "Quer dizer que se eu pegar um filme de holliwood todas as
 informações visuais, de conteudo e audio vão conseguir serem expressas em só 45 classificações?"; "Obvio que voce refaz"].
 
