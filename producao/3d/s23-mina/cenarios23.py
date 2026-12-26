@@ -192,9 +192,9 @@ def _praca(neve):
     p = bpy.context.object
     p.name = 'praca_chao'
     p.data.materials.append(chao)
-    carrinho((8.8, MINA_Y + 10.0, 0), 0.45)
-    for x, y, k, e, g in ((-9, MINA_Y + 5, 'wooden_barrels_01', 1.9, 0.4), (10, MINA_Y + 4, 'wooden_crate_01', 2.2, 0.2), (11.5, MINA_Y + 7.5, 'wooden_crate_01', 1.8, 1.0),
-                          (-12, MINA_Y + 9, 'wooden_crate_01', 2.0, 0.6), (13, MINA_Y + 12, 'wooden_barrels_01', 1.7, 2.0), (-16, MINA_Y + 3, 'tree_stump_01', 2.4, 1.0)):
+    carrinho((14.5, MINA_Y + 10.0, 0), 0.45)
+    for x, y, k, e, g in ((-15, MINA_Y + 4, 'wooden_barrels_01', 1.9, 0.4), (16, MINA_Y + 3, 'wooden_crate_01', 2.2, 0.2), (17, MINA_Y + 6.5, 'wooden_crate_01', 1.8, 1.0),
+                          (-17, MINA_Y + 8, 'wooden_crate_01', 2.0, 0.6), (21, MINA_Y + 12, 'wooden_barrels_01', 1.7, 2.0), (-20, MINA_Y + 3, 'tree_stump_01', 2.4, 1.0)):
         MG.poe(MG.kit(k), (x, y, 0), g, e * 0.55, k)
     # postes com lampião na beira da praça
     mad = tex('poste_mina', 'weathered_planks', 0.3, (0.50, 0.40, 0.32))
