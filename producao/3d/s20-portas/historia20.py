@@ -732,17 +732,21 @@ H = [
     # 26/12/2026, refeito [usuário: "O começo tá muito falso a movimentação deles. Deixe a movimentação dos personagens normal, mas coloque
     # expressões de dúvida neles. Como se tivessem tentando entender o que está acontecendo. Olhando uns para os outros"; "Eu quero que o
     # espectador fique intrigado querendo entender o q está acontecendo"]: acordam, olham em volta e se olham, com cara de "hã?".
-    # 26/12/2026, 3ª versão [usuário: "Da um close nas portas A, B e C. Aí depois a câmera se afasta mostra eles confuso e logo em seguida mostra o
-    # cronômetro"]: a câmera passa colada nas portas, da A até a C; sem corte, recua por cima deles e mostra os três sentados no chão com cara de
-    # "hã?", olhando em volta e uns para os outros; depois o cronômetro (P02). As versões anteriores ficam no git.
-    plano(0.0, 1.30, 'sala3', [(-5.6, 3.6, 3.5), (5.0, 3.6, 3.5)], [(-5.2, 8.0, 3.3), (5.2, 8.0, 3.3)], (24, 24), (0, 0), 220, 0, clima='sala', nome='P01 portas A B C', entra=False),
-    plano(1.32, 2.98, 'sala3', [(5.0, 3.6, 3.5), (0.4, -9.2, 7.0)], [(5.2, 8.0, 3.3), (0, 3.0, 3.4)], (24, 17), (0, 0), 220, 1, clima='sala', nome='P01b eles confusos', entra=False,
-          quem=dict(kromo=ator(em((0, -1.2), 0), z=CHAO, cara=[(0, 'duvida'), (2.0, 'duvida_d'), (2.6, 'desconfiado')], olha=[(0, -30, 0), (2.0, 30, 0), (2.6, 0, 20)],
-                               gestos=[g(-1, **SENTA, vira=0.45, tomba=0.22), g(1.95, **SENTA, vira=-0.45, tomba=-0.22), g(2.55, **SENTA, vira=0, cab=-0.2, tomba=0.1)]),
-                    leo=ator(em((-3.4, -0.4), 0.3), z=CHAO, cara=[(0, 'duvida_d'), (2.2, 'desconfiado')], olha=[(0, 30, 0), (2.2, 0, 20)],
-                             gestos=[g(-1, **SENTA, vira=-0.5, tomba=-0.2), g(2.15, **SENTA, vira=0.2, cab=-0.2)]),
-                    teteu=ator(em((3.4, -0.4), -0.3), z=CHAO, cara=[(0, 'duvida'), (2.3, 'duvida_d')], olha=[(0, -30, 0), (2.3, 30, 10)],
-                               gestos=[g(-1, **SENTA, vira=0.5, tomba=0.2), g(1.9, **SENTA, vira=0.1, ombro_d=1.5, abre_d=0.3, cab=-0.1), g(2.6, **SENTA, vira=-0.3, ombro_d=0.3)]))),
+    # 26/12/2026, 4ª versão [usuário: "Não consegui chamar a atenção no começo. Preciso mudar os 5 primeiros segundo e as primeiras cenas de um jeito
+    # que impacte o espectador de cara. Eu quero que a câmera comece dentro da porta B (que é a do meio) e vá saindo. Quando sair a ponto de ver a
+    # porta, a porta vai fechar de repente e a câmera vai virar bruscamente para os meninos assustados. Dentro da porta eu quero um olho gigante
+    # assustador se mexendo"]: P01 de dentro da porta B, de frente para o olho (cenarios20: olho_porta), recuando até a porta aparecer inteira; ela
+    # bate (1,38–1,50 s) e a câmera vira num chicote para os três, sentados no chão, que levam o susto virados para a porta. Depois o cronômetro.
+    plano(0.0, 1.75, 'sala3', [(0.0, 6.6, 3.4), (0.0, 1.2, 3.7)], [(0.0, 11.4, 3.4), (0.0, 8.0, 3.5)], (30, 18), (0, 0), 220, 1, clima='sala', nome='P01 o olho na porta B',
+          entra=False, soco=[(1.50, 0.09)]),
+    plano(1.77, 2.98, 'sala3', [(1.2, 3.9, 3.1), (0.8, 3.4, 3.3)], [(0.0, -1.0, 2.2), (0.0, -1.0, 2.3)], (18, 20), (0, 0), 220, 1, clima='sala', nome='P01b o susto',
+          curva='bate', treme=0.012,
+          quem=dict(kromo=ator(em((0, -1.2), PI + 0.1), z=CHAO, cara=[(0, 'choque'), (2.2, 'panico')], olha=[(0, 0, 10)], treme=0.025,
+                               gestos=[g(-1, **SENTA, tronco=-0.45, ombro_d=1.9, ombro_e=1.9, abre_d=0.8, abre_e=0.8, cab=0.2), g(2.1, **SENTA, tronco=-0.25, ombro_d=1.2, ombro_e=1.2, abre_d=0.5, abre_e=0.5)]),
+                    leo=ator(em((-3.4, -0.4), PI + 0.45), z=CHAO, cara=[(0, 'choque'), (2.3, 'panico')], treme=0.02,
+                             gestos=[g(-1, **SENTA, tronco=-0.4, ombro_e=2.2, abre_e=0.6, ombro_d=0.9, cab=0.15), g(2.2, **SENTA, tronco=-0.3, ombro_e=1.4, ombro_d=0.6)]),
+                    teteu=ator(em((3.4, -0.4), PI - 0.45), z=CHAO, cara=[(0, 'grito'), (2.4, 'panico')], treme=0.03,
+                               gestos=[g(-1, **SENTA, tronco=-0.5, ombro_d=2.6, ombro_e=2.6, abre_d=1.0, abre_e=1.0, cab=0.25), g(2.3, **SENTA, tronco=-0.35, ombro_d=1.5, ombro_e=1.5, abre_d=0.6, abre_e=0.6)]))),
     plano(3.0, 4.66, 'sala3', [(1.6, 1.0, 8.0), (0.8, 2.4, 8.5)], [(0, 7.5, 9.1), (0, 7.5, 9.1)], (26, 30), (-4, 4), 120, 0, clima='sala', nome='P02 o cronometro correndo', soco=[(3.5, 0.06)]),     # sem chicote: o giro passava pelo teto branco [usuário, 26/12]
     plano(4.69, 7.94, 'sala3', [(8.0, -7.5, 4.6), (7.0, -6.0, 4.8)], [(-6.0, 0.5, 4.2), (-6.0, -0.5, 4.6)], (18, 20), (0, 0), 220, 1, clima='sala', nome='P03 a voz', soco=[(6.61, 0.05)], entra=False,
           quem=dict(kromo=ator(em((0, -1.2), 0), cara=[(0, 'uau'), (6.6, 'choque')], gestos=[g(-1, cab=-0.35), g(6.6, cab=0, ombro_d=0.6, ombro_e=0.6)], olha=[(4.7, 0, 40), (6.6, 0, 0)]),

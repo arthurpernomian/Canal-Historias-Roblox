@@ -301,6 +301,9 @@ def conta(segs, pontos, f_fim=3940, centesimos_ate=None):
 
 # ---------------------------------------------------------------- 1. a sala das três portas
 
+F_OLHO = 54                                                           # o olho existe até o quadro 54 (1,77 s): depois do chicote ninguém mais vê
+OLHO_ENCARA = 1.05                                                    # quando ele para de olhar em volta e encara a câmera
+PORTA_B_BATE = [(0.0, 0.95), (1.38, 0.95), (1.50, -0.02), (1.56, 0.03), (1.63, 0.0)]   # aberta, e bate de repente (com o tranco de volta)
 SALA3 = dict(portas=[(-5.2, '#f6cf2a'), (0.0, '#8a4fd8'), (5.2, '#2a62c8')])       # escola, a do Kromo, o cruzeiro
 
 
@@ -622,7 +625,35 @@ def sala3(cena):
     OBJ['bomba_sala'] = bomba('bomba_sala', (0, 7.55, 9.1), 0.0, 0.62)
     conta(OBJ['bomba_sala'], [(0.0, 10), (3.0, 10), (19.9, 0), (119.95, 0), (119.96, 1)], centesimos_ate=60.0)   # 10:00 parado até aparecer (P02), depois corre com centésimos até 00:00 quando o Kromo cai
     caixa('vao_escola', (4.0, 0.2, 7.0), (-5.2, 9.6, 3.5), mat('vao_escola', '#9fb6d8', 0.6, emissao=1.2), chanfro=0)
-    caixa('vao_kromo', (4.0, 0.2, 7.0), (0.0, 9.6, 3.5), mat('vao_kromo', '#fbe9ff', 0.6, emissao=2.4), chanfro=0)
+    vk = caixa('vao_kromo', (4.0, 0.2, 7.0), (0.0, 9.6, 3.5), mat('vao_kromo', '#fbe9ff', 0.6, emissao=2.4), chanfro=0)
+    # a abertura nova [usuário, 26/12/2026: "Eu quero que a câmera comece dentro da porta B (que é a do meio) e vá saindo. Quando sair a ponto de ver
+    # a porta, a porta vai fechar de repente [...] Dentro da porta eu quero um olho gigante assustador se mexendo"]: o olho e o túnel de carne só
+    # existem nos primeiros quadros; depois a porta B volta a dar na luz rosa de sempre.
+    import olho_porta as OP
+    tudo = []
+    if os.environ.get('S20_PORTA_B', 'olho') == 'gigante':
+        OP.paredes('olho_parede', 8.25, 40.0, 3.5, 6.7, tudo, mat('olho_breu', '#07060a', 0.8))     # atrás dele, só escuro (nada do mar nem do peixão)
+        tudo.append(caixa('olho_breu_fundo', (6.0, 0.3, 8.0), (0.0, 40.0, 3.5), mat('olho_breu', '#07060a', 0.8), chanfro=0))
+        # a outra opção [usuário, 26/12/2026: "Mande um teste também de um gigante que apareça o rosto no estilo vale da estranheza. Mesma posição que a
+        # gente usa, sorriso, rosto inclinado e espasmos. Só trocar o personagem"]: o gigante do S15 (vale), com o rosto enchendo o vão da porta
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 's15-criatura'))
+        import vale
+        raiz, om, k = vale.gigante(34.0, 30.0)
+        raiz.location += V((0.0, 0.0, 0.0)) + (V((0.0, 13.6, 3.7)) - om)
+        bpy.context.view_layer.update()
+        arm = next(o for o in raiz.children_recursive if o.type == 'ARMATURE')
+        vale.espasmos(arm, 1, F_OLHO + 5)
+        tudo += [o for o in raiz.children_recursive if o.type in ('MESH', 'CURVE')]
+        OBJ['gigante_b'] = raiz
+    else:
+        OBJ['olho_b'] = ob = OP.olho('olho_b', (0.0, 11.5, 3.4), 3.4)      # a pele fica colada na porta (y 8,6): sem caixa atrás
+        OP.anima(ob, 1, F_OLHO, QPS, olha_camera=OLHO_ENCARA)
+        tudo += ob['tudo']
+    OP.so_entre(tudo, 1, F_OLHO)
+    OP.so_entre([vk], F_OLHO + 1, 99999)
+    OP.so_entre([luz('olho_l', 'AREA', (0.3, 7.6, 5.2), (0.0, 11.4, 3.4), 2.0, {'sala': (220, (1.0, 0.9, 0.8))}, sombra=False, nevoa=0.0),
+                 luz('olho_rim', 'POINT', (-1.2, 8.6, 6.2), (0, 0, 0), 0.4, {'sala': (160, (0.75, 0.85, 1.0))}, sombra=False, nevoa=0.0)], 1, F_OLHO)
+    abre(OBJ['sala_portas'][1], PORTA_B_BATE, -1)
     # atrás da porta C (o cruzeiro): o mar aberto e, no fim, o olho do peixão
     # mar aberto de verdade atrás da parede das portas (sem corredor): o mar até o horizonte e o céu inteiro
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 160, -1.4))

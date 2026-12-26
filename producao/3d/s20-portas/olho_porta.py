@@ -1,0 +1,365 @@
+"""S20: o olho gigante dentro da porta B, só na abertura [usuário, 26/12/2026: "Eu quero que a câmera comece dentro da porta B (que é a do meio) e
+vá saindo. Quando sair a ponto de ver a porta, a porta vai fechar de repente e a câmera vai virar bruscamente para os meninos assustados. Dentro da
+porta eu quero um olho gigante assustador se mexendo"; "um gigante tão grande que só dá para ver o olho dele. Ele tem que estar mexendo"; "Realista";
+"As veias não estão certas [...] não quero carne viva ao redor. Tem que parecer um olho de um humano"].
+
+Um olho humano de verdade, de um gigante: globo branco úmido com poucas veias finas que saem dos cantos; íris verde com dourado perto da pupila, em
+raios, afundada atrás de uma córnea de vidro; pupila que abre e fecha. Em volta, pele humana (não carne): pálpebras com a borda arredondada, a dobra
+da pálpebra de cima, cílios em cima e embaixo, poros e rugas finas.
+"""
+import math
+import random
+
+import bpy
+from mathutils import Vector as V
+
+
+def _mat(nome):
+    m = bpy.data.materials.get(nome) or bpy.data.materials.new(nome)
+    m.use_nodes = True
+    m['vestido'] = True                                      # o texturas.vestir_cenario() do motor não troca
+    return m, m.node_tree
+
+
+def _rgb(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return tuple((x / 12.92) if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c) + (1,)
+
+
+def _ramp(n, pares):
+    cr = n.new('ShaderNodeValToRGB')
+    els = cr.color_ramp.elements
+    cor = lambda c: c if isinstance(c, tuple) else _rgb(c)
+    els[0].position, els[0].color = pares[0][0], cor(pares[0][1])
+    els[1].position, els[1].color = pares[1][0], cor(pares[1][1])
+    for pos, c in pares[2:]:
+        els.new(pos).color = cor(c)
+    return cr
+
+
+def _math(n, L, op, a, b=None, clamp=False):
+    m = n.new('ShaderNodeMath')
+    m.operation, m.use_clamp = op, clamp
+    for i, x in enumerate((a, b)):
+        if x is None:
+            continue
+        if isinstance(x, (int, float)):
+            m.inputs[i].default_value = x
+        else:
+            L.new(x, m.inputs[i])
+    return m.outputs[0]
+
+
+def _veias(n, L, coord, escala, grossura, torce=0.5):
+    """Veias finas e ramificadas: a borda das células de Voronoi, bem deformada por ruído. Saída 0..1 (1 = veia)."""
+    rui = n.new('ShaderNodeTexNoise')
+    rui.inputs['Scale'].default_value, rui.inputs['Detail'].default_value = escala * 0.5, 6.0
+    mx = n.new('ShaderNodeMix')
+    mx.data_type = 'VECTOR'
+    mx.inputs['Factor'].default_value = torce
+    L.new(coord, mx.inputs[4])
+    L.new(rui.outputs['Color'], mx.inputs[5])
+    vo = n.new('ShaderNodeTexVoronoi')
+    vo.feature = 'DISTANCE_TO_EDGE'
+    vo.inputs['Scale'].default_value = escala
+    L.new(mx.outputs[1], vo.inputs['Vector'])
+    cr = _ramp(n, [(0.0, (1, 1, 1, 1)), (grossura, (0, 0, 0, 1))])
+    L.new(vo.outputs['Distance'], cr.inputs['Fac'])
+    return cr.outputs['Color']
+
+
+def mat_esclera():
+    """Branco úmido, um pouco mais rosado nos cantos; as veias só aparecem nos cantos e morrem antes da íris."""
+    m, nt = _mat('olho_esclera2')
+    n, L = nt.nodes, nt.links
+    b = n['Principled BSDF']
+    tc = n.new('ShaderNodeTexCoord')
+    sep = n.new('ShaderNodeSeparateXYZ')
+    L.new(tc.outputs['Object'], sep.inputs[0])
+    # o quanto o ponto está longe da íris (a frente é -Y): 0 na íris, 1 nos lados
+    lado = n.new('ShaderNodeMapRange')
+    lado.inputs['From Min'].default_value, lado.inputs['From Max'].default_value = -0.92, -0.35
+    L.new(sep.outputs['Y'], lado.inputs['Value'])
+    base = _ramp(n, [(0.0, '#ece4dc'), (0.5, '#e6d2c6'), (1.0, '#d8a090')])
+    L.new(lado.outputs['Result'], base.inputs['Fac'])
+    v1 = _veias(n, L, tc.outputs['Object'], 2.2, 0.03, 0.7)
+    v2 = _veias(n, L, tc.outputs['Object'], 6.0, 0.022, 0.6)
+    mask = _math(n, L, 'POWER', lado.outputs['Result'], 1.1)
+    veia = _math(n, L, 'MULTIPLY', _math(n, L, 'ADD', v1, _math(n, L, 'MULTIPLY', v2, 0.6), clamp=True), mask)
+    mx = n.new('ShaderNodeMix')
+    mx.data_type = 'RGBA'
+    mx.inputs[7].default_value = _rgb('#b3242c')
+    L.new(base.outputs['Color'], mx.inputs[6])
+    L.new(_math(n, L, 'MULTIPLY', veia, 1.0), mx.inputs['Factor'])
+    L.new(mx.outputs[2], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.05
+    b.inputs['Subsurface Weight'].default_value = 0.25
+    b.inputs['Subsurface Radius'].default_value = (0.5, 0.2, 0.15)
+    return m
+
+
+def mat_iris():
+    """Verde com dourado perto da pupila, em raios finos que saem do centro; o anel escuro na borda."""
+    m, nt = _mat('olho_iris2')
+    n, L = nt.nodes, nt.links
+    b = n['Principled BSDF']
+    tc = n.new('ShaderNodeTexCoord')
+    sep = n.new('ShaderNodeSeparateXYZ')
+    L.new(tc.outputs['Object'], sep.inputs[0])
+    cxz = n.new('ShaderNodeCombineXYZ')
+    L.new(sep.outputs['X'], cxz.inputs['X'])
+    L.new(sep.outputs['Z'], cxz.inputs['Y'])
+    rr = n.new('ShaderNodeVectorMath')
+    rr.operation = 'LENGTH'
+    L.new(cxz.outputs['Vector'], rr.inputs[0])
+    raio = _math(n, L, 'DIVIDE', rr.outputs['Value'], RI_ATUAL[0])           # 0 no centro, 1 na borda
+    ang = _math(n, L, 'ARCTAN2', sep.outputs['X'], sep.outputs['Z'])
+    pol = n.new('ShaderNodeCombineXYZ')
+    L.new(_math(n, L, 'MULTIPLY', ang, 16.0), pol.inputs['X'])
+    L.new(_math(n, L, 'MULTIPLY', raio, 2.5), pol.inputs['Y'])
+    rui = n.new('ShaderNodeTexNoise')
+    rui.inputs['Scale'].default_value, rui.inputs['Detail'].default_value, rui.inputs['Roughness'].default_value = 2.4, 10.0, 0.7
+    L.new(pol.outputs['Vector'], rui.inputs['Vector'])
+    luz = _ramp(n, [(0.36, (0.3, 0.3, 0.3, 1)), (0.64, (1.4, 1.4, 1.4, 1))])
+    L.new(rui.outputs['Fac'], luz.inputs['Fac'])
+    cor = _ramp(n, [(0.0, '#020202'), (0.22, '#020202'), (0.26, '#a8841c'), (0.40, '#6e8a22'), (0.58, '#2f8f3c'), (0.86, '#1a5a2c'), (0.95, '#060a06'), (1.0, '#060a06')])
+    L.new(raio, cor.inputs['Fac'])
+    mx = n.new('ShaderNodeMix')
+    mx.data_type, mx.blend_type = 'RGBA', 'MULTIPLY'
+    mx.inputs['Factor'].default_value = 1.0
+    L.new(cor.outputs['Color'], mx.inputs[6])
+    L.new(luz.outputs['Color'], mx.inputs[7])
+    L.new(mx.outputs[2], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.45
+    bp = n.new('ShaderNodeBump')
+    bp.inputs['Strength'].default_value = 0.5
+    L.new(rui.outputs['Fac'], bp.inputs['Height'])
+    L.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+
+RI_ATUAL = [1.0]
+
+
+def mat_pele(nome='olho_pele2', borda=False):
+    """Pele humana clara e quente, com subsuperfície, manchinhas, poros e um rubor perto do olho (borda=True: a borda úmida e rosada da pálpebra)."""
+    m, nt = _mat(nome)
+    n, L = nt.nodes, nt.links
+    b = n['Principled BSDF']
+    tc = n.new('ShaderNodeTexCoord')
+    rui = n.new('ShaderNodeTexNoise')
+    rui.inputs['Scale'].default_value, rui.inputs['Detail'].default_value = 0.8, 8.0
+    L.new(tc.outputs['Object'], rui.inputs['Vector'])
+    cor = _ramp(n, [(0.30, '#c48c76' if not borda else '#c06c66'), (0.55, '#d4a08a' if not borda else '#cf8078'), (0.80, '#cc947e' if not borda else '#d88a80')])
+    L.new(rui.outputs['Fac'], cor.inputs['Fac'])
+    L.new(cor.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.18 if borda else 0.48
+    b.inputs['Subsurface Weight'].default_value = 0.35
+    b.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2)
+    poro = n.new('ShaderNodeTexVoronoi')
+    poro.inputs['Scale'].default_value = 140.0
+    L.new(tc.outputs['Object'], poro.inputs['Vector'])
+    fino = n.new('ShaderNodeTexNoise')
+    fino.inputs['Scale'].default_value, fino.inputs['Detail'].default_value = 30.0, 6.0
+    L.new(tc.outputs['Object'], fino.inputs['Vector'])
+    alt = _math(n, L, 'ADD', _math(n, L, 'MULTIPLY', poro.outputs['Distance'], 0.5), fino.outputs['Fac'])
+    bp = n.new('ShaderNodeBump')
+    bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = 0.25, 0.05
+    L.new(alt, bp.inputs['Height'])
+    L.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+
+def _esfera(nome, raio, m, pai, loc=(0, 0, 0), seg=96):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=raio, segments=seg, ring_count=seg // 2, location=(0, 0, 0))
+    o = bpy.context.object
+    o.name = nome
+    o.data.materials.append(m)
+    bpy.ops.object.shade_smooth()
+    o.parent, o.location = pai, loc
+    return o
+
+
+def _disco(nome, raio, m, pai, y):
+    bpy.ops.mesh.primitive_circle_add(vertices=96, radius=raio, fill_type='NGON', location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
+    o = bpy.context.object
+    o.name = nome
+    o.data.materials.append(m)
+    bpy.ops.object.transform_apply(rotation=True)
+    o.parent, o.location = pai, (0, y, 0)
+    return o
+
+
+def _amendoa(t, a, b, sobe=0.06):
+    """Contorno de olho humano (amêndoa): t de 0 a 2π; o canto de fora um pouco mais alto, a pálpebra de cima mais curva."""
+    x = a * math.cos(t)
+    s = math.sin(t)
+    z = (b * s * (1.0 if s > 0 else 0.72)) * (1 - 0.18 * math.cos(t) ** 4) + sobe * a * math.cos(t)
+    return x, z
+
+
+def olho(nome, centro, raio):
+    """O olho em centro, olhando para -Y (a sala). Devolve {'globo': vazio que gira, 'pupila': o que escala, 'tudo': os objetos}."""
+    tudo = []
+    C = V(centro)
+    raiz = bpy.data.objects.new(nome, None)
+    bpy.context.scene.collection.objects.link(raiz)
+    raiz.location = C
+    globo = bpy.data.objects.new(nome + '_globo', None)
+    bpy.context.scene.collection.objects.link(globo)
+    globo.parent, globo.rotation_mode = raiz, 'XYZ'
+    tudo.append(_esfera(nome + '_esclera', raio, mat_esclera(), globo))
+    ri = raio * 0.40
+    RI_ATUAL[0] = ri
+    yi = -math.sqrt(raio ** 2 - ri ** 2)
+
+    def calota(nome_c, r_esf, r_borda, m, pai):
+        """Um pedaço da frente de uma esfera (a íris e a pupila ficam na própria curva do globo, não atrás dela)."""
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r_esf, segments=128, ring_count=96, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
+        o = bpy.context.object
+        o.name = nome_c
+        bpy.ops.object.transform_apply(rotation=True)
+        limite = -math.sqrt(max(0.0, r_esf ** 2 - r_borda ** 2))
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y > limite], context='VERTS')
+        bm.to_mesh(o.data)
+        bm.free()
+        o.data.materials.append(m)
+        bpy.ops.object.shade_smooth()
+        o.parent = pai
+        return o
+    tudo.append(calota(nome + '_iris', raio * 1.003, ri, mat_iris(), globo))
+    pupila = bpy.data.objects.new(nome + '_pupila_eixo', None)
+    bpy.context.scene.collection.objects.link(pupila)
+    pupila.parent = globo
+    pm, pnt = _mat('olho_pupila2')
+    pnt.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.003, 0.003, 0.003, 1)
+    tudo.append(calota(nome + '_pupila', raio * 1.006, ri * 0.30, pm, pupila))
+    # sem córnea de vidro (no Eevee ela vira uma bola cinza que esconde a íris): o brilho molhado vem do verniz (coat) da íris e do globo
+    for o in tudo:
+        for m in o.data.materials:
+            bsdf = m.node_tree.nodes['Principled BSDF']
+            bsdf.inputs['Coat Weight'].default_value, bsdf.inputs['Coat Roughness'].default_value = 1.0, 0.02
+    # a pele do rosto: um plano à frente do centro do olho, com o buraco em amêndoa (as pálpebras); o globo aparece pelo buraco
+    yp = -raio * 0.85
+    A, Bz = raio * 0.52, raio * 0.31                          # meia largura e meia altura da abertura
+    n = 120
+    me = bpy.data.meshes.new(nome + '_pele')
+    vs, fs = [], []
+    aneis = [(1.0, 0.0), (1.04, -0.02), (1.10, -0.03), (1.2, -0.03), (1.35, -0.02), (1.6, 0.0), (2.0, 0.0), (2.6, 0.0), (3.4, 0.0), (5.0, 0.0), (8.0, 0.0)]   # (escala do contorno, quanto vem para a frente)
+    for k, (e, fr) in enumerate(aneis):
+        for i in range(n):
+            x, z = _amendoa(2 * math.pi * i / n, A * e, Bz * (e if e < 2 else 1 + (e - 1) * 0.9))
+            if e > 3.0:                                            # longe do olho o contorno vira quadrado: cobre o vão da porta inteiro
+                x, z = x * 1.0, z * 1.0
+            frente = -math.sqrt(max(0.0, (raio * 1.04) ** 2 - x * x - z * z)) if x * x + z * z < (raio * 1.04) ** 2 else 0.0
+            vs.append((x, min(yp + fr * raio, frente - raio * 0.015), z))     # a pele envolve o globo (pálpebra), nunca fica atrás dele
+    for k in range(len(aneis) - 1):
+        for i in range(n):
+            a0, a1 = k * n + i, k * n + (i + 1) % n
+            fs.append((a0, a1, a1 + n, a0 + n))
+    me.from_pydata(vs, [], fs)
+    pele = bpy.data.objects.new(nome + '_pele', me)
+    bpy.context.scene.collection.objects.link(pele)
+    pele.parent = raiz
+    pele.data.materials.append(mat_pele())
+    for p in pele.data.polygons:
+        p.use_smooth = True
+    sub = pele.modifiers.new('liso', 'SUBSURF')
+    sub.levels = sub.render_levels = 2
+    tx = bpy.data.textures.new(nome + '_rugas', 'CLOUDS')
+    tx.noise_scale = 0.35
+    d = pele.modifiers.new('rugas', 'DISPLACE')
+    d.texture, d.strength = tx, raio * 0.035
+    so = pele.modifiers.new('grossura', 'SOLIDIFY')
+    so.thickness, so.offset = raio * 0.06, 1.0
+    tudo.append(pele)
+    # a borda das pálpebras: um tubo arredondado e úmido, rosado, colado no contorno, encostando no globo
+    curva = bpy.data.curves.new(nome + '_borda', 'CURVE')
+    curva.dimensions, curva.bevel_depth, curva.bevel_resolution = '3D', raio * 0.022, 6
+    sp = curva.splines.new('POLY')
+    sp.points.add(n)
+    for i in range(n + 1):
+        x, z = _amendoa(2 * math.pi * i / n, A * 1.02, Bz * 1.02)
+        yb = -math.sqrt(max(0.0, raio ** 2 - x * x - z * z)) - raio * 0.01
+        sp.points[i].co = (x, yb, z, 1)
+    bo = bpy.data.objects.new(nome + '_borda', curva)
+    bpy.context.scene.collection.objects.link(bo)
+    bo.parent = raiz
+    bo.data.materials.append(mat_pele('olho_borda2', borda=True))
+    tudo.append(bo)
+    # os cílios: fios finos e curvos, mais compridos em cima, saindo da borda para fora
+    cm2, cnt2 = _mat('olho_cilio')
+    cnt2.nodes['Principled BSDF'].inputs['Base Color'].default_value = _rgb('#1a120c')
+    cnt2.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.4
+    cil = bpy.data.curves.new(nome + '_cilios', 'CURVE')
+    cil.dimensions, cil.bevel_depth, cil.bevel_resolution = '3D', raio * 0.0032, 2
+    r = random.Random(11)
+    for cima, qtd, comp in ((True, 130, 0.17), (False, 50, 0.06)):
+        for j in range(qtd):
+            t = (0.08 + 0.84 * (j + r.uniform(-0.3, 0.3)) / qtd) * math.pi
+            t = t if cima else -t
+            x, z = _amendoa(t, A * 1.03, Bz * 1.03)
+            y0 = -math.sqrt(max(0.0, raio ** 2 - x * x - z * z)) - raio * 0.04
+            s = 1 if cima else -1
+            L_ = raio * comp * (0.6 + 0.4 * math.sin(abs(t))) * r.uniform(0.8, 1.15)
+            dx = r.uniform(-0.15, 0.15) * L_
+            pts = [(x, y0, z), (x * 1.02 + dx * 0.5, y0 - L_ * 0.55, z + s * L_ * 0.30), (x * 1.04 + dx, y0 - L_ * r.uniform(0.65, 0.85), z + s * L_ * r.uniform(0.7, 0.95))]
+            spl = cil.splines.new('POLY')
+            spl.points.add(len(pts) - 1)
+            for q, (px, py, pz) in enumerate(pts):
+                spl.points[q].co = (px, py, pz, 1)
+                spl.points[q].radius = 1.0 - 0.8 * q / (len(pts) - 1)
+    co = bpy.data.objects.new(nome + '_cilios', cil)
+    bpy.context.scene.collection.objects.link(co)
+    co.parent = raiz
+    co.data.materials.append(cm2)
+    tudo.append(co)
+    return dict(raiz=raiz, globo=globo, pupila=pupila, tudo=tudo, raio=raio)
+
+
+def paredes(nome, y0, y1, larg, alt, objs, m=None):
+    """Fecha o vão atrás da porta (lados, teto, chão): nada de vazio. m = material (pele, se não vier)."""
+    m = m or mat_pele()
+    for loc, tam in (((-larg / 2, (y0 + y1) / 2, alt / 2), (0.2, y1 - y0, alt)), ((larg / 2, (y0 + y1) / 2, alt / 2), (0.2, y1 - y0, alt)),
+                     ((0, (y0 + y1) / 2, alt), (larg, y1 - y0, 0.2)), ((0, (y0 + y1) / 2, 0.02), (larg, y1 - y0, 0.04))):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+        o = bpy.context.object
+        o.name, o.scale = nome, tam
+        o.data.materials.append(m)
+        objs.append(o)
+
+
+def anima(O, f0, f1, qps, olha_camera=None, semente=3):
+    """O olho se mexe: olhadas rápidas para os lados (sacadas), tremor fino, a pupila respira; ao encarar a câmera (olha_camera = t) a pupila abre."""
+    r = random.Random(semente)
+    g, p = O['globo'], O['pupila']
+    t, alvo = (f0 - 1) / qps, (0.15, -0.35)
+    marcas = []
+    while t < (f1 - 1) / qps:
+        marcas.append((t, alvo))
+        t += r.uniform(0.16, 0.34)
+        alvo = (r.uniform(-0.22, 0.22), r.uniform(-0.38, 0.38))
+    if olha_camera is not None:
+        marcas = [m for m in marcas if m[0] < olha_camera] + [(olha_camera, (0.0, 0.0))]
+    for f in range(f0, f1 + 1):
+        t = (f - 1) / qps
+        ant = [m for m in marcas if m[0] <= t] or marcas[:1]
+        t0, a = ant[-1]
+        prev = ant[-2][1] if len(ant) > 1 else a
+        pr = min(1.0, (t - t0) / 0.05)                             # a sacada é rapidíssima; depois o olho fica parado, tremendo
+        g.rotation_euler = (prev[0] + (a[0] - prev[0]) * pr + 0.008 * math.sin(t * 71), 0, prev[1] + (a[1] - prev[1]) * pr + 0.008 * math.sin(t * 53))
+        g.keyframe_insert('rotation_euler', frame=f)
+        d = 0.9 + 0.15 * math.sin(t * 5.3) + (0.7 if olha_camera is not None and t >= olha_camera else 0)
+        p.scale = (d, 1.0, d)
+        p.keyframe_insert('scale', frame=f)
+
+
+def so_entre(objs, f0, f1):
+    """Mostra os objetos só entre os quadros f0 e f1."""
+    for o in objs:
+        for f, h in ((1, f0 > 1), (f0, False), (f1 + 1, True)):
+            o.hide_render = h
+            o.keyframe_insert('hide_render', frame=f)
