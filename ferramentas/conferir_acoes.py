@@ -96,7 +96,8 @@ def duracao(video):
 def frame(video, t, destino, rotulo):
     rot = rotulo.replace(':', '').replace("'", '').replace('\\', '')
     vf = (f'scale={LARG}:{ALT}:force_original_aspect_ratio=decrease,pad={LARG}:{ALT}:(ow-iw)/2:(oh-ih)/2,'
-          f"drawtext=text='{rot}':x=4:y=4:fontsize=16:fontcolor=yellow:box=1:boxcolor=black")
+          f"drawtext=text='{rot}':x=4:y=4:fontsize=16:fontcolor=yellow:box=1:boxcolor=black"
+          + (":fontfile='C\\:/Windows/Fonts/arial.ttf'" if os.name == 'nt' else ''))   # no Windows, sem fonte o ffmpeg trava (27/12/2026)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.3f}', '-i', video, '-frames:v', '1', '-vf', vf,
                     destino], check=True)
     if not os.path.exists(destino):

@@ -1,6 +1,8 @@
 # Estado do PC
 
-Atualizado em 26/12/2026, 19h50.
+Atualizado em 27/12/2026, 2h.
+
+- **27/12, 2h: S23 "Os dois do Nilo" final no Drive**: `Kromo entregas/2026-12-27-s23-final-1080p30.mp4` (id `1oknkUT8Dg5JZv6671jvytMF4rrTi0jJy`, 65.507.533 bytes; 1080x1920, 30 qps, 157,2 s, som Warm Nights da NUVEM). Recado `para-nuvem/20261227-0200-s23-final-no-drive.md`. **Não posta sem o usuário ver.** Quadros em `Kromo3D/render-s23/final/` (apagar depois de 5 dias). Próximo: S21 (o S19 espera o ok do rosto do gigante).
 
 - **26/12, 19h50: S23 "Os dois do Nilo" em render final** (1080x1920, 30 qps, Eevee, 2 filas: `producao/3d/s23-mina/partes.sh`, quadros em `Kromo3D/render-s23/final/`). Pedido do usuário pela NUVEM; ele está dormindo e corrige depois. Ficha `roteiros/s23-os-dois-do-nilo/planos.md` (64 planos, 24,2 cortes/min), manifesto ao lado. Código: `producao/3d/s23-mina/` (`gente23.py` elenco e o Minerador, `cenarios23.py` mina/túnel/casa/padaria, `historia23.py` os planos, `montar.py`). Esboço com a voz no Drive para a NUVEM medir (`Kromo entregas/2026-12-26-s23-esboco-com-voz-360p15.mp4`, id `12TnmMmRkLFjxwNmCnM34kwWFo7etgs-4`); recado `para-nuvem/20261226-1930-s23-esboco-para-medir.md`. Falta: o `som-final` da NUVEM para montar o final. Depois: S21.
 
