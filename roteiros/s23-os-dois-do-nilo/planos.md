@@ -61,7 +61,7 @@
 | P46 | 113,09–114,46 | detalhe | "Na mão esquerda, o Nilo." | a mão esquerda do Minerador segura a mão de um Nilo | a mão enorme fechada na mãozinha | 2 | close | A, noite |
 | P47 | 114,46–115,88 | detalhe | "Na mão direita, o Nilo." | a mão direita segura a mão do outro Nilo | a mão enorme fechada na mãozinha | 2 | close | A, noite |
 | P48 | 115,88–117,97 | ponto-baixo | "Mãe!" A minha mãe caiu de joelho. | os dois Nilos gritam; a mãe cai de joelhos na frente deles | os joelhos no chão; o boné na mão | 3 | média | A, noite |
-| P49 | 117,97–119,72 | ponto-baixo | "Filho, como você se perdeu?" | a mãe segura as mãos livres dos dois Nilos | as mãos dela nas mãos deles | 3 | close | A, noite |
+| P49 | 117,97–119,72 | ponto-baixo | "Filho, como você se perdeu?" | a mãe, de joelhos, estende os braços para os dois Nilos (eles estão longe um do outro, presos nas mãos do Minerador; mudado no render final) | os joelhos no chão; os braços abertos, sem encostar | 3 | close | A, noite |
 | P50 | 119,72–121,61 | ponto-baixo | "Eu tropecei no trilho", disse o primeiro. | o primeiro Nilo fala e aponta o trilho | o dedo apontado | 1 | close | A, noite |
 | P51 | 121,61–124,46 | ponto-baixo | "O segundo abriu a boca. Fechou. "Eu não lembro."" | o segundo Nilo abre a boca, fecha e baixa a cabeça | — | 1 | close lento | A, noite |
 | P52 | 124,46–127,69 | ponto-baixo | "Todo mundo olhou pra mim. "Esse", eu falei. E apontei o primeiro." | a cidade vira a cabeça para o Kromo; o Kromo aponta para o primeiro Nilo | o dedo do Kromo apontado | 28 | aberta atrás do Kromo, depois média | A, noite |
